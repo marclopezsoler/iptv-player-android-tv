@@ -1,5 +1,6 @@
 package app.finestra.tv.ui
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
@@ -42,8 +43,9 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
     ReportTop(state, onTop)
     var focused by remember { mutableStateOf(m.values["focused"] as Item?) }
     Stage(null, settled(focused)?.poster)
+    var spot by remember { mutableStateOf(m.values["spot"] as Spot?) }
     Pivoted(.3f) {
-        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 22.dp, bottom = 90.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 44.dp, bottom = 90.dp)) {
             items(list, key = { it.remoteId }) { c ->
                 val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                 val items = row
@@ -53,14 +55,19 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
                     Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }) {
                         Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) { Text(stringResource(R.string.see_all), Modifier.padding(8.dp), style = Type.label) }
                     }
-                })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { focused = i; m.values["focused"] = i }) }
+                })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { focused = i; m.values["focused"] = i; spot = Spot(c, items.indexOf(i) + 1, items.size); m.values["spot"] = spot }) }
             }
             item(key = "edit") {
                 Box(Modifier.padding(start = Side, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Icons.Rounded.Tune) }
             }
         }
     }
+    // Rows pass underneath.
+    Box(Modifier.fillMaxWidth().height(74.dp).background(Brush.verticalGradient(0f to Ink.ground.copy(alpha = .94f), .6f to Ink.ground.copy(alpha = .8f), 1f to Color.Transparent)))
+    Crumbs(stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), spot?.category?.label(), at = spot?.at ?: 0, of = spot?.of ?: 0, more = spot?.of == 24)
 }
+
+private data class Spot(val category: Category, val at: Int, val of: Int)
 
 private const val PAGE = 120
 
@@ -82,8 +89,9 @@ fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?) {
         }
     }
     var fetched by remember(sort) { mutableStateOf(items.isNotEmpty()) }
+    Crumbs(stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), category?.label())
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.padding(start = Side, end = Side, top = 30.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.padding(start = Side, end = Side, top = 54.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(category?.label() ?: "", Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             for ((s, n) in listOf(Sort.ADDED to R.string.sort_added, Sort.TITLE to R.string.sort_title, Sort.YEAR to R.string.sort_year, Sort.RATING to R.string.sort_rating))
                 Pill(m, "sort/$s", stringResource(n), { sort = s; m.values["sort"] = s }, selected = s == sort)
@@ -129,7 +137,7 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
                         if (by != 0 && it.type == KeyEventType.KeyDown) move(by)
                         by != 0
                     }, initial = n == 0, scale = 1.02f) { focused ->
-                        Row(Modifier.fillMaxWidth().background(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween) {
+                        Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween) {
                             Text(c.label(), style = Type.label, color = if (c.hidden) Ink.soft else Ink.text)
                             if (c.hidden) Text(stringResource(R.string.hidden), style = Type.small, color = Ink.soft)
                         }

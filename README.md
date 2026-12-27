@@ -31,6 +31,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Full-screen artwork with liquid glass menus: "Continue watching", favourites and recent additions in one row (Android 13 or later; plain dark panels before that)
 - Films and series with tidied titles, artwork, sorting and instant search
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
+- A line at the top always shows where you are and how far along the row, such as "Live › News 3 / 24"
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
 - Built-in player: resume, next episode, audio and subtitle choice
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app

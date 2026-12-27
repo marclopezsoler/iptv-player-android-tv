@@ -1,5 +1,13 @@
 package app.finestra.tv.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onPlaced
 import kotlinx.coroutines.launch
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -94,7 +102,9 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
             Box(Modifier.fillMaxSize().background(Ink.ground)) {
                 val entry = nav.top
                 BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
-                key(entry, profile?.id) { CompositionLocalProvider(LocalBehind provides remember { Behind() }) {
+                CompositionLocalProvider(LocalBehind provides remember(profile?.id) { Behind() }) {
+                if (entry.route !is Route.Film && entry.route !is Route.Show && entry.route !is Route.Channel && entry.route !is Route.Past) Veil(entry)
+                key(entry, profile?.id) {
                     val video = entry.route is Route.Film || entry.route is Route.Show || entry.route is Route.Channel || entry.route is Route.Past
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = Modifier.fillMaxSize()) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
@@ -185,7 +195,8 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
         ) {
             val from = remember { intArrayOf(tab.ordinal) }
             val side = remember(tab) { (tab.ordinal - from[0]).coerceIn(-1, 1).also { from[0] = tab.ordinal } }
-            key(tab) { CompositionLocalProvider(LocalBehind provides remember { Behind() }) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
+            Veil(tab)
+            key(tab) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
                 val report = { top: Boolean -> atTop = top }
                 when (tab) {
                     Tab.HOME -> HomeScreen(current)
@@ -194,13 +205,22 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
                     Tab.LIVE -> LiveScreen(current)
                     Tab.SEARCH -> SearchScreen(current, typeNow)
                 }
-            } } }
+            } }
         }
         val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.HOME || tab == Tab.LIVE || tab == Tab.SEARCH) 1f else 0f, tween(180), label = "tabs")
         // Rows pass underneath, so the menu stands on a shade of its own.
         if (tab == Tab.FILMS || tab == Tab.SERIES || tab == Tab.SEARCH) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(132.dp).graphicsLayer { alpha = shown }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .55f to Ink.ground.copy(alpha = .93f), 1f to Ink.ground)))
+        // One highlight slides from name to name.
+        val spots = remember { mutableStateMapOf<Any, Rect>() }
+        var hot by remember { mutableStateOf<Any?>(null) }
+        val spot = spots[if (inTabs) hot ?: tab else tab]
+        val x = remember(spot != null) { Animatable(spot?.left ?: 0f) }
+        val w = remember(spot != null) { Animatable(spot?.width ?: 0f) }
+        LaunchedEffect(spot) { if (spot != null) { launch { x.animateTo(spot.left, Follow) }; w.animateTo(spot.width, Follow) } }
+        val mark = glideState(if (inTabs) Color.White else Color(0x33FFFFFF))
         Row(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
+                .drawBehind { drawRoundRect(mark.value, Offset(x.value, 0f), Size(w.value, size.height), CornerRadius(size.height / 2)) }
                 .onPreviewKeyEvent {
                     val away = it.key == Key.DirectionUp || it.key == Key.DirectionDown
                     if (away && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }
@@ -210,30 +230,29 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search)
-            for (t in tabs) TabItem(requesters.getValue(t), t == tab, inTabs, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
+            for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
             }) {
                 runCatching { requesters.getValue(t).requestFocus() }
                 if (t == Tab.SEARCH) { tab = t; m.values["tab"] = t; typeNow.value = true }
             }
             val gear = remember { FocusRequester() }
-            TabItem(gear, false, inTabs, null, Icons.Rounded.Settings, {}) { nav.push(Route.Settings) }
+            TabItem(gear, false, { spots["gear"] = it }, { hot = "gear" }, null, Icons.Rounded.Settings, {}) { nav.push(Route.Settings) }
         }
     }
 }
 
 @Composable
-private fun TabItem(requester: FocusRequester, selected: Boolean, active: Boolean, text: String?, icon: androidx.compose.ui.graphics.vector.ImageVector?, onSelect: () -> Unit, onClick: () -> Unit) {
+private fun TabItem(requester: FocusRequester, selected: Boolean, onPlace: (Rect) -> Unit, onHot: () -> Unit, text: String?, icon: androidx.compose.ui.graphics.vector.ImageVector?, onSelect: () -> Unit, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     // A short pause, so sweeping across the bar does not build every screen on the way.
     if (focused) LaunchedEffect(Unit) { delay(140); onSelect() }
-    val fg = glide(if (focused) Color.Black else if (selected) Ink.text else Ink.soft)
+    val fg = if (focused) Color.Black else if (selected) Ink.text else Color(0xB3FFFFFF)
     Box(
-        Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused }
+        Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused; if (it.isFocused) onHot() }.onPlaced { onPlace(it.boundsInParent()) }
             .clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
-            .clip(CircleShape).background(glide(if (focused) Color.White else if (selected && !active) Color(0x33FFFFFF) else Color(0x00FFFFFF)))
             .padding(horizontal = if (text == null || icon != null) 13.dp else 17.dp, vertical = 7.dp),
     ) {
-        if (icon != null) Icon(icon, text, Modifier.size(18.dp), tint = fg) else Text(text!!, style = Type.label, color = fg)
+        if (icon != null) Sign(icon, text, 18.dp, fg) else Words(text!!, style = Type.label, color = fg)
     }
 }

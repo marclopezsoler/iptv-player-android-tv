@@ -2,6 +2,10 @@
 
 package app.finestra.tv.ui
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -117,13 +121,13 @@ fun Focusable(
     var focused by remember { mutableStateOf(false) }
     val requester = remember { FocusRequester() }
     requester.once { if (memory.pending != null) memory.pending == key else initial && memory.last == null }
-    val grow by animateFloatAsState(if (focused) scale else 1f, spring(dampingRatio = 0.8f, stiffness = 700f), label = "grow")
+    val lit = animateFloatAsState(if (focused) 1f else 0f, Follow, label = "lit")
     var held by remember { mutableStateOf(false) }
     Box(
         modifier
             .graphicsLayer {
-                scaleX = grow; scaleY = grow
-                if (lift && ring && focused) { shadowElevation = 16.dp.toPx(); this.shape = shape; clip = false }
+                scaleX = 1 + (scale - 1) * lit.value; scaleY = scaleX
+                if (lift && ring && lit.value > 0) { shadowElevation = 16.dp.toPx() * lit.value; this.shape = shape; clip = false }
             }
             .focusRequester(requester)
             .onFocusChanged {
@@ -143,20 +147,21 @@ fun Focusable(
             }
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .clip(shape)
-            .then(if (ring && focused) Modifier.border(ringWidth, Color.White, shape) else Modifier),
+            // Half of the line falls outside and is clipped away.
+            .then(if (ring) Modifier.drawWithContent { drawContent(); if (lit.value > .01f) drawOutline(shape.createOutline(size, layoutDirection, this), Color.White, lit.value.coerceIn(0f, 1f), Stroke(ringWidth.toPx() * 2)) } else Modifier),
     ) { content(focused) }
 }
 
 @Composable
 fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, onFocus: () -> Unit = {}) {
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
-        val fg = glide(if (focused) Color.Black else if (enabled) Ink.text else Ink.soft)
+        val fg = if (focused) Color.Black else if (enabled) Ink.text else Ink.soft
         Row(
-            Modifier.glass().background(glide(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF))).padding(horizontal = 18.dp, vertical = 9.dp),
+            Modifier.glass().wash(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
-            if (icon != null) Icon(icon, null, Modifier.size(18.dp), tint = fg)
-            if (text.isNotEmpty()) Text(text, style = Type.label, color = fg, maxLines = 1)
+            if (icon != null) Sign(icon, null, 18.dp, fg)
+            if (text.isNotEmpty()) Words(text, style = Type.label, color = fg)
         }
     }
 }
@@ -198,7 +203,7 @@ fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Uni
     Column(modifier.width(118.dp).onFocusChanged { focused = it.hasFocus }) {
         Focusable(memory, key, onClick, initial = initial, onFocus = onFocus) { Picture(item.poster, item.title, Modifier.fillMaxWidth().aspectRatio(2f / 3)) }
         Spacer(Modifier.height(10.dp))
-        Text(item.title, style = Type.small, color = if (focused) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Words(item.title, style = Type.small, color = if (focused) Ink.text else Ink.soft)
     }
 }
 
@@ -211,7 +216,7 @@ fun WideCard(memory: ScreenMemory, key: String, image: String?, title: String, s
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp))
         }
         Spacer(Modifier.height(9.dp))
-        Text(title, style = Type.small, color = if (focused) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Words(title, style = Type.small, color = if (focused) Ink.text else Ink.soft)
         if (!subtitle.isNullOrEmpty()) Text(subtitle, style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -267,7 +272,7 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
     Column(modifier) {
         if (label.isNotEmpty()) Text(label, Modifier.padding(start = 4.dp, bottom = 5.dp), style = Type.small, color = Ink.soft)
         Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape) { focused ->
-            Box(Modifier.fillMaxWidth().background(if (focused || editing) Ink.lit else Ink.raised).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Box(Modifier.fillMaxWidth().wash(if (focused || editing) Ink.lit else Ink.raised).padding(horizontal = 16.dp, vertical = 12.dp)) {
                 BasicTextField(
                     value, onChange,
                     Modifier.fillMaxWidth().focusRequester(input).focusProperties { canFocus = editing }.onFocusChanged {

@@ -1,5 +1,10 @@
 package app.finestra.tv.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
@@ -90,49 +95,48 @@ fun HomeScreen(m: ScreenMemory) {
         Clock(Modifier.align(Alignment.TopEnd))
         // The words change once the card has finished moving: laying out large type takes longer than a frame.
         val shown = settled(now, 180)
+        Crumbs(stringResource(R.string.home), stringResource(row.first), at = row.second.indexOf(now) + 1, of = row.second.size)
         Column(Modifier.align(Alignment.TopCenter).padding(top = 58.dp).height(230.dp), Arrangement.Center, Alignment.CenterHorizontally) {
             val x = shown.progress
+            val live = shown.item.kind == Kind.LIVE
             val left = x?.takeIf { it.durationMs > it.positionMs && it.positionMs > 0 }?.let { it.durationMs - it.positionMs }
             val clockNow = minuteClock()
-            Text(
-                when {
-                    shown.item.kind == Kind.LIVE -> stringResource(R.string.live)
-                    left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
-                    else -> stringResource(row.first)
-                }, style = Type.label,
-            )
+            val top = when {
+                live -> stringResource(R.string.live)
+                left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
+                else -> stringResource(row.first)
+            }
+            Swap(top, align = Alignment.Center) { Text(it, style = Type.label) }
             Spacer(Modifier.height(6.dp))
-            BigTitle(shown.item.title, 840.dp, center = true)
+            Swap(shown.item.title, align = Alignment.Center) { BigTitle(it, 840.dp, center = true) }
             Spacer(Modifier.height(8.dp))
             val d = detail.takeIf { calm === shown }
-            val about = if (shown.item.kind == Kind.LIVE) key(shown.key) { rememberGuide(m, shown.item, 300).firstOrNull { it.start <= clockNow }?.title } else {
+            val about = if (live) rememberGuide(m, shown.item, 300).firstOrNull { it.start <= clockNow }?.title else {
                 val episode = x?.takeIf { it.kind == Kind.SERIES }?.let { stringResource(R.string.season_episode, it.season, it.number) }
                 meta(episode, (d?.year ?: shown.item.year)?.toString(), d?.genre, length(d?.durationSecs ?: 0), shown.item.quality)
             }
-            Text(about.orEmpty(), Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Swap(about.orEmpty(), align = Alignment.Center) { Text(it, Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             Spacer(Modifier.height(18.dp))
-            Row(Modifier.stay(down = chip).focusGroup(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                val under = shown.progress != null && shown.item.kind != Kind.LIVE
+            Row(Modifier.stay(down = chip).focusGroup()) {
+                val under = x != null && !live
                 Pill(m, "play", stringResource(if (under) R.string.resume else R.string.play), {
                     if (under || shown.item.kind != Kind.MOVIE) open(shown) else nav.push(Route.Film(shown.item, 0))
                 }, icon = Icons.Rounded.PlayArrow)
-                if (shown.item.kind != Kind.LIVE) Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(shown.item)) }, icon = Icons.Rounded.Info)
+                AnimatedVisibility(!live, enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
+                    Box(Modifier.padding(start = 9.dp)) { Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(shown.item)) }, icon = Icons.Rounded.Info) }
+                }
             }
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = MenuSpace + 8.dp)) {
             Chips(m, rows.map { "${it.first}" }, "${row.first}", chip, { stringResource(it.toInt()) }, { chosen = it.toInt(); m.values["row"] = chosen }, Modifier.padding(bottom = 7.dp))
-            key(row.first) {
-                Appear(Unit, dy = 10.dp) {
-                    Dock(m, "${row.first}", row.second, { it.key }, enter = enter, above = chip) { d, k, onFocus ->
-                        val focus = { onFocus(); nowKey = d.key; m.values["now"] = d.key }
-                        val hold = if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) })
-                        DockCard(
-                            m, k, d.frame ?: d.item.poster, if (d === calm) detail?.backdrop ?: d.wide else d.wide, d.item.title, { open(d) }, focus,
-                            d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, tall = d.item.kind != Kind.LIVE && d.wide == null && d.frame == null, onLongClick = hold, initial = d === row.second.first(),
-                            content = if (d.item.kind == Kind.LIVE && d.frame == null) ({ Logo(d.item, Modifier.fillMaxSize(), 14.dp) }) else null,
-                        )
-                    }
-                }
+            Dock(m, "${row.first}", row.second, { it.key }, enter = enter, above = chip) { d, k, onFocus ->
+                val focus = { onFocus(); nowKey = d.key; m.values["now"] = d.key }
+                val hold = if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) })
+                DockCard(
+                    m, k, d.frame ?: d.item.poster, if (d === calm) detail?.backdrop ?: d.wide else d.wide, d.item.title, { open(d) }, focus,
+                    d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, tall = d.item.kind != Kind.LIVE && d.wide == null && d.frame == null, onLongClick = hold, initial = d === row.second.first(),
+                    content = if (d.item.kind == Kind.LIVE && d.frame == null) ({ Logo(d.item, Modifier.fillMaxSize(), 14.dp) }) else null,
+                )
             }
         }
     }

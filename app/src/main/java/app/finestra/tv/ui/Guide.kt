@@ -1,5 +1,7 @@
 package app.finestra.tv.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -67,6 +69,12 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
     val channel = list[row]
     val focus = remember { FocusRequester() }
     focus.once { true }
+    // The grid jumps to its new place at once and then slides there from where it was.
+    val was = remember { longArrayOf(left, top.toLong()) }
+    val side = slip(left) { ((left - was[0]).toFloat() / HALF).also { was[0] = left } }
+    val rise = slip(top) { (top - was[1]).toFloat().also { was[1] = top.toLong() } }
+    val named by loaded(m, "name") { repo.dao.categoriesOnce(p.id, Kind.LIVE).find { it.remoteId == category } }
+    Crumbs(stringResource(R.string.live), stringResource(R.string.guide), named?.label(), at = row + 1, of = list.size)
     Column(
         Modifier.fillMaxSize().focusRequester(focus).onKeyEvent { e ->
             if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
@@ -82,9 +90,9 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                 else -> return@onKeyEvent false
             }
             true
-        }.focusable().padding(start = Side, end = Side, top = 30.dp),
+        }.focusable().padding(start = Side, end = Side, top = 56.dp),
     ) {
-        Column(Modifier.height(112.dp)) {
+        Column(Modifier.height(100.dp)) {
             Text(selected?.title ?: channel.title, style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(meta(channel.title, selected?.let { clock(it.start) + " – " + clock(it.stop) }), style = Type.label, color = Ink.soft)
             Spacer(Modifier.height(6.dp))
@@ -97,9 +105,9 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                 Row(Modifier.height(26.dp).padding(start = names)) { for (i in 0 until 6) Text(clock(left + i * HALF), Modifier.width(perHalf), style = Type.small, color = Ink.soft) }
                 visible.forEachIndexed { n, c ->
                     val here = top + n == row
-                    Row(Modifier.fillMaxWidth().height(46.dp).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(c.title, Modifier.width(names).padding(end = 10.dp), style = Type.label, color = if (here) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp))) {
+                    Row(Modifier.fillMaxWidth().height(46.dp).graphicsLayer { translationY = rise.value * 46.dp.toPx() }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Words(c.title, Modifier.width(names).padding(end = 10.dp), style = Type.label, color = if (here) Ink.text else Ink.soft)
+                        Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp)).graphicsLayer { translationX = side.value * perHalf.toPx() }) {
                             val inView = guides[c.key].orEmpty().filter { it.stop > left && it.start < left + SPAN }
                             if (c.key !in guides) Placeholders(660.dp, 42.dp, 1)
                             else if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
@@ -117,9 +125,17 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
 }
 
 @Composable
+private fun slip(on: Any, by: () -> Float): Animatable<Float, *> {
+    val before = remember { arrayOfNulls<Animatable<Float, *>>(1) }
+    val at = remember(on) { Animatable(by() + ((before[0]?.value as Float?) ?: 0f)).also { before[0] = it } }
+    LaunchedEffect(on) { at.animateTo(0f, Follow) }
+    return at
+}
+
+@Composable
 private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(6.dp)
-    Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).background(if (selected) Color.White else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
-        Text(text, style = Type.small, color = if (selected) Color.Black else if (current) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).wash(if (selected) Color.White else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
+        Words(text, style = Type.small, color = if (selected) Color.Black else if (current) Ink.text else Ink.soft)
     }
 }

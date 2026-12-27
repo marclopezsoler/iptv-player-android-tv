@@ -2,6 +2,15 @@
 
 package app.finestra.tv.ui
 
+import androidx.compose.animation.core.animate
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.graphics.graphicsLayer
+import coil3.size.Scale
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -103,19 +112,30 @@ fun Modifier.stay(up: FocusRequester? = null, down: FocusRequester? = null) = fo
 
 private val Still = object : BringIntoViewSpec { override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float) = 0f }
 
-/** A glass shelf of cards. The row moves itself, because cards change width as they gain focus. */
+/** A glass shelf of cards; the glass stays while what is on it changes. Null means still loading. */
 @Composable
 fun <T> Dock(
-    memory: ScreenMemory, id: String, items: List<T>, key: (T) -> String, modifier: Modifier = Modifier, height: Dp = DockHeight, start: Int = 0,
+    memory: ScreenMemory, id: String, items: List<T>?, key: (T) -> String, modifier: Modifier = Modifier, height: Dp = DockHeight, start: Int = 0,
     enter: FocusRequester = remember { FocusRequester() }, above: FocusRequester? = null, card: @Composable (item: T, key: String, onFocus: () -> Unit) -> Unit,
-) {
-    val state: LazyListState = memory.list("dock/$id")
-    var at by remember(id) { mutableIntStateOf(memory.values["dock/$id"] as Int? ?: start.also { if (it > 0) state.requestScrollToItem(maxOf(0, it - 1)) }) }
-    LaunchedEffect(id, at) { if (memory.values["dock/$id"] != at) { memory.values["dock/$id"] = at; state.animateScrollToItem(maxOf(0, at - 1)) } }
-    Box(modifier.padding(horizontal = Side).fillMaxWidth().height(height).glass(), Alignment.CenterStart) {
+) = Box(modifier.padding(horizontal = Side).fillMaxWidth().height(height).glass()) {
+    if (items == null) Loader()
+    else key(id) { Appear(Unit, dx = 14.dp, modifier = Modifier.fillMaxSize()) {
+        val state: LazyListState = memory.list("dock/$id")
+        var at by remember { mutableIntStateOf(memory.values["dock/$id"] as Int? ?: start.also { if (it > 0) state.requestScrollToItem(maxOf(0, it - 1)) }) }
+        val speed = remember { floatArrayOf(0f) }
+        LaunchedEffect(at) {
+            if (memory.values["dock/$id"] == at) return@LaunchedEffect
+            memory.values["dock/$id"] = at
+            val goal = maxOf(0, at - 1)
+            fun place() = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == goal }?.offset
+            val from = place()
+            if (from == null) { state.animateScrollToItem(goal); return@LaunchedEffect }
+            // The cards change width on the way, so each step is measured from where the card really is.
+            state.scroll { animate(from.toFloat(), 0f, speed[0], Follow) { v, s -> speed[0] = s; place()?.let { scrollBy(it - v) } } }
+        }
         CompositionLocalProvider(LocalBringIntoViewSpec provides Still) {
             LazyRow(
-                Modifier.stay(up = above).focusRestorer(enter).focusGroup(), state, contentPadding = PaddingValues(horizontal = 15.dp),
+                Modifier.fillMaxSize().stay(up = above).focusRestorer(enter).focusGroup(), state, contentPadding = PaddingValues(horizontal = 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(11.dp), verticalAlignment = Alignment.CenterVertically,
             ) {
                 itemsIndexed(items, key = { _, it -> key(it) }) { n, it ->
@@ -123,25 +143,58 @@ fun <T> Dock(
                 }
             }
         }
-    }
+    } }
 }
 
-/** Opens up while it has focus. [tall] cards rest as posters. */
+/** Opens up while it has focus. [tall] cards rest as posters and turn into the wide picture on the way. */
 @Composable
 fun DockCard(
     memory: ScreenMemory, key: String, image: Any?, wide: String?, title: String, onClick: () -> Unit, onFocus: () -> Unit,
     progress: Float? = null, tall: Boolean = false, onLongClick: (() -> Unit)? = null, initial: Boolean = false, content: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     var open by remember { mutableStateOf(false) }
-    val w by animateDpAsState(if (open) 168.dp else if (tall) 58.dp else 104.dp, tween(170, easing = Settle), label = "w")
-    val h by animateDpAsState(if (open) 95.dp else if (tall) 87.dp else 82.dp, tween(170, easing = Settle), label = "h")
+    val f = animateFloatAsState(if (open) 1f else 0f, Follow, label = "open")
+    val moving by remember { derivedStateOf { f.value > 0f } }
     Focusable(memory, key, onClick, Modifier.onFocusChanged { open = it.hasFocus }, onLongClick, onFocus, initial, scale = 1f, shape = RoundedCornerShape(15.dp), ringWidth = 2.5.dp, lift = false) {
-        Box(Modifier.size(w, h)) {
+        Box(
+            // Read while measuring: the card grows without being built again for each step.
+            Modifier.layout { inside, _ ->
+                val w = lerp(if (tall) 58.dp else 104.dp, 168.dp, f.value).roundToPx(); val h = lerp(if (tall) 87.dp else 82.dp, 95.dp, f.value).roundToPx()
+                inside.measure(Constraints.fixed(w, h)).let { layout(w, h) { it.place(0, 0) } }
+            },
+        ) {
             if (content != null) content()
-            else Picture(if (open || !tall) wide ?: image else image, title, Modifier.fillMaxSize(), high = wide == null)
+            else {
+                Picture(full(if (tall) image else wide ?: image), title, Modifier.fillMaxSize(), high = wide == null)
+                if (tall && wide != null && (open || moving)) AsyncImage(full(wide), null, Modifier.fillMaxSize().graphicsLayer { alpha = f.value.coerceIn(0f, 1f) }, contentScale = ContentScale.Crop)
+            }
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(9.dp), 3.dp)
         }
     }
+}
+
+/** Loaded once at the size of an open card, whatever size it has at that moment. */
+@Composable
+private fun full(url: Any?): Any? {
+    if (url == null || url == "") return null
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    return remember(url) { with(density) { ImageRequest.Builder(context).data(url).size(168.dp.roundToPx(), 95.dp.roundToPx()).scale(Scale.FILL).crossfade(220).build() } }
+}
+
+/** Where you are, and how far along the row. */
+@Composable
+fun Crumbs(vararg parts: String?, modifier: Modifier = Modifier, at: Int = 0, of: Int = 0, more: Boolean = false) = Row(
+    modifier.padding(start = Side + 8.dp, top = 25.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+) {
+    val path = parts.filterNot { it.isNullOrBlank() }.map { it!! }
+    val on = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "‹" else "›"
+    path.forEachIndexed { n, p ->
+        if (n > 0) Text(on, style = Type.label, color = Color(0x80FFFFFF))
+        Swap(p) { Words(it, Modifier.widthIn(max = 300.dp), Type.label, if (n == path.lastIndex) Ink.text else Color(0xA6FFFFFF)) }
+    }
+    // Kept left to right in every language: place, then total.
+    if (at > 0 && of > 1) Text("\u2066$at / $of${if (more) "+" else ""}\u2069", Modifier.padding(start = 3.dp).clip(CircleShape).background(Color(0x26FFFFFF)).padding(horizontal = 9.dp, vertical = 2.dp), style = Type.small)
 }
 
 /** Words above the dock that choose what it holds. */
@@ -166,10 +219,7 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
     var focused by remember { mutableStateOf(false) }
     if (focused) LaunchedEffect(Unit) { delay(160); onSelect() }
     Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = CircleShape, ring = false) { f ->
-        Text(
-            text, Modifier.background(glide(if (f) Color.White else Color(0x00FFFFFF))).padding(horizontal = 13.dp, vertical = 6.dp),
-            style = Type.label, color = glide(if (f) Color.Black else if (selected) Ink.text else Color(0xC7FFFFFF)), maxLines = 1,
-        )
+        Words(text, Modifier.wash(if (f) Color.White else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = 6.dp), Type.label, if (f) Color.Black else if (selected) Ink.text else Color(0xC7FFFFFF))
     }
 }
 
@@ -177,7 +227,7 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
 @Composable
 fun RoundButton(m: ScreenMemory, key: String, icon: ImageVector, label: String, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1.05f, shape = CircleShape, ring = false) { f ->
-        Box(Modifier.size(38.dp).glass().background(glide(if (f) Color.White else Color(0x00FFFFFF))), Alignment.Center) { Icon(icon, label, Modifier.size(19.dp), tint = glide(if (f) Color.Black else Ink.text)) }
+        Box(Modifier.size(38.dp).glass().wash(if (f) Color.White else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Color.Black else Ink.text) }
     }
 
 @Composable

@@ -1,5 +1,10 @@
 package app.finestra.tv.ui
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.unit.IntSize
 import android.graphics.*
 import android.os.Build
 import android.os.Handler
@@ -45,6 +50,7 @@ class Behind {
     internal var before: Shader? = null
     internal var now by mutableStateOf<Shader?>(null)
     internal val fade = Animatable(1f)
+    internal var latest: ImageBitmap? = null
 
     /** [picture] must be [WIDTH] by [HEIGHT]. */
     internal suspend fun show(picture: Bitmap, millis: Int) {
@@ -52,6 +58,7 @@ class Behind {
         val s = BitmapShader(soft, Shader.TileMode.MIRROR, Shader.TileMode.MIRROR)
         if (Build.VERSION.SDK_INT >= 33) s.filterMode = BitmapShader.FILTER_MODE_LINEAR
         before = now ?: s
+        latest = soft.asImageBitmap()
         fade.snapTo(0f)
         now = s
         fade.animateTo(1f, tween(millis, easing = LinearEasing))
@@ -72,11 +79,23 @@ val LocalBehind = staticCompositionLocalOf { Behind() }
 @Composable
 fun Behind.Art(data: Any?) {
     val context = LocalContext.current
-    if (Build.VERSION.SDK_INT >= 33) LaunchedEffect(this, data) {
+    LaunchedEffect(this, data) {
         if (data == null || data == "") return@LaunchedEffect
         val r = ImageRequest.Builder(context).data(data).size(WIDTH * 2, HEIGHT * 2).allowHardware(false).build()
         val b = (SingletonImageLoader.get(context).execute(r) as? SuccessResult)?.image?.toBitmap() ?: return@LaunchedEffect
         show(withContext(Dispatchers.Default) { fill(b) }, 300)
+    }
+}
+
+/** The last artwork, blurred, for the moment between two screens, so that none of them starts from black. */
+@Composable
+fun Veil(on: Any?) {
+    val behind = LocalBehind.current
+    val last = remember(on) { behind.latest } ?: return
+    val left = remember(on) { Animatable(1f) }
+    LaunchedEffect(on) { left.animateTo(0f, tween(420)) }
+    Canvas(Modifier.fillMaxSize()) {
+        if (left.value > 0) { drawImage(last, dstSize = IntSize(size.width.toInt(), size.height.toInt()), alpha = left.value); drawRect(androidx.compose.ui.graphics.Color.Black, alpha = .45f * left.value) }
     }
 }
 

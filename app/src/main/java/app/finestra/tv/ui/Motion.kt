@@ -1,5 +1,19 @@
 package app.finestra.tv.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.animation.animateColorAsState
@@ -35,8 +49,34 @@ fun Appear(on: Any?, dx: Dp = 0.dp, dy: Dp = 0.dp, millis: Int = 280, modifier: 
 @Composable
 fun LeftToRight(content: @Composable () -> Unit) = CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
 
+/** One movement for all that answers the remote: size, place, ring and colour arrive together, and a new press carries the speed on. */
+val Follow: SpringSpec<Float> = spring(1f, 420f)
+
+/** The states below are read while drawing, so a change of colour never lays anything out again. */
 @Composable
-fun glide(color: Color): Color = animateColorAsState(color, tween(140), label = "color").value
+fun glideState(color: Color): State<Color> = animateColorAsState(color, spring(1f, 420f), label = "color")
+
+@Composable
+fun Modifier.wash(color: Color): Modifier { val c = glideState(color); return drawBehind { drawRect(c.value) } }
+
+@Composable
+fun Words(text: String, modifier: Modifier = Modifier, style: TextStyle, color: Color, maxLines: Int = 1) {
+    val c = glideState(color)
+    BasicText(text, modifier, style = style, overflow = TextOverflow.Ellipsis, maxLines = maxLines, color = { c.value })
+}
+
+@Composable
+fun Sign(icon: ImageVector, label: String?, size: Dp, color: Color) {
+    val c = glideState(color)
+    val painter = rememberVectorPainter(icon)
+    Box(Modifier.size(size).semantics { if (label != null) contentDescription = label }.drawBehind { with(painter) { draw(this@drawBehind.size, colorFilter = ColorFilter.tint(c.value)) } })
+}
+
+/** Old and new cross over while the space between them grows or shrinks. */
+@Composable
+fun <T> Swap(to: T, modifier: Modifier = Modifier, align: Alignment = Alignment.CenterStart, content: @Composable (T) -> Unit) = AnimatedContent(
+    to, modifier, { fadeIn(tween(220)) togetherWith fadeOut(tween(140)) using SizeTransform(clip = false) { _, _ -> spring(1f, 420f) } }, align, "swap",
+) { content(it) }
 
 @Composable
 fun Spinner(modifier: Modifier = Modifier, size: Dp = 40.dp) =
