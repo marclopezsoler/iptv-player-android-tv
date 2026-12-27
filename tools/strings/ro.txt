@@ -1,0 +1,122 @@
+home|Acasă
+films|Filme
+series|Seriale
+live|Live
+search|Caută
+settings|Setări
+continue_watching|Continuă vizionarea
+favourites|Favorite
+favourite_channels|Canale favorite
+recent_films|Filme adăugate recent
+recent_series|Seriale adăugate recent
+play|Redă
+resume|Reia
+start_over|De la început
+details|Detalii
+add_favourite|Adaugă la favorite
+remove_favourite|Elimină de la favorite
+see_all|Vezi tot
+edit_categories|Editează categoriile
+edit_hint|OK afișează sau ascunde. Stânga și dreapta mută în sus sau în jos.
+hidden|Ascunsă
+other|Altele
+sort_added|Adăugate recent
+sort_title|Titlu
+sort_year|An
+sort_rating|Notă
+season|Sezonul %d
+episode|Episodul %d
+season_episode|S%1$d E%2$d
+cast|Distribuție
+director|Regie
+search_hint|Filme, seriale și canale
+no_results|Niciun rezultat
+channels|Canale
+guide|Ghid TV
+next|Urmează
+no_guide|Nu există informații despre program
+catch_up|Emisiuni anterioare
+channel_hint|Ține apăsat OK pentru a adăuga sau a elimina un favorit
+welcome|Bun venit la Stream
+choose_login|Cum vrei să începi?
+xtream|Xtream Codes
+xtream_desc|Server, nume de utilizator și parolă
+m3u_link|Link M3U
+m3u_link_desc|Adresa unui playlist
+m3u_file|Fișier M3U
+m3u_file_desc|Un playlist salvat pe acest televizor
+m3u_file_help|Deschide fișierul .m3u dintr-un manager de fișiere, precum X-plore, și alege Stream. Lista este copiată în aplicație.
+free|Canale gratuite
+free_desc|TV și radio cu acces liber, fără cont
+free_pick|Alege o țară
+free_note|Linkurile provin de la %s și duc direct la transmisiunile posturilor. Este posibil ca unele să nu funcționeze sau să meargă doar în țara lor.
+profile_name|Numele profilului
+server|Adresa serverului
+username|Nume de utilizator
+password|Parolă
+playlist_link|Linkul playlistului
+guide_link|Linkul ghidului TV (opțional)
+connect|Conectează-te
+connecting|Se conectează…
+save|Salvează
+use_xtream|Acest link aparține unui cont Xtream. Dacă te conectezi așa, ai și descrieri, imagini și emisiuni anterioare.
+use_xtream_yes|Folosește Xtream
+use_xtream_no|Păstrează ca playlist
+loading_catalogue|Se încarcă catalogul. Prima dată poate dura câteva minute.
+empty_section|Nu e nimic aici încă
+retry|Încearcă din nou
+back|Înapoi
+cancel|Anulează
+delete|Șterge
+delete_profile|Ștergi „%s”? Se vor șterge și favoritele și istoricul.
+profiles|Profiluri
+add_profile|Adaugă un profil
+in_use|În uz
+edit|Editează
+switch_to|Folosește acest profil
+not_encrypted|Necriptat
+account|Cont
+expires|Expiră pe %s
+no_expiry|Fără dată de expirare
+connections|Conexiuni permise: %d
+catalogue|Catalog
+refresh_now|Actualizează acum
+refreshing|Se actualizează…
+updated|Actualizat: %s
+never|Niciodată actualizat
+playback|Redare
+audio_language|Audio preferat
+subtitle_language|Subtitrări preferate
+subtitle_size|Dimensiunea subtitrărilor
+small|Mică
+medium|Medie
+large|Mare
+original|Original
+off|Dezactivat
+on|Activat
+match_rate|Adaptează rata de reîmprospătare
+match_rate_desc|Mișcare mai fluidă. Ecranul se poate înnegri pentru o clipă.
+always_decode|Decodează mereu sunetul
+always_decode_desc|Activează dacă unele filme nu au sunet.
+home_shelf|Afișează pe ecranul de pornire al televizorului
+home_shelf_desc|Filme și seriale neterminate și canale recente. Aplicația ecranului de pornire le poate citi titlurile. Niciodată conținut pentru adulți.
+clear_history|Șterge istoricul vizionărilor
+clear_history_ask|Ștergi tot din „Continuă vizionarea” și toate marcajele de vizionare?
+clear|Șterge
+about|Despre
+about_text|Stream %s. Fără reclame și fără urmărire. Se conectează doar la sursele adăugate de tine și la adresele indicate de ele.
+audio|Audio
+subtitles|Subtitrări
+audio_and_subtitles|Audio și subtitrări
+track|Pista %d
+next_episode|Episodul următor
+next_in|Episodul următor în %d
+audio_unsupported|Acest format audio nu poate fi redat
+err_unreachable|Furnizorul nu poate fi contactat. Verifică adresa și conexiunea.
+err_rejected|Furnizorul nu a acceptat numele de utilizator sau parola.
+err_expired|Acest cont a expirat.
+err_too_many|Acest cont este deja folosit pe alt dispozitiv.
+err_unavailable|Momentan nu este disponibil.
+err_unsupported|Acest format video nu poate fi redat.
+err_bad_data|Furnizorul a trimis un răspuns neașteptat.
+err_empty|Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.

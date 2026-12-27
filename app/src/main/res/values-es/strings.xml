@@ -34,14 +34,12 @@
     <string name="no_results">No se ha encontrado nada</string>
     <string name="channels">Canales</string>
     <string name="guide">Guía</string>
-    <string name="now">Ahora</string>
     <string name="next">Después</string>
     <string name="no_guide">Sin información de guía</string>
     <string name="catch_up">Programas anteriores</string>
-    <string name="watch">Ver</string>
     <string name="channel_hint">Mantén pulsado OK para añadir o quitar un favorito</string>
     <string name="welcome">Bienvenido a Stream</string>
-    <string name="choose_login">¿Cómo te conectas a tu proveedor?</string>
+    <string name="choose_login">¿Cómo quieres empezar?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Servidor, usuario y contraseña</string>
     <string name="m3u_link">Enlace M3U</string>
@@ -49,6 +47,10 @@
     <string name="m3u_file">Archivo M3U</string>
     <string name="m3u_file_desc">Una lista guardada en este televisor</string>
     <string name="m3u_file_help">Abre el archivo .m3u desde un gestor de archivos, como X-plore, y elige Stream. La lista se copia dentro de la app.</string>
+    <string name="free">Canales gratuitos</string>
+    <string name="free_desc">TV y radio en abierto, sin cuenta</string>
+    <string name="free_pick">Elige un país</string>
+    <string name="free_note">Los enlaces provienen de %s y llevan a las emisiones de los propios canales. Puede que algunos no funcionen, o solo dentro de su país.</string>
     <string name="profile_name">Nombre del perfil</string>
     <string name="server">Dirección del servidor</string>
     <string name="username">Usuario</string>
@@ -103,7 +105,7 @@
     <string name="clear_history_ask">¿Borrar todo lo que hay en «Seguir viendo» y todas las marcas de visto?</string>
     <string name="clear">Borrar</string>
     <string name="about">Acerca de</string>
-    <string name="about_text">Stream %s. Sin anuncios ni seguimiento. Solo se conecta a tu proveedor y a las direcciones que este facilita.</string>
+    <string name="about_text">Stream %s. Sin anuncios ni seguimiento. Solo se conecta a las fuentes que añades y a las direcciones que estas indican.</string>
     <string name="audio">Audio</string>
     <string name="subtitles">Subtítulos</string>
     <string name="audio_and_subtitles">Audio y subtítulos</string>

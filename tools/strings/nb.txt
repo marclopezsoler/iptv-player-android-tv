@@ -1,0 +1,122 @@
+home|Hjem
+films|Filmer
+series|Serier
+live|Direkte
+search|Søk
+settings|Innstillinger
+continue_watching|Fortsett å se
+favourites|Favoritter
+favourite_channels|Favorittkanaler
+recent_films|Nylig tillagte filmer
+recent_series|Nylig tillagte serier
+play|Spill av
+resume|Fortsett
+start_over|Fra begynnelsen
+details|Detaljer
+add_favourite|Legg til i favoritter
+remove_favourite|Fjern fra favoritter
+see_all|Se alle
+edit_categories|Rediger kategorier
+edit_hint|OK viser eller skjuler. Venstre og høyre flytter opp eller ned.
+hidden|Skjult
+other|Annet
+sort_added|Nylig lagt til
+sort_title|Tittel
+sort_year|År
+sort_rating|Vurdering
+season|Sesong %d
+episode|Episode %d
+season_episode|S%1$d E%2$d
+cast|Skuespillere
+director|Regi
+search_hint|Filmer, serier og kanaler
+no_results|Ingen treff
+channels|Kanaler
+guide|TV-guide
+next|Neste
+no_guide|Ingen programinformasjon
+catch_up|Tidligere programmer
+channel_hint|Hold inne OK for å legge til eller fjerne en favoritt
+welcome|Velkommen til Stream
+choose_login|Hvordan vil du begynne?
+xtream|Xtream Codes
+xtream_desc|Server, brukernavn og passord
+m3u_link|M3U-lenke
+m3u_link_desc|Adressen til en spilleliste
+m3u_file|M3U-fil
+m3u_file_desc|En spilleliste lagret på denne TV-en
+m3u_file_help|Åpne .m3u-filen i en filbehandler, for eksempel X-plore, og velg Stream. Listen kopieres til appen.
+free|Gratis kanaler
+free_desc|Åpen TV og radio, uten konto
+free_pick|Velg et land
+free_note|Lenkene kommer fra %s og fører til kanalenes egne strømmer. Noen virker kanskje ikke, eller bare i sitt eget land.
+profile_name|Profilnavn
+server|Serveradresse
+username|Brukernavn
+password|Passord
+playlist_link|Lenke til spilleliste
+guide_link|Lenke til TV-guide (valgfritt)
+connect|Koble til
+connecting|Kobler til…
+save|Lagre
+use_xtream|Lenken hører til en Xtream-konto. Hvis du logger på slik, får du også beskrivelser, bilder og tidligere programmer.
+use_xtream_yes|Bruk Xtream
+use_xtream_no|Behold som spilleliste
+loading_catalogue|Laster inn katalogen din. Første gang kan det ta noen minutter.
+empty_section|Det er ingenting her ennå
+retry|Prøv igjen
+back|Tilbake
+cancel|Avbryt
+delete|Slett
+delete_profile|Vil du slette «%s»? Favoritter og historikk slettes også.
+profiles|Profiler
+add_profile|Legg til profil
+in_use|I bruk
+edit|Rediger
+switch_to|Bruk denne profilen
+not_encrypted|Ikke kryptert
+account|Konto
+expires|Utløper %s
+no_expiry|Ingen utløpsdato
+connections|Tillatte tilkoblinger: %d
+catalogue|Katalog
+refresh_now|Oppdater nå
+refreshing|Oppdaterer…
+updated|Oppdatert: %s
+never|Aldri oppdatert
+playback|Avspilling
+audio_language|Foretrukket lyd
+subtitle_language|Foretrukket undertekst
+subtitle_size|Størrelse på undertekst
+small|Liten
+medium|Middels
+large|Stor
+original|Original
+off|Av
+on|På
+match_rate|Tilpass TV-ens oppdateringsfrekvens
+match_rate_desc|Jevnere bevegelser. Skjermen kan bli svart et øyeblikk.
+always_decode|Dekod alltid lyd
+always_decode_desc|Slå på hvis noen filmer mangler lyd.
+home_shelf|Vis på TV-ens startskjerm
+home_shelf_desc|Filmer og serier du ikke har sett ferdig, og nylige kanaler. Startskjerm-appen kan lese titlene. Aldri vokseninnhold.
+clear_history|Slett seerhistorikk
+clear_history_ask|Vil du slette alt under «Fortsett å se» og alle markeringer for sett innhold?
+clear|Slett
+about|Om
+about_text|Stream %s. Ingen reklame og ingen sporing. Appen kobler seg bare til kildene du legger til, og adressene de oppgir.
+audio|Lyd
+subtitles|Undertekster
+audio_and_subtitles|Lyd og undertekster
+track|Spor %d
+next_episode|Neste episode
+next_in|Neste episode om %d
+audio_unsupported|Lydformatet kan ikke spilles av
+err_unreachable|Får ikke kontakt med leverandøren. Sjekk adressen og tilkoblingen din.
+err_rejected|Leverandøren godtok ikke brukernavnet eller passordet.
+err_expired|Kontoen er utløpt.
+err_too_many|Kontoen er allerede i bruk på en annen enhet.
+err_unavailable|Dette er ikke tilgjengelig akkurat nå.
+err_unsupported|Videoformatet kan ikke spilles av.
+err_bad_data|Leverandøren sendte et uventet svar.
+err_empty|Leverandøren sendte en tom liste, så den forrige ble beholdt.

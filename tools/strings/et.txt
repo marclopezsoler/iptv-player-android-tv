@@ -1,0 +1,122 @@
+home|Avaleht
+films|Filmid
+series|Sarjad
+live|Otse
+search|Otsing
+settings|Seaded
+continue_watching|Jätka vaatamist
+favourites|Lemmikud
+favourite_channels|Lemmikkanalid
+recent_films|Hiljuti lisatud filmid
+recent_series|Hiljuti lisatud sarjad
+play|Esita
+resume|Jätka
+start_over|Algusest
+details|Üksikasjad
+add_favourite|Lisa lemmikutesse
+remove_favourite|Eemalda lemmikutest
+see_all|Näita kõiki
+edit_categories|Muuda kategooriaid
+edit_hint|OK kuvab või peidab. Vasak ja parem nool liigutavad üles või alla.
+hidden|Peidetud
+other|Muu
+sort_added|Hiljuti lisatud
+sort_title|Pealkiri
+sort_year|Aasta
+sort_rating|Hinnang
+season|%d. hooaeg
+episode|%d. osa
+season_episode|H%1$d O%2$d
+cast|Osades
+director|Režissöör
+search_hint|Filmid, sarjad ja kanalid
+no_results|Midagi ei leitud
+channels|Kanalid
+guide|Telekava
+next|Järgmisena
+no_guide|Telekava info puudub
+catch_up|Varasemad saated
+channel_hint|Lemmiku lisamiseks või eemaldamiseks hoia all OK-nuppu
+welcome|Tere tulemast Streami
+choose_login|Kuidas soovid alustada?
+xtream|Xtream Codes
+xtream_desc|Server, kasutajanimi ja parool
+m3u_link|M3U link
+m3u_link_desc|Esitusloendi aadress
+m3u_file|M3U fail
+m3u_file_desc|Sellesse telerisse salvestatud esitusloend
+m3u_file_help|Ava .m3u fail failihalduris, näiteks X-plore, ja vali Stream. Loend kopeeritakse rakendusse.
+free|Tasuta kanalid
+free_desc|Vabalt vaadatav TV ja raadio, ilma kontota
+free_pick|Vali riik
+free_note|Linkide allikas on %s ja need viivad ringhäälingute endi voogudeni. Mõni ei pruugi töötada või töötab ainult oma riigis.
+profile_name|Profiili nimi
+server|Serveri aadress
+username|Kasutajanimi
+password|Parool
+playlist_link|Esitusloendi link
+guide_link|Telekava link (valikuline)
+connect|Ühenda
+connecting|Ühendamine…
+save|Salvesta
+use_xtream|See link kuulub Xtreami kontole. Nii sisse logides saad ka kirjeldused, pildid ja varasemad saated.
+use_xtream_yes|Kasuta Xtreami
+use_xtream_no|Jäta esitusloendiks
+loading_catalogue|Kataloogi laadimine. Esimesel korral võib see võtta mõne minuti.
+empty_section|Siin pole veel midagi
+retry|Proovi uuesti
+back|Tagasi
+cancel|Tühista
+delete|Kustuta
+delete_profile|Kas kustutada „%s“? Kustutatakse ka selle lemmikud ja ajalugu.
+profiles|Profiilid
+add_profile|Lisa profiil
+in_use|Kasutusel
+edit|Muuda
+switch_to|Kasuta seda profiili
+not_encrypted|Krüpteerimata
+account|Konto
+expires|Aegub: %s
+no_expiry|Aegumiskuupäeva pole
+connections|Lubatud ühendusi: %d
+catalogue|Kataloog
+refresh_now|Värskenda kohe
+refreshing|Värskendamine…
+updated|Värskendatud: %s
+never|Pole veel värskendatud
+playback|Taasesitus
+audio_language|Eelistatud heli
+subtitle_language|Eelistatud subtiitrid
+subtitle_size|Subtiitrite suurus
+small|Väike
+medium|Keskmine
+large|Suur
+original|Originaal
+off|Väljas
+on|Sees
+match_rate|Kohanda teleri värskendussagedust
+match_rate_desc|Sujuvam liikumine. Ekraan võib hetkeks mustaks minna.
+always_decode|Dekodeeri heli alati
+always_decode_desc|Lülita sisse, kui mõnel filmil pole heli.
+home_shelf|Kuva teleri avakuval
+home_shelf_desc|Pooleli filmid ja sarjad ning hiljutised kanalid. Avakuva rakendus näeb nende pealkirju. Täiskasvanutele mõeldud sisu ei kuvata kunagi.
+clear_history|Kustuta vaatamisajalugu
+clear_history_ask|Kas kustutada kõik jaotisest „Jätka vaatamist“ ja kõik vaatamismärked?
+clear|Kustuta
+about|Teave
+about_text|Stream %s. Ei reklaame ega jälgimist. Rakendus loob ühenduse ainult sinu lisatud allikatega ja neis loetletud aadressidega.
+audio|Heli
+subtitles|Subtiitrid
+audio_and_subtitles|Heli ja subtiitrid
+track|%d. rada
+next_episode|Järgmine osa
+next_in|Järgmine osa: %d
+audio_unsupported|Seda helivormingut ei saa esitada
+err_unreachable|Teenusepakkujaga ei saa ühendust. Kontrolli aadressi ja internetiühendust.
+err_rejected|Teenusepakkuja ei aktsepteerinud kasutajanime või parooli.
+err_expired|See konto on aegunud.
+err_too_many|See konto on juba teises seadmes kasutusel.
+err_unavailable|See pole praegu saadaval.
+err_unsupported|Seda videovormingut ei saa esitada.
+err_bad_data|Teenusepakkuja saatis ootamatu vastuse.
+err_empty|Teenusepakkuja saatis tühja loendi, seega jäeti alles eelmine.

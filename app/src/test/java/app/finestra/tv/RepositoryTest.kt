@@ -232,4 +232,46 @@ class RepositoryTest {
         repo.delete(p)
         for (t in listOf("Profile", "Item", "Category", "Favourite")) db.query("SELECT COUNT(*) FROM $t", null).use { it.moveToFirst(); assertEquals(t, 0, it.getInt(0)) }
     }
+
+    // ---- Free channels
+
+    private fun freeRepo() = server.url("/").toString().trimEnd('/').let {
+        Repository(db.dao(), OkHttpClient(), PlainSecrets(), Files.createTempDirectory("f").toFile(), FreeSource(it, it, it)) { now }
+    }
+    private val stations = """[{"name":" Radio Uno ","url_resolved":"http://r/1.mp3","favicon":"","hls":0,"votes":3},{"name":"radio uno","url_resolved":"http://r/2.mp3","favicon":"http://i/x.png","hls":0},
+        {"name":"Web","url_resolved":"http://r/live","favicon":null,"hls":1},{"name":"Dos","url_resolved":"http://r/3.aac","favicon":"http://i/2.png","hls":0}]"""
+
+    @Test fun `a free country brings television and radio, without web pages or repeats`() = runBlocking {
+        answer("/playlist_france.m3u8", "#EXTM3U\n#EXTINF:-1 group-title=\"France\",Arte Ⓖ\nhttps://a/arte.m3u8\n#EXTINF:-1 group-title=\"France\",Info Ⓨ\nhttps://www.youtube.com/live")
+        answer("/json/stations/bycountrycodeexact/FR", stations)
+        val r = freeRepo()
+        val p = r.addFree("FR", "France")
+        r.refresh(p.id)
+        assertEquals(listOf("Arte"), db.dao().channels(p.id, "TV").map { it.title })
+        assertEquals(listOf("Radio Uno", "Dos"), db.dao().channels(p.id, "Radio").map { it.title })
+        assertEquals("http://r/1.mp3", r.playChannel(p, db.dao().channels(p.id, "Radio").first()).urls.first().first)
+    }
+
+    @Test fun `spain keeps its regions and skips unfinished addresses`() = runBlocking {
+        answer("/lists/tv.m3u8", "#EXTM3U a\n#EXTM3U url-tvg=\"x\"\n#EXTINF:-1 group-title=\"Generalistas\",La 1\nhttps://a/1.m3u8\n#EXTINF:-1 group-title=\"Generalistas\",La 1\nhttps://b/p?lat=[LMT]")
+        answer("/lists/radio.m3u8", "#EXTM3U\n#EXTINF:-1 group-title=\"Radio_Cataluña\",RAC1\nhttps://a/rac1.aac")
+        val r = freeRepo()
+        val p = r.addFree("ES", "España")
+        r.refresh(p.id)
+        assertEquals(listOf("Generalistas", "Radio · Cataluña"), db.dao().categories(p.id, Kind.LIVE).first().map { it.name })
+        assertEquals("https://a/1.m3u8", db.dao().channels(p.id, "Generalistas").single().url)
+    }
+
+    @Test fun `one free list failing leaves the other, and never removes channels already there`() = runBlocking {
+        answers["/playlist_france.m3u8"] = { MockResponse().setResponseCode(500) }
+        answer("/json/stations/bycountrycodeexact/FR", stations)
+        val r = freeRepo()
+        val p = r.addFree("FR", "France")
+        r.refresh(p.id)
+        assertEquals(2, db.dao().count(p.id, Kind.LIVE))
+        answers["/json/stations/bycountrycodeexact/FR"] = { MockResponse().setResponseCode(500) }
+        r.refresh(p.id, force = true)
+        assertEquals(2, db.dao().count(p.id, Kind.LIVE))
+        assertEquals(Problem.UNAVAILABLE, r.refresh.value.problems[Kind.LIVE])
+    }
 }

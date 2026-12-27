@@ -1,0 +1,122 @@
+home|Laman Utama
+films|Filem
+series|Siri
+live|Langsung
+search|Cari
+settings|Tetapan
+continue_watching|Teruskan menonton
+favourites|Kegemaran
+favourite_channels|Saluran kegemaran
+recent_films|Filem yang baru ditambah
+recent_series|Siri yang baru ditambah
+play|Main
+resume|Sambung semula
+start_over|Mula dari awal
+details|Butiran
+add_favourite|Tambah pada kegemaran
+remove_favourite|Alih keluar daripada kegemaran
+see_all|Lihat semua
+edit_categories|Edit kategori
+edit_hint|OK untuk tunjuk atau sembunyi. Kiri dan kanan untuk alih ke atas atau ke bawah.
+hidden|Disembunyikan
+other|Lain-lain
+sort_added|Baru ditambah
+sort_title|Tajuk
+sort_year|Tahun
+sort_rating|Penilaian
+season|Musim %d
+episode|Episod %d
+season_episode|M%1$d E%2$d
+cast|Pelakon
+director|Pengarah
+search_hint|Filem, siri dan saluran
+no_results|Tiada hasil ditemukan
+channels|Saluran
+guide|Panduan
+next|Seterusnya
+no_guide|Tiada maklumat panduan
+catch_up|Rancangan lepas
+channel_hint|Tekan lama OK untuk menambah atau mengalih keluar kegemaran
+welcome|Selamat datang ke Stream
+choose_login|Bagaimanakah anda mahu bermula?
+xtream|Xtream Codes
+xtream_desc|Pelayan, nama pengguna dan kata laluan
+m3u_link|Pautan M3U
+m3u_link_desc|Alamat senarai main
+m3u_file|Fail M3U
+m3u_file_desc|Senarai main yang disimpan pada TV ini
+m3u_file_help|Buka fail .m3u daripada pengurus fail, seperti X-plore, kemudian pilih Stream. Senarai akan disalin ke dalam apl ini.
+free|Saluran percuma
+free_desc|TV dan radio awam, tanpa akaun
+free_pick|Pilih negara
+free_note|Pautan diperoleh daripada %s dan menghala ke strim penyiar itu sendiri. Sesetengahnya mungkin tidak berfungsi, atau hanya boleh ditonton di negara asalnya.
+profile_name|Nama profil
+server|Alamat pelayan
+username|Nama pengguna
+password|Kata laluan
+playlist_link|Pautan senarai main
+guide_link|Pautan panduan (pilihan)
+connect|Sambung
+connecting|Menyambung…
+save|Simpan
+use_xtream|Pautan ini ialah akaun Xtream. Jika log masuk dengan cara itu, anda juga mendapat keterangan, gambar dan rancangan lepas.
+use_xtream_yes|Gunakan Xtream
+use_xtream_no|Kekalkan sebagai senarai main
+loading_catalogue|Memuatkan katalog anda. Kali pertama mungkin mengambil masa beberapa minit.
+empty_section|Belum ada apa-apa di sini
+retry|Cuba lagi
+back|Kembali
+cancel|Batal
+delete|Padam
+delete_profile|Padamkan “%s”? Kegemaran dan sejarah tontonannya turut dipadamkan.
+profiles|Profil
+add_profile|Tambah profil
+in_use|Sedang digunakan
+edit|Edit
+switch_to|Gunakan profil ini
+not_encrypted|Tidak disulitkan
+account|Akaun
+expires|Tamat tempoh pada %s
+no_expiry|Tiada tarikh tamat tempoh
+connections|Sambungan yang dibenarkan: %d
+catalogue|Katalog
+refresh_now|Muat semula sekarang
+refreshing|Memuat semula…
+updated|Dikemas kini %s
+never|Belum pernah dikemas kini
+playback|Main balik
+audio_language|Audio pilihan
+subtitle_language|Sari kata pilihan
+subtitle_size|Saiz sari kata
+small|Kecil
+medium|Sederhana
+large|Besar
+original|Asal
+off|Mati
+on|Hidup
+match_rate|Padankan kadar segar semula TV
+match_rate_desc|Pergerakan lebih lancar. Skrin mungkin menjadi gelap seketika.
+always_decode|Sentiasa nyahkod audio
+always_decode_desc|Hidupkan jika sesetengah filem tiada bunyi.
+home_shelf|Tunjukkan pada skrin utama TV
+home_shelf_desc|Filem dan siri yang belum habis ditonton, serta saluran yang baru ditonton. Apl skrin utama boleh membaca tajuknya. Kandungan dewasa tidak sekali-kali ditunjukkan.
+clear_history|Kosongkan sejarah tontonan
+clear_history_ask|Kosongkan semua dalam “Teruskan menonton” dan semua tanda sudah ditonton?
+clear|Kosongkan
+about|Perihal
+about_text|Stream %s. Tiada iklan dan tiada penjejakan. Apl ini hanya bersambung ke sumber yang anda tambah dan alamat yang disenaraikan di dalamnya.
+audio|Audio
+subtitles|Sari kata
+audio_and_subtitles|Audio dan sari kata
+track|Runut %d
+next_episode|Episod seterusnya
+next_in|Episod seterusnya dalam %d saat
+audio_unsupported|Format audio ini tidak dapat dimainkan
+err_unreachable|Tidak dapat menghubungi pembekal. Semak alamat dan sambungan anda.
+err_rejected|Pembekal tidak menerima nama pengguna atau kata laluan ini.
+err_expired|Akaun ini telah tamat tempoh.
+err_too_many|Akaun ini sedang digunakan pada peranti lain.
+err_unavailable|Tidak tersedia buat masa ini.
+err_unsupported|Format video ini tidak dapat dimainkan.
+err_bad_data|Pembekal menghantar respons yang tidak dijangka.
+err_empty|Pembekal menghantar senarai kosong, jadi senarai sebelumnya dikekalkan.

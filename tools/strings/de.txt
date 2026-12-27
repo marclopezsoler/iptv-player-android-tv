@@ -1,0 +1,122 @@
+home|Start
+films|Filme
+series|Serien
+live|Live
+search|Suchen
+settings|Einstellungen
+continue_watching|Weiterschauen
+favourites|Favoriten
+favourite_channels|Lieblingssender
+recent_films|Neu hinzugefügte Filme
+recent_series|Neu hinzugefügte Serien
+play|Abspielen
+resume|Fortsetzen
+start_over|Von vorn
+details|Details
+add_favourite|Zu Favoriten hinzufügen
+remove_favourite|Aus Favoriten entfernen
+see_all|Alle anzeigen
+edit_categories|Kategorien bearbeiten
+edit_hint|OK blendet ein oder aus. Links und rechts verschieben nach oben oder unten.
+hidden|Ausgeblendet
+other|Sonstige
+sort_added|Neu hinzugefügt
+sort_title|Titel
+sort_year|Jahr
+sort_rating|Bewertung
+season|Staffel %d
+episode|Folge %d
+season_episode|S%1$d F%2$d
+cast|Besetzung
+director|Regie
+search_hint|Filme, Serien und Sender
+no_results|Nichts gefunden
+channels|Sender
+guide|Programm
+next|Danach
+no_guide|Keine Programminformationen
+catch_up|Vergangene Sendungen
+channel_hint|OK gedrückt halten, um Favoriten hinzuzufügen oder zu entfernen
+welcome|Willkommen bei Stream
+choose_login|Wie möchtest du anfangen?
+xtream|Xtream Codes
+xtream_desc|Server, Benutzername und Passwort
+m3u_link|M3U-Link
+m3u_link_desc|Die Adresse einer Wiedergabeliste
+m3u_file|M3U-Datei
+m3u_file_desc|Eine auf diesem Fernseher gespeicherte Liste
+m3u_file_help|Öffne die .m3u-Datei in einem Dateimanager wie X-plore und wähle Stream. Die Liste wird in diese App kopiert.
+free|Kostenlose Sender
+free_desc|Freies TV und Radio, ohne Konto
+free_pick|Land auswählen
+free_note|Die Links stammen von %s und führen zu den Streams der Sender selbst. Manche funktionieren vielleicht nicht oder nur in ihrem Land.
+profile_name|Profilname
+server|Serveradresse
+username|Benutzername
+password|Passwort
+playlist_link|Link zur Wiedergabeliste
+guide_link|Link zum Programm (optional)
+connect|Verbinden
+connecting|Verbindung wird hergestellt…
+save|Speichern
+use_xtream|Dieser Link gehört zu einem Xtream-Konto. Wenn du dich so anmeldest, bekommst du auch Beschreibungen, Bilder und vergangene Sendungen.
+use_xtream_yes|Xtream verwenden
+use_xtream_no|Als Liste behalten
+loading_catalogue|Dein Katalog wird geladen. Beim ersten Mal kann das einige Minuten dauern.
+empty_section|Hier ist noch nichts
+retry|Erneut versuchen
+back|Zurück
+cancel|Abbrechen
+delete|Löschen
+delete_profile|„%s“ löschen? Favoriten und Verlauf werden ebenfalls gelöscht.
+profiles|Profile
+add_profile|Profil hinzufügen
+in_use|In Verwendung
+edit|Bearbeiten
+switch_to|Dieses Profil verwenden
+not_encrypted|Nicht verschlüsselt
+account|Konto
+expires|Läuft ab: %s
+no_expiry|Kein Ablaufdatum
+connections|Erlaubte Verbindungen: %d
+catalogue|Katalog
+refresh_now|Jetzt aktualisieren
+refreshing|Wird aktualisiert…
+updated|Aktualisiert: %s
+never|Nie aktualisiert
+playback|Wiedergabe
+audio_language|Bevorzugter Ton
+subtitle_language|Bevorzugte Untertitel
+subtitle_size|Größe der Untertitel
+small|Klein
+medium|Mittel
+large|Groß
+original|Original
+off|Aus
+on|Ein
+match_rate|Bildwiederholrate anpassen
+match_rate_desc|Flüssigere Bewegungen. Der Bildschirm kann kurz schwarz werden.
+always_decode|Ton immer decodieren
+always_decode_desc|Einschalten, wenn manche Filme keinen Ton haben.
+home_shelf|Auf dem Startbildschirm des Fernsehers anzeigen
+home_shelf_desc|Angefangene Filme und Serien sowie zuletzt gesehene Sender. Die Startbildschirm-App kann ihre Titel lesen. Niemals Inhalte für Erwachsene.
+clear_history|Verlauf löschen
+clear_history_ask|Alles unter „Weiterschauen“ und alle Gesehen-Markierungen löschen?
+clear|Löschen
+about|Info
+about_text|Stream %s. Keine Werbung, kein Tracking. Die App verbindet sich nur mit den Quellen, die du hinzufügst, und den dort genannten Adressen.
+audio|Ton
+subtitles|Untertitel
+audio_and_subtitles|Ton und Untertitel
+track|Spur %d
+next_episode|Nächste Folge
+next_in|Nächste Folge in %d
+audio_unsupported|Dieses Tonformat kann nicht abgespielt werden
+err_unreachable|Der Anbieter ist nicht erreichbar. Prüfe die Adresse und deine Verbindung.
+err_rejected|Der Anbieter hat Benutzername oder Passwort nicht akzeptiert.
+err_expired|Dieses Konto ist abgelaufen.
+err_too_many|Dieses Konto wird bereits auf einem anderen Gerät verwendet.
+err_unavailable|Das ist gerade nicht verfügbar.
+err_unsupported|Dieses Videoformat kann nicht abgespielt werden.
+err_bad_data|Der Anbieter hat eine unerwartete Antwort gesendet.
+err_empty|Der Anbieter hat eine leere Liste gesendet, daher wurde die vorherige behalten.

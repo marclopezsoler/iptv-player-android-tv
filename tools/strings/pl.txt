@@ -1,0 +1,122 @@
+home|Główna
+films|Filmy
+series|Seriale
+live|Na żywo
+search|Szukaj
+settings|Ustawienia
+continue_watching|Oglądaj dalej
+favourites|Ulubione
+favourite_channels|Ulubione kanały
+recent_films|Ostatnio dodane filmy
+recent_series|Ostatnio dodane seriale
+play|Odtwórz
+resume|Wznów
+start_over|Od początku
+details|Szczegóły
+add_favourite|Dodaj do ulubionych
+remove_favourite|Usuń z ulubionych
+see_all|Zobacz wszystko
+edit_categories|Edytuj kategorie
+edit_hint|OK pokazuje lub ukrywa. Lewo i prawo przesuwają w górę lub w dół.
+hidden|Ukryta
+other|Inne
+sort_added|Ostatnio dodane
+sort_title|Tytuł
+sort_year|Rok
+sort_rating|Ocena
+season|Sezon %d
+episode|Odcinek %d
+season_episode|S%1$d O%2$d
+cast|Obsada
+director|Reżyseria
+search_hint|Filmy, seriale i kanały
+no_results|Brak wyników
+channels|Kanały
+guide|Program TV
+next|Następnie
+no_guide|Brak informacji o programie
+catch_up|Wcześniejsze programy
+channel_hint|Przytrzymaj OK, aby dodać do ulubionych lub usunąć
+welcome|Witaj w Stream
+choose_login|Jak chcesz zacząć?
+xtream|Xtream Codes
+xtream_desc|Serwer, nazwa użytkownika i hasło
+m3u_link|Link M3U
+m3u_link_desc|Adres playlisty
+m3u_file|Plik M3U
+m3u_file_desc|Playlista zapisana na tym telewizorze
+m3u_file_help|Otwórz plik .m3u w menedżerze plików, np. X-plore, i wybierz Stream. Lista zostanie skopiowana do aplikacji.
+free|Darmowe kanały
+free_desc|TV i radio bez opłat i bez konta
+free_pick|Wybierz kraj
+free_note|Linki pochodzą z %s i prowadzą do transmisji samych nadawców. Niektóre mogą nie działać lub działać tylko w swoim kraju.
+profile_name|Nazwa profilu
+server|Adres serwera
+username|Nazwa użytkownika
+password|Hasło
+playlist_link|Link do playlisty
+guide_link|Link do programu TV (opcjonalnie)
+connect|Połącz
+connecting|Łączenie…
+save|Zapisz
+use_xtream|Ten link to konto Xtream. Jeśli zalogujesz się w ten sposób, zobaczysz też opisy, grafiki i wcześniejsze programy.
+use_xtream_yes|Użyj Xtream
+use_xtream_no|Zostaw jako playlistę
+loading_catalogue|Wczytywanie katalogu. Za pierwszym razem może to potrwać kilka minut.
+empty_section|Nic tu jeszcze nie ma
+retry|Spróbuj ponownie
+back|Wstecz
+cancel|Anuluj
+delete|Usuń
+delete_profile|Usunąć „%s”? Ulubione i historia tego profilu też zostaną usunięte.
+profiles|Profile
+add_profile|Dodaj profil
+in_use|W użyciu
+edit|Edytuj
+switch_to|Użyj tego profilu
+not_encrypted|Nieszyfrowane
+account|Konto
+expires|Wygasa: %s
+no_expiry|Bez daty ważności
+connections|Dozwolone połączenia: %d
+catalogue|Katalog
+refresh_now|Odśwież teraz
+refreshing|Odświeżanie…
+updated|Zaktualizowano: %s
+never|Nigdy nie aktualizowano
+playback|Odtwarzanie
+audio_language|Preferowany dźwięk
+subtitle_language|Preferowane napisy
+subtitle_size|Rozmiar napisów
+small|Mały
+medium|Średni
+large|Duży
+original|Oryginalny
+off|Wyłączone
+on|Włączone
+match_rate|Dopasuj częstotliwość odświeżania
+match_rate_desc|Płynniejszy ruch. Ekran może na chwilę zgasnąć.
+always_decode|Zawsze dekoduj dźwięk
+always_decode_desc|Włącz, jeśli niektóre filmy nie mają dźwięku.
+home_shelf|Pokazuj na ekranie głównym telewizora
+home_shelf_desc|Niedokończone filmy i seriale oraz ostatnio oglądane kanały. Aplikacja ekranu głównego może odczytać ich tytuły. Nigdy treści dla dorosłych.
+clear_history|Wyczyść historię oglądania
+clear_history_ask|Wyczyścić wszystko z sekcji „Oglądaj dalej” i wszystkie oznaczenia obejrzanych?
+clear|Wyczyść
+about|Informacje
+about_text|Stream %s. Bez reklam i śledzenia. Aplikacja łączy się tylko z dodanymi przez Ciebie źródłami i z podanymi w nich adresami.
+audio|Dźwięk
+subtitles|Napisy
+audio_and_subtitles|Dźwięk i napisy
+track|Ścieżka %d
+next_episode|Następny odcinek
+next_in|Następny odcinek za %d
+audio_unsupported|Nie można odtworzyć tego formatu dźwięku
+err_unreachable|Nie można połączyć się z dostawcą. Sprawdź adres i połączenie z internetem.
+err_rejected|Dostawca odrzucił nazwę użytkownika lub hasło.
+err_expired|To konto wygasło.
+err_too_many|To konto jest już używane na innym urządzeniu.
+err_unavailable|Ta treść jest teraz niedostępna.
+err_unsupported|Nie można odtworzyć tego formatu wideo.
+err_bad_data|Dostawca przesłał nieoczekiwaną odpowiedź.
+err_empty|Dostawca przesłał pustą listę, więc zachowano poprzednią.

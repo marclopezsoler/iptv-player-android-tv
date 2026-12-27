@@ -1,0 +1,122 @@
+home|Etusivu
+films|Elokuvat
+series|Sarjat
+live|Live
+search|Haku
+settings|Asetukset
+continue_watching|Jatka katselua
+favourites|Suosikit
+favourite_channels|Suosikkikanavat
+recent_films|Viimeksi lisätyt elokuvat
+recent_series|Viimeksi lisätyt sarjat
+play|Toista
+resume|Jatka
+start_over|Aloita alusta
+details|Tiedot
+add_favourite|Lisää suosikkeihin
+remove_favourite|Poista suosikeista
+see_all|Näytä kaikki
+edit_categories|Muokkaa luokkia
+edit_hint|OK näyttää tai piilottaa. Vasen ja oikea siirtävät ylös tai alas.
+hidden|Piilotettu
+other|Muut
+sort_added|Viimeksi lisätyt
+sort_title|Nimi
+sort_year|Vuosi
+sort_rating|Arvio
+season|Kausi %d
+episode|Jakso %d
+season_episode|K%1$d J%2$d
+cast|Näyttelijät
+director|Ohjaus
+search_hint|Elokuvat, sarjat ja kanavat
+no_results|Ei tuloksia
+channels|Kanavat
+guide|TV-opas
+next|Seuraavaksi
+no_guide|Ei ohjelmatietoja
+catch_up|Menneet ohjelmat
+channel_hint|Lisää tai poista suosikki pitämällä OK painettuna
+welcome|Tervetuloa Streamiin
+choose_login|Miten haluat aloittaa?
+xtream|Xtream Codes
+xtream_desc|Palvelin, käyttäjätunnus ja salasana
+m3u_link|M3U-linkki
+m3u_link_desc|Soittolistan osoite
+m3u_file|M3U-tiedosto
+m3u_file_desc|Tälle TV:lle tallennettu soittolista
+m3u_file_help|Avaa .m3u-tiedosto tiedostonhallinnassa, esimerkiksi X-plore-sovelluksessa, ja valitse Stream. Lista kopioidaan tähän sovellukseen.
+free|Ilmaiset kanavat
+free_desc|Vapaita TV- ja radiokanavia ilman tiliä
+free_pick|Valitse maa
+free_note|Linkkien lähde on %s, ja ne vievät kanavien omiin lähetyksiin. Osa ei ehkä toimi tai toimii vain omassa maassaan.
+profile_name|Profiilin nimi
+server|Palvelimen osoite
+username|Käyttäjätunnus
+password|Salasana
+playlist_link|Soittolistan linkki
+guide_link|TV-oppaan linkki (valinnainen)
+connect|Yhdistä
+connecting|Yhdistetään…
+save|Tallenna
+use_xtream|Tämä linkki kuuluu Xtream-tiliin. Kun kirjaudut sillä, saat myös kuvaukset, kuvat ja menneet ohjelmat.
+use_xtream_yes|Käytä Xtreamia
+use_xtream_no|Pidä soittolistana
+loading_catalogue|Ladataan sisältöä. Ensimmäisellä kerralla tämä voi kestää muutaman minuutin.
+empty_section|Täällä ei ole vielä mitään
+retry|Yritä uudelleen
+back|Takaisin
+cancel|Peruuta
+delete|Poista
+delete_profile|Poistetaanko ”%s”? Myös suosikit ja historia poistetaan.
+profiles|Profiilit
+add_profile|Lisää profiili
+in_use|Käytössä
+edit|Muokkaa
+switch_to|Käytä tätä profiilia
+not_encrypted|Salaamaton
+account|Tili
+expires|Vanhenee %s
+no_expiry|Ei vanhenemispäivää
+connections|Sallitut yhteydet: %d
+catalogue|Sisältö
+refresh_now|Päivitä nyt
+refreshing|Päivitetään…
+updated|Päivitetty: %s
+never|Ei päivitetty
+playback|Toisto
+audio_language|Ensisijainen ääni
+subtitle_language|Ensisijainen tekstitys
+subtitle_size|Tekstityksen koko
+small|Pieni
+medium|Normaali
+large|Suuri
+original|Alkuperäinen
+off|Pois päältä
+on|Päällä
+match_rate|Mukauta TV:n virkistystaajuus
+match_rate_desc|Sulavampi liike. Näyttö voi hetkeksi pimentyä.
+always_decode|Dekoodaa ääni aina
+always_decode_desc|Ota käyttöön, jos joistakin elokuvista puuttuu ääni.
+home_shelf|Näytä TV:n aloitusnäytöllä
+home_shelf_desc|Kesken jääneet elokuvat ja sarjat sekä viimeksi katsotut kanavat. Aloitusnäytön sovellus voi lukea niiden nimet. Ei koskaan aikuisviihdettä.
+clear_history|Tyhjennä katseluhistoria
+clear_history_ask|Tyhjennetäänkö ”Jatka katselua” -lista ja kaikki katselumerkinnät?
+clear|Tyhjennä
+about|Tietoja
+about_text|Stream %s. Ei mainoksia eikä seurantaa. Sovellus yhdistää vain lisäämiisi lähteisiin ja niissä oleviin osoitteisiin.
+audio|Ääni
+subtitles|Tekstitys
+audio_and_subtitles|Ääni ja tekstitys
+track|Raita %d
+next_episode|Seuraava jakso
+next_in|Seuraavaan jaksoon: %d
+audio_unsupported|Tätä äänimuotoa ei voi toistaa
+err_unreachable|Palveluntarjoajaan ei saada yhteyttä. Tarkista osoite ja verkkoyhteytesi.
+err_rejected|Palveluntarjoaja ei hyväksynyt käyttäjätunnusta tai salasanaa.
+err_expired|Tämä tili on vanhentunut.
+err_too_many|Tili on jo käytössä toisella laitteella.
+err_unavailable|Tämä ei ole juuri nyt saatavilla.
+err_unsupported|Tätä videomuotoa ei voi toistaa.
+err_bad_data|Palveluntarjoaja lähetti odottamattoman vastauksen.
+err_empty|Palveluntarjoaja lähetti tyhjän listan, joten edellinen säilytettiin.

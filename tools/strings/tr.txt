@@ -1,0 +1,122 @@
+home|Ana Sayfa
+films|Filmler
+series|Diziler
+live|Canlı
+search|Ara
+settings|Ayarlar
+continue_watching|İzlemeye devam et
+favourites|Favoriler
+favourite_channels|Favori kanallar
+recent_films|Son eklenen filmler
+recent_series|Son eklenen diziler
+play|Oynat
+resume|Devam et
+start_over|Baştan başlat
+details|Ayrıntılar
+add_favourite|Favorilere ekle
+remove_favourite|Favorilerden çıkar
+see_all|Tümünü gör
+edit_categories|Kategorileri düzenle
+edit_hint|OK gösterir veya gizler. Sol ve sağ, yukarı veya aşağı taşır.
+hidden|Gizli
+other|Diğer
+sort_added|Son eklenenler
+sort_title|Ad
+sort_year|Yıl
+sort_rating|Puan
+season|%d. Sezon
+episode|%d. Bölüm
+season_episode|S%1$d B%2$d
+cast|Oyuncular
+director|Yönetmen
+search_hint|Film, dizi ve kanal
+no_results|Sonuç bulunamadı
+channels|Kanallar
+guide|Yayın akışı
+next|Sıradaki
+no_guide|Yayın akışı bilgisi yok
+catch_up|Geçmiş programlar
+channel_hint|Favorilere eklemek veya çıkarmak için OK tuşunu basılı tutun
+welcome|Stream'e hoş geldiniz
+choose_login|Nasıl başlamak istersiniz?
+xtream|Xtream Codes
+xtream_desc|Sunucu, kullanıcı adı ve şifre
+m3u_link|M3U bağlantısı
+m3u_link_desc|Bir oynatma listesinin adresi
+m3u_file|M3U dosyası
+m3u_file_desc|Bu TV'de kayıtlı bir oynatma listesi
+m3u_file_help|.m3u dosyasını X-plore gibi bir dosya yöneticisinden açıp Stream'i seçin. Liste bu uygulamaya kopyalanır.
+free|Ücretsiz kanallar
+free_desc|Herkese açık TV ve radyo, hesap gerekmez
+free_pick|Ülke seçin
+free_note|Bağlantıların kaynağı: %s. Bağlantılar, yayıncıların kendi yayınlarına gider. Bazıları çalışmayabilir veya yalnızca kendi ülkesinde çalışabilir.
+profile_name|Profil adı
+server|Sunucu adresi
+username|Kullanıcı adı
+password|Şifre
+playlist_link|Oynatma listesi bağlantısı
+guide_link|Yayın akışı bağlantısı (isteğe bağlı)
+connect|Bağlan
+connecting|Bağlanıyor…
+save|Kaydet
+use_xtream|Bu bağlantı bir Xtream hesabına ait. Bu şekilde giriş yaparsanız açıklamalar, görseller ve geçmiş programlar da gelir.
+use_xtream_yes|Xtream kullan
+use_xtream_no|Liste olarak tut
+loading_catalogue|Kataloğunuz yükleniyor. İlk seferde birkaç dakika sürebilir.
+empty_section|Burada henüz bir şey yok
+retry|Tekrar dene
+back|Geri
+cancel|İptal
+delete|Sil
+delete_profile|“%s” silinsin mi? Favorileri ve geçmişi de silinir.
+profiles|Profiller
+add_profile|Profil ekle
+in_use|Kullanımda
+edit|Düzenle
+switch_to|Bu profili kullan
+not_encrypted|Şifrelenmemiş
+account|Hesap
+expires|Bitiş tarihi: %s
+no_expiry|Bitiş tarihi yok
+connections|İzin verilen bağlantı sayısı: %d
+catalogue|Katalog
+refresh_now|Şimdi yenile
+refreshing|Yenileniyor…
+updated|Güncellendi: %s
+never|Hiç güncellenmedi
+playback|Oynatma
+audio_language|Tercih edilen ses
+subtitle_language|Tercih edilen altyazı
+subtitle_size|Altyazı boyutu
+small|Küçük
+medium|Orta
+large|Büyük
+original|Orijinal
+off|Kapalı
+on|Açık
+match_rate|TV yenileme hızını eşleştir
+match_rate_desc|Daha akıcı hareket. Ekran kısa süre kararabilir.
+always_decode|Sesin kodunu her zaman çöz
+always_decode_desc|Bazı filmlerde ses yoksa açın.
+home_shelf|TV'nin ana ekranında göster
+home_shelf_desc|Yarım kalan film ve diziler ile son izlenen kanallar. Ana ekran uygulaması bunların adlarını okuyabilir. Yetişkin içerikleri asla gösterilmez.
+clear_history|Geçmişi temizle
+clear_history_ask|“İzlemeye devam et” bölümündeki her şey ve tüm izlendi işaretleri temizlensin mi?
+clear|Temizle
+about|Hakkında
+about_text|Stream %s. Reklam yok, takip yok. Yalnızca eklediğiniz kaynaklara ve bu kaynaklarda yer alan adreslere bağlanır.
+audio|Ses
+subtitles|Altyazı
+audio_and_subtitles|Ses ve altyazı
+track|Parça %d
+next_episode|Sonraki bölüm
+next_in|Sonraki bölüm: %d
+audio_unsupported|Bu ses biçimi desteklenmiyor
+err_unreachable|Sağlayıcıya ulaşılamıyor. Adresi ve bağlantınızı kontrol edin.
+err_rejected|Sağlayıcı, kullanıcı adını veya şifreyi kabul etmedi.
+err_expired|Bu hesabın süresi dolmuş.
+err_too_many|Bu hesap zaten başka bir cihazda kullanılıyor.
+err_unavailable|Bu içerik şu anda kullanılamıyor.
+err_unsupported|Bu video biçimi desteklenmiyor.
+err_bad_data|Sağlayıcı beklenmeyen bir yanıt gönderdi.
+err_empty|Sağlayıcı boş bir liste gönderdi, bu yüzden önceki liste korundu.

@@ -1,0 +1,122 @@
+home|Início
+films|Filmes
+series|Séries
+live|Ao vivo
+search|Buscar
+settings|Configurações
+continue_watching|Continuar assistindo
+favourites|Favoritos
+favourite_channels|Canais favoritos
+recent_films|Filmes adicionados recentemente
+recent_series|Séries adicionadas recentemente
+play|Assistir
+resume|Continuar
+start_over|Ver do início
+details|Detalhes
+add_favourite|Adicionar aos favoritos
+remove_favourite|Remover dos favoritos
+see_all|Ver tudo
+edit_categories|Editar categorias
+edit_hint|OK mostra ou oculta. Esquerda e direita movem para cima ou para baixo.
+hidden|Oculta
+other|Outros
+sort_added|Adicionados recentemente
+sort_title|Título
+sort_year|Ano
+sort_rating|Avaliação
+season|Temporada %d
+episode|Episódio %d
+season_episode|T%1$d E%2$d
+cast|Elenco
+director|Direção
+search_hint|Filmes, séries e canais
+no_results|Nenhum resultado
+channels|Canais
+guide|Guia
+next|A seguir
+no_guide|Sem informações de programação
+catch_up|Programas anteriores
+channel_hint|Segure OK para adicionar ou remover um favorito
+welcome|Boas-vindas ao Stream
+choose_login|Como você quer começar?
+xtream|Xtream Codes
+xtream_desc|Servidor, usuário e senha
+m3u_link|Link M3U
+m3u_link_desc|O endereço de uma lista
+m3u_file|Arquivo M3U
+m3u_file_desc|Uma lista salva nesta TV
+m3u_file_help|Abra o arquivo .m3u em um gerenciador de arquivos, como o X-plore, e escolha Stream. A lista é copiada para o app.
+free|Canais grátis
+free_desc|TV e rádio abertas, sem conta
+free_pick|Escolha um país
+free_note|Os links vêm de %s e levam às transmissões das próprias emissoras. Alguns podem não funcionar, ou funcionar só no país de origem.
+profile_name|Nome do perfil
+server|Endereço do servidor
+username|Usuário
+password|Senha
+playlist_link|Link da lista
+guide_link|Link do guia (opcional)
+connect|Conectar
+connecting|Conectando…
+save|Salvar
+use_xtream|Este link é de uma conta Xtream. Entrando dessa forma, você também terá descrições, imagens e programas anteriores.
+use_xtream_yes|Usar Xtream
+use_xtream_no|Manter como lista
+loading_catalogue|Carregando seu catálogo. A primeira vez pode levar alguns minutos.
+empty_section|Ainda não há nada aqui
+retry|Tentar novamente
+back|Voltar
+cancel|Cancelar
+delete|Excluir
+delete_profile|Excluir “%s”? Os favoritos e o histórico também serão excluídos.
+profiles|Perfis
+add_profile|Adicionar perfil
+in_use|Em uso
+edit|Editar
+switch_to|Usar este perfil
+not_encrypted|Sem criptografia
+account|Conta
+expires|Expira em %s
+no_expiry|Sem data de validade
+connections|Conexões permitidas: %d
+catalogue|Catálogo
+refresh_now|Atualizar agora
+refreshing|Atualizando…
+updated|Atualizado: %s
+never|Nunca atualizado
+playback|Reprodução
+audio_language|Áudio preferido
+subtitle_language|Legendas preferidas
+subtitle_size|Tamanho das legendas
+small|Pequeno
+medium|Médio
+large|Grande
+original|Original
+off|Desativado
+on|Ativado
+match_rate|Ajustar à taxa de atualização da TV
+match_rate_desc|Movimentos mais suaves. A tela pode ficar preta por um instante.
+always_decode|Sempre decodificar o áudio
+always_decode_desc|Ative se alguns filmes estiverem sem som.
+home_shelf|Mostrar na tela inicial da TV
+home_shelf_desc|Filmes e séries não terminados e canais recentes. O app da tela inicial pode ler os títulos. Nunca conteúdo adulto.
+clear_history|Limpar histórico
+clear_history_ask|Limpar tudo em “Continuar assistindo” e todas as marcações de assistido?
+clear|Limpar
+about|Sobre
+about_text|Stream %s. Sem anúncios e sem rastreamento. O app só se conecta às fontes que você adiciona e aos endereços que elas indicam.
+audio|Áudio
+subtitles|Legendas
+audio_and_subtitles|Áudio e legendas
+track|Faixa %d
+next_episode|Próximo episódio
+next_in|Próximo episódio em %d
+audio_unsupported|Não é possível reproduzir este formato de áudio
+err_unreachable|Não foi possível acessar o provedor. Verifique o endereço e sua conexão.
+err_rejected|O provedor não aceitou o usuário ou a senha.
+err_expired|Esta conta expirou.
+err_too_many|Esta conta já está em uso em outro dispositivo.
+err_unavailable|Não disponível no momento.
+err_unsupported|Não é possível reproduzir este formato de vídeo.
+err_bad_data|O provedor enviou uma resposta inesperada.
+err_empty|O provedor enviou uma lista vazia, então a anterior foi mantida.

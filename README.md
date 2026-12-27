@@ -1,6 +1,6 @@
 # Stream
 
-A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no account, no server in between: it connects only to the provider you enter and to the image addresses that provider lists.
+A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no account, no server in between: it connects only to the sources you add and to the addresses they list.
 
 ![Home](docs/images/home.png)
 
@@ -10,10 +10,23 @@ A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no 
 
 *Screenshots use the made-up provider in `tools/`.*
 
-**Stream is only a player. It includes no channels, films, series or playlists.** Use it with a service you are entitled to watch.
+**Stream is only a player. It hosts no channels, films or series.** Use it with a service you are entitled to watch, or with the free channels below.
+
+## Free channels
+
+No provider? Choose "Free channels" and a country, and Stream loads public TV and radio from lists kept by others:
+
+| List | Used for | |
+|---|---|---|
+| [TDTChannels](https://github.com/LaQuay/TDTChannels) | Spain: TV, radio and programme guide | Links to the broadcasters' official streams; free for personal, non-commercial use |
+| [Free-TV](https://github.com/Free-TV/IPTV) | TV in about 80 other countries | Accepts only channels that are officially free |
+| [Radio Browser](https://www.radio-browser.info) | Radio, the 200 most voted stations per country | Open community directory |
+
+The lists are fetched only if you choose this, straight from those sites, and none is copied into this repository. Stream does not control them: some channels will not work, or only inside their own country. To have a channel corrected or removed, contact the list it comes from.
 
 ## Features
 
+- Free public TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
 - Home with "Continue watching", favourites and recent additions
 - Films and series with tidied titles, artwork, sorting and instant search
@@ -23,7 +36,9 @@ A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no 
 - Matches the TV's refresh rate to the video for smooth motion
 - Shows what you were watching on the TV's home screen, ready to resume
 - Hide and reorder categories; adult ones start hidden (this is not a PIN lock)
-- English, Spanish, Catalan, French, German, Italian, Basque and Galician
+- 49 languages, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
+
+The translations were written by an AI and have not been checked by native speakers. Corrections are welcome: edit `tools/strings/<language>.txt` and run `python3 tools/strings.py`.
 
 ## Install
 

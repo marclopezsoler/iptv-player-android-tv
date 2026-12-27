@@ -35,7 +35,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
     val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
-    val languages = remember { listOf("ca", "es", "gl", "eu", "en", "fr", "de", "it").map { it to java.util.Locale.forLanguageTag(it).displayLanguage.replaceFirstChar(Char::uppercase) } }
+    val languages = remember { languageOptions() }
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
     val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
 
@@ -67,19 +67,23 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
                 }
                 header("h3", R.string.catalogue)
                 item(key = "refresh") { Setting(m, "refresh", stringResource(if (refresh.busy.isEmpty()) R.string.refresh_now else R.string.refreshing), null, "") { if (refresh.busy.isEmpty()) app.refresh(p.id, force = true) } }
-                for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)))
+                for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)).filter { it.first == Kind.LIVE || p.login != Login.FREE })
                     item(key = "at$k") {
                         val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
                         Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
                     }
                 header("h4", R.string.playback)
                 item(key = "audio") {
-                    val all = listOf("" to stringResource(R.string.original)) + languages
-                    Setting(m, "audio", stringResource(R.string.audio_language), null, all.first { it.first == prefs.audio }.second) { prefs.audio = all[(all.indexOfFirst { it.first == prefs.audio } + 1) % all.size].first }
+                    val title = stringResource(R.string.audio_language); val none = stringResource(R.string.original)
+                    Setting(m, "audio", title, null, if (prefs.audio.isEmpty()) none else languageName(prefs.audio)) {
+                        nav.push(Route.Choose(title, listOf(Option("", none)) + languages, prefs.audio) { prefs.audio = it })
+                    }
                 }
                 item(key = "subs") {
-                    val all = listOf("" to stringResource(R.string.off)) + languages
-                    Setting(m, "subs", stringResource(R.string.subtitle_language), null, all.first { it.first == prefs.subs }.second) { prefs.subs = all[(all.indexOfFirst { it.first == prefs.subs } + 1) % all.size].first }
+                    val title = stringResource(R.string.subtitle_language); val none = stringResource(R.string.off)
+                    Setting(m, "subs", title, null, if (prefs.subs.isEmpty()) none else languageName(prefs.subs)) {
+                        nav.push(Route.Choose(title, listOf(Option("", none)) + languages, prefs.subs) { prefs.subs = it })
+                    }
                 }
                 item(key = "size") { Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
                 item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }

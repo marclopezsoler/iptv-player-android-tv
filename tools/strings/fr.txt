@@ -1,0 +1,122 @@
+home|Accueil
+films|Films
+series|Séries
+live|En direct
+search|Rechercher
+settings|Réglages
+continue_watching|Reprendre la lecture
+favourites|Favoris
+favourite_channels|Chaînes favorites
+recent_films|Films ajoutés récemment
+recent_series|Séries ajoutées récemment
+play|Lire
+resume|Reprendre
+start_over|Depuis le début
+details|Détails
+add_favourite|Ajouter aux favoris
+remove_favourite|Retirer des favoris
+see_all|Tout voir
+edit_categories|Modifier les catégories
+edit_hint|OK affiche ou masque. Gauche et droite déplacent vers le haut ou le bas.
+hidden|Masquée
+other|Autres
+sort_added|Ajoutés récemment
+sort_title|Titre
+sort_year|Année
+sort_rating|Note
+season|Saison %d
+episode|Épisode %d
+season_episode|S%1$d E%2$d
+cast|Distribution
+director|Réalisation
+search_hint|Films, séries et chaînes
+no_results|Aucun résultat
+channels|Chaînes
+guide|Guide
+next|Ensuite
+no_guide|Aucune information de programme
+catch_up|Programmes passés
+channel_hint|Maintenez OK pour ajouter ou retirer un favori
+welcome|Bienvenue dans Stream
+choose_login|Comment voulez-vous commencer ?
+xtream|Xtream Codes
+xtream_desc|Serveur, identifiant et mot de passe
+m3u_link|Lien M3U
+m3u_link_desc|L'adresse d'une liste de lecture
+m3u_file|Fichier M3U
+m3u_file_desc|Une liste enregistrée sur ce téléviseur
+m3u_file_help|Ouvrez le fichier .m3u depuis un gestionnaire de fichiers, comme X-plore, et choisissez Stream. La liste est copiée dans l'application.
+free|Chaînes gratuites
+free_desc|TV et radio publiques, sans compte
+free_pick|Choisissez un pays
+free_note|Les liens proviennent de %s et mènent aux flux des diffuseurs eux-mêmes. Certains peuvent ne pas fonctionner, ou seulement dans leur pays.
+profile_name|Nom du profil
+server|Adresse du serveur
+username|Identifiant
+password|Mot de passe
+playlist_link|Lien de la liste
+guide_link|Lien du guide (facultatif)
+connect|Se connecter
+connecting|Connexion…
+save|Enregistrer
+use_xtream|Ce lien correspond à un compte Xtream. En vous connectant ainsi, vous aurez aussi les descriptions, les images et les programmes passés.
+use_xtream_yes|Utiliser Xtream
+use_xtream_no|Garder comme liste
+loading_catalogue|Chargement de votre catalogue. La première fois peut prendre quelques minutes.
+empty_section|Il n'y a encore rien ici
+retry|Réessayer
+back|Retour
+cancel|Annuler
+delete|Supprimer
+delete_profile|Supprimer « %s » ? Ses favoris et son historique seront aussi supprimés.
+profiles|Profils
+add_profile|Ajouter un profil
+in_use|Utilisé
+edit|Modifier
+switch_to|Utiliser ce profil
+not_encrypted|Non chiffré
+account|Compte
+expires|Expire le %s
+no_expiry|Sans date d'expiration
+connections|Connexions autorisées : %d
+catalogue|Catalogue
+refresh_now|Actualiser
+refreshing|Actualisation…
+updated|Actualisé : %s
+never|Jamais actualisé
+playback|Lecture
+audio_language|Audio préféré
+subtitle_language|Sous-titres préférés
+subtitle_size|Taille des sous-titres
+small|Petite
+medium|Moyenne
+large|Grande
+original|Original
+off|Désactivé
+on|Activé
+match_rate|Adapter la fréquence du téléviseur
+match_rate_desc|Mouvements plus fluides. L'écran peut devenir noir un instant.
+always_decode|Toujours décoder l'audio
+always_decode_desc|À activer si certains films n'ont pas de son.
+home_shelf|Afficher sur l'écran d'accueil du téléviseur
+home_shelf_desc|Films et séries en cours, et chaînes récentes. L'application d'accueil peut lire leurs titres. Jamais de contenu pour adultes.
+clear_history|Effacer l'historique
+clear_history_ask|Effacer tout le contenu de « Reprendre la lecture » et toutes les marques de lecture ?
+clear|Effacer
+about|À propos
+about_text|Stream %s. Sans publicité ni suivi. L'application ne se connecte qu'aux sources que vous ajoutez et aux adresses qu'elles indiquent.
+audio|Audio
+subtitles|Sous-titres
+audio_and_subtitles|Audio et sous-titres
+track|Piste %d
+next_episode|Épisode suivant
+next_in|Épisode suivant dans %d
+audio_unsupported|Ce format audio ne peut pas être lu
+err_unreachable|Impossible de joindre le fournisseur. Vérifiez l'adresse et votre connexion.
+err_rejected|Le fournisseur a refusé l'identifiant ou le mot de passe.
+err_expired|Ce compte a expiré.
+err_too_many|Ce compte est déjà utilisé sur un autre appareil.
+err_unavailable|Ce n'est pas disponible pour le moment.
+err_unsupported|Ce format vidéo ne peut pas être lu.
+err_bad_data|Le fournisseur a envoyé une réponse inattendue.
+err_empty|Le fournisseur a envoyé une liste vide ; la précédente a été conservée.

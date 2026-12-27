@@ -1,0 +1,122 @@
+home|Heim
+films|Kvikmyndir
+series|Þáttaraðir
+live|Í beinni
+search|Leita
+settings|Stillingar
+continue_watching|Halda áfram að horfa
+favourites|Uppáhald
+favourite_channels|Uppáhaldsrásir
+recent_films|Nýlega bætt við: kvikmyndir
+recent_series|Nýlega bætt við: þáttaraðir
+play|Spila
+resume|Halda áfram
+start_over|Frá byrjun
+details|Nánar
+add_favourite|Bæta í uppáhald
+remove_favourite|Fjarlægja úr uppáhaldi
+see_all|Sjá allt
+edit_categories|Breyta flokkum
+edit_hint|OK sýnir eða felur. Vinstri og hægri færa upp eða niður.
+hidden|Falinn
+other|Annað
+sort_added|Nýlega bætt við
+sort_title|Titill
+sort_year|Ár
+sort_rating|Einkunn
+season|Þáttaröð %d
+episode|Þáttur %d
+season_episode|S%1$d Þ%2$d
+cast|Leikarar
+director|Leikstjórn
+search_hint|Kvikmyndir, þáttaraðir og rásir
+no_results|Ekkert fannst
+channels|Rásir
+guide|Dagskrá
+next|Næst
+no_guide|Engar dagskrárupplýsingar
+catch_up|Liðnir dagskrárliðir
+channel_hint|Haltu OK inni til að bæta í uppáhald eða fjarlægja
+welcome|Velkomin í Stream
+choose_login|Hvernig viltu byrja?
+xtream|Xtream Codes
+xtream_desc|Þjónn, notandanafn og lykilorð
+m3u_link|M3U-tengill
+m3u_link_desc|Slóð á spilunarlista
+m3u_file|M3U-skrá
+m3u_file_desc|Spilunarlisti sem er vistaður í þessu sjónvarpi
+m3u_file_help|Opnaðu .m3u-skrána í skráastjóra, t.d. X-plore, og veldu Stream. Listinn er afritaður í forritið.
+free|Ókeypis rásir
+free_desc|Opið sjónvarp og útvarp, án reiknings
+free_pick|Veldu land
+free_note|Tenglarnir koma frá %s og vísa á streymi stöðvanna sjálfra. Sumir virka hugsanlega ekki, eða aðeins í heimalandinu.
+profile_name|Heiti prófíls
+server|Vistfang þjóns
+username|Notandanafn
+password|Lykilorð
+playlist_link|Tengill á spilunarlista
+guide_link|Tengill á dagskrá (valfrjálst)
+connect|Tengjast
+connecting|Tengist…
+save|Vista
+use_xtream|Þessi tengill tilheyrir Xtream-reikningi. Ef þú skráir þig inn þannig færðu líka lýsingar, myndir og liðna dagskrárliði.
+use_xtream_yes|Nota Xtream
+use_xtream_no|Nota sem spilunarlista
+loading_catalogue|Sæki efnið þitt. Það getur tekið nokkrar mínútur í fyrsta skipti.
+empty_section|Hér er ekkert enn
+retry|Reyna aftur
+back|Til baka
+cancel|Hætta við
+delete|Eyða
+delete_profile|Eyða „%s“? Uppáhaldi og áhorfsferli verður líka eytt.
+profiles|Prófílar
+add_profile|Bæta við prófíl
+in_use|Í notkun
+edit|Breyta
+switch_to|Nota þennan prófíl
+not_encrypted|Ódulkóðað
+account|Reikningur
+expires|Rennur út %s
+no_expiry|Rennur ekki út
+connections|Leyfilegar tengingar: %d
+catalogue|Efnisskrá
+refresh_now|Uppfæra núna
+refreshing|Uppfærir…
+updated|Uppfært: %s
+never|Aldrei uppfært
+playback|Spilun
+audio_language|Kjörtungumál hljóðs
+subtitle_language|Kjörtungumál skjátexta
+subtitle_size|Stærð skjátexta
+small|Lítil
+medium|Miðlungs
+large|Stór
+original|Upprunalegt
+off|Slökkt
+on|Kveikt
+match_rate|Laga endurnýjunartíðni sjónvarps
+match_rate_desc|Mýkri hreyfingar. Skjárinn getur orðið svartur í smástund.
+always_decode|Afkóða alltaf hljóð
+always_decode_desc|Kveiktu á þessu ef hljóð vantar í sumar myndir.
+home_shelf|Sýna á heimaskjá sjónvarpsins
+home_shelf_desc|Kvikmyndir og þáttaraðir sem þú átt eftir að klára og nýlegar rásir. Heimaskjárinn getur lesið titlana. Aldrei efni fyrir fullorðna.
+clear_history|Hreinsa áhorfsferil
+clear_history_ask|Hreinsa allt undir „Halda áfram að horfa“ og allar merkingar um áhorf?
+clear|Hreinsa
+about|Um forritið
+about_text|Stream %s. Engar auglýsingar og engin rakning. Forritið tengist aðeins veitum sem þú bætir við og slóðum sem þær vísa á.
+audio|Hljóð
+subtitles|Skjátextar
+audio_and_subtitles|Hljóð og skjátextar
+track|Spor %d
+next_episode|Næsti þáttur
+next_in|Næsti þáttur eftir %d
+audio_unsupported|Ekki er hægt að spila þetta hljóðsnið
+err_unreachable|Ekki næst samband við þjónustuveituna. Athugaðu slóðina og nettenginguna.
+err_rejected|Þjónustuveitan samþykkti ekki notandanafnið eða lykilorðið.
+err_expired|Þessi reikningur er útrunninn.
+err_too_many|Þessi reikningur er þegar í notkun í öðru tæki.
+err_unavailable|Þetta er ekki í boði eins og er.
+err_unsupported|Ekki er hægt að spila þetta myndsnið.
+err_bad_data|Þjónustuveitan sendi óvænt svar.
+err_empty|Þjónustuveitan sendi tóman lista og því var fyrri listanum haldið.

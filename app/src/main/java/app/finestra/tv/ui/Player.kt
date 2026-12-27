@@ -2,6 +2,9 @@
 
 package app.finestra.tv.ui
 
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.*
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -188,6 +191,9 @@ fun PlayerScreen(initial: Route) {
             update = { it.subtitleView?.setFractionalTextSize(size); it.keepScreenOn = engine.playing || engine.buffering },
             onRelease = { it.player = null },
         )
+        if (engine.soundOnly && !engine.opening) (route as? Route.Channel)?.let { r ->
+            Appear(r.channel.key, modifier = Modifier.fillMaxSize()) { Radio(r.channel, engine.playing) }
+        }
         AnimatedVisibility(engine.opening && engine.problem == null, Modifier.fillMaxSize(), enter = fadeIn(tween(120)), exit = fadeOut(tween(420))) {
             Opening(route, playable, titled = panel != Panel.INFO)
         }
@@ -288,6 +294,25 @@ fun PlayerScreen(initial: Route) {
 @Composable
 private fun subtitle(route: Route, playable: Playable?): String? =
     if (route is Route.Show) stringResource(R.string.season_episode, route.episode.season, route.episode.number) else playable?.subtitle
+
+/** What a station looks like while it plays. */
+@Composable
+private fun Radio(item: Item, playing: Boolean) = Box(Modifier.fillMaxSize().background(Color.Black)) {
+    SoftBackdrop(item.poster, Modifier.fillMaxSize())
+    Column(Modifier.align(Alignment.Center).padding(bottom = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Logo(item, Modifier.size(176.dp).clip(RoundedCornerShape(22.dp)))
+        Spacer(Modifier.height(24.dp))
+        Text(item.title, Modifier.widthIn(max = 620.dp), style = Type.title, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Spacer(Modifier.height(16.dp))
+        val beat = rememberInfiniteTransition(label = "beat")
+        Row(Modifier.height(22.dp), Arrangement.spacedBy(5.dp), Alignment.Bottom) {
+            for (ms in listOf(520, 380, 610, 450)) {
+                val level = beat.animateFloat(.25f, 1f, infiniteRepeatable(tween(ms), RepeatMode.Reverse), label = "bar")
+                Box(Modifier.size(5.dp, 22.dp).graphicsLayer { scaleY = if (playing) level.value else .2f; transformOrigin = TransformOrigin(.5f, 1f) }.clip(RoundedCornerShape(2.dp)).background(Ink.soft))
+            }
+        }
+    }
+}
 
 private data class Open(val panel: Panel, val number: Int)
 

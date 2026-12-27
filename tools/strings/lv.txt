@@ -1,0 +1,122 @@
+home|Sākums
+films|Filmas
+series|Seriāli
+live|Tiešraide
+search|Meklēt
+settings|Iestatījumi
+continue_watching|Turpināt skatīties
+favourites|Izlase
+favourite_channels|Izlases kanāli
+recent_films|Nesen pievienotās filmas
+recent_series|Nesen pievienotie seriāli
+play|Atskaņot
+resume|Turpināt
+start_over|No sākuma
+details|Informācija
+add_favourite|Pievienot izlasei
+remove_favourite|Noņemt no izlases
+see_all|Skatīt visu
+edit_categories|Rediģēt kategorijas
+edit_hint|OK parāda vai paslēpj. Pa kreisi un pa labi pārvieto augšup vai lejup.
+hidden|Paslēpta
+other|Citi
+sort_added|Nesen pievienotie
+sort_title|Nosaukums
+sort_year|Gads
+sort_rating|Vērtējums
+season|%d. sezona
+episode|%d. sērija
+season_episode|%1$d. sez. %2$d. sēr.
+cast|Lomās
+director|Režisors
+search_hint|Filmas, seriāli un kanāli
+no_results|Nekas nav atrasts
+channels|Kanāli
+guide|TV programma
+next|Pēc tam
+no_guide|Nav programmas informācijas
+catch_up|Iepriekšējie raidījumi
+channel_hint|Turiet nospiestu OK, lai pievienotu izlasei vai noņemtu no tās
+welcome|Laipni lūdzam Stream
+choose_login|Kā vēlaties sākt?
+xtream|Xtream Codes
+xtream_desc|Serveris, lietotājvārds un parole
+m3u_link|M3U saite
+m3u_link_desc|Atskaņošanas saraksta adrese
+m3u_file|M3U fails
+m3u_file_desc|Šajā televizorā saglabāts saraksts
+m3u_file_help|Atveriet .m3u failu failu pārvaldniekā, piemēram, X-plore, un izvēlieties Stream. Saraksts tiks iekopēts lietotnē.
+free|Bezmaksas kanāli
+free_desc|Brīvi pieejama TV un radio, bez konta
+free_pick|Izvēlieties valsti
+free_note|Saišu avots ir %s, un tās ved uz pašu raidorganizāciju straumēm. Dažas var nedarboties vai darboties tikai savā valstī.
+profile_name|Profila nosaukums
+server|Servera adrese
+username|Lietotājvārds
+password|Parole
+playlist_link|Atskaņošanas saraksta saite
+guide_link|TV programmas saite (neobligāti)
+connect|Savienot
+connecting|Notiek savienošana…
+save|Saglabāt
+use_xtream|Šī saite pieder Xtream kontam. Ja pierakstīsieties šādi, būs pieejami arī apraksti, attēli un iepriekšējie raidījumi.
+use_xtream_yes|Izmantot Xtream
+use_xtream_no|Paturēt kā sarakstu
+loading_catalogue|Notiek kataloga ielāde. Pirmajā reizē tas var ilgt dažas minūtes.
+empty_section|Šeit vēl nekā nav
+retry|Mēģināt vēlreiz
+back|Atpakaļ
+cancel|Atcelt
+delete|Dzēst
+delete_profile|Vai dzēst „%s”? Tiks dzēsta arī profila izlase un vēsture.
+profiles|Profili
+add_profile|Pievienot profilu
+in_use|Tiek lietots
+edit|Rediģēt
+switch_to|Lietot šo profilu
+not_encrypted|Nav šifrēts
+account|Konts
+expires|Derīgs līdz: %s
+no_expiry|Bez derīguma termiņa
+connections|Atļautie savienojumi: %d
+catalogue|Katalogs
+refresh_now|Atjaunināt tūlīt
+refreshing|Notiek atjaunināšana…
+updated|Atjaunināts: %s
+never|Vēl nav atjaunināts
+playback|Atskaņošana
+audio_language|Vēlamais audio
+subtitle_language|Vēlamie subtitri
+subtitle_size|Subtitru izmērs
+small|Mazs
+medium|Vidējs
+large|Liels
+original|Oriģinālais
+off|Izslēgts
+on|Ieslēgts
+match_rate|Pielāgot atsvaidzes intensitāti
+match_rate_desc|Plūstošāka kustība. Ekrāns uz brīdi var kļūt melns.
+always_decode|Vienmēr dekodēt audio
+always_decode_desc|Ieslēdziet, ja dažām filmām nav skaņas.
+home_shelf|Rādīt televizora sākuma ekrānā
+home_shelf_desc|Nepabeigtās filmas un seriāli, kā arī nesen skatītie kanāli. Sākuma ekrāna lietotne var nolasīt to nosaukumus. Nekad netiek rādīts pieaugušajiem paredzēts saturs.
+clear_history|Notīrīt skatīšanās vēsturi
+clear_history_ask|Vai notīrīt visu sadaļā „Turpināt skatīties” un visas atzīmes par noskatīto?
+clear|Notīrīt
+about|Par lietotni
+about_text|Stream %s. Bez reklāmām un izsekošanas. Lietotne savienojas tikai ar jūsu pievienotajiem avotiem un tajos norādītajām adresēm.
+audio|Audio
+subtitles|Subtitri
+audio_and_subtitles|Audio un subtitri
+track|%d. celiņš
+next_episode|Nākamā sērija
+next_in|Nākamā sērija pēc %d
+audio_unsupported|Šo audio formātu nevar atskaņot
+err_unreachable|Nevar sazināties ar pakalpojuma sniedzēju. Pārbaudiet adresi un savienojumu.
+err_rejected|Pakalpojuma sniedzējs nepieņēma lietotājvārdu vai paroli.
+err_expired|Šī konta derīguma termiņš ir beidzies.
+err_too_many|Šis konts jau tiek lietots citā ierīcē.
+err_unavailable|Pašlaik tas nav pieejams.
+err_unsupported|Šo video formātu nevar atskaņot.
+err_bad_data|Pakalpojuma sniedzējs nosūtīja neparedzētu atbildi.
+err_empty|Pakalpojuma sniedzējs nosūtīja tukšu sarakstu, tāpēc tika paturēts iepriekšējais.

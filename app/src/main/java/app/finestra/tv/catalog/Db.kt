@@ -6,7 +6,8 @@ import androidx.sqlite.db.SupportSQLiteQuery
 import app.finestra.tv.source.Kind
 import kotlinx.coroutines.flow.Flow
 
-enum class Login { XTREAM, LINK, FILE }
+/** For FREE, [Profile.base] holds a country code. */
+enum class Login { XTREAM, LINK, FILE, FREE }
 
 @Entity
 data class Profile(

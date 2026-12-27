@@ -1,0 +1,122 @@
+home|首頁
+films|電影
+series|影集
+live|直播
+search|搜尋
+settings|設定
+continue_watching|繼續觀看
+favourites|我的最愛
+favourite_channels|最愛頻道
+recent_films|最近新增的電影
+recent_series|最近新增的影集
+play|播放
+resume|繼續播放
+start_over|從頭播放
+details|詳細資訊
+add_favourite|加入我的最愛
+remove_favourite|從我的最愛移除
+see_all|查看全部
+edit_categories|編輯類別
+edit_hint|按 OK 顯示或隱藏，按左右鍵上移或下移。
+hidden|已隱藏
+other|其他
+sort_added|最近新增
+sort_title|片名
+sort_year|年份
+sort_rating|評分
+season|第 %d 季
+episode|第 %d 集
+season_episode|S%1$d E%2$d
+cast|演員
+director|導演
+search_hint|電影、影集和頻道
+no_results|找不到相關內容
+channels|頻道
+guide|節目表
+next|下一個
+no_guide|沒有節目資訊
+catch_up|節目回看
+channel_hint|長按 OK 即可加入或移除最愛
+welcome|歡迎使用 Stream
+choose_login|您想如何開始？
+xtream|Xtream Codes
+xtream_desc|伺服器、使用者名稱和密碼
+m3u_link|M3U 連結
+m3u_link_desc|播放清單的網址
+m3u_file|M3U 檔案
+m3u_file_desc|儲存在這台電視上的播放清單
+m3u_file_help|請在檔案管理員（例如 X-plore）中開啟 .m3u 檔案，然後選擇 Stream。清單會複製到這個應用程式。
+free|免費頻道
+free_desc|公共電視和廣播，免帳號
+free_pick|選擇國家/地區
+free_note|連結來自 %s，指向各電視台和電台自己的串流。部分連結可能無法播放，或僅限當地觀看。
+profile_name|個人檔案名稱
+server|伺服器位址
+username|使用者名稱
+password|密碼
+playlist_link|播放清單連結
+guide_link|節目表連結（選填）
+connect|連線
+connecting|連線中…
+save|儲存
+use_xtream|這個連結屬於 Xtream 帳號。以該方式登入還能取得簡介、海報和節目回看。
+use_xtream_yes|使用 Xtream
+use_xtream_no|保留為播放清單
+loading_catalogue|正在載入片庫，第一次可能需要幾分鐘。
+empty_section|這裡還沒有內容
+retry|重試
+back|返回
+cancel|取消
+delete|刪除
+delete_profile|要刪除「%s」嗎？其最愛項目和觀看記錄也會一併刪除。
+profiles|個人檔案
+add_profile|新增個人檔案
+in_use|使用中
+edit|編輯
+switch_to|使用這個個人檔案
+not_encrypted|未加密
+account|帳號
+expires|到期日：%s
+no_expiry|無到期日
+connections|允許的連線數：%d
+catalogue|片庫
+refresh_now|立即重新整理
+refreshing|重新整理中…
+updated|更新時間：%s
+never|從未更新
+playback|播放
+audio_language|偏好音訊
+subtitle_language|偏好字幕
+subtitle_size|字幕大小
+small|小
+medium|中
+large|大
+original|原音
+off|關閉
+on|開啟
+match_rate|配合電視的更新率
+match_rate_desc|畫面更流暢。螢幕可能會短暫變黑。
+always_decode|一律解碼音訊
+always_decode_desc|如果部分電影沒有聲音，請開啟這項設定。
+home_shelf|在電視主畫面上顯示
+home_shelf_desc|尚未看完的電影和影集，以及最近觀看的頻道。主畫面應用程式可以讀取其名稱。絕不包含成人內容。
+clear_history|清除觀看記錄
+clear_history_ask|要清除「繼續觀看」中的所有內容和全部已觀看標記嗎？
+clear|清除
+about|關於
+about_text|Stream %s。沒有廣告，也不會追蹤。只會連線到您新增的來源及其中列出的位址。
+audio|音訊
+subtitles|字幕
+audio_and_subtitles|音訊和字幕
+track|軌道 %d
+next_episode|下一集
+next_in|%d 秒後播放下一集
+audio_unsupported|無法播放這種音訊格式
+err_unreachable|無法連線到服務供應商。請檢查位址和網路連線。
+err_rejected|服務供應商不接受這組使用者名稱或密碼。
+err_expired|這個帳號已到期。
+err_too_many|這個帳號正在另一部裝置上使用。
+err_unavailable|目前無法觀看這項內容。
+err_unsupported|無法播放這種影片格式。
+err_bad_data|服務供應商傳回了非預期的資料。
+err_empty|服務供應商傳回空白清單，因此保留了先前的清單。

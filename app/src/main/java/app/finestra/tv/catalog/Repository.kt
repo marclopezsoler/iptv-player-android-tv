@@ -37,6 +37,7 @@ class Repository(
     private val http: OkHttpClient,
     private val secrets: Secrets,
     private val files: File,
+    private val free: FreeSource = FreeSource(),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val locks = ConcurrentHashMap<Long, Mutex>()
@@ -87,6 +88,10 @@ class Repository(
         } finally { temp.delete() }
     }
 
+    suspend fun addFree(country: String, name: String, editing: Profile? = null): Profile = save(
+        (editing ?: Profile(name = "", login = Login.FREE, base = "", secret = secrets.seal(Credentials()))).copy(name = name, base = country),
+    )
+
     private fun checkPlaylist(s: InputStream) {
         val head = s.bufferedReader().lineSequence().map { it.trim().removePrefix("\uFEFF") }.filter { it.isNotEmpty() }.firstOrNull()
         if (head == null || !(head.startsWith("#EXTM3U", true) || head.startsWith("#EXTINF", true))) throw SourceException(Problem.BAD_DATA)
@@ -115,7 +120,8 @@ class Repository(
 
     suspend fun refresh(id: Long, force: Boolean = false) = locks.getOrPut(id) { Mutex() }.withLock {
         val p = dao.profile(id) ?: return@withLock
-        val kinds = listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE).filter { force || due(p, it) }
+        val all = if (p.login == Login.FREE) listOf(Kind.LIVE) else listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE)
+        val kinds = all.filter { force || due(p, it) }
         if (kinds.isEmpty()) return@withLock
         _refresh.update { it.copy(busy = kinds.toSet(), problems = it.problems - kinds.toSet()) }
         try {
@@ -134,6 +140,10 @@ class Repository(
                     c.items(k, stage::item)
                     stage.publish()
                 }
+            } else if (p.login == Login.FREE) attempt(Kind.LIVE) {
+                val stage = Stage(id, kinds)
+                readFree(p, stage)
+                stage.publish()
             } else {
                 // A playlist arrives as one piece, so all its sections share one download.
                 try {
@@ -210,6 +220,30 @@ class Repository(
 
     private fun RemoteEpisode.toRow(p: Long) =
         Episode(p, seriesKey, key, season, number, title, plot, image, durationSecs, ext, url)
+
+    /** One list out of reach is no reason to go without the other, unless that would take away channels already here. */
+    private suspend fun readFree(p: Profile, sink: CatalogSink) {
+        var n = 0
+        val seen = HashSet<String>()
+        val add: suspend (FreeSource.Channel) -> Unit = { c ->
+            val key = UrlTemplate.keyOf(c.url)
+            if (c.title.isNotEmpty() && seen.add(c.group + "|" + c.title) && seen.add(key)) {
+                sink.category(RemoteCategory(Kind.LIVE, c.group, c.group))
+                sink.item(RemoteItem(Kind.LIVE, key, c.title, c.group, ++n, c.logo, ext = M3uParser.extension(c.url), url = c.url, epgId = c.epgId))
+            }
+        }
+        var problem: SourceException? = null
+        for (part in free.parts(p.base)) try {
+            http.fetch(part.url) { s ->
+                if (part.stations) free.stations(s.reader().readText()).forEach { add(it) }
+                else M3uParser.parse(s.bufferedReader().lineSequence().iterator()) { e ->
+                    currentCoroutineContext().ensureActive()
+                    free.channel(e, p.base)?.let { add(it) }
+                }
+            }
+        } catch (e: SourceException) { problem = e }
+        problem?.let { if (n == 0 || dao.count(p.id, Kind.LIVE) > 0) throw it }
+    }
 
     private suspend fun readPlaylist(p: Profile, sink: CatalogSink) {
         val c = secrets.open(p.secret)
@@ -398,7 +432,11 @@ class Repository(
         dao.forgetProgrammes(now - 7 * 24 * HOUR)
         val wanted = dao.wantedGuide(id, now - 14 * 24 * HOUR).toSet()
         val c = credentials(p)
-        val url = if (p.login == Login.XTREAM) client(p, c).guideUrl else c.guideUrl
+        val url = when (p.login) {
+            Login.XTREAM -> client(p, c).guideUrl
+            Login.FREE -> free.guide(p.base)
+            else -> c.guideUrl
+        }
         if (wanted.isEmpty() || url.isEmpty()) return
         try {
             http.fetch(url) { s ->

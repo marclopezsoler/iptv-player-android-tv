@@ -1,0 +1,122 @@
+home|Hem
+films|Filmer
+series|Serier
+live|Live
+search|Sök
+settings|Inställningar
+continue_watching|Fortsätt titta
+favourites|Favoriter
+favourite_channels|Favoritkanaler
+recent_films|Nyligen tillagda filmer
+recent_series|Nyligen tillagda serier
+play|Spela upp
+resume|Återuppta
+start_over|Från början
+details|Information
+add_favourite|Lägg till i favoriter
+remove_favourite|Ta bort från favoriter
+see_all|Visa alla
+edit_categories|Redigera kategorier
+edit_hint|OK visar eller döljer. Vänster och höger flyttar uppåt eller nedåt.
+hidden|Dold
+other|Övrigt
+sort_added|Nyligen tillagt
+sort_title|Titel
+sort_year|År
+sort_rating|Betyg
+season|Säsong %d
+episode|Avsnitt %d
+season_episode|S%1$d A%2$d
+cast|Skådespelare
+director|Regi
+search_hint|Filmer, serier och kanaler
+no_results|Inga resultat
+channels|Kanaler
+guide|Tablå
+next|Härnäst
+no_guide|Ingen programinformation
+catch_up|Tidigare program
+channel_hint|Håll in OK för att lägga till eller ta bort en favorit
+welcome|Välkommen till Stream
+choose_login|Hur vill du börja?
+xtream|Xtream Codes
+xtream_desc|Server, användarnamn och lösenord
+m3u_link|M3U-länk
+m3u_link_desc|Adressen till en spellista
+m3u_file|M3U-fil
+m3u_file_desc|En spellista som finns på den här tv:n
+m3u_file_help|Öppna .m3u-filen i en filhanterare, till exempel X-plore, och välj Stream. Listan kopieras till appen.
+free|Gratiskanaler
+free_desc|Fri tv och radio, utan konto
+free_pick|Välj land
+free_note|Länkarna kommer från %s och leder till kanalernas egna sändningar. Vissa kanske inte fungerar, eller bara i det egna landet.
+profile_name|Profilnamn
+server|Serveradress
+username|Användarnamn
+password|Lösenord
+playlist_link|Länk till spellista
+guide_link|Länk till tablå (valfritt)
+connect|Anslut
+connecting|Ansluter…
+save|Spara
+use_xtream|Länken hör till ett Xtream-konto. Om du loggar in så får du även beskrivningar, bilder och tidigare program.
+use_xtream_yes|Använd Xtream
+use_xtream_no|Behåll som spellista
+loading_catalogue|Din katalog läses in. Första gången kan det ta några minuter.
+empty_section|Här finns inget ännu
+retry|Försök igen
+back|Tillbaka
+cancel|Avbryt
+delete|Ta bort
+delete_profile|Vill du ta bort ”%s”? Favoriter och historik tas också bort.
+profiles|Profiler
+add_profile|Lägg till profil
+in_use|Används
+edit|Redigera
+switch_to|Använd den här profilen
+not_encrypted|Inte krypterad
+account|Konto
+expires|Går ut %s
+no_expiry|Inget slutdatum
+connections|Tillåtna anslutningar: %d
+catalogue|Katalog
+refresh_now|Uppdatera nu
+refreshing|Uppdaterar…
+updated|Uppdaterad: %s
+never|Aldrig uppdaterad
+playback|Uppspelning
+audio_language|Önskat ljudspråk
+subtitle_language|Önskat undertextspråk
+subtitle_size|Storlek på undertexter
+small|Liten
+medium|Medel
+large|Stor
+original|Original
+off|Av
+on|På
+match_rate|Anpassa tv:ns uppdateringsfrekvens
+match_rate_desc|Mjukare rörelser. Skärmen kan bli svart en kort stund.
+always_decode|Avkoda alltid ljud
+always_decode_desc|Slå på om vissa filmer saknar ljud.
+home_shelf|Visa på tv:ns startskärm
+home_shelf_desc|Filmer och serier du inte sett klart samt senaste kanaler. Startskärmens app kan läsa titlarna. Aldrig vuxeninnehåll.
+clear_history|Rensa visningshistorik
+clear_history_ask|Vill du rensa allt under ”Fortsätt titta” och alla markeringar för sett innehåll?
+clear|Rensa
+about|Om
+about_text|Stream %s. Ingen reklam och ingen spårning. Appen ansluter bara till källorna du lägger till och till adresserna i dem.
+audio|Ljud
+subtitles|Undertexter
+audio_and_subtitles|Ljud och undertexter
+track|Spår %d
+next_episode|Nästa avsnitt
+next_in|Nästa avsnitt om %d
+audio_unsupported|Ljudformatet kan inte spelas upp
+err_unreachable|Det går inte att nå leverantören. Kontrollera adressen och din anslutning.
+err_rejected|Leverantören godkände inte användarnamnet eller lösenordet.
+err_expired|Kontot har gått ut.
+err_too_many|Kontot används redan på en annan enhet.
+err_unavailable|Det här är inte tillgängligt just nu.
+err_unsupported|Videoformatet kan inte spelas upp.
+err_bad_data|Leverantören skickade ett oväntat svar.
+err_empty|Leverantören skickade en tom lista, så den tidigare behölls.

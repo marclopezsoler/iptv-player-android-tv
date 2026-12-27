@@ -1,0 +1,122 @@
+home|หน้าแรก
+films|ภาพยนตร์
+series|ซีรีส์
+live|ทีวีสด
+search|ค้นหา
+settings|การตั้งค่า
+continue_watching|ดูต่อ
+favourites|รายการโปรด
+favourite_channels|ช่องโปรด
+recent_films|ภาพยนตร์ที่เพิ่มล่าสุด
+recent_series|ซีรีส์ที่เพิ่มล่าสุด
+play|เล่น
+resume|เล่นต่อ
+start_over|เริ่มตั้งแต่ต้น
+details|รายละเอียด
+add_favourite|เพิ่มในรายการโปรด
+remove_favourite|นำออกจากรายการโปรด
+see_all|ดูทั้งหมด
+edit_categories|แก้ไขหมวดหมู่
+edit_hint|กด OK เพื่อแสดงหรือซ่อน กดซ้ายหรือขวาเพื่อเลื่อนขึ้นหรือลง
+hidden|ซ่อนอยู่
+other|อื่นๆ
+sort_added|เพิ่มล่าสุด
+sort_title|ชื่อเรื่อง
+sort_year|ปี
+sort_rating|คะแนน
+season|ซีซัน %d
+episode|ตอนที่ %d
+season_episode|S%1$d E%2$d
+cast|นักแสดง
+director|ผู้กำกับ
+search_hint|ภาพยนตร์ ซีรีส์ และช่อง
+no_results|ไม่พบผลลัพธ์
+channels|ช่อง
+guide|ผังรายการ
+next|ถัดไป
+no_guide|ไม่มีข้อมูลผังรายการ
+catch_up|รายการย้อนหลัง
+channel_hint|กด OK ค้างไว้เพื่อเพิ่มหรือนำออกจากรายการโปรด
+welcome|ยินดีต้อนรับสู่ Stream
+choose_login|คุณต้องการเริ่มต้นอย่างไร
+xtream|Xtream Codes
+xtream_desc|เซิร์ฟเวอร์ ชื่อผู้ใช้ และรหัสผ่าน
+m3u_link|ลิงก์ M3U
+m3u_link_desc|ที่อยู่ของเพลย์ลิสต์
+m3u_file|ไฟล์ M3U
+m3u_file_desc|เพลย์ลิสต์ที่บันทึกไว้ในทีวีเครื่องนี้
+m3u_file_help|เปิดไฟล์ .m3u จากแอปจัดการไฟล์ เช่น X-plore แล้วเลือก Stream ระบบจะคัดลอกรายการมาไว้ในแอปนี้
+free|ช่องฟรี
+free_desc|ทีวีและวิทยุสาธารณะ ไม่ต้องมีบัญชี
+free_pick|เลือกประเทศ
+free_note|ลิงก์มาจาก %s และนำไปยังสตรีมของสถานีเอง บางลิงก์อาจใช้ไม่ได้ หรือดูได้เฉพาะในประเทศนั้นๆ
+profile_name|ชื่อโปรไฟล์
+server|ที่อยู่เซิร์ฟเวอร์
+username|ชื่อผู้ใช้
+password|รหัสผ่าน
+playlist_link|ลิงก์เพลย์ลิสต์
+guide_link|ลิงก์ผังรายการ (ไม่บังคับ)
+connect|เชื่อมต่อ
+connecting|กำลังเชื่อมต่อ…
+save|บันทึก
+use_xtream|ลิงก์นี้เป็นบัญชี Xtream หากเข้าสู่ระบบด้วยวิธีนั้น คุณจะได้คำอธิบาย ภาพปก และรายการย้อนหลังด้วย
+use_xtream_yes|ใช้ Xtream
+use_xtream_no|ใช้เป็นเพลย์ลิสต์ต่อไป
+loading_catalogue|กำลังโหลดคลังเนื้อหา ครั้งแรกอาจใช้เวลาสองสามนาที
+empty_section|ยังไม่มีเนื้อหาที่นี่
+retry|ลองอีกครั้ง
+back|กลับ
+cancel|ยกเลิก
+delete|ลบ
+delete_profile|ลบ “%s” ไหม รายการโปรดและประวัติการดูจะถูกลบด้วย
+profiles|โปรไฟล์
+add_profile|เพิ่มโปรไฟล์
+in_use|ใช้งานอยู่
+edit|แก้ไข
+switch_to|ใช้โปรไฟล์นี้
+not_encrypted|ไม่ได้เข้ารหัส
+account|บัญชี
+expires|หมดอายุ %s
+no_expiry|ไม่มีวันหมดอายุ
+connections|จำนวนการเชื่อมต่อที่อนุญาต: %d
+catalogue|คลังเนื้อหา
+refresh_now|รีเฟรชเลย
+refreshing|กำลังรีเฟรช…
+updated|อัปเดตเมื่อ %s
+never|ยังไม่เคยอัปเดต
+playback|การเล่น
+audio_language|เสียงที่ต้องการ
+subtitle_language|คำบรรยายที่ต้องการ
+subtitle_size|ขนาดคำบรรยาย
+small|เล็ก
+medium|กลาง
+large|ใหญ่
+original|ต้นฉบับ
+off|ปิด
+on|เปิด
+match_rate|ปรับตามอัตรารีเฟรชของทีวี
+match_rate_desc|ภาพเคลื่อนไหวลื่นขึ้น หน้าจออาจดับไปชั่วครู่
+always_decode|ถอดรหัสเสียงเสมอ
+always_decode_desc|เปิดใช้หากภาพยนตร์บางเรื่องไม่มีเสียง
+home_shelf|แสดงบนหน้าจอหลักของทีวี
+home_shelf_desc|ภาพยนตร์และซีรีส์ที่ยังดูไม่จบ และช่องที่ดูล่าสุด แอปหน้าจอหลักอ่านชื่อเรื่องเหล่านี้ได้ ไม่แสดงเนื้อหาสำหรับผู้ใหญ่
+clear_history|ล้างประวัติการดู
+clear_history_ask|ล้างทุกอย่างใน “ดูต่อ” และเครื่องหมายดูแล้วทั้งหมดไหม
+clear|ล้าง
+about|เกี่ยวกับ
+about_text|Stream %s ไม่มีโฆษณาและไม่มีการติดตาม แอปจะเชื่อมต่อเฉพาะแหล่งที่คุณเพิ่มและที่อยู่ซึ่งระบุไว้ในแหล่งเหล่านั้น
+audio|เสียง
+subtitles|คำบรรยาย
+audio_and_subtitles|เสียงและคำบรรยาย
+track|แทร็ก %d
+next_episode|ตอนถัดไป
+next_in|ตอนถัดไปในอีก %d วินาที
+audio_unsupported|เล่นรูปแบบเสียงนี้ไม่ได้
+err_unreachable|ติดต่อผู้ให้บริการไม่ได้ โปรดตรวจสอบที่อยู่และการเชื่อมต่อ
+err_rejected|ผู้ให้บริการไม่ยอมรับชื่อผู้ใช้หรือรหัสผ่านนี้
+err_expired|บัญชีนี้หมดอายุแล้ว
+err_too_many|บัญชีนี้กำลังใช้งานอยู่ในอุปกรณ์อื่น
+err_unavailable|ไม่พร้อมให้รับชมในขณะนี้
+err_unsupported|เล่นรูปแบบวิดีโอนี้ไม่ได้
+err_bad_data|ผู้ให้บริการส่งข้อมูลที่ไม่คาดคิดมา
+err_empty|ผู้ให้บริการส่งรายการว่างเปล่ามา ระบบจึงเก็บรายการเดิมไว้

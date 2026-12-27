@@ -1,0 +1,122 @@
+home|בית
+films|סרטים
+series|סדרות
+live|שידור חי
+search|חיפוש
+settings|הגדרות
+continue_watching|המשך צפייה
+favourites|מועדפים
+favourite_channels|ערוצים מועדפים
+recent_films|סרטים שנוספו לאחרונה
+recent_series|סדרות שנוספו לאחרונה
+play|הפעלה
+resume|המשך
+start_over|מההתחלה
+details|פרטים
+add_favourite|הוספה למועדפים
+remove_favourite|הסרה מהמועדפים
+see_all|הצגת הכול
+edit_categories|עריכת קטגוריות
+edit_hint|OK מציג או מסתיר. שמאלה וימינה מזיזים למעלה או למטה.
+hidden|מוסתרת
+other|אחר
+sort_added|נוספו לאחרונה
+sort_title|שם
+sort_year|שנה
+sort_rating|דירוג
+season|עונה %d
+episode|פרק %d
+season_episode|ע%1$d פ%2$d
+cast|שחקנים
+director|בימוי
+search_hint|סרטים, סדרות וערוצים
+no_results|לא נמצאו תוצאות
+channels|ערוצים
+guide|לוח שידורים
+next|בהמשך
+no_guide|אין מידע על שידורים
+catch_up|תוכניות קודמות
+channel_hint|לחיצה ארוכה על OK מוסיפה למועדפים או מסירה מהם
+welcome|ברוכים הבאים ל-Stream
+choose_login|איך להתחיל?
+xtream|Xtream Codes
+xtream_desc|שרת, שם משתמש וסיסמה
+m3u_link|קישור M3U
+m3u_link_desc|כתובת של פלייליסט
+m3u_file|קובץ M3U
+m3u_file_desc|פלייליסט ששמור בטלוויזיה הזו
+m3u_file_help|יש לפתוח את קובץ ה-.m3u ממנהל קבצים, כמו X-plore, ולבחור ב-Stream. הרשימה תועתק לאפליקציה.
+free|ערוצים בחינם
+free_desc|טלוויזיה ורדיו ציבוריים, בלי חשבון
+free_pick|בחירת מדינה
+free_note|הקישורים מגיעים מ-%s ומובילים לשידורים של הערוצים עצמם. ייתכן שחלקם לא יפעלו, או יפעלו רק במדינה שלהם.
+profile_name|שם הפרופיל
+server|כתובת השרת
+username|שם משתמש
+password|סיסמה
+playlist_link|קישור לפלייליסט
+guide_link|קישור ללוח השידורים (אופציונלי)
+connect|התחברות
+connecting|מתבצעת התחברות…
+save|שמירה
+use_xtream|הקישור הזה שייך לחשבון Xtream. התחברות דרך החשבון תוסיף גם תיאורים, תמונות ותוכניות קודמות.
+use_xtream_yes|שימוש ב-Xtream
+use_xtream_no|להשאיר כפלייליסט
+loading_catalogue|התוכן בטעינה. בפעם הראשונה זה יכול לקחת כמה דקות.
+empty_section|אין כאן עדיין כלום
+retry|ניסיון חוזר
+back|חזרה
+cancel|ביטול
+delete|מחיקה
+delete_profile|למחוק את ״%s״? גם המועדפים והיסטוריית הצפייה יימחקו.
+profiles|פרופילים
+add_profile|הוספת פרופיל
+in_use|בשימוש
+edit|עריכה
+switch_to|שימוש בפרופיל הזה
+not_encrypted|לא מוצפן
+account|חשבון
+expires|בתוקף עד %s
+no_expiry|ללא תאריך תפוגה
+connections|חיבורים מותרים: %d
+catalogue|תוכן
+refresh_now|רענון עכשיו
+refreshing|מתבצע רענון…
+updated|עדכון אחרון: %s
+never|עוד לא עודכן
+playback|הפעלה
+audio_language|שפת אודיו מועדפת
+subtitle_language|שפת כתוביות מועדפת
+subtitle_size|גודל הכתוביות
+small|קטן
+medium|בינוני
+large|גדול
+original|שפת המקור
+off|כבוי
+on|פועל
+match_rate|התאמה לקצב הרענון של הטלוויזיה
+match_rate_desc|תנועה חלקה יותר. ייתכן שהמסך יוחשך לרגע.
+always_decode|פענוח אודיו תמיד
+always_decode_desc|כדאי להפעיל אם יש סרטים בלי קול.
+home_shelf|הצגה במסך הבית של הטלוויזיה
+home_shelf_desc|סרטים וסדרות שלא הסתיימו וערוצים אחרונים. אפליקציית מסך הבית יכולה לקרוא את השמות שלהם. תוכן למבוגרים לא יוצג אף פעם.
+clear_history|ניקוי היסטוריית הצפייה
+clear_history_ask|לנקות את כל מה שמופיע תחת ״המשך צפייה״ ואת כל סימוני הצפייה?
+clear|ניקוי
+about|מידע
+about_text|Stream %s. בלי פרסומות ובלי מעקב. האפליקציה מתחברת רק למקורות שהוספת ולכתובות שמופיעות בהם.
+audio|אודיו
+subtitles|כתוביות
+audio_and_subtitles|אודיו וכתוביות
+track|רצועה %d
+next_episode|הפרק הבא
+next_in|הפרק הבא בעוד %d שנ׳
+audio_unsupported|אי אפשר להפעיל את פורמט האודיו הזה
+err_unreachable|אין גישה לספק. כדאי לבדוק את הכתובת ואת החיבור לאינטרנט.
+err_rejected|הספק לא קיבל את שם המשתמש או הסיסמה.
+err_expired|פג התוקף של החשבון הזה.
+err_too_many|החשבון הזה כבר בשימוש במכשיר אחר.
+err_unavailable|התוכן הזה לא זמין כרגע.
+err_unsupported|אי אפשר להפעיל את פורמט הווידאו הזה.
+err_bad_data|התקבלה תשובה לא צפויה מהספק.
+err_empty|הספק שלח רשימה ריקה, ולכן הרשימה הקודמת נשמרה.

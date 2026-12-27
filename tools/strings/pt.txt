@@ -1,0 +1,122 @@
+home|Início
+films|Filmes
+series|Séries
+live|Em direto
+search|Pesquisar
+settings|Definições
+continue_watching|Continuar a ver
+favourites|Favoritos
+favourite_channels|Canais favoritos
+recent_films|Filmes adicionados recentemente
+recent_series|Séries adicionadas recentemente
+play|Reproduzir
+resume|Retomar
+start_over|Ver do início
+details|Detalhes
+add_favourite|Adicionar aos favoritos
+remove_favourite|Remover dos favoritos
+see_all|Ver tudo
+edit_categories|Editar categorias
+edit_hint|OK mostra ou oculta. Esquerda e direita movem para cima ou para baixo.
+hidden|Oculta
+other|Outros
+sort_added|Adicionados recentemente
+sort_title|Título
+sort_year|Ano
+sort_rating|Classificação
+season|Temporada %d
+episode|Episódio %d
+season_episode|T%1$d E%2$d
+cast|Elenco
+director|Realização
+search_hint|Filmes, séries e canais
+no_results|Nenhum resultado
+channels|Canais
+guide|Guia TV
+next|A seguir
+no_guide|Sem informação de programação
+catch_up|Programas anteriores
+channel_hint|Mantenha OK premido para adicionar ou remover um favorito
+welcome|Bem-vindo ao Stream
+choose_login|Como quer começar?
+xtream|Xtream Codes
+xtream_desc|Servidor, utilizador e palavra-passe
+m3u_link|Link M3U
+m3u_link_desc|O endereço de uma lista
+m3u_file|Ficheiro M3U
+m3u_file_desc|Uma lista guardada nesta TV
+m3u_file_help|Abra o ficheiro .m3u num gestor de ficheiros, como o X-plore, e escolha Stream. A lista é copiada para a aplicação.
+free|Canais gratuitos
+free_desc|TV e rádio em sinal aberto, sem conta
+free_pick|Escolha um país
+free_note|Os links vêm de %s e levam às emissões dos próprios canais. Alguns podem não funcionar, ou funcionar apenas no respetivo país.
+profile_name|Nome do perfil
+server|Endereço do servidor
+username|Nome de utilizador
+password|Palavra-passe
+playlist_link|Link da lista
+guide_link|Link do guia TV (opcional)
+connect|Ligar
+connecting|A ligar…
+save|Guardar
+use_xtream|Este link é de uma conta Xtream. Se entrar dessa forma, terá também descrições, imagens e programas anteriores.
+use_xtream_yes|Usar Xtream
+use_xtream_no|Manter como lista
+loading_catalogue|A carregar o seu catálogo. A primeira vez pode demorar alguns minutos.
+empty_section|Ainda não há nada aqui
+retry|Tentar novamente
+back|Voltar
+cancel|Cancelar
+delete|Eliminar
+delete_profile|Eliminar «%s»? Os favoritos e o histórico também serão eliminados.
+profiles|Perfis
+add_profile|Adicionar perfil
+in_use|Em uso
+edit|Editar
+switch_to|Usar este perfil
+not_encrypted|Não encriptado
+account|Conta
+expires|Expira em %s
+no_expiry|Sem data de validade
+connections|Ligações permitidas: %d
+catalogue|Catálogo
+refresh_now|Atualizar agora
+refreshing|A atualizar…
+updated|Atualizado: %s
+never|Nunca atualizado
+playback|Reprodução
+audio_language|Áudio preferido
+subtitle_language|Legendas preferidas
+subtitle_size|Tamanho das legendas
+small|Pequeno
+medium|Médio
+large|Grande
+original|Original
+off|Desativado
+on|Ativado
+match_rate|Ajustar à taxa de atualização da TV
+match_rate_desc|Movimento mais fluido. O ecrã pode ficar preto por instantes.
+always_decode|Descodificar sempre o áudio
+always_decode_desc|Ative se alguns filmes não tiverem som.
+home_shelf|Mostrar no ecrã principal da TV
+home_shelf_desc|Filmes e séries por acabar e canais recentes. A aplicação do ecrã principal pode ler os títulos. Nunca conteúdo para adultos.
+clear_history|Limpar histórico
+clear_history_ask|Limpar tudo em «Continuar a ver» e todas as marcas de visto?
+clear|Limpar
+about|Acerca de
+about_text|Stream %s. Sem anúncios nem rastreio. Só se liga às fontes que adicionar e aos endereços que estas indicam.
+audio|Áudio
+subtitles|Legendas
+audio_and_subtitles|Áudio e legendas
+track|Faixa %d
+next_episode|Episódio seguinte
+next_in|Episódio seguinte em %d
+audio_unsupported|Não é possível reproduzir este formato de áudio
+err_unreachable|Não é possível contactar o fornecedor. Verifique o endereço e a sua ligação.
+err_rejected|O fornecedor não aceitou o nome de utilizador ou a palavra-passe.
+err_expired|Esta conta expirou.
+err_too_many|Esta conta já está a ser usada noutro dispositivo.
+err_unavailable|Não está disponível neste momento.
+err_unsupported|Não é possível reproduzir este formato de vídeo.
+err_bad_data|O fornecedor enviou uma resposta inesperada.
+err_empty|O fornecedor enviou uma lista vazia, por isso manteve-se a anterior.

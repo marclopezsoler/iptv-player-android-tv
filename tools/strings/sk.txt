@@ -1,0 +1,122 @@
+home|Domov
+films|Filmy
+series|Seriály
+live|Naživo
+search|Hľadať
+settings|Nastavenia
+continue_watching|Pokračovať v sledovaní
+favourites|Obľúbené
+favourite_channels|Obľúbené kanály
+recent_films|Nedávno pridané filmy
+recent_series|Nedávno pridané seriály
+play|Prehrať
+resume|Pokračovať
+start_over|Od začiatku
+details|Podrobnosti
+add_favourite|Pridať k obľúbeným
+remove_favourite|Odstrániť z obľúbených
+see_all|Zobraziť všetko
+edit_categories|Upraviť kategórie
+edit_hint|OK zobrazí alebo skryje. Doľava a doprava posúva nahor alebo nadol.
+hidden|Skrytá
+other|Ostatné
+sort_added|Nedávno pridané
+sort_title|Názov
+sort_year|Rok
+sort_rating|Hodnotenie
+season|%d. séria
+episode|%d. epizóda
+season_episode|S%1$d E%2$d
+cast|Hrajú
+director|Réžia
+search_hint|Filmy, seriály a kanály
+no_results|Nič sa nenašlo
+channels|Kanály
+guide|Program
+next|Nasleduje
+no_guide|Program nie je k dispozícii
+catch_up|Odvysielané relácie
+channel_hint|Podržaním OK pridáte alebo odstránite obľúbený kanál
+welcome|Víta vás Stream
+choose_login|Ako chcete začať?
+xtream|Xtream Codes
+xtream_desc|Server, používateľské meno a heslo
+m3u_link|Odkaz M3U
+m3u_link_desc|Adresa playlistu
+m3u_file|Súbor M3U
+m3u_file_desc|Playlist uložený v tomto televízore
+m3u_file_help|Otvorte súbor .m3u v správcovi súborov, napríklad X-plore, a vyberte Stream. Zoznam sa skopíruje do aplikácie.
+free|Bezplatné kanály
+free_desc|Voľne dostupná televízia a rádiá, bez účtu
+free_pick|Vyberte krajinu
+free_note|Odkazy pochádzajú z %s a vedú na streamy samotných vysielateľov. Niektoré nemusia fungovať alebo fungujú len vo svojej krajine.
+profile_name|Názov profilu
+server|Adresa servera
+username|Používateľské meno
+password|Heslo
+playlist_link|Odkaz na playlist
+guide_link|Odkaz na program (voliteľné)
+connect|Pripojiť
+connecting|Pripája sa…
+save|Uložiť
+use_xtream|Tento odkaz patrí k účtu Xtream. Ak sa prihlásite týmto spôsobom, získate aj popisy, obrázky a odvysielané relácie.
+use_xtream_yes|Použiť Xtream
+use_xtream_no|Ponechať ako playlist
+loading_catalogue|Načítava sa katalóg. Prvýkrát to môže trvať niekoľko minút.
+empty_section|Zatiaľ tu nič nie je
+retry|Skúsiť znova
+back|Späť
+cancel|Zrušiť
+delete|Odstrániť
+delete_profile|Odstrániť „%s“? Odstránia sa aj obľúbené položky a história.
+profiles|Profily
+add_profile|Pridať profil
+in_use|Používa sa
+edit|Upraviť
+switch_to|Použiť tento profil
+not_encrypted|Nešifrované
+account|Účet
+expires|Platnosť do: %s
+no_expiry|Bez obmedzenia platnosti
+connections|Povolené pripojenia: %d
+catalogue|Katalóg
+refresh_now|Aktualizovať
+refreshing|Aktualizuje sa…
+updated|Aktualizované: %s
+never|Zatiaľ neaktualizované
+playback|Prehrávanie
+audio_language|Preferovaný zvuk
+subtitle_language|Preferované titulky
+subtitle_size|Veľkosť titulkov
+small|Malá
+medium|Stredná
+large|Veľká
+original|Pôvodný
+off|Vypnuté
+on|Zapnuté
+match_rate|Prispôsobiť obnovovaciu frekvenciu
+match_rate_desc|Plynulejší pohyb. Obrazovka môže na chvíľu sčernieť.
+always_decode|Vždy dekódovať zvuk
+always_decode_desc|Zapnite, ak niektoré filmy nemajú zvuk.
+home_shelf|Zobrazovať na domovskej obrazovke televízora
+home_shelf_desc|Rozpozerané filmy a seriály a naposledy sledované kanály. Aplikácia domovskej obrazovky môže čítať ich názvy. Nikdy obsah pre dospelých.
+clear_history|Vymazať históriu sledovania
+clear_history_ask|Vymazať všetko v časti „Pokračovať v sledovaní“ a všetky označenia pozretých?
+clear|Vymazať
+about|O aplikácii
+about_text|Stream %s. Bez reklám a sledovania používateľov. Pripája sa len k zdrojom, ktoré pridáte, a k adresám, ktoré sú v nich uvedené.
+audio|Zvuk
+subtitles|Titulky
+audio_and_subtitles|Zvuk a titulky
+track|Stopa %d
+next_episode|Ďalšia epizóda
+next_in|Ďalšia epizóda o %d
+audio_unsupported|Tento formát zvuku sa nedá prehrať
+err_unreachable|K poskytovateľovi sa nedá pripojiť. Skontrolujte adresu a pripojenie.
+err_rejected|Poskytovateľ neprijal používateľské meno alebo heslo.
+err_expired|Platnosť tohto účtu vypršala.
+err_too_many|Tento účet sa už používa na inom zariadení.
+err_unavailable|Tento obsah teraz nie je k dispozícii.
+err_unsupported|Tento formát videa sa nedá prehrať.
+err_bad_data|Poskytovateľ poslal neočakávanú odpoveď.
+err_empty|Poskytovateľ poslal prázdny zoznam, preto zostal zachovaný predchádzajúci.

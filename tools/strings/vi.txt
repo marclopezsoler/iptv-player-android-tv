@@ -1,0 +1,122 @@
+home|Trang chủ
+films|Phim lẻ
+series|Phim bộ
+live|Trực tiếp
+search|Tìm kiếm
+settings|Cài đặt
+continue_watching|Xem tiếp
+favourites|Yêu thích
+favourite_channels|Kênh yêu thích
+recent_films|Phim lẻ mới thêm
+recent_series|Phim bộ mới thêm
+play|Phát
+resume|Tiếp tục
+start_over|Xem từ đầu
+details|Chi tiết
+add_favourite|Thêm vào mục yêu thích
+remove_favourite|Xóa khỏi mục yêu thích
+see_all|Xem tất cả
+edit_categories|Chỉnh sửa danh mục
+edit_hint|Nhấn OK để hiện hoặc ẩn. Nhấn trái, phải để chuyển lên hoặc xuống.
+hidden|Đã ẩn
+other|Khác
+sort_added|Mới thêm
+sort_title|Tên
+sort_year|Năm
+sort_rating|Điểm đánh giá
+season|Mùa %d
+episode|Tập %d
+season_episode|M%1$d T%2$d
+cast|Diễn viên
+director|Đạo diễn
+search_hint|Phim lẻ, phim bộ và kênh
+no_results|Không tìm thấy kết quả
+channels|Kênh
+guide|Lịch phát sóng
+next|Tiếp theo
+no_guide|Không có thông tin lịch phát sóng
+catch_up|Xem lại
+channel_hint|Nhấn giữ OK để thêm hoặc xóa mục yêu thích
+welcome|Chào mừng bạn đến với Stream
+choose_login|Bạn muốn bắt đầu bằng cách nào?
+xtream|Xtream Codes
+xtream_desc|Máy chủ, tên người dùng và mật khẩu
+m3u_link|Đường liên kết M3U
+m3u_link_desc|Địa chỉ của danh sách phát
+m3u_file|Tệp M3U
+m3u_file_desc|Danh sách phát lưu trên TV này
+m3u_file_help|Mở tệp .m3u trong trình quản lý tệp, chẳng hạn như X-plore, rồi chọn Stream. Danh sách sẽ được sao chép vào ứng dụng này.
+free|Kênh miễn phí
+free_desc|Truyền hình và radio công cộng, không cần tài khoản
+free_pick|Chọn quốc gia
+free_note|Các đường liên kết lấy từ %s và dẫn đến luồng phát của chính các đài. Một số có thể không hoạt động hoặc chỉ xem được tại quốc gia của đài.
+profile_name|Tên hồ sơ
+server|Địa chỉ máy chủ
+username|Tên người dùng
+password|Mật khẩu
+playlist_link|Liên kết danh sách phát
+guide_link|Liên kết lịch phát sóng (không bắt buộc)
+connect|Kết nối
+connecting|Đang kết nối…
+save|Lưu
+use_xtream|Đây là liên kết của tài khoản Xtream. Khi đăng nhập theo cách đó, bạn còn có phần mô tả, hình ảnh và các chương trình xem lại.
+use_xtream_yes|Dùng Xtream
+use_xtream_no|Giữ dạng danh sách phát
+loading_catalogue|Đang tải danh mục nội dung. Lần đầu có thể mất vài phút.
+empty_section|Chưa có nội dung nào
+retry|Thử lại
+back|Quay lại
+cancel|Hủy
+delete|Xóa
+delete_profile|Xóa “%s”? Mục yêu thích và nhật ký xem của hồ sơ này cũng sẽ bị xóa.
+profiles|Hồ sơ
+add_profile|Thêm hồ sơ
+in_use|Đang dùng
+edit|Chỉnh sửa
+switch_to|Dùng hồ sơ này
+not_encrypted|Không được mã hóa
+account|Tài khoản
+expires|Hết hạn: %s
+no_expiry|Không có ngày hết hạn
+connections|Số kết nối cho phép: %d
+catalogue|Nội dung
+refresh_now|Cập nhật ngay
+refreshing|Đang cập nhật…
+updated|Cập nhật: %s
+never|Chưa cập nhật lần nào
+playback|Phát nội dung
+audio_language|Âm thanh ưu tiên
+subtitle_language|Phụ đề ưu tiên
+subtitle_size|Cỡ chữ phụ đề
+small|Nhỏ
+medium|Vừa
+large|Lớn
+original|Nguyên gốc
+off|Tắt
+on|Bật
+match_rate|Khớp tần số quét của TV
+match_rate_desc|Chuyển động mượt hơn. Màn hình có thể tối đen trong giây lát.
+always_decode|Luôn giải mã âm thanh
+always_decode_desc|Hãy bật nếu một số phim không có tiếng.
+home_shelf|Hiện trên màn hình chính của TV
+home_shelf_desc|Phim lẻ và phim bộ đang xem dở, cùng các kênh gần đây. Ứng dụng màn hình chính có thể đọc tên của chúng. Không bao giờ có nội dung người lớn.
+clear_history|Xóa nhật ký xem
+clear_history_ask|Xóa mọi nội dung trong “Xem tiếp” và tất cả dấu đã xem?
+clear|Xóa
+about|Giới thiệu
+about_text|Stream %s. Không quảng cáo, không theo dõi. Ứng dụng chỉ kết nối với các nguồn bạn thêm và những địa chỉ có trong đó.
+audio|Âm thanh
+subtitles|Phụ đề
+audio_and_subtitles|Âm thanh và phụ đề
+track|Bản %d
+next_episode|Tập tiếp theo
+next_in|Tập tiếp theo sau %d giây
+audio_unsupported|Không phát được định dạng âm thanh này
+err_unreachable|Không kết nối được với nhà cung cấp. Hãy kiểm tra địa chỉ và kết nối mạng.
+err_rejected|Nhà cung cấp không chấp nhận tên người dùng hoặc mật khẩu này.
+err_expired|Tài khoản này đã hết hạn.
+err_too_many|Tài khoản này đang được dùng trên một thiết bị khác.
+err_unavailable|Nội dung này hiện không xem được.
+err_unsupported|Không phát được định dạng video này.
+err_bad_data|Nhà cung cấp gửi về dữ liệu không như mong đợi.
+err_empty|Nhà cung cấp gửi về danh sách trống nên danh sách trước đó được giữ lại.

@@ -34,14 +34,12 @@
     <string name="no_results">Ez da ezer aurkitu</string>
     <string name="channels">Kanalak</string>
     <string name="guide">Gida</string>
-    <string name="now">Orain</string>
     <string name="next">Hurrengoa</string>
     <string name="no_guide">Ez dago programazio-informaziorik</string>
     <string name="catch_up">Aurreko saioak</string>
-    <string name="watch">Ikusi</string>
     <string name="channel_hint">Eduki OK sakatuta gogokoa gehitzeko edo kentzeko</string>
     <string name="welcome">Ongi etorri Stream-era</string>
-    <string name="choose_login">Nola konektatzen zara zure hornitzailera?</string>
+    <string name="choose_login">Nola hasi nahi duzu?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Zerbitzaria, erabiltzailea eta pasahitza</string>
     <string name="m3u_link">M3U esteka</string>
@@ -49,6 +47,10 @@
     <string name="m3u_file">M3U fitxategia</string>
     <string name="m3u_file_desc">Telebista honetan gordetako zerrenda bat</string>
     <string name="m3u_file_help">Ireki .m3u fitxategia fitxategi-kudeatzaile batetik, X-plore adibidez, eta aukeratu Stream. Zerrenda aplikaziora kopiatzen da.</string>
+    <string name="free">Doako kanalak</string>
+    <string name="free_desc">Telebista eta irrati irekiak, konturik gabe</string>
+    <string name="free_pick">Aukeratu herrialde bat</string>
+    <string name="free_note">Estekak %s iturritik datoz eta kanalen beren emisioetara daramate. Baliteke batzuek ez funtzionatzea, edo beren herrialdean soilik funtzionatzea.</string>
     <string name="profile_name">Profilaren izena</string>
     <string name="server">Zerbitzariaren helbidea</string>
     <string name="username">Erabiltzailea</string>
@@ -103,7 +105,7 @@
     <string name="clear_history_ask">«Jarraitu ikusten» ataleko guztia eta ikusitako marka guztiak ezabatu nahi dituzu?</string>
     <string name="clear">Garbitu</string>
     <string name="about">Honi buruz</string>
-    <string name="about_text">Stream %s. Iragarkirik eta jarraipenik gabe. Zure hornitzailera eta hark emandako helbideetara soilik konektatzen da.</string>
+    <string name="about_text">Stream %s. Iragarkirik eta jarraipenik gabe. Gehitzen dituzun iturrietara eta haiek adierazitako helbideetara soilik konektatzen da.</string>
     <string name="audio">Audioa</string>
     <string name="subtitles">Azpitituluak</string>
     <string name="audio_and_subtitles">Audioa eta azpitituluak</string>

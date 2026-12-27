@@ -1,0 +1,122 @@
+home|Inici
+films|Pel·lícules
+series|Sèries
+live|En directe
+search|Cerca
+settings|Configuració
+continue_watching|Continua mirant
+favourites|Preferits
+favourite_channels|Canals preferits
+recent_films|Pel·lícules afegides fa poc
+recent_series|Sèries afegides fa poc
+play|Reprodueix
+resume|Continua
+start_over|Des del principi
+details|Detalls
+add_favourite|Afegeix a preferits
+remove_favourite|Treu de preferits
+see_all|Mostra-ho tot
+edit_categories|Edita les categories
+edit_hint|OK mostra o amaga. Esquerra i dreta la mouen amunt o avall.
+hidden|Amagada
+other|Altres
+sort_added|Afegides fa poc
+sort_title|Títol
+sort_year|Any
+sort_rating|Puntuació
+season|Temporada %d
+episode|Episodi %d
+season_episode|T%1$d E%2$d
+cast|Repartiment
+director|Direcció
+search_hint|Pel·lícules, sèries i canals
+no_results|No s'ha trobat res
+channels|Canals
+guide|Guia
+next|Després
+no_guide|Sense informació de guia
+catch_up|Programes anteriors
+channel_hint|Mantén premut OK per afegir o treure un preferit
+welcome|Benvingut a Stream
+choose_login|Com vols començar?
+xtream|Xtream Codes
+xtream_desc|Servidor, usuari i contrasenya
+m3u_link|Enllaç M3U
+m3u_link_desc|L'adreça d'una llista
+m3u_file|Fitxer M3U
+m3u_file_desc|Una llista desada en aquest televisor
+m3u_file_help|Obre el fitxer .m3u des d'un gestor de fitxers, com ara X-plore, i tria Stream. La llista es copia dins de l'app.
+free|Canals gratuïts
+free_desc|TV i ràdio en obert, sense compte
+free_pick|Tria un país
+free_note|Els enllaços provenen de %s i porten a les emissions dels mateixos canals. Pot ser que alguns no funcionin, o només dins del seu país.
+profile_name|Nom del perfil
+server|Adreça del servidor
+username|Usuari
+password|Contrasenya
+playlist_link|Enllaç de la llista
+guide_link|Enllaç de la guia (opcional)
+connect|Connecta
+connecting|S'està connectant…
+save|Desa
+use_xtream|Aquest enllaç és un compte Xtream. Si hi entres així, també tindràs descripcions, imatges i programes anteriors.
+use_xtream_yes|Fes servir Xtream
+use_xtream_no|Deixa-ho com a llista
+loading_catalogue|S'està carregant el catàleg. El primer cop pot trigar uns minuts.
+empty_section|Encara no hi ha res
+retry|Torna-ho a provar
+back|Enrere
+cancel|Cancel·la
+delete|Suprimeix
+delete_profile|Vols suprimir «%s»? També se'n suprimiran els preferits i l'historial.
+profiles|Perfils
+add_profile|Afegeix un perfil
+in_use|En ús
+edit|Edita
+switch_to|Fes servir aquest perfil
+not_encrypted|Sense xifrar
+account|Compte
+expires|Caduca el %s
+no_expiry|Sense data de caducitat
+connections|Connexions permeses: %d
+catalogue|Catàleg
+refresh_now|Actualitza ara
+refreshing|S'està actualitzant…
+updated|Actualitzat %s
+never|No s'ha actualitzat mai
+playback|Reproducció
+audio_language|Àudio preferit
+subtitle_language|Subtítols preferits
+subtitle_size|Mida dels subtítols
+small|Petita
+medium|Mitjana
+large|Gran
+original|Original
+off|Desactivat
+on|Activat
+match_rate|Adapta la freqüència del televisor
+match_rate_desc|Moviment més fluid. La pantalla pot quedar negra un moment.
+always_decode|Descodifica sempre l'àudio
+always_decode_desc|Activa-ho si alguna pel·lícula no té so.
+home_shelf|Mostra a la pantalla d'inici del televisor
+home_shelf_desc|Pel·lícules i sèries a mitges, i canals recents. L'aplicació de la pantalla d'inici en pot llegir els títols. Mai contingut per a adults.
+clear_history|Esborra l'historial
+clear_history_ask|Vols esborrar tot el que hi ha a «Continua mirant» i totes les marques de vist?
+clear|Esborra
+about|Quant a
+about_text|Stream %s. Sense anuncis ni seguiment. Només es connecta a les fonts que afegeixes i a les adreces que aquestes indiquen.
+audio|Àudio
+subtitles|Subtítols
+audio_and_subtitles|Àudio i subtítols
+track|Pista %d
+next_episode|Episodi següent
+next_in|Episodi següent en %d
+audio_unsupported|Aquest format d'àudio no es pot reproduir
+err_unreachable|No es pot contactar amb el proveïdor. Comprova l'adreça i la connexió.
+err_rejected|El proveïdor no ha acceptat l'usuari o la contrasenya.
+err_expired|Aquest compte ha caducat.
+err_too_many|Aquest compte ja s'està fent servir en un altre dispositiu.
+err_unavailable|Ara mateix no està disponible.
+err_unsupported|Aquest format de vídeo no es pot reproduir.
+err_bad_data|El proveïdor ha enviat una resposta inesperada.
+err_empty|El proveïdor ha enviat una llista buida i s'ha conservat l'anterior.

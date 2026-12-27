@@ -1,0 +1,122 @@
+home|Domů
+films|Filmy
+series|Seriály
+live|Živě
+search|Hledat
+settings|Nastavení
+continue_watching|Pokračovat ve sledování
+favourites|Oblíbené
+favourite_channels|Oblíbené kanály
+recent_films|Nově přidané filmy
+recent_series|Nově přidané seriály
+play|Přehrát
+resume|Pokračovat
+start_over|Od začátku
+details|Podrobnosti
+add_favourite|Přidat do oblíbených
+remove_favourite|Odebrat z oblíbených
+see_all|Zobrazit vše
+edit_categories|Upravit kategorie
+edit_hint|OK zobrazí nebo skryje. Doleva a doprava posouvá nahoru nebo dolů.
+hidden|Skrytá
+other|Ostatní
+sort_added|Nově přidané
+sort_title|Název
+sort_year|Rok
+sort_rating|Hodnocení
+season|%d. série
+episode|%d. epizoda
+season_episode|S%1$d E%2$d
+cast|Hrají
+director|Režie
+search_hint|Filmy, seriály a kanály
+no_results|Nic nenalezeno
+channels|Kanály
+guide|Program
+next|Následuje
+no_guide|Program není k dispozici
+catch_up|Odvysílané pořady
+channel_hint|Podržením OK přidáte nebo odeberete oblíbený kanál
+welcome|Vítá vás Stream
+choose_login|Jak chcete začít?
+xtream|Xtream Codes
+xtream_desc|Server, uživatelské jméno a heslo
+m3u_link|Odkaz M3U
+m3u_link_desc|Adresa playlistu
+m3u_file|Soubor M3U
+m3u_file_desc|Playlist uložený v této televizi
+m3u_file_help|Otevřete soubor .m3u ve správci souborů, například X-plore, a zvolte Stream. Seznam se zkopíruje do aplikace.
+free|Kanály zdarma
+free_desc|Volně dostupná televize a rádia, bez účtu
+free_pick|Vyberte zemi
+free_note|Odkazy pocházejí z %s a vedou na streamy samotných vysílatelů. Některé nemusí fungovat nebo fungují jen ve své zemi.
+profile_name|Název profilu
+server|Adresa serveru
+username|Uživatelské jméno
+password|Heslo
+playlist_link|Odkaz na playlist
+guide_link|Odkaz na program (volitelné)
+connect|Připojit
+connecting|Připojování…
+save|Uložit
+use_xtream|Tento odkaz patří k účtu Xtream. Když se přihlásíte tímto způsobem, získáte i popisy, obrázky a odvysílané pořady.
+use_xtream_yes|Použít Xtream
+use_xtream_no|Ponechat jako playlist
+loading_catalogue|Načítá se katalog. Napoprvé to může trvat několik minut.
+empty_section|Zatím tu nic není
+retry|Zkusit znovu
+back|Zpět
+cancel|Zrušit
+delete|Smazat
+delete_profile|Smazat „%s“? Smažou se i oblíbené položky a historie.
+profiles|Profily
+add_profile|Přidat profil
+in_use|Používá se
+edit|Upravit
+switch_to|Použít tento profil
+not_encrypted|Nešifrováno
+account|Účet
+expires|Platnost do: %s
+no_expiry|Bez omezení platnosti
+connections|Povolená připojení: %d
+catalogue|Katalog
+refresh_now|Aktualizovat
+refreshing|Aktualizace…
+updated|Aktualizováno: %s
+never|Zatím neaktualizováno
+playback|Přehrávání
+audio_language|Preferovaný zvuk
+subtitle_language|Preferované titulky
+subtitle_size|Velikost titulků
+small|Malá
+medium|Střední
+large|Velká
+original|Původní
+off|Vypnuto
+on|Zapnuto
+match_rate|Přizpůsobit obnovovací frekvenci
+match_rate_desc|Plynulejší pohyb. Obrazovka může na chvíli zčernat.
+always_decode|Vždy dekódovat zvuk
+always_decode_desc|Zapněte, pokud některé filmy nemají zvuk.
+home_shelf|Zobrazovat na domovské obrazovce televize
+home_shelf_desc|Rozkoukané filmy a seriály a naposledy sledované kanály. Aplikace domovské obrazovky může číst jejich názvy. Nikdy obsah pro dospělé.
+clear_history|Vymazat historii sledování
+clear_history_ask|Vymazat vše v části „Pokračovat ve sledování“ a všechna označení zhlédnutých?
+clear|Vymazat
+about|O aplikaci
+about_text|Stream %s. Bez reklam a sledování uživatelů. Připojuje se jen ke zdrojům, které přidáte, a k adresám v nich uvedeným.
+audio|Zvuk
+subtitles|Titulky
+audio_and_subtitles|Zvuk a titulky
+track|Stopa %d
+next_episode|Další epizoda
+next_in|Další epizoda za %d
+audio_unsupported|Tento formát zvuku nelze přehrát
+err_unreachable|K poskytovateli se nelze připojit. Zkontrolujte adresu a připojení.
+err_rejected|Poskytovatel nepřijal uživatelské jméno nebo heslo.
+err_expired|Platnost tohoto účtu vypršela.
+err_too_many|Tento účet se už používá na jiném zařízení.
+err_unavailable|Tento obsah teď není k dispozici.
+err_unsupported|Tento formát videa nelze přehrát.
+err_bad_data|Poskytovatel poslal neočekávanou odpověď.
+err_empty|Poskytovatel poslal prázdný seznam, proto zůstal zachován předchozí.

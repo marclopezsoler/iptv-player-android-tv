@@ -24,6 +24,7 @@ sealed interface Route {
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route
     data class Past(val channel: Item, val programme: Programme) : Route
+    data class Choose(val title: String, val options: List<Option>, val selected: String, val onPick: (String) -> Unit) : Route
     data class Ask(val text: String, val yes: String, val action: () -> Unit) : Route
 }
 

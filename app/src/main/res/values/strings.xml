@@ -35,14 +35,12 @@
     <string name="no_results">Nothing found</string>
     <string name="channels">Channels</string>
     <string name="guide">Guide</string>
-    <string name="now">Now</string>
     <string name="next">Next</string>
     <string name="no_guide">No guide information</string>
     <string name="catch_up">Past programmes</string>
-    <string name="watch">Watch</string>
     <string name="channel_hint">Hold OK to add or remove a favourite</string>
     <string name="welcome">Welcome to Stream</string>
-    <string name="choose_login">How do you connect to your provider?</string>
+    <string name="choose_login">How do you want to start?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Server, username and password</string>
     <string name="m3u_link">M3U link</string>
@@ -50,6 +48,10 @@
     <string name="m3u_file">M3U file</string>
     <string name="m3u_file_desc">A playlist stored on this TV</string>
     <string name="m3u_file_help">Open the .m3u file from a file manager, such as X-plore, and choose Stream. The list is copied into this app.</string>
+    <string name="free">Free channels</string>
+    <string name="free_desc">Public TV and radio, no account</string>
+    <string name="free_pick">Choose a country</string>
+    <string name="free_note">The links come from %s and lead to the broadcasters\' own streams. Some may not work, or only inside their country.</string>
     <string name="profile_name">Profile name</string>
     <string name="server">Server address</string>
     <string name="username">Username</string>
@@ -104,7 +106,7 @@
     <string name="clear_history_ask">Clear everything under “Continue watching” and all watched marks?</string>
     <string name="clear">Clear</string>
     <string name="about">About</string>
-    <string name="about_text">Stream %s. No ads and no tracking. It connects only to your provider and to the addresses your provider supplies.</string>
+    <string name="about_text">Stream %s. No ads and no tracking. It connects only to the sources you add and to the addresses they list.</string>
     <string name="audio">Audio</string>
     <string name="subtitles">Subtitles</string>
     <string name="audio_and_subtitles">Audio and subtitles</string>

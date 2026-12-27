@@ -1,0 +1,122 @@
+home|Hasiera
+films|Filmak
+series|Telesailak
+live|Zuzenean
+search|Bilatu
+settings|Ezarpenak
+continue_watching|Jarraitu ikusten
+favourites|Gogokoak
+favourite_channels|Kanal gogokoak
+recent_films|Gehitutako azken filmak
+recent_series|Gehitutako azken telesailak
+play|Erreproduzitu
+resume|Jarraitu
+start_over|Hasieratik
+details|Xehetasunak
+add_favourite|Gehitu gogokoetara
+remove_favourite|Kendu gogokoetatik
+see_all|Ikusi guztiak
+edit_categories|Editatu kategoriak
+edit_hint|OK sakatuta, erakutsi edo ezkutatu. Ezkerrera eta eskuinera, gora edo behera mugitu.
+hidden|Ezkutatuta
+other|Besteak
+sort_added|Gehitutako azkenak
+sort_title|Izenburua
+sort_year|Urtea
+sort_rating|Balorazioa
+season|%d. denboraldia
+episode|%d. atala
+season_episode|D%1$d A%2$d
+cast|Aktoreak
+director|Zuzendaritza
+search_hint|Filmak, telesailak eta kanalak
+no_results|Ez da ezer aurkitu
+channels|Kanalak
+guide|Gida
+next|Hurrengoa
+no_guide|Ez dago programazio-informaziorik
+catch_up|Aurreko saioak
+channel_hint|Eduki OK sakatuta gogokoa gehitzeko edo kentzeko
+welcome|Ongi etorri Stream-era
+choose_login|Nola hasi nahi duzu?
+xtream|Xtream Codes
+xtream_desc|Zerbitzaria, erabiltzailea eta pasahitza
+m3u_link|M3U esteka
+m3u_link_desc|Zerrenda baten helbidea
+m3u_file|M3U fitxategia
+m3u_file_desc|Telebista honetan gordetako zerrenda bat
+m3u_file_help|Ireki .m3u fitxategia fitxategi-kudeatzaile batetik, X-plore adibidez, eta aukeratu Stream. Zerrenda aplikaziora kopiatzen da.
+free|Doako kanalak
+free_desc|Telebista eta irrati irekiak, konturik gabe
+free_pick|Aukeratu herrialde bat
+free_note|Estekak %s iturritik datoz eta kanalen beren emisioetara daramate. Baliteke batzuek ez funtzionatzea, edo beren herrialdean soilik funtzionatzea.
+profile_name|Profilaren izena
+server|Zerbitzariaren helbidea
+username|Erabiltzailea
+password|Pasahitza
+playlist_link|Zerrendaren esteka
+guide_link|Gidaren esteka (aukerakoa)
+connect|Konektatu
+connecting|Konektatzen…
+save|Gorde
+use_xtream|Esteka hau Xtream kontu bat da. Horrela sartuz gero, deskribapenak, irudiak eta aurreko saioak ere izango dituzu.
+use_xtream_yes|Erabili Xtream
+use_xtream_no|Utzi zerrenda gisa
+loading_catalogue|Katalogoa kargatzen. Lehen aldian minutu batzuk behar izan daitezke.
+empty_section|Oraindik ez dago ezer hemen
+retry|Saiatu berriro
+back|Atzera
+cancel|Utzi
+delete|Ezabatu
+delete_profile|«%s» ezabatu nahi duzu? Haren gogokoak eta historia ere ezabatuko dira.
+profiles|Profilak
+add_profile|Gehitu profila
+in_use|Erabiltzen
+edit|Editatu
+switch_to|Erabili profil hau
+not_encrypted|Zifratu gabe
+account|Kontua
+expires|Iraungitze-data: %s
+no_expiry|Iraungitze-datarik gabe
+connections|Baimendutako konexioak: %d
+catalogue|Katalogoa
+refresh_now|Eguneratu orain
+refreshing|Eguneratzen…
+updated|Eguneratuta: %s
+never|Inoiz eguneratu gabe
+playback|Erreprodukzioa
+audio_language|Audio hobetsia
+subtitle_language|Azpititulu hobetsiak
+subtitle_size|Azpitituluen tamaina
+small|Txikia
+medium|Ertaina
+large|Handia
+original|Jatorrizkoa
+off|Desaktibatuta
+on|Aktibatuta
+match_rate|Egokitu telebistaren maiztasuna
+match_rate_desc|Mugimendu leunagoa. Pantaila une batez beltz gera daiteke.
+always_decode|Deskodetu beti audioa
+always_decode_desc|Aktibatu film batzuek soinurik ez badute.
+home_shelf|Erakutsi telebistaren hasierako pantailan
+home_shelf_desc|Amaitu gabeko filmak eta telesailak, eta azken kanalak. Hasierako pantailako aplikazioak haien izenburuak irakur ditzake. Inoiz ez helduentzako edukirik.
+clear_history|Garbitu historia
+clear_history_ask|«Jarraitu ikusten» ataleko guztia eta ikusitako marka guztiak ezabatu nahi dituzu?
+clear|Garbitu
+about|Honi buruz
+about_text|Stream %s. Iragarkirik eta jarraipenik gabe. Gehitzen dituzun iturrietara eta haiek adierazitako helbideetara soilik konektatzen da.
+audio|Audioa
+subtitles|Azpitituluak
+audio_and_subtitles|Audioa eta azpitituluak
+track|%d. pista
+next_episode|Hurrengo atala
+next_in|Hurrengo atala: %d
+audio_unsupported|Audio-formatu hau ezin da erreproduzitu
+err_unreachable|Ezin da hornitzailearekin konektatu. Egiaztatu helbidea eta konexioa.
+err_rejected|Hornitzaileak ez du erabiltzailea edo pasahitza onartu.
+err_expired|Kontu hau iraungi da.
+err_too_many|Kontu hau beste gailu batean erabiltzen ari da.
+err_unavailable|Une honetan ez dago erabilgarri.
+err_unsupported|Bideo-formatu hau ezin da erreproduzitu.
+err_bad_data|Hornitzaileak ustekabeko erantzun bat bidali du.
+err_empty|Hornitzaileak zerrenda huts bat bidali du, eta aurrekoa gorde da.

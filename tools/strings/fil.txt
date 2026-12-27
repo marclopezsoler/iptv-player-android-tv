@@ -1,0 +1,122 @@
+home|Home
+films|Mga Pelikula
+series|Mga Serye
+live|Live
+search|Maghanap
+settings|Mga Setting
+continue_watching|Ituloy ang panonood
+favourites|Mga Paborito
+favourite_channels|Mga paboritong channel
+recent_films|Mga bagong dagdag na pelikula
+recent_series|Mga bagong dagdag na serye
+play|I-play
+resume|Ituloy
+start_over|Magsimula ulit
+details|Mga Detalye
+add_favourite|Idagdag sa mga paborito
+remove_favourite|Alisin sa mga paborito
+see_all|Tingnan lahat
+edit_categories|I-edit ang mga kategorya
+edit_hint|OK para ipakita o itago. Kaliwa at kanan para ilipat pataas o pababa.
+hidden|Nakatago
+other|Iba pa
+sort_added|Bagong dagdag
+sort_title|Pamagat
+sort_year|Taon
+sort_rating|Rating
+season|Season %d
+episode|Episode %d
+season_episode|S%1$d E%2$d
+cast|Cast
+director|Direktor
+search_hint|Mga pelikula, serye, at channel
+no_results|Walang nahanap
+channels|Mga Channel
+guide|Gabay
+next|Susunod
+no_guide|Walang impormasyon sa gabay
+catch_up|Mga nakaraang palabas
+channel_hint|Pindutin nang matagal ang OK para magdagdag o mag-alis ng paborito
+welcome|Welcome sa Stream
+choose_login|Paano mo gustong magsimula?
+xtream|Xtream Codes
+xtream_desc|Server, username, at password
+m3u_link|Link ng M3U
+m3u_link_desc|Address ng playlist
+m3u_file|M3U file
+m3u_file_desc|Playlist na naka-save sa TV na ito
+m3u_file_help|Buksan ang .m3u file mula sa isang file manager, gaya ng X-plore, at piliin ang Stream. Makokopya ang listahan sa app na ito.
+free|Mga libreng channel
+free_desc|Pampublikong TV at radyo, walang account
+free_pick|Pumili ng bansa
+free_note|Galing sa %s ang mga link at papunta ang mga ito sa sariling stream ng mga broadcaster. Posibleng hindi gumana ang ilan, o gumana lang sa kanilang bansa.
+profile_name|Pangalan ng profile
+server|Address ng server
+username|Username
+password|Password
+playlist_link|Link ng playlist
+guide_link|Link ng gabay (opsyonal)
+connect|Kumonekta
+connecting|Kumokonekta…
+save|I-save
+use_xtream|Xtream account ang link na ito. Kung mag-sign in ka sa ganoong paraan, may makukuha ka ring mga paglalarawan, larawan, at nakaraang palabas.
+use_xtream_yes|Gamitin ang Xtream
+use_xtream_no|Panatilihing playlist
+loading_catalogue|Nilo-load ang iyong catalog. Posibleng tumagal nang ilang minuto sa unang pagkakataon.
+empty_section|Wala pang laman dito
+retry|Subukan ulit
+back|Bumalik
+cancel|Kanselahin
+delete|I-delete
+delete_profile|I-delete ang “%s”? Made-delete din ang mga paborito at history nito.
+profiles|Mga Profile
+add_profile|Magdagdag ng profile
+in_use|Ginagamit
+edit|I-edit
+switch_to|Gamitin ang profile na ito
+not_encrypted|Hindi naka-encrypt
+account|Account
+expires|Mag-e-expire sa %s
+no_expiry|Walang petsa ng pag-expire
+connections|Pinapayagang koneksyon: %d
+catalogue|Catalog
+refresh_now|I-refresh ngayon
+refreshing|Nire-refresh…
+updated|Na-update noong %s
+never|Hindi pa na-update
+playback|Pag-playback
+audio_language|Gustong audio
+subtitle_language|Gustong subtitle
+subtitle_size|Laki ng subtitle
+small|Maliit
+medium|Katamtaman
+large|Malaki
+original|Orihinal
+off|Naka-off
+on|Naka-on
+match_rate|Itugma sa refresh rate ng TV
+match_rate_desc|Mas smooth na galaw. Posibleng mag-black ang screen nang saglit.
+always_decode|Palaging i-decode ang audio
+always_decode_desc|I-on kung walang tunog ang ilang pelikula.
+home_shelf|Ipakita sa home screen ng TV
+home_shelf_desc|Mga hindi pa tapos na pelikula at serye, at mga kamakailang channel. Mababasa ng home screen app ang mga pamagat ng mga ito. Hindi kailanman kasama ang content na pang-adult.
+clear_history|I-clear ang history ng panonood
+clear_history_ask|I-clear ang lahat ng nasa “Ituloy ang panonood” at lahat ng markang napanood na?
+clear|I-clear
+about|Tungkol dito
+about_text|Stream %s. Walang ad at walang pag-track. Kumokonekta lang ito sa mga source na idinaragdag mo at sa mga address na nakalista sa mga iyon.
+audio|Audio
+subtitles|Mga Subtitle
+audio_and_subtitles|Audio at mga subtitle
+track|Track %d
+next_episode|Susunod na episode
+next_in|Susunod na episode sa loob ng %d segundo
+audio_unsupported|Hindi ma-play ang format ng audio na ito
+err_unreachable|Hindi makakonekta sa provider. Tingnan ang address at ang iyong koneksyon.
+err_rejected|Hindi tinanggap ng provider ang username o password na ito.
+err_expired|Nag-expire na ang account na ito.
+err_too_many|Ginagamit na sa ibang device ang account na ito.
+err_unavailable|Hindi ito available sa ngayon.
+err_unsupported|Hindi ma-play ang format ng video na ito.
+err_bad_data|May ipinadalang hindi inaasahan ang provider.
+err_empty|Walang laman ang listahang ipinadala ng provider, kaya pinanatili ang dati.

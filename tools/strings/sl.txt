@@ -1,0 +1,122 @@
+home|Domov
+films|Filmi
+series|Serije
+live|V živo
+search|Iskanje
+settings|Nastavitve
+continue_watching|Nadaljuj z ogledom
+favourites|Priljubljeno
+favourite_channels|Priljubljeni kanali
+recent_films|Nedavno dodani filmi
+recent_series|Nedavno dodane serije
+play|Predvajaj
+resume|Nadaljuj
+start_over|Od začetka
+details|Podrobnosti
+add_favourite|Dodaj med priljubljene
+remove_favourite|Odstrani iz priljubljenih
+see_all|Pokaži vse
+edit_categories|Uredi kategorije
+edit_hint|OK pokaže ali skrije. Levo in desno premakneta navzgor ali navzdol.
+hidden|Skrita
+other|Drugo
+sort_added|Nedavno dodano
+sort_title|Naslov
+sort_year|Leto
+sort_rating|Ocena
+season|Sezona %d
+episode|Epizoda %d
+season_episode|S%1$d E%2$d
+cast|Igrajo
+director|Režija
+search_hint|Filmi, serije in kanali
+no_results|Ni zadetkov
+channels|Kanali
+guide|Spored
+next|Sledi
+no_guide|Ni podatkov o sporedu
+catch_up|Pretekle oddaje
+channel_hint|Pridržite OK, da kanal dodate med priljubljene ali ga odstranite
+welcome|Dobrodošli v aplikaciji Stream
+choose_login|Kako želite začeti?
+xtream|Xtream Codes
+xtream_desc|Strežnik, uporabniško ime in geslo
+m3u_link|Povezava M3U
+m3u_link_desc|Naslov seznama predvajanja
+m3u_file|Datoteka M3U
+m3u_file_desc|Seznam, shranjen v tem televizorju
+m3u_file_help|Odprite datoteko .m3u v upravitelju datotek, kot je X-plore, in izberite Stream. Seznam se kopira v aplikacijo.
+free|Brezplačni kanali
+free_desc|Prosto dostopna TV in radio, brez računa
+free_pick|Izberite državo
+free_note|Vir povezav: %s. Vodijo do prenosov samih televizijskih in radijskih postaj. Nekatere morda ne delujejo ali pa delujejo samo v svoji državi.
+profile_name|Ime profila
+server|Naslov strežnika
+username|Uporabniško ime
+password|Geslo
+playlist_link|Povezava do seznama
+guide_link|Povezava do sporeda (izbirno)
+connect|Poveži
+connecting|Povezovanje…
+save|Shrani
+use_xtream|Ta povezava pripada računu Xtream. Če se prijavite z njim, dobite tudi opise, slike in pretekle oddaje.
+use_xtream_yes|Uporabi Xtream
+use_xtream_no|Obdrži kot seznam
+loading_catalogue|Katalog se nalaga. Prvič lahko traja nekaj minut.
+empty_section|Tukaj še ni ničesar
+retry|Poskusi znova
+back|Nazaj
+cancel|Prekliči
+delete|Izbriši
+delete_profile|Želite izbrisati »%s«? Izbrisani bodo tudi priljubljene vsebine in zgodovina tega profila.
+profiles|Profili
+add_profile|Dodaj profil
+in_use|V uporabi
+edit|Uredi
+switch_to|Uporabi ta profil
+not_encrypted|Ni šifrirano
+account|Račun
+expires|Velja do %s
+no_expiry|Brez datuma poteka
+connections|Dovoljeno število povezav: %d
+catalogue|Katalog
+refresh_now|Osveži zdaj
+refreshing|Osveževanje…
+updated|Posodobljeno: %s
+never|Še ni posodobljeno
+playback|Predvajanje
+audio_language|Želeni jezik zvoka
+subtitle_language|Želeni podnapisi
+subtitle_size|Velikost podnapisov
+small|Majhna
+medium|Srednja
+large|Velika
+original|Izvirnik
+off|Izklopljeno
+on|Vklopljeno
+match_rate|Prilagodi hitrost osveževanja zaslona
+match_rate_desc|Gibanje je bolj tekoče. Zaslon lahko za trenutek potemni.
+always_decode|Vedno dekodiraj zvok
+always_decode_desc|Vklopite, če nekateri filmi nimajo zvoka.
+home_shelf|Pokaži na začetnem zaslonu televizorja
+home_shelf_desc|Nedokončani filmi in serije ter nedavni kanali. Aplikacija začetnega zaslona lahko vidi njihove naslove. Nikoli vsebine za odrasle.
+clear_history|Izbriši zgodovino
+clear_history_ask|Želite izbrisati vse v razdelku »Nadaljuj z ogledom« in vse oznake ogledanega?
+clear|Izbriši
+about|O aplikaciji
+about_text|Stream %s. Brez oglasov in sledenja. Povezuje se samo z viri, ki jih dodate, in z naslovi, ki so v njih navedeni.
+audio|Zvok
+subtitles|Podnapisi
+audio_and_subtitles|Zvok in podnapisi
+track|Sled %d
+next_episode|Naslednja epizoda
+next_in|Naslednja epizoda čez %d
+audio_unsupported|Ta oblika zvoka ni podprta
+err_unreachable|Ponudnik ni dosegljiv. Preverite naslov in internetno povezavo.
+err_rejected|Ponudnik ni sprejel uporabniškega imena ali gesla.
+err_expired|Ta račun je potekel.
+err_too_many|Ta račun se že uporablja v drugi napravi.
+err_unavailable|To trenutno ni na voljo.
+err_unsupported|Ta oblika videa ni podprta.
+err_bad_data|Ponudnik je poslal nepričakovan odgovor.
+err_empty|Ponudnik je poslal prazen seznam, zato je ohranjen prejšnji.

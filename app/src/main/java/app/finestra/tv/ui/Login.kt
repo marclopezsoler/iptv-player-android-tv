@@ -34,6 +34,19 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
             Spacer(Modifier.height(14.dp))
             Text(stringResource(R.string.m3u_file_help), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
         }
+        Login.FREE -> {
+            val app = LocalApp.current
+            val nav = LocalNav.current
+            val scope = rememberCoroutineScope()
+            val options = remember { countryOptions(FreeSource.COUNTRIES) }
+            ChoiceScreen(m, stringResource(R.string.free_pick), stringResource(R.string.free_note, FreeSource.CREDIT), options, editing?.base) { code ->
+                scope.launch {
+                    val p = app.repo.addFree(code, countryName(code), editing)
+                    nav.reset(Route.Main)
+                    app.refresh(p.id, force = true)
+                }
+            }
+        }
         else -> key(way, xtream) { Form(m, way!!, editing, xtream) { way = Login.XTREAM; xtream = it } }
     }
 }
@@ -46,8 +59,9 @@ private fun Choose(onPick: (Login) -> Unit) {
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.choose_login), style = Type.row, color = Ink.soft)
         Spacer(Modifier.height(38.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            Way(m, "x", Icons.Rounded.Dns, R.string.xtream, R.string.xtream_desc, true) { onPick(Login.XTREAM) }
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Way(m, "free", Icons.Rounded.Public, R.string.free, R.string.free_desc, true) { onPick(Login.FREE) }
+            Way(m, "x", Icons.Rounded.Dns, R.string.xtream, R.string.xtream_desc) { onPick(Login.XTREAM) }
             Way(m, "l", Icons.Rounded.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
             Way(m, "f", Icons.Rounded.Description, R.string.m3u_file, R.string.m3u_file_desc) { onPick(Login.FILE) }
         }
@@ -57,7 +71,7 @@ private fun Choose(onPick: (Login) -> Unit) {
 @Composable
 private fun Way(m: ScreenMemory, key: String, icon: ImageVector, title: Int, text: Int, initial: Boolean = false, onClick: () -> Unit) =
     Focusable(m, key, onClick, initial = initial, scale = 1.06f) { focused ->
-        Column(Modifier.size(214.dp, 150.dp).background(if (focused) Color(0xFF34363D) else Ink.raised).padding(20.dp), Arrangement.SpaceBetween) {
+        Column(Modifier.size(202.dp, 156.dp).background(if (focused) Color(0xFF34363D) else Ink.raised).padding(18.dp), Arrangement.SpaceBetween) {
             Icon(icon, null, Modifier.size(28.dp), tint = Ink.text)
             Column { Text(stringResource(title), style = Type.row); Text(stringResource(text), style = Type.small, color = Ink.soft) }
         }

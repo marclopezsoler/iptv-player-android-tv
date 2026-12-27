@@ -1,0 +1,122 @@
+home|Mwanzo
+films|Filamu
+series|Mifululizo
+live|Mubashara
+search|Tafuta
+settings|Mipangilio
+continue_watching|Endelea kutazama
+favourites|Vipendwa
+favourite_channels|Chaneli unazopenda
+recent_films|Filamu zilizoongezwa karibuni
+recent_series|Mifululizo iliyoongezwa karibuni
+play|Cheza
+resume|Endelea
+start_over|Anza mwanzo
+details|Maelezo
+add_favourite|Weka kwenye vipendwa
+remove_favourite|Ondoa kwenye vipendwa
+see_all|Angalia zote
+edit_categories|Badilisha aina
+edit_hint|OK huonyesha au huficha. Kushoto na kulia husogeza juu au chini.
+hidden|Imefichwa
+other|Nyingine
+sort_added|Zilizoongezwa karibuni
+sort_title|Jina
+sort_year|Mwaka
+sort_rating|Ukadiriaji
+season|Msimu wa %d
+episode|Kipindi cha %d
+season_episode|M%1$d K%2$d
+cast|Waigizaji
+director|Mwongozaji
+search_hint|Filamu, mifululizo na chaneli
+no_results|Hakuna kilichopatikana
+channels|Chaneli
+guide|Ratiba
+next|Inayofuata
+no_guide|Hakuna maelezo ya ratiba
+catch_up|Vipindi vilivyopita
+channel_hint|Shikilia OK ili uongeze au uondoe kipendwa
+welcome|Karibu kwenye Stream
+choose_login|Ungependa kuanza vipi?
+xtream|Xtream Codes
+xtream_desc|Seva, jina la mtumiaji na nenosiri
+m3u_link|Kiungo cha M3U
+m3u_link_desc|Anwani ya orodha ya kucheza
+m3u_file|Faili ya M3U
+m3u_file_desc|Orodha iliyohifadhiwa kwenye TV hii
+m3u_file_help|Fungua faili ya .m3u kwenye kidhibiti cha faili, kama vile X-plore, kisha uchague Stream. Orodha itanakiliwa kwenye programu hii.
+free|Chaneli zisizolipishwa
+free_desc|TV na redio za umma, bila akaunti
+free_pick|Chagua nchi
+free_note|Viungo vinatoka %s na vinaelekeza kwenye mitiririko ya watangazaji wenyewe. Huenda baadhi visifanye kazi, au vifanye kazi ndani ya nchi yao pekee.
+profile_name|Jina la wasifu
+server|Anwani ya seva
+username|Jina la mtumiaji
+password|Nenosiri
+playlist_link|Kiungo cha orodha
+guide_link|Kiungo cha ratiba (si lazima)
+connect|Unganisha
+connecting|Inaunganisha…
+save|Hifadhi
+use_xtream|Kiungo hiki ni cha akaunti ya Xtream. Ukiingia kwa njia hiyo, utapata pia maelezo, picha na vipindi vilivyopita.
+use_xtream_yes|Tumia Xtream
+use_xtream_no|Iache kama orodha
+loading_catalogue|Inapakia katalogi yako. Mara ya kwanza inaweza kuchukua dakika chache.
+empty_section|Bado hakuna chochote hapa
+retry|Jaribu tena
+back|Rudi
+cancel|Ghairi
+delete|Futa
+delete_profile|Ungependa kufuta “%s”? Vipendwa na historia yake pia vitafutwa.
+profiles|Wasifu
+add_profile|Ongeza wasifu
+in_use|Unatumika
+edit|Badilisha
+switch_to|Tumia wasifu huu
+not_encrypted|Haijasimbwa kwa njia fiche
+account|Akaunti
+expires|Muda utaisha %s
+no_expiry|Haina tarehe ya mwisho
+connections|Miunganisho inayoruhusiwa: %d
+catalogue|Katalogi
+refresh_now|Onyesha upya sasa
+refreshing|Inaonyesha upya…
+updated|Ilisasishwa %s
+never|Haijawahi kusasishwa
+playback|Uchezaji
+audio_language|Sauti unayopendelea
+subtitle_language|Manukuu unayopendelea
+subtitle_size|Ukubwa wa manukuu
+small|Ndogo
+medium|Wastani
+large|Kubwa
+original|Lugha asili
+off|Imezimwa
+on|Imewashwa
+match_rate|Linganisha na kasi ya kuonyesha upya ya TV
+match_rate_desc|Mwendo laini zaidi. Skrini inaweza kuwa nyeusi kwa muda mfupi.
+always_decode|Simbua sauti kila wakati
+always_decode_desc|Washa ikiwa baadhi ya filamu hazina sauti.
+home_shelf|Onyesha kwenye skrini ya kwanza ya TV
+home_shelf_desc|Filamu na mifululizo ambayo hujamaliza, na chaneli ulizotazama karibuni. Programu ya skrini ya kwanza inaweza kusoma majina yake. Maudhui ya watu wazima hayaonyeshwi kamwe.
+clear_history|Futa historia ya kutazama
+clear_history_ask|Ungependa kufuta kila kitu kwenye “Endelea kutazama” na alama zote za vilivyotazamwa?
+clear|Futa
+about|Kuhusu
+about_text|Stream %s. Hakuna matangazo wala ufuatiliaji. Huunganisha tu kwenye vyanzo unavyoongeza na anwani zilizoorodheshwa humo.
+audio|Sauti
+subtitles|Manukuu
+audio_and_subtitles|Sauti na manukuu
+track|Chaguo la %d
+next_episode|Kipindi kinachofuata
+next_in|Kipindi kinachofuata baada ya sekunde %d
+audio_unsupported|Muundo huu wa sauti hauwezi kuchezwa
+err_unreachable|Imeshindwa kufikia mtoa huduma. Angalia anwani na muunganisho wako.
+err_rejected|Mtoa huduma hakukubali jina la mtumiaji au nenosiri hili.
+err_expired|Muda wa akaunti hii umeisha.
+err_too_many|Akaunti hii tayari inatumika kwenye kifaa kingine.
+err_unavailable|Haipatikani kwa sasa.
+err_unsupported|Muundo huu wa video hauwezi kuchezwa.
+err_bad_data|Mtoa huduma ametuma jibu lisilotarajiwa.
+err_empty|Mtoa huduma ametuma orodha tupu, kwa hivyo iliyotangulia imehifadhiwa.

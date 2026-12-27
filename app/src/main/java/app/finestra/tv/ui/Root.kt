@@ -119,15 +119,18 @@ fun Toast(text: String, modifier: Modifier) = Text(
 @Composable
 private fun Screen(entry: Entry, profiles: List<app.finestra.tv.catalog.Profile>, onExit: () -> Unit) {
     val m = entry.memoryFor(LocalProfile.current.id)
+    val nav = LocalNav.current
     when (val r = entry.route) {
         Route.Main -> Main(m, onExit)
         is Route.Details -> DetailsScreen(m, r.item)
         is Route.All -> AllScreen(m, r.kind, r.category)
         is Route.Categories -> CategoriesScreen(m, r.kind)
-        is Route.Guide -> GuideScreen(m, r.category)
+        is Route.Guide -> LeftToRight { GuideScreen(m, r.category) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
         Route.Settings -> SettingsScreen(m, profiles)
-        is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> PlayerScreen(r)
+        // Time runs left to right on a player, whatever the language.
+        is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
+        is Route.Choose -> ChoiceScreen(m, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) }
         is Route.Ask -> AskScreen(m, r)
         is Route.Login -> Unit
     }
@@ -149,7 +152,9 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
 @Composable
 private fun Main(m: ScreenMemory, onExit: () -> Unit) {
     val nav = LocalNav.current
-    var tab by remember { mutableStateOf(m.values["tab"] as Tab? ?: Tab.HOME) }
+    // Free channels come without films or series, so there is only one place to go.
+    val tabs = if (LocalProfile.current.login == Login.FREE) listOf(Tab.LIVE, Tab.SEARCH) else Tab.entries
+    var tab by remember { mutableStateOf(m.values["tab"] as Tab? ?: tabs.first()) }
     val memories = remember { @Suppress("UNCHECKED_CAST") (m.values.getOrPut("tabs") { Tab.entries.associateWith { ScreenMemory() } } as Map<Tab, ScreenMemory>) }
     val current = memories.getValue(tab)
     // Coming back from another screen: hand the focus request on to the tab that was open.
@@ -160,7 +165,7 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
     BackHandler {
         when {
             !inTabs -> runCatching { requesters.getValue(tab).requestFocus() }
-            tab != Tab.HOME -> { tab = Tab.HOME; m.values["tab"] = tab; runCatching { requesters.getValue(Tab.HOME).requestFocus() } }
+            tab != tabs.first() -> { tab = tabs.first(); m.values["tab"] = tab; runCatching { requesters.getValue(tab).requestFocus() } }
             else -> onExit()
         }
     }
@@ -197,7 +202,7 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search)
-            for (t in Tab.entries) TabItem(requesters.getValue(t), t == tab, inTabs, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
+            for (t in tabs) TabItem(requesters.getValue(t), t == tab, inTabs, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
             }) { runCatching { requesters.getValue(t).requestFocus() } }
             val gear = remember { FocusRequester() }

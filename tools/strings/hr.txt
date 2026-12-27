@@ -1,0 +1,122 @@
+home|Početna
+films|Filmovi
+series|Serije
+live|Uživo
+search|Traži
+settings|Postavke
+continue_watching|Nastavi gledati
+favourites|Favoriti
+favourite_channels|Omiljeni kanali
+recent_films|Nedavno dodani filmovi
+recent_series|Nedavno dodane serije
+play|Pokreni
+resume|Nastavi
+start_over|Od početka
+details|Detalji
+add_favourite|Dodaj u favorite
+remove_favourite|Ukloni iz favorita
+see_all|Prikaži sve
+edit_categories|Uredi kategorije
+edit_hint|OK prikazuje ili skriva. Lijevo i desno pomiču prema gore ili dolje.
+hidden|Skrivena
+other|Ostalo
+sort_added|Nedavno dodano
+sort_title|Naslov
+sort_year|Godina
+sort_rating|Ocjena
+season|Sezona %d
+episode|Epizoda %d
+season_episode|S%1$d E%2$d
+cast|Glumci
+director|Režija
+search_hint|Filmovi, serije i kanali
+no_results|Nema rezultata
+channels|Kanali
+guide|TV vodič
+next|Slijedi
+no_guide|Nema podataka o programu
+catch_up|Prethodne emisije
+channel_hint|Držite OK za dodavanje u favorite ili uklanjanje
+welcome|Dobro došli u Stream
+choose_login|Kako želite početi?
+xtream|Xtream Codes
+xtream_desc|Poslužitelj, korisničko ime i lozinka
+m3u_link|M3U poveznica
+m3u_link_desc|Adresa playliste
+m3u_file|M3U datoteka
+m3u_file_desc|Playlista spremljena na ovom televizoru
+m3u_file_help|Otvorite .m3u datoteku u upravitelju datoteka, kao što je X-plore, i odaberite Stream. Playlista se kopira u aplikaciju.
+free|Besplatni kanali
+free_desc|Slobodni TV i radio, bez računa
+free_pick|Odaberite zemlju
+free_note|Izvor poveznica: %s. Vode do prijenosa samih TV i radijskih postaja. Neke možda neće raditi ili rade samo u svojoj zemlji.
+profile_name|Naziv profila
+server|Adresa poslužitelja
+username|Korisničko ime
+password|Lozinka
+playlist_link|Poveznica playliste
+guide_link|Poveznica TV vodiča (neobavezno)
+connect|Poveži se
+connecting|Povezivanje…
+save|Spremi
+use_xtream|Ova poveznica pripada Xtream računu. Ako se tako prijavite, dobivate i opise, slike i prethodne emisije.
+use_xtream_yes|Koristi Xtream
+use_xtream_no|Zadrži kao playlistu
+loading_catalogue|Katalog se učitava. Prvi put može potrajati nekoliko minuta.
+empty_section|Ovdje još nema ničega
+retry|Pokušaj ponovno
+back|Natrag
+cancel|Odustani
+delete|Izbriši
+delete_profile|Izbrisati „%s”? Brišu se i favoriti i povijest ovog profila.
+profiles|Profili
+add_profile|Dodaj profil
+in_use|U upotrebi
+edit|Uredi
+switch_to|Koristi ovaj profil
+not_encrypted|Nije šifrirano
+account|Račun
+expires|Vrijedi do %s
+no_expiry|Bez datuma isteka
+connections|Dopušteno veza: %d
+catalogue|Katalog
+refresh_now|Osvježi sada
+refreshing|Osvježavanje…
+updated|Ažurirano: %s
+never|Još nije ažurirano
+playback|Reprodukcija
+audio_language|Željeni jezik zvuka
+subtitle_language|Željeni titlovi
+subtitle_size|Veličina titlova
+small|Mala
+medium|Srednja
+large|Velika
+original|Original
+off|Isključeno
+on|Uključeno
+match_rate|Uskladi frekvenciju zaslona
+match_rate_desc|Pokreti su glađi. Zaslon se može nakratko zacrniti.
+always_decode|Uvijek dekodiraj zvuk
+always_decode_desc|Uključite ako neki filmovi nemaju zvuk.
+home_shelf|Prikaži na početnom zaslonu televizora
+home_shelf_desc|Nedovršeni filmovi i serije te nedavni kanali. Aplikacija početnog zaslona može vidjeti njihove naslove. Nikad sadržaj za odrasle.
+clear_history|Izbriši povijest
+clear_history_ask|Izbrisati sve pod „Nastavi gledati” i sve oznake pogledanog?
+clear|Izbriši
+about|O aplikaciji
+about_text|Stream %s. Bez oglasa i praćenja. Povezuje se samo s izvorima koje dodate i s adresama koje oni navode.
+audio|Zvuk
+subtitles|Titlovi
+audio_and_subtitles|Zvuk i titlovi
+track|Zapis %d
+next_episode|Sljedeća epizoda
+next_in|Sljedeća epizoda za %d
+audio_unsupported|Ovaj format zvuka nije podržan
+err_unreachable|Pružatelj usluge nije dostupan. Provjerite adresu i internetsku vezu.
+err_rejected|Pružatelj usluge nije prihvatio korisničko ime ili lozinku.
+err_expired|Ovaj je račun istekao.
+err_too_many|Ovaj se račun već koristi na drugom uređaju.
+err_unavailable|Ovo trenutačno nije dostupno.
+err_unsupported|Ovaj format videa nije podržan.
+err_bad_data|Pružatelj usluge poslao je neočekivan odgovor.
+err_empty|Pružatelj usluge poslao je prazan popis pa je zadržan prethodni.

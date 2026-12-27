@@ -1,0 +1,122 @@
+home|হোম
+films|সিনেমা
+series|সিরিজ
+live|লাইভ
+search|খুঁজুন
+settings|সেটিংস
+continue_watching|দেখা চালিয়ে যান
+favourites|পছন্দের তালিকা
+favourite_channels|পছন্দের চ্যানেল
+recent_films|নতুন যোগ করা সিনেমা
+recent_series|নতুন যোগ করা সিরিজ
+play|চালান
+resume|চালিয়ে যান
+start_over|শুরু থেকে দেখুন
+details|বিবরণ
+add_favourite|পছন্দের তালিকায় যোগ করুন
+remove_favourite|পছন্দের তালিকা থেকে সরান
+see_all|সব দেখুন
+edit_categories|বিভাগ এডিট করুন
+edit_hint|OK চেপে দেখান বা লুকান। বাঁ ও ডান বোতাম দিয়ে উপরে বা নিচে সরান।
+hidden|লুকানো
+other|অন্যান্য
+sort_added|নতুন যোগ করা
+sort_title|নাম
+sort_year|বছর
+sort_rating|রেটিং
+season|সিজন %d
+episode|পর্ব %d
+season_episode|S%1$d E%2$d
+cast|অভিনয়ে
+director|পরিচালক
+search_hint|সিনেমা, সিরিজ ও চ্যানেল
+no_results|কিছু পাওয়া যায়নি
+channels|চ্যানেল
+guide|গাইড
+next|এরপর
+no_guide|অনুষ্ঠানের তথ্য নেই
+catch_up|আগের অনুষ্ঠান
+channel_hint|পছন্দের তালিকায় যোগ করতে বা সরাতে OK চেপে ধরে রাখুন
+welcome|Stream-এ স্বাগতম
+choose_login|কীভাবে শুরু করতে চান?
+xtream|Xtream Codes
+xtream_desc|সার্ভার, ইউজারনেম ও পাসওয়ার্ড
+m3u_link|M3U লিংক
+m3u_link_desc|প্লেলিস্টের ঠিকানা
+m3u_file|M3U ফাইল
+m3u_file_desc|এই টিভিতে সেভ করা প্লেলিস্ট
+m3u_file_help|X-plore-এর মতো কোনো ফাইল ম্যানেজার থেকে .m3u ফাইলটি খুলে Stream বেছে নিন। তালিকাটি এই অ্যাপে কপি হয়ে যাবে।
+free|ফ্রি চ্যানেল
+free_desc|সবার জন্য টিভি ও রেডিও, অ্যাকাউন্ট ছাড়াই
+free_pick|দেশ বেছে নিন
+free_note|লিংকগুলি %s থেকে নেওয়া এবং সম্প্রচারকদের নিজস্ব স্ট্রিমে নিয়ে যায়। কিছু লিংক কাজ না-ও করতে পারে, বা শুধু নিজের দেশে কাজ করতে পারে।
+profile_name|প্রোফাইলের নাম
+server|সার্ভারের ঠিকানা
+username|ইউজারনেম
+password|পাসওয়ার্ড
+playlist_link|প্লেলিস্টের লিংক
+guide_link|গাইডের লিংক (ঐচ্ছিক)
+connect|কানেক্ট করুন
+connecting|কানেক্ট হচ্ছে…
+save|সেভ করুন
+use_xtream|এই লিংকটি একটি Xtream অ্যাকাউন্টের। এভাবে সাইন-ইন করলে বিবরণ, ছবি ও আগের অনুষ্ঠানও পাবেন।
+use_xtream_yes|Xtream ব্যবহার করুন
+use_xtream_no|প্লেলিস্ট হিসেবে রাখুন
+loading_catalogue|আপনার কন্টেন্ট লোড হচ্ছে। প্রথমবার কয়েক মিনিট লাগতে পারে।
+empty_section|এখানে এখনও কিছু নেই
+retry|আবার চেষ্টা করুন
+back|ফিরে যান
+cancel|বাতিল করুন
+delete|মুছুন
+delete_profile|“%s” মুছবেন? এর পছন্দের তালিকা ও দেখার ইতিহাসও মুছে যাবে।
+profiles|প্রোফাইল
+add_profile|প্রোফাইল যোগ করুন
+in_use|ব্যবহার হচ্ছে
+edit|এডিট করুন
+switch_to|এই প্রোফাইল ব্যবহার করুন
+not_encrypted|এনক্রিপ্ট করা নয়
+account|অ্যাকাউন্ট
+expires|মেয়াদ শেষ: %s
+no_expiry|মেয়াদ শেষের তারিখ নেই
+connections|অনুমোদিত কানেকশন: %d
+catalogue|কন্টেন্ট
+refresh_now|এখনই রিফ্রেশ করুন
+refreshing|রিফ্রেশ হচ্ছে…
+updated|শেষ আপডেট: %s
+never|কখনও আপডেট হয়নি
+playback|প্লেব্যাক
+audio_language|পছন্দের অডিও
+subtitle_language|পছন্দের সাবটাইটেল
+subtitle_size|সাবটাইটেলের সাইজ
+small|ছোট
+medium|মাঝারি
+large|বড়
+original|মূল ভাষা
+off|বন্ধ
+on|চালু
+match_rate|টিভির রিফ্রেশ রেটের সঙ্গে মেলান
+match_rate_desc|ভিডিও আরও মসৃণ চলে। স্ক্রিন এক মুহূর্তের জন্য কালো হতে পারে।
+always_decode|সবসময় অডিও ডিকোড করুন
+always_decode_desc|কিছু সিনেমায় শব্দ না থাকলে চালু করুন।
+home_shelf|টিভির হোম স্ক্রিনে দেখান
+home_shelf_desc|শেষ না করা সিনেমা ও সিরিজ এবং সাম্প্রতিক চ্যানেল। হোম স্ক্রিন অ্যাপ এগুলির নাম পড়তে পারে। প্রাপ্তবয়স্কদের কন্টেন্ট কখনও দেখানো হয় না।
+clear_history|দেখার ইতিহাস মুছুন
+clear_history_ask|“দেখা চালিয়ে যান”-এর সবকিছু এবং দেখা হয়েছে এমন সব চিহ্ন মুছবেন?
+clear|মুছুন
+about|পরিচিতি
+about_text|Stream %s. বিজ্ঞাপন নেই, ট্র্যাকিং নেই। শুধু আপনার যোগ করা সোর্স ও সেগুলিতে থাকা ঠিকানার সঙ্গে কানেক্ট করে।
+audio|অডিও
+subtitles|সাবটাইটেল
+audio_and_subtitles|অডিও ও সাবটাইটেল
+track|ট্র্যাক %d
+next_episode|পরের পর্ব
+next_in|পরের পর্ব %d সেকেন্ডে
+audio_unsupported|এই অডিও ফরম্যাট চালানো যাবে না
+err_unreachable|পরিষেবা প্রদানকারীর সঙ্গে কানেক্ট করা যাচ্ছে না। ঠিকানা ও ইন্টারনেট কানেকশন দেখে নিন।
+err_rejected|পরিষেবা প্রদানকারী ইউজারনেম বা পাসওয়ার্ড গ্রহণ করেনি।
+err_expired|এই অ্যাকাউন্টের মেয়াদ শেষ হয়ে গেছে।
+err_too_many|এই অ্যাকাউন্ট অন্য একটি ডিভাইসে ব্যবহার হচ্ছে।
+err_unavailable|এটি এখন পাওয়া যাচ্ছে না।
+err_unsupported|এই ভিডিও ফরম্যাট চালানো যাবে না।
+err_bad_data|পরিষেবা প্রদানকারীর কাছ থেকে অপ্রত্যাশিত উত্তর এসেছে।
+err_empty|পরিষেবা প্রদানকারী খালি তালিকা পাঠিয়েছে, তাই আগেরটি রাখা হয়েছে।

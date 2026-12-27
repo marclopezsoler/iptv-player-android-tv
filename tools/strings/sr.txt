@@ -1,0 +1,122 @@
+home|Почетна
+films|Филмови
+series|Серије
+live|Уживо
+search|Претрага
+settings|Подешавања
+continue_watching|Настави гледање
+favourites|Омиљено
+favourite_channels|Омиљени канали
+recent_films|Недавно додати филмови
+recent_series|Недавно додате серије
+play|Пусти
+resume|Настави
+start_over|Од почетка
+details|Детаљи
+add_favourite|Додај у омиљено
+remove_favourite|Уклони из омиљеног
+see_all|Прикажи све
+edit_categories|Уреди категорије
+edit_hint|OK приказује или сакрива. Лево и десно померају нагоре или надоле.
+hidden|Сакривена
+other|Остало
+sort_added|Недавно додато
+sort_title|Наслов
+sort_year|Година
+sort_rating|Оцена
+season|Сезона %d
+episode|Епизода %d
+season_episode|С%1$d Е%2$d
+cast|Улоге
+director|Режија
+search_hint|Филмови, серије и канали
+no_results|Нема резултата
+channels|Канали
+guide|ТВ водич
+next|Следи
+no_guide|Нема података о програму
+catch_up|Претходне емисије
+channel_hint|Задржите OK да бисте додали канал у омиљено или га уклонили
+welcome|Добро дошли у Stream
+choose_login|Како желите да почнете?
+xtream|Xtream Codes
+xtream_desc|Сервер, корисничко име и лозинка
+m3u_link|M3U линк
+m3u_link_desc|Адреса плејлисте
+m3u_file|M3U фајл
+m3u_file_desc|Плејлиста сачувана на овом телевизору
+m3u_file_help|Отворите .m3u фајл у менаџеру фајлова, као што је X-plore, и изаберите Stream. Плејлиста се копира у апликацију.
+free|Бесплатни канали
+free_desc|Отворени ТВ и радио канали, без налога
+free_pick|Изаберите земљу
+free_note|Извор линкова: %s. Они воде до преноса самих ТВ и радио станица. Неки можда неће радити или раде само у својој земљи.
+profile_name|Назив профила
+server|Адреса сервера
+username|Корисничко име
+password|Лозинка
+playlist_link|Линк плејлисте
+guide_link|Линк ТВ водича (опционално)
+connect|Повежи се
+connecting|Повезивање…
+save|Сачувај
+use_xtream|Овај линк припада Xtream налогу. Ако се тако пријавите, добијате и описе, слике и претходне емисије.
+use_xtream_yes|Користи Xtream
+use_xtream_no|Задржи као плејлисту
+loading_catalogue|Каталог се учитава. Први пут може да потраје неколико минута.
+empty_section|Овде још нема ничега
+retry|Покушај поново
+back|Назад
+cancel|Откажи
+delete|Избриши
+delete_profile|Желите ли да избришете „%s“? Бришу се и омиљено и историја овог профила.
+profiles|Профили
+add_profile|Додај профил
+in_use|У употреби
+edit|Измени
+switch_to|Користи овај профил
+not_encrypted|Није шифровано
+account|Налог
+expires|Важи до %s
+no_expiry|Без рока важења
+connections|Дозвољено веза: %d
+catalogue|Каталог
+refresh_now|Освежи одмах
+refreshing|Освежавање…
+updated|Ажурирано: %s
+never|Још није ажурирано
+playback|Репродукција
+audio_language|Жељени језик звука
+subtitle_language|Жељени титл
+subtitle_size|Величина титла
+small|Мала
+medium|Средња
+large|Велика
+original|Оригинал
+off|Искључено
+on|Укључено
+match_rate|Усклади фреквенцију екрана
+match_rate_desc|Покрети су глаткији. Екран може накратко да се зацрни.
+always_decode|Увек декодирај звук
+always_decode_desc|Укључите ако неки филмови немају звук.
+home_shelf|Прикажи на почетном екрану телевизора
+home_shelf_desc|Недогледани филмови и серије и недавни канали. Апликација почетног екрана може да види њихове наслове. Никад садржај за одрасле.
+clear_history|Обриши историју
+clear_history_ask|Желите ли да обришете све из одељка „Настави гледање“ и све ознаке да је нешто одгледано?
+clear|Обриши
+about|О апликацији
+about_text|Stream %s. Без реклама и праћења. Повезује се само са изворима које додате и са адресама које они наводе.
+audio|Звук
+subtitles|Титлови
+audio_and_subtitles|Звук и титлови
+track|Трака %d
+next_episode|Следећа епизода
+next_in|Следећа епизода за %d
+audio_unsupported|Овај аудио формат није подржан
+err_unreachable|Провајдер није доступан. Проверите адресу и интернет везу.
+err_rejected|Провајдер није прихватио корисничко име или лозинку.
+err_expired|Овај налог је истекао.
+err_too_many|Овај налог се већ користи на другом уређају.
+err_unavailable|Ово тренутно није доступно.
+err_unsupported|Овај видео формат није подржан.
+err_bad_data|Провајдер је послао неочекиван одговор.
+err_empty|Провајдер је послао празну листу, па је задржана претходна.

@@ -1,0 +1,122 @@
+home|خانه
+films|فیلم‌ها
+series|سریال‌ها
+live|پخش زنده
+search|جستجو
+settings|تنظیمات
+continue_watching|ادامهٔ تماشا
+favourites|علاقه‌مندی‌ها
+favourite_channels|کانال‌های دلخواه
+recent_films|فیلم‌های تازه
+recent_series|سریال‌های تازه
+play|پخش
+resume|ادامه
+start_over|پخش از ابتدا
+details|جزئیات
+add_favourite|افزودن به علاقه‌مندی‌ها
+remove_favourite|حذف از علاقه‌مندی‌ها
+see_all|نمایش همه
+edit_categories|ویرایش دسته‌ها
+edit_hint|OK نمایش می‌دهد یا پنهان می‌کند. چپ و راست آن را بالا یا پایین می‌برد.
+hidden|پنهان
+other|سایر
+sort_added|تازه‌ترین‌ها
+sort_title|عنوان
+sort_year|سال
+sort_rating|امتیاز
+season|فصل %d
+episode|قسمت %d
+season_episode|ف%1$d ق%2$d
+cast|بازیگران
+director|کارگردان
+search_hint|فیلم، سریال و کانال
+no_results|چیزی پیدا نشد
+channels|کانال‌ها
+guide|جدول پخش
+next|بعدی
+no_guide|اطلاعات برنامه‌ها موجود نیست
+catch_up|برنامه‌های گذشته
+channel_hint|برای افزودن به علاقه‌مندی‌ها یا حذف از آن، OK را نگه دارید
+welcome|به Stream خوش آمدید
+choose_login|چطور می‌خواهید شروع کنید؟
+xtream|Xtream Codes
+xtream_desc|سرور، نام کاربری و گذرواژه
+m3u_link|لینک M3U
+m3u_link_desc|نشانی یک فهرست پخش
+m3u_file|فایل M3U
+m3u_file_desc|فهرست پخش ذخیره‌شده در این تلویزیون
+m3u_file_help|فایل .m3u را از یک برنامهٔ مدیریت فایل مثل X-plore باز کنید و Stream را انتخاب کنید. فهرست در این برنامه کپی می‌شود.
+free|کانال‌های رایگان
+free_desc|تلویزیون و رادیوی همگانی، بدون حساب
+free_pick|انتخاب کشور
+free_note|لینک‌ها از %s می‌آیند و به پخش خود شبکه‌ها می‌رسند. ممکن است بعضی کار نکنند یا فقط در کشور خودشان کار کنند.
+profile_name|نام نمایه
+server|نشانی سرور
+username|نام کاربری
+password|گذرواژه
+playlist_link|لینک فهرست پخش
+guide_link|لینک جدول پخش (اختیاری)
+connect|اتصال
+connecting|در حال اتصال…
+save|ذخیره
+use_xtream|این لینک مربوط به یک حساب Xtream است. اگر از این راه وارد شوید، توضیحات، تصاویر و برنامه‌های گذشته را هم خواهید داشت.
+use_xtream_yes|استفاده از Xtream
+use_xtream_no|نگه‌داشتن به‌صورت فهرست
+loading_catalogue|در حال بارگیری محتوا. بار اول ممکن است چند دقیقه طول بکشد.
+empty_section|هنوز چیزی اینجا نیست
+retry|تلاش دوباره
+back|برگشت
+cancel|لغو
+delete|حذف
+delete_profile|«%s» حذف شود؟ علاقه‌مندی‌ها و سابقهٔ تماشای آن هم حذف می‌شود.
+profiles|نمایه‌ها
+add_profile|افزودن نمایه
+in_use|در حال استفاده
+edit|ویرایش
+switch_to|استفاده از این نمایه
+not_encrypted|رمزگذاری‌نشده
+account|حساب
+expires|تاریخ انقضا: %s
+no_expiry|بدون تاریخ انقضا
+connections|اتصال‌های مجاز: %d
+catalogue|محتوا
+refresh_now|به‌روزرسانی
+refreshing|در حال به‌روزرسانی…
+updated|آخرین به‌روزرسانی: %s
+never|هنوز به‌روزرسانی نشده
+playback|پخش
+audio_language|زبان صدای ترجیحی
+subtitle_language|زبان زیرنویس ترجیحی
+subtitle_size|اندازهٔ زیرنویس
+small|کوچک
+medium|متوسط
+large|بزرگ
+original|زبان اصلی
+off|خاموش
+on|روشن
+match_rate|هماهنگی با نرخ نوسازی تلویزیون
+match_rate_desc|حرکت روان‌تر. ممکن است صفحه لحظه‌ای سیاه شود.
+always_decode|رمزگشایی همیشگی صدا
+always_decode_desc|اگر بعضی فیلم‌ها صدا ندارند، روشن کنید.
+home_shelf|نمایش در صفحهٔ اصلی تلویزیون
+home_shelf_desc|فیلم‌ها و سریال‌های نیمه‌تمام و کانال‌های اخیر. برنامهٔ صفحهٔ اصلی می‌تواند عنوان آن‌ها را بخواند. محتوای بزرگسالان هرگز نشان داده نمی‌شود.
+clear_history|پاک کردن سابقهٔ تماشا
+clear_history_ask|همهٔ موارد «ادامهٔ تماشا» و همهٔ نشان‌های دیده‌شده پاک شود؟
+clear|پاک کردن
+about|درباره
+about_text|Stream %s. بدون تبلیغات و ردیابی. فقط به منابعی که اضافه می‌کنید و نشانی‌های داخل آن‌ها وصل می‌شود.
+audio|صدا
+subtitles|زیرنویس
+audio_and_subtitles|صدا و زیرنویس
+track|تراک %d
+next_episode|قسمت بعدی
+next_in|قسمت بعدی تا %d ثانیهٔ دیگر
+audio_unsupported|این قالب صوتی قابل پخش نیست
+err_unreachable|دسترسی به ارائه‌دهنده ممکن نیست. نشانی و اتصال اینترنت را بررسی کنید.
+err_rejected|ارائه‌دهنده نام کاربری یا گذرواژه را نپذیرفت.
+err_expired|این حساب منقضی شده است.
+err_too_many|این حساب در دستگاه دیگری در حال استفاده است.
+err_unavailable|این مورد فعلاً در دسترس نیست.
+err_unsupported|این قالب ویدیویی قابل پخش نیست.
+err_bad_data|پاسخ ارائه‌دهنده غیرمنتظره بود.
+err_empty|ارائه‌دهنده فهرست خالی فرستاد، بنابراین فهرست قبلی حفظ شد.

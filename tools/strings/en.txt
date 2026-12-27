@@ -1,0 +1,122 @@
+home|Home
+films|Films
+series|Series
+live|Live
+search|Search
+settings|Settings
+continue_watching|Continue watching
+favourites|Favourites
+favourite_channels|Favourite channels
+recent_films|Recently added films
+recent_series|Recently added series
+play|Play
+resume|Resume
+start_over|Start over
+details|Details
+add_favourite|Add to favourites
+remove_favourite|Remove from favourites
+see_all|See all
+edit_categories|Edit categories
+edit_hint|OK shows or hides. Left and right move it up or down.
+hidden|Hidden
+other|Other
+sort_added|Recently added
+sort_title|Title
+sort_year|Year
+sort_rating|Rating
+season|Season %d
+episode|Episode %d
+season_episode|S%1$d E%2$d
+cast|Cast
+director|Director
+search_hint|Films, series and channels
+no_results|Nothing found
+channels|Channels
+guide|Guide
+next|Next
+no_guide|No guide information
+catch_up|Past programmes
+channel_hint|Hold OK to add or remove a favourite
+welcome|Welcome to Stream
+choose_login|How do you want to start?
+xtream|Xtream Codes
+xtream_desc|Server, username and password
+m3u_link|M3U link
+m3u_link_desc|A playlist address
+m3u_file|M3U file
+m3u_file_desc|A playlist stored on this TV
+m3u_file_help|Open the .m3u file from a file manager, such as X-plore, and choose Stream. The list is copied into this app.
+free|Free channels
+free_desc|Public TV and radio, no account
+free_pick|Choose a country
+free_note|The links come from %s and lead to the broadcasters' own streams. Some may not work, or only inside their country.
+profile_name|Profile name
+server|Server address
+username|Username
+password|Password
+playlist_link|Playlist link
+guide_link|Guide link (optional)
+connect|Connect
+connecting|Connecting…
+save|Save
+use_xtream|This link is an Xtream account. Signing in that way also gives you descriptions, artwork and past programmes.
+use_xtream_yes|Use Xtream
+use_xtream_no|Keep as playlist
+loading_catalogue|Loading your catalogue. The first time can take a few minutes.
+empty_section|There is nothing here yet
+retry|Try again
+back|Back
+cancel|Cancel
+delete|Delete
+delete_profile|Delete “%s”? Its favourites and history are deleted too.
+profiles|Profiles
+add_profile|Add profile
+in_use|In use
+edit|Edit
+switch_to|Use this profile
+not_encrypted|Not encrypted
+account|Account
+expires|Expires on %s
+no_expiry|No expiry date
+connections|Connections allowed: %d
+catalogue|Catalogue
+refresh_now|Refresh now
+refreshing|Refreshing…
+updated|Updated %s
+never|Never updated
+playback|Playback
+audio_language|Preferred audio
+subtitle_language|Preferred subtitles
+subtitle_size|Subtitle size
+small|Small
+medium|Medium
+large|Large
+original|Original
+off|Off
+on|On
+match_rate|Match the TV refresh rate
+match_rate_desc|Smoother motion. The screen may go black briefly.
+always_decode|Always decode audio
+always_decode_desc|Turn on if some films have no sound.
+home_shelf|Show on the TV's home screen
+home_shelf_desc|Unfinished films and series, and recent channels. The home screen app can read their titles. Never adult content.
+clear_history|Clear viewing history
+clear_history_ask|Clear everything under “Continue watching” and all watched marks?
+clear|Clear
+about|About
+about_text|Stream %s. No ads and no tracking. It connects only to the sources you add and to the addresses they list.
+audio|Audio
+subtitles|Subtitles
+audio_and_subtitles|Audio and subtitles
+track|Track %d
+next_episode|Next episode
+next_in|Next episode in %d
+audio_unsupported|This audio format cannot be played
+err_unreachable|Can't reach the provider. Check the address and your connection.
+err_rejected|The provider didn't accept this username or password.
+err_expired|This account has expired.
+err_too_many|This account is already in use on another device.
+err_unavailable|This isn't available right now.
+err_unsupported|This video format can't be played.
+err_bad_data|The provider sent something unexpected.
+err_empty|The provider sent an empty list, so the previous one was kept.

@@ -34,14 +34,12 @@
     <string name="no_results">Nichts gefunden</string>
     <string name="channels">Sender</string>
     <string name="guide">Programm</string>
-    <string name="now">Jetzt</string>
     <string name="next">Danach</string>
     <string name="no_guide">Keine Programminformationen</string>
     <string name="catch_up">Vergangene Sendungen</string>
-    <string name="watch">Ansehen</string>
     <string name="channel_hint">OK gedrückt halten, um Favoriten hinzuzufügen oder zu entfernen</string>
     <string name="welcome">Willkommen bei Stream</string>
-    <string name="choose_login">Wie verbindest du dich mit deinem Anbieter?</string>
+    <string name="choose_login">Wie möchtest du anfangen?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Server, Benutzername und Passwort</string>
     <string name="m3u_link">M3U-Link</string>
@@ -49,6 +47,10 @@
     <string name="m3u_file">M3U-Datei</string>
     <string name="m3u_file_desc">Eine auf diesem Fernseher gespeicherte Liste</string>
     <string name="m3u_file_help">Öffne die .m3u-Datei in einem Dateimanager wie X-plore und wähle Stream. Die Liste wird in diese App kopiert.</string>
+    <string name="free">Kostenlose Sender</string>
+    <string name="free_desc">Freies TV und Radio, ohne Konto</string>
+    <string name="free_pick">Land auswählen</string>
+    <string name="free_note">Die Links stammen von %s und führen zu den Streams der Sender selbst. Manche funktionieren vielleicht nicht oder nur in ihrem Land.</string>
     <string name="profile_name">Profilname</string>
     <string name="server">Serveradresse</string>
     <string name="username">Benutzername</string>
@@ -103,7 +105,7 @@
     <string name="clear_history_ask">Alles unter „Weiterschauen“ und alle Gesehen-Markierungen löschen?</string>
     <string name="clear">Löschen</string>
     <string name="about">Info</string>
-    <string name="about_text">Stream %s. Keine Werbung, kein Tracking. Die App verbindet sich nur mit deinem Anbieter und den Adressen, die er angibt.</string>
+    <string name="about_text">Stream %s. Keine Werbung, kein Tracking. Die App verbindet sich nur mit den Quellen, die du hinzufügst, und den dort genannten Adressen.</string>
     <string name="audio">Ton</string>
     <string name="subtitles">Untertitel</string>
     <string name="audio_and_subtitles">Ton und Untertitel</string>

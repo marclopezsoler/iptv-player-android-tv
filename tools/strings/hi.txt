@@ -1,0 +1,122 @@
+home|होम
+films|फ़िल्में
+series|सीरीज़
+live|लाइव
+search|खोजें
+settings|सेटिंग
+continue_watching|देखना जारी रखें
+favourites|पसंदीदा
+favourite_channels|पसंदीदा चैनल
+recent_films|हाल ही में जोड़ी गई फ़िल्में
+recent_series|हाल ही में जोड़ी गई सीरीज़
+play|चलाएं
+resume|जारी रखें
+start_over|शुरुआत से देखें
+details|जानकारी
+add_favourite|पसंदीदा में जोड़ें
+remove_favourite|पसंदीदा से हटाएं
+see_all|सभी देखें
+edit_categories|कैटगरी में बदलाव करें
+edit_hint|OK से दिखाएं या छिपाएं। बाएं और दाएं बटन से ऊपर या नीचे ले जाएं।
+hidden|छिपी हुई
+other|अन्य
+sort_added|हाल ही में जोड़े गए
+sort_title|टाइटल
+sort_year|साल
+sort_rating|रेटिंग
+season|सीज़न %d
+episode|एपिसोड %d
+season_episode|S%1$d E%2$d
+cast|कलाकार
+director|निर्देशक
+search_hint|फ़िल्में, सीरीज़ और चैनल
+no_results|कुछ नहीं मिला
+channels|चैनल
+guide|गाइड
+next|इसके बाद
+no_guide|प्रोग्राम की जानकारी नहीं है
+catch_up|पिछले प्रोग्राम
+channel_hint|पसंदीदा में जोड़ने या हटाने के लिए OK दबाकर रखें
+welcome|Stream में आपका स्वागत है
+choose_login|आप कैसे शुरू करना चाहते हैं?
+xtream|Xtream Codes
+xtream_desc|सर्वर, यूज़रनेम और पासवर्ड
+m3u_link|M3U लिंक
+m3u_link_desc|प्लेलिस्ट का पता
+m3u_file|M3U फ़ाइल
+m3u_file_desc|इस टीवी पर सेव की गई प्लेलिस्ट
+m3u_file_help|X-plore जैसे किसी फ़ाइल मैनेजर से .m3u फ़ाइल खोलें और Stream चुनें। सूची इस ऐप्लिकेशन में कॉपी हो जाती है।
+free|मुफ़्त चैनल
+free_desc|सार्वजनिक टीवी और रेडियो, बिना खाते के
+free_pick|देश चुनें
+free_note|ये लिंक %s से लिए गए हैं और सीधे चैनलों की अपनी स्ट्रीम पर ले जाते हैं। हो सकता है कि कुछ न चलें या सिर्फ़ अपने देश में चलें।
+profile_name|प्रोफ़ाइल का नाम
+server|सर्वर का पता
+username|यूज़रनेम
+password|पासवर्ड
+playlist_link|प्लेलिस्ट का लिंक
+guide_link|गाइड का लिंक (ज़रूरी नहीं)
+connect|कनेक्ट करें
+connecting|कनेक्ट हो रहा है…
+save|सेव करें
+use_xtream|यह लिंक एक Xtream खाते का है। इस तरह साइन इन करने पर आपको जानकारी, तस्वीरें और पिछले प्रोग्राम भी मिलेंगे।
+use_xtream_yes|Xtream इस्तेमाल करें
+use_xtream_no|प्लेलिस्ट ही रखें
+loading_catalogue|आपका कॉन्टेंट लोड हो रहा है। पहली बार में कुछ मिनट लग सकते हैं।
+empty_section|यहां अभी कुछ नहीं है
+retry|फिर से कोशिश करें
+back|वापस जाएं
+cancel|रद्द करें
+delete|मिटाएं
+delete_profile|“%s” को मिटाएं? इसके पसंदीदा और देखने का इतिहास भी मिट जाएगा।
+profiles|प्रोफ़ाइल
+add_profile|प्रोफ़ाइल जोड़ें
+in_use|इस्तेमाल में है
+edit|बदलाव करें
+switch_to|यह प्रोफ़ाइल इस्तेमाल करें
+not_encrypted|एन्क्रिप्ट नहीं है
+account|खाता
+expires|खत्म होने की तारीख: %s
+no_expiry|खत्म होने की कोई तारीख नहीं
+connections|कनेक्शन की सीमा: %d
+catalogue|कॉन्टेंट
+refresh_now|अभी रीफ़्रेश करें
+refreshing|रीफ़्रेश हो रहा है…
+updated|पिछला अपडेट: %s
+never|कभी अपडेट नहीं हुआ
+playback|प्लेबैक
+audio_language|पसंदीदा ऑडियो
+subtitle_language|पसंदीदा सबटाइटल
+subtitle_size|सबटाइटल का साइज़
+small|छोटा
+medium|मध्यम
+large|बड़ा
+original|मूल भाषा
+off|बंद
+on|चालू
+match_rate|टीवी के रीफ़्रेश रेट से मिलाएं
+match_rate_desc|वीडियो ज़्यादा स्मूद चलता है। स्क्रीन कुछ पल के लिए काली हो सकती है।
+always_decode|ऑडियो हमेशा डिकोड करें
+always_decode_desc|अगर कुछ फ़िल्मों में आवाज़ न आए, तो इसे चालू करें।
+home_shelf|टीवी की होम स्क्रीन पर दिखाएं
+home_shelf_desc|अधूरी देखी गई फ़िल्में और सीरीज़, और हाल के चैनल। होम स्क्रीन ऐप्लिकेशन इनके टाइटल पढ़ सकता है। वयस्कों वाला कॉन्टेंट कभी नहीं दिखेगा।
+clear_history|देखने का इतिहास मिटाएं
+clear_history_ask|“देखना जारी रखें” की सभी चीज़ें और ‘देखा गया’ के सभी निशान मिटाएं?
+clear|मिटाएं
+about|परिचय
+about_text|Stream %s. न विज्ञापन, न ट्रैकिंग। यह सिर्फ़ आपके जोड़े गए सोर्स और उनमें दिए गए पतों से कनेक्ट होता है।
+audio|ऑडियो
+subtitles|सबटाइटल
+audio_and_subtitles|ऑडियो और सबटाइटल
+track|ट्रैक %d
+next_episode|अगला एपिसोड
+next_in|अगला एपिसोड %d सेकंड में
+audio_unsupported|यह ऑडियो फ़ॉर्मैट नहीं चलाया जा सकता
+err_unreachable|सेवा देने वाली कंपनी से कनेक्ट नहीं हो सका। पता और अपना इंटरनेट कनेक्शन देखें।
+err_rejected|सेवा देने वाली कंपनी ने यूज़रनेम या पासवर्ड स्वीकार नहीं किया।
+err_expired|इस खाते की समयसीमा खत्म हो गई है।
+err_too_many|यह खाता पहले से किसी दूसरे डिवाइस पर इस्तेमाल हो रहा है।
+err_unavailable|यह अभी उपलब्ध नहीं है।
+err_unsupported|यह वीडियो फ़ॉर्मैट नहीं चलाया जा सकता।
+err_bad_data|सेवा देने वाली कंपनी से अनचाहा जवाब मिला।
+err_empty|सेवा देने वाली कंपनी ने खाली सूची भेजी, इसलिए पिछली सूची रखी गई है।

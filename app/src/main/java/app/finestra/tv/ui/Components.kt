@@ -2,6 +2,7 @@
 
 package app.finestra.tv.ui
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.BringIntoViewSpec
@@ -189,7 +190,8 @@ fun HeroArt(wide: String?, poster: String?, title: String, modifier: Modifier = 
         }
         Box(
             Modifier.fillMaxSize().drawBehind {
-                drawRect(Brush.horizontalGradient(0f to Ink.ground.copy(alpha = .92f), .55f to Ink.ground.copy(alpha = .25f), 1f to Color.Transparent))
+                val from = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width else 0f
+                drawRect(Brush.horizontalGradient(0f to Ink.ground.copy(alpha = .92f), .55f to Ink.ground.copy(alpha = .25f), 1f to Color.Transparent, startX = from, endX = size.width - from))
                 drawRect(Brush.verticalGradient(0f to Ink.ground.copy(alpha = .5f), .3f to Color.Transparent, .6f to Color.Transparent, 1f to Ink.ground))
             },
         )
@@ -201,7 +203,9 @@ fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color
     modifier.height(height).drawBehind {
         val r = CornerRadius(size.height / 2)
         drawRoundRect(Color(0x55FFFFFF), cornerRadius = r)
-        drawRoundRect(color, size = Size(size.width * fraction.coerceIn(0f, 1f), size.height), cornerRadius = r)
+        val done = size.width * fraction.coerceIn(0f, 1f)
+        val from = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - done else 0f
+        drawRoundRect(color, Offset(from, 0f), Size(done, size.height), cornerRadius = r)
     },
 )
 
@@ -240,8 +244,9 @@ fun ChannelCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Un
 
 @Composable
 fun Logo(item: Item, modifier: Modifier) = Box(modifier.background(Ink.raised), contentAlignment = Alignment.Center) {
-    if (item.poster == null) Text(item.title.take(2).uppercase(), style = Type.row, color = Ink.soft)
-    else AsyncImage(item.poster, null, Modifier.fillMaxSize().padding(7.dp), contentScale = ContentScale.Fit)
+    var broken by remember(item.poster) { mutableStateOf(false) }
+    if (item.poster == null || broken) Text(item.title.take(2).uppercase(), style = Type.row, color = Ink.soft)
+    else AsyncImage(item.poster, null, Modifier.fillMaxSize().padding(7.dp), contentScale = ContentScale.Fit, onError = { broken = true })
 }
 
 @Composable
@@ -284,6 +289,11 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
                     Modifier.fillMaxWidth().focusRequester(input).focusProperties { canFocus = editing }.onFocusChanged {
                         if (typing && !it.isFocused) editing = false
                         typing = it.isFocused
+                    }.onPreviewKeyEvent {
+                        // The text box would keep these for its cursor, which has nowhere to go on a single line.
+                        val way = when (it.key) { Key.DirectionDown -> FocusDirection.Down; Key.DirectionUp -> FocusDirection.Up; else -> null }
+                        if (way != null && it.type == KeyEventType.KeyDown) { keyboard?.hide(); editing = false; manager.moveFocus(way) }
+                        way != null
                     },
                     textStyle = Type.row, singleLine = true, cursorBrush = SolidColor(Color.White),
                     visualTransformation = if (secret && !editing) PasswordVisualTransformation() else VisualTransformation.None,

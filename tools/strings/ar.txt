@@ -1,0 +1,122 @@
+home|الرئيسية
+films|الأفلام
+series|المسلسلات
+live|مباشر
+search|بحث
+settings|الإعدادات
+continue_watching|متابعة المشاهدة
+favourites|المفضلة
+favourite_channels|القنوات المفضلة
+recent_films|أفلام أضيفت حديثًا
+recent_series|مسلسلات أضيفت حديثًا
+play|تشغيل
+resume|استئناف
+start_over|من البداية
+details|التفاصيل
+add_favourite|إضافة إلى المفضلة
+remove_favourite|إزالة من المفضلة
+see_all|عرض الكل
+edit_categories|تعديل الفئات
+edit_hint|زر OK للإظهار أو الإخفاء. زرّا اليسار واليمين للنقل إلى أعلى أو أسفل.
+hidden|مخفية
+other|أخرى
+sort_added|المضافة حديثًا
+sort_title|العنوان
+sort_year|السنة
+sort_rating|التقييم
+season|الموسم %d
+episode|الحلقة %d
+season_episode|م%1$d ح%2$d
+cast|طاقم التمثيل
+director|الإخراج
+search_hint|أفلام ومسلسلات وقنوات
+no_results|لا توجد نتائج
+channels|القنوات
+guide|الدليل
+next|التالي
+no_guide|لا تتوفر معلومات عن البرامج
+catch_up|البرامج السابقة
+channel_hint|الضغط مطولًا على OK للإضافة إلى المفضلة أو الإزالة منها
+welcome|مرحبًا بك في Stream
+choose_login|كيف تريد أن تبدأ؟
+xtream|Xtream Codes
+xtream_desc|الخادم واسم المستخدم وكلمة المرور
+m3u_link|رابط M3U
+m3u_link_desc|عنوان قائمة تشغيل
+m3u_file|ملف M3U
+m3u_file_desc|قائمة تشغيل محفوظة على هذا التلفزيون
+m3u_file_help|لإضافة القائمة، يُفتح ملف .m3u من تطبيق لإدارة الملفات مثل X-plore ثم يُختار Stream. تُنسخ القائمة إلى هذا التطبيق.
+free|قنوات مجانية
+free_desc|تلفزيون وراديو عام، بدون حساب
+free_pick|اختيار البلد
+free_note|مصدر الروابط هو %s، وهي تؤدي إلى بث القنوات نفسها. قد لا يعمل بعضها، أو قد يعمل داخل بلده فقط.
+profile_name|اسم الملف الشخصي
+server|عنوان الخادم
+username|اسم المستخدم
+password|كلمة المرور
+playlist_link|رابط قائمة التشغيل
+guide_link|رابط دليل البرامج (اختياري)
+connect|اتصال
+connecting|جارٍ الاتصال…
+save|حفظ
+use_xtream|هذا الرابط تابع لحساب Xtream. تسجيل الدخول بهذه الطريقة يوفّر أيضًا الأوصاف والصور والبرامج السابقة.
+use_xtream_yes|استخدام Xtream
+use_xtream_no|الإبقاء كقائمة تشغيل
+loading_catalogue|جارٍ تحميل المحتوى. قد يستغرق ذلك بضع دقائق في المرة الأولى.
+empty_section|لا يوجد شيء هنا بعد
+retry|إعادة المحاولة
+back|رجوع
+cancel|إلغاء
+delete|حذف
+delete_profile|هل تريد حذف «%s»؟ ستُحذف أيضًا المفضلة وسجل المشاهدة.
+profiles|الملفات الشخصية
+add_profile|إضافة ملف شخصي
+in_use|قيد الاستخدام
+edit|تعديل
+switch_to|استخدام هذا الملف الشخصي
+not_encrypted|غير مشفّر
+account|الحساب
+expires|تاريخ الانتهاء: %s
+no_expiry|بدون تاريخ انتهاء
+connections|الاتصالات المسموح بها: %d
+catalogue|المحتوى
+refresh_now|التحديث الآن
+refreshing|جارٍ التحديث…
+updated|آخر تحديث: %s
+never|لم يتم التحديث من قبل
+playback|التشغيل
+audio_language|لغة الصوت المفضلة
+subtitle_language|لغة الترجمة المفضلة
+subtitle_size|حجم الترجمة
+small|صغير
+medium|متوسط
+large|كبير
+original|اللغة الأصلية
+off|غير مفعّل
+on|مفعّل
+match_rate|مطابقة معدل تحديث التلفزيون
+match_rate_desc|حركة أكثر سلاسة. قد تصبح الشاشة سوداء للحظات.
+always_decode|فك ترميز الصوت دائمًا
+always_decode_desc|يفيد تفعيله إذا كانت بعض الأفلام بلا صوت.
+home_shelf|العرض على الشاشة الرئيسية للتلفزيون
+home_shelf_desc|الأفلام والمسلسلات غير المكتملة والقنوات الأخيرة. يمكن لتطبيق الشاشة الرئيسية قراءة عناوينها. لا يُعرض محتوى البالغين أبدًا.
+clear_history|محو سجل المشاهدة
+clear_history_ask|هل تريد محو كل ما في «متابعة المشاهدة» وجميع علامات المشاهدة؟
+clear|محو
+about|حول التطبيق
+about_text|Stream %s. بدون إعلانات أو تتبّع. لا يتصل التطبيق إلا بالمصادر التي تضيفها وبالعناوين الواردة فيها.
+audio|الصوت
+subtitles|الترجمة
+audio_and_subtitles|الصوت والترجمة
+track|المسار %d
+next_episode|الحلقة التالية
+next_in|الحلقة التالية خلال %d ث
+audio_unsupported|لا يمكن تشغيل تنسيق الصوت هذا
+err_unreachable|تعذّر الوصول إلى مزوّد الخدمة. يُرجى التحقق من العنوان ومن الاتصال بالإنترنت.
+err_rejected|لم يقبل مزوّد الخدمة اسم المستخدم أو كلمة المرور.
+err_expired|انتهت صلاحية هذا الحساب.
+err_too_many|هذا الحساب قيد الاستخدام على جهاز آخر.
+err_unavailable|هذا المحتوى غير متاح حاليًا.
+err_unsupported|لا يمكن تشغيل تنسيق الفيديو هذا.
+err_bad_data|أرسل مزوّد الخدمة ردًا غير متوقع.
+err_empty|أرسل مزوّد الخدمة قائمة فارغة، لذا تم الاحتفاظ بالقائمة السابقة.

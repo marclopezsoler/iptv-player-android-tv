@@ -1,5 +1,7 @@
 package app.finestra.tv.ui
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -25,9 +27,13 @@ val Settle = CubicBezierEasing(.2f, .8f, .2f, 1f)
 @Composable
 fun Appear(on: Any?, dx: Dp = 0.dp, dy: Dp = 0.dp, millis: Int = 280, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val at = remember(on) { Animatable(0f) }
+    val side = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
     LaunchedEffect(on) { at.animateTo(1f, tween(millis, easing = Settle)) }
-    Box(modifier.graphicsLayer { alpha = at.value; translationX = dx.toPx() * (1 - at.value); translationY = dy.toPx() * (1 - at.value) }, content = content)
+    Box(modifier.graphicsLayer { alpha = at.value; translationX = side * dx.toPx() * (1 - at.value); translationY = dy.toPx() * (1 - at.value) }, content = content)
 }
+
+@Composable
+fun LeftToRight(content: @Composable () -> Unit) = CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)
 
 @Composable
 fun glide(color: Color): Color = animateColorAsState(color, tween(140), label = "color").value

@@ -1,0 +1,122 @@
+home|Home
+films|Films
+series|Series
+live|Live
+search|Zoeken
+settings|Instellingen
+continue_watching|Verder kijken
+favourites|Favorieten
+favourite_channels|Favoriete zenders
+recent_films|Onlangs toegevoegde films
+recent_series|Onlangs toegevoegde series
+play|Afspelen
+resume|Hervatten
+start_over|Vanaf het begin
+details|Details
+add_favourite|Toevoegen aan favorieten
+remove_favourite|Verwijderen uit favorieten
+see_all|Alles bekijken
+edit_categories|Categorieën bewerken
+edit_hint|Met OK toon of verberg je. Met links en rechts verplaats je omhoog of omlaag.
+hidden|Verborgen
+other|Overig
+sort_added|Onlangs toegevoegd
+sort_title|Titel
+sort_year|Jaar
+sort_rating|Beoordeling
+season|Seizoen %d
+episode|Aflevering %d
+season_episode|S%1$d A%2$d
+cast|Cast
+director|Regie
+search_hint|Films, series en zenders
+no_results|Niets gevonden
+channels|Zenders
+guide|Tv-gids
+next|Straks
+no_guide|Geen programma-informatie
+catch_up|Eerdere programma's
+channel_hint|Houd OK ingedrukt om een favoriet toe te voegen of te verwijderen
+welcome|Welkom bij Stream
+choose_login|Hoe wil je beginnen?
+xtream|Xtream Codes
+xtream_desc|Server, gebruikersnaam en wachtwoord
+m3u_link|M3U-link
+m3u_link_desc|Het adres van een afspeellijst
+m3u_file|M3U-bestand
+m3u_file_desc|Een afspeellijst op deze tv
+m3u_file_help|Open het .m3u-bestand in een bestandsbeheerder, zoals X-plore, en kies Stream. De lijst wordt naar deze app gekopieerd.
+free|Gratis zenders
+free_desc|Vrij te ontvangen tv en radio, zonder account
+free_pick|Kies een land
+free_note|De links komen van %s en leiden naar de streams van de zenders zelf. Sommige werken misschien niet, of alleen in hun eigen land.
+profile_name|Profielnaam
+server|Serveradres
+username|Gebruikersnaam
+password|Wachtwoord
+playlist_link|Link naar afspeellijst
+guide_link|Link naar tv-gids (optioneel)
+connect|Verbinden
+connecting|Verbinden…
+save|Opslaan
+use_xtream|Deze link hoort bij een Xtream-account. Als je zo inlogt, krijg je ook beschrijvingen, afbeeldingen en eerdere programma's.
+use_xtream_yes|Xtream gebruiken
+use_xtream_no|Als afspeellijst houden
+loading_catalogue|Je catalogus wordt geladen. De eerste keer kan dit een paar minuten duren.
+empty_section|Hier staat nog niets
+retry|Opnieuw proberen
+back|Terug
+cancel|Annuleren
+delete|Verwijderen
+delete_profile|‘%s’ verwijderen? De favorieten en kijkgeschiedenis worden ook verwijderd.
+profiles|Profielen
+add_profile|Profiel toevoegen
+in_use|In gebruik
+edit|Bewerken
+switch_to|Dit profiel gebruiken
+not_encrypted|Niet versleuteld
+account|Account
+expires|Verloopt op %s
+no_expiry|Geen vervaldatum
+connections|Toegestane verbindingen: %d
+catalogue|Catalogus
+refresh_now|Nu vernieuwen
+refreshing|Vernieuwen…
+updated|Bijgewerkt: %s
+never|Nooit bijgewerkt
+playback|Afspelen
+audio_language|Voorkeurstaal audio
+subtitle_language|Voorkeurstaal ondertiteling
+subtitle_size|Grootte ondertiteling
+small|Klein
+medium|Normaal
+large|Groot
+original|Origineel
+off|Uit
+on|Aan
+match_rate|Verversingssnelheid van tv aanpassen
+match_rate_desc|Vloeiender beeld. Het scherm kan even zwart worden.
+always_decode|Audio altijd decoderen
+always_decode_desc|Zet dit aan als sommige films geen geluid hebben.
+home_shelf|Tonen op het startscherm van de tv
+home_shelf_desc|Films en series die je nog niet hebt afgekeken en recente zenders. De startscherm-app kan de titels lezen. Nooit inhoud voor volwassenen.
+clear_history|Kijkgeschiedenis wissen
+clear_history_ask|Alles onder ‘Verder kijken’ en alle markeringen voor bekeken titels wissen?
+clear|Wissen
+about|Over
+about_text|Stream %s. Geen advertenties en geen tracking. De app maakt alleen verbinding met de bronnen die je toevoegt en de adressen die daarin staan.
+audio|Audio
+subtitles|Ondertiteling
+audio_and_subtitles|Audio en ondertiteling
+track|Spoor %d
+next_episode|Volgende aflevering
+next_in|Volgende aflevering over %d
+audio_unsupported|Deze audio-indeling kan niet worden afgespeeld
+err_unreachable|De provider is niet bereikbaar. Controleer het adres en je verbinding.
+err_rejected|De provider accepteert deze gebruikersnaam of dit wachtwoord niet.
+err_expired|Dit account is verlopen.
+err_too_many|Dit account wordt al op een ander apparaat gebruikt.
+err_unavailable|Dit is nu niet beschikbaar.
+err_unsupported|Deze video-indeling kan niet worden afgespeeld.
+err_bad_data|De provider heeft een onverwacht antwoord gestuurd.
+err_empty|De provider heeft een lege lijst gestuurd, dus de vorige is behouden.

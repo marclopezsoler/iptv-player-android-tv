@@ -58,6 +58,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     var opening by mutableStateOf(true); private set
     var problem by mutableStateOf<Problem?>(null)
     var silent by mutableStateOf(false); private set
+    /** A radio station: there will never be a picture. */
+    var soundOnly by mutableStateOf(false); private set
     var generation by mutableIntStateOf(0); private set
     /** Called when the provider refused a stream; the caller finds out why. */
     var onRefused: () -> Unit = {}
@@ -106,7 +108,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         attempt = 0; retries = 0; started = false; generation++
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems()
-        problem = null; ended = false; silent = false; buffering = true; opening = true
+        problem = null; ended = false; silent = false; soundOnly = false; buffering = true; opening = true
         main.postDelayed(::load, 150)
     }
 
@@ -137,6 +139,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     override fun onRenderedFirstFrame() { opening = false }
 
     override fun onTracksChanged(tracks: Tracks) {
+        soundOnly = tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.containsType(C.TRACK_TYPE_VIDEO)
         silent = tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.isTypeSupported(C.TRACK_TYPE_AUDIO)
         if (tracks.containsType(C.TRACK_TYPE_VIDEO) && !tracks.isTypeSupported(C.TRACK_TYPE_VIDEO)) { player.pause(); problem = Problem.UNSUPPORTED }
     }

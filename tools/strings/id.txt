@@ -1,0 +1,122 @@
+home|Beranda
+films|Film
+series|Serial
+live|Live
+search|Cari
+settings|Setelan
+continue_watching|Lanjutkan menonton
+favourites|Favorit
+favourite_channels|Channel favorit
+recent_films|Film yang baru ditambahkan
+recent_series|Serial yang baru ditambahkan
+play|Putar
+resume|Lanjutkan
+start_over|Mulai dari awal
+details|Detail
+add_favourite|Tambahkan ke favorit
+remove_favourite|Hapus dari favorit
+see_all|Lihat semua
+edit_categories|Edit kategori
+edit_hint|OK untuk menampilkan atau menyembunyikan. Kiri dan kanan untuk memindahkan ke atas atau bawah.
+hidden|Disembunyikan
+other|Lainnya
+sort_added|Baru ditambahkan
+sort_title|Judul
+sort_year|Tahun
+sort_rating|Rating
+season|Musim %d
+episode|Episode %d
+season_episode|M%1$d E%2$d
+cast|Pemeran
+director|Sutradara
+search_hint|Film, serial, dan channel
+no_results|Tidak ada hasil
+channels|Channel
+guide|Jadwal
+next|Berikutnya
+no_guide|Tidak ada info jadwal acara
+catch_up|Tayangan sebelumnya
+channel_hint|Tahan OK untuk menambahkan atau menghapus favorit
+welcome|Selamat datang di Stream
+choose_login|Bagaimana Anda ingin memulai?
+xtream|Xtream Codes
+xtream_desc|Server, nama pengguna, dan sandi
+m3u_link|Link M3U
+m3u_link_desc|Alamat playlist
+m3u_file|File M3U
+m3u_file_desc|Playlist yang tersimpan di TV ini
+m3u_file_help|Buka file .m3u dari pengelola file, seperti X-plore, lalu pilih Stream. Daftarnya akan disalin ke aplikasi ini.
+free|Channel gratis
+free_desc|TV dan radio publik, tanpa akun
+free_pick|Pilih negara
+free_note|Link berasal dari %s dan mengarah ke streaming milik stasiun penyiarannya sendiri. Sebagian mungkin tidak berfungsi, atau hanya bisa diputar di negaranya.
+profile_name|Nama profil
+server|Alamat server
+username|Nama pengguna
+password|Sandi
+playlist_link|Link playlist
+guide_link|Link jadwal (opsional)
+connect|Hubungkan
+connecting|Menghubungkan…
+save|Simpan
+use_xtream|Link ini adalah akun Xtream. Jika login dengan cara itu, Anda juga mendapatkan deskripsi, gambar, dan tayangan sebelumnya.
+use_xtream_yes|Gunakan Xtream
+use_xtream_no|Tetap sebagai playlist
+loading_catalogue|Memuat katalog Anda. Pertama kali mungkin perlu beberapa menit.
+empty_section|Belum ada apa pun di sini
+retry|Coba lagi
+back|Kembali
+cancel|Batal
+delete|Hapus
+delete_profile|Hapus “%s”? Favorit dan histori tontonannya juga akan dihapus.
+profiles|Profil
+add_profile|Tambahkan profil
+in_use|Sedang digunakan
+edit|Edit
+switch_to|Gunakan profil ini
+not_encrypted|Tidak dienkripsi
+account|Akun
+expires|Berlaku hingga %s
+no_expiry|Tanpa tanggal kedaluwarsa
+connections|Koneksi yang diizinkan: %d
+catalogue|Katalog
+refresh_now|Perbarui sekarang
+refreshing|Memperbarui…
+updated|Diperbarui %s
+never|Belum pernah diperbarui
+playback|Pemutaran
+audio_language|Audio pilihan
+subtitle_language|Subtitel pilihan
+subtitle_size|Ukuran subtitel
+small|Kecil
+medium|Sedang
+large|Besar
+original|Asli
+off|Nonaktif
+on|Aktif
+match_rate|Sesuaikan kecepatan refresh TV
+match_rate_desc|Gerakan lebih mulus. Layar mungkin menjadi hitam sejenak.
+always_decode|Selalu dekode audio
+always_decode_desc|Aktifkan jika ada film yang tidak bersuara.
+home_shelf|Tampilkan di layar utama TV
+home_shelf_desc|Film dan serial yang belum selesai ditonton, serta channel yang baru ditonton. Aplikasi layar utama dapat membaca judulnya. Konten dewasa tidak pernah ditampilkan.
+clear_history|Hapus histori tontonan
+clear_history_ask|Hapus semua yang ada di “Lanjutkan menonton” dan semua tanda sudah ditonton?
+clear|Hapus
+about|Tentang
+about_text|Stream %s. Tanpa iklan dan tanpa pelacakan. Hanya terhubung ke sumber yang Anda tambahkan dan alamat yang tercantum di dalamnya.
+audio|Audio
+subtitles|Subtitel
+audio_and_subtitles|Audio dan subtitel
+track|Trek %d
+next_episode|Episode berikutnya
+next_in|Episode berikutnya dalam %d detik
+audio_unsupported|Format audio ini tidak dapat diputar
+err_unreachable|Tidak dapat terhubung ke penyedia. Periksa alamat dan koneksi Anda.
+err_rejected|Penyedia tidak menerima nama pengguna atau sandi ini.
+err_expired|Akun ini sudah kedaluwarsa.
+err_too_many|Akun ini sedang digunakan di perangkat lain.
+err_unavailable|Saat ini tidak tersedia.
+err_unsupported|Format video ini tidak dapat diputar.
+err_bad_data|Penyedia mengirim respons yang tidak terduga.
+err_empty|Penyedia mengirim daftar kosong, jadi daftar sebelumnya dipertahankan.
