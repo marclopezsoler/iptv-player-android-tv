@@ -121,4 +121,6 @@
     <string name="err_unsupported">Šio vaizdo formato paleisti negalima.</string>
     <string name="err_bad_data">Teikėjas atsiuntė netikėtą atsakymą.</string>
     <string name="err_empty">Teikėjas atsiuntė tuščią sąrašą, todėl paliktas ankstesnis.</string>
+    <string name="app_language">Programos kalba</string>
+    <string name="system_language">Kaip televizoriaus</string>
 </resources>

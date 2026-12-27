@@ -1,5 +1,6 @@
 package app.finestra.tv.catalog
 
+import java.util.concurrent.TimeUnit
 import androidx.sqlite.db.SimpleSQLiteQuery
 import app.finestra.tv.source.*
 import kotlinx.coroutines.*
@@ -51,9 +52,11 @@ class Repository(
     // ---- Profiles
 
     suspend fun addXtream(name: String, server: String, user: String, pass: String, editing: Profile? = null): Profile {
-        val url = ServerUrl.parse(server) ?: throw SourceException(Problem.UNREACHABLE)
-        val c = Credentials(user.trim().ifEmpty { url.username.orEmpty() }, pass.ifEmpty { url.password.orEmpty() })
-        val account = XtreamClient(url.base, c.username, c.password, http).login()
+        val (url, c, account) = secureFirst(server) { address, http ->
+            val url = ServerUrl.parse(address) ?: throw SourceException(Problem.UNREACHABLE)
+            val c = Credentials(user.trim().ifEmpty { url.username.orEmpty() }, pass.ifEmpty { url.password.orEmpty() })
+            Triple(url, c, XtreamClient(url.base, c.username, c.password, http).login())
+        }
         return save(
             (editing ?: Profile(name = "", login = Login.XTREAM, base = "", secret = "")).copy(
                 name = name.trim().ifEmpty { c.username }, login = Login.XTREAM, base = url.base, secret = secrets.seal(c),
@@ -62,10 +65,24 @@ class Repository(
         )
     }
 
+    /** Without http:// or https:// in front, the encrypted connection is tried before the open one. */
+    private suspend fun <T> secureFirst(typed: String, block: suspend (String, OkHttpClient) -> T): T {
+        val address = typed.trim()
+        if ("://" in address) return block(address, http)
+        val quick = http.newBuilder().connectTimeout(6, TimeUnit.SECONDS).readTimeout(12, TimeUnit.SECONDS).build()
+        try { return block("https://$address", quick) } catch (e: SourceException) {
+            // The provider itself said no, as opposed to some other server at that address.
+            if ((e.problem == Problem.REJECTED || e.problem == Problem.EXPIRED) && "http" !in e.message.orEmpty()) throw e
+        }
+        return block("http://$address", http)
+    }
+
     suspend fun addLink(name: String, link: String, guide: String, editing: Profile? = null): Profile {
-        val full = link.trim().let { if (it.contains("://")) it else "http://$it" }
-        val url = ServerUrl.parse(full) ?: throw SourceException(Problem.UNREACHABLE)
-        http.fetch(full) { s -> checkPlaylist(s) }
+        val (full, url) = secureFirst(link) { address, http ->
+            val url = ServerUrl.parse(address) ?: throw SourceException(Problem.UNREACHABLE)
+            http.fetch(address) { s -> checkPlaylist(s) }
+            address to url
+        }
         val c = Credentials(url.username.orEmpty(), url.password.orEmpty(), full, guide.trim())
         return save(
             (editing ?: Profile(name = "", login = Login.LINK, base = "", secret = "")).copy(
@@ -75,9 +92,10 @@ class Repository(
     }
 
     suspend fun addFile(name: String, content: InputStream, editing: Profile? = null): Profile = withContext(Dispatchers.IO) {
+        files.listFiles { f -> f.name.startsWith("playlist") && f.name.endsWith(".tmp") }?.forEach { it.delete() }
         val temp = File.createTempFile("playlist", null, files)
         try {
-            content.use { i -> temp.outputStream().use { i.copyTo(it) } }
+            Guarded(content, Guarded.LIST).use { i -> temp.outputStream().use { i.copyTo(it) } }
             temp.inputStream().use { checkPlaylist(it) }
             val p = save(
                 editing?.copy(moviesAt = 0, seriesAt = 0, liveAt = 0)
@@ -123,6 +141,8 @@ class Repository(
         val all = if (p.login == Login.FREE) listOf(Kind.LIVE) else listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE)
         val kinds = all.filter { force || due(p, it) }
         if (kinds.isEmpty()) return@withLock
+        // An imported file is read once and not kept.
+        if (p.login == Login.FILE && !playlistFile(id).exists()) return@withLock
         _refresh.update { it.copy(busy = kinds.toSet(), problems = it.problems - kinds.toSet()) }
         try {
             if (p.login == Login.XTREAM) {
@@ -150,6 +170,7 @@ class Repository(
                     val stage = Stage(id, Kind.entries)
                     readPlaylist(p, stage)
                     stage.publish()
+                    if (p.login == Login.FILE) playlistFile(id).delete()
                     Kind.entries.forEach(::done)
                 } catch (e: SourceException) { kinds.forEach { failed(it, e.problem) } }
             }
@@ -227,7 +248,7 @@ class Repository(
         val seen = HashSet<String>()
         val add: suspend (FreeSource.Channel) -> Unit = { c ->
             val key = UrlTemplate.keyOf(c.url)
-            if (c.title.isNotEmpty() && seen.add(c.group + "|" + c.title) && seen.add(key)) {
+            if (playable(c.url) && c.title.isNotEmpty() && seen.add(c.group + "|" + c.title) && seen.add(key)) {
                 sink.category(RemoteCategory(Kind.LIVE, c.group, c.group))
                 sink.item(RemoteItem(Kind.LIVE, key, c.title, c.group, ++n, c.logo, ext = M3uParser.extension(c.url), url = c.url, epgId = c.epgId))
             }
@@ -255,9 +276,11 @@ class Repository(
         val read: suspend (InputStream) -> String? = { s ->
             M3uParser.parse(s.bufferedReader().lineSequence().iterator()) { e ->
                 currentCoroutineContext().ensureActive()
+                if (!playable(e.url)) return@parse
                 if (user.isEmpty()) UrlTemplate.detect(e.url)?.let { user = it.first; pass = it.second; template = UrlTemplate(user, pass) }
                 val hidden = template.hide(e.url)
-                val key = UrlTemplate.keyOf(hidden)
+                val key = secrets.id(UrlTemplate.keyOf(hidden))
+                val sealed = secrets.hide(hidden)
                 val ext = M3uParser.extension(e.url)
                 val ref = M3uParser.episodeOf(e.title)
                 val kind = M3uParser.kindOf(e.url, e.title)
@@ -267,8 +290,8 @@ class Repository(
                     val name = ref?.series ?: e.title
                     val seriesKey = TitleCleaner.normalise(e.group) + "|" + TitleCleaner.normalise(name)
                     if (series.add(seriesKey)) sink.item(RemoteItem(kind, seriesKey, name, e.group, n, e.logo))
-                    sink.episode(RemoteEpisode(seriesKey, key, ref?.season ?: 1, ref?.number ?: n, ref?.rest.orEmpty(), ext = ext, url = hidden))
-                } else sink.item(RemoteItem(kind, key, e.title, e.group, n, e.logo, ext = ext, url = hidden, epgId = e.epgId))
+                    sink.episode(RemoteEpisode(seriesKey, key, ref?.season ?: 1, ref?.number ?: n, ref?.rest.orEmpty(), ext = ext, url = sealed))
+                } else sink.item(RemoteItem(kind, key, e.title, e.group, n, e.logo, ext = ext, url = sealed, epgId = e.epgId))
             }
         }
         val guide = try {
@@ -365,20 +388,20 @@ class Repository(
 
     suspend fun playMovie(p: Profile, item: Item): Playable {
         val c = credentials(p)
-        val url = item.url?.let { UrlTemplate(c.username, c.password).fill(it) } ?: client(p, c).movieUrl(item.key, item.ext)
+        val url = item.url?.let { UrlTemplate(c.username, c.password).fill(secrets.show(it)) } ?: client(p, c).movieUrl(item.key, item.ext)
         return Playable(listOf(url to null), item.title, item.year?.toString())
     }
 
     suspend fun playEpisode(p: Profile, series: Item, e: Episode): Playable {
         val c = credentials(p)
-        val url = e.url?.let { UrlTemplate(c.username, c.password).fill(it) } ?: client(p, c).episodeUrl(e.key, e.ext)
+        val url = e.url?.let { UrlTemplate(c.username, c.password).fill(secrets.show(it)) } ?: client(p, c).episodeUrl(e.key, e.ext)
         return Playable(listOf(url to null), series.title, null)
     }
 
     /** Transport stream first, then HLS, starting with whatever worked last time. */
     suspend fun playChannel(p: Profile, item: Item): Playable {
         val c = credentials(p)
-        item.url?.let { return Playable(listOf(UrlTemplate(c.username, c.password).fill(it) to null), item.title, null) }
+        item.url?.let { return Playable(listOf(UrlTemplate(c.username, c.password).fill(secrets.show(it)) to null), item.title, null) }
         val preferred = dao.profile(p.id)?.liveFormat
         val formats = listOf("ts", "m3u8").sortedByDescending { it == preferred }
         return Playable(formats.map { client(p, c).liveUrl(item.key, it) to it }, item.title, null)

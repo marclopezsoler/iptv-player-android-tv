@@ -1,5 +1,6 @@
 package app.finestra.tv.ui
 
+import app.finestra.tv.ownName
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.focusRequester
@@ -36,6 +37,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
     val languages = remember { languageOptions() }
+    val chooseLanguage = rememberLanguageChoice()
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
     val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
 
@@ -43,11 +45,12 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
         Text(stringResource(R.string.settings), Modifier.width(250.dp).padding(top = 52.dp), style = Type.title)
         Pivoted(.4f) {
             LazyColumn(Modifier.weight(1f), m.list("settings"), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                item(key = "language") { Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage) }
                 header("h1", R.string.profiles)
                 for (x in profiles.sortedBy { it.id }) item(key = "p${x.id}") {
                     Column {
                         val note = if (x.login != Login.FILE && x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else null
-                        Setting(m, "p${x.id}", x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id) { open = if (open == x.id) null else x.id; m.values["open"] = open }
+                        Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id) { open = if (open == x.id) null else x.id; m.values["open"] = open }
                         if (open == x.id) {
                             // Entered at its first button, never at the nearest one, which is Delete.
                             val first = remember { androidx.compose.ui.focus.FocusRequester() }

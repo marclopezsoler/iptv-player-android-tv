@@ -121,4 +121,6 @@
     <string name="err_unsupported">Videoformatet kan ikke afspilles.</string>
     <string name="err_bad_data">Udbyderen sendte et uventet svar.</string>
     <string name="err_empty">Udbyderen sendte en tom liste, så den forrige er bevaret.</string>
+    <string name="app_language">Appsprog</string>
+    <string name="system_language">Samme som tv\'et</string>
 </resources>

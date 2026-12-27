@@ -121,4 +121,6 @@
     <string name="err_unsupported">Tento formát videa sa nedá prehrať.</string>
     <string name="err_bad_data">Poskytovateľ poslal neočakávanú odpoveď.</string>
     <string name="err_empty">Poskytovateľ poslal prázdny zoznam, preto zostal zachovaný predchádzajúci.</string>
+    <string name="app_language">Jazyk aplikácie</string>
+    <string name="system_language">Rovnaký ako v televízore</string>
 </resources>

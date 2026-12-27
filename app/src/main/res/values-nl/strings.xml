@@ -121,4 +121,6 @@
     <string name="err_unsupported">Deze video-indeling kan niet worden afgespeeld.</string>
     <string name="err_bad_data">De provider heeft een onverwacht antwoord gestuurd.</string>
     <string name="err_empty">De provider heeft een lege lijst gestuurd, dus de vorige is behouden.</string>
+    <string name="app_language">App-taal</string>
+    <string name="system_language">Zelfde als de tv</string>
 </resources>

@@ -31,7 +31,7 @@ object XmltvParser {
         b.reset()
         val x = Xml.newPullParser()
         try {
-            x.setInput(if (zipped) GZIPInputStream(b) else b, null)
+            x.setInput(if (zipped) Guarded(GZIPInputStream(b), Guarded.LIST) else b, null)
             var channel = ""; var start: Long? = null; var stop: Long? = null
             var title: String? = null; var desc: String? = null
             var inside = false

@@ -120,3 +120,5 @@ err_unavailable|Šiuo metu tai nepasiekiama.
 err_unsupported|Šio vaizdo formato paleisti negalima.
 err_bad_data|Teikėjas atsiuntė netikėtą atsakymą.
 err_empty|Teikėjas atsiuntė tuščią sąrašą, todėl paliktas ankstesnis.
+app_language|Programos kalba
+system_language|Kaip televizoriaus

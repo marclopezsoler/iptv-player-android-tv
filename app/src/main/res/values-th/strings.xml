@@ -121,4 +121,6 @@
     <string name="err_unsupported">เล่นรูปแบบวิดีโอนี้ไม่ได้</string>
     <string name="err_bad_data">ผู้ให้บริการส่งข้อมูลที่ไม่คาดคิดมา</string>
     <string name="err_empty">ผู้ให้บริการส่งรายการว่างเปล่ามา ระบบจึงเก็บรายการเดิมไว้</string>
+    <string name="app_language">ภาษาของแอป</string>
+    <string name="system_language">เหมือนกับทีวี</string>
 </resources>

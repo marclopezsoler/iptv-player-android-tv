@@ -1,5 +1,7 @@
 package app.finestra.tv
 
+import java.util.Locale
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -20,8 +22,14 @@ class MainActivity : ComponentActivity() {
     /** A card chosen on the TV's home screen, waiting to be played. */
     private val chosen = mutableStateOf<ShelfLink?>(null)
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        chosenLanguage(base)?.let(::applyOverrideConfiguration)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Locale.setDefault(resources.configuration.locales[0]) // for dates and names of countries
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
         if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent) }

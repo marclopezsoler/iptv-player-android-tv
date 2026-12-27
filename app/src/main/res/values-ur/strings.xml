@@ -121,4 +121,6 @@
     <string name="err_unsupported">یہ ویڈیو فارمیٹ نہیں چل سکتا۔</string>
     <string name="err_bad_data">فراہم کنندہ کی طرف سے غیر متوقع جواب ملا۔</string>
     <string name="err_empty">فراہم کنندہ نے خالی فہرست بھیجی، اس لیے پچھلی فہرست برقرار رکھی گئی۔</string>
+    <string name="app_language">ایپ کی زبان</string>
+    <string name="system_language">ٹی وی جیسی</string>
 </resources>

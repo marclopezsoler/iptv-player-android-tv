@@ -120,3 +120,5 @@ err_unavailable|Momentan nu este disponibil.
 err_unsupported|Acest format video nu poate fi redat.
 err_bad_data|Furnizorul a trimis un răspuns neașteptat.
 err_empty|Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.
+app_language|Limba aplicației
+system_language|La fel ca televizorul

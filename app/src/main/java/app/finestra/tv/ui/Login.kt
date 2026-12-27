@@ -1,5 +1,9 @@
 package app.finestra.tv.ui
 
+import app.finestra.tv.ownName
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.activity.compose.LocalActivity
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -65,6 +69,8 @@ private fun Choose(onPick: (Login) -> Unit) {
             Way(m, "l", Icons.Rounded.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
             Way(m, "f", Icons.Rounded.Description, R.string.m3u_file, R.string.m3u_file_desc) { onPick(Login.FILE) }
         }
+        Spacer(Modifier.height(30.dp))
+        Pill(m, "language", ownName(LocalConfiguration.current.locales[0].toLanguageTag()), rememberLanguageChoice(), icon = Icons.Rounded.Translate)
     }
 }
 
@@ -92,6 +98,13 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
     var busy by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<Problem?>(null) }
     var offer by remember { mutableStateOf(false) }
+
+    // Keeps logins out of screenshots, recordings and casts.
+    val window = LocalActivity.current!!.window
+    DisposableEffect(Unit) {
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+    }
 
     fun connect() {
         if (busy) return

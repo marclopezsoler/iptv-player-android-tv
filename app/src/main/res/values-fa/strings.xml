@@ -121,4 +121,6 @@
     <string name="err_unsupported">این قالب ویدیویی قابل پخش نیست.</string>
     <string name="err_bad_data">پاسخ ارائه‌دهنده غیرمنتظره بود.</string>
     <string name="err_empty">ارائه‌دهنده فهرست خالی فرستاد، بنابراین فهرست قبلی حفظ شد.</string>
+    <string name="app_language">زبان برنامه</string>
+    <string name="system_language">مانند تلویزیون</string>
 </resources>

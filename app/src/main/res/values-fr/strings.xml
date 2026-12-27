@@ -121,4 +121,6 @@
     <string name="err_unsupported">Ce format vidéo ne peut pas être lu.</string>
     <string name="err_bad_data">Le fournisseur a envoyé une réponse inattendue.</string>
     <string name="err_empty">Le fournisseur a envoyé une liste vide ; la précédente a été conservée.</string>
+    <string name="app_language">Langue de l\'application</string>
+    <string name="system_language">Identique au téléviseur</string>
 </resources>

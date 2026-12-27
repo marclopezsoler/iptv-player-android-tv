@@ -34,7 +34,7 @@ fun JsonElement?.objects(): List<JsonObject> = when (this) {
 }
 
 /** Runs a request and turns every failure into a [SourceException] without addresses in it. */
-suspend fun <T> OkHttpClient.fetch(url: String, block: suspend (InputStream) -> T): T = withContext(Dispatchers.IO) {
+suspend fun <T> OkHttpClient.fetch(url: String, most: Long = Guarded.LIST, block: suspend (InputStream) -> T): T = withContext(Dispatchers.IO) {
     val request = try { Request.Builder().url(url).build() } catch (_: IllegalArgumentException) { throw SourceException(Problem.UNREACHABLE) }
     try {
         newCall(request).execute().use { r ->
@@ -42,7 +42,7 @@ suspend fun <T> OkHttpClient.fetch(url: String, block: suspend (InputStream) -> 
                 r.code == 401 || r.code == 403 -> throw SourceException(Problem.REJECTED, "http ${r.code}")
                 !r.isSuccessful -> throw SourceException(Problem.UNAVAILABLE, "http ${r.code}")
             }
-            block(r.body.byteStream())
+            block(Guarded(r.body.byteStream(), most))
         }
     } catch (e: IOException) {
         throw SourceException(Problem.UNREACHABLE, e.javaClass.simpleName)
@@ -67,7 +67,7 @@ class XtreamClient(private val base: String, private val user: String, private v
         get() = "$base/xmltv.php".toHttpUrl().newBuilder()
             .addQueryParameter("username", user).addQueryParameter("password", pass).build().toString()
 
-    private suspend fun element(url: String): JsonElement = http.fetch(url) { s ->
+    private suspend fun element(url: String): JsonElement = http.fetch(url, Guarded.PAGE) { s ->
         val body = s.reader().readText().trim().removePrefix("\uFEFF")
         if (body.isEmpty()) JsonNull else json.parseToJsonElement(body)
     }

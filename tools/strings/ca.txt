@@ -120,3 +120,5 @@ err_unavailable|Ara mateix no està disponible.
 err_unsupported|Aquest format de vídeo no es pot reproduir.
 err_bad_data|El proveïdor ha enviat una resposta inesperada.
 err_empty|El proveïdor ha enviat una llista buida i s'ha conservat l'anterior.
+app_language|Idioma de l'aplicació
+system_language|El mateix que el televisor

@@ -120,3 +120,5 @@ err_unavailable|Saat ini tidak tersedia.
 err_unsupported|Format video ini tidak dapat diputar.
 err_bad_data|Penyedia mengirim respons yang tidak terduga.
 err_empty|Penyedia mengirim daftar kosong, jadi daftar sebelumnya dipertahankan.
+app_language|Bahasa aplikasi
+system_language|Sama dengan TV

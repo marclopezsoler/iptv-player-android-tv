@@ -120,3 +120,5 @@ err_unavailable|目前無法觀看這項內容。
 err_unsupported|無法播放這種影片格式。
 err_bad_data|服務供應商傳回了非預期的資料。
 err_empty|服務供應商傳回空白清單，因此保留了先前的清單。
+app_language|應用程式語言
+system_language|與電視相同

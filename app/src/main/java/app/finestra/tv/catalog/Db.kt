@@ -1,5 +1,7 @@
 package app.finestra.tv.catalog
 
+import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.room.migration.Migration
 import android.content.Context
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteQuery
@@ -253,13 +255,36 @@ interface CatalogDao {
 
 @Database(
     entities = [Profile::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class],
-    version = 1,
+    version = 2,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
 
     companion object {
-        fun open(context: Context) = Room.databaseBuilder(context, Db::class.java, "finestra.db")
-            .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+        fun open(context: Context, secrets: Secrets) = Room.databaseBuilder(context, Db::class.java, "finestra.db")
+            .addMigrations(hideLinks(secrets)).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+    }
+}
+
+/** Version 1 kept playlist addresses readable. They are dropped here and read again from the source; favourites and history move to the new names. */
+fun hideLinks(secrets: Secrets) = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.query("PRAGMA secure_delete = ON").use { it.moveToFirst() }
+        val lists = "(SELECT id FROM Profile WHERE login IN ('LINK', 'FILE'))"
+        db.execSQL("DELETE FROM Item WHERE abs(profileId) IN $lists")
+        db.execSQL("DELETE FROM Episode WHERE abs(profileId) IN $lists")
+        db.execSQL("DELETE FROM Programme WHERE profileId IN $lists")
+        db.execSQL("UPDATE Profile SET moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0 WHERE login IN ('LINK', 'FILE')")
+        // A series is known by its name, everything else by its address.
+        for ((table, where) in listOf("Favourite" to "kind != 'SERIES'", "Progress" to "1")) {
+            val old = db.query("SELECT profileId, kind, `key` FROM $table WHERE profileId IN $lists AND $where").use { c ->
+                buildList { while (c.moveToNext()) add(Triple(c.getLong(0), c.getString(1), c.getString(2))) }
+            }
+            for ((p, kind, key) in old) {
+                val id = secrets.id(key)
+                if (table == "Progress" && kind != "SERIES") db.execSQL("UPDATE Progress SET `key` = ?, `group` = ? WHERE profileId = ? AND kind = ? AND `key` = ?", arrayOf<Any>(id, id, p, kind, key))
+                else db.execSQL("UPDATE $table SET `key` = ? WHERE profileId = ? AND kind = ? AND `key` = ?", arrayOf<Any>(id, p, kind, key))
+            }
+        }
     }
 }

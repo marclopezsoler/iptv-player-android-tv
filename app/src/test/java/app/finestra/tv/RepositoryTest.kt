@@ -21,6 +21,10 @@ import java.nio.file.Files
 class PlainSecrets : Secrets {
     override fun seal(c: Credentials) = Json.encodeToString(Credentials.serializer(), c)
     override fun open(s: String) = Json.decodeFromString(Credentials.serializer(), s)
+    private val links = LinkVault(ByteArray(LinkVault.SIZE) { it.toByte() })
+    override fun hide(text: String) = links.hide(text)
+    override fun show(text: String) = links.show(text)
+    override fun id(text: String) = links.id(text)
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -273,5 +277,78 @@ class RepositoryTest {
         r.refresh(p.id, force = true)
         assertEquals(2, db.dao().count(p.id, Kind.LIVE))
         assertEquals(Problem.UNAVAILABLE, r.refresh.value.problems[Kind.LIVE])
+    }
+
+    // ---- Safety
+
+    private fun everything(): String = buildString {
+        for (t in listOf("Item", "Episode", "Favourite", "Progress", "Programme", "Category", "Detail")) db.query("SELECT * FROM $t", null).use { c ->
+            while (c.moveToNext()) for (i in 0 until c.columnCount) append(c.getString(i)).append('\n')
+        }
+    }
+
+    @Test fun `tokens in playlist addresses are never stored readable, and still play`() = runBlocking {
+        val url = "https://tv.example/play?token=S3cretT0ken&ch=1"
+        answer("/t.m3u", "#EXTM3U\n#EXTINF:-1,One\n$url")
+        val p = repo.addLink("L", server.url("/t.m3u").toString(), "")
+        repo.refresh(p.id)
+        val one = db.dao().channels(p.id, "").single()
+        repo.toggleFavourite(p.id, Kind.LIVE, one.key); repo.sawChannel(p.id, one.key)
+        assertFalse(everything().contains("S3cret"))
+        assertFalse(repo.shelf(emptyList(), db.dao().recentChannels(p.id).first()).toString().contains("S3cret"))
+        assertEquals(url, repo.playChannel(p, one).urls.single().first)
+    }
+
+    @Test fun `an imported file is not kept, and refreshing later keeps its channels`() = runBlocking {
+        val folder = Files.createTempDirectory("f").toFile()
+        val r = Repository(db.dao(), OkHttpClient(), PlainSecrets(), folder) { now }
+        val p = r.addFile("F", "#EXTM3U\n#EXTINF:-1,One\nhttp://h/live/u/pw/1.ts".byteInputStream())
+        r.refresh(p.id)
+        assertEquals(emptyList<String>(), folder.list()!!.toList())
+        r.refresh(p.id, force = true)
+        assertEquals(1, db.dao().count(p.id, Kind.LIVE))
+    }
+
+    @Test fun `playlists cannot point into the device`() = runBlocking {
+        answer("/x.m3u", "#EXTM3U\n#EXTINF:-1,A\nfile:///data/data/app.finestra.tv/databases/finestra.db\n#EXTINF:-1,B\ncontent://x/y\n#EXTINF:-1,C\nhttp://ok/1.ts")
+        val p = repo.addLink("L", server.url("/x.m3u").toString(), "")
+        repo.refresh(p.id)
+        assertEquals(listOf("C"), db.dao().channels(p.id, "").map { it.title })
+    }
+
+    @Test fun `without a scheme an open server is still reached after trying the encrypted way`() = runBlocking {
+        val p = repo.addXtream("X", server.hostName + ":" + server.port, "ann", "pw")
+        assertTrue(p.base.startsWith("http://"))
+        assertEquals(1, asked.count { it.encodedPath.endsWith("player_api.php") })
+    }
+
+    @Test fun `version 1 data loses its addresses and keeps favourites`() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val file = context.getDatabasePath("finestra.db").apply { parentFile!!.mkdirs(); delete() }
+        val schema = Json.parseToJsonElement(java.io.File("schemas/app.finestra.tv.catalog.Db/1.json").readText()).let { it as kotlinx.serialization.json.JsonObject }["database"] as kotlinx.serialization.json.JsonObject
+        fun kotlinx.serialization.json.JsonElement.str(n: String) = ((this as kotlinx.serialization.json.JsonObject)[n] as kotlinx.serialization.json.JsonPrimitive).content
+        android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(file, null).use { d ->
+            for (e in schema["entities"] as kotlinx.serialization.json.JsonArray) {
+                d.execSQL(e.str("createSql").replace("\${TABLE_NAME}", e.str("tableName")))
+                ((e as kotlinx.serialization.json.JsonObject)["indices"] as? kotlinx.serialization.json.JsonArray)?.forEach { d.execSQL(it.str("createSql").replace("\${TABLE_NAME}", e.str("tableName"))) }
+                (e["contentSyncTriggers"] as? kotlinx.serialization.json.JsonArray)?.forEach { d.execSQL((it as kotlinx.serialization.json.JsonPrimitive).content) }
+            }
+            for (q in schema["setupQueries"] as kotlinx.serialization.json.JsonArray) d.execSQL((q as kotlinx.serialization.json.JsonPrimitive).content)
+            d.execSQL("INSERT INTO Profile(id,name,login,base,secret,lastUsed,moviesAt,seriesAt,liveAt,guideAt) VALUES (1,'L','LINK','','x',0,5,5,5,5),(2,'X','XTREAM','','x',0,5,5,5,5)")
+            d.execSQL("INSERT INTO Favourite VALUES (1,'LIVE','play?token=abc',1),(1,'SERIES','g|name',1),(2,'LIVE','77',1)")
+            d.execSQL("INSERT INTO Progress(profileId,kind,`key`,`group`,positionMs,durationMs,watched,updatedAt,season,number) VALUES (1,'MOVIE','play?token=abc','play?token=abc',9,99,0,1,0,0),(1,'SERIES','ep?token=abc','g|name',9,99,0,1,1,1)")
+            d.version = 1
+        }
+        val secrets = PlainSecrets()
+        val moved = Db.open(context, secrets)
+        try {
+            val dao = moved.dao()
+            assertTrue(dao.isFavourite(1, Kind.LIVE, secrets.id("play?token=abc")).first())
+            assertTrue(dao.isFavourite(1, Kind.SERIES, "g|name").first())
+            assertTrue(dao.isFavourite(2, Kind.LIVE, "77").first())
+            assertEquals(9L, dao.progress(1, Kind.MOVIE, secrets.id("play?token=abc"))!!.positionMs)
+            assertEquals("g|name", dao.progress(1, Kind.SERIES, secrets.id("ep?token=abc"))!!.group)
+            assertEquals(0L, dao.profile(1)!!.liveAt); assertEquals(5L, dao.profile(2)!!.liveAt)
+        } finally { moved.close(); file.delete() }
     }
 }

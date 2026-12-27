@@ -120,3 +120,5 @@ err_unavailable|Dette er ikke tilgjengelig akkurat nå.
 err_unsupported|Videoformatet kan ikke spilles av.
 err_bad_data|Leverandøren sendte et uventet svar.
 err_empty|Leverandøren sendte en tom liste, så den forrige ble beholdt.
+app_language|Appspråk
+system_language|Samme som TV-en

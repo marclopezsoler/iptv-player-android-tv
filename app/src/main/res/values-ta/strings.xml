@@ -121,4 +121,6 @@
     <string name="err_unsupported">இந்த வீடியோ வடிவத்தை இயக்க முடியாது.</string>
     <string name="err_bad_data">சேவை வழங்குநரிடமிருந்து எதிர்பாராத பதில் வந்தது.</string>
     <string name="err_empty">சேவை வழங்குநர் காலிப் பட்டியலை அனுப்பியதால், முந்தைய பட்டியலே வைக்கப்பட்டுள்ளது.</string>
+    <string name="app_language">ஆப் மொழி</string>
+    <string name="system_language">டிவியில் உள்ளதே</string>
 </resources>

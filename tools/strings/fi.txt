@@ -120,3 +120,5 @@ err_unavailable|Tämä ei ole juuri nyt saatavilla.
 err_unsupported|Tätä videomuotoa ei voi toistaa.
 err_bad_data|Palveluntarjoaja lähetti odottamattoman vastauksen.
 err_empty|Palveluntarjoaja lähetti tyhjän listan, joten edellinen säilytettiin.
+app_language|Sovelluksen kieli
+system_language|Sama kuin televisiossa

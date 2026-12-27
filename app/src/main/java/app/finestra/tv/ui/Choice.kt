@@ -1,5 +1,10 @@
 package app.finestra.tv.ui
 
+import app.finestra.tv.appLanguages
+import app.finestra.tv.R
+import androidx.compose.ui.res.stringResource
+import androidx.activity.compose.LocalActivity
+import android.content.res.Resources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -52,7 +57,7 @@ private fun flag(code: String) = code.map { String(Character.toChars(0x1F1E6 + (
 
 /** In the viewer's language and alphabet, their own country first. */
 fun countryOptions(codes: Set<String>): List<Option> {
-    val here = Locale.getDefault().country
+    val here = Resources.getSystem().configuration.locales[0].country
     val order = Collator.getInstance()
     return codes.map { it to countryName(it) }.sortedWith { a, b -> order.compare(a.second, b.second) }.sortedByDescending { it.first == here }
         .map { (code, name) -> Option(code, flag(code) + "  " + name) }
@@ -67,4 +72,19 @@ fun languageOptions(): List<Option> {
     val here = Locale.getDefault().toLanguageTag().substringBefore('-')
     val order = Collator.getInstance()
     return LANGUAGES.split(' ').map { Option(it, languageName(it)) }.sortedWith { a, b -> order.compare(a.label, b.label) }.sortedByDescending { it.key == here }
+}
+
+/** Changing the language starts the screens afresh, so that every text follows. */
+@Composable
+fun rememberLanguageChoice(): () -> Unit {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val activity = LocalActivity.current!!
+    val title = stringResource(R.string.app_language)
+    val system = stringResource(R.string.system_language)
+    return {
+        nav.push(Route.Choose(title, listOf(Option("", system)) + appLanguages().map { Option(it.first, it.second) }, app.prefs.language) {
+            if (it != app.prefs.language) { app.prefs.language = it; activity.recreate() }
+        })
+    }
 }

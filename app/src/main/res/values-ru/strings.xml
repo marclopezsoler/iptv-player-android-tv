@@ -121,4 +121,6 @@
     <string name="err_unsupported">Этот формат видео не поддерживается.</string>
     <string name="err_bad_data">Провайдер прислал неожиданный ответ.</string>
     <string name="err_empty">Провайдер прислал пустой список, поэтому сохранён прежний.</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="system_language">Как на телевизоре</string>
 </resources>

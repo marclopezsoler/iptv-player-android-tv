@@ -272,10 +272,11 @@ fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>,
 
 /** Focusable like a button; typing starts only when OK is pressed, so moving past it never opens the keyboard. */
 @Composable
-fun Field(memory: ScreenMemory, key: String, label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, secret: Boolean = false, url: Boolean = false, initial: Boolean = false, onDone: () -> Unit = {}) {
+fun Field(memory: ScreenMemory, key: String, label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, secret: Boolean = false, url: Boolean = false, initial: Boolean = false, typeNow: MutableState<Boolean>? = null, onDone: () -> Unit = {}) {
     var editing by remember { mutableStateOf(false) }
     var typing by remember { mutableStateOf(false) }
     val input = remember { FocusRequester() }
+    if (typeNow?.value == true) LaunchedEffect(Unit) { typeNow.value = false; editing = true }
     val manager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     if (editing) LaunchedEffect(Unit) { withFrameNanos { }; input.requestFocus(); keyboard?.show() }

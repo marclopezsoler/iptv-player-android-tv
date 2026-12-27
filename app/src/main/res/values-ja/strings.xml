@@ -121,4 +121,6 @@
     <string name="err_unsupported">この動画形式は再生できません。</string>
     <string name="err_bad_data">プロバイダから予期しないデータが返されました。</string>
     <string name="err_empty">プロバイダから空のリストが返されたため、以前のリストを保持しました。</string>
+    <string name="app_language">アプリの言語</string>
+    <string name="system_language">テレビと同じ</string>
 </resources>

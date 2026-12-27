@@ -120,3 +120,5 @@ err_unavailable|目前无法观看此内容。
 err_unsupported|无法播放此视频格式。
 err_bad_data|服务商返回了异常数据。
 err_empty|服务商返回了空列表，因此保留了之前的列表。
+app_language|应用语言
+system_language|与电视相同

@@ -1,5 +1,8 @@
 package app.finestra.tv
 
+import java.io.IOException
+import coil3.request.ErrorResult
+import coil3.intercept.Interceptor
 import android.app.Application
 import android.content.Context
 import androidx.compose.runtime.getValue
@@ -29,8 +32,9 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
         OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS)
             .addInterceptor { it.proceed(it.request().newBuilder().header("User-Agent", "Finestra/1.0").build()) }.build()
     }
-    private val db by lazy { Db.open(this) }
-    val repo by lazy { Repository(db.dao(), http, KeystoreSecrets(), filesDir) }
+    private val secrets by lazy { KeystoreSecrets(this) }
+    private val db by lazy { Db.open(this, secrets) }
+    val repo by lazy { Repository(db.dao(), http, secrets, filesDir) }
     val prefs by lazy { Prefs(this) }
 
     private var refreshing: Job? = null
@@ -54,17 +58,23 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
                     else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), repo.dao.categories(p, Kind.LIVE), repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
                 }
                 .debounce(300).distinctUntilChanged()
-                .collect { withContext(Dispatchers.IO) { shelf.show(it, getString(R.string.live)) } }
+                .collect { withContext(Dispatchers.IO) { shelf.show(it, (chosenLanguage(this@FinestraApp)?.let(::createConfigurationContext) ?: this@FinestraApp).getString(R.string.live)) } }
         }
     }
 
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
-        .components { add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        .components { add(webOnly); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
         .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
         .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
         .allowRgb565(true)
         .crossfade(180)
         .build()
+}
+
+/** Artwork addresses come from the provider and may only lead to the web. */
+private val webOnly = Interceptor { chain ->
+    val data = chain.request.data
+    if (data is String && !data.startsWith("http://", true) && !data.startsWith("https://", true)) ErrorResult(null, chain.request, IOException("not a web address")) else chain.proceed()
 }
 
 class Prefs(context: Context) {
@@ -81,6 +91,9 @@ class Prefs(context: Context) {
     var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
     private var _shelf by mutableStateOf(store.getBoolean("homeShelf", true))
     var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
+    private var _language by mutableStateOf(store.getString("language", "")!!)
+    /** Language of the interface, or empty for the TV's own. */
+    var language: String get() = _language; set(v) { _language = v; store.edit().putString("language", v).commit() }
     private var _decode by mutableStateOf(store.getBoolean("decode", false))
     var alwaysDecode: Boolean get() = _decode; set(v) { _decode = v; store.edit().putBoolean("decode", v).apply() }
 }

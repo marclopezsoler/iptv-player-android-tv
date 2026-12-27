@@ -121,4 +121,6 @@
     <string name="err_unsupported">Seda videovormingut ei saa esitada.</string>
     <string name="err_bad_data">Teenusepakkuja saatis ootamatu vastuse.</string>
     <string name="err_empty">Teenusepakkuja saatis tühja loendi, seega jäeti alles eelmine.</string>
+    <string name="app_language">Rakenduse keel</string>
+    <string name="system_language">Sama mis teleril</string>
 </resources>

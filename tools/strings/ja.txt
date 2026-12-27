@@ -120,3 +120,5 @@ err_unavailable|現在ご利用いただけません。
 err_unsupported|この動画形式は再生できません。
 err_bad_data|プロバイダから予期しないデータが返されました。
 err_empty|プロバイダから空のリストが返されたため、以前のリストを保持しました。
+app_language|アプリの言語
+system_language|テレビと同じ

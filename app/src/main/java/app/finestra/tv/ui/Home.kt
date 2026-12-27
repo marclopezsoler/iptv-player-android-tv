@@ -60,7 +60,7 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
             Text(problemText(problem), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
             Spacer(Modifier.height(20.dp))
             Pill(m, "retry", stringResource(R.string.retry), { app.refresh(p.id, force = true) }, initial = true)
-        } else if (refresh.busy.isEmpty() && refresh.version > 0) Message(stringResource(R.string.empty_section)) else Loader(text = stringResource(R.string.loading_catalogue))
+        } else if (refresh.busy.isEmpty() && (refresh.version > 0 || p.moviesAt > 0)) Message(stringResource(R.string.empty_section)) else Loader(text = stringResource(R.string.loading_catalogue))
         return
     }
 

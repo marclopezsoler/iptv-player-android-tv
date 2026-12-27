@@ -121,4 +121,6 @@
     <string name="err_unsupported">Bideo-formatu hau ezin da erreproduzitu.</string>
     <string name="err_bad_data">Hornitzaileak ustekabeko erantzun bat bidali du.</string>
     <string name="err_empty">Hornitzaileak zerrenda huts bat bidali du, eta aurrekoa gorde da.</string>
+    <string name="app_language">Aplikazioaren hizkuntza</string>
+    <string name="system_language">Telebistaren berdina</string>
 </resources>

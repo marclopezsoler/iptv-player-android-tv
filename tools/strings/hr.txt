@@ -120,3 +120,5 @@ err_unavailable|Ovo trenutačno nije dostupno.
 err_unsupported|Ovaj format videa nije podržan.
 err_bad_data|Pružatelj usluge poslao je neočekivan odgovor.
 err_empty|Pružatelj usluge poslao je prazan popis pa je zadržan prethodni.
+app_language|Jezik aplikacije
+system_language|Isti kao na TV-u

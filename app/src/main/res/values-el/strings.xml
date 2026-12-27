@@ -121,4 +121,6 @@
     <string name="err_unsupported">Αυτή η μορφή βίντεο δεν υποστηρίζεται.</string>
     <string name="err_bad_data">Ο πάροχος έστειλε μη αναμενόμενη απάντηση.</string>
     <string name="err_empty">Ο πάροχος έστειλε κενή λίστα, οπότε διατηρήθηκε η προηγούμενη.</string>
+    <string name="app_language">Γλώσσα εφαρμογής</string>
+    <string name="system_language">Ίδια με της τηλεόρασης</string>
 </resources>

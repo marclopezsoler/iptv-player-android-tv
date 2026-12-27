@@ -120,3 +120,5 @@ err_unavailable|Tento obsah teraz nie je k dispozícii.
 err_unsupported|Tento formát videa sa nedá prehrať.
 err_bad_data|Poskytovateľ poslal neočakávanú odpoveď.
 err_empty|Poskytovateľ poslal prázdny zoznam, preto zostal zachovaný predchádzajúci.
+app_language|Jazyk aplikácie
+system_language|Rovnaký ako v televízore

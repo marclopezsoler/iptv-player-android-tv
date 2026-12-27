@@ -120,3 +120,5 @@ err_unavailable|Tidak tersedia buat masa ini.
 err_unsupported|Format video ini tidak dapat dimainkan.
 err_bad_data|Pembekal menghantar respons yang tidak dijangka.
 err_empty|Pembekal menghantar senarai kosong, jadi senarai sebelumnya dikekalkan.
+app_language|Bahasa apl
+system_language|Sama seperti TV

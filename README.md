@@ -36,7 +36,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Matches the TV's refresh rate to the video for smooth motion
 - Shows what you were watching on the TV's home screen, ready to resume
 - Hide and reorder categories; adult ones start hidden (this is not a PIN lock)
-- 49 languages, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
+- 49 languages, chosen in the app or taken from the TV, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
 
 The translations were written by an AI and have not been checked by native speakers. Corrections are welcome: edit `tools/strings/<language>.txt` and run `python3 tools/strings.py`.
 
@@ -47,9 +47,13 @@ Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Go
 1. Download `stream.apk` from [Releases](../../releases/latest).
 2. Install it with a file manager on the TV, or from a computer: `adb install stream.apk`
 
-## Privacy
+## Privacy and security
 
-Logins are encrypted on the device with a key held by the Android Keystore. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider. The app marks those profiles.
+- Usernames, passwords and playlist links are encrypted on the device (AES-256-GCM) with a key held by the Android Keystore. Stream addresses from your own playlists, which often contain a login or a token, are encrypted too. Imported playlist files are deleted once read.
+- Not encrypted: profile names, the server's address, artwork links, the names of channels and films, favourites and history. Other apps cannot read them. If you leave the profile name empty, the username may be used as the name.
+- Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
+- Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
+- If you type a server without `http://` or `https://`, the encrypted connection is tried first. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. The app marks those profiles.
 
 To show what you were watching on the TV's home screen, the app writes titles and progress to Android TV's shared Watch Next list, which the home screen app can read. On most TVs that app is Google's. No adult content, hidden categories, addresses or logins are written, and you can turn it off in Settings.
 

@@ -121,4 +121,6 @@
     <string name="err_unsupported">Šo video formātu nevar atskaņot.</string>
     <string name="err_bad_data">Pakalpojuma sniedzējs nosūtīja neparedzētu atbildi.</string>
     <string name="err_empty">Pakalpojuma sniedzējs nosūtīja tukšu sarakstu, tāpēc tika paturēts iepriekšējais.</string>
+    <string name="app_language">Lietotnes valoda</string>
+    <string name="system_language">Tāda pati kā televizorā</string>
 </resources>

@@ -121,4 +121,6 @@
     <string name="err_unsupported">Bu video biçimi desteklenmiyor.</string>
     <string name="err_bad_data">Sağlayıcı beklenmeyen bir yanıt gönderdi.</string>
     <string name="err_empty">Sağlayıcı boş bir liste gönderdi, bu yüzden önceki liste korundu.</string>
+    <string name="app_language">Uygulama dili</string>
+    <string name="system_language">TV ile aynı</string>
 </resources>

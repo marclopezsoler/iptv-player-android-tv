@@ -121,4 +121,6 @@
     <string name="err_unsupported">Acest format video nu poate fi redat.</string>
     <string name="err_bad_data">Furnizorul a trimis un răspuns neașteptat.</string>
     <string name="err_empty">Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.</string>
+    <string name="app_language">Limba aplicației</string>
+    <string name="system_language">La fel ca televizorul</string>
 </resources>

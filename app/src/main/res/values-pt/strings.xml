@@ -121,4 +121,6 @@
     <string name="err_unsupported">Não é possível reproduzir este formato de vídeo.</string>
     <string name="err_bad_data">O fornecedor enviou uma resposta inesperada.</string>
     <string name="err_empty">O fornecedor enviou uma lista vazia, por isso manteve-se a anterior.</string>
+    <string name="app_language">Idioma da aplicação</string>
+    <string name="system_language">Igual ao da TV</string>
 </resources>

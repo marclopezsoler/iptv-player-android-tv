@@ -12,7 +12,7 @@ import app.finestra.tv.catalog.SearchResults
 import kotlinx.coroutines.delay
 
 @Composable
-fun SearchScreen(m: ScreenMemory) {
+fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
     val repo = LocalApp.current.repo
     val nav = LocalNav.current
     val p = LocalProfile.current
@@ -25,7 +25,7 @@ fun SearchScreen(m: ScreenMemory) {
         m.values["text"] = text; m.values["results"] = results
     }
     Column(Modifier.fillMaxSize().padding(top = 80.dp)) {
-        Field(m, "field", stringResource(R.string.search_hint), text, { text = it }, Modifier.padding(horizontal = Side))
+        Field(m, "field", stringResource(R.string.search_hint), text, { text = it }, Modifier.padding(horizontal = Side), typeNow = typeNow)
         if (results.isEmpty) { if (text.isNotBlank() && m.values["text"] == text) Message(stringResource(R.string.no_results)) }
         else Pivoted(.25f) {
             LazyColumn(Modifier.fillMaxSize(), m.list("results"), contentPadding = PaddingValues(bottom = 40.dp)) {

@@ -1,5 +1,6 @@
 package app.finestra.tv.ui
 
+import kotlinx.coroutines.launch
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
@@ -56,18 +57,21 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
 
     val badFile = stringResource(R.string.err_bad_data)
     val filesName = stringResource(R.string.m3u_file)
+    val addName = stringResource(R.string.add_profile)
     // Not keyed on the file: clearing the key would cancel the import it had just started.
     LaunchedEffect(Unit) {
         snapshotFlow { incoming.value }.filterNotNull().collect { uri ->
             incoming.value = null
-            try {
-                val editing = (nav.top.route as? Route.Login)?.editing?.takeIf { it.login == Login.FILE }
-                val (name, stream) = withContext(Dispatchers.IO) { fileName(app, uri) to app.contentResolver.openInputStream(uri) }
-                if (stream == null) { notice = badFile; return@collect }
+            val editing = (nav.top.route as? Route.Login)?.editing?.takeIf { it.login == Login.FILE }
+            val name = withContext(Dispatchers.IO) { fileName(app, uri) }
+            // Any app can send a file, so nothing is added without a yes.
+            nav.push(Route.Ask(listOfNotNull(filesName, name).joinToString("\n"), addName) { app.scope.launch(Dispatchers.Main) { try {
+                val stream = withContext(Dispatchers.IO) { app.contentResolver.openInputStream(uri) }
+                if (stream == null) { notice = badFile; return@launch }
                 val p = app.repo.addFile(editing?.name ?: name ?: filesName, stream, editing)
                 nav.reset(Route.Main)
                 app.refresh(p.id, force = true)
-            } catch (_: SourceException) { notice = badFile } catch (_: java.io.IOException) { notice = badFile } catch (_: SecurityException) { notice = badFile }
+            } catch (_: SourceException) { notice = badFile } catch (_: java.io.IOException) { notice = badFile } catch (_: SecurityException) { notice = badFile } } })
         }
     }
     LaunchedEffect(Unit) {
@@ -83,7 +87,7 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
 
     val profile = list.firstOrNull()
     LaunchedEffect(profile?.id) { profile?.let { app.refresh(it.id) } }
-    if (profile == null && nav.top.route !is Route.Login) nav.reset(Route.Login())
+    if (profile == null && nav.stack.none { it.route is Route.Login }) nav.reset(Route.Login())
 
     MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app) {
@@ -94,6 +98,8 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
                     val video = entry.route is Route.Film || entry.route is Route.Show || entry.route is Route.Channel || entry.route is Route.Past
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = Modifier.fillMaxSize()) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
+                        else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
+                        else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
                     }
                 }
@@ -108,7 +114,7 @@ private fun fileName(app: FinestraApp, uri: Uri): String? {
     val shown = runCatching {
         app.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
     }.getOrNull()
-    return (shown ?: uri.lastPathSegment?.substringAfterLast('/'))?.removeSuffix(".m3u8")?.removeSuffix(".m3u")?.ifBlank { null }
+    return (shown ?: uri.lastPathSegment?.substringAfterLast('/'))?.removeSuffix(".m3u8")?.removeSuffix(".m3u")?.filterNot { it.isISOControl() }?.take(80)?.ifBlank { null }
 }
 
 @Composable
@@ -130,9 +136,7 @@ private fun Screen(entry: Entry, profiles: List<app.finestra.tv.catalog.Profile>
         Route.Settings -> SettingsScreen(m, profiles)
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
-        is Route.Choose -> ChoiceScreen(m, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) }
-        is Route.Ask -> AskScreen(m, r)
-        is Route.Login -> Unit
+        is Route.Ask, is Route.Choose, is Route.Login -> Unit
     }
 }
 
@@ -169,6 +173,8 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
             else -> onExit()
         }
     }
+    // Pressing the magnifier means wanting to type.
+    val typeNow = remember { mutableStateOf(false) }
     var atTop by remember { mutableStateOf(true) }
     Box(Modifier.fillMaxSize()) {
         // The bar floats over the page, so the usual nearest-neighbour search cannot be trusted between them.
@@ -186,7 +192,7 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
                     Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, report)
                     Tab.SERIES -> BrowseScreen(current, Kind.SERIES, report)
                     Tab.LIVE -> LiveScreen(current)
-                    Tab.SEARCH -> SearchScreen(current)
+                    Tab.SEARCH -> SearchScreen(current, typeNow)
                 }
             } }
         }
@@ -204,7 +210,10 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
             val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search)
             for (t in tabs) TabItem(requesters.getValue(t), t == tab, inTabs, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
-            }) { runCatching { requesters.getValue(t).requestFocus() } }
+            }) {
+                runCatching { requesters.getValue(t).requestFocus() }
+                if (t == Tab.SEARCH) { tab = t; m.values["tab"] = t; typeNow.value = true }
+            }
             val gear = remember { FocusRequester() }
             TabItem(gear, false, inTabs, null, Icons.Rounded.Settings, {}) { nav.push(Route.Settings) }
         }

@@ -121,4 +121,6 @@
     <string name="err_unsupported">لا يمكن تشغيل تنسيق الفيديو هذا.</string>
     <string name="err_bad_data">أرسل مزوّد الخدمة ردًا غير متوقع.</string>
     <string name="err_empty">أرسل مزوّد الخدمة قائمة فارغة، لذا تم الاحتفاظ بالقائمة السابقة.</string>
+    <string name="app_language">لغة التطبيق</string>
+    <string name="system_language">نفس لغة التلفزيون</string>
 </resources>

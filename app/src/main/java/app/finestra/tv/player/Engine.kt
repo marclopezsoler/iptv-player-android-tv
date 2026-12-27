@@ -2,6 +2,8 @@
 
 package app.finestra.tv.player
 
+import app.finestra.tv.source.playable
+import androidx.media3.datasource.ResolvingDataSource
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
@@ -82,7 +84,11 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     )
         .setMediaSourceFactory(
             DefaultMediaSourceFactory(
-                DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(http.newBuilder().readTimeout(15, TimeUnit.SECONDS).build())),
+                ResolvingDataSource.Factory(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(http.newBuilder().readTimeout(15, TimeUnit.SECONDS).build()))) { spec ->
+                    // A stream may name further addresses; none of them may lead into this device.
+                    if (!playable(spec.uri.toString()) && spec.uri.scheme != "data") throw java.io.IOException("address not allowed")
+                    spec
+                },
                 DefaultExtractorsFactory().setTsExtractorFlags(
                     DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or DefaultTsPayloadReaderFactory.FLAG_ENABLE_HDMV_DTS_AUDIO_STREAMS,
                 ),
@@ -95,6 +101,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         .build().also { it.addListener(this) }
 
     init {
+        // Its messages can contain stream addresses, and with them the login.
+        androidx.media3.common.util.Log.setLogLevel(androidx.media3.common.util.Log.LOG_LEVEL_OFF)
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .apply { if (prefs.audio.isNotEmpty()) setPreferredAudioLanguage(prefs.audio) }
             .apply { if (prefs.subs.isNotEmpty()) setPreferredTextLanguage(prefs.subs) else setIgnoredTextSelectionFlags(C.SELECTION_FLAG_DEFAULT) }
