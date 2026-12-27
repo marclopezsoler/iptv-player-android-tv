@@ -10,23 +10,28 @@ import androidx.core.content.IntentCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import app.finestra.tv.catalog.ShelfLink
 import app.finestra.tv.ui.Root
 
 class MainActivity : ComponentActivity() {
     /** A playlist file opened from a file manager, waiting to be imported. */
     private val incoming = mutableStateOf<Uri?>(null)
 
+    /** A card chosen on the TV's home screen, waiting to be played. */
+    private val chosen = mutableStateOf<ShelfLink?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
-        if (savedInstanceState == null) incoming.value = fileFrom(intent)
-        setContent { Root(application as FinestraApp, incoming, onExit = ::finish) }
+        if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent) }
+        setContent { Root(application as FinestraApp, incoming, chosen, onExit = ::finish) }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         fileFrom(intent)?.let { incoming.value = it }
+        ShelfLink.from(intent)?.let { chosen.value = it }
     }
 
     private fun fileFrom(i: Intent?): Uri? = when (i?.action) {

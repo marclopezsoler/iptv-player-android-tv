@@ -56,6 +56,6 @@ object TitleCleaner {
     fun normalise(s: String): String =
         nonWord.replace(marks.replace(Normalizer.normalize(s, Normalizer.Form.NFD), ""), " ").trim().lowercase()
 
-    private val adultName = Regex("(?i)(?<![\\p{L}\\d])(xxx|adult(s|os|as|o|a|es|e)?|porn\\w*|er[oó]tic\\w*|\\+\\s?18|18\\s?\\+)(?![\\p{L}\\d])")
+    private val adultName = Regex("(?i)(?<![\\p{L}\\d])(xxx|adult(s|os|as|o|a|es|e|i)?|erwachsene\\w*|helduen\\w*|helduak|porn\\w*|er[oó]tic\\w*|\\+\\s?18|18\\s?\\+)(?![\\p{L}\\d])")
     fun isAdultCategory(name: String) = adultName.containsMatchIn(name)
 }

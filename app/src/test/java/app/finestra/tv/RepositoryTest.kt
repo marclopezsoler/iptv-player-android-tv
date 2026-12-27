@@ -60,6 +60,25 @@ class RepositoryTest {
     private suspend fun xtream(user: String = "ann", pass: String = "pw") =
         repo.addXtream("Casa", server.url("/").toString(), user, pass).also { repo.refresh(it.id) }
 
+    @Test fun homeScreenListsWhatWasWatchedButNothingAdult() = runBlocking {
+        answer("get_live_categories", """[{"category_id":"5","category_name":"News"},{"category_id":"6","category_name":"XXX"}]""")
+        answer("get_live_streams", """[{"stream_id":50,"name":"News 24","category_id":"5"},{"stream_id":60,"name":"Late","category_id":"6"}]""")
+        val p = xtream()
+        for (film in listOf("10", "12", "13")) { now += 1000; repo.saveProgress(p.id, Kind.MOVIE, film, film, 500, 1000) }
+        for (channel in listOf("50", "60")) { now += 1000; repo.sawChannel(p.id, channel) }
+        suspend fun shelf() = repo.shelf(repo.dao.continuing(p.id).first(), repo.dao.recentChannels(p.id).first()).map { it.kind to it.key }
+        assertEquals(listOf(Kind.MOVIE to "10", Kind.LIVE to "50"), shelf())
+        assertTrue("channels stay out of the app's own film row", repo.dao.continuing(p.id).first().none { it.kind == Kind.LIVE })
+        repo.dao.hide(p.id, Kind.LIVE, "5", true)
+        assertEquals(listOf(Kind.MOVIE to "10"), shelf())
+    }
+
+    @Test fun homeScreenCardSurvivesBeingSavedAsText() {
+        val link = ShelfLink(3, Kind.SERIES, "a b/ç;=&")
+        val text = link.intent(ApplicationProvider.getApplicationContext()).toUri(android.content.Intent.URI_INTENT_SCHEME)
+        assertEquals(link, ShelfLink.from(android.content.Intent.parseUri(text, android.content.Intent.URI_INTENT_SCHEME)))
+    }
+
     @Test fun loginProblems() = runBlocking {
         fun problem(body: String): Problem {
             answer("login", body)

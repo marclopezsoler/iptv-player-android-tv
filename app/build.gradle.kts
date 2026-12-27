@@ -18,12 +18,12 @@ android {
         applicationId = "app.finestra.tv"
         minSdk = 28
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // Many TV devices are 32-bit only, the Chromecast with Google TV among them.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
-    androidResources { localeFilters += listOf("en", "ca", "es") }
+    androidResources { localeFilters += listOf("en", "ca", "es", "fr", "de", "it", "eu", "gl") }
     signingConfigs {
         if (signing.isNotEmpty()) create("own") {
             storeFile = rootProject.file("signing/finestra.jks")

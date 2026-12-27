@@ -64,13 +64,7 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
         return
     }
 
-    fun continueWatching(r: Resumable) = scope.launch {
-        if (r.item.kind == Kind.MOVIE) nav.push(Route.Film(r.item, r.progress.positionMs))
-        else {
-            val e = dao.episodes(p.id, r.item.key).find { it.key == r.progress.key }
-            nav.push(if (e != null) Route.Show(r.item, e, r.progress.positionMs) else Route.Details(r.item))
-        }
-    }
+    fun continueWatching(r: Resumable) = scope.launch { nav.push(dao.resume(r.item)) }
 
     val state = m.list("home")
     ReportTop(state, onTop)
@@ -100,7 +94,7 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
             }
             if (resume.isNotEmpty()) item(key = "continue") {
                 CardRow(m, "continue", stringResource(R.string.continue_watching), resume, { "${it.item.kind}${it.item.key}" }) { r, k ->
-                    val label = if (r.progress.kind == Kind.SERIES) "T${r.progress.season} E${r.progress.number}" else null
+                    val label = if (r.progress.kind == Kind.SERIES) stringResource(R.string.season_episode, r.progress.season, r.progress.number) else null
                     WideCard(m, k, r.image, r.item.title, label, r.progress.fraction, { continueWatching(r) }, onLongClick = { nav.push(Route.Details(r.item)) })
                 }
             }

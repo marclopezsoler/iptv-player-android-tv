@@ -313,6 +313,20 @@ class Repository(
         }
     }
 
+    suspend fun sawChannel(p: Long, key: String) = dao.saveProgress(Progress(p, Kind.LIVE, key, key, 0, 0, false, clock()))
+
+    /** For the TV's home screen, where anyone in the room can see it: nothing adult and nothing from a hidden category. */
+    suspend fun shelf(watching: List<Progress>, channels: List<Progress>): List<ShelfEntry> {
+        val shown = HashMap<Kind, Set<String>>()
+        suspend fun entry(x: Progress): ShelfEntry? {
+            val item = dao.item(x.profileId, x.kind, x.group) ?: return null
+            val allowed = shown.getOrPut(x.kind) { dao.categoriesOnce(x.profileId, x.kind).filter { !it.adult && !it.hidden }.mapTo(HashSet()) { it.remoteId } }
+            if (item.adult || item.categoryId !in allowed) return null
+            return ShelfEntry(x.profileId, x.kind, x.group, item.title, x.season, x.number, x.positionMs, x.durationMs, x.updatedAt)
+        }
+        return watching.mapNotNull { entry(it) }.take(6) + channels.mapNotNull { entry(it) }.take(3)
+    }
+
     // ---- Playback
 
     suspend fun playMovie(p: Profile, item: Item): Playable {
@@ -324,7 +338,7 @@ class Repository(
     suspend fun playEpisode(p: Profile, series: Item, e: Episode): Playable {
         val c = credentials(p)
         val url = e.url?.let { UrlTemplate(c.username, c.password).fill(it) } ?: client(p, c).episodeUrl(e.key, e.ext)
-        return Playable(listOf(url to null), series.title, "T${e.season} E${e.number}")
+        return Playable(listOf(url to null), series.title, null)
     }
 
     /** Transport stream first, then HLS, starting with whatever worked last time. */

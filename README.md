@@ -1,4 +1,4 @@
-# Finestra TV
+# Stream
 
 A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no account, no server in between: it connects only to the provider you enter and to the image addresses that provider lists.
 
@@ -10,7 +10,7 @@ A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no 
 
 *Screenshots use the made-up provider in `tools/`.*
 
-**Finestra TV is only a player. It includes no channels, films, series or playlists.** Use it with a service you are entitled to watch.
+**Stream is only a player. It includes no channels, films, series or playlists.** Use it with a service you are entitled to watch.
 
 ## Features
 
@@ -21,19 +21,22 @@ A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no 
 - Built-in player: resume, next episode, audio and subtitle choice
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
+- Shows what you were watching on the TV's home screen, ready to resume
 - Hide and reorder categories; adult ones start hidden (this is not a PIN lock)
-- English, Catalan and Spanish
+- English, Spanish, Catalan, French, German, Italian, Basque and Galician
 
 ## Install
 
 Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Google TV (HD output); other devices are untested.
 
-1. Download `finestra-tv.apk` from [Releases](../../releases/latest).
-2. Install it with a file manager on the TV, or from a computer: `adb install finestra-tv.apk`
+1. Download `stream.apk` from [Releases](../../releases/latest).
+2. Install it with a file manager on the TV, or from a computer: `adb install stream.apk`
 
 ## Privacy
 
 Logins are encrypted on the device with a key held by the Android Keystore. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider. The app marks those profiles.
+
+To show what you were watching on the TV's home screen, the app writes titles and progress to Android TV's shared Watch Next list, which the home screen app can read. On most TVs that app is Google's. No adult content, hidden categories, addresses or logins are written, and you can turn it off in Settings.
 
 ## Build
 

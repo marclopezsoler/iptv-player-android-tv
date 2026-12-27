@@ -98,6 +98,8 @@ fun PlayerScreen(initial: Route) {
         }
     }
     LaunchedEffect(Unit) { while (true) { delay(10_000); if (engine.playing) saveNow() } }
+    // Half a minute on one channel is watching; less is only passing through.
+    LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(30_000); repo.sawChannel(p.id, it.channel.key) } } }
     LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null) panel = Panel.NEXT else if (!live) nav.pop() } }
     DisposableEffect(Unit) {
         engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(p.id, f) } }
@@ -216,7 +218,7 @@ fun PlayerScreen(initial: Route) {
             Panel.NONE -> Unit
             Panel.CONTROLS, Panel.SEEK -> if (shown != null) Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6000000)))).padding(start = Side, end = Side, top = 70.dp, bottom = 30.dp)) {
                 Text(shown.title, style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                shown.subtitle?.let { Text(it, style = Type.label, color = Ink.soft) }
+                subtitle(route, shown)?.let { Text(it, style = Type.label, color = Ink.soft) }
                 Spacer(Modifier.height(14.dp))
                 val at = pendingSeek ?: position
                 val total = maxOf(0, player.duration)
@@ -270,7 +272,7 @@ fun PlayerScreen(initial: Route) {
                 LaunchedEffect(Unit) { while (left > 0) { delay(1000); left-- }; playNext() }
                 Column(Modifier.align(Alignment.BottomEnd).padding(Side).width(330.dp).clip(RoundedCornerShape(18.dp)).background(Ink.glass).border(1.dp, Ink.edge, RoundedCornerShape(18.dp)).padding(20.dp)) {
                     Text(stringResource(R.string.next_in, left), style = Type.label, color = Ink.soft)
-                    Text("T${e.season} E${e.number}  " + TitleCleaner.episode(e.title), Modifier.padding(vertical = 8.dp), style = Type.row, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.season_episode, e.season, e.number) + "  " + TitleCleaner.episode(e.title), Modifier.padding(vertical = 8.dp), style = Type.row, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Pill(m, "go", stringResource(R.string.play), { playNext() }, icon = Icons.Rounded.PlayArrow, initial = true)
                         Pill(m, "stop", stringResource(R.string.cancel), { nav.pop() })
@@ -282,6 +284,10 @@ fun PlayerScreen(initial: Route) {
         if (engine.silent && problem == null) Toast(stringResource(R.string.audio_unsupported), Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
     }
 }
+
+@Composable
+private fun subtitle(route: Route, playable: Playable?): String? =
+    if (route is Route.Show) stringResource(R.string.season_episode, route.episode.season, route.episode.number) else playable?.subtitle
 
 private data class Open(val panel: Panel, val number: Int)
 
@@ -311,7 +317,7 @@ private fun Opening(route: Route, playable: Playable?, titled: Boolean) {
             if (titled) {
                 if (item.kind == Kind.LIVE && item.poster != null) { Logo(item, Modifier.size(112.dp, 74.dp).clip(RoundedCornerShape(12.dp))); Spacer(Modifier.height(16.dp)) }
                 Text(playable?.title ?: item.title, Modifier.widthIn(max = 620.dp), style = Type.title, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                playable?.subtitle?.let { Spacer(Modifier.height(6.dp)); Text(it, style = Type.label, color = Ink.soft) }
+                subtitle(route, playable)?.let { Spacer(Modifier.height(6.dp)); Text(it, style = Type.label, color = Ink.soft) }
                 Spacer(Modifier.height(26.dp))
             }
             Spinner()

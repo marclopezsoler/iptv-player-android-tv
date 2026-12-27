@@ -5,7 +5,9 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import app.finestra.tv.catalog.*
+import app.finestra.tv.source.Kind
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -16,6 +18,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.allowRgb565
 import coil3.request.crossfade
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
@@ -36,6 +39,22 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
         refreshing = scope.launch {
             repo.refresh(profile, force)
             repo.refreshGuide(profile, force)
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+    override fun onCreate() {
+        super.onCreate()
+        val shelf = HomeShelf(this)
+        scope.launch {
+            delay(3000) // the first screen comes first
+            combine(repo.dao.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
+                .flatMapLatest { p ->
+                    if (p == null) flowOf(emptyList())
+                    else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), repo.dao.categories(p, Kind.LIVE), repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
+                }
+                .debounce(300).distinctUntilChanged()
+                .collect { withContext(Dispatchers.IO) { shelf.show(it, getString(R.string.live)) } }
         }
     }
 
@@ -60,6 +79,8 @@ class Prefs(context: Context) {
     var subSize: Int get() = _subSize; set(v) { _subSize = v; store.edit().putInt("subSize", v).apply() }
     private var _matchRate by mutableStateOf(store.getBoolean("matchRate", true))
     var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
+    private var _shelf by mutableStateOf(store.getBoolean("homeShelf", true))
+    var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
     private var _decode by mutableStateOf(store.getBoolean("decode", false))
     var alwaysDecode: Boolean get() = _decode; set(v) { _decode = v; store.edit().putBoolean("decode", v).apply() }
 }

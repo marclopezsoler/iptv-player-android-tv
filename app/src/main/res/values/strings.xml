@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Finestra</string>
+    <string name="app_name" translatable="false">Stream</string>
     <string name="home">Home</string>
     <string name="films">Films</string>
     <string name="series">Series</string>
@@ -28,6 +28,7 @@
     <string name="sort_rating">Rating</string>
     <string name="season">Season %d</string>
     <string name="episode">Episode %d</string>
+    <string name="season_episode">S%1$d E%2$d</string>
     <string name="cast">Cast</string>
     <string name="director">Director</string>
     <string name="search_hint">Films, series and channels</string>
@@ -40,7 +41,7 @@
     <string name="catch_up">Past programmes</string>
     <string name="watch">Watch</string>
     <string name="channel_hint">Hold OK to add or remove a favourite</string>
-    <string name="welcome">Welcome to Finestra</string>
+    <string name="welcome">Welcome to Stream</string>
     <string name="choose_login">How do you connect to your provider?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Server, username and password</string>
@@ -48,7 +49,7 @@
     <string name="m3u_link_desc">A playlist address</string>
     <string name="m3u_file">M3U file</string>
     <string name="m3u_file_desc">A playlist stored on this TV</string>
-    <string name="m3u_file_help">Open the .m3u file from a file manager, such as X-plore, and choose Finestra. The list is copied into this app.</string>
+    <string name="m3u_file_help">Open the .m3u file from a file manager, such as X-plore, and choose Stream. The list is copied into this app.</string>
     <string name="profile_name">Profile name</string>
     <string name="server">Server address</string>
     <string name="username">Username</string>
@@ -93,18 +94,17 @@
     <string name="original">Original</string>
     <string name="off">Off</string>
     <string name="on">On</string>
-    <string name="catalan">Catalan</string>
-    <string name="spanish">Spanish</string>
-    <string name="english">English</string>
     <string name="match_rate">Match the TV refresh rate</string>
     <string name="match_rate_desc">Smoother motion. The screen may go black briefly.</string>
     <string name="always_decode">Always decode audio</string>
     <string name="always_decode_desc">Turn on if some films have no sound.</string>
+    <string name="home_shelf">Show on the TV\'s home screen</string>
+    <string name="home_shelf_desc">Unfinished films and series, and recent channels. The home screen app can read their titles. Never adult content.</string>
     <string name="clear_history">Clear viewing history</string>
     <string name="clear_history_ask">Clear everything under “Continue watching” and all watched marks?</string>
     <string name="clear">Clear</string>
     <string name="about">About</string>
-    <string name="about_text">Finestra %s. No ads and no tracking. It connects only to your provider and to the addresses your provider supplies.</string>
+    <string name="about_text">Stream %s. No ads and no tracking. It connects only to your provider and to the addresses your provider supplies.</string>
     <string name="audio">Audio</string>
     <string name="subtitles">Subtitles</string>
     <string name="audio_and_subtitles">Audio and subtitles</string>

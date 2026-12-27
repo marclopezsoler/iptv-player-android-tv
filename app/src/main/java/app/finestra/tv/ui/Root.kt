@@ -36,16 +36,18 @@ import androidx.compose.ui.unit.dp
 import app.finestra.tv.FinestraApp
 import app.finestra.tv.R
 import app.finestra.tv.catalog.Login
+import app.finestra.tv.catalog.ShelfLink
 import app.finestra.tv.source.Kind
 import app.finestra.tv.source.SourceException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import android.provider.OpenableColumns
 
 @Composable
-fun Root(app: FinestraApp, incoming: MutableState<Uri?>, onExit: () -> Unit) {
+fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, onExit: () -> Unit) {
     val nav = remember { Navigator() }
     val profiles by app.repo.dao.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
@@ -66,6 +68,15 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, onExit: () -> Unit) {
                 nav.reset(Route.Main)
                 app.refresh(p.id, force = true)
             } catch (_: SourceException) { notice = badFile } catch (_: java.io.IOException) { notice = badFile } catch (_: SecurityException) { notice = badFile }
+        }
+    }
+    LaunchedEffect(Unit) {
+        snapshotFlow { chosen.value }.filterNotNull().collect { link ->
+            chosen.value = null
+            val p = app.repo.dao.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
+            val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
+            val route = app.repo.dao.resume(item)
+            nav.reset(Route.Main); nav.push(route)
         }
     }
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }

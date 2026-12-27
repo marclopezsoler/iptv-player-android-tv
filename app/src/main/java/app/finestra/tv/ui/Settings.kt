@@ -35,7 +35,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
     val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
-    val languages = listOf("ca" to stringResource(R.string.catalan), "es" to stringResource(R.string.spanish), "en" to stringResource(R.string.english))
+    val languages = remember { listOf("ca", "es", "gl", "eu", "en", "fr", "de", "it").map { it to java.util.Locale.forLanguageTag(it).displayLanguage.replaceFirstChar(Char::uppercase) } }
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
     val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
 
@@ -84,6 +84,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
                 item(key = "size") { Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
                 item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
                 item(key = "decode") { Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), stringResource(onOff(prefs.alwaysDecode))) { prefs.alwaysDecode = !prefs.alwaysDecode } }
+                item(key = "shelf") { Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), stringResource(onOff(prefs.homeShelf))) { prefs.homeShelf = !prefs.homeShelf } }
                 item(key = "clear") {
                     val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
                     Setting(m, "clear", stringResource(R.string.clear_history), null, "") { nav.push(Route.Ask(ask, yes) { app.scope.launch { dao.dropProgress(p.id) } }) }

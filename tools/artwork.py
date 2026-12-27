@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the launcher icon and TV banner: an open window with warm light."""
+"""Draws the launcher icon and TV banner: an window with warm light."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 res = os.path.join(os.path.dirname(__file__), "../app/src/main/res")
@@ -16,4 +16,4 @@ S = 4
 i = ground(432 * S, 432 * S); window(i, 216 * S, 216 * S, 210 * S); i.resize((432, 432), Image.LANCZOS).save(f"{res}/drawable-nodpi/icon.png")
 b = ground(640 * S, 360 * S); window(b, 150 * S, 180 * S, 150 * S)
 f = ImageFont.truetype(f"{res}/font/inter.ttf", 78 * S); f.set_variation_by_axes([32, 650])
-ImageDraw.Draw(b).text((236 * S, 180 * S), "Finestra", font=f, fill="white", anchor="lm"); b.resize((640, 360), Image.LANCZOS).save(f"{res}/drawable-nodpi/banner.png")
+ImageDraw.Draw(b).text((236 * S, 180 * S), "Stream", font=f, fill="white", anchor="lm"); b.resize((640, 360), Image.LANCZOS).save(f"{res}/drawable-nodpi/banner.png")

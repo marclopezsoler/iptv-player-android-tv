@@ -1,5 +1,6 @@
 package app.finestra.tv.ui
 
+import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.*
@@ -68,6 +69,17 @@ class Navigator {
 val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }
 val LocalApp = staticCompositionLocalOf<FinestraApp> { error("app") }
 val LocalProfile = compositionLocalOf<Profile> { error("profile") }
+
+/** Straight back to where it was left; a series with nothing under way opens its page. */
+suspend fun CatalogDao.resume(item: Item): Route = when (item.kind) {
+    Kind.MOVIE -> Route.Film(item, progress(item.profileId, Kind.MOVIE, item.key)?.positionMs ?: 0)
+    Kind.LIVE -> Route.Channel(item, channels(item.profileId, item.categoryId))
+    Kind.SERIES -> {
+        val x = progressOf(item.profileId, Kind.SERIES, item.key).first().firstOrNull()?.takeIf { !it.watched }
+        val e = x?.let { episodes(item.profileId, item.key).find { e -> e.key == it.key } }
+        if (e != null) Route.Show(item, e, x.positionMs) else Route.Details(item)
+    }
+}
 
 /** Loads once per [keys]; on return to a screen the earlier value is there from the first frame. */
 @Composable

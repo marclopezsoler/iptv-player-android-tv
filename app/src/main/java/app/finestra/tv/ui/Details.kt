@@ -71,7 +71,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     } else {
                         val e = upNext
                         val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
-                        Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  T${e.season} E${e.number}", { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Icons.Rounded.PlayArrow, initial = true, enabled = e != null)
+                        Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Icons.Rounded.PlayArrow, initial = true, enabled = e != null)
                     }
                     Pill(m, "fav", stringResource(if (favourite == true) R.string.remove_favourite else R.string.add_favourite), { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }, icon = if (favourite == true) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder)
                 }

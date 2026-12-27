@@ -27,6 +27,7 @@
     <string name="sort_rating">Puntuación</string>
     <string name="season">Temporada %d</string>
     <string name="episode">Episodio %d</string>
+    <string name="season_episode">T%1$d E%2$d</string>
     <string name="cast">Reparto</string>
     <string name="director">Dirección</string>
     <string name="search_hint">Películas, series y canales</string>
@@ -39,7 +40,7 @@
     <string name="catch_up">Programas anteriores</string>
     <string name="watch">Ver</string>
     <string name="channel_hint">Mantén pulsado OK para añadir o quitar un favorito</string>
-    <string name="welcome">Bienvenido a Finestra</string>
+    <string name="welcome">Bienvenido a Stream</string>
     <string name="choose_login">¿Cómo te conectas a tu proveedor?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Servidor, usuario y contraseña</string>
@@ -47,7 +48,7 @@
     <string name="m3u_link_desc">La dirección de una lista</string>
     <string name="m3u_file">Archivo M3U</string>
     <string name="m3u_file_desc">Una lista guardada en este televisor</string>
-    <string name="m3u_file_help">Abre el archivo .m3u desde un gestor de archivos, como X-plore, y elige Finestra. La lista se copia dentro de la app.</string>
+    <string name="m3u_file_help">Abre el archivo .m3u desde un gestor de archivos, como X-plore, y elige Stream. La lista se copia dentro de la app.</string>
     <string name="profile_name">Nombre del perfil</string>
     <string name="server">Dirección del servidor</string>
     <string name="username">Usuario</string>
@@ -92,18 +93,17 @@
     <string name="original">Original</string>
     <string name="off">Desactivado</string>
     <string name="on">Activado</string>
-    <string name="catalan">Catalán</string>
-    <string name="spanish">Castellano</string>
-    <string name="english">Inglés</string>
     <string name="match_rate">Adaptar la frecuencia del televisor</string>
     <string name="match_rate_desc">Movimiento más fluido. La pantalla puede quedarse negra un momento.</string>
     <string name="always_decode">Decodificar siempre el audio</string>
     <string name="always_decode_desc">Actívalo si alguna película no tiene sonido.</string>
+    <string name="home_shelf">Mostrar en la pantalla de inicio del televisor</string>
+    <string name="home_shelf_desc">Películas y series a medias, y canales recientes. La aplicación de la pantalla de inicio puede leer sus títulos. Nunca contenido para adultos.</string>
     <string name="clear_history">Borrar el historial</string>
     <string name="clear_history_ask">¿Borrar todo lo que hay en «Seguir viendo» y todas las marcas de visto?</string>
     <string name="clear">Borrar</string>
     <string name="about">Acerca de</string>
-    <string name="about_text">Finestra %s. Sin anuncios ni seguimiento. Solo se conecta a tu proveedor y a las direcciones que este facilita.</string>
+    <string name="about_text">Stream %s. Sin anuncios ni seguimiento. Solo se conecta a tu proveedor y a las direcciones que este facilita.</string>
     <string name="audio">Audio</string>
     <string name="subtitles">Subtítulos</string>
     <string name="audio_and_subtitles">Audio y subtítulos</string>

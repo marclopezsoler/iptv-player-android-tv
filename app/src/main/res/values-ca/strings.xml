@@ -27,6 +27,7 @@
     <string name="sort_rating">Puntuació</string>
     <string name="season">Temporada %d</string>
     <string name="episode">Episodi %d</string>
+    <string name="season_episode">T%1$d E%2$d</string>
     <string name="cast">Repartiment</string>
     <string name="director">Direcció</string>
     <string name="search_hint">Pel·lícules, sèries i canals</string>
@@ -39,7 +40,7 @@
     <string name="catch_up">Programes anteriors</string>
     <string name="watch">Mira</string>
     <string name="channel_hint">Mantén premut OK per afegir o treure un preferit</string>
-    <string name="welcome">Benvingut a Finestra</string>
+    <string name="welcome">Benvingut a Stream</string>
     <string name="choose_login">Com et connectes al teu proveïdor?</string>
     <string name="xtream">Xtream Codes</string>
     <string name="xtream_desc">Servidor, usuari i contrasenya</string>
@@ -47,7 +48,7 @@
     <string name="m3u_link_desc">L\'adreça d\'una llista</string>
     <string name="m3u_file">Fitxer M3U</string>
     <string name="m3u_file_desc">Una llista desada en aquest televisor</string>
-    <string name="m3u_file_help">Obre el fitxer .m3u des d\'un gestor de fitxers, com ara X-plore, i tria Finestra. La llista es copia dins de l\'app.</string>
+    <string name="m3u_file_help">Obre el fitxer .m3u des d\'un gestor de fitxers, com ara X-plore, i tria Stream. La llista es copia dins de l\'app.</string>
     <string name="profile_name">Nom del perfil</string>
     <string name="server">Adreça del servidor</string>
     <string name="username">Usuari</string>
@@ -92,18 +93,17 @@
     <string name="original">Original</string>
     <string name="off">Desactivat</string>
     <string name="on">Activat</string>
-    <string name="catalan">Català</string>
-    <string name="spanish">Castellà</string>
-    <string name="english">Anglès</string>
     <string name="match_rate">Adapta la freqüència del televisor</string>
     <string name="match_rate_desc">Moviment més fluid. La pantalla pot quedar negra un moment.</string>
     <string name="always_decode">Descodifica sempre l\'àudio</string>
     <string name="always_decode_desc">Activa-ho si alguna pel·lícula no té so.</string>
+    <string name="home_shelf">Mostra a la pantalla d\'inici del televisor</string>
+    <string name="home_shelf_desc">Pel·lícules i sèries a mitges, i canals recents. L\'aplicació de la pantalla d\'inici en pot llegir els títols. Mai contingut per a adults.</string>
     <string name="clear_history">Esborra l\'historial</string>
     <string name="clear_history_ask">Vols esborrar tot el que hi ha a «Continua mirant» i totes les marques de vist?</string>
     <string name="clear">Esborra</string>
     <string name="about">Quant a</string>
-    <string name="about_text">Finestra %s. Sense anuncis ni seguiment. Només es connecta al teu proveïdor i a les adreces que aquest facilita.</string>
+    <string name="about_text">Stream %s. Sense anuncis ni seguiment. Només es connecta al teu proveïdor i a les adreces que aquest facilita.</string>
     <string name="audio">Àudio</string>
     <string name="subtitles">Subtítols</string>
     <string name="audio_and_subtitles">Àudio i subtítols</string>

@@ -8,6 +8,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ParsingTest {
+    @Test fun adultCategoriesAreRecognisedInEveryLanguage() {
+        for (name in listOf("Adults", "XXX", "Adultos +18", "FR | Adultes", "Film per adulti", "Für Erwachsene", "Helduentzat", "Helduak"))
+            assertTrue(name, app.finestra.tv.catalog.TitleCleaner.isAdultCategory(name))
+        for (name in listOf("Adulting 101", "Drama", "Noticias", "Kinder")) assertFalse(name, app.finestra.tv.catalog.TitleCleaner.isAdultCategory(name))
+    }
+
     @Test fun episodeNamesLoseTheSeriesName() {
         for ((raw, want) in listOf("Timadores (2026) 1080p S01E01" to "", "Show S01E02 - The Bridge" to "The Bridge", "Show 1x03 Pilot 720p" to "Pilot", "The Bridge" to "The Bridge", "" to ""))
             assertEquals(want, app.finestra.tv.catalog.TitleCleaner.episode(raw))

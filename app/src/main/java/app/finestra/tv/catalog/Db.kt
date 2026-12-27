@@ -231,11 +231,12 @@ interface CatalogDao {
     @Query("DELETE FROM Progress WHERE profileId = :p AND kind = :kind AND `group` = :g") suspend fun forget(p: Long, kind: Kind, g: String)
     /** Newest entry per film or series, unless that newest one is already watched. */
     @Query(
-        "SELECT * FROM Progress x WHERE profileId = :p AND watched = 0 AND updatedAt = " +
+        "SELECT * FROM Progress x WHERE profileId = :p AND kind != 'LIVE' AND watched = 0 AND updatedAt = " +
             "(SELECT MAX(updatedAt) FROM Progress y WHERE y.profileId = x.profileId AND y.kind = x.kind AND y.`group` = x.`group`) " +
             "ORDER BY updatedAt DESC LIMIT 20",
     )
     fun continuing(p: Long): Flow<List<Progress>>
+    @Query("SELECT * FROM Progress WHERE profileId = :p AND kind = 'LIVE' ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
 
     // Guide
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertProgrammes(l: List<Programme>)
