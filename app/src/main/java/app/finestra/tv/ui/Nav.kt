@@ -52,14 +52,17 @@ class Entry(val route: Route) {
 class Navigator {
     val stack = mutableStateListOf<Entry>()
     val top get() = stack.last()
-    fun push(r: Route) { stack += Entry(r) }
+    /** 1 after going deeper, -1 after coming back, 0 for a fresh start. */
+    var direction = 0; private set
+    fun push(r: Route) { direction = 1; stack += Entry(r) }
     fun pop() {
         if (stack.size < 2) return
+        direction = -1
         stack.removeAt(stack.lastIndex)
         top.memory.pending = top.memory.last
     }
     fun replaceTop(r: Route) { stack[stack.lastIndex] = Entry(r) }
-    fun reset(r: Route) { stack.clear(); stack += Entry(r) }
+    fun reset(r: Route) { direction = 0; stack.clear(); stack += Entry(r) }
 }
 
 val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }

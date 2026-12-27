@@ -38,7 +38,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     val episodes by loaded(m, "episodes", fresh, problem) { if (item.kind == Kind.SERIES) repo.dao.episodes(p.id, item.key) else emptyList() }
     val progress by remember { repo.dao.progressOf(p.id, item.kind, item.key) }.kept(m, "progress")
     val favourite by remember { repo.dao.isFavourite(p.id, item.kind, item.key) }.kept(m, "fav")
-    val history = progress ?: return
+    val history = progress ?: return Loader()
     val list = episodes.orEmpty()
     val byKey = history.associateBy { it.key }
 
@@ -50,8 +50,8 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     }
 
     Box(Modifier.fillMaxSize()) {
-        HeroArt(detail?.backdrop, item.poster ?: detail?.poster, item.title, Modifier.fillMaxSize())
         val series = item.kind == Kind.SERIES
+        HeroArt(detail?.backdrop, item.poster ?: detail?.poster, item.title, Modifier.fillMaxSize(), high = series)
         Column(Modifier.fillMaxSize().then(if (series) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(top = if (series) 84.dp else 0.dp), if (series) Arrangement.Top else Arrangement.Center) {
             Column(Modifier.padding(start = Side).widthIn(max = 500.dp)) {
                 Text(item.title, style = Type.hero, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -82,7 +82,8 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     }
                 }
             }
-            if (list.isNotEmpty()) {
+            if (series && list.isEmpty() && fresh == null && problem == null) Placeholders(214.dp, 120.dp, 4, Modifier.padding(start = Side, top = 40.dp))
+            if (list.isNotEmpty()) Appear(Unit, dy = 24.dp) { Column {
                 val seasons = remember(list) { list.map { it.season }.distinct() }
                 var season by remember(seasons) { mutableIntStateOf(m.values["season"] as Int? ?: upNext?.season ?: seasons.first()) }
                 Spacer(Modifier.height(22.dp))
@@ -99,11 +100,11 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                         items(shown, key = { it.key }) { e ->
                             val x = byKey[e.key]
                             val name = stringResource(R.string.episode, e.number)
-                            WideCard(m, "ep/${e.key}", e.image ?: detail?.backdrop ?: item.poster, "${e.number}. " + e.title.ifBlank { name }, meta(length(e.durationSecs), if (x?.watched == true) "✓" else null), if (x?.watched == true) 1f else x?.fraction, { nav.push(Route.Show(item, e, x?.takeIf { !it.watched }?.positionMs ?: 0)) })
+                            WideCard(m, "ep/${e.key}", e.image ?: detail?.backdrop ?: item.poster, TitleCleaner.episode(e.title).let { if (it.isEmpty()) name else "${e.number}. $it" }, meta(length(e.durationSecs), if (x?.watched == true) "✓" else null), if (x?.watched == true) 1f else x?.fraction, { nav.push(Route.Show(item, e, x?.takeIf { !it.watched }?.positionMs ?: 0)) })
                         }
                     }
                 }
-            }
+            } }
         }
     }
 }

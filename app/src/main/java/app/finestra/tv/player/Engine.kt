@@ -54,6 +54,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     var playing by mutableStateOf(false); private set
     var buffering by mutableStateOf(true); private set
     var ended by mutableStateOf(false); private set
+    /** From asking for a stream until its first picture, or its first sound when it has no picture. */
+    var opening by mutableStateOf(true); private set
     var problem by mutableStateOf<Problem?>(null)
     var silent by mutableStateOf(false); private set
     var generation by mutableIntStateOf(0); private set
@@ -104,7 +106,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         attempt = 0; retries = 0; started = false; generation++
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems()
-        problem = null; ended = false; silent = false; buffering = true
+        problem = null; ended = false; silent = false; buffering = true; opening = true
         main.postDelayed(::load, 150)
     }
 
@@ -121,6 +123,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         playing = isPlaying
         if (isPlaying) {
+            if (!player.currentTracks.isTypeSelected(C.TRACK_TYPE_VIDEO)) opening = false
             if (!started) { started = true; urls.getOrNull(attempt)?.second?.let(onWorked) }
             main.postDelayed({ if (player.isPlaying) retries = 0 }, 30_000)
         }
@@ -130,6 +133,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         buffering = state == Player.STATE_BUFFERING || (state == Player.STATE_IDLE && problem == null)
         if (state == Player.STATE_ENDED) { if (live) again(Problem.UNAVAILABLE) else ended = true } else ended = false
     }
+
+    override fun onRenderedFirstFrame() { opening = false }
 
     override fun onTracksChanged(tracks: Tracks) {
         silent = tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.isTypeSupported(C.TRACK_TYPE_AUDIO)

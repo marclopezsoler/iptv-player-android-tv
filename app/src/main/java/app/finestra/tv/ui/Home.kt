@@ -51,8 +51,8 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
     val films by loaded(m, "films", refresh.version) { dao.recent(p.id, Kind.MOVIE, 30) }
     val series by loaded(m, "series", refresh.version) { dao.recent(p.id, Kind.SERIES, 30) }
 
-    val resume = resumable ?: return
-    val recent = films ?: return
+    val resume = resumable ?: return Loader()
+    val recent = films ?: return Loader()
     val lead = resume.firstOrNull()?.item ?: recent.firstOrNull() ?: series?.firstOrNull()
     if (lead == null) {
         val problem = refresh.problems.values.firstOrNull()
@@ -60,7 +60,7 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
             Text(problemText(problem), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
             Spacer(Modifier.height(20.dp))
             Pill(m, "retry", stringResource(R.string.retry), { app.refresh(p.id, force = true) }, initial = true)
-        } else Message(stringResource(if (refresh.busy.isEmpty() && refresh.version > 0) R.string.empty_section else R.string.loading_catalogue))
+        } else if (refresh.busy.isEmpty() && refresh.version > 0) Message(stringResource(R.string.empty_section)) else Loader(text = stringResource(R.string.loading_catalogue))
         return
     }
 

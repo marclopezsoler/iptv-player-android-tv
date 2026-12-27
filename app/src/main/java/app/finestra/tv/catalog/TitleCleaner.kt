@@ -36,6 +36,14 @@ object TitleCleaner {
 
     private fun tidy(s: String) = s.replace(Regex("\\s+"), " ").trim(*edges)
 
+    private val episodeMark = Regex("(?i)(?<![\\p{L}\\d])(s\\d{1,2}[ ._-]?e\\d{1,4}|\\d{1,2}x\\d{1,4})(?!\\d)")
+
+    /** Many providers name an episode "Series (2026) 1080p S01E02 - Name"; only the name says anything. Empty when there is none. */
+    fun episode(raw: String): String {
+        val mark = episodeMark.find(raw) ?: return raw.trim()
+        return clean(raw.substring(mark.range.last + 1)).title.takeIf { it != "?" }.orEmpty().trim(*edges)
+    }
+
     private val decoration = Regex("^[\\s=#*|~_•►▎-]+|[\\s=#*|~_•►▎-]+$")
 
     /** Providers often dress category names up as "== NEWS ==". */

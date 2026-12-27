@@ -2,7 +2,6 @@ package app.finestra.tv.ui
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -81,9 +80,8 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, onExit: () -> Unit) {
                 val entry = nav.top
                 BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
                 key(entry, profile?.id) {
-                    val alpha = remember { Animatable(0f) }
-                    LaunchedEffect(Unit) { alpha.animateTo(1f, tween(220)) }
-                    Box(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha.value }) {
+                    val video = entry.route is Route.Film || entry.route is Route.Show || entry.route is Route.Channel || entry.route is Route.Past
+                    Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = Modifier.fillMaxSize()) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
                     }
@@ -163,7 +161,9 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
                 .focusProperties { this.onExit = { if (requestedFocusDirection == FocusDirection.Up) requesters.getValue(tab).requestFocus() } }
                 .focusRestorer().focusGroup(),
         ) {
-            key(tab) {
+            val from = remember { intArrayOf(tab.ordinal) }
+            val side = remember(tab) { (tab.ordinal - from[0]).coerceIn(-1, 1).also { from[0] = tab.ordinal } }
+            key(tab) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
                 val report = { top: Boolean -> atTop = top }
                 when (tab) {
                     Tab.HOME -> HomeScreen(current, report)
@@ -172,7 +172,7 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
                     Tab.LIVE -> LiveScreen(current)
                     Tab.SEARCH -> SearchScreen(current)
                 }
-            }
+            } }
         }
         val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.LIVE || tab == Tab.SEARCH) 1f else 0f, tween(180), label = "tabs")
         Row(
@@ -200,11 +200,11 @@ private fun TabItem(requester: FocusRequester, selected: Boolean, active: Boolea
     var focused by remember { mutableStateOf(false) }
     // A short pause, so sweeping across the bar does not build every screen on the way.
     if (focused) LaunchedEffect(Unit) { delay(140); onSelect() }
-    val fg = if (focused) Color.Black else if (selected) Ink.text else Ink.soft
+    val fg = glide(if (focused) Color.Black else if (selected) Ink.text else Ink.soft)
     Box(
         Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused }
             .clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
-            .clip(CircleShape).background(if (focused) Color.White else if (selected && !active) Color(0x33FFFFFF) else Color.Transparent)
+            .clip(CircleShape).background(glide(if (focused) Color.White else if (selected && !active) Color(0x33FFFFFF) else Color(0x00FFFFFF)))
             .padding(horizontal = if (text == null || icon != null) 13.dp else 17.dp, vertical = 7.dp),
     ) {
         if (icon != null) Icon(icon, text, Modifier.size(18.dp), tint = fg) else Text(text!!, style = Type.label, color = fg)

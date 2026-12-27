@@ -40,7 +40,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
         if (category == null) repo.dao.favourites(p.id, Kind.LIVE).first().ifEmpty { repo.page(p.id, Kind.LIVE, null, Sort.TITLE, 0, 200) }
         else { repo.dao.opened(p.id, Kind.LIVE, category, now); repo.dao.channels(p.id, category) }
     }
-    val list = channels ?: return
+    val list = channels ?: return Loader()
     if (list.isEmpty()) return Message(stringResource(R.string.empty_section))
     var row by remember { mutableIntStateOf(m.values["row"] as Int? ?: 0) }
     var cursor by remember { mutableLongStateOf(m.values["cursor"] as Long? ?: now) }
@@ -101,7 +101,8 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                         Text(c.title, Modifier.width(names).padding(end = 10.dp), style = Type.label, color = if (here) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp))) {
                             val inView = guides[c.key].orEmpty().filter { it.stop > left && it.start < left + SPAN }
-                            if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
+                            if (c.key !in guides) Placeholders(660.dp, 42.dp, 1)
+                            else if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
                             for (x in inView) {
                                 val a = maxOf(x.start, left); val b = minOf(x.stop, left + SPAN)
                                 Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)))

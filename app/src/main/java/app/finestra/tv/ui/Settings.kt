@@ -51,7 +51,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
                         if (open == x.id) {
                             // Entered at its first button, never at the nearest one, which is Delete.
                             val first = remember { androidx.compose.ui.focus.FocusRequester() }
-                            Row(Modifier.focusRestorer(first).focusGroup().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
                             Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
                             val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)

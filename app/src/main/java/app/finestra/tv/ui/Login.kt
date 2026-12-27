@@ -115,6 +115,7 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
             } else Pill(m, "go", stringResource(if (busy) R.string.connecting else R.string.connect), {
                 if (way == Login.LINK && ServerUrl.looksLikeXtream(link)) offer = true else connect()
             }, enabled = if (way == Login.XTREAM) server.isNotBlank() && user.isNotBlank() else link.isNotBlank())
+            if (busy) Spinner(size = 26.dp)
             problem?.let { Text(problemText(it), style = Type.label, color = Ink.live) }
         }
     }

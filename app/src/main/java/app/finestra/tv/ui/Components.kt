@@ -144,9 +144,9 @@ fun Focusable(
 @Composable
 fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, onFocus: () -> Unit = {}) {
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
-        val fg = if (focused) Color.Black else if (enabled) Ink.text else Ink.soft
+        val fg = glide(if (focused) Color.Black else if (enabled) Ink.text else Ink.soft)
         Row(
-            Modifier.background(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x24FFFFFF)).padding(horizontal = 18.dp, vertical = 9.dp),
+            Modifier.background(glide(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x24FFFFFF))).padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Icon(icon, null, Modifier.size(18.dp), tint = fg)
@@ -177,7 +177,7 @@ fun SoftBackdrop(url: String?, modifier: Modifier = Modifier, alpha: Float = .45
 
 /** Wide art when the provider has it, otherwise the poster over a soft copy of itself. */
 @Composable
-fun HeroArt(wide: String?, poster: String?, title: String, modifier: Modifier = Modifier) {
+fun HeroArt(wide: String?, poster: String?, title: String, modifier: Modifier = Modifier, high: Boolean = false) {
     val context = LocalContext.current
     Box(modifier) {
         if (wide != null) AsyncImage(
@@ -185,7 +185,7 @@ fun HeroArt(wide: String?, poster: String?, title: String, modifier: Modifier = 
             contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
         ) else {
             SoftBackdrop(poster, Modifier.fillMaxSize())
-            if (!poster.isNullOrEmpty()) Picture(poster, title, Modifier.align(Alignment.CenterEnd).padding(end = 96.dp, top = 40.dp).height(290.dp).aspectRatio(2f / 3).clip(RoundedCornerShape(12.dp)), plain = false)
+            if (!poster.isNullOrEmpty()) Picture(poster, title, Modifier.align(if (high) Alignment.TopEnd else Alignment.CenterEnd).padding(end = 96.dp, top = 40.dp).height(if (high) 250.dp else 290.dp).aspectRatio(2f / 3).clip(RoundedCornerShape(12.dp)), plain = false)
         }
         Box(
             Modifier.fillMaxSize().drawBehind {

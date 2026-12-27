@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import app.finestra.tv.R
 import app.finestra.tv.catalog.*
 import app.finestra.tv.source.Kind
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @Composable
@@ -34,8 +35,9 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
     val p = LocalProfile.current
     val refresh by repo.refresh.collectAsState()
     val all by remember(p.id) { repo.dao.categories(p.id, kind) }.kept(m, "categories")
-    val list = all?.filter { !it.hidden } ?: return
-    if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it) } ?: stringResource(if (kind in refresh.busy) R.string.loading_catalogue else R.string.empty_section))
+    val list = all?.filter { !it.hidden } ?: return Loader()
+    if (list.isEmpty() && kind in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
+    if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
     val state = m.list("rows")
     ReportTop(state, onTop)
     Pivoted(.3f) {
@@ -44,7 +46,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
                 val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                 val items = row
                 // Keeps its height while loading so rows below do not jump.
-                if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label()) }
+                if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label()); Placeholders(118.dp, 177.dp, 7, Modifier.padding(start = Side, top = 12.dp)) }
                 else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, more = if (items.size < 24) null else ({
                     Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }) {
                         Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) { Text(stringResource(R.string.see_all), Modifier.padding(8.dp), style = Type.label) }
@@ -77,17 +79,19 @@ fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?) {
             if (next.size < PAGE) break
         }
     }
+    var fetched by remember(sort) { mutableStateOf(items.isNotEmpty()) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(start = Side, end = Side, top = 30.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(category?.label() ?: "", Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             for ((s, n) in listOf(Sort.ADDED to R.string.sort_added, Sort.TITLE to R.string.sort_title, Sort.YEAR to R.string.sort_year, Sort.RATING to R.string.sort_rating))
                 Pill(m, "sort/$s", stringResource(n), { sort = s; m.values["sort"] = s }, selected = s == sort)
         }
-        Pivoted(.25f) {
+        if (!fetched) { LaunchedEffect(sort) { snapshotFlow { items.isNotEmpty() }.first { it }; fetched = true }; Loader() }
+        else Appear(sort, dy = 18.dp) { Pivoted(.25f) {
             LazyVerticalGrid(GridCells.Fixed(6), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(start = Side, end = Side, top = 14.dp, bottom = 40.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 itemsIndexed(items, key = { _, it -> it.id }) { n, i -> PosterCard(m, "item/${i.key}", i, { nav.push(Route.Details(i)) }, initial = n == 0) }
             }
-        }
+        } }
     }
 }
 

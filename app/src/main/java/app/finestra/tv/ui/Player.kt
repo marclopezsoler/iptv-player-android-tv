@@ -5,6 +5,8 @@ package app.finestra.tv.ui
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -14,7 +16,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,7 +26,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.*
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -40,6 +43,7 @@ import app.finestra.tv.catalog.*
 import app.finestra.tv.player.Engine
 import app.finestra.tv.player.Track
 import app.finestra.tv.source.Kind
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -182,13 +186,15 @@ fun PlayerScreen(initial: Route) {
             update = { it.subtitleView?.setFractionalTextSize(size); it.keepScreenOn = engine.playing || engine.buffering },
             onRelease = { it.player = null },
         )
-        if (engine.buffering && engine.problem == null) CircularProgressIndicator(Modifier.align(Alignment.Center).size(44.dp), color = Color.White, strokeWidth = 3.dp)
+        AnimatedVisibility(engine.opening && engine.problem == null, Modifier.fillMaxSize(), enter = fadeIn(tween(120)), exit = fadeOut(tween(420))) {
+            Opening(route, playable, titled = panel != Panel.INFO)
+        }
+        if (engine.buffering && !engine.opening && engine.problem == null) Loader(wait = 450)
 
         val shown = playable
-        val m = remember(panel) { ScreenMemory() }
         val problem = engine.problem
-        when {
-            problem != null -> Column(Modifier.fillMaxSize().background(Color(0xB3000000)), Arrangement.Center, Alignment.CenterHorizontally) {
+        if (problem != null) Appear(Unit, modifier = Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().background(Color(0xB3000000)), Arrangement.Center, Alignment.CenterHorizontally) {
                 shown?.let { Text(it.title, style = Type.title) }
                 Spacer(Modifier.height(10.dp))
                 Text(problemText(problem), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
@@ -200,7 +206,15 @@ fun PlayerScreen(initial: Route) {
                     Pill(em, "back", stringResource(R.string.back), { nav.pop() })
                 }
             }
-            (panel == Panel.CONTROLS || panel == Panel.SEEK) && shown != null -> Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6000000)))).padding(start = Side, end = Side, top = 70.dp, bottom = 30.dp)) {
+        }
+        // Each opening gets its own number, so a panel reopened while it is still leaving starts afresh, focus included.
+        val count = remember { intArrayOf(0) }
+        val state = remember(panel, problem == null) { Open(if (problem == null) panel else Panel.NONE, ++count[0]) }
+        AnimatedContent(state, Modifier.fillMaxSize(), transitionSpec = { (enterFor(targetState.panel) togetherWith exitFor(initialState.panel)).using(null) }, label = "panel") { open ->
+        val m = remember { ScreenMemory() }
+        Box(Modifier.fillMaxSize()) { when (open.panel) {
+            Panel.NONE -> Unit
+            Panel.CONTROLS, Panel.SEEK -> if (shown != null) Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6000000)))).padding(start = Side, end = Side, top = 70.dp, bottom = 30.dp)) {
                 Text(shown.title, style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 shown.subtitle?.let { Text(it, style = Type.label, color = Ink.soft) }
                 Spacer(Modifier.height(14.dp))
@@ -208,7 +222,7 @@ fun PlayerScreen(initial: Route) {
                 val total = maxOf(0, player.duration)
                 Bar(if (total > 0) at.toFloat() / total else 0f, Modifier.fillMaxWidth(), 6.dp)
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween) { Text(time(at), style = Type.small); Text("-" + time(total - at), style = Type.small, color = Ink.soft) }
-                if (panel == Panel.CONTROLS) Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val running = player.playWhenReady && engine.generation >= 0 && (engine.playing || engine.buffering)
                     Pill(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, initial = true)
                     Pill(m, "back10", "", { nudge(-1, 0) }, icon = Icons.Rounded.Replay10)
@@ -218,8 +232,8 @@ fun PlayerScreen(initial: Route) {
                     if (next != null) Pill(m, "next", stringResource(R.string.next_episode), { saveNow(); playNext() }, icon = Icons.Rounded.SkipNext)
                 }
             }
-            panel == Panel.TRACKS -> TracksPanel(m, engine, Modifier.align(Alignment.CenterEnd)) { panel = Panel.NONE }
-            panel == Panel.CHANNELS -> (route as? Route.Channel)?.let { r ->
+            Panel.TRACKS -> TracksPanel(m, engine, Modifier.align(Alignment.CenterEnd)) { panel = Panel.NONE }
+            Panel.CHANNELS -> (route as? Route.Channel)?.let { r ->
                 Box(Modifier.fillMaxHeight().width(400.dp).background(Color(0xE6101114)).padding(start = 36.dp)) {
                     val state = m.list("channels")
                     val at = r.list.indexOfFirst { it.key == r.channel.key }
@@ -231,7 +245,7 @@ fun PlayerScreen(initial: Route) {
                     }
                 }
             }
-            panel == Panel.INFO -> (route as? Route.Channel)?.channel?.let { c ->
+            Panel.INFO -> (route as? Route.Channel)?.channel?.let { c ->
                 Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 30.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Ink.glass).border(1.dp, Ink.edge, RoundedCornerShape(18.dp)).padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Logo(c, Modifier.size(92.dp, 62.dp).clip(RoundedCornerShape(10.dp)))
                     Spacer(Modifier.width(18.dp))
@@ -251,20 +265,57 @@ fun PlayerScreen(initial: Route) {
                     }
                 }
             }
-            panel == Panel.NEXT -> next?.let { e ->
+            Panel.NEXT -> next?.let { e ->
                 var left by remember { mutableIntStateOf(10) }
                 LaunchedEffect(Unit) { while (left > 0) { delay(1000); left-- }; playNext() }
                 Column(Modifier.align(Alignment.BottomEnd).padding(Side).width(330.dp).clip(RoundedCornerShape(18.dp)).background(Ink.glass).border(1.dp, Ink.edge, RoundedCornerShape(18.dp)).padding(20.dp)) {
                     Text(stringResource(R.string.next_in, left), style = Type.label, color = Ink.soft)
-                    Text("T${e.season} E${e.number}  " + e.title, Modifier.padding(vertical = 8.dp), style = Type.row, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("T${e.season} E${e.number}  " + TitleCleaner.episode(e.title), Modifier.padding(vertical = 8.dp), style = Type.row, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Pill(m, "go", stringResource(R.string.play), { playNext() }, icon = Icons.Rounded.PlayArrow, initial = true)
                         Pill(m, "stop", stringResource(R.string.cancel), { nav.pop() })
                     }
                 }
             }
+        } }
         }
         if (engine.silent && problem == null) Toast(stringResource(R.string.audio_unsupported), Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
+    }
+}
+
+private data class Open(val panel: Panel, val number: Int)
+
+/** Panels come from the edge they sit on and leave the same way, a little faster. */
+private fun enterFor(p: Panel): EnterTransition = when (p) {
+    Panel.CHANNELS -> slideInHorizontally(tween(260, easing = Settle)) { -it / 5 }
+    Panel.TRACKS -> slideInHorizontally(tween(260, easing = Settle)) { it / 5 }
+    else -> slideInVertically(tween(260, easing = Settle)) { it / 12 }
+} + fadeIn(tween(180))
+
+private fun exitFor(p: Panel): ExitTransition = when (p) {
+    Panel.CHANNELS -> slideOutHorizontally(tween(180)) { -it / 5 }
+    Panel.TRACKS -> slideOutHorizontally(tween(180)) { it / 5 }
+    else -> slideOutVertically(tween(180)) { it / 12 }
+} + fadeOut(tween(160))
+
+/** Shown from the moment something is chosen until its first picture. */
+@Composable
+private fun Opening(route: Route, playable: Playable?, titled: Boolean) {
+    val repo = LocalApp.current.repo
+    val p = LocalProfile.current
+    val item = when (route) { is Route.Film -> route.item; is Route.Show -> route.series; is Route.Channel -> route.channel; is Route.Past -> route.channel; else -> return }
+    val art by produceState<String?>(null, item.key) { if (item.kind != Kind.LIVE) value = repo.dao.detail(p.id, item.kind, item.key)?.backdrop ?: item.poster }
+    Box(Modifier.fillMaxSize().background(Color.Black), Alignment.Center) {
+        AsyncImage(art, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alpha = .28f)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (titled) {
+                if (item.kind == Kind.LIVE && item.poster != null) { Logo(item, Modifier.size(112.dp, 74.dp).clip(RoundedCornerShape(12.dp))); Spacer(Modifier.height(16.dp)) }
+                Text(playable?.title ?: item.title, Modifier.widthIn(max = 620.dp), style = Type.title, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                playable?.subtitle?.let { Spacer(Modifier.height(6.dp)); Text(it, style = Type.label, color = Ink.soft) }
+                Spacer(Modifier.height(26.dp))
+            }
+            Spinner()
+        }
     }
 }
 

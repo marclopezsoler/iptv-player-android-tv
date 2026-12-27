@@ -8,6 +8,11 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ParsingTest {
+    @Test fun episodeNamesLoseTheSeriesName() {
+        for ((raw, want) in listOf("Timadores (2026) 1080p S01E01" to "", "Show S01E02 - The Bridge" to "The Bridge", "Show 1x03 Pilot 720p" to "Pilot", "The Bridge" to "The Bridge", "" to ""))
+            assertEquals(want, app.finestra.tv.catalog.TitleCleaner.episode(raw))
+    }
+
     @Test fun categoryDecorationIsRemoved() {
         for ((raw, want) in listOf("== NOTICIAS" to "NOTICIAS", "## Cine ##" to "Cine", "|ES| Deportes" to "ES| Deportes", "+18" to "+18", "===" to "===", "A3Player" to "A3Player"))
             assertEquals(want, app.finestra.tv.catalog.TitleCleaner.category(raw))

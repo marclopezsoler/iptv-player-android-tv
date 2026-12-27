@@ -61,9 +61,10 @@ fun LiveScreen(m: ScreenMemory) {
     val refresh by repo.refresh.collectAsState()
     val all by remember(p.id) { repo.dao.categories(p.id, Kind.LIVE) }.kept(m, "categories")
     val favourites by remember(p.id) { repo.dao.favourites(p.id, Kind.LIVE) }.kept(m, "favourites")
-    val list = all?.filter { !it.hidden } ?: return
-    val fav = favourites ?: return
-    if (list.isEmpty()) return Message(refresh.problems[Kind.LIVE]?.let { problemText(it) } ?: stringResource(if (Kind.LIVE in refresh.busy) R.string.loading_catalogue else R.string.empty_section))
+    val list = all?.filter { !it.hidden } ?: return Loader()
+    val fav = favourites ?: return Loader()
+    if (list.isEmpty() && Kind.LIVE in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
+    if (list.isEmpty()) return Message(refresh.problems[Kind.LIVE]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
 
     var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (fav.isNotEmpty()) FAVOURITES else list.first().remoteId) }
     val stored by loaded(m, "channels/$chosen", refresh.version) {
@@ -90,8 +91,10 @@ fun LiveScreen(m: ScreenMemory) {
             }
             item(key = "edit") { SideItem(m, "edit", stringResource(R.string.edit_categories), false, { nav.push(Route.Categories(Kind.LIVE)) }) }
         }
-        Pivoted(.35f) {
-            LazyColumn(Modifier.weight(1f).fillMaxHeight().focusRestorer(), m.list("list/$chosen"), contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        val ready = chosen == FAVOURITES || stored != null
+        if (!ready) Loader(Modifier.weight(1f).fillMaxHeight())
+        else Appear(chosen, dy = 14.dp, modifier = Modifier.weight(1f)) { Pivoted(.35f) {
+            LazyColumn(Modifier.fillMaxSize().focusRestorer(), m.list("list/$chosen"), contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 items(channels, key = { it.key }) { c ->
                     ChannelRow(m, "ch/${c.key}", c, c.key in favKeys, {
                         scope.launch { if (chosen != FAVOURITES) repo.dao.opened(p.id, Kind.LIVE, chosen, System.currentTimeMillis()) }
@@ -99,7 +102,7 @@ fun LiveScreen(m: ScreenMemory) {
                     }, { scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } }) { focusedChannel = c; m.values["channel"] = c }
                 }
             }
-        }
+        } }
         Column(Modifier.width(276.dp).fillMaxHeight().padding(start = 16.dp, end = Side, top = 10.dp)) {
             val c = focusedChannel ?: channels.firstOrNull()
             if (c != null) key(c.key) {
@@ -126,8 +129,8 @@ fun LiveScreen(m: ScreenMemory) {
 private fun SideItem(m: ScreenMemory, key: String, text: String, selected: Boolean, onClick: () -> Unit, onFocus: () -> Unit = {}) =
     Focusable(m, key, onClick, scale = 1.03f, ring = false, onFocus = onFocus) { focused ->
         Text(
-            text, Modifier.fillMaxWidth().background(if (focused) Color.White else if (selected) Color(0x26FFFFFF) else Color.Transparent).padding(horizontal = 13.dp, vertical = 9.dp),
-            style = Type.label, color = if (focused) Color.Black else if (selected) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            text, Modifier.fillMaxWidth().background(glide(if (focused) Color.White else if (selected) Color(0x26FFFFFF) else Color(0x00FFFFFF))).padding(horizontal = 13.dp, vertical = 9.dp),
+            style = Type.label, color = glide(if (focused) Color.Black else if (selected) Ink.text else Ink.soft), maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
 
@@ -136,7 +139,7 @@ fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClic
     Focusable(m, key, onClick, onLongClick = onLong, scale = 1.02f, onFocus = onFocus, initial = initial) { focused ->
         val now = minuteClock()
         val current = rememberGuide(m, c, 350).firstOrNull { it.start <= now }
-        Row(Modifier.fillMaxWidth().height(58.dp).background(if (focused) Color(0xFF34363D) else Ink.raised).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(58.dp).background(glide(if (focused) Color(0xFF34363D) else Ink.raised)).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Logo(c, Modifier.size(56.dp, 40.dp).clip(RoundedCornerShape(7.dp)))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
@@ -163,7 +166,7 @@ fun CatchUpScreen(m: ScreenMemory, channel: Item) {
         Text(channel.title, style = Type.title)
         Text(stringResource(R.string.catch_up), style = Type.label, color = Ink.soft)
         Spacer(Modifier.height(14.dp))
-        val shown = list ?: return@Column
+        val shown = list ?: return@Column Loader()
         if (shown.isEmpty()) return@Column Message(stringResource(R.string.no_guide))
         Pivoted(.3f) {
             LazyColumn(Modifier.fillMaxSize(), m.list("past"), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {

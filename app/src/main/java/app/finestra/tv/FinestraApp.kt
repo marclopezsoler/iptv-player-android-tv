@@ -14,6 +14,7 @@ import coil3.disk.directory
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.allowRgb565
+import coil3.request.crossfade
 import kotlinx.coroutines.*
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
@@ -43,6 +44,7 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
         .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
         .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
         .allowRgb565(true)
+        .crossfade(180)
         .build()
 }
 
