@@ -122,3 +122,5 @@ err_bad_data|Pružatelj usluge poslao je neočekivan odgovor.
 err_empty|Pružatelj usluge poslao je prazan popis pa je zadržan prethodni.
 app_language|Jezik aplikacije
 system_language|Isti kao na TV-u
+ends_at|Završava u %1$s
+live_preview|Reproduciraj kanale tijekom pregledavanja

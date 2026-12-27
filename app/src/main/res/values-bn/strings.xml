@@ -123,4 +123,6 @@
     <string name="err_empty">পরিষেবা প্রদানকারী খালি তালিকা পাঠিয়েছে, তাই আগেরটি রাখা হয়েছে।</string>
     <string name="app_language">অ্যাপের ভাষা</string>
     <string name="system_language">টিভির মতো</string>
+    <string name="ends_at">%1$s-এ শেষ হবে</string>
+    <string name="live_preview">ব্রাউজ করার সময় চ্যানেল চালান</string>
 </resources>

@@ -123,4 +123,6 @@
     <string name="err_empty">Palveluntarjoaja lähetti tyhjän listan, joten edellinen säilytettiin.</string>
     <string name="app_language">Sovelluksen kieli</string>
     <string name="system_language">Sama kuin televisiossa</string>
+    <string name="ends_at">Päättyy klo %1$s</string>
+    <string name="live_preview">Toista kanavia selatessa</string>
 </resources>

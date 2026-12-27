@@ -48,5 +48,11 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <!-- Pictures for the home screen's "continue watching" cards, and nothing else. -->
+        <provider
+            android:name=".catalog.ShelfArtProvider"
+            android:authorities="${applicationId}.shelf"
+            android:exported="true"
+            android:grantUriPermissions="false" />
     </application>
 </manifest>

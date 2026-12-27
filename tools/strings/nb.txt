@@ -122,3 +122,5 @@ err_bad_data|Leverandøren sendte et uventet svar.
 err_empty|Leverandøren sendte en tom liste, så den forrige ble beholdt.
 app_language|Appspråk
 system_language|Samme som TV-en
+ends_at|Slutter kl. %1$s
+live_preview|Spill av kanaler mens du blar

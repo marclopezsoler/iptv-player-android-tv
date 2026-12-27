@@ -123,4 +123,6 @@
     <string name="err_empty">プロバイダから空のリストが返されたため、以前のリストを保持しました。</string>
     <string name="app_language">アプリの言語</string>
     <string name="system_language">テレビと同じ</string>
+    <string name="ends_at">%1$s に終了</string>
+    <string name="live_preview">選択中のチャンネルを再生</string>
 </resources>

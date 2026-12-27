@@ -122,3 +122,5 @@ err_bad_data|Pembekal menghantar respons yang tidak dijangka.
 err_empty|Pembekal menghantar senarai kosong, jadi senarai sebelumnya dikekalkan.
 app_language|Bahasa apl
 system_language|Sama seperti TV
+ends_at|Tamat pada %1$s
+live_preview|Mainkan saluran semasa menyemak imbas

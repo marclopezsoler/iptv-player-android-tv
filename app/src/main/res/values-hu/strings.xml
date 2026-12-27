@@ -123,4 +123,6 @@
     <string name="err_empty">A szolgáltató üres listát küldött, ezért az előző maradt meg.</string>
     <string name="app_language">Az alkalmazás nyelve</string>
     <string name="system_language">A tévé nyelve</string>
+    <string name="ends_at">Vége: %1$s</string>
+    <string name="live_preview">Csatornák lejátszása böngészés közben</string>
 </resources>

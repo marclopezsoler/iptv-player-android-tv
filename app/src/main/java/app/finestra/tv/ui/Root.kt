@@ -94,7 +94,7 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
             Box(Modifier.fillMaxSize().background(Ink.ground)) {
                 val entry = nav.top
                 BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
-                key(entry, profile?.id) {
+                key(entry, profile?.id) { CompositionLocalProvider(LocalBehind provides remember { Behind() }) {
                     val video = entry.route is Route.Film || entry.route is Route.Show || entry.route is Route.Channel || entry.route is Route.Past
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = Modifier.fillMaxSize()) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
@@ -102,7 +102,7 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
                     }
-                }
+                } }
                 notice?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
             }
         }
@@ -180,31 +180,33 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
         // The bar floats over the page, so the usual nearest-neighbour search cannot be trusted between them.
         Box(
             Modifier.fillMaxSize().focusRequester(content)
-                .focusProperties { this.onExit = { if (requestedFocusDirection == FocusDirection.Up) requesters.getValue(tab).requestFocus() } }
+                .focusProperties { this.onExit = { if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange() else if (requestedFocusDirection == FocusDirection.Down || requestedFocusDirection == FocusDirection.Up) requesters.getValue(tab).requestFocus() } }
                 .focusRestorer().focusGroup(),
         ) {
             val from = remember { intArrayOf(tab.ordinal) }
             val side = remember(tab) { (tab.ordinal - from[0]).coerceIn(-1, 1).also { from[0] = tab.ordinal } }
-            key(tab) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
+            key(tab) { CompositionLocalProvider(LocalBehind provides remember { Behind() }) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
                 val report = { top: Boolean -> atTop = top }
                 when (tab) {
-                    Tab.HOME -> HomeScreen(current, report)
+                    Tab.HOME -> HomeScreen(current)
                     Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, report)
                     Tab.SERIES -> BrowseScreen(current, Kind.SERIES, report)
                     Tab.LIVE -> LiveScreen(current)
                     Tab.SEARCH -> SearchScreen(current, typeNow)
                 }
-            } }
+            } } }
         }
-        val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.LIVE || tab == Tab.SEARCH) 1f else 0f, tween(180), label = "tabs")
+        val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.HOME || tab == Tab.LIVE || tab == Tab.SEARCH) 1f else 0f, tween(180), label = "tabs")
+        // Rows pass underneath, so the menu stands on a shade of its own.
+        if (tab == Tab.FILMS || tab == Tab.SERIES || tab == Tab.SEARCH) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(132.dp).graphicsLayer { alpha = shown }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .55f to Ink.ground.copy(alpha = .93f), 1f to Ink.ground)))
         Row(
-            Modifier.align(Alignment.TopCenter).padding(top = 22.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
+            Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
                 .onPreviewKeyEvent {
-                    val down = it.key == Key.DirectionDown
-                    if (down && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }
-                    down
-                }
-                .clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(4.dp),
+                    val away = it.key == Key.DirectionUp || it.key == Key.DirectionDown
+                    if (away && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }
+                    away
+                },
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search)

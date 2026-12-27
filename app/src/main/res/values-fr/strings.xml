@@ -123,4 +123,6 @@
     <string name="err_empty">Le fournisseur a envoyé une liste vide ; la précédente a été conservée.</string>
     <string name="app_language">Langue de l\'application</string>
     <string name="system_language">Identique au téléviseur</string>
+    <string name="ends_at">Se termine à %1$s</string>
+    <string name="live_preview">Lire les chaînes en parcourant</string>
 </resources>

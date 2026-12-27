@@ -70,4 +70,16 @@ class SafetyTest {
         assertEquals(File("../tools/strings").list()!!.map { it.removeSuffix(".txt") }.toSet(), APP_LANGUAGES.toSet())
         assertEquals(APP_LANGUAGES.size, appLanguages().map { it.second }.toSet().size)
     }
+
+    @Test fun homeScreenPicturesAreTheOnlyFilesHandedOut() {
+        val files = java.nio.file.Files.createTempDirectory("files").toFile()
+        val good = "0123456789abcdef0123456789abcdef.jpg"
+        java.io.File(files, "shelf").mkdirs()
+        java.io.File(files, "shelf/$good").writeText("x")
+        java.io.File(files, "shelf/frame-$good").writeText("x")
+        java.io.File(files, "secret.jpg").writeText("x")
+        assertNotNull(app.finestra.tv.catalog.HomeArt.find(files, good))
+        for (bad in listOf(null, "", "../secret.jpg", "..%2Fsecret.jpg", "frame-$good", "$good/../../secret.jpg", "f".repeat(32) + ".jpg"))
+            assertNull(app.finestra.tv.catalog.HomeArt.find(files, bad))
+    }
 }

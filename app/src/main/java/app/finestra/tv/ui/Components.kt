@@ -48,23 +48,26 @@ import coil3.request.crossfade
 import kotlinx.coroutines.delay
 
 object Ink {
-    val ground = Color(0xFF08090B)
-    val raised = Color(0xFF1B1D22)
-    val glass = Color(0xCC24262C)
-    val edge = Color(0x26FFFFFF)
+    val ground = Color(0xFF07090D)
+    val raised = Color(0xFF151B23)
+    val lit = Color(0xFF2B333E)
+    val glass = Color(0xBD090E14)
+    val edge = Color(0x2EFFFFFF)
     val text = Color(0xFFF5F5F7)
     val soft = Color(0xFFA1A1AA)
     val live = Color(0xFFFF453A)
 }
 
 private fun inter(w: Int) = Font(R.font.inter, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
-val Inter = FontFamily(inter(400), inter(500), inter(600), inter(700))
+val Inter = FontFamily(inter(300), inter(400), inter(500), inter(600), inter(700))
 
 object Type {
     private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0) =
         TextStyle(fontFamily = Inter, fontSize = size.sp, fontWeight = FontWeight(w), lineHeight = line.sp, color = Ink.text, letterSpacing = spacing.sp)
-    val hero = s(38, 700, 42, -0.8)
-    val title = s(26, 700, 31, -0.4)
+    private val displays = HashMap<Int, TextStyle>()
+    /** Thin and large, as on the TV's own home screen. */
+    fun display(size: Int) = displays.getOrPut(size) { s(size, 300, (size * 1.1).toInt(), -.045 * size) }
+    val title = s(27, 500, 33, -0.5)
     val row = s(17, 600)
     val label = s(14, 600)
     val body = s(14, 400, 20)
@@ -107,6 +110,7 @@ fun Focusable(
     scale: Float = 1.08f,
     shape: Shape = RoundedCornerShape(10.dp),
     ring: Boolean = true,
+    ringWidth: Dp = 2.dp,
     content: @Composable BoxScope.(Boolean) -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -138,7 +142,7 @@ fun Focusable(
             }
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .clip(shape)
-            .then(if (ring && focused) Modifier.border(1.5.dp, Color.White.copy(alpha = .75f), shape) else Modifier),
+            .then(if (ring && focused) Modifier.border(ringWidth, Color.White, shape) else Modifier),
     ) { content(focused) }
 }
 
@@ -147,7 +151,7 @@ fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, m
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
         val fg = glide(if (focused) Color.Black else if (enabled) Ink.text else Ink.soft)
         Row(
-            Modifier.background(glide(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x24FFFFFF))).padding(horizontal = 18.dp, vertical = 9.dp),
+            Modifier.glass().background(glide(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF))).padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Icon(icon, null, Modifier.size(18.dp), tint = fg)
@@ -157,12 +161,12 @@ fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, m
 }
 
 @Composable
-fun Picture(url: String?, title: String, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Crop, plain: Boolean = true) {
-    var failed by remember(url) { mutableStateOf(url.isNullOrEmpty()) }
+fun Picture(url: Any?, title: String, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Crop, plain: Boolean = true, high: Boolean = false) {
+    var failed by remember(url) { mutableStateOf(url == null || url == "") }
     Box(modifier.background(Ink.raised), contentAlignment = Alignment.Center) {
         if (failed) {
             if (plain) Text(title, Modifier.padding(10.dp), style = Type.label, color = Ink.soft, maxLines = 5, overflow = TextOverflow.Ellipsis)
-        } else AsyncImage(url, null, Modifier.fillMaxSize(), contentScale = scale, onError = { failed = true })
+        } else AsyncImage(url, null, Modifier.fillMaxSize(), contentScale = scale, alignment = if (high) BiasAlignment(0f, -.5f) else Alignment.Center, onError = { failed = true })
     }
 }
 
@@ -174,28 +178,6 @@ fun SoftBackdrop(url: String?, modifier: Modifier = Modifier, alpha: Float = .45
         remember(url) { ImageRequest.Builder(context).data(url).size(24, 24).memoryCacheKey("soft:$url").crossfade(300).build() },
         null, modifier, contentScale = ContentScale.Crop, alpha = alpha, filterQuality = FilterQuality.High,
     )
-}
-
-/** Wide art when the provider has it, otherwise the poster over a soft copy of itself. */
-@Composable
-fun HeroArt(wide: String?, poster: String?, title: String, modifier: Modifier = Modifier, high: Boolean = false) {
-    val context = LocalContext.current
-    Box(modifier) {
-        if (wide != null) AsyncImage(
-            remember(wide) { ImageRequest.Builder(context).data(wide).crossfade(300).build() }, null, Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
-        ) else {
-            SoftBackdrop(poster, Modifier.fillMaxSize())
-            if (!poster.isNullOrEmpty()) Picture(poster, title, Modifier.align(if (high) Alignment.TopEnd else Alignment.CenterEnd).padding(end = 96.dp, top = 40.dp).height(if (high) 250.dp else 290.dp).aspectRatio(2f / 3).clip(RoundedCornerShape(12.dp)), plain = false)
-        }
-        Box(
-            Modifier.fillMaxSize().drawBehind {
-                val from = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width else 0f
-                drawRect(Brush.horizontalGradient(0f to Ink.ground.copy(alpha = .92f), .55f to Ink.ground.copy(alpha = .25f), 1f to Color.Transparent, startX = from, endX = size.width - from))
-                drawRect(Brush.verticalGradient(0f to Ink.ground.copy(alpha = .5f), .3f to Color.Transparent, .6f to Color.Transparent, 1f to Ink.ground))
-            },
-        )
-    }
 }
 
 @Composable
@@ -243,10 +225,10 @@ fun ChannelCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Un
 }
 
 @Composable
-fun Logo(item: Item, modifier: Modifier) = Box(modifier.background(Ink.raised), contentAlignment = Alignment.Center) {
+fun Logo(item: Item, modifier: Modifier, inset: Dp = 7.dp) = Box(modifier.background(Ink.raised), contentAlignment = Alignment.Center) {
     var broken by remember(item.poster) { mutableStateOf(false) }
     if (item.poster == null || broken) Text(item.title.take(2).uppercase(), style = Type.row, color = Ink.soft)
-    else AsyncImage(item.poster, null, Modifier.fillMaxSize().padding(7.dp), contentScale = ContentScale.Fit, onError = { broken = true })
+    else AsyncImage(item.poster, null, Modifier.fillMaxSize().padding(inset), contentScale = ContentScale.Fit, onError = { broken = true })
 }
 
 @Composable
@@ -284,7 +266,7 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
     Column(modifier) {
         if (label.isNotEmpty()) Text(label, Modifier.padding(start = 4.dp, bottom = 5.dp), style = Type.small, color = Ink.soft)
         Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape) { focused ->
-            Box(Modifier.fillMaxWidth().background(if (focused || editing) Color(0xFF34363D) else Ink.raised).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Box(Modifier.fillMaxWidth().background(if (focused || editing) Ink.lit else Ink.raised).padding(horizontal = 16.dp, vertical = 12.dp)) {
                 BasicTextField(
                     value, onChange,
                     Modifier.fillMaxWidth().focusRequester(input).focusProperties { canFocus = editing }.onFocusChanged {

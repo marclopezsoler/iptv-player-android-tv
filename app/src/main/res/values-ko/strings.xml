@@ -123,4 +123,6 @@
     <string name="err_empty">제공업체에서 빈 목록을 보내 이전 목록을 유지했습니다.</string>
     <string name="app_language">앱 언어</string>
     <string name="system_language">TV와 동일</string>
+    <string name="ends_at">%1$s에 종료</string>
+    <string name="live_preview">둘러보는 동안 채널 재생</string>
 </resources>

@@ -122,3 +122,5 @@ err_bad_data|Teikėjas atsiuntė netikėtą atsakymą.
 err_empty|Teikėjas atsiuntė tuščią sąrašą, todėl paliktas ankstesnis.
 app_language|Programos kalba
 system_language|Kaip televizoriaus
+ends_at|Baigiasi %1$s
+live_preview|Leisti kanalus naršant

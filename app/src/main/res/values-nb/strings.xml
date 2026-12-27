@@ -123,4 +123,6 @@
     <string name="err_empty">Leverandøren sendte en tom liste, så den forrige ble beholdt.</string>
     <string name="app_language">Appspråk</string>
     <string name="system_language">Samme som TV-en</string>
+    <string name="ends_at">Slutter kl. %1$s</string>
+    <string name="live_preview">Spill av kanaler mens du blar</string>
 </resources>

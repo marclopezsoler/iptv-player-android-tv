@@ -123,4 +123,6 @@
     <string name="err_empty">Pružatelj usluge poslao je prazan popis pa je zadržan prethodni.</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="system_language">Isti kao na TV-u</string>
+    <string name="ends_at">Završava u %1$s</string>
+    <string name="live_preview">Reproduciraj kanale tijekom pregledavanja</string>
 </resources>

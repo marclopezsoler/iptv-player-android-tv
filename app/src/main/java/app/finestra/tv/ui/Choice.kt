@@ -40,7 +40,7 @@ fun ChoiceScreen(m: ScreenMemory, title: String, note: String?, options: List<Op
             ) {
                 itemsIndexed(options, key = { _, o -> "o/${o.key}" }) { n, o ->
                     Focusable(m, "o/${o.key}", { onPick(o.key) }, scale = 1.04f, initial = n == at) { focused ->
-                        Row(Modifier.fillMaxWidth().background(if (focused) Color(0xFF34363D) else Ink.raised).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxWidth().background(if (focused) Ink.lit else Ink.raised).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(o.label, Modifier.weight(1f), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             if (o.key == selected) Text("✓", style = Type.label)
                         }

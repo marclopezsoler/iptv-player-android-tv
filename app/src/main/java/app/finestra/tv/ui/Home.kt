@@ -1,7 +1,7 @@
 package app.finestra.tv.ui
 
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Info
@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -17,6 +18,7 @@ import app.finestra.tv.R
 import app.finestra.tv.catalog.*
 import app.finestra.tv.source.Kind
 import app.finestra.tv.source.SourceException
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 @Composable
@@ -25,10 +27,11 @@ fun ReportTop(state: LazyListState, report: (Boolean) -> Unit) {
     LaunchedEffect(top) { report(top) }
 }
 
-private class Resumable(val item: Item, val progress: Progress, val image: String?, val wide: String?)
+/** One thing in the dock and what the screen says about it while it is chosen. */
+private class DockItem(val item: Item, val progress: Progress?, val wide: String?, val frame: java.io.File? = null) { val key get() = "${item.kind}${item.key}" }
 
 @Composable
-fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
+fun HomeScreen(m: ScreenMemory) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val p = LocalProfile.current
@@ -37,13 +40,9 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
     val scope = rememberCoroutineScope()
     val refresh by repo.refresh.collectAsState()
 
-    val progress by remember(p.id) { dao.continuing(p.id) }.kept(m, "progress")
+    val progress by remember(p.id) { combine(dao.continuing(p.id), dao.recentChannels(p.id)) { a, b -> (a + b.take(4)).sortedByDescending { it.updatedAt } } }.kept(m, "progress")
     val resumable by loaded(m, "resumable", progress, refresh.version) {
-        progress.orEmpty().mapNotNull { x ->
-            val item = dao.item(p.id, x.kind, x.group) ?: return@mapNotNull null
-            val d = dao.detail(p.id, x.kind, x.group)
-            Resumable(item, x, d?.backdrop ?: item.poster, d?.backdrop)
-        }
+        progress?.mapNotNull { x -> dao.item(p.id, x.kind, x.group)?.let { DockItem(it, x, dao.detail(p.id, x.kind, x.group)?.backdrop, app.homeArt.frameOf(shelfId(p.id, x.kind, x.group))) } }
     }
     val favFilms by remember(p.id) { dao.favourites(p.id, Kind.MOVIE) }.kept(m, "favFilms")
     val favSeries by remember(p.id) { dao.favourites(p.id, Kind.SERIES) }.kept(m, "favSeries")
@@ -53,8 +52,13 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
 
     val resume = resumable ?: return Loader()
     val recent = films ?: return Loader()
-    val lead = resume.firstOrNull()?.item ?: recent.firstOrNull() ?: series?.firstOrNull()
-    if (lead == null) {
+    if (favFilms == null || favSeries == null || favChannels == null || series == null) return Loader()
+    val rows = remember(resume, recent, favFilms, favSeries, favChannels, series) {
+        fun plain(l: List<Item>?) = l.orEmpty().map { DockItem(it, null, null) }
+        listOf(R.string.continue_watching to resume, R.string.favourites to plain(favFilms) + plain(favSeries), R.string.favourite_channels to plain(favChannels), R.string.recent_films to plain(recent), R.string.recent_series to plain(series))
+            .filter { it.second.isNotEmpty() }
+    }
+    if (rows.isEmpty()) {
         val problem = refresh.problems.values.firstOrNull()
         if (problem != null && refresh.busy.isEmpty()) Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
             Text(problemText(problem), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
@@ -64,53 +68,70 @@ fun HomeScreen(m: ScreenMemory, onTop: (Boolean) -> Unit) {
         return
     }
 
-    fun continueWatching(r: Resumable) = scope.launch { nav.push(dao.resume(r.item)) }
+    var chosen by remember { mutableStateOf(m.values["row"] as Int? ?: rows.first().first) }
+    val row = rows.find { it.first == chosen } ?: rows.first()
+    var nowKey by remember { mutableStateOf(m.values["now"] as String?) }
+    val now = row.second.find { it.key == nowKey } ?: row.second[(m.values["dock/${row.first}"] as Int? ?: 0).coerceIn(row.second.indices)]
+    val calm = settled(now)
+    val detail by loaded(m, "detail/${calm.key}") { if (calm.item.kind == Kind.LIVE) null else try { repo.detail(p, calm.item) } catch (_: SourceException) { null } }
+    val preview = rememberPreview(calm.item.takeIf { it.kind == Kind.LIVE })
+    fun open(d: DockItem) = scope.launch {
+        val back = if (d.progress != null) dao.resume(d.item) else null
+        if (d.item.kind == Kind.LIVE) preview.handOver(d.item.key)
+        if (back != null) nav.push(back)
+        else if (d.item.kind == Kind.LIVE) nav.push(Route.Channel(d.item, if (row.first == R.string.favourite_channels) favChannels.orEmpty() else listOf(d.item)))
+        else nav.push(Route.Details(d.item))
+    }
 
-    val state = m.list("home")
-    ReportTop(state, onTop)
-    Pivoted(.34f) {
-        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(bottom = 40.dp)) {
-            item(key = "hero") {
-                val detail by loaded(m, "lead/${lead.kind}/${lead.key}") { try { repo.detail(p, lead) } catch (_: SourceException) { null } }
-                val first = resume.firstOrNull()
-                fun showAll() = scope.launch { state.animateScrollToItem(0) }
-                Box(Modifier.fillMaxWidth().height(404.dp)) {
-                    HeroArt(detail?.backdrop, lead.poster ?: detail?.poster, lead.title, Modifier.fillMaxSize())
-                    Column(Modifier.align(Alignment.BottomStart).padding(start = Side, bottom = 22.dp).widthIn(max = 470.dp)) {
-                        Text(lead.title, style = Type.hero, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Spacer(Modifier.height(8.dp))
-                        val episode = first?.progress?.takeIf { it.kind == Kind.SERIES }?.let { stringResource(R.string.season, it.season) + ", " + stringResource(R.string.episode, it.number).lowercase() }
-                        Text(meta(episode, (detail?.year ?: lead.year)?.toString(), detail?.genre, length(detail?.durationSecs ?: 0), lead.quality), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        (detail?.plot ?: lead.plot)?.let { Spacer(Modifier.height(8.dp)); Text(it, style = Type.body, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-                        Spacer(Modifier.height(16.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Pill(m, "hero/play", stringResource(if (first != null) R.string.resume else R.string.play), {
-                                if (first != null) continueWatching(first) else if (lead.kind == Kind.MOVIE) nav.push(Route.Film(lead, 0)) else nav.push(Route.Details(lead))
-                            }, icon = Icons.Rounded.PlayArrow, initial = true, onFocus = { showAll() })
-                            Pill(m, "hero/more", stringResource(R.string.details), { nav.push(Route.Details(lead)) }, icon = Icons.Rounded.Info, onFocus = { showAll() })
-                        }
+    val enter = remember { FocusRequester() }
+    val chip = remember { FocusRequester() }
+    Box(Modifier.fillMaxSize().focusRestorer(enter).focusGroup()) {
+        Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, preview = preview)
+        Clock(Modifier.align(Alignment.TopEnd))
+        Column(Modifier.align(Alignment.TopCenter).padding(top = 58.dp).height(230.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+            val x = now.progress
+            val left = x?.takeIf { it.durationMs > it.positionMs && it.positionMs > 0 }?.let { it.durationMs - it.positionMs }
+            val clockNow = minuteClock()
+            Text(
+                when {
+                    now.item.kind == Kind.LIVE -> stringResource(R.string.live)
+                    left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
+                    else -> stringResource(row.first)
+                }, style = Type.label,
+            )
+            Spacer(Modifier.height(6.dp))
+            BigTitle(now.item.title, 840.dp, center = true)
+            Spacer(Modifier.height(8.dp))
+            val d = detail.takeIf { calm === now }
+            val about = if (now.item.kind == Kind.LIVE) key(now.key) { rememberGuide(m, now.item, 300).firstOrNull { it.start <= clockNow }?.title } else {
+                val episode = x?.takeIf { it.kind == Kind.SERIES }?.let { stringResource(R.string.season_episode, it.season, it.number) }
+                meta(episode, (d?.year ?: now.item.year)?.toString(), d?.genre, length(d?.durationSecs ?: 0), now.item.quality)
+            }
+            Text(about.orEmpty(), Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(18.dp))
+            Row(Modifier.stay(down = chip).focusGroup(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                val under = now.progress != null && now.item.kind != Kind.LIVE
+                Pill(m, "play", stringResource(if (under) R.string.resume else R.string.play), {
+                    if (under || now.item.kind != Kind.MOVIE) open(now) else nav.push(Route.Film(now.item, 0))
+                }, icon = Icons.Rounded.PlayArrow)
+                if (now.item.kind != Kind.LIVE) Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(now.item)) }, icon = Icons.Rounded.Info)
+            }
+        }
+        Column(Modifier.align(Alignment.BottomCenter).padding(bottom = MenuSpace + 8.dp)) {
+            Chips(m, rows.map { "${it.first}" }, "${row.first}", chip, { stringResource(it.toInt()) }, { chosen = it.toInt(); m.values["row"] = chosen }, Modifier.padding(bottom = 7.dp))
+            key(row.first) {
+                Appear(Unit, dy = 10.dp) {
+                    Dock(m, "${row.first}", row.second, { it.key }, enter = enter, above = chip) { d, k, onFocus ->
+                        val focus = { onFocus(); nowKey = d.key; m.values["now"] = d.key }
+                        val hold = if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) })
+                        DockCard(
+                            m, k, d.frame ?: d.item.poster, if (d === calm) detail?.backdrop ?: d.wide else d.wide, d.item.title, { open(d) }, focus,
+                            d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, tall = d.item.kind != Kind.LIVE && d.wide == null && d.frame == null, onLongClick = hold, initial = d === row.second.first(),
+                            content = if (d.item.kind == Kind.LIVE && d.frame == null) ({ Logo(d.item, Modifier.fillMaxSize(), 14.dp) }) else null,
+                        )
                     }
                 }
             }
-            if (resume.isNotEmpty()) item(key = "continue") {
-                CardRow(m, "continue", stringResource(R.string.continue_watching), resume, { "${it.item.kind}${it.item.key}" }) { r, k ->
-                    val label = if (r.progress.kind == Kind.SERIES) stringResource(R.string.season_episode, r.progress.season, r.progress.number) else null
-                    WideCard(m, k, r.image, r.item.title, label, r.progress.fraction, { continueWatching(r) }, onLongClick = { nav.push(Route.Details(r.item)) })
-                }
-            }
-            posters(m, "favFilms", { stringResource(R.string.favourites) }, favFilms.orEmpty() + favSeries.orEmpty(), nav)
-            if (!favChannels.isNullOrEmpty()) item(key = "favChannels") {
-                val list = favChannels.orEmpty()
-                CardRow(m, "favChannels", stringResource(R.string.favourite_channels), list, { it.key }) { i, k -> ChannelCard(m, k, i) { nav.push(Route.Channel(i, list)) } }
-            }
-            posters(m, "films", { stringResource(R.string.recent_films) }, recent, nav)
-            posters(m, "series", { stringResource(R.string.recent_series) }, series.orEmpty(), nav)
         }
-    }
-}
-
-private fun androidx.compose.foundation.lazy.LazyListScope.posters(m: ScreenMemory, id: String, title: @Composable () -> String, items: List<Item>, nav: Navigator) {
-    if (items.isNotEmpty()) item(key = id) {
-        CardRow(m, id, title(), items, { "${it.kind}${it.key}" }) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) }
     }
 }

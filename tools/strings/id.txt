@@ -122,3 +122,5 @@ err_bad_data|Penyedia mengirim respons yang tidak terduga.
 err_empty|Penyedia mengirim daftar kosong, jadi daftar sebelumnya dipertahankan.
 app_language|Bahasa aplikasi
 system_language|Sama dengan TV
+ends_at|Selesai pukul %1$s
+live_preview|Putar saluran saat menjelajah

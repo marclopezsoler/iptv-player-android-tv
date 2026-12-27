@@ -122,3 +122,5 @@ err_bad_data|Palveluntarjoaja lähetti odottamattoman vastauksen.
 err_empty|Palveluntarjoaja lähetti tyhjän listan, joten edellinen säilytettiin.
 app_language|Sovelluksen kieli
 system_language|Sama kuin televisiossa
+ends_at|Päättyy klo %1$s
+live_preview|Toista kanavia selatessa

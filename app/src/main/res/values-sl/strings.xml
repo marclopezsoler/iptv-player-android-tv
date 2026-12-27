@@ -123,4 +123,6 @@
     <string name="err_empty">Ponudnik je poslal prazen seznam, zato je ohranjen prejšnji.</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="system_language">Enak kot na TV-ju</string>
+    <string name="ends_at">Konča se ob %1$s</string>
+    <string name="live_preview">Predvajaj kanale med brskanjem</string>
 </resources>

@@ -75,6 +75,10 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     private var started = false
     private var startAt = 0L
     private var rateKnown = false
+    private var rate = 0f
+    /** Behind a menu: the TV must not change its refresh rate, which can turn the screen black for a moment. */
+    var preview = false
+        set(on) { field = on; if (!on && rate > 0) match(rate) }
 
     val player: ExoPlayer = ExoPlayer.Builder(
         activity,
@@ -120,8 +124,15 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         main.postDelayed(::load, 150)
     }
 
+    /** Lets go of the stream but stays ready for the next. */
+    fun quiet() {
+        main.removeCallbacksAndMessages(null)
+        player.stop(); player.clearMediaItems()
+        problem = null; opening = true
+    }
+
     private fun load() {
-        rateKnown = false; times.clear()
+        rateKnown = false; rate = 0f; times.clear()
         val url = urls.getOrNull(attempt)?.first ?: return
         player.setMediaItem(MediaItem.fromUri(url), if (live) C.TIME_UNSET else startAt)
         player.prepare()
@@ -200,7 +211,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
             measuredRate(times.toList())
         }
         rateKnown = true
-        if (fps in 10f..121f) main.post { match(fps) }
+        if (fps in 10f..121f) main.post { rate = fps; if (!preview) match(fps) }
     }
 
     @Suppress("DEPRECATION")

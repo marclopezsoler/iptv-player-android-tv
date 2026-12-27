@@ -122,3 +122,5 @@ err_bad_data|Teenusepakkuja saatis ootamatu vastuse.
 err_empty|Teenusepakkuja saatis tühja loendi, seega jäeti alles eelmine.
 app_language|Rakenduse keel
 system_language|Sama mis teleril
+ends_at|Lõpeb kell %1$s
+live_preview|Esita kanaleid sirvimise ajal

@@ -40,8 +40,10 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
     if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
     val state = m.list("rows")
     ReportTop(state, onTop)
+    var focused by remember { mutableStateOf(m.values["focused"] as Item?) }
+    Stage(null, settled(focused)?.poster)
     Pivoted(.3f) {
-        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 74.dp, bottom = 50.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 22.dp, bottom = 90.dp)) {
             items(list, key = { it.remoteId }) { c ->
                 val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                 val items = row
@@ -51,7 +53,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
                     Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }) {
                         Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) { Text(stringResource(R.string.see_all), Modifier.padding(8.dp), style = Type.label) }
                     }
-                })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) }
+                })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { focused = i; m.values["focused"] = i }) }
             }
             item(key = "edit") {
                 Box(Modifier.padding(start = Side, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Icons.Rounded.Tune) }
@@ -127,7 +129,7 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
                         if (by != 0 && it.type == KeyEventType.KeyDown) move(by)
                         by != 0
                     }, initial = n == 0, scale = 1.02f) { focused ->
-                        Row(Modifier.fillMaxWidth().background(if (focused) Color(0xFF34363D) else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween) {
+                        Row(Modifier.fillMaxWidth().background(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween) {
                             Text(c.label(), style = Type.label, color = if (c.hidden) Ink.soft else Ink.text)
                             if (c.hidden) Text(stringResource(R.string.hidden), style = Type.small, color = Ink.soft)
                         }

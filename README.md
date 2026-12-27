@@ -4,9 +4,9 @@ A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no 
 
 ![Home](docs/images/home.png)
 
-| Films | Guide |
+| Films | Film page |
 |---|---|
-| ![Films](docs/images/films.png) | ![Guide](docs/images/guide.png) |
+| ![Films](docs/images/films.png) | ![Film page](docs/images/film.png) |
 
 *Screenshots use the made-up provider in `tools/`.*
 
@@ -28,13 +28,14 @@ The lists are fetched only if you choose this, straight from those sites, and no
 
 - Free public TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
-- Home with "Continue watching", favourites and recent additions
+- Full-screen artwork with liquid glass menus: "Continue watching", favourites and recent additions in one row (Android 13 or later; plain dark panels before that)
 - Films and series with tidied titles, artwork, sorting and instant search
+- Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
 - Built-in player: resume, next episode, audio and subtitle choice
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
-- Shows what you were watching on the TV's home screen, ready to resume
+- Shows what you were watching on the TV's home screen, with a picture, ready to resume
 - Hide and reorder categories; adult ones start hidden (this is not a PIN lock)
 - 49 languages, chosen in the app or taken from the TV, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
 
@@ -55,7 +56,7 @@ Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Go
 - Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
 - If you type a server without `http://` or `https://`, the encrypted connection is tried first. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. The app marks those profiles.
 
-To show what you were watching on the TV's home screen, the app writes titles and progress to Android TV's shared Watch Next list, which the home screen app can read. On most TVs that app is Google's. No adult content, hidden categories, addresses or logins are written, and you can turn it off in Settings.
+To show what you were watching on the TV's home screen, the app writes titles, progress and a picture to Android TV's shared Watch Next list, which the home screen app can read. The picture is the film's or series' artwork, or a still of the video you were watching; stills are taken on the TV and are not sent anywhere by Stream. On most TVs the home screen app is Google's. No adult content, hidden categories, addresses or logins are written, and you can turn it off in Settings.
 
 ## Build
 

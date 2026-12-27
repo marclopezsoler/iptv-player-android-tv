@@ -122,3 +122,5 @@ err_bad_data|プロバイダから予期しないデータが返されました�
 err_empty|プロバイダから空のリストが返されたため、以前のリストを保持しました。
 app_language|アプリの言語
 system_language|テレビと同じ
+ends_at|%1$s に終了
+live_preview|選択中のチャンネルを再生

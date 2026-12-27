@@ -123,4 +123,6 @@
     <string name="err_empty">Hornitzaileak zerrenda huts bat bidali du, eta aurrekoa gorde da.</string>
     <string name="app_language">Aplikazioaren hizkuntza</string>
     <string name="system_language">Telebistaren berdina</string>
+    <string name="ends_at">Amaiera: %1$s</string>
+    <string name="live_preview">Erreproduzitu kanalak arakatu bitartean</string>
 </resources>

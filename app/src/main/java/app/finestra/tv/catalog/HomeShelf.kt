@@ -14,9 +14,13 @@ import app.finestra.tv.source.Kind
 data class ShelfEntry(
     val profileId: Long, val kind: Kind, val key: String, val title: String,
     val season: Int, val number: Int, val positionMs: Long, val durationMs: Long, val at: Long,
+    /** Web addresses, for this app's own use only. */
+    val wide: String? = null, val poster: String? = null,
 ) {
-    val id get() = "$profileId/$kind/$key"
+    val id get() = shelfId(profileId, kind, key)
 }
+
+fun shelfId(profileId: Long, kind: Kind, key: String) = "$profileId/$kind/$key"
 
 /** What a card on the TV's home screen asks this app to play. It holds no address and no login. */
 data class ShelfLink(val profileId: Long, val kind: Kind, val key: String) {
@@ -34,45 +38,51 @@ data class ShelfLink(val profileId: Long, val kind: Kind, val key: String) {
 }
 
 /** Keeps Android TV's shared Watch Next list equal to what this app wants on it. The system only shows an app its own rows. */
-class HomeShelf(private val context: Context) {
-    private class Row(val uri: android.net.Uri, val title: String?, val at: Long, val visible: Boolean)
+class HomeShelf(private val context: Context, private val art: HomeArt) {
+    private class Row(val uri: android.net.Uri, val title: String?, val at: Long, val visible: Boolean, val picture: String?)
 
-    fun show(entries: List<ShelfEntry>, live: String) = try {
+    suspend fun show(entries: List<ShelfEntry>, live: String) = try {
         val resolver = context.contentResolver
         val rows = HashMap<String, Row>()
         val gone = mutableListOf<android.net.Uri>()
         resolver.query(
             WatchNextPrograms.CONTENT_URI,
-            arrayOf(WatchNextPrograms._ID, WatchNextPrograms.COLUMN_INTERNAL_PROVIDER_ID, WatchNextPrograms.COLUMN_TITLE, WatchNextPrograms.COLUMN_LAST_ENGAGEMENT_TIME_UTC_MILLIS, WatchNextPrograms.COLUMN_BROWSABLE),
+            arrayOf(WatchNextPrograms._ID, WatchNextPrograms.COLUMN_INTERNAL_PROVIDER_ID, WatchNextPrograms.COLUMN_TITLE, WatchNextPrograms.COLUMN_LAST_ENGAGEMENT_TIME_UTC_MILLIS, WatchNextPrograms.COLUMN_BROWSABLE, WatchNextPrograms.COLUMN_POSTER_ART_URI),
             null, null, null,
         )?.use { c ->
             while (c.moveToNext()) {
-                val row = Row(ContentUris.withAppendedId(WatchNextPrograms.CONTENT_URI, c.getLong(0)), c.getString(2), c.getLong(3), c.getInt(4) != 0)
+                val row = Row(ContentUris.withAppendedId(WatchNextPrograms.CONTENT_URI, c.getLong(0)), c.getString(2), c.getLong(3), c.getInt(4) != 0, c.getString(5))
                 rows.put(c.getString(1).orEmpty(), row)?.let { gone += it.uri }
             }
         }
+        val used = HashSet<String>()
         for (e in entries) {
+            val picture = (art.address(e) ?: banner).also { uri -> uri.lastPathSegment?.let(used::add) }.toString()
             val row = rows.remove(e.id)
             when {
-                row == null -> resolver.insert(WatchNextPrograms.CONTENT_URI, values(e, live))
-                row.at == e.at && row.title == e.title -> Unit
-                row.visible -> resolver.update(row.uri, values(e, live), null, null)
+                row == null -> resolver.insert(WatchNextPrograms.CONTENT_URI, values(e, live, picture))
+                row.at == e.at && row.title == e.title && (row.picture == picture || !row.visible) -> Unit
+                row.visible -> resolver.update(row.uri, values(e, live, picture), null, null)
                 // Taken off by the viewer: it only comes back once it has been watched again.
-                e.at > row.at -> { resolver.delete(row.uri, null, null); resolver.insert(WatchNextPrograms.CONTENT_URI, values(e, live)) }
+                e.at > row.at -> { resolver.delete(row.uri, null, null); resolver.insert(WatchNextPrograms.CONTENT_URI, values(e, live, picture)) }
             }
         }
         for (uri in gone + rows.values.map { it.uri }) resolver.delete(uri, null, null)
+        art.tidy(used, entries.mapTo(HashSet()) { it.id })
     } catch (_: RuntimeException) {
         // Not every device has this list.
+    } catch (_: java.io.IOException) {
+        // No room for pictures.
     }
 
-    private fun values(e: ShelfEntry, live: String) = ContentValues().apply {
+    private val banner = android.net.Uri.parse("android.resource://${context.packageName}/drawable/banner")
+
+    private fun values(e: ShelfEntry, live: String, picture: String) = ContentValues().apply {
         put(WatchNextPrograms.COLUMN_INTERNAL_PROVIDER_ID, e.id)
         put(WatchNextPrograms.COLUMN_TITLE, e.title)
         put(WatchNextPrograms.COLUMN_LAST_ENGAGEMENT_TIME_UTC_MILLIS, e.at)
         put(WatchNextPrograms.COLUMN_INTENT_URI, ShelfLink(e.profileId, e.kind, e.key).intent(context).toUri(Intent.URI_INTENT_SCHEME))
-        // The app's own banner: a real poster would hand the provider's address to other apps.
-        put(WatchNextPrograms.COLUMN_POSTER_ART_URI, "android.resource://${context.packageName}/drawable/banner")
+        put(WatchNextPrograms.COLUMN_POSTER_ART_URI, picture)
         put(WatchNextPrograms.COLUMN_POSTER_ART_ASPECT_RATIO, WatchNextPrograms.ASPECT_RATIO_16_9)
         put(WatchNextPrograms.COLUMN_TYPE, when (e.kind) { Kind.MOVIE -> WatchNextPrograms.TYPE_MOVIE; Kind.SERIES -> WatchNextPrograms.TYPE_TV_EPISODE; Kind.LIVE -> WatchNextPrograms.TYPE_CHANNEL })
         val next = e.kind == Kind.SERIES && e.positionMs == 0L

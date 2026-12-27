@@ -122,3 +122,5 @@ err_bad_data|Poskytovateľ poslal neočakávanú odpoveď.
 err_empty|Poskytovateľ poslal prázdny zoznam, preto zostal zachovaný predchádzajúci.
 app_language|Jazyk aplikácie
 system_language|Rovnaký ako v televízore
+ends_at|Končí o %1$s
+live_preview|Prehrávať kanály pri prehliadaní

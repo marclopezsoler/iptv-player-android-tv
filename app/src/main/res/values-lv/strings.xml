@@ -123,4 +123,6 @@
     <string name="err_empty">Pakalpojuma sniedzējs nosūtīja tukšu sarakstu, tāpēc tika paturēts iepriekšējais.</string>
     <string name="app_language">Lietotnes valoda</string>
     <string name="system_language">Tāda pati kā televizorā</string>
+    <string name="ends_at">Beidzas plkst. %1$s</string>
+    <string name="live_preview">Atskaņot kanālus pārlūkošanas laikā</string>
 </resources>

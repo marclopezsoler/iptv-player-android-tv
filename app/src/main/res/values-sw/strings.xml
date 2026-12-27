@@ -123,4 +123,6 @@
     <string name="err_empty">Mtoa huduma ametuma orodha tupu, kwa hivyo iliyotangulia imehifadhiwa.</string>
     <string name="app_language">Lugha ya programu</string>
     <string name="system_language">Sawa na TV</string>
+    <string name="ends_at">Inaisha saa %1$s</string>
+    <string name="live_preview">Cheza vituo unapovinjari</string>
 </resources>

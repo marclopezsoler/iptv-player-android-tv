@@ -123,4 +123,6 @@
     <string name="err_empty">Walang laman ang listahang ipinadala ng provider, kaya pinanatili ang dati.</string>
     <string name="app_language">Wika ng app</string>
     <string name="system_language">Katulad ng sa TV</string>
+    <string name="ends_at">Matatapos nang %1$s</string>
+    <string name="live_preview">I-play ang mga channel habang nagba-browse</string>
 </resources>

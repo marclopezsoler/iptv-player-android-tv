@@ -122,3 +122,5 @@ err_bad_data|Mtoa huduma ametuma jibu lisilotarajiwa.
 err_empty|Mtoa huduma ametuma orodha tupu, kwa hivyo iliyotangulia imehifadhiwa.
 app_language|Lugha ya programu
 system_language|Sawa na TV
+ends_at|Inaisha saa %1$s
+live_preview|Cheza vituo unapovinjari

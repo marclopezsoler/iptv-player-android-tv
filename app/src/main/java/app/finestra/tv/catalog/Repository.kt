@@ -379,10 +379,14 @@ class Repository(
             val item = dao.item(x.profileId, x.kind, x.group) ?: return null
             val allowed = shown.getOrPut(x.kind) { dao.categoriesOnce(x.profileId, x.kind).filter { !it.adult && !it.hidden }.mapTo(HashSet()) { it.remoteId } }
             if (item.adult || item.categoryId !in allowed) return null
-            return ShelfEntry(x.profileId, x.kind, x.group, item.title, x.season, x.number, x.positionMs, x.durationMs, x.updatedAt)
+            val detail = dao.detail(x.profileId, x.kind, x.group)
+            return ShelfEntry(x.profileId, x.kind, x.group, item.title, x.season, x.number, x.positionMs, x.durationMs, x.updatedAt, detail?.backdrop, item.poster ?: detail?.poster)
         }
         return watching.mapNotNull { entry(it) }.take(6) + channels.mapNotNull { entry(it) }.take(3)
     }
+
+    /** Whether a picture of it may be kept for that screen. */
+    suspend fun mayShow(item: Item) = !item.adult && dao.categoriesOnce(item.profileId, item.kind).any { it.remoteId == item.categoryId && !it.adult && !it.hidden }
 
     // ---- Playback
 

@@ -123,4 +123,6 @@
     <string name="err_empty">Teenusepakkuja saatis tühja loendi, seega jäeti alles eelmine.</string>
     <string name="app_language">Rakenduse keel</string>
     <string name="system_language">Sama mis teleril</string>
+    <string name="ends_at">Lõpeb kell %1$s</string>
+    <string name="live_preview">Esita kanaleid sirvimise ajal</string>
 </resources>

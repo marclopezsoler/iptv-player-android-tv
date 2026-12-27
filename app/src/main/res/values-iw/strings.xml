@@ -123,4 +123,6 @@
     <string name="err_empty">הספק שלח רשימה ריקה, ולכן הרשימה הקודמת נשמרה.</string>
     <string name="app_language">שפת האפליקציה</string>
     <string name="system_language">כמו בטלוויזיה</string>
+    <string name="ends_at">מסתיים ב-%1$s</string>
+    <string name="live_preview">הפעלת ערוצים בזמן דפדוף</string>
 </resources>

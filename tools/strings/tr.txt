@@ -122,3 +122,5 @@ err_bad_data|Sağlayıcı beklenmeyen bir yanıt gönderdi.
 err_empty|Sağlayıcı boş bir liste gönderdi, bu yüzden önceki liste korundu.
 app_language|Uygulama dili
 system_language|TV ile aynı
+ends_at|Bitiş: %1$s
+live_preview|Gezinirken kanalları oynat

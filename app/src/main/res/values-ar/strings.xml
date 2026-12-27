@@ -123,4 +123,6 @@
     <string name="err_empty">أرسل مزوّد الخدمة قائمة فارغة، لذا تم الاحتفاظ بالقائمة السابقة.</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="system_language">نفس لغة التلفزيون</string>
+    <string name="ends_at">ينتهي في %1$s</string>
+    <string name="live_preview">تشغيل القنوات أثناء التصفح</string>
 </resources>

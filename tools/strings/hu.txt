@@ -122,3 +122,5 @@ err_bad_data|A szolgáltató váratlan választ küldött.
 err_empty|A szolgáltató üres listát küldött, ezért az előző maradt meg.
 app_language|Az alkalmazás nyelve
 system_language|A tévé nyelve
+ends_at|Vége: %1$s
+live_preview|Csatornák lejátszása böngészés közben

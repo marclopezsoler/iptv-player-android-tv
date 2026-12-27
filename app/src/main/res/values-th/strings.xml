@@ -123,4 +123,6 @@
     <string name="err_empty">ผู้ให้บริการส่งรายการว่างเปล่ามา ระบบจึงเก็บรายการเดิมไว้</string>
     <string name="app_language">ภาษาของแอป</string>
     <string name="system_language">เหมือนกับทีวี</string>
+    <string name="ends_at">จบเวลา %1$s</string>
+    <string name="live_preview">เล่นช่องขณะเลือกดู</string>
 </resources>

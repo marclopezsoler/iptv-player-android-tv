@@ -59,7 +59,7 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
 private fun Choose(onPick: (Login) -> Unit) {
     val m = remember { ScreenMemory() }
     Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.welcome), style = Type.hero)
+        Text(stringResource(R.string.welcome), style = Type.display(46))
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.choose_login), style = Type.row, color = Ink.soft)
         Spacer(Modifier.height(38.dp))
@@ -77,7 +77,7 @@ private fun Choose(onPick: (Login) -> Unit) {
 @Composable
 private fun Way(m: ScreenMemory, key: String, icon: ImageVector, title: Int, text: Int, initial: Boolean = false, onClick: () -> Unit) =
     Focusable(m, key, onClick, initial = initial, scale = 1.06f) { focused ->
-        Column(Modifier.size(202.dp, 156.dp).background(if (focused) Color(0xFF34363D) else Ink.raised).padding(18.dp), Arrangement.SpaceBetween) {
+        Column(Modifier.size(202.dp, 156.dp).background(if (focused) Ink.lit else Ink.raised).padding(18.dp), Arrangement.SpaceBetween) {
             Icon(icon, null, Modifier.size(28.dp), tint = Ink.text)
             Column { Text(stringResource(title), style = Type.row); Text(stringResource(text), style = Type.small, color = Ink.soft) }
         }

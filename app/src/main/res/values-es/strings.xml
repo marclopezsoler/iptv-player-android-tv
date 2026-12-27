@@ -123,4 +123,6 @@
     <string name="err_empty">El proveedor ha enviado una lista vacía y se ha conservado la anterior.</string>
     <string name="app_language">Idioma de la aplicación</string>
     <string name="system_language">El mismo que el televisor</string>
+    <string name="ends_at">Termina a las %1$s</string>
+    <string name="live_preview">Reproducir canales al explorar</string>
 </resources>

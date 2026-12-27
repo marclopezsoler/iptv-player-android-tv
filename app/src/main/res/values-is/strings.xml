@@ -123,4 +123,6 @@
     <string name="err_empty">Þjónustuveitan sendi tóman lista og því var fyrri listanum haldið.</string>
     <string name="app_language">Tungumál forrits</string>
     <string name="system_language">Sama og í sjónvarpinu</string>
+    <string name="ends_at">Lýkur kl. %1$s</string>
+    <string name="live_preview">Spila rásir meðan flett er</string>
 </resources>

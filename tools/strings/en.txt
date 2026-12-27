@@ -122,3 +122,5 @@ err_bad_data|The provider sent something unexpected.
 err_empty|The provider sent an empty list, so the previous one was kept.
 app_language|App language
 system_language|Same as the TV
+ends_at|Ends at %1$s
+live_preview|Play channels while browsing

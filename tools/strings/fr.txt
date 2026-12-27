@@ -122,3 +122,5 @@ err_bad_data|Le fournisseur a envoyé une réponse inattendue.
 err_empty|Le fournisseur a envoyé une liste vide ; la précédente a été conservée.
 app_language|Langue de l'application
 system_language|Identique au téléviseur
+ends_at|Se termine à %1$s
+live_preview|Lire les chaînes en parcourant

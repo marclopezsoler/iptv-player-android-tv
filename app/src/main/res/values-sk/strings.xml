@@ -123,4 +123,6 @@
     <string name="err_empty">Poskytovateľ poslal prázdny zoznam, preto zostal zachovaný predchádzajúci.</string>
     <string name="app_language">Jazyk aplikácie</string>
     <string name="system_language">Rovnaký ako v televízore</string>
+    <string name="ends_at">Končí o %1$s</string>
+    <string name="live_preview">Prehrávať kanály pri prehliadaní</string>
 </resources>

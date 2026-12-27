@@ -36,6 +36,7 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
     private val db by lazy { Db.open(this, secrets) }
     val repo by lazy { Repository(db.dao(), http, secrets, filesDir) }
     val prefs by lazy { Prefs(this) }
+    val homeArt by lazy { HomeArt(this) }
 
     private var refreshing: Job? = null
     fun refresh(profile: Long, force: Boolean = false) {
@@ -49,7 +50,7 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     override fun onCreate() {
         super.onCreate()
-        val shelf = HomeShelf(this)
+        val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first
             combine(repo.dao.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
@@ -91,6 +92,8 @@ class Prefs(context: Context) {
     var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
     private var _shelf by mutableStateOf(store.getBoolean("homeShelf", true))
     var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
+    private var _preview by mutableStateOf(store.getBoolean("livePreview", true))
+    var livePreview: Boolean get() = _preview; set(v) { _preview = v; store.edit().putBoolean("livePreview", v).apply() }
     private var _language by mutableStateOf(store.getString("language", "")!!)
     /** Language of the interface, or empty for the TV's own. */
     var language: String get() = _language; set(v) { _language = v; store.edit().putString("language", v).commit() }

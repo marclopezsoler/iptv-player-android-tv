@@ -123,4 +123,6 @@
     <string name="err_empty">Провайдер надіслав порожній список, тому збережено попередній.</string>
     <string name="app_language">Мова застосунку</string>
     <string name="system_language">Як на телевізорі</string>
+    <string name="ends_at">Закінчиться о %1$s</string>
+    <string name="live_preview">Відтворювати канали під час перегляду списку</string>
 </resources>

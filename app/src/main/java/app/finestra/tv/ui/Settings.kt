@@ -90,6 +90,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
                 }
                 item(key = "size") { Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
                 item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
+                item(key = "preview") { Setting(m, "preview", stringResource(R.string.live_preview), null, stringResource(onOff(prefs.livePreview))) { prefs.livePreview = !prefs.livePreview } }
                 item(key = "decode") { Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), stringResource(onOff(prefs.alwaysDecode))) { prefs.alwaysDecode = !prefs.alwaysDecode } }
                 item(key = "shelf") { Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), stringResource(onOff(prefs.homeShelf))) { prefs.homeShelf = !prefs.homeShelf } }
                 item(key = "clear") {
@@ -108,7 +109,7 @@ private fun LazyListScope.header(key: String, title: Int) = item(key = key) { Te
 @Composable
 private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String, initial: Boolean = false, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1.02f, initial = initial) { focused ->
-        Row(Modifier.fillMaxWidth().background(if (focused) Color(0xFF34363D) else Ink.raised).padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().background(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(title, style = Type.label)
                 if (note != null) Text(note, style = Type.small, color = Ink.soft)

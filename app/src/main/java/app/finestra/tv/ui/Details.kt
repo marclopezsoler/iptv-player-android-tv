@@ -1,5 +1,11 @@
 package app.finestra.tv.ui
 
+import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -49,59 +55,73 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
         when { at < 0 -> list.firstOrNull(); last!!.watched -> list.getOrNull(at + 1) ?: list.first(); else -> list[at] }
     }
 
+    val series = item.kind == Kind.SERIES
+    val now = minuteClock()
+    val chip = remember { FocusRequester() }
+    val buttons = remember { FocusRequester() }
+    val several = remember(list) { list.distinctBy { it.season }.size > 1 }
+    val category by loaded(m, "category") { repo.dao.categoriesOnce(p.id, item.kind).find { it.remoteId == item.categoryId }?.takeIf { !series } }
+    val similar by loaded(m, "similar") { if (series) emptyList() else repo.dao.row(p.id, item.kind, item.categoryId, 21).filter { it.key != item.key }.take(20) }
     Box(Modifier.fillMaxSize()) {
-        val series = item.kind == Kind.SERIES
-        HeroArt(detail?.backdrop, item.poster ?: detail?.poster, item.title, Modifier.fillMaxSize(), high = series)
-        Column(Modifier.fillMaxSize().then(if (series) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(top = if (series) 84.dp else 0.dp), if (series) Arrangement.Top else Arrangement.Center) {
-            Column(Modifier.padding(start = Side).widthIn(max = 500.dp)) {
-                Text(item.title, style = Type.hero, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Spacer(Modifier.height(10.dp))
-                Text(meta((detail?.year ?: item.year)?.toString(), detail?.genre, length(detail?.durationSecs ?: 0), item.quality, stars(detail?.rating ?: item.rating)), style = Type.label, color = Ink.soft)
-                (detail?.plot ?: item.plot)?.let { Spacer(Modifier.height(12.dp)); Text(it, style = Type.body, maxLines = if (series) 3 else 6, overflow = TextOverflow.Ellipsis) }
+        Stage(detail?.backdrop, item.poster ?: detail?.poster, left = true)
+        Clock(Modifier.align(Alignment.TopEnd))
+        val docked = if (series) list.isNotEmpty() || (fresh == null && problem == null) else !similar.isNullOrEmpty()
+        Column(Modifier.padding(start = Side + 8.dp, top = 26.dp).height(if (series) 300.dp else if (docked) 322.dp else 480.dp).widthIn(max = 640.dp), Arrangement.Center) {
+            Text(meta((detail?.year ?: item.year)?.toString(), detail?.genre, length(detail?.durationSecs ?: 0), item.quality, stars(detail?.rating ?: item.rating)), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(4.dp))
+            BigTitle(item.title, 640.dp)
+            (detail?.plot ?: item.plot)?.let { Spacer(Modifier.height(8.dp)); Text(it, Modifier.widthIn(max = 520.dp), style = Type.body, maxLines = if (series) 2 else 3, overflow = TextOverflow.Ellipsis) }
+            if (!series) {
+                detail?.director?.let { Credit(stringResource(R.string.director), it) }
+                detail?.cast?.let { Credit(stringResource(R.string.cast), it) }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.focusRequester(buttons).stay(down = chip.takeIf { several }).focusRestorer().focusGroup(), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (!series) {
-                    detail?.director?.let { Credit(stringResource(R.string.director), it) }
-                    detail?.cast?.let { Credit(stringResource(R.string.cast), it) }
-                }
-                Spacer(Modifier.height(20.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (!series) {
-                        val at = byKey[item.key]?.takeIf { !it.watched }?.positionMs ?: 0
-                        Pill(m, "play", stringResource(if (at > 0) R.string.resume else R.string.play), { nav.push(Route.Film(item, at)) }, icon = Icons.Rounded.PlayArrow, initial = true)
-                        if (at > 0) Pill(m, "again", stringResource(R.string.start_over), { nav.push(Route.Film(item, 0)) }, icon = Icons.Rounded.Replay)
-                    } else {
-                        val e = upNext
-                        val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
-                        Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Icons.Rounded.PlayArrow, initial = true, enabled = e != null)
-                    }
-                    Pill(m, "fav", stringResource(if (favourite == true) R.string.remove_favourite else R.string.add_favourite), { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }, icon = if (favourite == true) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder)
-                }
-                problem?.let {
-                    if (series && list.isEmpty()) {
-                        Spacer(Modifier.height(18.dp)); Text(problemText(it), style = Type.body, color = Ink.soft); Spacer(Modifier.height(10.dp))
-                        Pill(m, "retry", stringResource(R.string.retry), { attempt++ })
-                    }
+                    val x = byKey[item.key]?.takeIf { !it.watched }
+                    val at = x?.positionMs ?: 0
+                    val left = if (at > 0) x!!.durationMs - at else (detail?.durationSecs ?: 0) * 1000L
+                    Pill(m, "play", stringResource(if (at > 0) R.string.resume else R.string.play), { nav.push(Route.Film(item, at)) }, icon = Icons.Rounded.PlayArrow, initial = true)
+                    if (at > 0) RoundButton(m, "again", Icons.Rounded.Replay, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }
+                    if (left > 60_000) Text(stringResource(R.string.ends_at, clock(now + left)), Modifier.padding(start = 6.dp), style = Type.label)
+                } else {
+                    val e = upNext
+                    val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
+                    Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Icons.Rounded.PlayArrow, initial = true, enabled = e != null)
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }
                 }
             }
-            if (series && list.isEmpty() && fresh == null && problem == null) Placeholders(214.dp, 120.dp, 4, Modifier.padding(start = Side, top = 40.dp))
-            if (list.isNotEmpty()) Appear(Unit, dy = 24.dp) { Column {
-                val seasons = remember(list) { list.map { it.season }.distinct() }
-                var season by remember(seasons) { mutableIntStateOf(m.values["season"] as Int? ?: upNext?.season ?: seasons.first()) }
-                Spacer(Modifier.height(22.dp))
-                if (seasons.size > 1) Pivoted(.1f) {
-                    LazyRow(state = m.list("seasons"), contentPadding = PaddingValues(horizontal = Side, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        items(seasons) { s -> Pill(m, "season/$s", stringResource(R.string.season, s), { season = s; m.values["season"] = s }, selected = s == season) }
-                    }
+            problem?.let {
+                if (series && list.isEmpty()) {
+                    Spacer(Modifier.height(16.dp)); Text(problemText(it), style = Type.body, color = Ink.soft); Spacer(Modifier.height(10.dp))
+                    Pill(m, "retry", stringResource(R.string.retry), { attempt++ })
                 }
-                val shown = remember(list, season) { list.filter { it.season == season } }
-                val row = m.list("episodes/$season")
-                LaunchedEffect(season) { if (m.values.put("placed/$season", true) == null) shown.indexOfFirst { it.key == upNext?.key }.takeIf { it > 0 }?.let { row.scrollToItem(it) } }
-                Pivoted(.05f) {
-                    LazyRow(state = row, contentPadding = PaddingValues(start = Side, end = Side, top = 12.dp, bottom = 36.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        items(shown, key = { it.key }) { e ->
-                            val x = byKey[e.key]
-                            val name = stringResource(R.string.episode, e.number)
-                            WideCard(m, "ep/${e.key}", e.image ?: detail?.backdrop ?: item.poster, TitleCleaner.episode(e.title).let { if (it.isEmpty()) name else "${e.number}. $it" }, meta(length(e.durationSecs), if (x?.watched == true) "✓" else null), if (x?.watched == true) 1f else x?.fraction, { nav.push(Route.Show(item, e, x?.takeIf { !it.watched }?.positionMs ?: 0)) })
-                        }
+            }
+        }
+        if (series && list.isEmpty() && docked) Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().height(134.dp).glass(), Alignment.CenterStart) { Placeholders(150.dp, 84.dp, 5, Modifier.padding(start = 15.dp)) }
+        val more = similar
+        if (!series && !more.isNullOrEmpty()) Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp)) {
+            var over by remember { mutableStateOf<Item?>(null) }
+            Row(Modifier.padding(start = Side + 17.dp, end = Side, bottom = 9.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(category?.label().orEmpty(), style = Type.label, color = Ink.soft)
+                over?.let { Text(it.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            }
+            Dock(m, "similar", more, { it.key }, Modifier.onFocusChanged { if (!it.hasFocus) over = null }, above = buttons) { i, k, onFocus ->
+                DockCard(m, k, i.poster, null, i.title, { nav.push(Route.Details(i)) }, { onFocus(); over = i }, tall = true)
+            }
+        }
+        if (list.isNotEmpty()) Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp)) {
+            val seasons = remember(list) { list.map { it.season }.distinct() }
+            var season by remember(seasons) { mutableIntStateOf(m.values["season"] as Int? ?: upNext?.season ?: seasons.first()) }
+            if (several) Chips(m, seasons.map { "$it" }, "$season", chip, { stringResource(R.string.season, it.toInt()) }, { season = it.toInt(); m.values["season"] = season }, Modifier.padding(bottom = 7.dp))
+            key(season) { Appear(Unit, dy = 10.dp) {
+                val shown = remember(list) { list.filter { it.season == season } }
+                Dock(m, "episodes/$season", shown, { it.key }, height = 134.dp, start = maxOf(0, shown.indexOfFirst { it.key == upNext?.key }), above = if (several) chip else buttons) { e, k, onFocus ->
+                    val x = byKey[e.key]
+                    val name = stringResource(R.string.episode, e.number)
+                    EpisodeCard(m, k, e.image ?: detail?.backdrop ?: item.poster, TitleCleaner.episode(e.title).let { if (it.isEmpty()) name else "${e.number}. $it" }, x?.watched == true, if (x?.watched == true) 1f else x?.fraction, onFocus) {
+                        nav.push(Route.Show(item, e, x?.takeIf { !it.watched }?.positionMs ?: 0))
                     }
                 }
             } }
@@ -110,7 +130,24 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
 }
 
 @Composable
+private fun Favourite(m: ScreenMemory, on: Boolean, onClick: () -> Unit) =
+    RoundButton(m, "fav", if (on) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, stringResource(if (on) R.string.remove_favourite else R.string.add_favourite), onClick)
+
+@Composable
+private fun EpisodeCard(m: ScreenMemory, key: String, image: String?, title: String, watched: Boolean, progress: Float?, onFocus: () -> Unit, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Column(Modifier.width(150.dp).onFocusChanged { focused = it.hasFocus }) {
+        Focusable(m, key, onClick, onFocus = onFocus, scale = 1f, shape = RoundedCornerShape(13.dp), ringWidth = 2.5.dp) {
+            Picture(image, title, Modifier.fillMaxWidth().height(84.dp))
+            if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(9.dp), 3.dp)
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(if (watched) "✓ $title" else title, Modifier.padding(horizontal = 3.dp), style = Type.small, color = if (focused) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
 private fun Credit(label: String, value: String) {
     Spacer(Modifier.height(8.dp))
-    Row { Text("$label  ", style = Type.small, color = Ink.soft); Text(value, style = Type.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+    Row { Text("$label  ", style = Type.small, color = Ink.soft); Text(value, style = Type.small, maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }

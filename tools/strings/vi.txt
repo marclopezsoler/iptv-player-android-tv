@@ -122,3 +122,5 @@ err_bad_data|Nhà cung cấp gửi về dữ liệu không như mong đợi.
 err_empty|Nhà cung cấp gửi về danh sách trống nên danh sách trước đó được giữ lại.
 app_language|Ngôn ngữ ứng dụng
 system_language|Giống TV
+ends_at|Kết thúc lúc %1$s
+live_preview|Phát kênh khi duyệt

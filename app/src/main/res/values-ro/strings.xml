@@ -123,4 +123,6 @@
     <string name="err_empty">Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.</string>
     <string name="app_language">Limba aplicației</string>
     <string name="system_language">La fel ca televizorul</string>
+    <string name="ends_at">Se termină la %1$s</string>
+    <string name="live_preview">Redă canalele în timp ce răsfoiești</string>
 </resources>

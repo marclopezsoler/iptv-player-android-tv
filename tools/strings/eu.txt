@@ -122,3 +122,5 @@ err_bad_data|Hornitzaileak ustekabeko erantzun bat bidali du.
 err_empty|Hornitzaileak zerrenda huts bat bidali du, eta aurrekoa gorde da.
 app_language|Aplikazioaren hizkuntza
 system_language|Telebistaren berdina
+ends_at|Amaiera: %1$s
+live_preview|Erreproduzitu kanalak arakatu bitartean

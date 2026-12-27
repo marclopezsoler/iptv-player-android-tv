@@ -123,4 +123,6 @@
     <string name="err_empty">Teikėjas atsiuntė tuščią sąrašą, todėl paliktas ankstesnis.</string>
     <string name="app_language">Programos kalba</string>
     <string name="system_language">Kaip televizoriaus</string>
+    <string name="ends_at">Baigiasi %1$s</string>
+    <string name="live_preview">Leisti kanalus naršant</string>
 </resources>

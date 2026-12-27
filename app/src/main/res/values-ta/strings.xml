@@ -123,4 +123,6 @@
     <string name="err_empty">சேவை வழங்குநர் காலிப் பட்டியலை அனுப்பியதால், முந்தைய பட்டியலே வைக்கப்பட்டுள்ளது.</string>
     <string name="app_language">ஆப் மொழி</string>
     <string name="system_language">டிவியில் உள்ளதே</string>
+    <string name="ends_at">%1$s மணிக்கு முடியும்</string>
+    <string name="live_preview">உலாவும்போது சேனல்களை இயக்கு</string>
 </resources>

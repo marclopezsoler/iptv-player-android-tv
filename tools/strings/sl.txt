@@ -122,3 +122,5 @@ err_bad_data|Ponudnik je poslal nepričakovan odgovor.
 err_empty|Ponudnik je poslal prazen seznam, zato je ohranjen prejšnji.
 app_language|Jezik aplikacije
 system_language|Enak kot na TV-ju
+ends_at|Konča se ob %1$s
+live_preview|Predvajaj kanale med brskanjem

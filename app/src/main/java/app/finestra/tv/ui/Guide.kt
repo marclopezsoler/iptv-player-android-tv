@@ -119,7 +119,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
 @Composable
 private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(6.dp)
-    Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).background(if (selected) Color.White else if (current) Color(0xFF34363D) else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
+    Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).background(if (selected) Color.White else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
         Text(text, style = Type.small, color = if (selected) Color.Black else if (current) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

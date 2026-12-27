@@ -122,3 +122,5 @@ err_bad_data|De provider heeft een onverwacht antwoord gestuurd.
 err_empty|De provider heeft een lege lijst gestuurd, dus de vorige is behouden.
 app_language|App-taal
 system_language|Zelfde als de tv
+ends_at|Eindigt om %1$s
+live_preview|Kanalen afspelen tijdens het bladeren

@@ -123,4 +123,6 @@
     <string name="err_empty">Провајдер је послао празну листу, па је задржана претходна.</string>
     <string name="app_language">Језик апликације</string>
     <string name="system_language">Исто као на ТВ-у</string>
+    <string name="ends_at">Завршава се у %1$s</string>
+    <string name="live_preview">Пуштај канале током прегледања</string>
 </resources>

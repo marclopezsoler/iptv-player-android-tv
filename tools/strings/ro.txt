@@ -122,3 +122,5 @@ err_bad_data|Furnizorul a trimis un răspuns neașteptat.
 err_empty|Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.
 app_language|Limba aplicației
 system_language|La fel ca televizorul
+ends_at|Se termină la %1$s
+live_preview|Redă canalele în timp ce răsfoiești

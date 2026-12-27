@@ -123,4 +123,6 @@
     <string name="err_empty">O provedor enviou unha lista baleira e conservouse a anterior.</string>
     <string name="app_language">Idioma da aplicación</string>
     <string name="system_language">O mesmo que o televisor</string>
+    <string name="ends_at">Remata ás %1$s</string>
+    <string name="live_preview">Reproducir canles mentres exploras</string>
 </resources>

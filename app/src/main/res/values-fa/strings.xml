@@ -123,4 +123,6 @@
     <string name="err_empty">ارائه‌دهنده فهرست خالی فرستاد، بنابراین فهرست قبلی حفظ شد.</string>
     <string name="app_language">زبان برنامه</string>
     <string name="system_language">مانند تلویزیون</string>
+    <string name="ends_at">پایان در %1$s</string>
+    <string name="live_preview">پخش شبکه‌ها هنگام مرور</string>
 </resources>

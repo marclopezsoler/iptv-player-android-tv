@@ -122,3 +122,5 @@ err_bad_data|O provedor enviou uma resposta inesperada.
 err_empty|O provedor enviou uma lista vazia, então a anterior foi mantida.
 app_language|Idioma do app
 system_language|Igual ao da TV
+ends_at|Termina às %1$s
+live_preview|Reproduzir canais ao navegar

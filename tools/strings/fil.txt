@@ -122,3 +122,5 @@ err_bad_data|May ipinadalang hindi inaasahan ang provider.
 err_empty|Walang laman ang listahang ipinadala ng provider, kaya pinanatili ang dati.
 app_language|Wika ng app
 system_language|Katulad ng sa TV
+ends_at|Matatapos nang %1$s
+live_preview|I-play ang mga channel habang nagba-browse

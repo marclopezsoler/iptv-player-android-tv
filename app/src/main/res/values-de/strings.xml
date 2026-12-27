@@ -123,4 +123,6 @@
     <string name="err_empty">Der Anbieter hat eine leere Liste gesendet, daher wurde die vorherige behalten.</string>
     <string name="app_language">App-Sprache</string>
     <string name="system_language">Wie der Fernseher</string>
+    <string name="ends_at">Endet um %1$s</string>
+    <string name="live_preview">Kanäle beim Stöbern abspielen</string>
 </resources>

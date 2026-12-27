@@ -124,4 +124,6 @@
     <string name="err_empty">The provider sent an empty list, so the previous one was kept.</string>
     <string name="app_language">App language</string>
     <string name="system_language">Same as the TV</string>
+    <string name="ends_at">Ends at %1$s</string>
+    <string name="live_preview">Play channels while browsing</string>
 </resources>

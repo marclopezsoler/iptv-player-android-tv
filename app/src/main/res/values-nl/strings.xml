@@ -123,4 +123,6 @@
     <string name="err_empty">De provider heeft een lege lijst gestuurd, dus de vorige is behouden.</string>
     <string name="app_language">App-taal</string>
     <string name="system_language">Zelfde als de tv</string>
+    <string name="ends_at">Eindigt om %1$s</string>
+    <string name="live_preview">Kanalen afspelen tijdens het bladeren</string>
 </resources>

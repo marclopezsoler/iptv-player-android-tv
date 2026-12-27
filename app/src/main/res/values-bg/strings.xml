@@ -123,4 +123,6 @@
     <string name="err_empty">Доставчикът изпрати празен списък, затова е запазен предишният.</string>
     <string name="app_language">Език на приложението</string>
     <string name="system_language">Като на телевизора</string>
+    <string name="ends_at">Свършва в %1$s</string>
+    <string name="live_preview">Пускане на каналите при разглеждане</string>
 </resources>

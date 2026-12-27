@@ -122,3 +122,5 @@ err_bad_data|Dostawca przesłał nieoczekiwaną odpowiedź.
 err_empty|Dostawca przesłał pustą listę, więc zachowano poprzednią.
 app_language|Język aplikacji
 system_language|Taki sam jak w telewizorze
+ends_at|Koniec o %1$s
+live_preview|Odtwarzaj kanały podczas przeglądania

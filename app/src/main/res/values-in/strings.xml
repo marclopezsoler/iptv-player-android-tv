@@ -123,4 +123,6 @@
     <string name="err_empty">Penyedia mengirim daftar kosong, jadi daftar sebelumnya dipertahankan.</string>
     <string name="app_language">Bahasa aplikasi</string>
     <string name="system_language">Sama dengan TV</string>
+    <string name="ends_at">Selesai pukul %1$s</string>
+    <string name="live_preview">Putar saluran saat menjelajah</string>
 </resources>

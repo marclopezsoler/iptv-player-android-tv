@@ -122,3 +122,5 @@ err_bad_data|Der Anbieter hat eine unerwartete Antwort gesendet.
 err_empty|Der Anbieter hat eine leere Liste gesendet, daher wurde die vorherige behalten.
 app_language|App-Sprache
 system_language|Wie der Fernseher
+ends_at|Endet um %1$s
+live_preview|Kanäle beim Stöbern abspielen

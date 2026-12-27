@@ -123,4 +123,6 @@
     <string name="err_empty">El proveïdor ha enviat una llista buida i s\'ha conservat l\'anterior.</string>
     <string name="app_language">Idioma de l\'aplicació</string>
     <string name="system_language">El mateix que el televisor</string>
+    <string name="ends_at">Acaba a les %1$s</string>
+    <string name="live_preview">Reprodueix els canals mentre explores</string>
 </resources>

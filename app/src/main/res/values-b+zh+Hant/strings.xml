@@ -123,4 +123,6 @@
     <string name="err_empty">服務供應商傳回空白清單，因此保留了先前的清單。</string>
     <string name="app_language">應用程式語言</string>
     <string name="system_language">與電視相同</string>
+    <string name="ends_at">%1$s 結束</string>
+    <string name="live_preview">瀏覽時播放頻道</string>
 </resources>

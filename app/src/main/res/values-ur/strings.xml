@@ -123,4 +123,6 @@
     <string name="err_empty">فراہم کنندہ نے خالی فہرست بھیجی، اس لیے پچھلی فہرست برقرار رکھی گئی۔</string>
     <string name="app_language">ایپ کی زبان</string>
     <string name="system_language">ٹی وی جیسی</string>
+    <string name="ends_at">%1$s پر ختم</string>
+    <string name="live_preview">براؤز کرتے وقت چینل چلائیں</string>
 </resources>
