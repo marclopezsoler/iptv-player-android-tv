@@ -111,6 +111,7 @@ fun Focusable(
     shape: Shape = RoundedCornerShape(10.dp),
     ring: Boolean = true,
     ringWidth: Dp = 2.dp,
+    lift: Boolean = true,
     content: @Composable BoxScope.(Boolean) -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -122,7 +123,7 @@ fun Focusable(
         modifier
             .graphicsLayer {
                 scaleX = grow; scaleY = grow
-                if (ring && focused) { shadowElevation = 16.dp.toPx(); this.shape = shape; clip = false }
+                if (lift && ring && focused) { shadowElevation = 16.dp.toPx(); this.shape = shape; clip = false }
             }
             .focusRequester(requester)
             .onFocusChanged {

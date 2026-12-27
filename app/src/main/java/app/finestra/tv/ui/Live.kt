@@ -96,25 +96,26 @@ fun LiveScreen(m: ScreenMemory) {
         val preview = rememberPreview(calm)
         Stage(frame, calm?.poster, left = true, preview = preview)
         Clock(Modifier.align(Alignment.TopEnd))
-        if (now != null) key(now.key) {
+        val shown = settled(now, 180)
+        if (shown != null) key(shown.key) {
             val time = minuteClock()
-            val guide = rememberGuide(m, now, 200)
+            val guide = rememberGuide(m, shown, 200)
             val on = guide.firstOrNull { it.start <= time }
             val next = guide.firstOrNull { it.start > time }
             Column(Modifier.padding(start = Side + 8.dp, top = 58.dp).height(230.dp), Arrangement.Center) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(Modifier.size(7.dp).clip(CircleShape).background(Ink.live))
-                    Text(if (on == null) stringResource(R.string.live) else now.title, Modifier.widthIn(max = 480.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (now.key in favKeys) Icon(Icons.Rounded.Favorite, null, Modifier.size(14.dp))
+                    Text(if (on == null) stringResource(R.string.live) else shown.title, Modifier.widthIn(max = 480.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (shown.key in favKeys) Icon(Icons.Rounded.Favorite, null, Modifier.size(14.dp))
                 }
                 Spacer(Modifier.height(6.dp))
-                BigTitle(on?.title ?: now.title, 700.dp, largest = 54)
+                BigTitle(on?.title ?: shown.title, 700.dp, largest = 54)
                 Spacer(Modifier.height(8.dp))
                 if (on == null) Text(stringResource(R.string.no_guide), style = Type.body, color = Ink.soft)
                 else Text(meta(clock(on.start) + " – " + clock(on.stop), next?.let { clock(it.start) + "  " + it.title }), Modifier.widthIn(max = 640.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 on?.desc?.let { Spacer(Modifier.height(8.dp)); Text(it, Modifier.widthIn(max = 560.dp), style = Type.body, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 Spacer(Modifier.height(12.dp))
-                if (now.archiveDays > 0 && p.login == Login.XTREAM) Box(Modifier.stay(down = chip).focusGroup()) { Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(now)) }, icon = Icons.Rounded.History) }
+                if (shown.archiveDays > 0 && p.login == Login.XTREAM) Box(Modifier.stay(down = chip).focusGroup()) { Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(shown)) }, icon = Icons.Rounded.History) }
                 else Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
             }
         }

@@ -135,7 +135,7 @@ fun DockCard(
     var open by remember { mutableStateOf(false) }
     val w by animateDpAsState(if (open) 168.dp else if (tall) 58.dp else 104.dp, tween(170, easing = Settle), label = "w")
     val h by animateDpAsState(if (open) 95.dp else if (tall) 87.dp else 82.dp, tween(170, easing = Settle), label = "h")
-    Focusable(memory, key, onClick, Modifier.onFocusChanged { open = it.hasFocus }, onLongClick, onFocus, initial, scale = 1f, shape = RoundedCornerShape(15.dp), ringWidth = 2.5.dp) {
+    Focusable(memory, key, onClick, Modifier.onFocusChanged { open = it.hasFocus }, onLongClick, onFocus, initial, scale = 1f, shape = RoundedCornerShape(15.dp), ringWidth = 2.5.dp, lift = false) {
         Box(Modifier.size(w, h)) {
             if (content != null) content()
             else Picture(if (open || !tall) wide ?: image else image, title, Modifier.fillMaxSize(), high = wide == null)

@@ -19,6 +19,7 @@ import androidx.media3.ui.PlayerView
 import app.finestra.tv.catalog.Item
 import app.finestra.tv.player.Engine
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Passes a running channel from one screen to the next, so it neither stops nor opens a second connection. */
@@ -85,6 +86,12 @@ fun rememberPreview(item: Item?): Preview {
         e.onWorked = { f -> app.scope.launch { app.repo.dao.liveFormat(p.id, f) } }
         e.open(stream.urls, true, 0)
         preview.key = item.key
+        // Moving quickly can leave the provider still counting the last channel; it lets go after a few seconds.
+        repeat(2) {
+            snapshotFlow { e.problem }.first { it != null }
+            delay(3000)
+            e.open(stream.urls, true, 0)
+        }
     }
     return preview
 }

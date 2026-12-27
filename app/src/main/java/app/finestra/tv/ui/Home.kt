@@ -88,33 +88,35 @@ fun HomeScreen(m: ScreenMemory) {
     Box(Modifier.fillMaxSize().focusRestorer(enter).focusGroup()) {
         Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, preview = preview)
         Clock(Modifier.align(Alignment.TopEnd))
+        // The words change once the card has finished moving: laying out large type takes longer than a frame.
+        val shown = settled(now, 180)
         Column(Modifier.align(Alignment.TopCenter).padding(top = 58.dp).height(230.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-            val x = now.progress
+            val x = shown.progress
             val left = x?.takeIf { it.durationMs > it.positionMs && it.positionMs > 0 }?.let { it.durationMs - it.positionMs }
             val clockNow = minuteClock()
             Text(
                 when {
-                    now.item.kind == Kind.LIVE -> stringResource(R.string.live)
+                    shown.item.kind == Kind.LIVE -> stringResource(R.string.live)
                     left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
                     else -> stringResource(row.first)
                 }, style = Type.label,
             )
             Spacer(Modifier.height(6.dp))
-            BigTitle(now.item.title, 840.dp, center = true)
+            BigTitle(shown.item.title, 840.dp, center = true)
             Spacer(Modifier.height(8.dp))
-            val d = detail.takeIf { calm === now }
-            val about = if (now.item.kind == Kind.LIVE) key(now.key) { rememberGuide(m, now.item, 300).firstOrNull { it.start <= clockNow }?.title } else {
+            val d = detail.takeIf { calm === shown }
+            val about = if (shown.item.kind == Kind.LIVE) key(shown.key) { rememberGuide(m, shown.item, 300).firstOrNull { it.start <= clockNow }?.title } else {
                 val episode = x?.takeIf { it.kind == Kind.SERIES }?.let { stringResource(R.string.season_episode, it.season, it.number) }
-                meta(episode, (d?.year ?: now.item.year)?.toString(), d?.genre, length(d?.durationSecs ?: 0), now.item.quality)
+                meta(episode, (d?.year ?: shown.item.year)?.toString(), d?.genre, length(d?.durationSecs ?: 0), shown.item.quality)
             }
             Text(about.orEmpty(), Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(18.dp))
             Row(Modifier.stay(down = chip).focusGroup(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                val under = now.progress != null && now.item.kind != Kind.LIVE
+                val under = shown.progress != null && shown.item.kind != Kind.LIVE
                 Pill(m, "play", stringResource(if (under) R.string.resume else R.string.play), {
-                    if (under || now.item.kind != Kind.MOVIE) open(now) else nav.push(Route.Film(now.item, 0))
+                    if (under || shown.item.kind != Kind.MOVIE) open(shown) else nav.push(Route.Film(shown.item, 0))
                 }, icon = Icons.Rounded.PlayArrow)
-                if (now.item.kind != Kind.LIVE) Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(now.item)) }, icon = Icons.Rounded.Info)
+                if (shown.item.kind != Kind.LIVE) Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(shown.item)) }, icon = Icons.Rounded.Info)
             }
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = MenuSpace + 8.dp)) {
