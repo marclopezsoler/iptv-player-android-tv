@@ -1,0 +1,404 @@
+package app.finestra.tv.catalog
+
+import androidx.sqlite.db.SimpleSQLiteQuery
+import app.finestra.tv.source.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
+import okhttp3.OkHttpClient
+import java.io.File
+import java.io.InputStream
+import java.util.concurrent.ConcurrentHashMap
+
+enum class Sort(val sql: String) {
+    ADDED("i.added DESC, i.position"), TITLE("i.searchText"), YEAR("i.year DESC, i.searchText"), RATING("i.rating DESC, i.searchText")
+}
+
+data class RefreshState(val busy: Set<Kind> = emptySet(), val problems: Map<Kind, Problem> = emptyMap(), val version: Int = 0)
+
+data class Continue(val item: Item, val progress: Progress)
+
+data class SearchResults(val movies: List<Item> = emptyList(), val series: List<Item> = emptyList(), val channels: List<Item> = emptyList()) {
+    val isEmpty get() = movies.isEmpty() && series.isEmpty() && channels.isEmpty()
+}
+
+/** What the player needs for one stream. */
+data class Playable(val urls: List<Pair<String, String?>>, val title: String, val subtitle: String?)
+
+private const val HOUR = 3_600_000L
+
+class Repository(
+    val dao: CatalogDao,
+    private val http: OkHttpClient,
+    private val secrets: Secrets,
+    private val files: File,
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
+    private val locks = ConcurrentHashMap<Long, Mutex>()
+    private val _refresh = MutableStateFlow(RefreshState())
+    val refresh: StateFlow<RefreshState> = _refresh
+
+    private fun client(p: Profile, c: Credentials = secrets.open(p.secret)) = XtreamClient(p.base, c.username, c.password, http)
+    fun credentials(p: Profile) = secrets.open(p.secret)
+    private fun playlistFile(id: Long) = File(files, "playlist-$id.m3u")
+
+    // ---- Profiles
+
+    suspend fun addXtream(name: String, server: String, user: String, pass: String, editing: Profile? = null): Profile {
+        val url = ServerUrl.parse(server) ?: throw SourceException(Problem.UNREACHABLE)
+        val c = Credentials(user.trim().ifEmpty { url.username.orEmpty() }, pass.ifEmpty { url.password.orEmpty() })
+        val account = XtreamClient(url.base, c.username, c.password, http).login()
+        return save(
+            (editing ?: Profile(name = "", login = Login.XTREAM, base = "", secret = "")).copy(
+                name = name.trim().ifEmpty { c.username }, login = Login.XTREAM, base = url.base, secret = secrets.seal(c),
+                expiresAt = account.expiresAt, maxConnections = account.maxConnections, timezone = account.timezone,
+            ),
+        )
+    }
+
+    suspend fun addLink(name: String, link: String, guide: String, editing: Profile? = null): Profile {
+        val full = link.trim().let { if (it.contains("://")) it else "http://$it" }
+        val url = ServerUrl.parse(full) ?: throw SourceException(Problem.UNREACHABLE)
+        http.fetch(full) { s -> checkPlaylist(s) }
+        val c = Credentials(url.username.orEmpty(), url.password.orEmpty(), full, guide.trim())
+        return save(
+            (editing ?: Profile(name = "", login = Login.LINK, base = "", secret = "")).copy(
+                name = name.trim().ifEmpty { "M3U" }, login = Login.LINK, base = if (url.secure) "https://" else "http://", secret = secrets.seal(c),
+            ),
+        )
+    }
+
+    suspend fun addFile(name: String, content: InputStream, editing: Profile? = null): Profile = withContext(Dispatchers.IO) {
+        val temp = File.createTempFile("playlist", null, files)
+        try {
+            content.use { i -> temp.outputStream().use { i.copyTo(it) } }
+            temp.inputStream().use { checkPlaylist(it) }
+            val p = save(
+                editing?.copy(moviesAt = 0, seriesAt = 0, liveAt = 0)
+                    ?: Profile(name = name.trim().ifEmpty { "M3U" }, login = Login.FILE, base = "", secret = secrets.seal(Credentials())),
+            )
+            temp.copyTo(playlistFile(p.id), overwrite = true)
+            p
+        } finally { temp.delete() }
+    }
+
+    private fun checkPlaylist(s: InputStream) {
+        val head = s.bufferedReader().lineSequence().map { it.trim().removePrefix("\uFEFF") }.filter { it.isNotEmpty() }.firstOrNull()
+        if (head == null || !(head.startsWith("#EXTM3U", true) || head.startsWith("#EXTINF", true))) throw SourceException(Problem.BAD_DATA)
+    }
+
+    private suspend fun save(p: Profile): Profile {
+        val now = clock()
+        return if (p.id == 0L) p.copy(id = dao.addProfile(p.copy(lastUsed = now)), lastUsed = now)
+        else p.copy(lastUsed = now, moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0).also { dao.updateProfile(it) }
+    }
+
+    suspend fun rename(p: Profile, name: String) = dao.updateProfile(p.copy(name = name))
+
+    suspend fun delete(p: Profile) = locks.getOrPut(p.id) { Mutex() }.withLock {
+        dao.deleteProfile(p.id)
+        withContext(Dispatchers.IO) { playlistFile(p.id).delete() }
+    }
+
+    // ---- Refresh
+
+    private fun due(p: Profile, kind: Kind): Boolean = when (kind) {
+        Kind.MOVIE -> clock() - p.moviesAt > 12 * HOUR
+        Kind.SERIES -> clock() - p.seriesAt > 12 * HOUR
+        Kind.LIVE -> clock() - p.liveAt > 24 * HOUR
+    }
+
+    suspend fun refresh(id: Long, force: Boolean = false) = locks.getOrPut(id) { Mutex() }.withLock {
+        val p = dao.profile(id) ?: return@withLock
+        val kinds = listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE).filter { force || due(p, it) }
+        if (kinds.isEmpty()) return@withLock
+        _refresh.update { it.copy(busy = kinds.toSet(), problems = it.problems - kinds.toSet()) }
+        try {
+            if (p.login == Login.XTREAM) {
+                val c = client(p)
+                try {
+                    val a = c.login()
+                    dao.account(id, a.expiresAt, a.maxConnections, a.timezone)
+                } catch (e: SourceException) {
+                    kinds.forEach { failed(it, e.problem) }
+                    return@withLock
+                }
+                for (k in kinds) attempt(k) {
+                    val stage = Stage(id, listOf(k))
+                    c.categories(k).forEach { stage.category(it) }
+                    c.items(k, stage::item)
+                    stage.publish()
+                }
+            } else {
+                // A playlist arrives as one piece, so all its sections share one download.
+                try {
+                    val stage = Stage(id, Kind.entries)
+                    readPlaylist(p, stage)
+                    stage.publish()
+                    Kind.entries.forEach(::done)
+                } catch (e: SourceException) { kinds.forEach { failed(it, e.problem) } }
+            }
+        } finally {
+            _refresh.update { it.copy(busy = emptySet()) }
+        }
+    }
+
+    private suspend fun attempt(k: Kind, block: suspend () -> Unit) = try { block(); done(k) } catch (e: SourceException) { failed(k, e.problem) }
+    private fun done(k: Kind) = _refresh.update { it.copy(busy = it.busy - k, version = it.version + 1) }
+    private fun failed(k: Kind, why: Problem) = _refresh.update { it.copy(busy = it.busy - k, problems = it.problems + (k to why)) }
+
+    private inner class Stage(val p: Long, val kinds: List<Kind>) : CatalogSink {
+        private val categories = LinkedHashMap<Pair<Kind, String>, RemoteCategory>()
+        private val items = ArrayList<Item>(BATCH)
+        private val episodes = ArrayList<Episode>(BATCH)
+        private val seen = HashMap<Kind, Int>()
+        private var ready = false
+
+        private suspend fun prepare() {
+            if (ready) return
+            kinds.forEach { dao.deleteItems(-p, it) }
+            if (Kind.SERIES in kinds) dao.deleteEpisodes(-p)
+            ready = true
+        }
+
+        override suspend fun category(c: RemoteCategory) { categories.putIfAbsent(c.kind to c.id, c) }
+
+        override suspend fun item(i: RemoteItem) {
+            prepare()
+            categories.getOrPut(i.kind to i.categoryId) { RemoteCategory(i.kind, i.categoryId, "") }
+            val live = i.kind == Kind.LIVE
+            val t = if (live) CleanTitle(i.rawTitle.trim().ifEmpty { "?" }, null, null) else TitleCleaner.clean(i.rawTitle)
+            items += Item(
+                profileId = -p, kind = i.kind, key = i.key, title = t.title, rawTitle = i.rawTitle,
+                searchText = TitleCleaner.normalise(t.title), categoryId = i.categoryId, position = i.position,
+                year = t.year ?: i.year, quality = t.quality, poster = i.poster, rating = i.rating, added = i.added, ext = i.ext,
+                url = i.url, epgId = i.epgId?.lowercase(), archiveDays = i.archiveDays, adult = i.adult, plot = i.plot,
+            )
+            seen.merge(i.kind, 1, Int::plus)
+            if (items.size >= BATCH) flushItems()
+        }
+
+        override suspend fun episode(e: RemoteEpisode) {
+            prepare()
+            episodes += e.toRow(-p)
+            if (episodes.size >= BATCH) { dao.insertEpisodes(episodes.toList()); episodes.clear() }
+        }
+
+        private suspend fun flushItems() { dao.insertItems(items.toList()); items.clear() }
+
+        suspend fun publish() {
+            prepare()
+            flushItems()
+            if (episodes.isNotEmpty()) dao.insertEpisodes(episodes.toList())
+            // An empty answer where there used to be content is a provider fault, not a real change.
+            for (k in kinds) if ((seen[k] ?: 0) == 0 && dao.count(p, k) > 0) throw SourceException(Problem.EMPTY)
+            val playlist = kinds.size > 1
+            for (k in kinds) {
+                val list = categories.values.filter { it.kind == k }.mapIndexed { n, c ->
+                    val adult = TitleCleaner.isAdultCategory(c.name)
+                    Category(p, k, c.id, TitleCleaner.category(c.name), n, hidden = adult, adult = adult)
+                }
+                dao.publish(p, k, list, episodes = playlist && k == Kind.SERIES, now = clock())
+            }
+        }
+    }
+
+    private fun RemoteEpisode.toRow(p: Long) =
+        Episode(p, seriesKey, key, season, number, title, plot, image, durationSecs, ext, url)
+
+    private suspend fun readPlaylist(p: Profile, sink: CatalogSink) {
+        val c = secrets.open(p.secret)
+        var user = c.username
+        var pass = c.password
+        var template = UrlTemplate(user, pass)
+        val positions = HashMap<Kind, Int>()
+        val series = HashSet<String>()
+        val read: suspend (InputStream) -> String? = { s ->
+            M3uParser.parse(s.bufferedReader().lineSequence().iterator()) { e ->
+                currentCoroutineContext().ensureActive()
+                if (user.isEmpty()) UrlTemplate.detect(e.url)?.let { user = it.first; pass = it.second; template = UrlTemplate(user, pass) }
+                val hidden = template.hide(e.url)
+                val key = UrlTemplate.keyOf(hidden)
+                val ext = M3uParser.extension(e.url)
+                val ref = M3uParser.episodeOf(e.title)
+                val kind = M3uParser.kindOf(e.url, e.title)
+                val n = positions.merge(kind, 1, Int::plus)!!
+                sink.category(RemoteCategory(kind, e.group, e.group))
+                if (kind == Kind.SERIES) {
+                    val name = ref?.series ?: e.title
+                    val seriesKey = TitleCleaner.normalise(e.group) + "|" + TitleCleaner.normalise(name)
+                    if (series.add(seriesKey)) sink.item(RemoteItem(kind, seriesKey, name, e.group, n, e.logo))
+                    sink.episode(RemoteEpisode(seriesKey, key, ref?.season ?: 1, ref?.number ?: n, ref?.rest.orEmpty(), ext = ext, url = hidden))
+                } else sink.item(RemoteItem(kind, key, e.title, e.group, n, e.logo, ext = ext, url = hidden, epgId = e.epgId))
+            }
+        }
+        val guide = try {
+            if (p.login == Login.FILE) withContext(Dispatchers.IO) { playlistFile(p.id).inputStream().use { read(it) } }
+            else http.fetch(c.playlistUrl) { read(it) }
+        } catch (_: java.io.FileNotFoundException) { throw SourceException(Problem.UNAVAILABLE) }
+        val updated = c.copy(username = user, password = pass, guideUrl = c.guideUrl.ifEmpty { guide.orEmpty() })
+        if (updated != c) dao.profile(p.id)?.let { dao.updateProfile(it.copy(secret = secrets.seal(updated))) }
+    }
+
+    // ---- Browse
+
+    suspend fun page(p: Long, kind: Kind, category: String?, sort: Sort, offset: Int, limit: Int): List<Item> {
+        val args = mutableListOf<Any>(p, kind.name)
+        val filter = if (category != null) { args += category; "AND i.categoryId = ? " } else ""
+        args += limit; args += offset
+        return dao.page(
+            SimpleSQLiteQuery(
+                "SELECT i.* FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
+                    "WHERE i.profileId = ? AND i.kind = ? AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $filter ORDER BY ${sort.sql} LIMIT ? OFFSET ?",
+                args.toTypedArray(),
+            ),
+        )
+    }
+
+    suspend fun search(p: Long, text: String): SearchResults = coroutineScope {
+        val plain = TitleCleaner.normalise(text)
+        if (plain.isEmpty()) return@coroutineScope SearchResults()
+        // Quoted so that words such as OR and NEAR are searched for, not obeyed.
+        val match = plain.split(' ').joinToString(" ") { "\"$it*\"" }
+        val m = async { dao.search(p, Kind.MOVIE, match, plain, 40) }
+        val s = async { dao.search(p, Kind.SERIES, match, plain, 40) }
+        val l = async { dao.search(p, Kind.LIVE, match, plain, 40) }
+        SearchResults(m.await(), s.await(), l.await())
+    }
+
+    /** Saves the shown order. Negative positions mark an order chosen by the user. */
+    suspend fun reorder(list: List<Category>) = dao.insertCategories(list.mapIndexed { i, c -> c.copy(position = i - list.size) })
+
+    // ---- Details
+
+    suspend fun detail(p: Profile, item: Item): Detail? {
+        val saved = dao.detail(p.id, item.kind, item.key)
+        val stale = saved == null || (item.kind == Kind.SERIES && clock() - saved.fetchedAt > 12 * HOUR)
+        if (p.login != Login.XTREAM || !stale) return saved
+        return try {
+            val r = if (item.kind == Kind.MOVIE) client(p).movie(item.key) else {
+                val (d, eps) = client(p).series(item.key)
+                if (eps.isNotEmpty()) dao.replaceEpisodes(p.id, item.key, eps.map { it.toRow(p.id) })
+                d
+            }
+            Detail(p.id, item.kind, item.key, r.plot, r.cast, r.director, r.genre, r.durationSecs, r.backdrop, r.poster, r.rating, r.year, clock()).also { dao.saveDetail(it) }
+        } catch (e: SourceException) { saved ?: throw e }
+    }
+
+    // ---- Library
+
+    suspend fun toggleFavourite(p: Long, kind: Kind, key: String) {
+        if (dao.removeFavourite(p, kind, key) == 0) dao.addFavourite(Favourite(p, kind, key, clock()))
+    }
+
+    /** Applies the 2% and 95% rules. Finishing an episode queues [next] so the series stays in "Continue watching". */
+    suspend fun saveProgress(p: Long, kind: Kind, key: String, group: String, position: Long, duration: Long, episode: Episode? = null, next: Episode? = null) {
+        if (duration <= 0) return
+        val part = position.toDouble() / duration
+        if (part < 0.02) return
+        val now = clock()
+        val watched = part > 0.95
+        dao.saveProgress(Progress(p, kind, key, group, if (watched) 0 else position, duration, watched, now, episode?.season ?: 0, episode?.number ?: 0))
+        if (watched && next != null) {
+            val existing = dao.progress(p, kind, next.key)
+            dao.saveProgress(
+                (existing ?: Progress(p, kind, next.key, group, 0, next.durationSecs * 1000L, false, 0, next.season, next.number))
+                    .copy(watched = false, positionMs = if (existing?.watched == true) 0 else existing?.positionMs ?: 0, updatedAt = now + 1),
+            )
+        }
+    }
+
+    // ---- Playback
+
+    suspend fun playMovie(p: Profile, item: Item): Playable {
+        val c = credentials(p)
+        val url = item.url?.let { UrlTemplate(c.username, c.password).fill(it) } ?: client(p, c).movieUrl(item.key, item.ext)
+        return Playable(listOf(url to null), item.title, item.year?.toString())
+    }
+
+    suspend fun playEpisode(p: Profile, series: Item, e: Episode): Playable {
+        val c = credentials(p)
+        val url = e.url?.let { UrlTemplate(c.username, c.password).fill(it) } ?: client(p, c).episodeUrl(e.key, e.ext)
+        return Playable(listOf(url to null), series.title, "T${e.season} E${e.number}")
+    }
+
+    /** Transport stream first, then HLS, starting with whatever worked last time. */
+    suspend fun playChannel(p: Profile, item: Item): Playable {
+        val c = credentials(p)
+        item.url?.let { return Playable(listOf(UrlTemplate(c.username, c.password).fill(it) to null), item.title, null) }
+        val preferred = dao.profile(p.id)?.liveFormat
+        val formats = listOf("ts", "m3u8").sortedByDescending { it == preferred }
+        return Playable(formats.map { client(p, c).liveUrl(item.key, it) to it }, item.title, null)
+    }
+
+    fun playCatchUp(p: Profile, item: Item, x: Programme) =
+        Playable(listOf(client(p).catchUpUrl(item.key, x.start, x.stop, p.timezone) to null), x.title, item.title)
+
+    /** A provider refuses a stream for several reasons; its account page says which. */
+    suspend fun whyRefused(p: Profile): Problem {
+        if (p.login != Login.XTREAM) return Problem.UNAVAILABLE
+        return try { val c = client(p); c.login(); if (c.full()) Problem.TOO_MANY else Problem.UNAVAILABLE } catch (e: SourceException) { e.problem }
+    }
+
+    // ---- Guide
+
+    private val _guideVersion = MutableStateFlow(0)
+    /** Changes whenever a whole guide has been imported. */
+    val guideVersion: StateFlow<Int> = _guideVersion
+    private val guideSlots = Semaphore(2)
+    private val guideLocks = ConcurrentHashMap<String, Mutex>()
+    private val asked = ConcurrentHashMap<String, Long>()
+    fun channelKey(item: Item) = item.epgId ?: "#${item.key}"
+
+    /** Saved guide for a channel, fetched from the provider when nothing is saved. */
+    suspend fun guide(p: Profile, item: Item, from: Long, to: Long, whole: Boolean = false): List<Programme> {
+        val key = channelKey(item)
+        val now = clock()
+        fun enough(saved: List<Programme>) =
+            if (whole) saved.isNotEmpty() && saved.last().stop > minOf(to, now + 3 * HOUR) && saved.first().start <= maxOf(from, now - HOUR)
+            else saved.any { it.start <= now && it.stop > now }
+        val memo = "${p.id}/${item.key}/$whole"
+        // Several parts of a screen may want the same channel; they share one request.
+        return guideLocks.getOrPut(memo) { Mutex() }.withLock {
+            val saved = dao.programmes(p.id, key, from, to)
+            if (enough(saved) || p.login != Login.XTREAM || now - (asked[memo] ?: 0) < HOUR / 2) return@withLock saved
+            try {
+                val got = guideSlots.withPermit { if (whole) client(p).wholeGuide(item.key, key) else client(p).nowNext(item.key, key) }
+                asked[memo] = now
+                dao.insertProgrammes(got.map { Programme(p.id, it.channel, it.start, it.stop, it.title, it.desc) })
+                dao.programmes(p.id, key, from, to)
+            } catch (_: SourceException) { asked[memo] = now; saved }
+        }
+    }
+
+    /** Whole-guide download, kept only for favourites and recently opened categories. */
+    suspend fun refreshGuide(id: Long, force: Boolean = false) {
+        val p = dao.profile(id) ?: return
+        val now = clock()
+        if (!force && now - p.guideAt < 12 * HOUR) return
+        dao.forgetProgrammes(now - 7 * 24 * HOUR)
+        val wanted = dao.wantedGuide(id, now - 14 * 24 * HOUR).toSet()
+        val c = credentials(p)
+        val url = if (p.login == Login.XTREAM) client(p, c).guideUrl else c.guideUrl
+        if (wanted.isEmpty() || url.isEmpty()) return
+        try {
+            http.fetch(url) { s ->
+                val batch = ArrayList<Programme>(BATCH)
+                XmltvParser.parse(s, wanted, now - 24 * HOUR, now + 72 * HOUR) {
+                    batch += Programme(id, it.channel, it.start, it.stop, it.title, it.desc)
+                    if (batch.size >= BATCH) { dao.insertProgrammes(batch.toList()); batch.clear() }
+                }
+                dao.insertProgrammes(batch)
+            }
+            dao.guideAt(id, now)
+            _guideVersion.update { it + 1 }
+        } catch (_: SourceException) { /* Channels simply show no guide. */ }
+    }
+
+    private companion object { const val BATCH = 500 }
+}

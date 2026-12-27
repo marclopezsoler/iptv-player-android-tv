@@ -1,0 +1,110 @@
+package app.finestra.tv.ui
+
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import app.finestra.tv.R
+import app.finestra.tv.catalog.Login
+import app.finestra.tv.catalog.Profile
+import app.finestra.tv.source.Kind
+import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
+
+@Composable
+fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val p = LocalProfile.current
+    val prefs = app.prefs
+    val dao = app.repo.dao
+    val refresh by app.repo.refresh.collectAsState()
+    var open by remember { mutableStateOf(m.values["open"] as Long?) }
+    val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
+    val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
+    val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
+    val languages = listOf("ca" to stringResource(R.string.catalan), "es" to stringResource(R.string.spanish), "en" to stringResource(R.string.english))
+    val sizes = listOf(R.string.small, R.string.medium, R.string.large)
+    val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
+
+    Row(Modifier.fillMaxSize().padding(horizontal = Side)) {
+        Text(stringResource(R.string.settings), Modifier.width(250.dp).padding(top = 52.dp), style = Type.title)
+        Pivoted(.4f) {
+            LazyColumn(Modifier.weight(1f), m.list("settings"), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                header("h1", R.string.profiles)
+                for (x in profiles.sortedBy { it.id }) item(key = "p${x.id}") {
+                    Column {
+                        val note = if (x.login != Login.FILE && x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else null
+                        Setting(m, "p${x.id}", x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id) { open = if (open == x.id) null else x.id; m.values["open"] = open }
+                        if (open == x.id) {
+                            // Entered at its first button, never at the nearest one, which is Delete.
+                            val first = remember { androidx.compose.ui.focus.FocusRequester() }
+                            Row(Modifier.focusRestorer(first).focusGroup().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
+                            Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
+                            val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)
+                            Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes) { app.scope.launch { app.repo.delete(x) } }) })
+                        }
+                        }
+                    }
+                }
+                item(key = "add") { Setting(m, "add", stringResource(R.string.add_profile), null, "") { nav.push(Route.Login()) } }
+                if (p.login == Login.XTREAM) {
+                    header("h2", R.string.account)
+                    item(key = "expiry") { Setting(m, "expiry", p.expiresAt?.let { stringResource(R.string.expires, date.format(Date(it))) } ?: stringResource(R.string.no_expiry), p.maxConnections?.let { stringResource(R.string.connections, it) }, "") {} }
+                }
+                header("h3", R.string.catalogue)
+                item(key = "refresh") { Setting(m, "refresh", stringResource(if (refresh.busy.isEmpty()) R.string.refresh_now else R.string.refreshing), null, "") { if (refresh.busy.isEmpty()) app.refresh(p.id, force = true) } }
+                for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)))
+                    item(key = "at$k") {
+                        val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
+                        Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
+                    }
+                header("h4", R.string.playback)
+                item(key = "audio") {
+                    val all = listOf("" to stringResource(R.string.original)) + languages
+                    Setting(m, "audio", stringResource(R.string.audio_language), null, all.first { it.first == prefs.audio }.second) { prefs.audio = all[(all.indexOfFirst { it.first == prefs.audio } + 1) % all.size].first }
+                }
+                item(key = "subs") {
+                    val all = listOf("" to stringResource(R.string.off)) + languages
+                    Setting(m, "subs", stringResource(R.string.subtitle_language), null, all.first { it.first == prefs.subs }.second) { prefs.subs = all[(all.indexOfFirst { it.first == prefs.subs } + 1) % all.size].first }
+                }
+                item(key = "size") { Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
+                item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
+                item(key = "decode") { Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), stringResource(onOff(prefs.alwaysDecode))) { prefs.alwaysDecode = !prefs.alwaysDecode } }
+                item(key = "clear") {
+                    val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
+                    Setting(m, "clear", stringResource(R.string.clear_history), null, "") { nav.push(Route.Ask(ask, yes) { app.scope.launch { dao.dropProgress(p.id) } }) }
+                }
+                header("h5", R.string.about)
+                item(key = "about") { Setting(m, "about", stringResource(R.string.about_text, version ?: ""), null, "") {} }
+            }
+        }
+    }
+}
+
+private fun LazyListScope.header(key: String, title: Int) = item(key = key) { Text(stringResource(title), Modifier.padding(start = 6.dp, top = 16.dp, bottom = 4.dp), style = Type.label, color = Ink.soft) }
+
+@Composable
+private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String, initial: Boolean = false, onClick: () -> Unit) =
+    Focusable(m, key, onClick, scale = 1.02f, initial = initial) { focused ->
+        Row(Modifier.fillMaxWidth().background(if (focused) Color(0xFF34363D) else Ink.raised).padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = Type.label)
+                if (note != null) Text(note, style = Type.small, color = Ink.soft)
+            }
+            Text(value, Modifier.padding(start = 14.dp), style = Type.label, color = Ink.soft)
+        }
+    }

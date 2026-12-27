@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+build/
+dist/
+local.properties
+signing/
+*.jks
+*.keystore
+*.apk
+.DS_Store
+.idea/
+__pycache__/
+docs/superpowers/

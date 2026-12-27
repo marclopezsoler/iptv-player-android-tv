@@ -1,0 +1,63 @@
+package app.finestra.tv
+
+import android.app.Application
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.finestra.tv.catalog.*
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.disk.DiskCache
+import coil3.disk.directory
+import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.request.allowRgb565
+import kotlinx.coroutines.*
+import okhttp3.OkHttpClient
+import java.util.concurrent.TimeUnit
+
+class FinestraApp : Application(), SingletonImageLoader.Factory {
+    /** Refreshes outlive screens; nothing here runs once the app is closed. */
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val http: OkHttpClient by lazy {
+        OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS)
+            .addInterceptor { it.proceed(it.request().newBuilder().header("User-Agent", "Finestra/1.0").build()) }.build()
+    }
+    private val db by lazy { Db.open(this) }
+    val repo by lazy { Repository(db.dao(), http, KeystoreSecrets(), filesDir) }
+    val prefs by lazy { Prefs(this) }
+
+    private var refreshing: Job? = null
+    fun refresh(profile: Long, force: Boolean = false) {
+        if (refreshing?.isActive == true && !force) return
+        refreshing = scope.launch {
+            repo.refresh(profile, force)
+            repo.refreshGuide(profile, force)
+        }
+    }
+
+    override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
+        .components { add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
+        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
+        .allowRgb565(true)
+        .build()
+}
+
+class Prefs(context: Context) {
+    private val store = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private var _audio by mutableStateOf(store.getString("audio", "")!!)
+    /** Language code, or empty for the original track. */
+    var audio: String get() = _audio; set(v) { _audio = v; store.edit().putString("audio", v).apply() }
+    private var _subs by mutableStateOf(store.getString("subs", "")!!)
+    /** Language code, or empty for none. */
+    var subs: String get() = _subs; set(v) { _subs = v; store.edit().putString("subs", v).apply() }
+    private var _subSize by mutableStateOf(store.getInt("subSize", 1))
+    var subSize: Int get() = _subSize; set(v) { _subSize = v; store.edit().putInt("subSize", v).apply() }
+    private var _matchRate by mutableStateOf(store.getBoolean("matchRate", true))
+    var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
+    private var _decode by mutableStateOf(store.getBoolean("decode", false))
+    var alwaysDecode: Boolean get() = _decode; set(v) { _decode = v; store.edit().putBoolean("decode", v).apply() }
+}

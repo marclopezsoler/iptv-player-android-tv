@@ -1,0 +1,212 @@
+package app.finestra.tv.ui
+
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import app.finestra.tv.FinestraApp
+import app.finestra.tv.R
+import app.finestra.tv.catalog.Login
+import app.finestra.tv.source.Kind
+import app.finestra.tv.source.SourceException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.withContext
+import android.provider.OpenableColumns
+
+@Composable
+fun Root(app: FinestraApp, incoming: MutableState<Uri?>, onExit: () -> Unit) {
+    val nav = remember { Navigator() }
+    val profiles by app.repo.dao.profiles().collectAsState(null)
+    val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
+    var notice by remember { mutableStateOf<String?>(null) }
+    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else Route.Main)
+
+    val badFile = stringResource(R.string.err_bad_data)
+    val filesName = stringResource(R.string.m3u_file)
+    // Not keyed on the file: clearing the key would cancel the import it had just started.
+    LaunchedEffect(Unit) {
+        snapshotFlow { incoming.value }.filterNotNull().collect { uri ->
+            incoming.value = null
+            try {
+                val editing = (nav.top.route as? Route.Login)?.editing?.takeIf { it.login == Login.FILE }
+                val (name, stream) = withContext(Dispatchers.IO) { fileName(app, uri) to app.contentResolver.openInputStream(uri) }
+                if (stream == null) { notice = badFile; return@collect }
+                val p = app.repo.addFile(editing?.name ?: name ?: filesName, stream, editing)
+                nav.reset(Route.Main)
+                app.refresh(p.id, force = true)
+            } catch (_: SourceException) { notice = badFile } catch (_: java.io.IOException) { notice = badFile } catch (_: SecurityException) { notice = badFile }
+        }
+    }
+    LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
+
+    val profile = list.firstOrNull()
+    LaunchedEffect(profile?.id) { profile?.let { app.refresh(it.id) } }
+    if (profile == null && nav.top.route !is Route.Login) nav.reset(Route.Login())
+
+    MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
+        CompositionLocalProvider(LocalNav provides nav, LocalApp provides app) {
+            Box(Modifier.fillMaxSize().background(Ink.ground)) {
+                val entry = nav.top
+                BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
+                key(entry, profile?.id) {
+                    val alpha = remember { Animatable(0f) }
+                    LaunchedEffect(Unit) { alpha.animateTo(1f, tween(220)) }
+                    Box(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha.value }) {
+                        if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
+                        else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
+                    }
+                }
+                notice?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
+            }
+        }
+    }
+}
+
+/** The name a person would recognise; the address itself often ends in a number. */
+private fun fileName(app: FinestraApp, uri: Uri): String? {
+    val shown = runCatching {
+        app.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+    }.getOrNull()
+    return (shown ?: uri.lastPathSegment?.substringAfterLast('/'))?.removeSuffix(".m3u8")?.removeSuffix(".m3u")?.ifBlank { null }
+}
+
+@Composable
+fun Toast(text: String, modifier: Modifier) = Text(
+    text, modifier.padding(bottom = 40.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
+)
+
+@Composable
+private fun Screen(entry: Entry, profiles: List<app.finestra.tv.catalog.Profile>, onExit: () -> Unit) {
+    val m = entry.memoryFor(LocalProfile.current.id)
+    when (val r = entry.route) {
+        Route.Main -> Main(m, onExit)
+        is Route.Details -> DetailsScreen(m, r.item)
+        is Route.All -> AllScreen(m, r.kind, r.category)
+        is Route.Categories -> CategoriesScreen(m, r.kind)
+        is Route.Guide -> GuideScreen(m, r.category)
+        is Route.CatchUp -> CatchUpScreen(m, r.channel)
+        Route.Settings -> SettingsScreen(m, profiles)
+        is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> PlayerScreen(r)
+        is Route.Ask -> AskScreen(m, r)
+        is Route.Login -> Unit
+    }
+}
+
+@Composable
+private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
+    val nav = LocalNav.current
+    Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
+        Text(r.text, Modifier.widthIn(max = 560.dp), style = Type.row, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Spacer(Modifier.height(26.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Pill(m, "no", stringResource(R.string.cancel), { nav.pop() }, initial = true)
+            Pill(m, "yes", r.yes, { nav.pop(); r.action() })
+        }
+    }
+}
+
+@Composable
+private fun Main(m: ScreenMemory, onExit: () -> Unit) {
+    val nav = LocalNav.current
+    var tab by remember { mutableStateOf(m.values["tab"] as Tab? ?: Tab.HOME) }
+    val memories = remember { @Suppress("UNCHECKED_CAST") (m.values.getOrPut("tabs") { Tab.entries.associateWith { ScreenMemory() } } as Map<Tab, ScreenMemory>) }
+    val current = memories.getValue(tab)
+    // Coming back from another screen: hand the focus request on to the tab that was open.
+    remember { if (m.pending != null || m.values["left"] == true) { current.pending = current.last; m.pending = null }; m.values["left"] = true }
+    var inTabs by remember { mutableStateOf(false) }
+    val content = remember { FocusRequester() }
+    val requesters = remember { Tab.entries.associateWith { FocusRequester() } }
+    BackHandler {
+        when {
+            !inTabs -> runCatching { requesters.getValue(tab).requestFocus() }
+            tab != Tab.HOME -> { tab = Tab.HOME; m.values["tab"] = tab; runCatching { requesters.getValue(Tab.HOME).requestFocus() } }
+            else -> onExit()
+        }
+    }
+    var atTop by remember { mutableStateOf(true) }
+    Box(Modifier.fillMaxSize()) {
+        // The bar floats over the page, so the usual nearest-neighbour search cannot be trusted between them.
+        Box(
+            Modifier.fillMaxSize().focusRequester(content)
+                .focusProperties { this.onExit = { if (requestedFocusDirection == FocusDirection.Up) requesters.getValue(tab).requestFocus() } }
+                .focusRestorer().focusGroup(),
+        ) {
+            key(tab) {
+                val report = { top: Boolean -> atTop = top }
+                when (tab) {
+                    Tab.HOME -> HomeScreen(current, report)
+                    Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, report)
+                    Tab.SERIES -> BrowseScreen(current, Kind.SERIES, report)
+                    Tab.LIVE -> LiveScreen(current)
+                    Tab.SEARCH -> SearchScreen(current)
+                }
+            }
+        }
+        val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.LIVE || tab == Tab.SEARCH) 1f else 0f, tween(180), label = "tabs")
+        Row(
+            Modifier.align(Alignment.TopCenter).padding(top = 22.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
+                .onPreviewKeyEvent {
+                    val down = it.key == Key.DirectionDown
+                    if (down && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }
+                    down
+                }
+                .clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search)
+            for (t in Tab.entries) TabItem(requesters.getValue(t), t == tab, inTabs, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
+                if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
+            }) { runCatching { requesters.getValue(t).requestFocus() } }
+            val gear = remember { FocusRequester() }
+            TabItem(gear, false, inTabs, null, Icons.Rounded.Settings, {}) { nav.push(Route.Settings) }
+        }
+    }
+}
+
+@Composable
+private fun TabItem(requester: FocusRequester, selected: Boolean, active: Boolean, text: String?, icon: androidx.compose.ui.graphics.vector.ImageVector?, onSelect: () -> Unit, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    // A short pause, so sweeping across the bar does not build every screen on the way.
+    if (focused) LaunchedEffect(Unit) { delay(140); onSelect() }
+    val fg = if (focused) Color.Black else if (selected) Ink.text else Ink.soft
+    Box(
+        Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused }
+            .clickable(remember { MutableInteractionSource() }, null, onClick = onClick)
+            .clip(CircleShape).background(if (focused) Color.White else if (selected && !active) Color(0x33FFFFFF) else Color.Transparent)
+            .padding(horizontal = if (text == null || icon != null) 13.dp else 17.dp, vertical = 7.dp),
+    ) {
+        if (icon != null) Icon(icon, text, Modifier.size(18.dp), tint = fg) else Text(text!!, style = Type.label, color = fg)
+    }
+}

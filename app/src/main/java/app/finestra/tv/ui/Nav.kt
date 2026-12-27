@@ -1,0 +1,88 @@
+package app.finestra.tv.ui
+
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.runtime.*
+import app.finestra.tv.FinestraApp
+import app.finestra.tv.catalog.*
+import app.finestra.tv.source.Kind
+import kotlinx.coroutines.flow.Flow
+
+enum class Tab { HOME, FILMS, SERIES, LIVE, SEARCH }
+
+sealed interface Route {
+    data object Main : Route
+    data class Login(val editing: Profile? = null) : Route
+    data class Details(val item: Item) : Route
+    data class All(val kind: Kind, val category: Category?) : Route
+    data class Categories(val kind: Kind) : Route
+    data class Guide(val category: String?) : Route
+    data class CatchUp(val channel: Item) : Route
+    data object Settings : Route
+    data class Film(val item: Item, val startMs: Long) : Route
+    data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
+    data class Channel(val channel: Item, val list: List<Item>) : Route
+    data class Past(val channel: Item, val programme: Programme) : Route
+    data class Ask(val text: String, val yes: String, val action: () -> Unit) : Route
+}
+
+/** Remembers scroll, loaded content and focus for a screen while others are on top of it. */
+class ScreenMemory {
+    var last: String? = null
+    var pending: String? = null
+    private val lists = HashMap<String, LazyListState>()
+    private val grids = HashMap<String, LazyGridState>()
+    val values = HashMap<String, Any?>()
+    fun list(id: String) = lists.getOrPut(id) { LazyListState() }
+    fun grid(id: String) = grids.getOrPut(id) { LazyGridState() }
+}
+
+class Entry(val route: Route) {
+    var memory = ScreenMemory(); private set
+    private var owner = 0L
+
+    /** What a screen remembers belongs to one profile and is dropped when another takes over. */
+    fun memoryFor(profile: Long): ScreenMemory {
+        if (owner != 0L && owner != profile) memory = ScreenMemory()
+        owner = profile
+        return memory
+    }
+}
+
+class Navigator {
+    val stack = mutableStateListOf<Entry>()
+    val top get() = stack.last()
+    fun push(r: Route) { stack += Entry(r) }
+    fun pop() {
+        if (stack.size < 2) return
+        stack.removeAt(stack.lastIndex)
+        top.memory.pending = top.memory.last
+    }
+    fun replaceTop(r: Route) { stack[stack.lastIndex] = Entry(r) }
+    fun reset(r: Route) { stack.clear(); stack += Entry(r) }
+}
+
+val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }
+val LocalApp = staticCompositionLocalOf<FinestraApp> { error("app") }
+val LocalProfile = compositionLocalOf<Profile> { error("profile") }
+
+/** Loads once per [keys]; on return to a screen the earlier value is there from the first frame. */
+@Composable
+fun <T> loaded(memory: ScreenMemory, id: String, vararg keys: Any?, load: suspend () -> T): State<T?> {
+    @Suppress("UNCHECKED_CAST")
+    val state = remember(id) { mutableStateOf(memory.values[id] as T?) }
+    LaunchedEffect(id, *keys) {
+        val v = load()
+        memory.values[id] = v
+        state.value = v
+    }
+    return state
+}
+
+@Composable
+fun <T> Flow<T>.kept(memory: ScreenMemory, id: String): State<T?> {
+    @Suppress("UNCHECKED_CAST")
+    val state = remember(id) { mutableStateOf(memory.values[id] as T?) }
+    LaunchedEffect(id) { collect { memory.values[id] = it; state.value = it } }
+    return state
+}

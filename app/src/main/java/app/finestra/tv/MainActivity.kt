@@ -1,0 +1,37 @@
+package app.finestra.tv
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.IntentCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import app.finestra.tv.ui.Root
+
+class MainActivity : ComponentActivity() {
+    /** A playlist file opened from a file manager, waiting to be imported. */
+    private val incoming = mutableStateOf<Uri?>(null)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
+        if (savedInstanceState == null) incoming.value = fileFrom(intent)
+        setContent { Root(application as FinestraApp, incoming, onExit = ::finish) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        fileFrom(intent)?.let { incoming.value = it }
+    }
+
+    private fun fileFrom(i: Intent?): Uri? = when (i?.action) {
+        Intent.ACTION_VIEW -> i.data
+        Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri::class.java)
+        else -> null
+    }?.takeIf { it.scheme == "content" }
+}
