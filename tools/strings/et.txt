@@ -99,7 +99,7 @@ match_rate_desc|Sujuvam liikumine. Ekraan võib hetkeks mustaks minna.
 always_decode|Dekodeeri heli alati
 always_decode_desc|Lülita sisse, kui mõnel filmil pole heli.
 home_shelf|Kuva teleri avakuval
-home_shelf_desc|Pooleli filmid ja sarjad ning hiljutised kanalid. Avakuva rakendus näeb nende pealkirju. Täiskasvanutele mõeldud sisu ei kuvata kunagi.
+home_shelf_desc|Pooleli filmid ja sarjad ning hiljutised kanalid. Avakuva rakendus näeb nende pealkirju ja pilte. Täiskasvanutele mõeldud sisu ei kuvata kunagi.
 clear_history|Kustuta vaatamisajalugu
 clear_history_ask|Kas kustutada kõik jaotisest „Jätka vaatamist“ ja kõik vaatamismärked?
 clear|Kustuta

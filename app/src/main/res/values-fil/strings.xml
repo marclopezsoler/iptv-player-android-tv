@@ -100,7 +100,7 @@
     <string name="always_decode">Palaging i-decode ang audio</string>
     <string name="always_decode_desc">I-on kung walang tunog ang ilang pelikula.</string>
     <string name="home_shelf">Ipakita sa home screen ng TV</string>
-    <string name="home_shelf_desc">Mga hindi pa tapos na pelikula at serye, at mga kamakailang channel. Mababasa ng home screen app ang mga pamagat ng mga ito. Hindi kailanman kasama ang content na pang-adult.</string>
+    <string name="home_shelf_desc">Mga hindi pa tapos na pelikula at serye, at mga kamakailang channel. Makikita ng home screen app ang mga pamagat at larawan ng mga ito. Hindi kailanman kasama ang content na pang-adult.</string>
     <string name="clear_history">I-clear ang history ng panonood</string>
     <string name="clear_history_ask">I-clear ang lahat ng nasa “Ituloy ang panonood” at lahat ng markang napanood na?</string>
     <string name="clear">I-clear</string>

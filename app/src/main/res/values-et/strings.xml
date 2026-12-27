@@ -100,7 +100,7 @@
     <string name="always_decode">Dekodeeri heli alati</string>
     <string name="always_decode_desc">Lülita sisse, kui mõnel filmil pole heli.</string>
     <string name="home_shelf">Kuva teleri avakuval</string>
-    <string name="home_shelf_desc">Pooleli filmid ja sarjad ning hiljutised kanalid. Avakuva rakendus näeb nende pealkirju. Täiskasvanutele mõeldud sisu ei kuvata kunagi.</string>
+    <string name="home_shelf_desc">Pooleli filmid ja sarjad ning hiljutised kanalid. Avakuva rakendus näeb nende pealkirju ja pilte. Täiskasvanutele mõeldud sisu ei kuvata kunagi.</string>
     <string name="clear_history">Kustuta vaatamisajalugu</string>
     <string name="clear_history_ask">Kas kustutada kõik jaotisest „Jätka vaatamist“ ja kõik vaatamismärked?</string>
     <string name="clear">Kustuta</string>

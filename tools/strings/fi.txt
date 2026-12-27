@@ -99,7 +99,7 @@ match_rate_desc|Sulavampi liike. Näyttö voi hetkeksi pimentyä.
 always_decode|Dekoodaa ääni aina
 always_decode_desc|Ota käyttöön, jos joistakin elokuvista puuttuu ääni.
 home_shelf|Näytä TV:n aloitusnäytöllä
-home_shelf_desc|Kesken jääneet elokuvat ja sarjat sekä viimeksi katsotut kanavat. Aloitusnäytön sovellus voi lukea niiden nimet. Ei koskaan aikuisviihdettä.
+home_shelf_desc|Kesken jääneet elokuvat ja sarjat sekä viimeksi katsotut kanavat. Aloitusnäytön sovellus voi nähdä niiden nimet ja kuvat. Ei koskaan aikuisviihdettä.
 clear_history|Tyhjennä katseluhistoria
 clear_history_ask|Tyhjennetäänkö ”Jatka katselua” -lista ja kaikki katselumerkinnät?
 clear|Tyhjennä

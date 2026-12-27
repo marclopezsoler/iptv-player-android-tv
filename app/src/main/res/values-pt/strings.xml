@@ -100,7 +100,7 @@
     <string name="always_decode">Descodificar sempre o áudio</string>
     <string name="always_decode_desc">Ative se alguns filmes não tiverem som.</string>
     <string name="home_shelf">Mostrar no ecrã principal da TV</string>
-    <string name="home_shelf_desc">Filmes e séries por acabar e canais recentes. A aplicação do ecrã principal pode ler os títulos. Nunca conteúdo para adultos.</string>
+    <string name="home_shelf_desc">Filmes e séries por acabar e canais recentes. A aplicação do ecrã principal pode ver os títulos e as imagens. Nunca conteúdo para adultos.</string>
     <string name="clear_history">Limpar histórico</string>
     <string name="clear_history_ask">Limpar tudo em «Continuar a ver» e todas as marcas de visto?</string>
     <string name="clear">Limpar</string>

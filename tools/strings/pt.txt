@@ -99,7 +99,7 @@ match_rate_desc|Movimento mais fluido. O ecrã pode ficar preto por instantes.
 always_decode|Descodificar sempre o áudio
 always_decode_desc|Ative se alguns filmes não tiverem som.
 home_shelf|Mostrar no ecrã principal da TV
-home_shelf_desc|Filmes e séries por acabar e canais recentes. A aplicação do ecrã principal pode ler os títulos. Nunca conteúdo para adultos.
+home_shelf_desc|Filmes e séries por acabar e canais recentes. A aplicação do ecrã principal pode ver os títulos e as imagens. Nunca conteúdo para adultos.
 clear_history|Limpar histórico
 clear_history_ask|Limpar tudo em «Continuar a ver» e todas as marcas de visto?
 clear|Limpar

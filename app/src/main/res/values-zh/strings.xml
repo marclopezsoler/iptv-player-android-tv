@@ -100,7 +100,7 @@
     <string name="always_decode">始终解码音频</string>
     <string name="always_decode_desc">如果部分电影没有声音，请开启此项。</string>
     <string name="home_shelf">在电视主屏幕上显示</string>
-    <string name="home_shelf_desc">未看完的电影和剧集，以及最近观看的频道。主屏幕应用可以读取其标题。绝不包含成人内容。</string>
+    <string name="home_shelf_desc">未看完的电影和剧集，以及最近观看的频道。主屏幕应用可以读取其标题和图片。绝不包含成人内容。</string>
     <string name="clear_history">清除观看记录</string>
     <string name="clear_history_ask">要清除“继续观看”中的所有内容和全部已观看标记吗？</string>
     <string name="clear">清除</string>

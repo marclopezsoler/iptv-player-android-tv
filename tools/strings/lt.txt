@@ -99,7 +99,7 @@ match_rate_desc|Sklandesnis judesys. Ekranas gali trumpam užtemti.
 always_decode|Visada dekoduoti garsą
 always_decode_desc|Įjunkite, jei kai kurie filmai neturi garso.
 home_shelf|Rodyti televizoriaus pradžios ekrane
-home_shelf_desc|Nebaigti žiūrėti filmai ir serialai bei neseniai žiūrėti kanalai. Pradžios ekrano programa gali matyti jų pavadinimus. Suaugusiesiems skirtas turinys nerodomas niekada.
+home_shelf_desc|Nebaigti žiūrėti filmai ir serialai bei neseniai žiūrėti kanalai. Pradžios ekrano programa gali matyti jų pavadinimus ir paveikslėlius. Suaugusiesiems skirtas turinys nerodomas niekada.
 clear_history|Išvalyti žiūrėjimo istoriją
 clear_history_ask|Išvalyti viską, kas yra skiltyje „Žiūrėti toliau“, ir visas peržiūros žymas?
 clear|Išvalyti

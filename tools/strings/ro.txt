@@ -99,7 +99,7 @@ match_rate_desc|Mișcare mai fluidă. Ecranul se poate înnegri pentru o clipă.
 always_decode|Decodează mereu sunetul
 always_decode_desc|Activează dacă unele filme nu au sunet.
 home_shelf|Afișează pe ecranul de pornire al televizorului
-home_shelf_desc|Filme și seriale neterminate și canale recente. Aplicația ecranului de pornire le poate citi titlurile. Niciodată conținut pentru adulți.
+home_shelf_desc|Filme și seriale neterminate și canale recente. Aplicația ecranului de pornire le poate vedea titlurile și imaginile. Niciodată conținut pentru adulți.
 clear_history|Șterge istoricul vizionărilor
 clear_history_ask|Ștergi tot din „Continuă vizionarea” și toate marcajele de vizionare?
 clear|Șterge

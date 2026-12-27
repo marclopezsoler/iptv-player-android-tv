@@ -99,7 +99,7 @@ match_rate_desc|Mere flydende bevægelser. Skærmen kan kortvarigt blive sort.
 always_decode|Afkod altid lyd
 always_decode_desc|Slå til, hvis nogle film mangler lyd.
 home_shelf|Vis på tv'ets startskærm
-home_shelf_desc|Film og serier, du ikke har set færdig, og seneste kanaler. Startskærmens app kan læse titlerne. Aldrig voksenindhold.
+home_shelf_desc|Film og serier, du ikke har set færdig, og seneste kanaler. Startskærmens app kan se titler og billeder. Aldrig voksenindhold.
 clear_history|Ryd visningshistorik
 clear_history_ask|Vil du rydde alt under ”Se videre” og alle markeringer af sete titler?
 clear|Ryd

@@ -100,7 +100,7 @@
     <string name="always_decode">Zawsze dekoduj dźwięk</string>
     <string name="always_decode_desc">Włącz, jeśli niektóre filmy nie mają dźwięku.</string>
     <string name="home_shelf">Pokazuj na ekranie głównym telewizora</string>
-    <string name="home_shelf_desc">Niedokończone filmy i seriale oraz ostatnio oglądane kanały. Aplikacja ekranu głównego może odczytać ich tytuły. Nigdy treści dla dorosłych.</string>
+    <string name="home_shelf_desc">Niedokończone filmy i seriale oraz ostatnio oglądane kanały. Aplikacja ekranu głównego może zobaczyć ich tytuły i obrazy. Nigdy treści dla dorosłych.</string>
     <string name="clear_history">Wyczyść historię oglądania</string>
     <string name="clear_history_ask">Wyczyścić wszystko z sekcji „Oglądaj dalej” i wszystkie oznaczenia obejrzanych?</string>
     <string name="clear">Wyczyść</string>

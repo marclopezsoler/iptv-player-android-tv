@@ -100,7 +100,7 @@
     <string name="always_decode">Vienmēr dekodēt audio</string>
     <string name="always_decode_desc">Ieslēdziet, ja dažām filmām nav skaņas.</string>
     <string name="home_shelf">Rādīt televizora sākuma ekrānā</string>
-    <string name="home_shelf_desc">Nepabeigtās filmas un seriāli, kā arī nesen skatītie kanāli. Sākuma ekrāna lietotne var nolasīt to nosaukumus. Nekad netiek rādīts pieaugušajiem paredzēts saturs.</string>
+    <string name="home_shelf_desc">Nepabeigtās filmas un seriāli, kā arī nesen skatītie kanāli. Sākuma ekrāna lietotne var redzēt to nosaukumus un attēlus. Nekad netiek rādīts pieaugušajiem paredzēts saturs.</string>
     <string name="clear_history">Notīrīt skatīšanās vēsturi</string>
     <string name="clear_history_ask">Vai notīrīt visu sadaļā „Turpināt skatīties” un visas atzīmes par noskatīto?</string>
     <string name="clear">Notīrīt</string>

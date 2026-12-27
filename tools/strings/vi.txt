@@ -99,7 +99,7 @@ match_rate_desc|Chuyển động mượt hơn. Màn hình có thể tối đen t
 always_decode|Luôn giải mã âm thanh
 always_decode_desc|Hãy bật nếu một số phim không có tiếng.
 home_shelf|Hiện trên màn hình chính của TV
-home_shelf_desc|Phim lẻ và phim bộ đang xem dở, cùng các kênh gần đây. Ứng dụng màn hình chính có thể đọc tên của chúng. Không bao giờ có nội dung người lớn.
+home_shelf_desc|Phim lẻ và phim bộ đang xem dở, cùng các kênh gần đây. Ứng dụng màn hình chính có thể thấy tên và hình ảnh của chúng. Không bao giờ có nội dung người lớn.
 clear_history|Xóa nhật ký xem
 clear_history_ask|Xóa mọi nội dung trong “Xem tiếp” và tất cả dấu đã xem?
 clear|Xóa

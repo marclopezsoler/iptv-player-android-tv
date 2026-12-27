@@ -99,7 +99,7 @@ match_rate_desc|Gerakan lebih mulus. Layar mungkin menjadi hitam sejenak.
 always_decode|Selalu dekode audio
 always_decode_desc|Aktifkan jika ada film yang tidak bersuara.
 home_shelf|Tampilkan di layar utama TV
-home_shelf_desc|Film dan serial yang belum selesai ditonton, serta channel yang baru ditonton. Aplikasi layar utama dapat membaca judulnya. Konten dewasa tidak pernah ditampilkan.
+home_shelf_desc|Film dan serial yang belum selesai ditonton, serta channel yang baru ditonton. Aplikasi layar utama dapat melihat judul dan gambarnya. Konten dewasa tidak pernah ditampilkan.
 clear_history|Hapus histori tontonan
 clear_history_ask|Hapus semua yang ada di “Lanjutkan menonton” dan semua tanda sudah ditonton?
 clear|Hapus

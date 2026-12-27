@@ -100,7 +100,7 @@
     <string name="always_decode">آڈیو ہمیشہ ڈی کوڈ کریں</string>
     <string name="always_decode_desc">اگر کچھ فلموں میں آواز نہ ہو تو آن کریں۔</string>
     <string name="home_shelf">TV کی ہوم اسکرین پر دکھائیں</string>
-    <string name="home_shelf_desc">ادھوری فلمیں اور سیریز، اور حالیہ چینلز۔ ہوم اسکرین ایپ ان کے عنوان پڑھ سکتی ہے۔ بالغوں کا مواد کبھی نہیں۔</string>
+    <string name="home_shelf_desc">ادھوری فلمیں اور سیریز، اور حالیہ چینلز۔ ہوم اسکرین ایپ ان کے عنوان اور تصاویر دیکھ سکتی ہے۔ بالغوں کا مواد کبھی نہیں۔</string>
     <string name="clear_history">دیکھنے کی سرگزشت صاف کریں</string>
     <string name="clear_history_ask">”دیکھنا جاری رکھیں“ کی تمام چیزیں اور دیکھے جانے کے تمام نشان صاف کریں؟</string>
     <string name="clear">صاف کریں</string>

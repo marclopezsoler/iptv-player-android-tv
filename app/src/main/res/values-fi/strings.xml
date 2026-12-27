@@ -100,7 +100,7 @@
     <string name="always_decode">Dekoodaa ääni aina</string>
     <string name="always_decode_desc">Ota käyttöön, jos joistakin elokuvista puuttuu ääni.</string>
     <string name="home_shelf">Näytä TV:n aloitusnäytöllä</string>
-    <string name="home_shelf_desc">Kesken jääneet elokuvat ja sarjat sekä viimeksi katsotut kanavat. Aloitusnäytön sovellus voi lukea niiden nimet. Ei koskaan aikuisviihdettä.</string>
+    <string name="home_shelf_desc">Kesken jääneet elokuvat ja sarjat sekä viimeksi katsotut kanavat. Aloitusnäytön sovellus voi nähdä niiden nimet ja kuvat. Ei koskaan aikuisviihdettä.</string>
     <string name="clear_history">Tyhjennä katseluhistoria</string>
     <string name="clear_history_ask">Tyhjennetäänkö ”Jatka katselua” -lista ja kaikki katselumerkinnät?</string>
     <string name="clear">Tyhjennä</string>

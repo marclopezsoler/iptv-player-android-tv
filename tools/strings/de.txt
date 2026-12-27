@@ -99,7 +99,7 @@ match_rate_desc|Flüssigere Bewegungen. Der Bildschirm kann kurz schwarz werden.
 always_decode|Ton immer decodieren
 always_decode_desc|Einschalten, wenn manche Filme keinen Ton haben.
 home_shelf|Auf dem Startbildschirm des Fernsehers anzeigen
-home_shelf_desc|Angefangene Filme und Serien sowie zuletzt gesehene Sender. Die Startbildschirm-App kann ihre Titel lesen. Niemals Inhalte für Erwachsene.
+home_shelf_desc|Angefangene Filme und Serien sowie zuletzt gesehene Sender. Die Startbildschirm-App kann ihre Titel und Bilder sehen. Niemals Inhalte für Erwachsene.
 clear_history|Verlauf löschen
 clear_history_ask|Alles unter „Weiterschauen“ und alle Gesehen-Markierungen löschen?
 clear|Löschen

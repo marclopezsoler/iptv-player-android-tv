@@ -99,7 +99,7 @@ match_rate_desc|Simább mozgás. A képernyő rövid időre elsötétülhet.
 always_decode|Hang dekódolása mindig
 always_decode_desc|Kapcsold be, ha egyes filmeknek nincs hangja.
 home_shelf|Megjelenítés a tévé kezdőképernyőjén
-home_shelf_desc|Félbehagyott filmek és sorozatok, valamint legutóbbi csatornák. A kezdőképernyő alkalmazása láthatja a címüket. Felnőtt tartalom soha nem jelenik meg.
+home_shelf_desc|Félbehagyott filmek és sorozatok, valamint legutóbbi csatornák. A kezdőképernyő alkalmazása láthatja a címüket és a képüket. Felnőtt tartalom soha nem jelenik meg.
 clear_history|Előzmények törlése
 clear_history_ask|Törlöd a „Megtekintés folytatása” teljes tartalmát és az összes „megtekintve” jelölést?
 clear|Törlés

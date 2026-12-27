@@ -100,7 +100,7 @@
     <string name="always_decode">Afkod altid lyd</string>
     <string name="always_decode_desc">Slå til, hvis nogle film mangler lyd.</string>
     <string name="home_shelf">Vis på tv\'ets startskærm</string>
-    <string name="home_shelf_desc">Film og serier, du ikke har set færdig, og seneste kanaler. Startskærmens app kan læse titlerne. Aldrig voksenindhold.</string>
+    <string name="home_shelf_desc">Film og serier, du ikke har set færdig, og seneste kanaler. Startskærmens app kan se titler og billeder. Aldrig voksenindhold.</string>
     <string name="clear_history">Ryd visningshistorik</string>
     <string name="clear_history_ask">Vil du rydde alt under ”Se videre” og alle markeringer af sete titler?</string>
     <string name="clear">Ryd</string>

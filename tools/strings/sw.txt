@@ -99,7 +99,7 @@ match_rate_desc|Mwendo laini zaidi. Skrini inaweza kuwa nyeusi kwa muda mfupi.
 always_decode|Simbua sauti kila wakati
 always_decode_desc|Washa ikiwa baadhi ya filamu hazina sauti.
 home_shelf|Onyesha kwenye skrini ya kwanza ya TV
-home_shelf_desc|Filamu na mifululizo ambayo hujamaliza, na chaneli ulizotazama karibuni. Programu ya skrini ya kwanza inaweza kusoma majina yake. Maudhui ya watu wazima hayaonyeshwi kamwe.
+home_shelf_desc|Filamu na mifululizo ambayo hujamaliza, na chaneli ulizotazama karibuni. Programu ya skrini ya kwanza inaweza kuona majina na picha zake. Maudhui ya watu wazima hayaonyeshwi kamwe.
 clear_history|Futa historia ya kutazama
 clear_history_ask|Ungependa kufuta kila kitu kwenye “Endelea kutazama” na alama zote za vilivyotazamwa?
 clear|Futa

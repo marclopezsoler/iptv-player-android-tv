@@ -100,7 +100,7 @@
     <string name="always_decode">ऑडियो हमेशा डिकोड करें</string>
     <string name="always_decode_desc">अगर कुछ फ़िल्मों में आवाज़ न आए, तो इसे चालू करें।</string>
     <string name="home_shelf">टीवी की होम स्क्रीन पर दिखाएं</string>
-    <string name="home_shelf_desc">अधूरी देखी गई फ़िल्में और सीरीज़, और हाल के चैनल। होम स्क्रीन ऐप्लिकेशन इनके टाइटल पढ़ सकता है। वयस्कों वाला कॉन्टेंट कभी नहीं दिखेगा।</string>
+    <string name="home_shelf_desc">अधूरी देखी गई फ़िल्में और सीरीज़, और हाल के चैनल। होम स्क्रीन ऐप्लिकेशन इनके टाइटल और तस्वीरें देख सकता है। वयस्कों वाला कॉन्टेंट कभी नहीं दिखेगा।</string>
     <string name="clear_history">देखने का इतिहास मिटाएं</string>
     <string name="clear_history_ask">“देखना जारी रखें” की सभी चीज़ें और ‘देखा गया’ के सभी निशान मिटाएं?</string>
     <string name="clear">मिटाएं</string>

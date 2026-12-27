@@ -100,7 +100,7 @@
     <string name="always_decode">رمزگشایی همیشگی صدا</string>
     <string name="always_decode_desc">اگر بعضی فیلم‌ها صدا ندارند، روشن کنید.</string>
     <string name="home_shelf">نمایش در صفحهٔ اصلی تلویزیون</string>
-    <string name="home_shelf_desc">فیلم‌ها و سریال‌های نیمه‌تمام و کانال‌های اخیر. برنامهٔ صفحهٔ اصلی می‌تواند عنوان آن‌ها را بخواند. محتوای بزرگسالان هرگز نشان داده نمی‌شود.</string>
+    <string name="home_shelf_desc">فیلم‌ها و سریال‌های نیمه‌تمام و کانال‌های اخیر. برنامهٔ صفحهٔ اصلی می‌تواند عنوان و تصویر آن‌ها را ببیند. محتوای بزرگسالان هرگز نشان داده نمی‌شود.</string>
     <string name="clear_history">پاک کردن سابقهٔ تماشا</string>
     <string name="clear_history_ask">همهٔ موارد «ادامهٔ تماشا» و همهٔ نشان‌های دیده‌شده پاک شود؟</string>
     <string name="clear">پاک کردن</string>

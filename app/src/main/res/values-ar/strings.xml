@@ -100,7 +100,7 @@
     <string name="always_decode">فك ترميز الصوت دائمًا</string>
     <string name="always_decode_desc">يفيد تفعيله إذا كانت بعض الأفلام بلا صوت.</string>
     <string name="home_shelf">العرض على الشاشة الرئيسية للتلفزيون</string>
-    <string name="home_shelf_desc">الأفلام والمسلسلات غير المكتملة والقنوات الأخيرة. يمكن لتطبيق الشاشة الرئيسية قراءة عناوينها. لا يُعرض محتوى البالغين أبدًا.</string>
+    <string name="home_shelf_desc">الأفلام والمسلسلات غير المكتملة والقنوات الأخيرة. يمكن لتطبيق الشاشة الرئيسية قراءة عناوينها ورؤية صورها. لا يُعرض محتوى البالغين أبدًا.</string>
     <string name="clear_history">محو سجل المشاهدة</string>
     <string name="clear_history_ask">هل تريد محو كل ما في «متابعة المشاهدة» وجميع علامات المشاهدة؟</string>
     <string name="clear">محو</string>

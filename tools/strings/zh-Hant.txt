@@ -99,7 +99,7 @@ match_rate_desc|畫面更流暢。螢幕可能會短暫變黑。
 always_decode|一律解碼音訊
 always_decode_desc|如果部分電影沒有聲音，請開啟這項設定。
 home_shelf|在電視主畫面上顯示
-home_shelf_desc|尚未看完的電影和影集，以及最近觀看的頻道。主畫面應用程式可以讀取其名稱。絕不包含成人內容。
+home_shelf_desc|尚未看完的電影和影集，以及最近觀看的頻道。主畫面應用程式可以讀取其名稱和圖片。絕不包含成人內容。
 clear_history|清除觀看記錄
 clear_history_ask|要清除「繼續觀看」中的所有內容和全部已觀看標記嗎？
 clear|清除

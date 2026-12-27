@@ -99,7 +99,7 @@ match_rate_desc|Mas smooth na galaw. Posibleng mag-black ang screen nang saglit.
 always_decode|Palaging i-decode ang audio
 always_decode_desc|I-on kung walang tunog ang ilang pelikula.
 home_shelf|Ipakita sa home screen ng TV
-home_shelf_desc|Mga hindi pa tapos na pelikula at serye, at mga kamakailang channel. Mababasa ng home screen app ang mga pamagat ng mga ito. Hindi kailanman kasama ang content na pang-adult.
+home_shelf_desc|Mga hindi pa tapos na pelikula at serye, at mga kamakailang channel. Makikita ng home screen app ang mga pamagat at larawan ng mga ito. Hindi kailanman kasama ang content na pang-adult.
 clear_history|I-clear ang history ng panonood
 clear_history_ask|I-clear ang lahat ng nasa “Ituloy ang panonood” at lahat ng markang napanood na?
 clear|I-clear

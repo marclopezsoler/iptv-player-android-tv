@@ -101,7 +101,7 @@
     <string name="always_decode">Always decode audio</string>
     <string name="always_decode_desc">Turn on if some films have no sound.</string>
     <string name="home_shelf">Show on the TV\'s home screen</string>
-    <string name="home_shelf_desc">Unfinished films and series, and recent channels. The home screen app can read their titles. Never adult content.</string>
+    <string name="home_shelf_desc">Unfinished films and series, and recent channels. The home screen app can see their titles and pictures. Never adult content.</string>
     <string name="clear_history">Clear viewing history</string>
     <string name="clear_history_ask">Clear everything under “Continue watching” and all watched marks?</string>
     <string name="clear">Clear</string>

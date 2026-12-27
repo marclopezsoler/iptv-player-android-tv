@@ -100,7 +100,7 @@
     <string name="always_decode">Sentiasa nyahkod audio</string>
     <string name="always_decode_desc">Hidupkan jika sesetengah filem tiada bunyi.</string>
     <string name="home_shelf">Tunjukkan pada skrin utama TV</string>
-    <string name="home_shelf_desc">Filem dan siri yang belum habis ditonton, serta saluran yang baru ditonton. Apl skrin utama boleh membaca tajuknya. Kandungan dewasa tidak sekali-kali ditunjukkan.</string>
+    <string name="home_shelf_desc">Filem dan siri yang belum habis ditonton, serta saluran yang baru ditonton. Apl skrin utama boleh melihat tajuk dan gambarnya. Kandungan dewasa tidak sekali-kali ditunjukkan.</string>
     <string name="clear_history">Kosongkan sejarah tontonan</string>
     <string name="clear_history_ask">Kosongkan semua dalam “Teruskan menonton” dan semua tanda sudah ditonton?</string>
     <string name="clear">Kosongkan</string>

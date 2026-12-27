@@ -100,7 +100,7 @@
     <string name="always_decode">Audio altijd decoderen</string>
     <string name="always_decode_desc">Zet dit aan als sommige films geen geluid hebben.</string>
     <string name="home_shelf">Tonen op het startscherm van de tv</string>
-    <string name="home_shelf_desc">Films en series die je nog niet hebt afgekeken en recente zenders. De startscherm-app kan de titels lezen. Nooit inhoud voor volwassenen.</string>
+    <string name="home_shelf_desc">Films en series die je nog niet hebt afgekeken en recente zenders. De startscherm-app kan de titels en afbeeldingen zien. Nooit inhoud voor volwassenen.</string>
     <string name="clear_history">Kijkgeschiedenis wissen</string>
     <string name="clear_history_ask">Alles onder ‘Verder kijken’ en alle markeringen voor bekeken titels wissen?</string>
     <string name="clear">Wissen</string>

@@ -99,7 +99,7 @@ match_rate_desc|Movimentos mais suaves. A tela pode ficar preta por um instante.
 always_decode|Sempre decodificar o áudio
 always_decode_desc|Ative se alguns filmes estiverem sem som.
 home_shelf|Mostrar na tela inicial da TV
-home_shelf_desc|Filmes e séries não terminados e canais recentes. O app da tela inicial pode ler os títulos. Nunca conteúdo adulto.
+home_shelf_desc|Filmes e séries não terminados e canais recentes. O app da tela inicial pode ver os títulos e as imagens. Nunca conteúdo adulto.
 clear_history|Limpar histórico
 clear_history_ask|Limpar tudo em “Continuar assistindo” e todas as marcações de assistido?
 clear|Limpar

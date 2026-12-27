@@ -100,7 +100,7 @@
     <string name="always_decode">Decodifica sempre l\'audio</string>
     <string name="always_decode_desc">Attiva se alcuni film non hanno audio.</string>
     <string name="home_shelf">Mostra nella schermata Home del televisore</string>
-    <string name="home_shelf_desc">Film e serie da finire e canali recenti. L\'app della schermata Home può leggerne i titoli. Mai contenuti per adulti.</string>
+    <string name="home_shelf_desc">Film e serie da finire e canali recenti. L\'app della schermata Home può vederne titoli e immagini. Mai contenuti per adulti.</string>
     <string name="clear_history">Cancella la cronologia</string>
     <string name="clear_history_ask">Cancellare tutto ciò che è in «Continua a guardare» e tutti i segni di visione?</string>
     <string name="clear">Cancella</string>

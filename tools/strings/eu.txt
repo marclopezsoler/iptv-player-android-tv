@@ -99,7 +99,7 @@ match_rate_desc|Mugimendu leunagoa. Pantaila une batez beltz gera daiteke.
 always_decode|Deskodetu beti audioa
 always_decode_desc|Aktibatu film batzuek soinurik ez badute.
 home_shelf|Erakutsi telebistaren hasierako pantailan
-home_shelf_desc|Amaitu gabeko filmak eta telesailak, eta azken kanalak. Hasierako pantailako aplikazioak haien izenburuak irakur ditzake. Inoiz ez helduentzako edukirik.
+home_shelf_desc|Amaitu gabeko filmak eta telesailak, eta azken kanalak. Hasierako pantailako aplikazioak haien izenburuak eta irudiak ikus ditzake. Inoiz ez helduentzako edukirik.
 clear_history|Garbitu historia
 clear_history_ask|«Jarraitu ikusten» ataleko guztia eta ikusitako marka guztiak ezabatu nahi dituzu?
 clear|Garbitu

@@ -99,7 +99,7 @@ match_rate_desc|Smoother motion. The screen may go black briefly.
 always_decode|Always decode audio
 always_decode_desc|Turn on if some films have no sound.
 home_shelf|Show on the TV's home screen
-home_shelf_desc|Unfinished films and series, and recent channels. The home screen app can read their titles. Never adult content.
+home_shelf_desc|Unfinished films and series, and recent channels. The home screen app can see their titles and pictures. Never adult content.
 clear_history|Clear viewing history
 clear_history_ask|Clear everything under “Continue watching” and all watched marks?
 clear|Clear

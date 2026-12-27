@@ -99,7 +99,7 @@ match_rate_desc|Pokreti su glađi. Zaslon se može nakratko zacrniti.
 always_decode|Uvijek dekodiraj zvuk
 always_decode_desc|Uključite ako neki filmovi nemaju zvuk.
 home_shelf|Prikaži na početnom zaslonu televizora
-home_shelf_desc|Nedovršeni filmovi i serije te nedavni kanali. Aplikacija početnog zaslona može vidjeti njihove naslove. Nikad sadržaj za odrasle.
+home_shelf_desc|Nedovršeni filmovi i serije te nedavni kanali. Aplikacija početnog zaslona može vidjeti njihove naslove i slike. Nikad sadržaj za odrasle.
 clear_history|Izbriši povijest
 clear_history_ask|Izbrisati sve pod „Nastavi gledati” i sve oznake pogledanog?
 clear|Izbriši

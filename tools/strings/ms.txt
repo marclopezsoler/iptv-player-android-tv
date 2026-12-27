@@ -99,7 +99,7 @@ match_rate_desc|Pergerakan lebih lancar. Skrin mungkin menjadi gelap seketika.
 always_decode|Sentiasa nyahkod audio
 always_decode_desc|Hidupkan jika sesetengah filem tiada bunyi.
 home_shelf|Tunjukkan pada skrin utama TV
-home_shelf_desc|Filem dan siri yang belum habis ditonton, serta saluran yang baru ditonton. Apl skrin utama boleh membaca tajuknya. Kandungan dewasa tidak sekali-kali ditunjukkan.
+home_shelf_desc|Filem dan siri yang belum habis ditonton, serta saluran yang baru ditonton. Apl skrin utama boleh melihat tajuk dan gambarnya. Kandungan dewasa tidak sekali-kali ditunjukkan.
 clear_history|Kosongkan sejarah tontonan
 clear_history_ask|Kosongkan semua dalam “Teruskan menonton” dan semua tanda sudah ditonton?
 clear|Kosongkan

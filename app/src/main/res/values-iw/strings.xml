@@ -100,7 +100,7 @@
     <string name="always_decode">פענוח אודיו תמיד</string>
     <string name="always_decode_desc">כדאי להפעיל אם יש סרטים בלי קול.</string>
     <string name="home_shelf">הצגה במסך הבית של הטלוויזיה</string>
-    <string name="home_shelf_desc">סרטים וסדרות שלא הסתיימו וערוצים אחרונים. אפליקציית מסך הבית יכולה לקרוא את השמות שלהם. תוכן למבוגרים לא יוצג אף פעם.</string>
+    <string name="home_shelf_desc">סרטים וסדרות שלא הסתיימו וערוצים אחרונים. אפליקציית מסך הבית יכולה לראות את השמות והתמונות שלהם. תוכן למבוגרים לא יוצג אף פעם.</string>
     <string name="clear_history">ניקוי היסטוריית הצפייה</string>
     <string name="clear_history_ask">לנקות את כל מה שמופיע תחת ״המשך צפייה״ ואת כל סימוני הצפייה?</string>
     <string name="clear">ניקוי</string>

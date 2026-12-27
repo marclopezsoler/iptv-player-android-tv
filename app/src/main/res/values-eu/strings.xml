@@ -100,7 +100,7 @@
     <string name="always_decode">Deskodetu beti audioa</string>
     <string name="always_decode_desc">Aktibatu film batzuek soinurik ez badute.</string>
     <string name="home_shelf">Erakutsi telebistaren hasierako pantailan</string>
-    <string name="home_shelf_desc">Amaitu gabeko filmak eta telesailak, eta azken kanalak. Hasierako pantailako aplikazioak haien izenburuak irakur ditzake. Inoiz ez helduentzako edukirik.</string>
+    <string name="home_shelf_desc">Amaitu gabeko filmak eta telesailak, eta azken kanalak. Hasierako pantailako aplikazioak haien izenburuak eta irudiak ikus ditzake. Inoiz ez helduentzako edukirik.</string>
     <string name="clear_history">Garbitu historia</string>
     <string name="clear_history_ask">«Jarraitu ikusten» ataleko guztia eta ikusitako marka guztiak ezabatu nahi dituzu?</string>
     <string name="clear">Garbitu</string>

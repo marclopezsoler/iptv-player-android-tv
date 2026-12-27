@@ -100,7 +100,7 @@
     <string name="always_decode">Hang dekódolása mindig</string>
     <string name="always_decode_desc">Kapcsold be, ha egyes filmeknek nincs hangja.</string>
     <string name="home_shelf">Megjelenítés a tévé kezdőképernyőjén</string>
-    <string name="home_shelf_desc">Félbehagyott filmek és sorozatok, valamint legutóbbi csatornák. A kezdőképernyő alkalmazása láthatja a címüket. Felnőtt tartalom soha nem jelenik meg.</string>
+    <string name="home_shelf_desc">Félbehagyott filmek és sorozatok, valamint legutóbbi csatornák. A kezdőképernyő alkalmazása láthatja a címüket és a képüket. Felnőtt tartalom soha nem jelenik meg.</string>
     <string name="clear_history">Előzmények törlése</string>
     <string name="clear_history_ask">Törlöd a „Megtekintés folytatása” teljes tartalmát és az összes „megtekintve” jelölést?</string>
     <string name="clear">Törlés</string>

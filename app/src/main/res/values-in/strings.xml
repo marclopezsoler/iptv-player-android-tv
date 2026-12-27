@@ -100,7 +100,7 @@
     <string name="always_decode">Selalu dekode audio</string>
     <string name="always_decode_desc">Aktifkan jika ada film yang tidak bersuara.</string>
     <string name="home_shelf">Tampilkan di layar utama TV</string>
-    <string name="home_shelf_desc">Film dan serial yang belum selesai ditonton, serta channel yang baru ditonton. Aplikasi layar utama dapat membaca judulnya. Konten dewasa tidak pernah ditampilkan.</string>
+    <string name="home_shelf_desc">Film dan serial yang belum selesai ditonton, serta channel yang baru ditonton. Aplikasi layar utama dapat melihat judul dan gambarnya. Konten dewasa tidak pernah ditampilkan.</string>
     <string name="clear_history">Hapus histori tontonan</string>
     <string name="clear_history_ask">Hapus semua yang ada di “Lanjutkan menonton” dan semua tanda sudah ditonton?</string>
     <string name="clear">Hapus</string>

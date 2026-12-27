@@ -99,7 +99,7 @@ match_rate_desc|Plūstošāka kustība. Ekrāns uz brīdi var kļūt melns.
 always_decode|Vienmēr dekodēt audio
 always_decode_desc|Ieslēdziet, ja dažām filmām nav skaņas.
 home_shelf|Rādīt televizora sākuma ekrānā
-home_shelf_desc|Nepabeigtās filmas un seriāli, kā arī nesen skatītie kanāli. Sākuma ekrāna lietotne var nolasīt to nosaukumus. Nekad netiek rādīts pieaugušajiem paredzēts saturs.
+home_shelf_desc|Nepabeigtās filmas un seriāli, kā arī nesen skatītie kanāli. Sākuma ekrāna lietotne var redzēt to nosaukumus un attēlus. Nekad netiek rādīts pieaugušajiem paredzēts saturs.
 clear_history|Notīrīt skatīšanās vēsturi
 clear_history_ask|Vai notīrīt visu sadaļā „Turpināt skatīties” un visas atzīmes par noskatīto?
 clear|Notīrīt

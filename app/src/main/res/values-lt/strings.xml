@@ -100,7 +100,7 @@
     <string name="always_decode">Visada dekoduoti garsą</string>
     <string name="always_decode_desc">Įjunkite, jei kai kurie filmai neturi garso.</string>
     <string name="home_shelf">Rodyti televizoriaus pradžios ekrane</string>
-    <string name="home_shelf_desc">Nebaigti žiūrėti filmai ir serialai bei neseniai žiūrėti kanalai. Pradžios ekrano programa gali matyti jų pavadinimus. Suaugusiesiems skirtas turinys nerodomas niekada.</string>
+    <string name="home_shelf_desc">Nebaigti žiūrėti filmai ir serialai bei neseniai žiūrėti kanalai. Pradžios ekrano programa gali matyti jų pavadinimus ir paveikslėlius. Suaugusiesiems skirtas turinys nerodomas niekada.</string>
     <string name="clear_history">Išvalyti žiūrėjimo istoriją</string>
     <string name="clear_history_ask">Išvalyti viską, kas yra skiltyje „Žiūrėti toliau“, ir visas peržiūros žymas?</string>
     <string name="clear">Išvalyti</string>

@@ -99,7 +99,7 @@ match_rate_desc|Mjukare rörelser. Skärmen kan bli svart en kort stund.
 always_decode|Avkoda alltid ljud
 always_decode_desc|Slå på om vissa filmer saknar ljud.
 home_shelf|Visa på tv:ns startskärm
-home_shelf_desc|Filmer och serier du inte sett klart samt senaste kanaler. Startskärmens app kan läsa titlarna. Aldrig vuxeninnehåll.
+home_shelf_desc|Filmer och serier du inte sett klart samt senaste kanaler. Startskärmens app kan se titlar och bilder. Aldrig vuxeninnehåll.
 clear_history|Rensa visningshistorik
 clear_history_ask|Vill du rensa allt under ”Fortsätt titta” och alla markeringar för sett innehåll?
 clear|Rensa

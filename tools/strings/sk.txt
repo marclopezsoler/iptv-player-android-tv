@@ -99,7 +99,7 @@ match_rate_desc|Plynulejší pohyb. Obrazovka môže na chvíľu sčernieť.
 always_decode|Vždy dekódovať zvuk
 always_decode_desc|Zapnite, ak niektoré filmy nemajú zvuk.
 home_shelf|Zobrazovať na domovskej obrazovke televízora
-home_shelf_desc|Rozpozerané filmy a seriály a naposledy sledované kanály. Aplikácia domovskej obrazovky môže čítať ich názvy. Nikdy obsah pre dospelých.
+home_shelf_desc|Rozpozerané filmy a seriály a naposledy sledované kanály. Aplikácia domovskej obrazovky môže vidieť ich názvy a obrázky. Nikdy obsah pre dospelých.
 clear_history|Vymazať históriu sledovania
 clear_history_ask|Vymazať všetko v časti „Pokračovať v sledovaní“ a všetky označenia pozretých?
 clear|Vymazať

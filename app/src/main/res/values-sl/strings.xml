@@ -100,7 +100,7 @@
     <string name="always_decode">Vedno dekodiraj zvok</string>
     <string name="always_decode_desc">Vklopite, če nekateri filmi nimajo zvoka.</string>
     <string name="home_shelf">Pokaži na začetnem zaslonu televizorja</string>
-    <string name="home_shelf_desc">Nedokončani filmi in serije ter nedavni kanali. Aplikacija začetnega zaslona lahko vidi njihove naslove. Nikoli vsebine za odrasle.</string>
+    <string name="home_shelf_desc">Nedokončani filmi in serije ter nedavni kanali. Aplikacija začetnega zaslona lahko vidi njihove naslove in slike. Nikoli vsebine za odrasle.</string>
     <string name="clear_history">Izbriši zgodovino</string>
     <string name="clear_history_ask">Želite izbrisati vse v razdelku »Nadaljuj z ogledom« in vse oznake ogledanega?</string>
     <string name="clear">Izbriši</string>

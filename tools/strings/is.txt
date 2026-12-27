@@ -99,7 +99,7 @@ match_rate_desc|Mýkri hreyfingar. Skjárinn getur orðið svartur í smástund.
 always_decode|Afkóða alltaf hljóð
 always_decode_desc|Kveiktu á þessu ef hljóð vantar í sumar myndir.
 home_shelf|Sýna á heimaskjá sjónvarpsins
-home_shelf_desc|Kvikmyndir og þáttaraðir sem þú átt eftir að klára og nýlegar rásir. Heimaskjárinn getur lesið titlana. Aldrei efni fyrir fullorðna.
+home_shelf_desc|Kvikmyndir og þáttaraðir sem þú átt eftir að klára og nýlegar rásir. Heimaskjárinn getur séð titla og myndir. Aldrei efni fyrir fullorðna.
 clear_history|Hreinsa áhorfsferil
 clear_history_ask|Hreinsa allt undir „Halda áfram að horfa“ og allar merkingar um áhorf?
 clear|Hreinsa

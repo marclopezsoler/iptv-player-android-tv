@@ -100,7 +100,7 @@
     <string name="always_decode">Sempre decodificar o áudio</string>
     <string name="always_decode_desc">Ative se alguns filmes estiverem sem som.</string>
     <string name="home_shelf">Mostrar na tela inicial da TV</string>
-    <string name="home_shelf_desc">Filmes e séries não terminados e canais recentes. O app da tela inicial pode ler os títulos. Nunca conteúdo adulto.</string>
+    <string name="home_shelf_desc">Filmes e séries não terminados e canais recentes. O app da tela inicial pode ver os títulos e as imagens. Nunca conteúdo adulto.</string>
     <string name="clear_history">Limpar histórico</string>
     <string name="clear_history_ask">Limpar tudo em “Continuar assistindo” e todas as marcações de assistido?</string>
     <string name="clear">Limpar</string>

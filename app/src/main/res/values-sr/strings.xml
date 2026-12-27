@@ -100,7 +100,7 @@
     <string name="always_decode">Увек декодирај звук</string>
     <string name="always_decode_desc">Укључите ако неки филмови немају звук.</string>
     <string name="home_shelf">Прикажи на почетном екрану телевизора</string>
-    <string name="home_shelf_desc">Недогледани филмови и серије и недавни канали. Апликација почетног екрана може да види њихове наслове. Никад садржај за одрасле.</string>
+    <string name="home_shelf_desc">Недогледани филмови и серије и недавни канали. Апликација почетног екрана може да види њихове наслове и слике. Никад садржај за одрасле.</string>
     <string name="clear_history">Обриши историју</string>
     <string name="clear_history_ask">Желите ли да обришете све из одељка „Настави гледање“ и све ознаке да је нешто одгледано?</string>
     <string name="clear">Обриши</string>

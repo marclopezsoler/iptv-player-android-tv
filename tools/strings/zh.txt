@@ -99,7 +99,7 @@ match_rate_desc|画面更流畅。屏幕可能会短暂黑屏。
 always_decode|始终解码音频
 always_decode_desc|如果部分电影没有声音，请开启此项。
 home_shelf|在电视主屏幕上显示
-home_shelf_desc|未看完的电影和剧集，以及最近观看的频道。主屏幕应用可以读取其标题。绝不包含成人内容。
+home_shelf_desc|未看完的电影和剧集，以及最近观看的频道。主屏幕应用可以读取其标题和图片。绝不包含成人内容。
 clear_history|清除观看记录
 clear_history_ask|要清除“继续观看”中的所有内容和全部已观看标记吗？
 clear|清除

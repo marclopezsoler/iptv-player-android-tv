@@ -99,7 +99,7 @@ match_rate_desc|Movemento máis fluído. A pantalla pode quedar negra un momento
 always_decode|Descodificar sempre o audio
 always_decode_desc|Actívao se algunha película non ten son.
 home_shelf|Mostrar na pantalla de inicio do televisor
-home_shelf_desc|Películas e series a medias, e canles recentes. A aplicación da pantalla de inicio pode ler os seus títulos. Nunca contido para adultos.
+home_shelf_desc|Películas e series a medias, e canles recentes. A aplicación da pantalla de inicio pode ver os seus títulos e imaxes. Nunca contido para adultos.
 clear_history|Borrar o historial
 clear_history_ask|Borrar todo o que hai en «Seguir vendo» e todas as marcas de visto?
 clear|Borrar

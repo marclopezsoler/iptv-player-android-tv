@@ -99,7 +99,7 @@ match_rate_desc|Moviment més fluid. La pantalla pot quedar negra un moment.
 always_decode|Descodifica sempre l'àudio
 always_decode_desc|Activa-ho si alguna pel·lícula no té so.
 home_shelf|Mostra a la pantalla d'inici del televisor
-home_shelf_desc|Pel·lícules i sèries a mitges, i canals recents. L'aplicació de la pantalla d'inici en pot llegir els títols. Mai contingut per a adults.
+home_shelf_desc|Pel·lícules i sèries a mitges, i canals recents. L'aplicació de la pantalla d'inici en pot veure els títols i les imatges. Mai contingut per a adults.
 clear_history|Esborra l'historial
 clear_history_ask|Vols esborrar tot el que hi ha a «Continua mirant» i totes les marques de vist?
 clear|Esborra

@@ -99,7 +99,7 @@ match_rate_desc|Daha akıcı hareket. Ekran kısa süre kararabilir.
 always_decode|Sesin kodunu her zaman çöz
 always_decode_desc|Bazı filmlerde ses yoksa açın.
 home_shelf|TV'nin ana ekranında göster
-home_shelf_desc|Yarım kalan film ve diziler ile son izlenen kanallar. Ana ekran uygulaması bunların adlarını okuyabilir. Yetişkin içerikleri asla gösterilmez.
+home_shelf_desc|Yarım kalan film ve diziler ile son izlenen kanallar. Ana ekran uygulaması bunların adlarını ve görsellerini görebilir. Yetişkin içerikleri asla gösterilmez.
 clear_history|Geçmişi temizle
 clear_history_ask|“İzlemeye devam et” bölümündeki her şey ve tüm izlendi işaretleri temizlensin mi?
 clear|Temizle

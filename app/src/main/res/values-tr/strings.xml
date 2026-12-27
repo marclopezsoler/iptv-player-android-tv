@@ -100,7 +100,7 @@
     <string name="always_decode">Sesin kodunu her zaman çöz</string>
     <string name="always_decode_desc">Bazı filmlerde ses yoksa açın.</string>
     <string name="home_shelf">TV\'nin ana ekranında göster</string>
-    <string name="home_shelf_desc">Yarım kalan film ve diziler ile son izlenen kanallar. Ana ekran uygulaması bunların adlarını okuyabilir. Yetişkin içerikleri asla gösterilmez.</string>
+    <string name="home_shelf_desc">Yarım kalan film ve diziler ile son izlenen kanallar. Ana ekran uygulaması bunların adlarını ve görsellerini görebilir. Yetişkin içerikleri asla gösterilmez.</string>
     <string name="clear_history">Geçmişi temizle</string>
     <string name="clear_history_ask">“İzlemeye devam et” bölümündeki her şey ve tüm izlendi işaretleri temizlensin mi?</string>
     <string name="clear">Temizle</string>

@@ -100,7 +100,7 @@
     <string name="always_decode">Luôn giải mã âm thanh</string>
     <string name="always_decode_desc">Hãy bật nếu một số phim không có tiếng.</string>
     <string name="home_shelf">Hiện trên màn hình chính của TV</string>
-    <string name="home_shelf_desc">Phim lẻ và phim bộ đang xem dở, cùng các kênh gần đây. Ứng dụng màn hình chính có thể đọc tên của chúng. Không bao giờ có nội dung người lớn.</string>
+    <string name="home_shelf_desc">Phim lẻ và phim bộ đang xem dở, cùng các kênh gần đây. Ứng dụng màn hình chính có thể thấy tên và hình ảnh của chúng. Không bao giờ có nội dung người lớn.</string>
     <string name="clear_history">Xóa nhật ký xem</string>
     <string name="clear_history_ask">Xóa mọi nội dung trong “Xem tiếp” và tất cả dấu đã xem?</string>
     <string name="clear">Xóa</string>

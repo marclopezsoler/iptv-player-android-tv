@@ -100,7 +100,7 @@
     <string name="always_decode">Decodează mereu sunetul</string>
     <string name="always_decode_desc">Activează dacă unele filme nu au sunet.</string>
     <string name="home_shelf">Afișează pe ecranul de pornire al televizorului</string>
-    <string name="home_shelf_desc">Filme și seriale neterminate și canale recente. Aplicația ecranului de pornire le poate citi titlurile. Niciodată conținut pentru adulți.</string>
+    <string name="home_shelf_desc">Filme și seriale neterminate și canale recente. Aplicația ecranului de pornire le poate vedea titlurile și imaginile. Niciodată conținut pentru adulți.</string>
     <string name="clear_history">Șterge istoricul vizionărilor</string>
     <string name="clear_history_ask">Ștergi tot din „Continuă vizionarea” și toate marcajele de vizionare?</string>
     <string name="clear">Șterge</string>

@@ -100,7 +100,7 @@
     <string name="always_decode">Toujours décoder l\'audio</string>
     <string name="always_decode_desc">À activer si certains films n\'ont pas de son.</string>
     <string name="home_shelf">Afficher sur l\'écran d\'accueil du téléviseur</string>
-    <string name="home_shelf_desc">Films et séries en cours, et chaînes récentes. L\'application d\'accueil peut lire leurs titres. Jamais de contenu pour adultes.</string>
+    <string name="home_shelf_desc">Films et séries en cours, et chaînes récentes. L\'application d\'accueil peut voir leurs titres et leurs images. Jamais de contenu pour adultes.</string>
     <string name="clear_history">Effacer l\'historique</string>
     <string name="clear_history_ask">Effacer tout le contenu de « Reprendre la lecture » et toutes les marques de lecture ?</string>
     <string name="clear">Effacer</string>

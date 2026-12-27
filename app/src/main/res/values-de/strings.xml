@@ -100,7 +100,7 @@
     <string name="always_decode">Ton immer decodieren</string>
     <string name="always_decode_desc">Einschalten, wenn manche Filme keinen Ton haben.</string>
     <string name="home_shelf">Auf dem Startbildschirm des Fernsehers anzeigen</string>
-    <string name="home_shelf_desc">Angefangene Filme und Serien sowie zuletzt gesehene Sender. Die Startbildschirm-App kann ihre Titel lesen. Niemals Inhalte für Erwachsene.</string>
+    <string name="home_shelf_desc">Angefangene Filme und Serien sowie zuletzt gesehene Sender. Die Startbildschirm-App kann ihre Titel und Bilder sehen. Niemals Inhalte für Erwachsene.</string>
     <string name="clear_history">Verlauf löschen</string>
     <string name="clear_history_ask">Alles unter „Weiterschauen“ und alle Gesehen-Markierungen löschen?</string>
     <string name="clear">Löschen</string>

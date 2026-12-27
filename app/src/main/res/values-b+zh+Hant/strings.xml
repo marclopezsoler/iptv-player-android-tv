@@ -100,7 +100,7 @@
     <string name="always_decode">一律解碼音訊</string>
     <string name="always_decode_desc">如果部分電影沒有聲音，請開啟這項設定。</string>
     <string name="home_shelf">在電視主畫面上顯示</string>
-    <string name="home_shelf_desc">尚未看完的電影和影集，以及最近觀看的頻道。主畫面應用程式可以讀取其名稱。絕不包含成人內容。</string>
+    <string name="home_shelf_desc">尚未看完的電影和影集，以及最近觀看的頻道。主畫面應用程式可以讀取其名稱和圖片。絕不包含成人內容。</string>
     <string name="clear_history">清除觀看記錄</string>
     <string name="clear_history_ask">要清除「繼續觀看」中的所有內容和全部已觀看標記嗎？</string>
     <string name="clear">清除</string>

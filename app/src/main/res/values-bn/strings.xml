@@ -100,7 +100,7 @@
     <string name="always_decode">সবসময় অডিও ডিকোড করুন</string>
     <string name="always_decode_desc">কিছু সিনেমায় শব্দ না থাকলে চালু করুন।</string>
     <string name="home_shelf">টিভির হোম স্ক্রিনে দেখান</string>
-    <string name="home_shelf_desc">শেষ না করা সিনেমা ও সিরিজ এবং সাম্প্রতিক চ্যানেল। হোম স্ক্রিন অ্যাপ এগুলির নাম পড়তে পারে। প্রাপ্তবয়স্কদের কন্টেন্ট কখনও দেখানো হয় না।</string>
+    <string name="home_shelf_desc">শেষ না করা সিনেমা ও সিরিজ এবং সাম্প্রতিক চ্যানেল। হোম স্ক্রিন অ্যাপ এগুলির নাম ও ছবি দেখতে পারে। প্রাপ্তবয়স্কদের কন্টেন্ট কখনও দেখানো হয় না।</string>
     <string name="clear_history">দেখার ইতিহাস মুছুন</string>
     <string name="clear_history_ask">“দেখা চালিয়ে যান”-এর সবকিছু এবং দেখা হয়েছে এমন সব চিহ্ন মুছবেন?</string>
     <string name="clear">মুছুন</string>

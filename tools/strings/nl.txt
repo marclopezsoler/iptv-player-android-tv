@@ -99,7 +99,7 @@ match_rate_desc|Vloeiender beeld. Het scherm kan even zwart worden.
 always_decode|Audio altijd decoderen
 always_decode_desc|Zet dit aan als sommige films geen geluid hebben.
 home_shelf|Tonen op het startscherm van de tv
-home_shelf_desc|Films en series die je nog niet hebt afgekeken en recente zenders. De startscherm-app kan de titels lezen. Nooit inhoud voor volwassenen.
+home_shelf_desc|Films en series die je nog niet hebt afgekeken en recente zenders. De startscherm-app kan de titels en afbeeldingen zien. Nooit inhoud voor volwassenen.
 clear_history|Kijkgeschiedenis wissen
 clear_history_ask|Alles onder ‘Verder kijken’ en alle markeringen voor bekeken titels wissen?
 clear|Wissen

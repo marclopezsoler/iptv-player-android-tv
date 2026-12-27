@@ -99,7 +99,7 @@ match_rate_desc|Płynniejszy ruch. Ekran może na chwilę zgasnąć.
 always_decode|Zawsze dekoduj dźwięk
 always_decode_desc|Włącz, jeśli niektóre filmy nie mają dźwięku.
 home_shelf|Pokazuj na ekranie głównym telewizora
-home_shelf_desc|Niedokończone filmy i seriale oraz ostatnio oglądane kanały. Aplikacja ekranu głównego może odczytać ich tytuły. Nigdy treści dla dorosłych.
+home_shelf_desc|Niedokończone filmy i seriale oraz ostatnio oglądane kanały. Aplikacja ekranu głównego może zobaczyć ich tytuły i obrazy. Nigdy treści dla dorosłych.
 clear_history|Wyczyść historię oglądania
 clear_history_ask|Wyczyścić wszystko z sekcji „Oglądaj dalej” i wszystkie oznaczenia obejrzanych?
 clear|Wyczyść

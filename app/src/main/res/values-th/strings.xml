@@ -100,7 +100,7 @@
     <string name="always_decode">ถอดรหัสเสียงเสมอ</string>
     <string name="always_decode_desc">เปิดใช้หากภาพยนตร์บางเรื่องไม่มีเสียง</string>
     <string name="home_shelf">แสดงบนหน้าจอหลักของทีวี</string>
-    <string name="home_shelf_desc">ภาพยนตร์และซีรีส์ที่ยังดูไม่จบ และช่องที่ดูล่าสุด แอปหน้าจอหลักอ่านชื่อเรื่องเหล่านี้ได้ ไม่แสดงเนื้อหาสำหรับผู้ใหญ่</string>
+    <string name="home_shelf_desc">ภาพยนตร์และซีรีส์ที่ยังดูไม่จบ และช่องที่ดูล่าสุด แอปหน้าจอหลักเห็นชื่อเรื่องและภาพเหล่านี้ได้ ไม่แสดงเนื้อหาสำหรับผู้ใหญ่</string>
     <string name="clear_history">ล้างประวัติการดู</string>
     <string name="clear_history_ask">ล้างทุกอย่างใน “ดูต่อ” และเครื่องหมายดูแล้วทั้งหมดไหม</string>
     <string name="clear">ล้าง</string>

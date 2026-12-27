@@ -100,7 +100,7 @@
     <string name="always_decode">Decodificar siempre el audio</string>
     <string name="always_decode_desc">Actívalo si alguna película no tiene sonido.</string>
     <string name="home_shelf">Mostrar en la pantalla de inicio del televisor</string>
-    <string name="home_shelf_desc">Películas y series a medias, y canales recientes. La aplicación de la pantalla de inicio puede leer sus títulos. Nunca contenido para adultos.</string>
+    <string name="home_shelf_desc">Películas y series a medias, y canales recientes. La aplicación de la pantalla de inicio puede ver sus títulos e imágenes. Nunca contenido para adultos.</string>
     <string name="clear_history">Borrar el historial</string>
     <string name="clear_history_ask">¿Borrar todo lo que hay en «Seguir viendo» y todas las marcas de visto?</string>
     <string name="clear">Borrar</string>

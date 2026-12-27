@@ -100,7 +100,7 @@
     <string name="always_decode">Vždy dekódovat zvuk</string>
     <string name="always_decode_desc">Zapněte, pokud některé filmy nemají zvuk.</string>
     <string name="home_shelf">Zobrazovat na domovské obrazovce televize</string>
-    <string name="home_shelf_desc">Rozkoukané filmy a seriály a naposledy sledované kanály. Aplikace domovské obrazovky může číst jejich názvy. Nikdy obsah pro dospělé.</string>
+    <string name="home_shelf_desc">Rozkoukané filmy a seriály a naposledy sledované kanály. Aplikace domovské obrazovky může vidět jejich názvy a obrázky. Nikdy obsah pro dospělé.</string>
     <string name="clear_history">Vymazat historii sledování</string>
     <string name="clear_history_ask">Vymazat vše v části „Pokračovat ve sledování“ a všechna označení zhlédnutých?</string>
     <string name="clear">Vymazat</string>

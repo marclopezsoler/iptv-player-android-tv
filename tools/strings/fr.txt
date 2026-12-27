@@ -99,7 +99,7 @@ match_rate_desc|Mouvements plus fluides. L'écran peut devenir noir un instant.
 always_decode|Toujours décoder l'audio
 always_decode_desc|À activer si certains films n'ont pas de son.
 home_shelf|Afficher sur l'écran d'accueil du téléviseur
-home_shelf_desc|Films et séries en cours, et chaînes récentes. L'application d'accueil peut lire leurs titres. Jamais de contenu pour adultes.
+home_shelf_desc|Films et séries en cours, et chaînes récentes. L'application d'accueil peut voir leurs titres et leurs images. Jamais de contenu pour adultes.
 clear_history|Effacer l'historique
 clear_history_ask|Effacer tout le contenu de « Reprendre la lecture » et toutes les marques de lecture ?
 clear|Effacer

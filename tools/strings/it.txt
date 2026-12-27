@@ -99,7 +99,7 @@ match_rate_desc|Movimenti più fluidi. Lo schermo può diventare nero per un att
 always_decode|Decodifica sempre l'audio
 always_decode_desc|Attiva se alcuni film non hanno audio.
 home_shelf|Mostra nella schermata Home del televisore
-home_shelf_desc|Film e serie da finire e canali recenti. L'app della schermata Home può leggerne i titoli. Mai contenuti per adulti.
+home_shelf_desc|Film e serie da finire e canali recenti. L'app della schermata Home può vederne titoli e immagini. Mai contenuti per adulti.
 clear_history|Cancella la cronologia
 clear_history_ask|Cancellare tutto ciò che è in «Continua a guardare» e tutti i segni di visione?
 clear|Cancella

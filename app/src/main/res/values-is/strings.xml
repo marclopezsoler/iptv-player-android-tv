@@ -100,7 +100,7 @@
     <string name="always_decode">Afkóða alltaf hljóð</string>
     <string name="always_decode_desc">Kveiktu á þessu ef hljóð vantar í sumar myndir.</string>
     <string name="home_shelf">Sýna á heimaskjá sjónvarpsins</string>
-    <string name="home_shelf_desc">Kvikmyndir og þáttaraðir sem þú átt eftir að klára og nýlegar rásir. Heimaskjárinn getur lesið titlana. Aldrei efni fyrir fullorðna.</string>
+    <string name="home_shelf_desc">Kvikmyndir og þáttaraðir sem þú átt eftir að klára og nýlegar rásir. Heimaskjárinn getur séð titla og myndir. Aldrei efni fyrir fullorðna.</string>
     <string name="clear_history">Hreinsa áhorfsferil</string>
     <string name="clear_history_ask">Hreinsa allt undir „Halda áfram að horfa“ og allar merkingar um áhorf?</string>
     <string name="clear">Hreinsa</string>
