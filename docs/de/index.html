@@ -62,7 +62,7 @@ code{font:.92em ui-monospace,Menlo,monospace}
 /* The ball hangs over the edge of the first screen. That strip is extra: the next section's own screen starts below it. */
 /* Its top covers the feet of the word above it. */
 main{--h1:min(27.5vw,47vh);--h1:min(27.5vw,47svh);--top:calc(var(--h1)*.74);--ball:min(44vw,calc((100vh - var(--top))/.9));--ball:min(44vw,calc((100svh - var(--top))/.9));--over:max(0px,calc(var(--top) + var(--ball) - 100vh));--over:max(0px,calc(var(--top) + var(--ball) - 100svh))}
-.hero{position:relative;z-index:1;margin-bottom:calc(var(--over) + 12vh);height:100vh;height:100svh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
+.hero{position:relative;z-index:1;margin-bottom:var(--over);height:100vh;height:100svh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
 h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;letter-spacing:-.055em;white-space:nowrap;-webkit-user-select:none;user-select:none}
 .ball{position:absolute;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);transform-origin:50% 0}
 /* The film it is watching, on the lenses only. Without it the lenses are plain red and blue. */
@@ -184,7 +184,7 @@ footer p{max-width:62em}
 @media(max-height:480px) and (max-width:760px){main{--h1:min(28.5vw,30vh);--over:0px}.hero{height:auto;grid-template:auto auto auto/1fr}.ball{display:none}}
 /* Room between the parts, on every screen. */
 section+section{margin-top:clamp(6rem,18vh,12rem)}
-@media(hover:none){.hero{margin-bottom:calc(var(--over) + 2vh)}}
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){.hero{margin-bottom:calc(var(--over) + 12vh)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -350,13 +350,13 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
   </section>
 </main>
 <script>
-// Scrolling pulls the ball up over the word a little. Both stay clear of the next section.
-const word=document.querySelector('h1'),ball=document.querySelector('.ball'),calm=matchMedia('(prefers-reduced-motion:reduce),(hover:none)');
+// Only on a wide screen with a mouse. Some phones claim to have one, so the width counts too.
+const word=document.querySelector('h1'),ball=document.querySelector('.ball'),moves=matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 // Scrolling, the ball sinks and grows a little while the name rises. It stops short of the words that follow.
 let due=0,room=0;const beside=document.querySelectorAll('.hero>p,.hero>nav');const measure=()=>{ball.style.transform='';const b=ball.getBoundingClientRect(),n=document.querySelector('.hero~* h2');room=n?Math.max(0,Math.min(innerHeight*.24,n.getBoundingClientRect().top-b.bottom-28)):0};
-const drift=()=>{due=0;if(calm.matches&&!ball.style.transform&&!word.style.transform)return;const t=calm.matches?0:Math.max(0,Math.min(scrollY/innerHeight,1)),grow=Math.min(.06,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.08}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
-addEventListener('scroll',()=>{if(!calm.matches)due=due||requestAnimationFrame(drift)},{passive:true});calm.addEventListener('change',drift);
-const fit=()=>{measure();drift()};let wide=innerWidth;addEventListener('resize',()=>{if(calm.matches&&wide===innerWidth)return;wide=innerWidth;fit()});addEventListener('load',fit);document.fonts.ready.then(fit);fit();
+const drift=()=>{due=0;if(!moves.matches&&!ball.style.transform&&!word.style.transform)return;const t=!moves.matches?0:Math.max(0,Math.min(scrollY/innerHeight,1)),grow=Math.min(.06,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.08}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
+addEventListener('scroll',()=>{if(moves.matches)due=due||requestAnimationFrame(drift)},{passive:true});moves.addEventListener('change',drift);
+const fit=()=>{measure();drift()};let wide=innerWidth;addEventListener('resize',()=>{if(!moves.matches&&wide===innerWidth)return;wide=innerWidth;fit()});addEventListener('load',fit);document.fonts.ready.then(fit);fit();
 const film=document.querySelector('.ball video'),lit=()=>film.classList.add('on');
 film.addEventListener('playing',lit);if(!film.paused&&film.readyState>2)lit();
 new IntersectionObserver(([e])=>{if(film.currentSrc)e.isIntersecting?film.play().catch(()=>{}):film.pause()}).observe(film);
