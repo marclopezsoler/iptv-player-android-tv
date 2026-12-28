@@ -13,6 +13,8 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Now on TV: Everything on right now, sorted into football, films, news and more. From the guide, where there is one.
 - Pause live TV: Pause live TV or go back a few minutes. How far depends on the free space on your TV.
 - Reminders: OK on a programme in the guide, and Stream tells you 5 minutes before it starts, if it is open.
+- Search: The best match comes first, ready to play. It also looks through what's on right now, where there is a guide.
+- Trailers and similar titles: Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.
 - Last channel: Hold OK and jump between two channels. Good for two matches.
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
 - Favourites: Your channels, films and series in one row, next to “Continue watching”.
@@ -24,6 +26,8 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Several profiles: Keep free channels and your own services side by side.
 - Your categories: Hide or reorder them. Adult ones start hidden, without a PIN.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
+- Style: {e['say'][0]}
+- Phones: {e['phonep']}
 - Needs Android 9 or later. Tested on a Chromecast with Google TV.
 
 ## Privacy: what each party can see
@@ -43,7 +47,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.0, 2026-12-28, SHA-256 f779bffdb0084460ec77cb9e124995fca1baa8c26b1f47cd6555314f06656903)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.1, 2026-12-28, SHA-256 ec9071b9ca16ca89d7310a81da645536826beab9331b05967ea00ce266825c85)
 
 ## How to connect
 

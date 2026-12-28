@@ -29,3 +29,5 @@ The film in the character's glasses, on the website and in the app, uses short s
 Channel names and logos belong to their broadcasters.
 
 Typeface: Inter, under the SIL Open Font License, see Inter-LICENSE.txt
+
+Icons in the app: Phosphor Icons 2.1.1, (c) 2023 Phosphor Icons, MIT licence, https://phosphoricons.com, see Phosphor-LICENSE.txt

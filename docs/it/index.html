@@ -62,9 +62,9 @@ code{font:.92em ui-monospace,Menlo,monospace}
 /* The ball hangs over the edge of the first screen. That strip is extra: the next section's own screen starts below it. */
 /* Its top covers the feet of the word above it. */
 main{--h1:min(27.5vw,47vh);--h1:min(27.5vw,47dvh);--top:calc(var(--h1)*.74);--ball:min(44vw,calc((100vh - var(--top))/.9));--ball:min(44vw,calc((100dvh - var(--top))/.9));--over:max(0px,calc(var(--top) + var(--ball) - 100vh));--over:max(0px,calc(var(--top) + var(--ball) - 100dvh))}
-.hero{position:relative;z-index:1;margin-bottom:var(--over);height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
+.hero{position:relative;z-index:1;margin-bottom:calc(var(--over) + 12vh);height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
 h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;letter-spacing:-.055em;white-space:nowrap;-webkit-user-select:none;user-select:none}
-.ball{position:absolute;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);}
+.ball{position:absolute;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);transform-origin:50% 0}
 /* The film it is watching, on the lenses only. Without it the lenses are plain red and blue. */
 .ball video{position:absolute;left:13.467%;top:33.133%;width:73.2%;height:21.467%;object-fit:fill;opacity:0;transition:opacity .8s ease;-webkit-mask:url(/site/lens.webp) 0 0/100% 100% no-repeat;mask:url(/site/lens.webp) 0 0/100% 100% no-repeat}
 .ball video.on{opacity:.45}
@@ -202,13 +202,14 @@ footer p{max-width:62em}
   <section class="looks">
     <h2>Vestilo come vuoi</h2>
     <div class="names" role="tablist" aria-label="Vestilo come vuoi">
-      <button role="tab" aria-selected="true" data-img="home" data-say="Il film riempie lo schermo, il resto sta in una riga.">Barra</button>
+      <button role="tab" aria-selected="true" data-img="home" data-say="Il film riempie lo schermo e il resto galleggia su vetro liquido. Prima di Android 13, pannelli semplici.">Barra</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="rows" data-say="Menu in alto, locandine sotto.">Righe</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="tiles" data-say="Diretta, Film e Serie, a un clic.">Riquadri</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="phone" data-say="La stessa app per telefono e tablet. Scorri sull'immagine per luminosità e volume, e blocca lo schermo contro i tocchi involontari.">Telefono o tablet</button>
     </div>
     <div>
-      <div class="screen" role="tabpanel"><img class="on" src="/site/home.webp" width="1920" height="1080" alt="Il film riempie lo schermo, il resto sta in una riga."></div>
-      <p class="cap" aria-live="polite">Il film riempie lo schermo, il resto sta in una riga.</p>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/home.webp" width="1920" height="1080" alt="Il film riempie lo schermo e il resto galleggia su vetro liquido. Prima di Android 13, pannelli semplici."></div>
+      <p class="cap" aria-live="polite">Il film riempie lo schermo e il resto galleggia su vetro liquido. Prima di Android 13, pannelli semplici.</p>
     </div>
   </section>
 
@@ -243,7 +244,9 @@ footer p{max-width:62em}
   <section class="looks many">
     <h2>Cosa offre</h2>
     <div class="names" role="tablist" aria-label="Cosa offre">
-      <button role="tab" aria-selected="true" data-img="last" data-say="Tieni premuto OK e passa da un canale all'altro. Ideale per due partite.">Ultimo canale</button>
+      <button role="tab" aria-selected="true" data-img="search" data-say="Il risultato migliore per primo, pronto da guardare. Cerca anche in ciò che va in onda ora, se c'è una guida.">Ricerca</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="La pagina di un film suggerisce titoli simili e apre il trailer su YouTube, se il tuo fornitore lo indica.">Trailer e titoli simili</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="Tieni premuto OK e passa da un canale all'altro. Ideale per due partite.">Ultimo canale</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="Ferma la riproduzione quando vuoi tu e libera la connessione.">Timer di spegnimento</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="I tuoi canali, film e serie in una riga, accanto a «Continua a guardare».">Preferiti</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Film ed episodi ripartono da dove eri rimasto, e il prossimo episodio è a un tasto.">Riprendi</button>
@@ -255,8 +258,8 @@ footer p{max-width:62em}
       <button role="tab" aria-selected="false" tabindex=-1 data-img="cats" data-say="Nascondile o riordinale. Quelle per adulti sono nascoste all'inizio, senza PIN.">Le tue categorie</button>
     </div>
     <div>
-      <div class="screen" role="tabpanel"><img class="on" src="/site/last.webp" width="1920" height="1080" loading="lazy" alt="Tieni premuto OK e passa da un canale all'altro. Ideale per due partite."></div>
-      <p class="cap" aria-live="polite">Tieni premuto OK e passa da un canale all'altro. Ideale per due partite.</p>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/search.webp" width="1920" height="1080" loading="lazy" alt="Il risultato migliore per primo, pronto da guardare. Cerca anche in ciò che va in onda ora, se c'è una guida."></div>
+      <p class="cap" aria-live="polite">Il risultato migliore per primo, pronto da guardare. Cerca anche in ciò che va in onda ora, se c'è una guida.</p>
     </div>
   </section>
 
@@ -310,8 +313,8 @@ footer p{max-width:62em}
       <div class="other">
         <h3>Altri modi</h3>
         <div><h4>Con gli aggiornamenti</h4><p>Aggiungi questo indirizzo in <a href="https://obtainium.imranr.dev">Obtainium</a>, un'app open source che installa dalla fonte e ti avvisa delle nuove versioni:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Usa il file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.0/stream.apk">Scarica stream.apk</a>, copialo sulla TV con una chiavetta USB e aprilo con un gestore di file. Oppure da un computer:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Versione 2.0, <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.0">Novità</a>. SHA-256: <code>f779bffdb0084460ec77cb9e124995fca1baa8c26b1f47cd6555314f06656903</code></p></div>
+        <div><h4>Usa il file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.1/stream.apk">Scarica stream.apk</a>, copialo sulla TV con una chiavetta USB e aprilo con un gestore di file. Oppure da un computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Versione 2.1, <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.1">Novità</a>. SHA-256: <code>ec9071b9ca16ca89d7310a81da645536826beab9331b05967ea00ce266825c85</code></p></div>
       </div>
     </div>
     <p class="note">Downloader e Obtainium sono di terzi. Richiede Android 9 o successivo; provato su un Chromecast con Google TV. L'app parla 49 lingue, tradotte da un'IA.</p>
@@ -346,8 +349,11 @@ footer p{max-width:62em}
 <script>
 // Scrolling pulls the ball up over the word a little. Both stay clear of the next section.
 const word=document.querySelector('h1'),ball=document.querySelector('.ball'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-let due=0;const drift=()=>{due=0;const y=calm.matches?0:Math.max(0,Math.min(scrollY,innerHeight*1.2));word.style.transform=y?`translateY(${y*.16}px)`:'';ball.style.transform=y?`translateY(${y*-.1}px)`:''};
-addEventListener('scroll',()=>{due=due||requestAnimationFrame(drift)},{passive:true});calm.addEventListener('change',drift);drift();
+// Scrolling, the ball sinks and grows a little while the name rises. It stops short of the words that follow.
+let due=0,room=0;const beside=document.querySelectorAll('.hero>p,.hero>nav');const measure=()=>{ball.style.transform='';const b=ball.getBoundingClientRect(),n=document.querySelector('.hero~* h2');room=n?Math.max(0,Math.min(innerHeight*.24,n.getBoundingClientRect().top-b.bottom-28)):0};
+const drift=()=>{due=0;const t=calm.matches?0:Math.max(0,Math.min(scrollY/innerHeight,1)),grow=Math.min(.06,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.08}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
+addEventListener('scroll',()=>{due=due||requestAnimationFrame(drift)},{passive:true});calm.addEventListener('change',drift);
+const fit=()=>{measure();drift()};addEventListener('resize',fit);addEventListener('load',fit);document.fonts.ready.then(fit);fit();
 const film=document.querySelector('.ball video'),lit=()=>film.classList.add('on');
 film.addEventListener('playing',lit);if(!film.paused&&film.readyState>2)lit();
 new IntersectionObserver(([e])=>{if(film.currentSrc)e.isIntersecting?film.play().catch(()=>{}):film.pause()}).observe(film);
