@@ -9,6 +9,14 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Already pay for a service? Log in with Xtream Codes, an M3U link or an M3U file.
 - Stay on a channel for a moment and it starts playing behind the menu.
 - Every category in one side menu. It remembers where you stopped, on your TV only.
+- Favourites: Your channels, films and series in one row, next to “Continue watching”.
+- Resume: Films and episodes start where you stopped, and the next episode is one press away.
+- Audio and subtitles: Switch language while you watch, and choose the size of the subtitles.
+- Past programmes: Watch what has already been on, where your provider offers it.
+- Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
+- Smooth motion: Matches the TV's refresh rate to the video.
+- Several profiles: Keep free channels and your own services side by side.
+- Your categories: Hide or reorder them. Adult ones start hidden, without a PIN.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
 - Needs Android 9 or later. Tested on a Chromecast with Google TV.
 
@@ -28,7 +36,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 1.9, 2026-12-28, SHA-256 82e50cdbcc4e1f7e49fd91374b83bb1e2261eedc0864d54be329183fca3febbc)
 
 ## How to connect
 

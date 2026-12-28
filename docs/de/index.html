@@ -57,10 +57,11 @@ h2{font-size:clamp(2.1rem,min(6vw,8.5vh),5.25rem);text-wrap:balance}
 code{font:.92em ui-monospace,Menlo,monospace}
 
 /* The ball hangs over the edge of the first screen. That strip is extra: the next section's own screen starts below it. */
-main{--ball:min(38vw,62vh);--ball:min(38vw,62dvh);--over:calc(var(--ball)*.1)}
+/* Its top covers the feet of the word above it. */
+main{--h1:min(27.5vw,47vh);--h1:min(27.5vw,47dvh);--top:calc(var(--h1)*.74);--ball:min(44vw,calc((100vh - var(--top))/.9));--ball:min(44vw,calc((100dvh - var(--top))/.9));--over:max(0px,calc(var(--top) + var(--ball) - 100vh));--over:max(0px,calc(var(--top) + var(--ball) - 100dvh))}
 .hero{position:relative;z-index:1;margin-bottom:var(--over);height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
-h1{grid-column:1/-1;text-align:center;font-size:min(27.5vw,47vh);font-size:min(27.5vw,47dvh);line-height:1.02;letter-spacing:-.055em;white-space:nowrap}
-.ball{position:absolute;left:50%;bottom:calc(var(--over)*-1);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);}
+h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;letter-spacing:-.055em;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.ball{position:absolute;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);}
 /* The film it is watching, on the lenses only. Without it the lenses are plain red and blue. */
 .ball video{position:absolute;left:13.467%;top:33.133%;width:73.2%;height:21.467%;object-fit:fill;opacity:0;transition:opacity .8s ease;-webkit-mask:url(/site/lens.webp) 0 0/100% 100% no-repeat;mask:url(/site/lens.webp) 0 0/100% 100% no-repeat}
 .ball video.on{opacity:.45}
@@ -81,7 +82,7 @@ h1{grid-column:1/-1;text-align:center;font-size:min(27.5vw,47vh);font-size:min(2
 /* One screen per section. On a very small screen a section grows rather than hide anything. */
 section{min-height:100vh;min-height:100dvh;padding:clamp(1.75rem,6vh,5rem) var(--pad);display:flex;flex-direction:column;justify-content:center}
 
-.looks{display:grid;align-content:center;gap:clamp(1rem,2.5vh,2rem) clamp(2rem,5vw,5rem)}
+.looks{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(1rem,2.5vh,2rem) clamp(2rem,5vw,5rem)}
 .names{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
 .names button{font:650 clamp(1.7rem,3.3vw,3rem)/1.25 Inter,sans-serif;letter-spacing:-.03em;color:var(--mute);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
 .names button:hover{color:var(--fg)}
@@ -119,6 +120,23 @@ h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
 
+/* What it does, in short: two rows of four on a wide screen. */
+.feats{display:grid;gap:clamp(1.2rem,4vh,3rem) clamp(1.5rem,3vw,3rem);margin-top:clamp(1.5rem,5vh,3.5rem);padding:0;list-style:none}
+.feats p{margin-top:.5rem;max-width:26em}
+@media(min-width:600px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.feats{grid-template-columns:repeat(4,1fr)}}
+
+/* The easiest way takes half the width, the others share the rest. */
+@media(min-width:900px){.ways.put{grid-template-columns:1.15fr 1fr;column-gap:clamp(2.5rem,7vw,7rem)}}
+.put h3 small{display:inline-block;margin-left:.6em;padding:.3em .6em;border-radius:.4em;background:var(--fg);color:var(--on);font-size:1rem;letter-spacing:0;line-height:1;vertical-align:.15em}
+.put ol{margin-top:1.1rem;padding-left:1.5em;display:grid;gap:.8rem;font-size:1.2rem;line-height:1.4}
+.put li::marker{font-weight:650}.put li{padding-left:.3em}
+.put .type{margin-top:.6rem}.put ol .type{font-size:clamp(1.1rem,1.9vw,1.6rem)}
+.other{display:grid;gap:1.4rem;align-content:start}
+.other h4{font-size:1.15rem;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.other p{margin-top:.4rem}.other .type{font-size:1rem}
+.sum{overflow-wrap:anywhere;color:var(--mute)}
+
 .gh{justify-content:space-between;gap:2.5rem}
 .gh>div:first-child{margin:auto 0}
 .gh p.say{max-width:36em;margin:1.5rem 0 2rem;font-size:1.2rem}
@@ -131,22 +149,30 @@ footer{display:grid;gap:.6rem;font-size:.95rem}
 footer p{max-width:62em}
 
 @media(max-width:1100px){.hero p{white-space:normal;max-width:25vw}.get{height:auto}.down{padding-block:.45em}.links{white-space:normal;text-align-last:left;word-spacing:.4em}}
+/* An upright tablet: the ball fills the height, and the words have the width to themselves below it. */
+@media(min-width:761px) and (orientation:portrait){
+  main{--ball:min(94vw,calc(100vh - var(--top) - 9rem));--ball:min(94vw,calc(100dvh - var(--top) - 9rem))}
+  .hero p{white-space:nowrap;max-width:none}.get{width:min(24rem,44vw)}.links{white-space:nowrap;text-align-last:justify;word-spacing:0}
+}
 @media(max-width:760px){
-  main{--ball:min(74vw,45vh);--ball:min(74vw,45dvh)}
-  .hero{display:block}
-  h1{font-size:28.5vw;line-height:1.15}
+  main{--h1:28.5vw;--top:calc(var(--h1)*.8);--ball:min(94vw,calc(100vh - var(--top) - 16.5rem));--ball:min(94vw,calc(100dvh - var(--top) - 16.5rem))}
+  .hero{grid-template:1fr auto auto/1fr}
+  h1{line-height:1.15}
   .hero p{white-space:normal;max-width:none;padding:0;font-size:1.2rem}
-  .get{width:100%;height:auto;padding:1rem 0 0;font-size:1.2rem}.down{margin:0 0 .6em;padding:.65em .8em}.links{white-space:nowrap;text-align-last:justify;word-spacing:0}.links a{font-size:.88rem}
+  .get{width:100%;height:auto;padding:1rem 0 1.4rem;font-size:1.2rem}.down{margin:0 0 .6em;padding:.65em .8em}.links{white-space:nowrap;text-align-last:justify;word-spacing:0}.links a{font-size:.88rem}
   .hero p br:last-of-type{display:none}
   th,td{display:block;width:auto}
-  td{padding:0 0 .35rem;font-size:.95rem;line-height:1.35}
+  td{padding:0 0 .35rem;font-size:1rem;line-height:1.35}
   th,.us th{padding:.35rem 0 0}.us th,.us td{display:inline-block;padding:.2rem .6rem .4rem 0}
   section{padding-block:1.25rem}h2{font-size:2rem}h3{font-size:1.2rem}
-  th{font-size:1rem}td{font-size:.83rem;line-height:1.3;padding-bottom:.2rem}.us th,.us td{font-size:1.6rem}
-  .top p,.who>p,.gh p.say{font-size:1rem;line-height:1.45}.who .more{font-size:.9rem;line-height:1.4}
-  .ways{gap:1rem;margin:1rem 0}.ways p{font-size:.9rem;line-height:1.4;margin-top:.4rem}.ways .type{font-size:.9rem;padding:.5em .8em}.in .note{font-size:.8rem;line-height:1.4}
-  .gh{gap:1.2rem}.gh p.say{margin:1rem 0 1.2rem}.acts .btn{font-size:1.05rem}footer{font-size:.8rem;line-height:1.4;gap:.4rem}
+  th{font-size:1.1rem}td{line-height:1.4;padding-bottom:.4rem}.us th,.us td{font-size:1.6rem}
+  .top p,.who>p,.gh p.say{font-size:1rem;line-height:1.45}.who .more{font-size:1rem;line-height:1.45}
+  .ways{gap:1rem;margin:1rem 0}.ways p,.feats p{font-size:1rem;line-height:1.45;margin-top:.4rem}.ways .type,.put ol .type{font-size:1rem;padding:.6em .8em}.put ol{font-size:1.05rem}.in .note{font-size:1rem;line-height:1.45}
+  .gh{gap:1.2rem}.gh p.say{margin:1rem 0 1.2rem}.acts .btn{font-size:1.05rem}footer{font-size:1rem;line-height:1.45;gap:.5rem}
 }
+/* A low window, or a page zoomed in: the button comes before the picture. */
+@media(max-height:480px){.hero{min-height:0}}
+@media(max-height:480px) and (max-width:760px){main{--h1:min(28.5vw,30vh);--over:0px}.hero{height:auto;grid-template:auto auto auto/1fr}.ball{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -156,7 +182,7 @@ footer p{max-width:62em}
     <h1>Stream</h1>
     <div class="ball"><img src="/site/hero.webp" width="1500" height="1500" alt="Eine weiße Plüschkugel mit rot-blauer 3D-Brille, staunend mit offenem Mund" fetchpriority="high">
       <video muted loop playsinline autoplay disablepictureinpicture aria-hidden="true" tabindex="-1" width="960" height="282"><source src="/site/lens.mp4" type="video/mp4" media="(prefers-reduced-motion:no-preference)"></video></div>
-    <p>Ein privater IPTV-Player.<br>Keine Werbung, keine Tracker,<br> kein Konto.</p>
+    <p>Kostenlos TV und Radio.<br>Open Source. Ohne Konto,<br> Tracker und eigene Werbung.</p>
     <nav class="get" aria-label="Stream">
       <a class="btn down" href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Stream laden<small>Kostenlos, für Android&nbsp;TV</small></span></a>
       <span class="links"><a href="#install">Installieren</a> <a href="#connect">Verbinden</a> <a href="#privacy">Datenschutz</a> <a href="https://github.com/marclopezsoler/iptv-player-android-tv">GitHub</a></span>
@@ -190,6 +216,20 @@ footer p{max-width:62em}
     </div>
   </section>
 
+  <section class="in">
+    <h2>Was du bekommst</h2>
+    <ul class="feats">
+      <li><h3>Favoriten</h3><p>Deine Sender, Filme und Serien in einer Reihe, neben „Weiterschauen“.</p></li>
+      <li><h3>Fortsetzen</h3><p>Filme und Folgen starten dort, wo du aufgehört hast. Die nächste Folge ist einen Druck entfernt.</p></li>
+      <li><h3>Ton und Untertitel</h3><p>Wechsle beim Schauen die Sprache und wähle die Größe der Untertitel.</p></li>
+      <li><h3>Vergangene Sendungen</h3><p>Sieh, was schon lief, wenn dein Anbieter das anbietet.</p></li>
+      <li><h3>Dolby- und DTS-Ton</h3><p>In der App dekodiert, auch wenn dein Fernseher es nicht kann.</p></li>
+      <li><h3>Flüssige Bewegung</h3><p>Passt die Bildfrequenz des Fernsehers an das Video an.</p></li>
+      <li><h3>Mehrere Profile</h3><p>Freie Sender und deine eigenen Dienste nebeneinander.</p></li>
+      <li><h3>Deine Kategorien</h3><p>Ausblenden oder umsortieren. Die für Erwachsene sind anfangs ausgeblendet, ohne PIN.</p></li>
+    </ul>
+  </section>
+
   <section class="who" id="privacy">
     <h2>Wer weiß, was du schaust?</h2>
     <p>Du installierst Stream und es kontaktiert niemanden. Sobald du eine Quelle hinzufügst, verbindet es sich nur mit denen auf dieser Liste.</p>
@@ -208,12 +248,24 @@ footer p{max-width:62em}
 
   <section class="in" id="install">
     <h2>Bring es auf deinen Fernseher</h2>
-    <div class="ways">
-      <div><h3>Adresse eintippen</h3><p>Installiere <b>Downloader</b> aus Google Play auf dem Fernseher, öffne es und tippe:</p><p class="type">stream.marclopez.xyz/tv</p><p>Es holt Stream und bietet die Installation an. Ohne Computer, ohne USB-Stick.</p></div>
-      <div><h3>Mit Updates</h3><p>Füge diese Adresse in <a href="https://obtainium.imranr.dev">Obtainium</a> hinzu, einer Open-Source-App, die direkt von der Quelle installiert und neue Versionen meldet:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-      <div><h3>Datei nutzen</h3><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">stream.apk herunterladen</a>, per USB-Stick auf den Fernseher kopieren und mit einem Dateimanager öffnen. Oder vom Computer:</p><p class="type">adb install stream.apk</p></div>
+    <div class="ways put">
+      <div>
+        <h3>Adresse eintippen <small>Am einfachsten</small></h3>
+        <ol>
+          <li>Installiere <b>Downloader</b> aus Google Play auf dem Fernseher.</li>
+          <li>Öffne es. Die Startseite enthält Werbung und Tracker: Wähle dort „Reject All“.</li>
+          <li>Tippe diese Adresse ein:<p class="type">stream.marclopez.xyz/tv</p></li>
+          <li>Es holt Stream und bietet die Installation an. Beim ersten Mal fragt Android nach der Erlaubnis.</li>
+        </ol>
+      </div>
+      <div class="other">
+        <h3>Andere Wege</h3>
+        <div><h4>Mit Updates</h4><p>Füge diese Adresse in <a href="https://obtainium.imranr.dev">Obtainium</a> hinzu, einer Open-Source-App, die direkt von der Quelle installiert und neue Versionen meldet:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
+        <div><h4>Datei nutzen</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v1.9/stream.apk">stream.apk herunterladen</a>, per USB-Stick auf den Fernseher kopieren und mit einem Dateimanager öffnen. Oder vom Computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Version 1.9, <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v1.9">Neuerungen</a>. SHA-256: <code>82e50cdbcc4e1f7e49fd91374b83bb1e2261eedc0864d54be329183fca3febbc</code></p></div>
+      </div>
     </div>
-    <p class="note">Beim ersten Mal fragt Android nach der Erlaubnis zu installieren. Downloader und Obtainium stammen von anderen. Downloader öffnet eine Webseite mit Werbung und Trackern: Wähle dort „Reject All“. Benötigt Android 9 oder neuer; getestet auf einem Chromecast mit Google TV. Die App spricht 49 Sprachen, übersetzt von einer KI.</p>
+    <p class="note">Downloader und Obtainium stammen von anderen. Benötigt Android 9 oder neuer; getestet auf einem Chromecast mit Google TV. Die App spricht 49 Sprachen, übersetzt von einer KI.</p>
   </section>
 
   <section class="in" id="connect">
@@ -231,7 +283,7 @@ footer p{max-width:62em}
     <div>
     <h2>Es gehört auch dir</h2>
     <p class="say">Der gesamte Code ist öffentlich, unter GPL-3.0. Ein Stern hilft anderen, ihn zu finden. Ein Fork macht ihn zu deinem. Eine bessere Übersetzung oder ein gemeldeter Fehler hilft allen.</p>
-    <div class="acts"><a class="btn" href="https://github.com/marclopezsoler/iptv-player-android-tv">★ Stern auf GitHub</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv/fork">Forken</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv/issues">Melden oder vorschlagen</a></div>
+    <div class="acts"><a class="btn" href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">Stream laden</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv">★ Stern auf GitHub</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv/fork">Forken</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv/issues">Melden oder vorschlagen</a></div>
     </div>
 <footer>
   <nav class="pick" aria-label="Sprache"><b>Sprache</b> <a href="/" lang="en" hreflang="en" data-lang="en">English</a> <a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a> <a href="/ca/" lang="ca" hreflang="ca" data-lang="ca">Català</a> <a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a> <a href="/it/" lang="it" hreflang="it" data-lang="it">Italiano</a> <a href="/de/" lang="de" hreflang="de" data-lang="de" aria-current=page>Deutsch</a> <a href="/zh/" lang="zh" hreflang="zh" data-lang="zh">中文</a></nav>
@@ -243,6 +295,10 @@ footer p{max-width:62em}
   </section>
 </main>
 <script>
+// Scrolling pulls the ball up over the word a little. Both stay clear of the next section.
+const word=document.querySelector('h1'),ball=document.querySelector('.ball'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let due=0;const drift=()=>{due=0;const y=calm.matches?0:Math.max(0,Math.min(scrollY,innerHeight*1.2));word.style.transform=y?`translateY(${y*.16}px)`:'';ball.style.transform=y?`translateY(${y*-.1}px)`:''};
+addEventListener('scroll',()=>{due=due||requestAnimationFrame(drift)},{passive:true});calm.addEventListener('change',drift);drift();
 const film=document.querySelector('.ball video'),lit=()=>film.classList.add('on');
 film.addEventListener('playing',lit);if(!film.paused&&film.readyState>2)lit();
 new IntersectionObserver(([e])=>{if(film.currentSrc)e.isIntersecting?film.play().catch(()=>{}):film.pause()}).observe(film);
