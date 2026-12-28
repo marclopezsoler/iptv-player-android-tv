@@ -74,7 +74,8 @@ add_profile|Lisää profiili
 in_use|Käytössä
 edit|Muokkaa
 switch_to|Käytä tätä profiilia
-not_encrypted|Salaamaton
+not_encrypted|Tili on salattu tässä televisiossa. Palveluntarjoajan yhteyttä ei ole salattu
+encrypted|Tili ja yhteys salattu
 account|Tili
 expires|Vanhenee %s
 no_expiry|Ei vanhenemispäivää

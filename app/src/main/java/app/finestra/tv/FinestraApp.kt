@@ -56,7 +56,7 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first
-            combine(repo.dao.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
+            combine(repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
                 .flatMapLatest { p ->
                     if (p == null) flowOf(emptyList())
                     else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), repo.dao.categories(p, Kind.LIVE), repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }

@@ -75,7 +75,8 @@
     <string name="in_use">Sedang digunakan</string>
     <string name="edit">Edit</string>
     <string name="switch_to">Gunakan profil ini</string>
-    <string name="not_encrypted">Tidak dienkripsi</string>
+    <string name="not_encrypted">Akun dienkripsi di TV ini. Koneksi penyedia tidak dienkripsi</string>
+    <string name="encrypted">Akun dan koneksi dienkripsi</string>
     <string name="account">Akun</string>
     <string name="expires">Berlaku hingga %s</string>
     <string name="no_expiry">Tanpa tanggal kedaluwarsa</string>

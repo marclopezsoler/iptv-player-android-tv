@@ -75,7 +75,8 @@
     <string name="in_use">قيد الاستخدام</string>
     <string name="edit">تعديل</string>
     <string name="switch_to">استخدام هذا الملف الشخصي</string>
-    <string name="not_encrypted">غير مشفّر</string>
+    <string name="not_encrypted">الحساب مشفّر على هذا التلفاز. اتصال مزوّد الخدمة غير مشفّر</string>
+    <string name="encrypted">الحساب والاتصال مشفّران</string>
     <string name="account">الحساب</string>
     <string name="expires">تاريخ الانتهاء: %s</string>
     <string name="no_expiry">بدون تاريخ انتهاء</string>

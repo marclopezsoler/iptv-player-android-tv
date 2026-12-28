@@ -18,8 +18,8 @@ android {
         applicationId = "app.finestra.tv"
         minSdk = 28
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
         // Many TV devices are 32-bit only, the Chromecast with Google TV among them.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
@@ -77,4 +77,5 @@ dependencies {
     testImplementation(libs.test.core)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.okhttp.tls)
 }

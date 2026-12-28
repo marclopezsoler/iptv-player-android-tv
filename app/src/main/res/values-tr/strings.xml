@@ -75,7 +75,8 @@
     <string name="in_use">Kullanımda</string>
     <string name="edit">Düzenle</string>
     <string name="switch_to">Bu profili kullan</string>
-    <string name="not_encrypted">Şifrelenmemiş</string>
+    <string name="not_encrypted">Hesap bu televizyonda şifreli. Sağlayıcının bağlantısı şifreli değil</string>
+    <string name="encrypted">Hesap ve bağlantı şifreli</string>
     <string name="account">Hesap</string>
     <string name="expires">Bitiş tarihi: %s</string>
     <string name="no_expiry">Bitiş tarihi yok</string>

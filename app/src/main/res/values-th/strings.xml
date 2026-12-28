@@ -75,7 +75,8 @@
     <string name="in_use">ใช้งานอยู่</string>
     <string name="edit">แก้ไข</string>
     <string name="switch_to">ใช้โปรไฟล์นี้</string>
-    <string name="not_encrypted">ไม่ได้เข้ารหัส</string>
+    <string name="not_encrypted">บัญชีเข้ารหัสไว้ในทีวีเครื่องนี้ แต่การเชื่อมต่อของผู้ให้บริการไม่ได้เข้ารหัส</string>
+    <string name="encrypted">บัญชีและการเชื่อมต่อเข้ารหัสแล้ว</string>
     <string name="account">บัญชี</string>
     <string name="expires">หมดอายุ %s</string>
     <string name="no_expiry">ไม่มีวันหมดอายุ</string>

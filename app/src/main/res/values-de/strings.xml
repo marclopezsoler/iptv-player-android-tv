@@ -75,7 +75,8 @@
     <string name="in_use">In Verwendung</string>
     <string name="edit">Bearbeiten</string>
     <string name="switch_to">Dieses Profil verwenden</string>
-    <string name="not_encrypted">Nicht verschlüsselt</string>
+    <string name="not_encrypted">Konto auf diesem Fernseher verschlüsselt. Die Verbindung des Anbieters ist nicht verschlüsselt</string>
+    <string name="encrypted">Konto und Verbindung verschlüsselt</string>
     <string name="account">Konto</string>
     <string name="expires">Läuft ab: %s</string>
     <string name="no_expiry">Kein Ablaufdatum</string>

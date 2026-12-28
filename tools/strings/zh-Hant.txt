@@ -74,7 +74,8 @@ add_profile|新增個人檔案
 in_use|使用中
 edit|編輯
 switch_to|使用這個個人檔案
-not_encrypted|未加密
+not_encrypted|帳戶已在此電視上加密。供應商的連線未加密
+encrypted|帳戶與連線皆已加密
 account|帳號
 expires|到期日：%s
 no_expiry|無到期日

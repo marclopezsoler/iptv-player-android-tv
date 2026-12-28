@@ -74,7 +74,8 @@ add_profile|Bæta við prófíl
 in_use|Í notkun
 edit|Breyta
 switch_to|Nota þennan prófíl
-not_encrypted|Ódulkóðað
+not_encrypted|Reikningurinn er dulkóðaður í þessu sjónvarpi. Tenging þjónustuveitunnar er ódulkóðuð
+encrypted|Reikningur og tenging dulkóðuð
 account|Reikningur
 expires|Rennur út %s
 no_expiry|Rennur ekki út

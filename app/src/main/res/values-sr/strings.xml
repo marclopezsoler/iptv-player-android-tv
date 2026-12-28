@@ -75,7 +75,8 @@
     <string name="in_use">У употреби</string>
     <string name="edit">Измени</string>
     <string name="switch_to">Користи овај профил</string>
-    <string name="not_encrypted">Није шифровано</string>
+    <string name="not_encrypted">Налог је шифрован на овом телевизору. Веза провајдера није шифрована</string>
+    <string name="encrypted">Налог и веза су шифровани</string>
     <string name="account">Налог</string>
     <string name="expires">Важи до %s</string>
     <string name="no_expiry">Без рока важења</string>

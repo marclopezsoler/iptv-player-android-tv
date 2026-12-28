@@ -74,7 +74,8 @@ add_profile|Pievienot profilu
 in_use|Tiek lietots
 edit|Rediģēt
 switch_to|Lietot šo profilu
-not_encrypted|Nav šifrēts
+not_encrypted|Konts šajā televizorā ir šifrēts. Pakalpojuma sniedzēja savienojums nav šifrēts
+encrypted|Konts un savienojums ir šifrēti
 account|Konts
 expires|Derīgs līdz: %s
 no_expiry|Bez derīguma termiņa

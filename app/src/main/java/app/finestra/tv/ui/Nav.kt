@@ -36,6 +36,9 @@ class ScreenMemory {
     private val grids = HashMap<String, LazyGridState>()
     val values = HashMap<String, Any?>()
     fun list(id: String) = lists.getOrPut(id) { LazyListState() }
+    /** For a row inside a scrolling page: its [cards] are built one by one in spare moments before it comes into view. */
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+    fun row(id: String, cards: Int) = lists.getOrPut(id) { LazyListState(prefetchStrategy = androidx.compose.foundation.lazy.LazyListPrefetchStrategy(cards)) }
     fun grid(id: String) = grids.getOrPut(id) { LazyGridState() }
 }
 

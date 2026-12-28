@@ -75,7 +75,8 @@
     <string name="in_use">Í notkun</string>
     <string name="edit">Breyta</string>
     <string name="switch_to">Nota þennan prófíl</string>
-    <string name="not_encrypted">Ódulkóðað</string>
+    <string name="not_encrypted">Reikningurinn er dulkóðaður í þessu sjónvarpi. Tenging þjónustuveitunnar er ódulkóðuð</string>
+    <string name="encrypted">Reikningur og tenging dulkóðuð</string>
     <string name="account">Reikningur</string>
     <string name="expires">Rennur út %s</string>
     <string name="no_expiry">Rennur ekki út</string>

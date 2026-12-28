@@ -74,7 +74,8 @@ add_profile|Tambahkan profil
 in_use|Sedang digunakan
 edit|Edit
 switch_to|Gunakan profil ini
-not_encrypted|Tidak dienkripsi
+not_encrypted|Akun dienkripsi di TV ini. Koneksi penyedia tidak dienkripsi
+encrypted|Akun dan koneksi dienkripsi
 account|Akun
 expires|Berlaku hingga %s
 no_expiry|Tanpa tanggal kedaluwarsa

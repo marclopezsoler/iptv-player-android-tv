@@ -75,7 +75,8 @@
     <string name="in_use">Използва се</string>
     <string name="edit">Редактиране</string>
     <string name="switch_to">Използване на този профил</string>
-    <string name="not_encrypted">Без шифроване</string>
+    <string name="not_encrypted">Профилът е шифрован на този телевизор. Връзката на доставчика не е шифрована</string>
+    <string name="encrypted">Профилът и връзката са шифровани</string>
     <string name="account">Акаунт</string>
     <string name="expires">Валиден до %s</string>
     <string name="no_expiry">Без краен срок</string>

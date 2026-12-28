@@ -75,7 +75,8 @@
     <string name="in_use">I brug</string>
     <string name="edit">Rediger</string>
     <string name="switch_to">Brug denne profil</string>
-    <string name="not_encrypted">Ikke krypteret</string>
+    <string name="not_encrypted">Kontoen er krypteret på dette tv. Udbyderens forbindelse er ikke krypteret</string>
+    <string name="encrypted">Konto og forbindelse krypteret</string>
     <string name="account">Konto</string>
     <string name="expires">Udløber %s</string>
     <string name="no_expiry">Ingen udløbsdato</string>

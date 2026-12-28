@@ -74,7 +74,8 @@ add_profile|Profiel toevoegen
 in_use|In gebruik
 edit|Bewerken
 switch_to|Dit profiel gebruiken
-not_encrypted|Niet versleuteld
+not_encrypted|Account versleuteld op deze tv. De verbinding van de aanbieder is niet versleuteld
+encrypted|Account en verbinding versleuteld
 account|Account
 expires|Verloopt op %s
 no_expiry|Geen vervaldatum

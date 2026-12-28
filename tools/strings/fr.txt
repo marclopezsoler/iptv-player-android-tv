@@ -74,7 +74,8 @@ add_profile|Ajouter un profil
 in_use|Utilisé
 edit|Modifier
 switch_to|Utiliser ce profil
-not_encrypted|Non chiffré
+not_encrypted|Compte chiffré sur ce téléviseur. La connexion du fournisseur n’est pas chiffrée
+encrypted|Compte et connexion chiffrés
 account|Compte
 expires|Expire le %s
 no_expiry|Sans date d'expiration

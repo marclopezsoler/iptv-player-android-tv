@@ -74,7 +74,8 @@ add_profile|Engadir perfil
 in_use|En uso
 edit|Editar
 switch_to|Usar este perfil
-not_encrypted|Sen cifrar
+not_encrypted|Conta cifrada neste televisor. A conexión do provedor non está cifrada
+encrypted|Conta e conexión cifradas
 account|Conta
 expires|Caduca o %s
 no_expiry|Sen data de caducidade

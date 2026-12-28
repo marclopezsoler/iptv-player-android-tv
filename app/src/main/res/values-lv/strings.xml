@@ -75,7 +75,8 @@
     <string name="in_use">Tiek lietots</string>
     <string name="edit">Rediģēt</string>
     <string name="switch_to">Lietot šo profilu</string>
-    <string name="not_encrypted">Nav šifrēts</string>
+    <string name="not_encrypted">Konts šajā televizorā ir šifrēts. Pakalpojuma sniedzēja savienojums nav šifrēts</string>
+    <string name="encrypted">Konts un savienojums ir šifrēti</string>
     <string name="account">Konts</string>
     <string name="expires">Derīgs līdz: %s</string>
     <string name="no_expiry">Bez derīguma termiņa</string>

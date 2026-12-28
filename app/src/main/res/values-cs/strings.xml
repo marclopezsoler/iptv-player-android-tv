@@ -75,7 +75,8 @@
     <string name="in_use">Používá se</string>
     <string name="edit">Upravit</string>
     <string name="switch_to">Použít tento profil</string>
-    <string name="not_encrypted">Nešifrováno</string>
+    <string name="not_encrypted">Účet je v této televizi zašifrovaný. Připojení poskytovatele šifrované není</string>
+    <string name="encrypted">Účet i připojení jsou šifrované</string>
     <string name="account">Účet</string>
     <string name="expires">Platnost do: %s</string>
     <string name="no_expiry">Bez omezení platnosti</string>

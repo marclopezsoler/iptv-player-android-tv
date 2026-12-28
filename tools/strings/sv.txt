@@ -74,7 +74,8 @@ add_profile|Lägg till profil
 in_use|Används
 edit|Redigera
 switch_to|Använd den här profilen
-not_encrypted|Inte krypterad
+not_encrypted|Kontot är krypterat på den här tv:n. Leverantörens anslutning är inte krypterad
+encrypted|Konto och anslutning krypterade
 account|Konto
 expires|Går ut %s
 no_expiry|Inget slutdatum

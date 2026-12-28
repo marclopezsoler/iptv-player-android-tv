@@ -74,7 +74,8 @@ add_profile|Profil hozzáadása
 in_use|Használatban
 edit|Szerkesztés
 switch_to|Profil használata
-not_encrypted|Nem titkosított
+not_encrypted|A fiók titkosítva van ezen a tévén. A szolgáltató kapcsolata nem titkosított
+encrypted|A fiók és a kapcsolat titkosított
 account|Fiók
 expires|Lejárat: %s
 no_expiry|Nincs lejárati dátum

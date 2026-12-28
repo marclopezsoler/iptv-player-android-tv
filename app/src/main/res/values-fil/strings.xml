@@ -75,7 +75,8 @@
     <string name="in_use">Ginagamit</string>
     <string name="edit">I-edit</string>
     <string name="switch_to">Gamitin ang profile na ito</string>
-    <string name="not_encrypted">Hindi naka-encrypt</string>
+    <string name="not_encrypted">Naka-encrypt ang account sa TV na ito. Hindi naka-encrypt ang koneksyon ng provider</string>
+    <string name="encrypted">Naka-encrypt ang account at koneksyon</string>
     <string name="account">Account</string>
     <string name="expires">Mag-e-expire sa %s</string>
     <string name="no_expiry">Walang petsa ng pag-expire</string>

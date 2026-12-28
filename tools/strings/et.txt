@@ -74,7 +74,8 @@ add_profile|Lisa profiil
 in_use|Kasutusel
 edit|Muuda
 switch_to|Kasuta seda profiili
-not_encrypted|Krüpteerimata
+not_encrypted|Konto on selles teleris krüpteeritud. Teenusepakkuja ühendus ei ole krüpteeritud
+encrypted|Konto ja ühendus on krüpteeritud
 account|Konto
 expires|Aegub: %s
 no_expiry|Aegumiskuupäeva pole

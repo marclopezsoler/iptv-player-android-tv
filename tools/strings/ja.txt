@@ -74,7 +74,8 @@ add_profile|プロフィールを追加
 in_use|使用中
 edit|編集
 switch_to|このプロフィールを使う
-not_encrypted|暗号化されていません
+not_encrypted|アカウントはこのテレビ内で暗号化されています。プロバイダーとの接続は暗号化されていません
+encrypted|アカウントと接続は暗号化されています
 account|アカウント
 expires|有効期限：%s
 no_expiry|有効期限なし

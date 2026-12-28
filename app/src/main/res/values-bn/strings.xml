@@ -75,7 +75,8 @@
     <string name="in_use">ব্যবহার হচ্ছে</string>
     <string name="edit">এডিট করুন</string>
     <string name="switch_to">এই প্রোফাইল ব্যবহার করুন</string>
-    <string name="not_encrypted">এনক্রিপ্ট করা নয়</string>
+    <string name="not_encrypted">অ্যাকাউন্ট এই টিভিতে এনক্রিপ্ট করা আছে। প্রদানকারীর সংযোগ এনক্রিপ্ট করা নয়</string>
+    <string name="encrypted">অ্যাকাউন্ট ও সংযোগ এনক্রিপ্ট করা</string>
     <string name="account">অ্যাকাউন্ট</string>
     <string name="expires">মেয়াদ শেষ: %s</string>
     <string name="no_expiry">মেয়াদ শেষের তারিখ নেই</string>

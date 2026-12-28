@@ -111,7 +111,7 @@ class XtreamClient(private val base: String, private val user: String, private v
             "expired" -> throw SourceException(Problem.EXPIRED)
             "banned", "disabled" -> throw SourceException(Problem.REJECTED)
         }
-        return AccountInfo(expires, u.int("max_connections"), o.obj("server_info")?.text("timezone"))
+        return AccountInfo(expires, u.int("max_connections"), o.obj("server_info")?.text("timezone"), o.obj("server_info")?.int("https_port")?.takeIf { it in 1..65535 })
     }
 
     /** True when every connection the account allows is taken. */

@@ -74,7 +74,8 @@ add_profile|Thêm hồ sơ
 in_use|Đang dùng
 edit|Chỉnh sửa
 switch_to|Dùng hồ sơ này
-not_encrypted|Không được mã hóa
+not_encrypted|Tài khoản được mã hóa trên TV này. Kết nối của nhà cung cấp không được mã hóa
+encrypted|Tài khoản và kết nối được mã hóa
 account|Tài khoản
 expires|Hết hạn: %s
 no_expiry|Không có ngày hết hạn

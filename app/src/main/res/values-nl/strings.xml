@@ -75,7 +75,8 @@
     <string name="in_use">In gebruik</string>
     <string name="edit">Bewerken</string>
     <string name="switch_to">Dit profiel gebruiken</string>
-    <string name="not_encrypted">Niet versleuteld</string>
+    <string name="not_encrypted">Account versleuteld op deze tv. De verbinding van de aanbieder is niet versleuteld</string>
+    <string name="encrypted">Account en verbinding versleuteld</string>
     <string name="account">Account</string>
     <string name="expires">Verloopt op %s</string>
     <string name="no_expiry">Geen vervaldatum</string>

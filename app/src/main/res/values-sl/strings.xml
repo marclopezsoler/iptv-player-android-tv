@@ -75,7 +75,8 @@
     <string name="in_use">V uporabi</string>
     <string name="edit">Uredi</string>
     <string name="switch_to">Uporabi ta profil</string>
-    <string name="not_encrypted">Ni šifrirano</string>
+    <string name="not_encrypted">Račun je na tem televizorju šifriran. Povezava ponudnika ni šifrirana</string>
+    <string name="encrypted">Račun in povezava sta šifrirana</string>
     <string name="account">Račun</string>
     <string name="expires">Velja do %s</string>
     <string name="no_expiry">Brez datuma poteka</string>

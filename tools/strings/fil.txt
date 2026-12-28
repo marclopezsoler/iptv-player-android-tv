@@ -74,7 +74,8 @@ add_profile|Magdagdag ng profile
 in_use|Ginagamit
 edit|I-edit
 switch_to|Gamitin ang profile na ito
-not_encrypted|Hindi naka-encrypt
+not_encrypted|Naka-encrypt ang account sa TV na ito. Hindi naka-encrypt ang koneksyon ng provider
+encrypted|Naka-encrypt ang account at koneksyon
 account|Account
 expires|Mag-e-expire sa %s
 no_expiry|Walang petsa ng pag-expire

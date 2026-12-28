@@ -96,7 +96,7 @@ fun Veil(on: Any?) {
     val left = remember(on) { Animatable(1f) }
     LaunchedEffect(on) { left.animateTo(0f, tween(420)) }
     Canvas(Modifier.fillMaxSize()) {
-        if (left.value > 0) { drawImage(last, dstSize = IntSize(size.width.toInt(), size.height.toInt()), alpha = left.value); drawRect(androidx.compose.ui.graphics.Color.Black, alpha = .45f * left.value) }
+        if (left.value > 0) { drawImage(last, dstSize = IntSize(size.width.toInt(), size.height.toInt()), alpha = left.value, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(androidx.compose.ui.graphics.Color(0x73000000), androidx.compose.ui.graphics.BlendMode.SrcAtop)) }
     }
 }
 

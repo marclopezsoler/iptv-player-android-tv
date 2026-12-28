@@ -75,7 +75,8 @@
     <string name="in_use">Kasutusel</string>
     <string name="edit">Muuda</string>
     <string name="switch_to">Kasuta seda profiili</string>
-    <string name="not_encrypted">Krüpteerimata</string>
+    <string name="not_encrypted">Konto on selles teleris krüpteeritud. Teenusepakkuja ühendus ei ole krüpteeritud</string>
+    <string name="encrypted">Konto ja ühendus on krüpteeritud</string>
     <string name="account">Konto</string>
     <string name="expires">Aegub: %s</string>
     <string name="no_expiry">Aegumiskuupäeva pole</string>

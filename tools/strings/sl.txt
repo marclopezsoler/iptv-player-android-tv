@@ -74,7 +74,8 @@ add_profile|Dodaj profil
 in_use|V uporabi
 edit|Uredi
 switch_to|Uporabi ta profil
-not_encrypted|Ni šifrirano
+not_encrypted|Račun je na tem televizorju šifriran. Povezava ponudnika ni šifrirana
+encrypted|Račun in povezava sta šifrirana
 account|Račun
 expires|Velja do %s
 no_expiry|Brez datuma poteka

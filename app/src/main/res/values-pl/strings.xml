@@ -75,7 +75,8 @@
     <string name="in_use">W użyciu</string>
     <string name="edit">Edytuj</string>
     <string name="switch_to">Użyj tego profilu</string>
-    <string name="not_encrypted">Nieszyfrowane</string>
+    <string name="not_encrypted">Konto zaszyfrowane na tym telewizorze. Połączenie dostawcy nie jest szyfrowane</string>
+    <string name="encrypted">Konto i połączenie zaszyfrowane</string>
     <string name="account">Konto</string>
     <string name="expires">Wygasa: %s</string>
     <string name="no_expiry">Bez daty ważności</string>

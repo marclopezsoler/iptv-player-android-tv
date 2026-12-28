@@ -75,7 +75,8 @@
     <string name="in_use">Naudojamas</string>
     <string name="edit">Redaguoti</string>
     <string name="switch_to">Naudoti šį profilį</string>
-    <string name="not_encrypted">Nešifruota</string>
+    <string name="not_encrypted">Paskyra šiame televizoriuje užšifruota. Teikėjo ryšys nešifruotas</string>
+    <string name="encrypted">Paskyra ir ryšys užšifruoti</string>
     <string name="account">Paskyra</string>
     <string name="expires">Galioja iki: %s</string>
     <string name="no_expiry">Galiojimas neribotas</string>

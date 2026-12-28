@@ -74,7 +74,8 @@ add_profile|Pridėti profilį
 in_use|Naudojamas
 edit|Redaguoti
 switch_to|Naudoti šį profilį
-not_encrypted|Nešifruota
+not_encrypted|Paskyra šiame televizoriuje užšifruota. Teikėjo ryšys nešifruotas
+encrypted|Paskyra ir ryšys užšifruoti
 account|Paskyra
 expires|Galioja iki: %s
 no_expiry|Galiojimas neribotas

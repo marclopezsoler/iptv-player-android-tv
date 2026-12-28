@@ -74,7 +74,8 @@ add_profile|Adaugă un profil
 in_use|În uz
 edit|Editează
 switch_to|Folosește acest profil
-not_encrypted|Necriptat
+not_encrypted|Contul este criptat pe acest televizor. Conexiunea furnizorului nu este criptată
+encrypted|Cont și conexiune criptate
 account|Cont
 expires|Expiră pe %s
 no_expiry|Fără dată de expirare

@@ -58,7 +58,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                 header("h1", R.string.profiles)
                 for (x in profiles.sortedBy { it.id }) item(key = "p${x.id}") {
                     Column {
-                        val note = if (x.login != Login.FILE && x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else null
+                        val note = if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
                         Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id && !tab) { open = if (open == x.id) null else x.id; m.values["open"] = open }
                         if (open == x.id) {
                             // Entered at its first button, never at the nearest one, which is Delete.

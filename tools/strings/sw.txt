@@ -74,7 +74,8 @@ add_profile|Ongeza wasifu
 in_use|Unatumika
 edit|Badilisha
 switch_to|Tumia wasifu huu
-not_encrypted|Haijasimbwa kwa njia fiche
+not_encrypted|Akaunti imesimbwa kwenye TV hii. Muunganisho wa mtoa huduma haujasimbwa
+encrypted|Akaunti na muunganisho vimesimbwa
 account|Akaunti
 expires|Muda utaisha %s
 no_expiry|Haina tarehe ya mwisho

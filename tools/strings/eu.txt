@@ -74,7 +74,8 @@ add_profile|Gehitu profila
 in_use|Erabiltzen
 edit|Editatu
 switch_to|Erabili profil hau
-not_encrypted|Zifratu gabe
+not_encrypted|Kontua zifratuta dago telebista honetan. Hornitzailearen konexioa ez dago zifratuta
+encrypted|Kontua eta konexioa zifratuta
 account|Kontua
 expires|Iraungitze-data: %s
 no_expiry|Iraungitze-datarik gabe

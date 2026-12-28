@@ -28,6 +28,7 @@ import app.finestra.tv.R
 import app.finestra.tv.catalog.*
 import app.finestra.tv.source.Kind
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -51,6 +52,13 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     // The category being looked at, whether from the menu or from its row.
     var here by remember { mutableStateOf(m.values["here"] as String? ?: list.first().remoteId) }
     fun look(id: String) { here = id; m.values["here"] = id }
+    // The films of the next rows are read before those rows are built, so they are never built twice.
+    LaunchedEffect(list, refresh.version) {
+        snapshotFlow { state.firstVisibleItemIndex }.collectLatest { at ->
+            for (c in list.subList(maxOf(0, at - 2).coerceAtMost(list.size), minOf(list.size, at + 6)))
+                m.values.getOrPut("row/${c.remoteId}") { repo.dao.row(p.id, kind, c.remoteId, 24) }
+        }
+    }
     val names = remember { HashMap<String, FocusRequester>() }
     val rows = remember { HashMap<String, FocusRequester>() }
     val scope = rememberCoroutineScope()

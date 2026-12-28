@@ -74,7 +74,8 @@ add_profile|Tambah profil
 in_use|Sedang digunakan
 edit|Edit
 switch_to|Gunakan profil ini
-not_encrypted|Tidak disulitkan
+not_encrypted|Akaun disulitkan pada TV ini. Sambungan penyedia tidak disulitkan
+encrypted|Akaun dan sambungan disulitkan
 account|Akaun
 expires|Tamat tempoh pada %s
 no_expiry|Tiada tarikh tamat tempoh

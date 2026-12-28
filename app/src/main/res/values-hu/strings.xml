@@ -75,7 +75,8 @@
     <string name="in_use">Használatban</string>
     <string name="edit">Szerkesztés</string>
     <string name="switch_to">Profil használata</string>
-    <string name="not_encrypted">Nem titkosított</string>
+    <string name="not_encrypted">A fiók titkosítva van ezen a tévén. A szolgáltató kapcsolata nem titkosított</string>
+    <string name="encrypted">A fiók és a kapcsolat titkosított</string>
     <string name="account">Fiók</string>
     <string name="expires">Lejárat: %s</string>
     <string name="no_expiry">Nincs lejárati dátum</string>

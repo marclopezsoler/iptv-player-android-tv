@@ -75,7 +75,8 @@
     <string name="in_use">בשימוש</string>
     <string name="edit">עריכה</string>
     <string name="switch_to">שימוש בפרופיל הזה</string>
-    <string name="not_encrypted">לא מוצפן</string>
+    <string name="not_encrypted">החשבון מוצפן בטלוויזיה הזו. החיבור של הספק אינו מוצפן</string>
+    <string name="encrypted">החשבון והחיבור מוצפנים</string>
     <string name="account">חשבון</string>
     <string name="expires">בתוקף עד %s</string>
     <string name="no_expiry">ללא תאריך תפוגה</string>

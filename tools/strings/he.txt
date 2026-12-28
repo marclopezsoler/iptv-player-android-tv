@@ -74,7 +74,8 @@ add_profile|הוספת פרופיל
 in_use|בשימוש
 edit|עריכה
 switch_to|שימוש בפרופיל הזה
-not_encrypted|לא מוצפן
+not_encrypted|החשבון מוצפן בטלוויזיה הזו. החיבור של הספק אינו מוצפן
+encrypted|החשבון והחיבור מוצפנים
 account|חשבון
 expires|בתוקף עד %s
 no_expiry|ללא תאריך תפוגה

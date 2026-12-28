@@ -4,13 +4,12 @@ import java.util.concurrent.TimeUnit
 import androidx.sqlite.db.SimpleSQLiteQuery
 import app.finestra.tv.source.*
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import java.io.File
 import java.io.InputStream
@@ -51,6 +50,10 @@ class Repository(
 
     // ---- Profiles
 
+    /** Opened off the main thread, and only when something about a profile changed. */
+    fun profiles(): Flow<List<Profile>> = dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets) } }.flowOn(Dispatchers.IO)
+    suspend fun profile(id: Long): Profile? = dao.profileRow(id)?.open(secrets)
+
     suspend fun addXtream(name: String, server: String, user: String, pass: String, editing: Profile? = null): Profile {
         val (url, c, account) = secureFirst(server) { address, http ->
             val url = ServerUrl.parse(address) ?: throw SourceException(Problem.UNREACHABLE)
@@ -75,6 +78,29 @@ class Repository(
             if ((e.problem == Problem.REJECTED || e.problem == Problem.EXPIRED) && "http" !in e.message.orEmpty()) throw e
         }
         return block("http://$address", http)
+    }
+
+    /**
+     * The same server's encrypted address, when it has one that accepts this login and really plays a channel.
+     * The certificate must be valid for the server's name. The app never goes back to the open address on its own.
+     */
+    private suspend fun encrypted(p: Profile, a: AccountInfo): String? {
+        val open = p.base.toHttpUrlOrNull() ?: return null
+        val some = dao.someChannels(p.id).ifEmpty { return null }
+        val c = secrets.open(p.secret)
+        val quick = http.newBuilder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(8, TimeUnit.SECONDS).followRedirects(false).build()
+        val play = quick.newBuilder().followRedirects(true).followSslRedirects(true).build()
+        for (port in listOfNotNull(a.securePort, 443, open.port).distinct()) {
+            val base = open.newBuilder().scheme("https").port(port).build().toString().trimEnd('/')
+            val client = XtreamClient(base, c.username, c.password, quick)
+            try {
+                client.login()
+                // Trying a channel takes a connection, which someone may be watching on.
+                if (client.full()) return null
+            } catch (_: SourceException) { continue }
+            for (key in some) try { if (play.fetch(client.liveUrl(key, "ts")) { it.read() } >= 0) return base } catch (_: SourceException) { }
+        }
+        return null
     }
 
     suspend fun addLink(name: String, link: String, guide: String, editing: Profile? = null): Profile {
@@ -117,11 +143,11 @@ class Repository(
 
     private suspend fun save(p: Profile): Profile {
         val now = clock()
-        return if (p.id == 0L) p.copy(id = dao.addProfile(p.copy(lastUsed = now)), lastUsed = now)
-        else p.copy(lastUsed = now, moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0).also { dao.updateProfile(it) }
+        return if (p.id == 0L) p.copy(id = dao.addProfile(p.copy(lastUsed = now).row(secrets)), lastUsed = now)
+        else p.copy(lastUsed = now, moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0).also { dao.updateProfile(it.row(secrets)) }
     }
 
-    suspend fun rename(p: Profile, name: String) = dao.updateProfile(p.copy(name = name))
+    suspend fun rename(p: Profile, name: String) = dao.account(p.id, secrets) { it.copy(name = name) }
 
     suspend fun delete(p: Profile) = locks.getOrPut(p.id) { Mutex() }.withLock {
         dao.deleteProfile(p.id)
@@ -137,7 +163,7 @@ class Repository(
     }
 
     suspend fun refresh(id: Long, force: Boolean = false) = locks.getOrPut(id) { Mutex() }.withLock {
-        val p = dao.profile(id) ?: return@withLock
+        val p = profile(id) ?: return@withLock
         val all = if (p.login == Login.FREE) listOf(Kind.LIVE) else listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE)
         val kinds = all.filter { force || due(p, it) }
         if (kinds.isEmpty()) return@withLock
@@ -146,10 +172,12 @@ class Repository(
         _refresh.update { it.copy(busy = kinds.toSet(), problems = it.problems - kinds.toSet()) }
         try {
             if (p.login == Login.XTREAM) {
-                val c = client(p)
+                var c = client(p)
                 try {
                     val a = c.login()
-                    dao.account(id, a.expiresAt, a.maxConnections, a.timezone)
+                    val better = if (p.base.startsWith("http://")) encrypted(p, a) else null
+                    if (better != null) c = client(p.copy(base = better))
+                    dao.account(id, secrets) { it.copy(base = better ?: it.base, expiresAt = a.expiresAt, maxConnections = a.maxConnections, timezone = a.timezone) }
                 } catch (e: SourceException) {
                     kinds.forEach { failed(it, e.problem) }
                     return@withLock
@@ -299,7 +327,7 @@ class Repository(
             else http.fetch(c.playlistUrl) { read(it) }
         } catch (_: java.io.FileNotFoundException) { throw SourceException(Problem.UNAVAILABLE) }
         val updated = c.copy(username = user, password = pass, guideUrl = c.guideUrl.ifEmpty { guide.orEmpty() })
-        if (updated != c) dao.profile(p.id)?.let { dao.updateProfile(it.copy(secret = secrets.seal(updated))) }
+        if (updated != c) secrets.seal(updated).let { sealed -> dao.account(p.id, secrets) { it.copy(secret = sealed) } }
     }
 
     // ---- Browse
@@ -406,7 +434,7 @@ class Repository(
     suspend fun playChannel(p: Profile, item: Item): Playable {
         val c = credentials(p)
         item.url?.let { return Playable(listOf(UrlTemplate(c.username, c.password).fill(secrets.show(it)) to null), item.title, null) }
-        val preferred = dao.profile(p.id)?.liveFormat
+        val preferred = profile(p.id)?.liveFormat
         val formats = listOf("ts", "m3u8").sortedByDescending { it == preferred }
         return Playable(formats.map { client(p, c).liveUrl(item.key, it) to it }, item.title, null)
     }
@@ -453,7 +481,7 @@ class Repository(
 
     /** Whole-guide download, kept only for favourites and recently opened categories. */
     suspend fun refreshGuide(id: Long, force: Boolean = false) {
-        val p = dao.profile(id) ?: return
+        val p = profile(id) ?: return
         val now = clock()
         if (!force && now - p.guideAt < 12 * HOUR) return
         dao.forgetProgrammes(now - 7 * 24 * HOUR)

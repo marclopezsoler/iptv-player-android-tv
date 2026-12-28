@@ -75,7 +75,8 @@
     <string name="in_use">Erabiltzen</string>
     <string name="edit">Editatu</string>
     <string name="switch_to">Erabili profil hau</string>
-    <string name="not_encrypted">Zifratu gabe</string>
+    <string name="not_encrypted">Kontua zifratuta dago telebista honetan. Hornitzailearen konexioa ez dago zifratuta</string>
+    <string name="encrypted">Kontua eta konexioa zifratuta</string>
     <string name="account">Kontua</string>
     <string name="expires">Iraungitze-data: %s</string>
     <string name="no_expiry">Iraungitze-datarik gabe</string>

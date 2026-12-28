@@ -269,7 +269,7 @@ fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>,
         RowTitle(title, start)
         Pivoted(if (start == Side) .05f else .03f) {
             LazyRow(
-                (if (enter != null) Modifier.focusRequester(enter) else Modifier).focusRestorer(first), memory.list(id),
+                (if (enter != null) Modifier.focusRequester(enter) else Modifier).focusRestorer(first), memory.row(id, 7),
                 contentPadding = PaddingValues(start = start, end = Side, top = 12.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 itemsIndexed(items, key = { _, it -> key(it) }) { n, it -> Box(if (n == 0) Modifier.focusRequester(first) else Modifier) { card(it, "$id/${key(it)}") } }

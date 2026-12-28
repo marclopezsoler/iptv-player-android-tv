@@ -7,13 +7,15 @@ import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteQuery
 import app.finestra.tv.source.Kind
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /** For FREE, [Profile.base] holds a country code. */
 enum class Login { XTREAM, LINK, FILE, FREE }
 
-@Entity
+/** As the app sees it. It is stored as a [ProfileRow]. */
 data class Profile(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val id: Long = 0,
     val name: String,
     val login: Login,
     val base: String,
@@ -29,6 +31,33 @@ data class Profile(
     val liveAt: Long = 0,
     val guideAt: Long = 0,
 )
+
+/** What is stored: everything about the account itself is in [sealed], which only this device can read. */
+@Entity(tableName = "Profile")
+data class ProfileRow(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val login: Login,
+    /** Encrypted [Account]. */
+    val sealed: String,
+    val lastUsed: Long = 0,
+    val liveFormat: String? = null,
+    val moviesAt: Long = 0,
+    val seriesAt: Long = 0,
+    val liveAt: Long = 0,
+    val guideAt: Long = 0,
+)
+
+@Serializable
+data class Account(val name: String = "", val base: String = "", val secret: String = "", val expiresAt: Long? = null, val maxConnections: Int? = null, val timezone: String? = null) {
+    fun seal(secrets: Secrets) = secrets.hide(Json.encodeToString(serializer(), this))
+    companion object {
+        /** An empty account when the device has lost its key, so that it is simply asked for again. */
+        fun open(s: String, secrets: Secrets) = try { Json.decodeFromString(serializer(), secrets.show(s)) } catch (_: IllegalArgumentException) { Account() }
+    }
+}
+
+fun Profile.row(secrets: Secrets) = ProfileRow(id, login, Account(name, base, secret, expiresAt, maxConnections, timezone).seal(secrets), lastUsed, liveFormat, moviesAt, seriesAt, liveAt, guideAt)
+fun ProfileRow.open(secrets: Secrets) = Account.open(sealed, secrets).let { Profile(id, it.name, login, it.base, it.secret, lastUsed, it.expiresAt, it.maxConnections, it.timezone, liveFormat, moviesAt, seriesAt, liveAt, guideAt) }
 
 @Entity(primaryKeys = ["profileId", "kind", "remoteId"])
 data class Category(
@@ -138,15 +167,18 @@ private const val VISIBLE =
 
 @Dao
 interface CatalogDao {
-    @Query("SELECT * FROM Profile ORDER BY lastUsed DESC") fun profiles(): Flow<List<Profile>>
-    @Query("SELECT * FROM Profile WHERE id = :id") suspend fun profile(id: Long): Profile?
-    @Insert suspend fun addProfile(p: Profile): Long
-    @Update suspend fun updateProfile(p: Profile)
+    @Query("SELECT * FROM Profile ORDER BY lastUsed DESC") fun profileRows(): Flow<List<ProfileRow>>
+    @Query("SELECT * FROM Profile WHERE id = :id") suspend fun profileRow(id: Long): ProfileRow?
+    @Insert suspend fun addProfile(p: ProfileRow): Long
+    @Update suspend fun updateProfile(p: ProfileRow)
     @Query("UPDATE Profile SET lastUsed = :now WHERE id = :id") suspend fun touch(id: Long, now: Long)
     @Query("UPDATE Profile SET liveFormat = :f WHERE id = :id") suspend fun liveFormat(id: Long, f: String)
     @Query("UPDATE Profile SET guideAt = :t WHERE id = :id") suspend fun guideAt(id: Long, t: Long)
-    @Query("UPDATE Profile SET expiresAt = :e, maxConnections = :m, timezone = :z WHERE id = :id")
-    suspend fun account(id: Long, e: Long?, m: Int?, z: String?)
+    @Query("UPDATE Profile SET sealed = :sealed WHERE id = :id") suspend fun account(id: Long, sealed: String)
+    /** Changes only the account, whatever else was updated meanwhile. */
+    @Transaction suspend fun account(id: Long, secrets: Secrets, change: (Account) -> Account) {
+        profileRow(id)?.let { account(id, change(Account.open(it.sealed, secrets)).seal(secrets)) }
+    }
     @Query(
         "UPDATE Profile SET moviesAt = CASE WHEN :kind = 'MOVIE' THEN :t ELSE moviesAt END, " +
             "seriesAt = CASE WHEN :kind = 'SERIES' THEN :t ELSE seriesAt END, " +
@@ -198,6 +230,9 @@ interface CatalogDao {
     @Query("SELECT * FROM Category WHERE profileId = :p AND kind = :kind ORDER BY position") fun categories(p: Long, kind: Kind): Flow<List<Category>>
     @Query("UPDATE Category SET hidden = :hidden WHERE profileId = :p AND kind = :kind AND remoteId = :id") suspend fun hide(p: Long, kind: Kind, id: String, hidden: Boolean)
     @Query("UPDATE Category SET openedAt = :t WHERE profileId = :p AND kind = :kind AND remoteId = :id") suspend fun opened(p: Long, kind: Kind, id: String, t: Long)
+    /** The channels watched last, or else any. */
+    @Query("SELECT i.`key` FROM Item i LEFT JOIN Progress w ON w.profileId = i.profileId AND w.kind = i.kind AND w.`key` = i.`key` WHERE i.profileId = :p AND i.kind = 'LIVE' ORDER BY w.updatedAt DESC, i.position LIMIT 3")
+    suspend fun someChannels(p: Long): List<String>
     @Query("SELECT i.* $VISIBLE ORDER BY i.added DESC LIMIT :limit") suspend fun recent(p: Long, kind: Kind, limit: Int): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND categoryId = :c ORDER BY added DESC LIMIT :limit") suspend fun row(p: Long, kind: Kind, c: String, limit: Int): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = 'LIVE' AND categoryId = :c ORDER BY position") suspend fun channels(p: Long, c: String): List<Item>
@@ -254,15 +289,15 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [Profile::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class],
-    version = 2,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class],
+    version = 3,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
 
     companion object {
         fun open(context: Context, secrets: Secrets) = Room.databaseBuilder(context, Db::class.java, "finestra.db")
-            .addMigrations(hideLinks(secrets)).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets)).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -286,5 +321,29 @@ fun hideLinks(secrets: Secrets) = object : Migration(1, 2) {
                 else db.execSQL("UPDATE $table SET `key` = ? WHERE profileId = ? AND kind = ? AND `key` = ?", arrayOf<Any>(id, p, kind, key))
             }
         }
+    }
+}
+
+/** Version 2 kept the profile's name, server and expiry date readable next to the encrypted login. */
+fun hideAccounts(secrets: Secrets) = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // Deleted rows are overwritten instead of lingering in the file.
+        db.query("PRAGMA secure_delete = ON").use { it.moveToFirst() }
+        val old = db.query("SELECT id, name, login, base, secret, lastUsed, expiresAt, maxConnections, timezone, liveFormat, moviesAt, seriesAt, liveAt, guideAt FROM Profile").use { c ->
+            fun text(n: Int) = if (c.isNull(n)) null else c.getString(n)
+            buildList {
+                while (c.moveToNext()) add(
+                    arrayOf<Any?>(
+                        c.getLong(0), c.getString(2),
+                        Account(c.getString(1), c.getString(3), c.getString(4), if (c.isNull(6)) null else c.getLong(6), if (c.isNull(7)) null else c.getInt(7), text(8)).seal(secrets),
+                        c.getLong(5), text(9), c.getLong(10), c.getLong(11), c.getLong(12), c.getLong(13),
+                    ),
+                )
+            }
+        }
+        db.execSQL("DELETE FROM Profile")
+        db.execSQL("DROP TABLE Profile")
+        db.execSQL("CREATE TABLE Profile (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `login` TEXT NOT NULL, `sealed` TEXT NOT NULL, `lastUsed` INTEGER NOT NULL, `liveFormat` TEXT, `moviesAt` INTEGER NOT NULL, `seriesAt` INTEGER NOT NULL, `liveAt` INTEGER NOT NULL, `guideAt` INTEGER NOT NULL)")
+        for (row in old) db.execSQL("INSERT INTO Profile (id, login, sealed, lastUsed, liveFormat, moviesAt, seriesAt, liveAt, guideAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", row)
     }
 }

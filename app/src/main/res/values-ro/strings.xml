@@ -75,7 +75,8 @@
     <string name="in_use">În uz</string>
     <string name="edit">Editează</string>
     <string name="switch_to">Folosește acest profil</string>
-    <string name="not_encrypted">Necriptat</string>
+    <string name="not_encrypted">Contul este criptat pe acest televizor. Conexiunea furnizorului nu este criptată</string>
+    <string name="encrypted">Cont și conexiune criptate</string>
     <string name="account">Cont</string>
     <string name="expires">Expiră pe %s</string>
     <string name="no_expiry">Fără dată de expirare</string>

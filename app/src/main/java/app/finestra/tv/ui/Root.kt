@@ -58,7 +58,7 @@ import android.provider.OpenableColumns
 @Composable
 fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, onExit: () -> Unit) {
     val nav = remember { Navigator() }
-    val profiles by app.repo.dao.profiles().collectAsState(null)
+    val profiles by app.repo.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
     var notice by remember { mutableStateOf<String?>(null) }
     if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else Route.Main)
@@ -85,7 +85,7 @@ fun Root(app: FinestraApp, incoming: MutableState<Uri?>, chosen: MutableState<Sh
     LaunchedEffect(Unit) {
         snapshotFlow { chosen.value }.filterNotNull().collect { link ->
             chosen.value = null
-            val p = app.repo.dao.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
+            val p = app.repo.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
             val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
             val route = app.repo.dao.resume(item)
             nav.reset(Route.Main); nav.push(route)

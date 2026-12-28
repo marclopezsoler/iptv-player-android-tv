@@ -201,7 +201,7 @@ class RepositoryTest {
         repo.refresh(p.id)
         val tv3 = db.dao().channels(p.id, "Cat").single()
         assertFalse(tv3.url!!.contains("p1"))
-        val fresh = db.dao().profile(p.id)!!
+        val fresh = repo.profile(p.id)!!
         assertEquals("http://a.example/live/u/p1/1.ts", repo.playChannel(fresh, tv3).urls.single().first)
         val series = db.dao().recent(p.id, Kind.SERIES, 5).single()
         assertEquals(listOf(1, 2), db.dao().episodes(p.id, series.key).map { it.number })
@@ -282,7 +282,7 @@ class RepositoryTest {
     // ---- Safety
 
     private fun everything(): String = buildString {
-        for (t in listOf("Item", "Episode", "Favourite", "Progress", "Programme", "Category", "Detail")) db.query("SELECT * FROM $t", null).use { c ->
+        for (t in listOf("Item", "Episode", "Favourite", "Progress", "Programme", "Category", "Detail", "Profile")) db.query("SELECT * FROM $t", null).use { c ->
             while (c.moveToNext()) for (i in 0 until c.columnCount) append(c.getString(i)).append('\n')
         }
     }
@@ -322,6 +322,51 @@ class RepositoryTest {
         assertEquals(1, asked.count { it.encodedPath.endsWith("player_api.php") })
     }
 
+    private fun secureServer(cert: okhttp3.tls.HeldCertificate, plays: Boolean = true) = MockWebServer().apply {
+        useHttps(okhttp3.tls.HandshakeCertificates.Builder().heldCertificate(cert).build().sslSocketFactory(), false)
+        dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest) =
+                if (request.path!!.startsWith("/live/")) MockResponse().setResponseCode(if (plays) 200 else 404).setBody("G") else server.dispatcher.dispatch(request)
+        }
+        start()
+    }
+
+    /** Refreshes twice: channels must be known before one can be tried. */
+    private suspend fun afterRefreshing(trusted: Boolean, plays: Boolean): Pair<Profile, Int> {
+        val cert = okhttp3.tls.HeldCertificate.Builder().addSubjectAlternativeName(server.hostName).build()
+        val safe = secureServer(cert, plays)
+        try {
+            answer("login", """{"user_info":{"auth":1,"status":"Active","max_connections":"1","active_cons":"0"},"server_info":{"https_port":"${safe.port}"}}""")
+            answer("get_live_categories", """[{"category_id":"1","category_name":"A"}]""")
+            answer("get_live_streams", """[{"stream_id":7,"name":"One","category_id":"1"}]""")
+            val tls = okhttp3.tls.HandshakeCertificates.Builder().apply { if (trusted) addTrustedCertificate(cert.certificate) }.build()
+            val r = Repository(db.dao(), OkHttpClient.Builder().sslSocketFactory(tls.sslSocketFactory(), tls.trustManager).build(), PlainSecrets(), Files.createTempDirectory("f").toFile()) { now }
+            val p = r.addXtream("Casa", server.url("/").toString(), "ann", "pw")
+            r.refresh(p.id); r.refresh(p.id, force = true)
+            return r.profile(p.id)!! to safe.port
+        } finally { safe.shutdown() }
+    }
+
+    @Test fun `an account moves to the provider's encrypted address once a channel plays there`() = runBlocking {
+        val (p, port) = afterRefreshing(trusted = true, plays = true)
+        assertEquals("https://${server.hostName}:$port", p.base)
+        assertEquals("ann", repo.credentials(p).username)
+    }
+
+    @Test fun `it stays where it works when the encrypted address has a bad certificate or plays nothing`() = runBlocking {
+        assertTrue(afterRefreshing(trusted = false, plays = true).first.base.startsWith("http://"))
+        assertTrue(afterRefreshing(trusted = true, plays = false).first.base.startsWith("http://"))
+    }
+
+    @Test fun `nothing about the account is stored readable`() = runBlocking {
+        val p = xtream("annlogin", "pwsecret"); repo.rename(p, "Casa Anna")
+        val stored = everything()
+        for (x in listOf("annlogin", "pwsecret", "Casa", server.hostName + ":", "1900000000", "Madrid")) assertFalse(x, stored.contains(x))
+        val back = repo.profiles().first().single()
+        assertEquals("Casa Anna", back.name); assertEquals("Europe/Madrid", back.timezone); assertEquals(p.base, back.base)
+        assertEquals("pwsecret", repo.credentials(back).password)
+    }
+
     @Test fun `version 1 data loses its addresses and keeps favourites`() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val file = context.getDatabasePath("finestra.db").apply { parentFile!!.mkdirs(); delete() }
@@ -334,7 +379,7 @@ class RepositoryTest {
                 (e["contentSyncTriggers"] as? kotlinx.serialization.json.JsonArray)?.forEach { d.execSQL((it as kotlinx.serialization.json.JsonPrimitive).content) }
             }
             for (q in schema["setupQueries"] as kotlinx.serialization.json.JsonArray) d.execSQL((q as kotlinx.serialization.json.JsonPrimitive).content)
-            d.execSQL("INSERT INTO Profile(id,name,login,base,secret,lastUsed,moviesAt,seriesAt,liveAt,guideAt) VALUES (1,'L','LINK','','x',0,5,5,5,5),(2,'X','XTREAM','','x',0,5,5,5,5)")
+            d.execSQL("INSERT INTO Profile(id,name,login,base,secret,lastUsed,moviesAt,seriesAt,liveAt,guideAt) VALUES (1,'L','LINK','','x',0,5,5,5,5),(2,'ReadableName','XTREAM','http://readable.example:80','x',0,5,5,5,5)")
             d.execSQL("INSERT INTO Favourite VALUES (1,'LIVE','play?token=abc',1),(1,'SERIES','g|name',1),(2,'LIVE','77',1)")
             d.execSQL("INSERT INTO Progress(profileId,kind,`key`,`group`,positionMs,durationMs,watched,updatedAt,season,number) VALUES (1,'MOVIE','play?token=abc','play?token=abc',9,99,0,1,0,0),(1,'SERIES','ep?token=abc','g|name',9,99,0,1,1,1)")
             d.version = 1
@@ -348,7 +393,12 @@ class RepositoryTest {
             assertTrue(dao.isFavourite(2, Kind.LIVE, "77").first())
             assertEquals(9L, dao.progress(1, Kind.MOVIE, secrets.id("play?token=abc"))!!.positionMs)
             assertEquals("g|name", dao.progress(1, Kind.SERIES, secrets.id("ep?token=abc"))!!.group)
-            assertEquals(0L, dao.profile(1)!!.liveAt); assertEquals(5L, dao.profile(2)!!.liveAt)
+            val two = dao.profileRow(2)!!.open(secrets)
+            assertEquals("ReadableName", two.name); assertEquals("http://readable.example:80", two.base); assertEquals("x", two.secret)
+            assertEquals(0L, dao.profileRow(1)!!.liveAt); assertEquals(5L, dao.profileRow(2)!!.liveAt)
+            moved.close()
+            // Not in a leftover corner of the files either.
+            for (f in file.parentFile!!.listFiles()!!.filter { it.name.startsWith(file.name) }) assertFalse(f.name, String(f.readBytes(), Charsets.ISO_8859_1).lowercase().contains("readable"))
         } finally { moved.close(); file.delete() }
     }
 }

@@ -75,7 +75,8 @@
     <string name="in_use">En ús</string>
     <string name="edit">Edita</string>
     <string name="switch_to">Fes servir aquest perfil</string>
-    <string name="not_encrypted">Sense xifrar</string>
+    <string name="not_encrypted">Compte xifrat en aquest televisor. La connexió del proveïdor no està xifrada</string>
+    <string name="encrypted">Compte i connexió xifrats</string>
     <string name="account">Compte</string>
     <string name="expires">Caduca el %s</string>
     <string name="no_expiry">Sense data de caducitat</string>

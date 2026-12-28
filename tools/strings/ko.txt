@@ -74,7 +74,8 @@ add_profile|프로필 추가
 in_use|사용 중
 edit|수정
 switch_to|이 프로필 사용
-not_encrypted|암호화되지 않음
+not_encrypted|계정은 이 TV에 암호화되어 있습니다. 제공업체 연결은 암호화되지 않았습니다
+encrypted|계정과 연결이 암호화됨
 account|계정
 expires|만료일: %s
 no_expiry|만료일 없음

@@ -52,11 +52,11 @@ Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Go
 
 ## Privacy and security
 
-- Usernames, passwords and playlist links are encrypted on the device (AES-256-GCM) with a key held by the Android Keystore. Stream addresses from your own playlists, which often contain a login or a token, are encrypted too. Imported playlist files are deleted once read.
-- Not encrypted: profile names, the server's address, artwork links, the names of channels and films, favourites and history. Other apps cannot read them. If you leave the profile name empty, the username may be used as the name.
+- Your account is encrypted on the device (AES-256-GCM): name, server address, username, password, playlist links and expiry date, with a key held by the Android Keystore. Stream addresses from your own playlists, which often contain a login or a token, are encrypted too. Imported playlist files are deleted once read.
+- Not encrypted: the names of channels and films, artwork links (which can show the provider's address, but not your login), favourites and history. Other apps cannot read them.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
 - Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
-- If you type a server without `http://` or `https://`, the encrypted connection is tried first. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. The app marks those profiles.
+- If you type a server without `http://` or `https://`, the encrypted connection is tried first. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. The app marks those profiles, and moves them to the encrypted address by itself if the provider has one that works.
 
 To show what you were watching on the TV's home screen, the app writes titles, progress and a picture to Android TV's shared Watch Next list, which the home screen app can read. The picture is the film's or series' artwork, or a still of the video you were watching; stills are taken on the TV and are not sent anywhere by Stream. On most TVs the home screen app is Google's. No adult content, hidden categories, addresses or logins are written, and you can turn it off in Settings.
 

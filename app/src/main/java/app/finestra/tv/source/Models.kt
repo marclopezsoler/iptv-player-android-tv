@@ -50,7 +50,7 @@ data class RemoteDetail(
 
 data class RemoteProgramme(val channel: String, val start: Long, val stop: Long, val title: String, val desc: String?)
 
-data class AccountInfo(val expiresAt: Long?, val maxConnections: Int?, val timezone: String?)
+data class AccountInfo(val expiresAt: Long?, val maxConnections: Int?, val timezone: String?, val securePort: Int? = null)
 
 /** Receives a catalogue while it downloads, so it is never held in memory. */
 interface CatalogSink {

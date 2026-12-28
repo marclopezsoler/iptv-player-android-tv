@@ -75,7 +75,8 @@
     <string name="in_use">En uso</string>
     <string name="edit">Editar</string>
     <string name="switch_to">Usar este perfil</string>
-    <string name="not_encrypted">Sen cifrar</string>
+    <string name="not_encrypted">Conta cifrada neste televisor. A conexión do provedor non está cifrada</string>
+    <string name="encrypted">Conta e conexión cifradas</string>
     <string name="account">Conta</string>
     <string name="expires">Caduca o %s</string>
     <string name="no_expiry">Sen data de caducidade</string>

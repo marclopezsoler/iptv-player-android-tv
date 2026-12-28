@@ -75,7 +75,8 @@
     <string name="in_use">Unatumika</string>
     <string name="edit">Badilisha</string>
     <string name="switch_to">Tumia wasifu huu</string>
-    <string name="not_encrypted">Haijasimbwa kwa njia fiche</string>
+    <string name="not_encrypted">Akaunti imesimbwa kwenye TV hii. Muunganisho wa mtoa huduma haujasimbwa</string>
+    <string name="encrypted">Akaunti na muunganisho vimesimbwa</string>
     <string name="account">Akaunti</string>
     <string name="expires">Muda utaisha %s</string>
     <string name="no_expiry">Haina tarehe ya mwisho</string>

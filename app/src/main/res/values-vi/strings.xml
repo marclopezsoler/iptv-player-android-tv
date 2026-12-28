@@ -75,7 +75,8 @@
     <string name="in_use">Đang dùng</string>
     <string name="edit">Chỉnh sửa</string>
     <string name="switch_to">Dùng hồ sơ này</string>
-    <string name="not_encrypted">Không được mã hóa</string>
+    <string name="not_encrypted">Tài khoản được mã hóa trên TV này. Kết nối của nhà cung cấp không được mã hóa</string>
+    <string name="encrypted">Tài khoản và kết nối được mã hóa</string>
     <string name="account">Tài khoản</string>
     <string name="expires">Hết hạn: %s</string>
     <string name="no_expiry">Không có ngày hết hạn</string>

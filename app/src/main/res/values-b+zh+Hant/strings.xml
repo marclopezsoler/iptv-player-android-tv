@@ -75,7 +75,8 @@
     <string name="in_use">使用中</string>
     <string name="edit">編輯</string>
     <string name="switch_to">使用這個個人檔案</string>
-    <string name="not_encrypted">未加密</string>
+    <string name="not_encrypted">帳戶已在此電視上加密。供應商的連線未加密</string>
+    <string name="encrypted">帳戶與連線皆已加密</string>
     <string name="account">帳號</string>
     <string name="expires">到期日：%s</string>
     <string name="no_expiry">無到期日</string>

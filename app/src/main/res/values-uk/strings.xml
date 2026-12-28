@@ -75,7 +75,8 @@
     <string name="in_use">Використовується</string>
     <string name="edit">Змінити</string>
     <string name="switch_to">Вибрати цей профіль</string>
-    <string name="not_encrypted">Без шифрування</string>
+    <string name="not_encrypted">Обліковий запис зашифровано на цьому телевізорі. З’єднання постачальника не зашифроване</string>
+    <string name="encrypted">Обліковий запис і з’єднання зашифровано</string>
     <string name="account">Обліковий запис</string>
     <string name="expires">Діє до %s</string>
     <string name="no_expiry">Безстроково</string>

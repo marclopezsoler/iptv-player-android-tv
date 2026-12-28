@@ -75,7 +75,8 @@
     <string name="in_use">Käytössä</string>
     <string name="edit">Muokkaa</string>
     <string name="switch_to">Käytä tätä profiilia</string>
-    <string name="not_encrypted">Salaamaton</string>
+    <string name="not_encrypted">Tili on salattu tässä televisiossa. Palveluntarjoajan yhteyttä ei ole salattu</string>
+    <string name="encrypted">Tili ja yhteys salattu</string>
     <string name="account">Tili</string>
     <string name="expires">Vanhenee %s</string>
     <string name="no_expiry">Ei vanhenemispäivää</string>

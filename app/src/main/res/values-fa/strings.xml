@@ -75,7 +75,8 @@
     <string name="in_use">در حال استفاده</string>
     <string name="edit">ویرایش</string>
     <string name="switch_to">استفاده از این نمایه</string>
-    <string name="not_encrypted">رمزگذاری‌نشده</string>
+    <string name="not_encrypted">حساب در این تلویزیون رمزگذاری شده است. اتصال ارائه‌دهنده رمزگذاری نشده است</string>
+    <string name="encrypted">حساب و اتصال رمزگذاری شده‌اند</string>
     <string name="account">حساب</string>
     <string name="expires">تاریخ انقضا: %s</string>
     <string name="no_expiry">بدون تاریخ انقضا</string>

@@ -74,7 +74,8 @@ add_profile|Přidat profil
 in_use|Používá se
 edit|Upravit
 switch_to|Použít tento profil
-not_encrypted|Nešifrováno
+not_encrypted|Účet je v této televizi zašifrovaný. Připojení poskytovatele šifrované není
+encrypted|Účet i připojení jsou šifrované
 account|Účet
 expires|Platnost do: %s
 no_expiry|Bez omezení platnosti

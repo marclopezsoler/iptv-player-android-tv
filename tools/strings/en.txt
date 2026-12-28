@@ -74,7 +74,8 @@ add_profile|Add profile
 in_use|In use
 edit|Edit
 switch_to|Use this profile
-not_encrypted|Not encrypted
+not_encrypted|Account encrypted on this TV. The provider's connection is not encrypted
+encrypted|Account and connection encrypted
 account|Account
 expires|Expires on %s
 no_expiry|No expiry date

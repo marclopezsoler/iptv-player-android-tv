@@ -75,7 +75,8 @@
     <string name="in_use">사용 중</string>
     <string name="edit">수정</string>
     <string name="switch_to">이 프로필 사용</string>
-    <string name="not_encrypted">암호화되지 않음</string>
+    <string name="not_encrypted">계정은 이 TV에 암호화되어 있습니다. 제공업체 연결은 암호화되지 않았습니다</string>
+    <string name="encrypted">계정과 연결이 암호화됨</string>
     <string name="account">계정</string>
     <string name="expires">만료일: %s</string>
     <string name="no_expiry">만료일 없음</string>

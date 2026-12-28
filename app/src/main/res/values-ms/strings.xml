@@ -75,7 +75,8 @@
     <string name="in_use">Sedang digunakan</string>
     <string name="edit">Edit</string>
     <string name="switch_to">Gunakan profil ini</string>
-    <string name="not_encrypted">Tidak disulitkan</string>
+    <string name="not_encrypted">Akaun disulitkan pada TV ini. Sambungan penyedia tidak disulitkan</string>
+    <string name="encrypted">Akaun dan sambungan disulitkan</string>
     <string name="account">Akaun</string>
     <string name="expires">Tamat tempoh pada %s</string>
     <string name="no_expiry">Tiada tarikh tamat tempoh</string>

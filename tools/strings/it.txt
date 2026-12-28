@@ -74,7 +74,8 @@ add_profile|Aggiungi profilo
 in_use|In uso
 edit|Modifica
 switch_to|Usa questo profilo
-not_encrypted|Non cifrato
+not_encrypted|Account cifrato su questo televisore. La connessione del fornitore non è cifrata
+encrypted|Account e connessione cifrati
 account|Account
 expires|Scade: %s
 no_expiry|Nessuna data di scadenza

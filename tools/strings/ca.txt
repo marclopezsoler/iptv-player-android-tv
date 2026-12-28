@@ -74,7 +74,8 @@ add_profile|Afegeix un perfil
 in_use|En ús
 edit|Edita
 switch_to|Fes servir aquest perfil
-not_encrypted|Sense xifrar
+not_encrypted|Compte xifrat en aquest televisor. La connexió del proveïdor no està xifrada
+encrypted|Compte i connexió xifrats
 account|Compte
 expires|Caduca el %s
 no_expiry|Sense data de caducitat

@@ -75,7 +75,8 @@
     <string name="in_use">Utilisé</string>
     <string name="edit">Modifier</string>
     <string name="switch_to">Utiliser ce profil</string>
-    <string name="not_encrypted">Non chiffré</string>
+    <string name="not_encrypted">Compte chiffré sur ce téléviseur. La connexion du fournisseur n’est pas chiffrée</string>
+    <string name="encrypted">Compte et connexion chiffrés</string>
     <string name="account">Compte</string>
     <string name="expires">Expire le %s</string>
     <string name="no_expiry">Sans date d\'expiration</string>

@@ -75,7 +75,8 @@
     <string name="in_use">زیر استعمال</string>
     <string name="edit">ترمیم کریں</string>
     <string name="switch_to">یہ پروفائل استعمال کریں</string>
-    <string name="not_encrypted">انکرپٹ شدہ نہیں</string>
+    <string name="not_encrypted">اکاؤنٹ اس ٹی وی پر انکرپٹڈ ہے۔ فراہم کنندہ کا کنکشن انکرپٹڈ نہیں ہے</string>
+    <string name="encrypted">اکاؤنٹ اور کنکشن انکرپٹڈ ہیں</string>
     <string name="account">اکاؤنٹ</string>
     <string name="expires">میعاد ختم: %s</string>
     <string name="no_expiry">میعاد ختم ہونے کی کوئی تاریخ نہیں</string>

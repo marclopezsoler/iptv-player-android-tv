@@ -74,7 +74,8 @@ add_profile|Dodaj profil
 in_use|W użyciu
 edit|Edytuj
 switch_to|Użyj tego profilu
-not_encrypted|Nieszyfrowane
+not_encrypted|Konto zaszyfrowane na tym telewizorze. Połączenie dostawcy nie jest szyfrowane
+encrypted|Konto i połączenie zaszyfrowane
 account|Konto
 expires|Wygasa: %s
 no_expiry|Bez daty ważności

@@ -74,7 +74,8 @@ add_profile|添加配置文件
 in_use|使用中
 edit|编辑
 switch_to|使用此配置文件
-not_encrypted|未加密
+not_encrypted|账户已在此电视上加密。提供商的连接未加密
+encrypted|账户和连接均已加密
 account|账号
 expires|到期日期：%s
 no_expiry|无到期日期

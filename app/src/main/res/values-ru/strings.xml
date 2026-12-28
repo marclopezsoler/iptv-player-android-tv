@@ -75,7 +75,8 @@
     <string name="in_use">Используется</string>
     <string name="edit">Изменить</string>
     <string name="switch_to">Выбрать этот профиль</string>
-    <string name="not_encrypted">Без шифрования</string>
+    <string name="not_encrypted">Учётная запись зашифрована на этом телевизоре. Соединение провайдера не зашифровано</string>
+    <string name="encrypted">Учётная запись и соединение зашифрованы</string>
     <string name="account">Аккаунт</string>
     <string name="expires">Действует до %s</string>
     <string name="no_expiry">Бессрочно</string>

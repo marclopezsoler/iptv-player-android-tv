@@ -75,7 +75,8 @@
     <string name="in_use">इस्तेमाल में है</string>
     <string name="edit">बदलाव करें</string>
     <string name="switch_to">यह प्रोफ़ाइल इस्तेमाल करें</string>
-    <string name="not_encrypted">एन्क्रिप्ट नहीं है</string>
+    <string name="not_encrypted">खाता इस टीवी पर एन्क्रिप्ट है। प्रदाता का कनेक्शन एन्क्रिप्ट नहीं है</string>
+    <string name="encrypted">खाता और कनेक्शन एन्क्रिप्ट हैं</string>
     <string name="account">खाता</string>
     <string name="expires">खत्म होने की तारीख: %s</string>
     <string name="no_expiry">खत्म होने की कोई तारीख नहीं</string>

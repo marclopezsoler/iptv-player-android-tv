@@ -74,7 +74,8 @@ add_profile|Profil ekle
 in_use|Kullanımda
 edit|Düzenle
 switch_to|Bu profili kullan
-not_encrypted|Şifrelenmemiş
+not_encrypted|Hesap bu televizyonda şifreli. Sağlayıcının bağlantısı şifreli değil
+encrypted|Hesap ve bağlantı şifreli
 account|Hesap
 expires|Bitiş tarihi: %s
 no_expiry|Bitiş tarihi yok

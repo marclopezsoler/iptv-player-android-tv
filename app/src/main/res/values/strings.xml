@@ -76,7 +76,8 @@
     <string name="in_use">In use</string>
     <string name="edit">Edit</string>
     <string name="switch_to">Use this profile</string>
-    <string name="not_encrypted">Not encrypted</string>
+    <string name="not_encrypted">Account encrypted on this TV. The provider\'s connection is not encrypted</string>
+    <string name="encrypted">Account and connection encrypted</string>
     <string name="account">Account</string>
     <string name="expires">Expires on %s</string>
     <string name="no_expiry">No expiry date</string>

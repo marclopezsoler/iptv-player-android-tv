@@ -75,7 +75,8 @@
     <string name="in_use">Σε χρήση</string>
     <string name="edit">Επεξεργασία</string>
     <string name="switch_to">Χρήση αυτού του προφίλ</string>
-    <string name="not_encrypted">Χωρίς κρυπτογράφηση</string>
+    <string name="not_encrypted">Ο λογαριασμός είναι κρυπτογραφημένος σε αυτή την τηλεόραση. Η σύνδεση του παρόχου δεν είναι</string>
+    <string name="encrypted">Λογαριασμός και σύνδεση κρυπτογραφημένα</string>
     <string name="account">Λογαριασμός</string>
     <string name="expires">Λήξη: %s</string>
     <string name="no_expiry">Χωρίς ημερομηνία λήξης</string>

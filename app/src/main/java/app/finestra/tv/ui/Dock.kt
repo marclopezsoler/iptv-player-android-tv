@@ -12,8 +12,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.graphicsLayer
 import coil3.size.Scale
 import androidx.compose.animation.core.Animatable
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.scale
+import android.graphics.Bitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import coil3.SingletonImageLoader
 import coil3.request.SuccessResult
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import coil3.request.allowHardware
 import coil3.request.crossfade
 import kotlinx.coroutines.delay
 
@@ -78,45 +80,58 @@ fun Stage(wide: Any?, poster: String?, modifier: Modifier = Modifier.fillMaxSize
     var now by remember { mutableStateOf<ImageBitmap?>(null) }
     val fade = remember { Animatable(1f) }
     val size = LocalWindowInfo.current.containerSize
-    LaunchedEffect(big, poster) {
-        val next = when {
+    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val dark = remember(left, mirrored) { shadeOf(left, mirrored) }
+    LaunchedEffect(big, poster, dark) {
+        val picture = when {
             big != null -> {
-                val request = ImageRequest.Builder(context).data(big).size(size.width, size.height).scale(Scale.FILL).build()
-                (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image?.toBitmap()?.asImageBitmap()
+                val request = ImageRequest.Builder(context).data(big).size(minOf(size.width, 1280), minOf(size.height, 720)).scale(Scale.FILL).allowHardware(false).build()
+                (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image?.toBitmap()
             }
-            !poster.isNullOrEmpty() -> softCopy(context, poster)
+            !poster.isNullOrEmpty() -> softCopy(context, poster)?.asAndroidBitmap()
             else -> null
         }
+        val next = withContext(Dispatchers.Default) { shaded(picture, dark.asAndroidBitmap()) }
         old = now; fade.snapTo(0f); now = next
         fade.animateTo(1f, tween(300))
         old = null
     }
-    val dark = remember(left, LocalLayoutDirection.current) { shadeOf(left) }
-    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     Box(modifier) {
         if (engine != null) PreviewPicture(engine, Modifier.fillMaxSize(), playing)
         Canvas(Modifier.fillMaxSize()) {
             val a = art.value
             val whole = IntSize(this.size.width.toInt(), this.size.height.toInt())
+            // Over a video there is only the shade. The artwork has it painted in, so at rest there is one layer.
+            if (a < 1) drawImage(dark, dstSize = whole, alpha = shade.value * (1 - a), filterQuality = FilterQuality.Low)
             if (a > 0) {
                 val n = now; val o = old; val f = fade.value
-                if (n == null || f < 1f) { if (o != null) cover(o, whole, a) else drawRect(Ink.ground, alpha = a) }
-                if (n != null) cover(n, whole, a * f) else if (o != null) drawRect(Ink.ground, alpha = a * f)
+                if (n == null || f < 1f) { if (o != null) drawImage(o, dstSize = whole, alpha = a, filterQuality = FilterQuality.Low) else drawRect(Ink.ground, alpha = a) }
+                if (n != null) drawImage(n, dstSize = whole, alpha = a * f, filterQuality = FilterQuality.Low)
             }
-            scale(if (mirrored) -1f else 1f, 1f) { drawImage(dark, dstSize = whole, alpha = shade.value, filterQuality = FilterQuality.Low) }
         }
     }
 }
 
-/** Fills the screen, keeping the top of the picture. */
-private fun DrawScope.cover(b: ImageBitmap, whole: IntSize, alpha: Float) {
-    val k = maxOf(whole.width.toFloat() / b.width, whole.height.toFloat() / b.height)
-    val w = (whole.width / k).toInt().coerceIn(1, b.width); val h = (whole.height / k).toInt().coerceIn(1, b.height)
-    drawImage(b, IntOffset((b.width - w) / 2, 0), IntSize(w, h), IntOffset.Zero, whole, alpha, filterQuality = FilterQuality.Low)
+/** The picture filling the screen from its top, with the shade over it, as one solid image held by the graphics chip. */
+private fun shaded(b: Bitmap?, shade: Bitmap): ImageBitmap {
+    val w = b?.width?.coerceIn(240, 1280) ?: 240; val h = w * 9 / 16
+    val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+    val whole = android.graphics.Rect(0, 0, w, h); val smooth = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+    android.graphics.Canvas(out).apply {
+        drawColor(Ink.ground.toArgb())
+        if (b != null) {
+            val k = maxOf(w.toFloat() / b.width, h.toFloat() / b.height)
+            val x = (w - b.width * k) / 2
+            drawBitmap(b, null, android.graphics.RectF(x, 0f, x + b.width * k, b.height * k), smooth)
+        }
+        drawBitmap(shade, null, whole, smooth)
+    }
+    out.setHasAlpha(false)
+    return (out.copy(Bitmap.Config.HARDWARE, false) ?: out).asImageBitmap()
 }
 
 /** Both shades in one small picture, stretched over the screen. */
-private fun shadeOf(left: Boolean): ImageBitmap {
+private fun shadeOf(left: Boolean, mirrored: Boolean): ImageBitmap {
     val w = if (left) 96 else 2; val h = 136
     fun mix(at: Float, vararg stops: Pair<Float, Float>): Float {
         val n = stops.indexOfFirst { at <= it.first }.coerceAtLeast(1)
@@ -125,7 +140,7 @@ private fun shadeOf(left: Boolean): ImageBitmap {
     }
     val px = IntArray(w * h) { i ->
         val down = mix((i / w + .5f) / h, 0f to .55f, .3f to .22f, .52f to .42f, .76f to .72f, 1f to .95f)
-        val side = if (left) mix((i % w + .5f) / w, 0f to .82f, .6f to 0f, 1f to 0f) else 0f
+        val side = if (left) mix(((if (mirrored) w - 1 - i % w else i % w) + .5f) / w, 0f to .82f, .6f to 0f, 1f to 0f) else 0f
         ((1 - (1 - down) * (1 - side)) * 255 + .5f).toInt() shl 24 or 0x05090E
     }
     return android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()

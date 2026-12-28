@@ -74,7 +74,8 @@ add_profile|Profil hinzufügen
 in_use|In Verwendung
 edit|Bearbeiten
 switch_to|Dieses Profil verwenden
-not_encrypted|Nicht verschlüsselt
+not_encrypted|Konto auf diesem Fernseher verschlüsselt. Die Verbindung des Anbieters ist nicht verschlüsselt
+encrypted|Konto und Verbindung verschlüsselt
 account|Konto
 expires|Läuft ab: %s
 no_expiry|Kein Ablaufdatum

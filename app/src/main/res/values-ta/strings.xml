@@ -75,7 +75,8 @@
     <string name="in_use">பயன்பாட்டில் உள்ளது</string>
     <string name="edit">திருத்து</string>
     <string name="switch_to">இதைப் பயன்படுத்து</string>
-    <string name="not_encrypted">என்க்ரிப்ட் செய்யப்படவில்லை</string>
+    <string name="not_encrypted">கணக்கு இந்த டிவியில் என்க்ரிப்ட் செய்யப்பட்டுள்ளது. வழங்குநரின் இணைப்பு என்க்ரிப்ட் செய்யப்படவில்லை</string>
+    <string name="encrypted">கணக்கும் இணைப்பும் என்க்ரிப்ட் செய்யப்பட்டுள்ளன</string>
     <string name="account">கணக்கு</string>
     <string name="expires">காலாவதி தேதி: %s</string>
     <string name="no_expiry">காலாவதி தேதி இல்லை</string>
