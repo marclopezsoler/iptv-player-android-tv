@@ -175,3 +175,5 @@ recent_searches|Senaste sökningar
 explore|Utforska
 all_kinds|Alla
 space|Mellanslag
+voice|Röstsökning
+clear_all|Rensa alla

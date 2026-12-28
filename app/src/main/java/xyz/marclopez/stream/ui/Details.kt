@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.ui
 
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.graphicsLayer
@@ -40,11 +41,14 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     var attempt by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<Int?>(null) }
     val saved by loaded(m, "saved") { repo.dao.detail(p.id, item.kind, item.key) }
-    val fresh by loaded(m, "detail", attempt) {
+    val got by loaded(m, "detail", attempt) {
         problem = null
-        try { repo.detail(p, item) } catch (e: SourceException) { problem = e.problem; null }
+        Got(try { repo.detail(p, item) } catch (e: SourceException) { problem = e.problem; null })
     }
+    val fresh = got?.detail
     val detail = fresh ?: saved
+    // Until the provider has answered, the page keeps the places of picture and text, so nothing is pushed down later.
+    val known = got != null || (saved?.fetchedAt ?: 0) > 0
     val episodes by loaded(m, "episodes", fresh, problem) { if (item.kind == Kind.SERIES) repo.dao.episodes(p.id, item.key) else emptyList() }
     val progress by remember { repo.dao.progressOf(p.id, item.kind, item.key) }.kept(m, "progress")
     val favourite by remember { repo.dao.isFavourite(p.id, item.kind, item.key) }.kept(m, "fav")
@@ -65,16 +69,20 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     val buttons = remember { FocusRequester() }
     val several = remember(list) { list.distinctBy { it.season }.size > 1 }
     val category by loaded(m, "category") { repo.dao.categoriesOnce(p.id, item.kind).find { it.remoteId == item.categoryId } }
-    val related by loaded(m, "related", detail) { if (series) emptyList() else repo.related(p.id, item, detail) }
+    val related by loaded(m, "related", known, detail) { if (!known) null else if (series) emptyList() else repo.related(p.id, item, detail) }
     val groups = related.orEmpty()
     val trailer = rememberTrailer()
     val groupName: @Composable (String) -> String = { when (it) { "name" -> stringResource(R.string.similar_titles); "people" -> stringResource(R.string.same_people); else -> category?.label().orEmpty() } }
-    if (Hand.phone) return LazyColumn(Modifier.fillMaxSize(), m.list("phone"), contentPadding = PaddingValues(bottom = 24.dp)) {
+    var late by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(4000); late = true }
+    // On a TV the whole page waits a moment. A slow provider does not keep the film from being played.
+    if (!Hand.phone && !late && (!known || related == null)) return Box(Modifier.fillMaxSize()) { Stage(null, item.poster, left = true); Loader() }
+    if (Hand.phone) return Box(Modifier.fillMaxSize()) { LazyColumn(Modifier.fillMaxSize(), m.list("phone"), contentPadding = PaddingValues(bottom = 24.dp)) {
         item(key = "top") {
-            PhoneArt(detail?.backdrop ?: item.poster ?: detail?.poster, item.title)
+            if (known) PhoneArt(detail?.backdrop ?: item.poster ?: detail?.poster, item.title) else Box(Modifier.fillMaxWidth().aspectRatio(4f / 3)) { Loader() }
             Column(Modifier.fillMaxWidth().padding(horizontal = Side)) {
                 BigTitle(item.title, 380.dp, largest = 40)
-                Text(meta((detail?.year ?: item.year)?.toString(), detail?.genre, length(detail?.durationSecs ?: 0), item.quality, stars(detail?.rating ?: item.rating)), Modifier.padding(top = 6.dp, bottom = 14.dp), style = Type.label, color = Ink.soft)
+                Text(meta((detail?.year ?: item.year)?.toString(), stars(detail?.rating ?: item.rating), length(detail?.durationSecs ?: 0), item.quality, detail?.genre), Modifier.padding(top = 6.dp, bottom = 14.dp), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val e = upNext.takeIf { series }
                 val x = byKey[if (series) e?.key else item.key]?.takeIf { !it.watched }
                 val at = x?.positionMs ?: 0
@@ -82,10 +90,11 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     val word = stringResource(if (at > 0) R.string.resume else R.string.play)
                     Pill(m, "play", if (e == null) word else word + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (!series) nav.push(Route.Film(item, at)) else if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, enabled = !series || e != null)
                     if (!series && at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
-                    detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                     Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }
+                    detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                 }
-                (detail?.plot ?: item.plot)?.let { Text(it, Modifier.padding(top = 16.dp), style = Type.body) }
+                if (!known) Column(Modifier.padding(top = 20.dp), Arrangement.spacedBy(9.dp)) { for (w in listOf(310, 290, 200)) Placeholders(w.dp, 13.dp, 1) }
+                else (detail?.plot ?: item.plot)?.let { Text(it, Modifier.padding(top = 16.dp), style = Type.body) }
                 detail?.director?.let { Credit(stringResource(R.string.director), it) }
                 detail?.cast?.let { Credit(stringResource(R.string.cast), it) }
                 problem?.let {
@@ -115,10 +124,14 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                 }
             }
         }
-        items(groups, key = { "related/${it.first}" }) { (id, list) -> CardRow(m, "related/$id", groupName(id), list, { it.key }) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) } }
+        items(groups, key = { "related/${it.first}" }) { (id, list) -> val name = groupName(id)
+            CardRow(m, "related/$id", name, list, { it.key }, all = { nav.push(category?.takeIf { id == "category" }?.let { Route.All(it.kind, it) } ?: Route.Some(name, list)) }) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) } }
+    }
+        BackArrow(Modifier.padding(start = Side, top = 10.dp))
     }
     Box(Modifier.fillMaxSize()) {
         Stage(detail?.backdrop, item.poster ?: detail?.poster, left = true)
+        if (Hand.touch) BackArrow(Modifier.padding(start = Side, top = 14.dp))
         Clock(Modifier.align(Alignment.TopEnd))
         var over by remember { mutableStateOf<Item?>(null) }
         val docked = if (series) list.isNotEmpty() || (fresh == null && problem == null) else groups.isNotEmpty()
@@ -190,14 +203,17 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     }
 }
 
+/** The provider's answer, even when there was nothing in it. */
+private class Got(val detail: Detail?)
+
 @Composable
 private fun Favourite(m: ScreenMemory, on: Boolean, onClick: () -> Unit) =
-    RoundButton(m, "fav", if (on) Ph.HeartOn else Ph.Heart, stringResource(if (on) R.string.remove_favourite else R.string.add_favourite), onClick)
+    RoundButton(m, "fav", if (on) Ph.HeartOn else Ph.Heart, stringResource(if (on) R.string.remove_favourite else R.string.add_favourite), onClick = onClick)
 
 @Composable
 private fun EpisodeCard(m: ScreenMemory, key: String, image: String?, title: String, watched: Boolean, progress: Float?, onFocus: () -> Unit, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    Column(Modifier.width(150.dp).onFocusChanged { focused = it.hasFocus }) {
+    Column(Modifier.width(150.dp).tap(onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(m, key, onClick, onFocus = onFocus, scale = 1f, shape = corner(13.dp), ringWidth = 2.5.dp, lift = false) {
             Picture(image, title, Modifier.fillMaxWidth().height(84.dp))
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(9.dp), 3.dp)

@@ -175,3 +175,5 @@ recent_searches|சமீபத்திய தேடல்கள்
 explore|ஆராயுங்கள்
 all_kinds|அனைத்தும்
 space|இடைவெளி
+voice|குரல் மூலம் தேடு
+clear_all|அனைத்தையும் அழி

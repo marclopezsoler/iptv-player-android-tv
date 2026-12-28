@@ -175,3 +175,5 @@ recent_searches|Siste søk
 explore|Utforsk
 all_kinds|Alle
 space|Mellomrom
+voice|Søk med stemmen
+clear_all|Fjern alle

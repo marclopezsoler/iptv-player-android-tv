@@ -176,4 +176,6 @@
     <string name="explore">Khám phá</string>
     <string name="all_kinds">Tất cả</string>
     <string name="space">Dấu cách</string>
+    <string name="voice">Tìm kiếm bằng giọng nói</string>
+    <string name="clear_all">Xóa tất cả</string>
 </resources>

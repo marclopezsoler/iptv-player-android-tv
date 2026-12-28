@@ -197,6 +197,7 @@ fun MultiScreen(start: List<Item>) {
             }
         }
         if (adding) Loader(wait = 200)
+        if (Hand.touch && over != Over.PICK) BackArrow(Modifier.align(Alignment.TopStart).safeDrawingPadding().padding(start = 14.dp, top = 12.dp))
         when (over) {
             Over.NONE -> Unit
             Over.BAR -> {

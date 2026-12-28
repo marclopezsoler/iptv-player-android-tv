@@ -175,3 +175,5 @@ recent_searches|Viimeisimmät haut
 explore|Tutustu
 all_kinds|Kaikki
 space|Välilyönti
+voice|Puhehaku
+clear_all|Tyhjennä kaikki

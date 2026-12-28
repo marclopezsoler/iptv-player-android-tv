@@ -176,4 +176,6 @@
     <string name="explore">Explorar</string>
     <string name="all_kinds">Todo</string>
     <string name="space">Espazo</string>
+    <string name="voice">Buscar por voz</string>
+    <string name="clear_all">Borrar todas</string>
 </resources>

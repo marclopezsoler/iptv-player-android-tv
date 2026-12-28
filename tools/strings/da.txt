@@ -175,3 +175,5 @@ recent_searches|Seneste søgninger
 explore|Udforsk
 all_kinds|Alle
 space|Mellemrum
+voice|Søg med stemmen
+clear_all|Ryd alle

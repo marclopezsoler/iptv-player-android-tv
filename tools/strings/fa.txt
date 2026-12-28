@@ -175,3 +175,5 @@ recent_searches|جستجوهای اخیر
 explore|کاوش
 all_kinds|همه
 space|فاصله
+voice|جستجوی صوتی
+clear_all|پاک کردن همه

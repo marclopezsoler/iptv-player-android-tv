@@ -176,4 +176,6 @@
     <string name="explore">Mag-explore</string>
     <string name="all_kinds">Lahat</string>
     <string name="space">Espasyo</string>
+    <string name="voice">Maghanap gamit ang boses</string>
+    <string name="clear_all">I-clear lahat</string>
 </resources>

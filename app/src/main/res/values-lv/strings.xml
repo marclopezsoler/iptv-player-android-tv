@@ -176,4 +176,6 @@
     <string name="explore">Izpētīt</string>
     <string name="all_kinds">Viss</string>
     <string name="space">Atstarpe</string>
+    <string name="voice">Meklēt ar balsi</string>
+    <string name="clear_all">Notīrīt visu</string>
 </resources>

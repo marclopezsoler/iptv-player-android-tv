@@ -1,5 +1,13 @@
 package xyz.marclopez.stream.ui
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
@@ -117,7 +125,7 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
     val current = memories.getValue(tab)
     Box(Modifier.fillMaxSize()) {
         if (tab == Tab.SETTINGS || tab == Tab.SEARCH || tab == Tab.LIVE) Backdrop() else GlassGround()
-        key(tab) { Appear(Unit, dy = 10.dp, modifier = Modifier.fillMaxSize()) {
+        key(tab) { Appear(Unit, dy = 10.dp, modifier = Modifier.fillMaxSize().imePadding()) {
             when (tab) {
                 Tab.HOME -> HomeScreen(current, {}, ::go)
                 Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, {}, {})
@@ -127,23 +135,72 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
                 Tab.SETTINGS -> SettingsScreen(current, profiles, {})
             }
         } }
-        if (WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) == 0) {
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(PhoneBar + 24.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9060608)))))
-            Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(50.dp).glass(25.dp).padding(4.dp)) {
-                for (t in tabs) {
-                    val on = t == tab
-                    val (icon, name) = when (t) {
-                        Tab.HOME -> (if (on) Ph.HomeOn else Ph.Home) to R.string.home; Tab.FILMS -> (if (on) Ph.FilmOn else Ph.Film) to R.string.films; Tab.SERIES -> (if (on) Ph.SeriesOn else Ph.Series) to R.string.series
-                        Tab.LIVE -> (if (on) Ph.TvOn else Ph.Tv) to R.string.live; Tab.SEARCH -> (if (on) Ph.SearchOn else Ph.Search) to R.string.search; Tab.SETTINGS -> (if (on) Ph.GearOn else Ph.Gear) to R.string.settings
-                    }
-                    Box(Modifier.weight(1f).fillMaxHeight().clip(CircleShape).wash(if (on) Color(0x3DFFFFFF) else Color(0x00FFFFFF)).clickable(remember { MutableInteractionSource() }, null, role = Role.Tab) { go(t) }.semantics { selected = on }, Alignment.Center) {
-                        Sign(icon, stringResource(name), 23.dp, if (on) Ink.text else Color(0xB8FFFFFF))
-                    }
+        // It stays in its place while somebody types: the keyboard covers it and uncovers it again.
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(PhoneBar + 24.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9060608)))))
+        Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(50.dp).glass(25.dp).padding(4.dp)) {
+            for (t in tabs) {
+                val on = t == tab
+                val (icon, name) = when (t) {
+                    Tab.HOME -> (if (on) Ph.HomeOn else Ph.Home) to R.string.home; Tab.FILMS -> (if (on) Ph.FilmOn else Ph.Film) to R.string.films; Tab.SERIES -> (if (on) Ph.SeriesOn else Ph.Series) to R.string.series
+                    Tab.LIVE -> (if (on) Ph.TvOn else Ph.Tv) to R.string.live; Tab.SEARCH -> (if (on) Ph.SearchOn else Ph.Search) to R.string.search; Tab.SETTINGS -> (if (on) Ph.GearOn else Ph.Gear) to R.string.settings
+                }
+                Box(Modifier.weight(1f).fillMaxHeight().clip(CircleShape).wash(if (on) Color(0x3DFFFFFF) else Color(0x00FFFFFF)).clickable(remember { MutableInteractionSource() }, null, role = Role.Tab) { go(t) }.semantics { selected = on }, Alignment.Center) {
+                    Sign(icon, stringResource(name), 23.dp, if (on) Ink.text else Color(0xB8FFFFFF))
                 }
             }
         }
     }
 }
+
+/** The way back, for hands without a remote. Does what the system's own back does. */
+@Composable
+fun BackArrow(modifier: Modifier = Modifier) {
+    val system = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val own = remember { ScreenMemory() }
+    Box(modifier) { RoundButton(own, "back", Ph.Back, stringResource(R.string.back)) { system?.onBackPressed() } }
+}
+
+/** A screen with the way back above it. */
+@Composable
+fun Returning(arrow: Boolean, content: @Composable () -> Unit) {
+    if (!arrow) return content()
+    Column(Modifier.fillMaxSize()) { BackArrow(Modifier.padding(start = Side, top = 10.dp)); Box(Modifier.fillMaxWidth().weight(1f)) { content() } }
+}
+
+/** Stands for every category at once. */
+const val EVERY = "\u0000all"
+
+/** What a section is called, and the button that chooses one of its categories. */
+@Composable
+fun SectionHead(m: ScreenMemory, title: String, options: List<Option>, chosen: String, onPick: (String) -> Unit, back: Boolean = false, extras: (@Composable RowScope.() -> Unit)? = null) {
+    val nav = LocalNav.current
+    val pick: @Composable () -> Unit = {
+        Focusable(m, "pick", { nav.push(Route.Choose(title, options, chosen) { onPick(it) }) }, shape = CircleShape, lift = false) {
+            Row(Modifier.glass().padding(start = 16.dp, end = 13.dp, top = 12.dp, bottom = 12.dp), Arrangement.spacedBy(7.dp), Alignment.CenterVertically) {
+                Words(options.find { it.key == chosen }?.label.orEmpty(), Modifier.widthIn(max = if (extras == null) 170.dp else 270.dp), Type.label, Ink.text)
+                Sign(Ph.Down, null, 15.dp, Ink.soft)
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 10.dp, bottom = 8.dp), Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            if (back) BackArrow()
+            Text(title, Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (extras == null) pick() else extras()
+        }
+        if (extras != null) pick()
+    }
+}
+
+/** What scrolls away under a heading fades out instead of being cut. */
+fun Modifier.fadeTop(at: () -> Int): Modifier = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+    drawContent()
+    val h = 30.dp.toPx()
+    val gone = (at() / h).coerceIn(0f, 1f)
+    if (gone > 0) drawRect(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 1 - gone), Color.Black), 0f, h), size = Size(size.width, h), blendMode = BlendMode.DstIn)
+}
+fun Modifier.fadeTop(s: LazyListState) = fadeTop { if (s.firstVisibleItemIndex > 0) Int.MAX_VALUE else s.firstVisibleItemScrollOffset }
+fun Modifier.fadeTop(s: LazyGridState) = fadeTop { if (s.firstVisibleItemIndex > 0) Int.MAX_VALUE else s.firstVisibleItemScrollOffset }
 
 /** Artwork that runs into the page below it. */
 @Composable
@@ -159,14 +216,15 @@ fun PhoneHome(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, channels: 
     val nav = LocalNav.current
     val p = LocalProfile.current
     val scope = rememberCoroutineScope()
-    val lead = rows.firstNotNullOfOrNull { r -> r.second.firstOrNull { it.item.kind != Kind.LIVE } }
+    // What was being watched leads the page, whichever row comes first.
+    val lead = rows.sortedBy { it.first != R.string.continue_watching }.firstNotNullOfOrNull { r -> r.second.firstOrNull { it.item.kind != Kind.LIVE } }
     // What was watched last joins at the start, where a list that keeps its place would hide it.
     val newest = rows.first().let { "${it.first}/${it.second.first().key}" }
     LaunchedEffect(newest) { if (m.values.put("newest", newest) != newest) m.row("${rows.first().first}", 7).scrollToItem(0) }
     LazyColumn(Modifier.fillMaxSize(), m.list("phone"), contentPadding = PaddingValues(bottom = PhoneBar)) {
         if (lead != null) item(key = "lead") {
             val detail by loaded(m, "detail/${lead.key}", lead.key) { try { app.repo.detail(p, lead.item) } catch (_: SourceException) { null } }
-            Column {
+            Column(Modifier.clickable(remember { MutableInteractionSource() }, null, onClickLabel = stringResource(R.string.details)) { nav.push(Route.Details(lead.item)) }) {
                 PhoneArt(detail?.backdrop ?: lead.wide ?: lead.frame ?: lead.item.poster, lead.item.title)
                 Column(Modifier.padding(horizontal = Side)) {
                     BigTitle(lead.item.title, 380.dp, largest = 40)
@@ -182,7 +240,8 @@ fun PhoneHome(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, channels: 
         }
         items(rows, key = { it.first }) { (id, list) ->
             val wide = id == R.string.continue_watching || id == R.string.favourite_channels
-            CardRow(m, "$id", stringResource(id), list, { it.key }) { d, k -> HomeCard(m, k, d, wide, { scope.start(d, app, nav, channels, null) }) }
+            val name = rowName(id, list)
+            CardRow(m, "$id", name, list, { it.key }, all = { nav.push(wholeOf(id, list, name)) }) { d, k -> HomeCard(m, k, d, wide, { scope.start(d, app, nav, channels, null) }) }
         }
     }
 }

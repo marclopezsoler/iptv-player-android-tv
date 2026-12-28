@@ -176,4 +176,6 @@
     <string name="explore">एक्सप्लोर करें</string>
     <string name="all_kinds">सभी</string>
     <string name="space">स्पेस</string>
+    <string name="voice">आवाज़ से खोजें</string>
+    <string name="clear_all">सभी मिटाएँ</string>
 </resources>

@@ -175,3 +175,5 @@ recent_searches|Ostatnie wyszukiwania
 explore|Odkrywaj
 all_kinds|Wszystko
 space|Spacja
+voice|Wyszukiwanie głosowe
+clear_all|Wyczyść wszystko

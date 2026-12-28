@@ -144,7 +144,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         Column(Modifier.fillMaxSize()) {
             Text(stringResource(R.string.settings), Modifier.padding(start = Side, top = 14.dp, bottom = 10.dp), style = Type.title)
             Chips(m, ids, here, chip, name, { look(it); wanted = it }, Modifier.padding(bottom = 10.dp))
-            list(Modifier.fillMaxSize())
+            list(Modifier.fillMaxSize().fadeTop(state))
         }
         return
     }

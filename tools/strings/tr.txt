@@ -175,3 +175,5 @@ recent_searches|Son aramalar
 explore|Keşfet
 all_kinds|Tümü
 space|Boşluk
+voice|Sesle ara
+clear_all|Tümünü temizle

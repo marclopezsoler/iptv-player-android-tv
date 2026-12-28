@@ -176,4 +176,6 @@
     <string name="explore">کاوش</string>
     <string name="all_kinds">همه</string>
     <string name="space">فاصله</string>
+    <string name="voice">جستجوی صوتی</string>
+    <string name="clear_all">پاک کردن همه</string>
 </resources>

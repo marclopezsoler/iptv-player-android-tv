@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
@@ -88,20 +89,25 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) toTabs() }
 
     if (Hand.phone) LaunchedEffect(list) { snapshotFlow { if (state.isScrollInProgress) state.firstVisibleItemIndex else -1 }.collect { at -> list.getOrNull(at)?.let { look(it.remoteId) } } }
-    val chip = remember { FocusRequester() }
+    // On a phone: every category in rows, or one of them whole.
+    var only by remember { mutableStateOf(m.values["only"] as String? ?: EVERY) }
+    val alone = if (Hand.phone) list.find { it.remoteId == only } else null
+    fun choose(id: String) { only = id; m.values["only"] = id }
+    BackHandler(alone != null) { choose(EVERY) }
     Column(Modifier.fillMaxSize()) {
-    if (Hand.phone) Chips(m, list.map { it.remoteId }, here, chip, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, { id -> look(id); scope.launch { state.scrollToItem(maxOf(0, list.indexOfFirst { it.remoteId == id })) } })
+    if (Hand.phone) SectionHead(m, stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), listOf(Option(EVERY, stringResource(R.string.all_kinds))) + list.map { Option(it.remoteId, it.label()) } + Option(EDIT, stringResource(R.string.edit_categories)), alone?.remoteId ?: EVERY, { if (it == EDIT) nav.push(Route.Categories(kind)) else choose(it) }, back = alone != null)
+    if (alone != null) { key(alone.remoteId) { AllGrid(m, kind, alone, null, "only/${alone.remoteId}/") }; return@Column }
     Box(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
         // The rows use the whole width and pass under the menu.
         Box(Modifier.fillMaxSize().focusProperties { onExit = away }.focusGroup()) {
             Pivoted(.3f) {
-                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = if (Hand.phone) 0.dp else 26.dp + TopSpace, bottom = if (Hand.phone) PhoneBar else 90.dp)) {
+                LazyColumn(if (Hand.phone) Modifier.fillMaxSize().fadeTop(state) else Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = if (Hand.phone) 0.dp else 26.dp + TopSpace, bottom = if (Hand.phone) PhoneBar else 90.dp)) {
                     items(list, key = { it.remoteId }) { c ->
                         val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                         val items = row
                         // Keeps its height while loading so rows below do not jump.
                         if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label(), RowStart); Placeholders(118.dp, 177.dp, 5, Modifier.padding(start = RowStart, top = 12.dp)) }
-                        else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, start = RowStart, enter = rows.getOrPut(c.remoteId) { FocusRequester() }, more = if (items.size < 24) null else ({
+                        else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, start = RowStart, enter = rows.getOrPut(c.remoteId) { FocusRequester() }, all = { nav.push(Route.All(kind, c)) }, more = if (items.size < 24) null else ({
                             Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }, onFocus = { look(c.remoteId) }, lift = false) { it ->
                                 SeeAll(items.last().poster, it)
                             }
@@ -122,7 +128,7 @@ private val RowStart get() = if (Hand.phone) Side else MenuWidth + 20.dp
 
 /** The end of a row: a hint of what comes next, and the way to it. */
 @Composable
-private fun SeeAll(next: String?, focused: Boolean) = Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) {
+fun SeeAll(next: String?, focused: Boolean) = Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) {
     if (!next.isNullOrEmpty()) { Picture(next, "", Modifier.fillMaxSize(), plain = false); Box(Modifier.fillMaxSize().background(Color(0xB308080A))) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(46.dp).clip(CircleShape).wash(if (focused) Ink.hi else Color(0x33FFFFFF)), Alignment.Center) { Sign(Ph.Forward, null, 22.dp, if (focused) Ink.onHi else Ink.text) }
@@ -131,38 +137,89 @@ private fun SeeAll(next: String?, focused: Boolean) = Box(Modifier.width(118.dp)
 }
 
 private const val PAGE = 120
+private const val EDIT = "\u0000edit"
 
 @Composable
-fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?) {
+fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?, year: Int?) {
+    val nav = LocalNav.current
+    val title = category?.label() ?: if (year != null) stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series) + " $year" else stringResource(if (kind == Kind.MOVIE) R.string.recent_films else R.string.recent_series)
+    Column(Modifier.fillMaxSize()) {
+        if (Hand.phone) Row(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 10.dp, bottom = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            BackArrow()
+            Text(title, Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        AllGrid(m, kind, category, year, "", title)
+    }
+}
+
+/** All of it in a grid, read page by page. [id] keeps several apart in one memory. */
+@Composable
+fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: String, title: String = "") {
     val repo = LocalApp.current.repo
     val nav = LocalNav.current
     val p = LocalProfile.current
-    var sort by remember { mutableStateOf(m.values["sort"] as Sort? ?: Sort.ADDED) }
+    var sort by remember { mutableStateOf(m.values["${id}sort"] as Sort? ?: Sort.ADDED) }
+    var text by remember { mutableStateOf(m.values["${id}text"] as String? ?: "") }
+    // What is being shown follows the typing after a short pause.
+    var asked by remember { mutableStateOf(text) }
+    LaunchedEffect(text) { if (text != asked) { delay(150); asked = text; m.values["${id}text"] = text } }
+    val at = "$sort/$asked"
     @Suppress("UNCHECKED_CAST")
-    val items = remember(sort) { (m.values["items/$sort"] as androidx.compose.runtime.snapshots.SnapshotStateList<Item>?) ?: mutableStateListOf<Item>().also { m.values["items/$sort"] = it } }
-    val grid = m.grid("grid/$sort")
-    val wanted by remember(sort) { derivedStateOf { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) + 40 } }
-    LaunchedEffect(sort, wanted > items.size) {
+    val items = remember(at) { (m.values["${id}items/$at"] as androidx.compose.runtime.snapshots.SnapshotStateList<Item>?) ?: mutableStateListOf<Item>().also { m.values["${id}items/$at"] = it } }
+    val grid = m.grid("${id}grid/$at")
+    val wanted by remember(at) { derivedStateOf { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) + 40 } }
+    var fetched by remember(at) { mutableStateOf(items.isNotEmpty()) }
+    LaunchedEffect(at, wanted > items.size) {
         while (items.size < wanted) {
-            val next = repo.page(p.id, kind, category?.remoteId, sort, items.size, PAGE)
+            val next = repo.page(p.id, kind, category?.remoteId, sort, items.size, PAGE, year, asked)
             items += next
+            fetched = true
             if (next.size < PAGE) break
         }
     }
-    var fetched by remember(sort) { mutableStateOf(items.isNotEmpty()) }
     Column(Modifier.fillMaxSize()) {
-        if (Hand.phone) Text(category?.label() ?: "", Modifier.padding(start = Side, end = Side, top = 14.dp, bottom = 10.dp), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (Hand.phone) SearchLine(m, text, { text = it }, Modifier.padding(start = Side, end = Side, bottom = 10.dp), hint = stringResource(R.string.search))
         Row(if (Hand.phone) Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Side) else Modifier.padding(start = Side, end = Side, top = 30.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (!Hand.phone) Text(category?.label() ?: "", Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            for ((s, n) in listOf(Sort.ADDED to R.string.sort_added, Sort.TITLE to R.string.sort_title, Sort.YEAR to R.string.sort_year, Sort.RATING to R.string.sort_rating))
-                Pill(m, "sort/$s", stringResource(n), { sort = s; m.values["sort"] = s }, selected = s == sort)
+            if (Hand.touch && !Hand.phone) BackArrow()
+            if (!Hand.phone) Text(title, Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!Hand.phone) SearchLine(m, text, { text = it }, Modifier.width(165.dp), hint = stringResource(R.string.search))
+            for ((s, n) in listOf(Sort.ADDED to R.string.sort_added, Sort.TITLE to R.string.sort_title, Sort.YEAR to R.string.sort_year, Sort.RATING to R.string.sort_rating).filter { year == null || it.first != Sort.YEAR })
+                Pill(m, "sort/$s", stringResource(n), { sort = s; m.values["${id}sort"] = s }, selected = s == sort)
         }
-        if (!fetched) { LaunchedEffect(sort) { snapshotFlow { items.isNotEmpty() }.first { it }; fetched = true }; Loader() }
+        if (!fetched) Loader()
+        else if (items.isEmpty()) Message(stringResource(if (asked.isBlank()) R.string.empty_section else R.string.no_results))
         else Appear(sort, dy = 18.dp) { Pivoted(.25f) {
-            LazyVerticalGrid(if (Hand.phone) GridCells.Adaptive(100.dp) else GridCells.Fixed(6), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(start = Side, end = Side, top = 14.dp, bottom = 40.dp), horizontalArrangement = Arrangement.spacedBy(if (Hand.phone) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            LazyVerticalGrid(if (Hand.phone) GridCells.Adaptive(100.dp) else GridCells.Fixed(6), if (Hand.phone) Modifier.fillMaxSize().fadeTop(grid) else Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(start = Side, end = Side, top = 14.dp, bottom = if (Hand.phone) PhoneBar else 40.dp), horizontalArrangement = Arrangement.spacedBy(if (Hand.phone) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                 itemsIndexed(items, key = { _, it -> it.id }) { n, i -> PosterCard(m, "item/${i.key}", i, { nav.push(Route.Details(i)) }, if (Hand.phone) Modifier.fillMaxWidth() else Modifier, initial = n == 0) }
             }
         } }
+    }
+}
+
+/** A row's titles in a grid. */
+@Composable
+fun SomeScreen(m: ScreenMemory, r: Route.Some) {
+    val dao = LocalApp.current.repo.dao
+    val nav = LocalNav.current
+    val scope = rememberCoroutineScope()
+    val grid = m.grid("grid")
+    fun open(i: Item) { if (r.resume) scope.launch { nav.push(dao.resume(i)) } else nav.push(if (i.kind == Kind.LIVE) Route.Channel(i, r.items.filter { it.kind == Kind.LIVE }) else Route.Details(i)) }
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = if (Hand.phone) 10.dp else 30.dp, bottom = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            if (Hand.touch) BackArrow()
+            Text(r.title, Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Pivoted(.25f) {
+            LazyVerticalGrid(
+                if (Hand.phone) GridCells.Adaptive(100.dp) else GridCells.Fixed(6), if (Hand.phone) Modifier.fillMaxSize().fadeTop(grid) else Modifier.fillMaxSize(), grid,
+                contentPadding = PaddingValues(start = Side, end = Side, top = 10.dp, bottom = 40.dp), horizontalArrangement = Arrangement.spacedBy(if (Hand.phone) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                itemsIndexed(r.items, key = { _, i -> "${i.kind}/${i.key}" }) { n, i ->
+                    val wide = if (Hand.phone) Modifier.fillMaxWidth() else Modifier
+                    if (i.kind == Kind.LIVE) ChannelCard(m, "some/${i.kind}/${i.key}", i, wide, initial = n == 0) { open(i) } else PosterCard(m, "some/${i.kind}/${i.key}", i, { open(i) }, wide, initial = n == 0)
+                }
+            }
+        }
     }
 }
 

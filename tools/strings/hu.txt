@@ -175,3 +175,5 @@ recent_searches|Legutóbbi keresések
 explore|Felfedezés
 all_kinds|Összes
 space|Szóköz
+voice|Hangalapú keresés
+clear_all|Összes törlése

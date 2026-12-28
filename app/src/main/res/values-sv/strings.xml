@@ -176,4 +176,6 @@
     <string name="explore">Utforska</string>
     <string name="all_kinds">Alla</string>
     <string name="space">Mellanslag</string>
+    <string name="voice">Röstsökning</string>
+    <string name="clear_all">Rensa alla</string>
 </resources>

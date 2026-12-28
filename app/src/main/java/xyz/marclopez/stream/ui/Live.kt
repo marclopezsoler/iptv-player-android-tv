@@ -15,7 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.*
@@ -70,9 +69,10 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     if (list.isEmpty() && Kind.LIVE in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
     if (list.isEmpty()) return Message(refresh.problems[Kind.LIVE]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
 
-    var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (fav.isNotEmpty()) FAVOURITES else list.first().remoteId) }
+    var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (Hand.phone) EVERY else if (fav.isNotEmpty()) FAVOURITES else list.first().remoteId) }
+    suspend fun read(id: String) = if (id == EVERY) repo.dao.everything(p.id, Kind.LIVE) else repo.dao.channels(p.id, id)
     val stored by loaded(m, "channels/$chosen", refresh.version) {
-        if (chosen == FAVOURITES) emptyList() else { delay(120); repo.dao.channels(p.id, chosen) }
+        if (chosen == FAVOURITES) emptyList() else { delay(120); read(chosen) }
     }
     val channels = if (chosen == FAVOURITES) fav else stored.orEmpty()
     // Playlist guides come as one large file, read again only when a category without guide data is opened.
@@ -81,13 +81,13 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         if (m.values.put("asked/$chosen", true) != null) return@LaunchedEffect
         repo.dao.opened(p.id, Kind.LIVE, chosen, System.currentTimeMillis())
         val now = System.currentTimeMillis()
-        if (repo.dao.channels(p.id, chosen).take(30).all { repo.guide(p, it, now, now + HOUR).isEmpty() }) app.scope.launch { repo.refreshGuide(p.id, force = true) }
+        if (read(chosen).take(30).all { repo.guide(p, it, now, now + HOUR).isEmpty() }) app.scope.launch { repo.refreshGuide(p.id, force = true) }
     }
     val favKeys = remember(fav) { fav.mapTo(HashSet()) { it.key } }
     var focusedKey by remember { mutableStateOf(m.values["channel"] as String?) }
     val now = channels.find { it.key == focusedKey } ?: channels.find { it.key == m.values["at/$chosen"] } ?: channels.firstOrNull()
     val categories = remember(list) { list.associateBy { it.remoteId } }
-    val ids = remember(list, fav.isEmpty()) { listOfNotNull(NOW, GUIDE, MULTI, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + EDIT }
+    val ids = remember(list, fav.isEmpty()) { listOfNotNull(EVERY.takeIf { Hand.phone }, NOW, GUIDE, MULTI, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + EDIT }
 
     val names = remember { HashMap<String, FocusRequester>() }
     val enter = remember { FocusRequester() }
@@ -105,34 +105,28 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         val frame = remember(calm) { calm?.let { app.homeArt.frameOf(shelfId(p.id, Kind.LIVE, it.key)) } }
         val preview = rememberPreview(calm.takeIf { !Hand.phone })
         if (!Hand.phone) Stage(frame, calm?.poster, left = true, preview = preview)
-        val name: @Composable (String) -> String = { when (it) { NOW -> stringResource(R.string.now_on_tv); MULTI -> stringResource(R.string.multiview); GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } }
+        val name: @Composable (String) -> String = { when (it) { EVERY -> stringResource(R.string.all_kinds); NOW -> stringResource(R.string.now_on_tv); MULTI -> stringResource(R.string.multiview); GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } }
         fun look(it: String) { spot = it; m.values["spot"] = it; if (it !in ELSEWHERE) { chosen = it; m.values["chosen"] = it } }
         fun into(it: String) {
             when (it) {
                 NOW -> nav.push(Route.Now)
                 MULTI -> nav.push(Route.Multi(emptyList()))
-                GUIDE -> nav.push(Route.Guide(chosen.takeIf { c -> c != FAVOURITES }))
+                GUIDE -> nav.push(Route.Guide(chosen.takeIf { c -> c != FAVOURITES && c != EVERY }))
                 EDIT -> nav.push(Route.Categories(Kind.LIVE))
                 else -> scope.launch { enter.eventually { spot == it } }
             }
         }
         Column(Modifier.fillMaxSize()) {
         if (Hand.phone) {
-            // One line: the category, which opens the list of all of them, and the three other ways to look at TV.
-            Row(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 8.dp, bottom = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                val title = stringResource(R.string.live); val options = ids.filter { it == EDIT || it !in ELSEWHERE }.map { Option(it, name(it)) }
-                Row(Modifier.weight(1f).heightIn(min = 44.dp).clip(corner(12.dp)).clickable(role = Role.DropdownList) { nav.push(Route.Choose(title, options, chosen) { if (it == EDIT) nav.push(Route.Categories(Kind.LIVE)) else look(it) }) }, Arrangement.spacedBy(7.dp), Alignment.CenterVertically) {
-                    Text(name(chosen), Modifier.weight(1f, fill = false), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Sign(Ph.Down, null, 17.dp, Ink.soft)
-                }
+            SectionHead(m, stringResource(R.string.live), ids.filter { it == EDIT || it !in ELSEWHERE }.map { Option(it, name(it)) }, chosen, { if (it == EDIT) nav.push(Route.Categories(Kind.LIVE)) else look(it) }) {
                 for ((id, icon) in listOf(GUIDE to Ph.Guide, NOW to Ph.Tv, MULTI to Ph.Grid)) RoundButton(m, id, icon, name(id)) { into(id) }
             }
         }
         Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
             if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, onLook = ::look, onEnter = ::into)
-            Pivoted(.35f) {
+            if (Hand.phone && stored == null) Loader(Modifier.weight(1f).fillMaxHeight()) else Pivoted(.35f) {
                 LazyColumn(
-                    (if (Hand.phone) Modifier.weight(1f) else Modifier.padding(start = 12.dp, top = 22.dp + TopSpace, bottom = MenuSpace + 10.dp).width(322.dp).glass(22.dp)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
+                    (if (Hand.phone) Modifier.weight(1f).fadeTop(m.list("live/$chosen")) else Modifier.padding(start = 12.dp, top = 22.dp + TopSpace, bottom = MenuSpace + 10.dp).width(322.dp).glass(22.dp)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
                         .focusProperties { onExit = away; onEnter = { if (m.pending == null) runCatching { enter.requestFocus() } } }.focusGroup(),
                     m.list("live/$chosen"), contentPadding = if (Hand.phone) PaddingValues(start = Side, end = Side, top = 4.dp, bottom = PhoneBar) else PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {

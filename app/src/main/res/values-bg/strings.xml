@@ -176,4 +176,6 @@
     <string name="explore">Разгледайте</string>
     <string name="all_kinds">Всичко</string>
     <string name="space">Интервал</string>
+    <string name="voice">Гласово търсене</string>
+    <string name="clear_all">Изчисти всички</string>
 </resources>

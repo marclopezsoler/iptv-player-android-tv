@@ -176,4 +176,6 @@
     <string name="explore">Naršyti</string>
     <string name="all_kinds">Viskas</string>
     <string name="space">Tarpas</string>
+    <string name="voice">Paieška balsu</string>
+    <string name="clear_all">Išvalyti viską</string>
 </resources>

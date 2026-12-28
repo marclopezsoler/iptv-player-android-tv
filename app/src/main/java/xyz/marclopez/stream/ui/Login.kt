@@ -44,7 +44,8 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
     var way by remember { mutableStateOf(editing?.login) }
     var xtream by remember { mutableStateOf<ServerUrl?>(null) }
     if (way != null && editing == null) BackHandler { way = null; xtream = null }
-    when (way) {
+    // Pushed over another screen the arrow is there already.
+    Returning(Hand.touch && way != null && editing == null && LocalNav.current.stack.size == 1) { when (way) {
         null -> Choose { way = it }
         Login.FILE -> Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
             Text(stringResource(R.string.m3u_file), style = Type.title)
@@ -71,7 +72,7 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
             }
         }
         else -> key(way, xtream) { Form(m, way!!, editing, xtream) { way = Login.XTREAM; xtream = it } }
-    }
+    } }
 }
 
 /** The first screen. */

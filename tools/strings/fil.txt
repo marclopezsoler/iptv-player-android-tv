@@ -175,3 +175,5 @@ recent_searches|Mga kamakailang paghahanap
 explore|Mag-explore
 all_kinds|Lahat
 space|Espasyo
+voice|Maghanap gamit ang boses
+clear_all|I-clear lahat

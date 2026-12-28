@@ -175,3 +175,5 @@ recent_searches|Nedavna pretraživanja
 explore|Istraži
 all_kinds|Sve
 space|Razmak
+voice|Glasovno pretraživanje
+clear_all|Izbriši sve

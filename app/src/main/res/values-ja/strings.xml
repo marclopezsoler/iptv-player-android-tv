@@ -176,4 +176,6 @@
     <string name="explore">見つける</string>
     <string name="all_kinds">すべて</string>
     <string name="space">空白</string>
+    <string name="voice">音声で検索</string>
+    <string name="clear_all">すべて消去</string>
 </resources>

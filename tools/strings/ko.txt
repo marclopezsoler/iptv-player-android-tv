@@ -175,3 +175,5 @@ recent_searches|최근 검색
 explore|둘러보기
 all_kinds|전체
 space|띄어쓰기
+voice|음성으로 검색
+clear_all|모두 지우기

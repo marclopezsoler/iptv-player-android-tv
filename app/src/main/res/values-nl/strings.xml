@@ -176,4 +176,6 @@
     <string name="explore">Ontdekken</string>
     <string name="all_kinds">Alles</string>
     <string name="space">Spatie</string>
+    <string name="voice">Zoeken met je stem</string>
+    <string name="clear_all">Alles wissen</string>
 </resources>

@@ -175,3 +175,5 @@ recent_searches|Nýlegar leitir
 explore|Kanna
 all_kinds|Allt
 space|Bil
+voice|Raddleit
+clear_all|Hreinsa allt

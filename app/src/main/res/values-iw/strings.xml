@@ -176,4 +176,6 @@
     <string name="explore">גילוי</string>
     <string name="all_kinds">הכול</string>
     <string name="space">רווח</string>
+    <string name="voice">חיפוש קולי</string>
+    <string name="clear_all">ניקוי הכול</string>
 </resources>

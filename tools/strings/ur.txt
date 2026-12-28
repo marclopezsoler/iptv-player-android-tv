@@ -175,3 +175,5 @@ recent_searches|حالیہ تلاشیں
 explore|دریافت کریں
 all_kinds|سب
 space|خالی جگہ
+voice|آواز سے تلاش کریں
+clear_all|سب صاف کریں

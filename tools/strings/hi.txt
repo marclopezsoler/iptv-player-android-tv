@@ -175,3 +175,5 @@ recent_searches|हाल की खोजें
 explore|एक्सप्लोर करें
 all_kinds|सभी
 space|स्पेस
+voice|आवाज़ से खोजें
+clear_all|सभी मिटाएँ

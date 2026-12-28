@@ -175,6 +175,22 @@ class RepositoryTest {
         assertEquals("12", db.dao().recent(p.id, Kind.MOVIE, 1).single().key)
     }
 
+    @Test fun theYearsRowTakesTheClosestYearBefore() = runBlocking {
+        val p = xtream()
+        assertEquals(listOf("11"), repo.ofTheYear(p.id, Kind.MOVIE, 2026, 30).map { it.key })
+        assertEquals(listOf("10"), repo.ofTheYear(p.id, Kind.MOVIE, 2011, 30).map { it.key })
+        assertEquals(emptyList<Item>(), repo.ofTheYear(p.id, Kind.MOVIE, 1990, 30))
+        answer("get_vod_streams", (1..8).joinToString(",", "[", "]") { """{"stream_id":$it,"name":"Film $it (${if (it < 3) 2026 else 2025})","category_id":"1","added":"$it"}""" })
+        repo.refresh(p.id, force = true)
+        assertEquals("two films are not a row yet", listOf("8", "7", "6", "5", "4", "3"), repo.ofTheYear(p.id, Kind.MOVIE, 2026, 30).map { it.key })
+        assertEquals(8, db.dao().everything(p.id, Kind.MOVIE).size)
+        // Searching inside one list stays inside it.
+        assertEquals(listOf("7"), repo.page(p.id, Kind.MOVIE, "1", Sort.ADDED, 0, 10, text = "film 7").map { it.key })
+        assertEquals(emptyList<Item>(), repo.page(p.id, Kind.MOVIE, "2", Sort.ADDED, 0, 10, text = "film 7"))
+        assertEquals(emptyList<Item>(), repo.page(p.id, Kind.MOVIE, null, Sort.ADDED, 0, 10, 2026, "film 7"))
+        assertEquals(emptyList<Item>(), repo.page(p.id, Kind.MOVIE, null, Sort.ADDED, 0, 10, text = "\" OR *"))
+    }
+
     @Test fun search() = runBlocking {
         val p = xtream()
         assertEquals(listOf("11", "10"), repo.search(p.id, "VENG").movies.map { it.key })

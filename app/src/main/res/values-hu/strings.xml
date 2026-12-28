@@ -176,4 +176,6 @@
     <string name="explore">Felfedezés</string>
     <string name="all_kinds">Összes</string>
     <string name="space">Szóköz</string>
+    <string name="voice">Hangalapú keresés</string>
+    <string name="clear_all">Összes törlése</string>
 </resources>

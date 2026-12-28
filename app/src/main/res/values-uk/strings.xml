@@ -176,4 +176,6 @@
     <string name="explore">Огляд</string>
     <string name="all_kinds">Усе</string>
     <string name="space">Пробіл</string>
+    <string name="voice">Голосовий пошук</string>
+    <string name="clear_all">Очистити все</string>
 </resources>

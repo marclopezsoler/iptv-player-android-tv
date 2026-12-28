@@ -175,3 +175,5 @@ recent_searches|Poslední hledání
 explore|Objevovat
 all_kinds|Vše
 space|Mezera
+voice|Hledat hlasem
+clear_all|Vymazat vše

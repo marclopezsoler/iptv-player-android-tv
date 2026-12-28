@@ -176,4 +176,6 @@
     <string name="explore">دریافت کریں</string>
     <string name="all_kinds">سب</string>
     <string name="space">خالی جگہ</string>
+    <string name="voice">آواز سے تلاش کریں</string>
+    <string name="clear_all">سب صاف کریں</string>
 </resources>

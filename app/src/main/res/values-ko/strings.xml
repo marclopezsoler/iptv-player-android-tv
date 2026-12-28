@@ -176,4 +176,6 @@
     <string name="explore">둘러보기</string>
     <string name="all_kinds">전체</string>
     <string name="space">띄어쓰기</string>
+    <string name="voice">음성으로 검색</string>
+    <string name="clear_all">모두 지우기</string>
 </resources>

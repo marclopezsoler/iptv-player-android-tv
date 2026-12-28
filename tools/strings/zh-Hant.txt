@@ -175,3 +175,5 @@ recent_searches|最近搜尋
 explore|探索
 all_kinds|全部
 space|空格
+voice|語音搜尋
+clear_all|全部清除

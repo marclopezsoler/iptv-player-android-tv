@@ -176,4 +176,6 @@
     <string name="explore">Avasta</string>
     <string name="all_kinds">Kõik</string>
     <string name="space">Tühik</string>
+    <string name="voice">Häälotsing</string>
+    <string name="clear_all">Kustuta kõik</string>
 </resources>

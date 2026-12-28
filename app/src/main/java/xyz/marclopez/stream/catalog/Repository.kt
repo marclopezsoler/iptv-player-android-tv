@@ -355,25 +355,37 @@ class Repository(
 
     // ---- Browse
 
-    suspend fun page(p: Long, kind: Kind, category: String?, sort: Sort, offset: Int, limit: Int): List<Item> {
+    suspend fun page(p: Long, kind: Kind, category: String?, sort: Sort, offset: Int, limit: Int, year: Int? = null, text: String = ""): List<Item> {
+        val words = TitleCleaner.normalise(text)
+        if (words.isEmpty() && text.isNotBlank()) return emptyList()
         val args = mutableListOf<Any>(p, kind.name)
         val filter = if (category != null) { args += category; "AND i.categoryId = ? " } else ""
+        val made = if (year != null) { args += year; "AND i.year = ? " } else ""
+        val named = if (words.isNotEmpty()) { args += matching(words); "AND i.id IN (SELECT rowid FROM ItemFts WHERE ItemFts MATCH ?) " } else ""
         args += limit; args += offset
         return dao.page(
             SimpleSQLiteQuery(
                 "SELECT i.* FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-                    "WHERE i.profileId = ? AND i.kind = ? AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $filter ORDER BY ${sort.sql} LIMIT ? OFFSET ?",
+                    "WHERE i.profileId = ? AND i.kind = ? AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $filter $made $named ORDER BY ${sort.sql} LIMIT ? OFFSET ?",
                 args.toTypedArray(),
             ),
         )
     }
 
+    /** This year's titles, or those of the closest year before it. A year with only a few waits until it has a row's worth. */
+    suspend fun ofTheYear(p: Long, kind: Kind, now: Int, limit: Int): List<Item> {
+        val year = dao.newestYear(p, kind, now, 6) ?: dao.newestYear(p, kind, now, 1) ?: return emptyList()
+        return page(p, kind, null, Sort.ADDED, 0, limit, year)
+    }
+
+    /** Quoted so that words such as OR and NEAR are searched for, not obeyed. */
+    private fun matching(plain: String) = plain.split(' ').joinToString(" ") { "\"$it*\"" }
+
     /** Programmes on air are looked through too when [guide] says whose. */
     suspend fun search(p: Long, text: String, guide: Profile? = null): SearchResults = coroutineScope {
         val plain = TitleCleaner.normalise(text)
         if (plain.isEmpty()) return@coroutineScope SearchResults()
-        // Quoted so that words such as OR and NEAR are searched for, not obeyed.
-        val match = plain.split(' ').joinToString(" ") { "\"$it*\"" }
+        val match = matching(plain)
         val m = async { dao.search(p, Kind.MOVIE, match, plain, 40) }
         val s = async { dao.search(p, Kind.SERIES, match, plain, 40) }
         val l = async { dao.search(p, Kind.LIVE, match, plain, 40) }

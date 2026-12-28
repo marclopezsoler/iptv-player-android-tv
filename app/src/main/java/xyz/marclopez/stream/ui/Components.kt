@@ -165,11 +165,11 @@ fun Focusable(
 }
 
 @Composable
-fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, danger: Boolean = false, onFocus: () -> Unit = {}) {
+fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, danger: Boolean = false, small: Boolean = false, onFocus: () -> Unit = {}) {
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
         val fg = if (danger && focused) Color.White else if (danger) Color(0xFFFF6961) else if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
         Row(
-            Modifier.glass().wash(if (danger && focused) Color(0xFFE5342B) else if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch) 13.dp else 9.dp),
+            Modifier.glass().wash(if (danger && focused) Color(0xFFE5342B) else if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (small) 13.dp else if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch && !small) 13.dp else 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Sign(icon, null, 18.dp, fg)
@@ -209,10 +209,14 @@ fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color
     },
 )
 
+/** For fingers the name under a picture belongs to it. */
+@Composable
+fun Modifier.tap(onClick: () -> Unit) = if (Hand.touch) clickable(remember { MutableInteractionSource() }, null, onClick = onClick) else this
+
 @Composable
 fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Unit, modifier: Modifier = Modifier, initial: Boolean = false, onFocus: () -> Unit = {}) {
     var focused by remember { mutableStateOf(false) }
-    Column(modifier.width(118.dp).onFocusChanged { focused = it.hasFocus }) {
+    Column(modifier.width(118.dp).tap(onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(memory, key, onClick, initial = initial, onFocus = onFocus) { Picture(item.poster, item.title, Modifier.fillMaxWidth().aspectRatio(2f / 3)) }
         Spacer(Modifier.height(10.dp))
         Words(item.title, style = Type.small, color = if (focused) Ink.text else Ink.soft)
@@ -222,7 +226,7 @@ fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Uni
 @Composable
 fun WideCard(memory: ScreenMemory, key: String, image: String?, title: String, subtitle: String?, progress: Float?, onClick: () -> Unit, initial: Boolean = false, onFocus: () -> Unit = {}, onLongClick: (() -> Unit)? = null) {
     var focused by remember { mutableStateOf(false) }
-    Column(Modifier.width(214.dp).onFocusChanged { focused = it.hasFocus }) {
+    Column(Modifier.width(214.dp).tap(onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(memory, key, onClick, initial = initial, scale = 1.06f, onFocus = onFocus, onLongClick = onLongClick) {
             Picture(image, title, Modifier.fillMaxWidth().aspectRatio(16f / 9))
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp))
@@ -234,9 +238,9 @@ fun WideCard(memory: ScreenMemory, key: String, image: String?, title: String, s
 }
 
 @Composable
-fun ChannelCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Unit) {
-    Column(Modifier.width(118.dp)) {
-        Focusable(memory, key, onClick) { Logo(item, Modifier.fillMaxWidth().aspectRatio(16f / 10)) }
+fun ChannelCard(memory: ScreenMemory, key: String, item: Item, modifier: Modifier = Modifier, initial: Boolean = false, onClick: () -> Unit) {
+    Column(modifier.width(118.dp).tap(onClick)) {
+        Focusable(memory, key, onClick, initial = initial) { Logo(item, Modifier.fillMaxWidth().aspectRatio(16f / 10)) }
         Spacer(Modifier.height(9.dp))
         Text(item.title, style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -259,11 +263,15 @@ fun Logo(item: Item, modifier: Modifier, inset: Dp = 7.dp) {
 fun RowTitle(text: String, start: Dp = Side) = Text(text, Modifier.padding(start = start, top = 14.dp), style = Type.row)
 
 @Composable
-fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>, key: (T) -> String, more: (@Composable () -> Unit)? = null, start: Dp = Side, enter: FocusRequester? = null, card: @Composable (T, String) -> Unit) {
+fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>, key: (T) -> String, more: (@Composable () -> Unit)? = null, start: Dp = Side, enter: FocusRequester? = null, all: (() -> Unit)? = null, card: @Composable (T, String) -> Unit) {
     // A row is entered at its first card, or at the one last used in it.
     val first = remember { FocusRequester() }
     Column {
-        RowTitle(title, start)
+        if (all == null || !Hand.touch) RowTitle(title, start)
+        else Row(Modifier.fillMaxWidth().clickable(remember { MutableInteractionSource() }, null, onClick = all).padding(start = start, end = Side, top = 14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Text(title, Modifier.weight(1f), style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.see_all), style = Type.label, color = Ink.soft)
+        }
         Pivoted(if (Hand.phone) .05f else start.value / 960) {
             LazyRow(
                 (if (enter != null) Modifier.focusRequester(enter) else Modifier).focusRestorer(first), memory.row(id, 7),
@@ -278,7 +286,7 @@ fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>,
 
 /** Focusable like a button; typing starts only when OK is pressed, so moving past it never opens the keyboard. */
 @Composable
-fun Field(memory: ScreenMemory, key: String, label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, secret: Boolean = false, url: Boolean = false, initial: Boolean = false, typeNow: MutableState<Boolean>? = null, hint: String = "", onDone: () -> Unit = {}) {
+fun Field(memory: ScreenMemory, key: String, label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, secret: Boolean = false, url: Boolean = false, initial: Boolean = false, end: Dp = 16.dp, typeNow: MutableState<Boolean>? = null, hint: String = "", onDone: () -> Unit = {}) {
     var editing by remember { mutableStateOf(false) }
     var typing by remember { mutableStateOf(false) }
     val input = remember { FocusRequester() }
@@ -290,7 +298,7 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
     Column(modifier) {
         if (label.isNotEmpty()) Text(label, Modifier.padding(start = 4.dp, bottom = 5.dp), style = Type.small, color = Ink.soft)
         Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape, lift = false) { focused ->
-            Box(Modifier.fillMaxWidth().glass(12.dp).wash(if (focused || editing) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Box(Modifier.fillMaxWidth().glass(12.dp).wash(if (focused || editing) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(start = 16.dp, end = end, top = 12.dp, bottom = 12.dp)) {
                 if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = Type.row.copy(fontWeight = FontWeight(400)), color = Color(0x73FFFFFF), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 BasicTextField(
                     value, onChange,

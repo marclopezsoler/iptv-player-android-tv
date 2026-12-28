@@ -58,13 +58,15 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
     val favChannels by remember(p.id) { dao.favourites(p.id, Kind.LIVE) }.kept(m, "favChannels")
     val films by loaded(m, "films", refresh.version) { dao.recent(p.id, Kind.MOVIE, 30) }
     val series by loaded(m, "series", refresh.version) { dao.recent(p.id, Kind.SERIES, 30) }
+    val yearFilms by loaded(m, "yearFilms", refresh.version) { repo.ofTheYear(p.id, Kind.MOVIE, java.time.Year.now().value, 30) }
+    val yearSeries by loaded(m, "yearSeries", refresh.version) { repo.ofTheYear(p.id, Kind.SERIES, java.time.Year.now().value, 30) }
 
     val resume = resumable ?: return Loader()
     val recent = films ?: return Loader()
-    if (favFilms == null || favSeries == null || favChannels == null || series == null) return Loader()
-    val rows = remember(resume, recent, favFilms, favSeries, favChannels, series) {
+    if (favFilms == null || favSeries == null || favChannels == null || series == null || yearFilms == null || yearSeries == null) return Loader()
+    val rows = remember(resume, recent, favFilms, favSeries, favChannels, series, yearFilms, yearSeries) {
         fun plain(l: List<Item>?) = l.orEmpty().map { DockItem(it, null, null) }
-        listOf(R.string.continue_watching to resume, R.string.favourites to plain(favFilms) + plain(favSeries), R.string.favourite_channels to plain(favChannels), R.string.recent_films to plain(recent), R.string.recent_series to plain(series))
+        listOf(R.string.favourites to plain(favFilms) + plain(favSeries), R.string.continue_watching to resume, R.string.favourite_channels to plain(favChannels), R.string.recent_films to plain(recent), R.string.films to plain(yearFilms), R.string.recent_series to plain(series), R.string.series to plain(yearSeries))
             .filter { it.second.isNotEmpty() }
     }
     if (Look.view == View.TILES && !Hand.phone) return HomeTiles(m, rows.find { it.first == R.string.continue_watching }?.second.orEmpty(), favChannels.orEmpty(), go)
@@ -111,7 +113,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
             val top = when {
                 live -> stringResource(R.string.live)
                 left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
-                else -> stringResource(row.first)
+                else -> rowName(row.first, row.second)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (live) Box(Modifier.padding(end = 8.dp).size(8.dp).background(Ink.live, CircleShape))
@@ -135,10 +137,14 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
                 AnimatedVisibility(!live, enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
                     Box(Modifier.padding(start = 9.dp)) { Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(shown.item)) }, icon = Ph.Info) }
                 }
+                val whole = wholeOf(row.first, row.second, rowName(row.first, row.second)).takeIf { it is Route.All || row.second.size > 6 }
+                AnimatedVisibility(whole != null, enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
+                    Box(Modifier.padding(start = 9.dp)) { Pill(m, "whole", stringResource(R.string.see_all), { if (whole != null) nav.push(whole) }, icon = Ph.Grid) }
+                }
             }
         }
         Column(Modifier.align(Alignment.BottomCenter).padding(bottom = MenuSpace + 8.dp)) {
-            Chips(m, rows.map { "${it.first}" }, "${row.first}", chip, { stringResource(it.toInt()) }, { chosen = it.toInt(); m.values["row"] = chosen }, Modifier.padding(bottom = 7.dp))
+            Chips(m, rows.map { "${it.first}" }, "${row.first}", chip, { id -> rows.find { "${it.first}" == id }?.let { rowName(it.first, it.second) }.orEmpty() }, { chosen = it.toInt(); m.values["row"] = chosen }, Modifier.padding(bottom = 7.dp))
             Dock(m, "${row.first}", row.second, { it.key }, enter = enter, above = chip) { d, k, onFocus ->
                 val focus = { onFocus(); nowKey = d.key; m.values["now"] = d.key }
                 val hold = if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) })
@@ -150,6 +156,19 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
             }
         }
     }
+}
+
+/** The rows of one year say which. */
+@Composable
+fun rowName(id: Int, list: List<DockItem>) = stringResource(id) + if (id == R.string.films || id == R.string.series) " ${list.first().item.year}" else ""
+
+/** The whole of a row: endless for the catalogue, the same titles in a grid for the rest. */
+fun wholeOf(id: Int, list: List<DockItem>, name: String): Route = when (id) {
+    R.string.recent_films -> Route.All(Kind.MOVIE, null)
+    R.string.recent_series -> Route.All(Kind.SERIES, null)
+    R.string.films -> Route.All(Kind.MOVIE, null, list.first().item.year)
+    R.string.series -> Route.All(Kind.SERIES, null, list.first().item.year)
+    else -> Route.Some(name, list.map { it.item }, id == R.string.continue_watching)
 }
 
 fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamApp, nav: Navigator, channels: List<Item>, preview: Preview?) = launch {
@@ -200,7 +219,11 @@ private fun HomeRows(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, cha
             ) {
                 items(rows, key = { it.first }) { (id, list) ->
                     val wide = id == R.string.continue_watching || id == R.string.favourite_channels
-                    CardRow(m, "$id", stringResource(id), list, { it.key }, enter = first.takeIf { id == rows.first().first }) { d, k ->
+                    val rowTitle = rowName(id, list)
+                    val whole = wholeOf(id, list, rowTitle).takeIf { it is Route.All || list.size > 6 }
+                    CardRow(m, "$id", rowName(id, list), list, { it.key }, enter = first.takeIf { id == rows.first().first }, more = if (whole == null) null else ({
+                        Focusable(m, "$id/more", { nav.push(whole) }, lift = false) { SeeAll(list.last().item.poster, it) }
+                    }), all = { nav.push(wholeOf(id, list, rowTitle)) }) { d, k ->
                         HomeCard(m, k, d, wide, { scope.start(d, app, nav, channels, preview) }, { key = k; m.values["rows/now"] = k }, initial = d === rows.first().second.first())
                     }
                 }
@@ -246,7 +269,8 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
                 }
             }
             if (resume.isNotEmpty()) Box(Modifier.padding(top = 8.dp)) {
-                CardRow(m, "again", stringResource(R.string.continue_watching), resume, { it.key }) { d, k -> HomeCard(m, k, d, true, { scope.start(d, app, nav, channels, null) }) }
+                val name = stringResource(R.string.continue_watching)
+                CardRow(m, "again", name, resume, { it.key }, all = { nav.push(wholeOf(R.string.continue_watching, resume, name)) }) { d, k -> HomeCard(m, k, d, true, { scope.start(d, app, nav, channels, null) }) }
             }
         }
     }

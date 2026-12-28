@@ -176,4 +176,6 @@
     <string name="explore">ஆராயுங்கள்</string>
     <string name="all_kinds">அனைத்தும்</string>
     <string name="space">இடைவெளி</string>
+    <string name="voice">குரல் மூலம் தேடு</string>
+    <string name="clear_all">அனைத்தையும் அழி</string>
 </resources>

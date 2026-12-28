@@ -176,4 +176,6 @@
     <string name="explore">Jelajahi</string>
     <string name="all_kinds">Semua</string>
     <string name="space">Spasi</string>
+    <string name="voice">Telusuri dengan suara</string>
+    <string name="clear_all">Hapus semua</string>
 </resources>

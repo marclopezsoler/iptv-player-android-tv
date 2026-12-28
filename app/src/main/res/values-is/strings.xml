@@ -176,4 +176,6 @@
     <string name="explore">Kanna</string>
     <string name="all_kinds">Allt</string>
     <string name="space">Bil</string>
+    <string name="voice">Raddleit</string>
+    <string name="clear_all">Hreinsa allt</string>
 </resources>

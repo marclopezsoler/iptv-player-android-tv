@@ -175,3 +175,5 @@ recent_searches|Căutări recente
 explore|Explorați
 all_kinds|Toate
 space|Spațiu
+voice|Căutare vocală
+clear_all|Șterge tot

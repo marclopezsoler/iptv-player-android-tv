@@ -438,7 +438,7 @@ private val Low get() = if (Hand.phone) 12.dp else 26.dp
 /** A button of the player. A phone shows only its picture, to leave room for the video. */
 @Composable
 private fun Key(m: ScreenMemory, key: String, text: String, onClick: () -> Unit, icon: ImageVector, initial: Boolean = false) =
-    if (Hand.phone) RoundButton(m, key, icon, text, onClick) else Pill(m, key, text, onClick, icon = icon, initial = initial)
+    if (Hand.phone) RoundButton(m, key, icon, text, onClick = onClick) else Pill(m, key, text, onClick, icon = icon, initial = initial)
 
 /** Each press asks for a longer time; after the longest it is off again. */
 @Composable
@@ -448,7 +448,7 @@ private fun SleepPill(m: ScreenMemory) {
     val left = if (at == null) 0 else ((at - System.currentTimeMillis() + 59_000) / 60_000).toInt().coerceAtLeast(1)
     val press = { app.sleepAt = nextSleep(left).takeIf { it > 0 }?.let { System.currentTimeMillis() + it * 60_000L } }
     // On a TV it stays one and the same button, so that it keeps the focus while its text changes.
-    if (Hand.phone && at == null) RoundButton(m, "sleep", Ph.Moon, stringResource(R.string.sleep_timer), press)
+    if (Hand.phone && at == null) RoundButton(m, "sleep", Ph.Moon, stringResource(R.string.sleep_timer), onClick = press)
     else Pill(m, "sleep", if (at == null) stringResource(R.string.sleep_timer) else minutes(left), press, icon = Ph.Moon)
 }
 

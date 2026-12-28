@@ -176,4 +176,6 @@
     <string name="explore">Terokai</string>
     <string name="all_kinds">Semua</string>
     <string name="space">Ruang</string>
+    <string name="voice">Cari dengan suara</string>
+    <string name="clear_all">Kosongkan semua</string>
 </resources>

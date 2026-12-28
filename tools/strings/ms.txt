@@ -175,3 +175,5 @@ recent_searches|Carian terkini
 explore|Terokai
 all_kinds|Semua
 space|Ruang
+voice|Cari dengan suara
+clear_all|Kosongkan semua

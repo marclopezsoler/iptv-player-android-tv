@@ -175,3 +175,5 @@ recent_searches|Recente zoekopdrachten
 explore|Ontdekken
 all_kinds|Alles
 space|Spatie
+voice|Zoeken met je stem
+clear_all|Alles wissen

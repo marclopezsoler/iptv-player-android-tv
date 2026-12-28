@@ -175,3 +175,5 @@ recent_searches|การค้นหาล่าสุด
 explore|สำรวจ
 all_kinds|ทั้งหมด
 space|เว้นวรรค
+voice|ค้นหาด้วยเสียง
+clear_all|ล้างทั้งหมด

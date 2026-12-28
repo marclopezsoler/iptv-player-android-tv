@@ -175,3 +175,5 @@ recent_searches|Azken bilaketak
 explore|Arakatu
 all_kinds|Dena
 space|Zuriunea
+voice|Bilatu ahotsez
+clear_all|Ezabatu guztiak

@@ -176,4 +176,6 @@
     <string name="explore">Razišči</string>
     <string name="all_kinds">Vse</string>
     <string name="space">Presledek</string>
+    <string name="voice">Glasovno iskanje</string>
+    <string name="clear_all">Počisti vse</string>
 </resources>

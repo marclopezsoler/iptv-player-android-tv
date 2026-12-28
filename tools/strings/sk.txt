@@ -175,3 +175,5 @@ recent_searches|Posledné hľadania
 explore|Objavovať
 all_kinds|Všetko
 space|Medzera
+voice|Hľadať hlasom
+clear_all|Vymazať všetko

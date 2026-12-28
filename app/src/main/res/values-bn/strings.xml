@@ -176,4 +176,6 @@
     <string name="explore">অন্বেষণ</string>
     <string name="all_kinds">সব</string>
     <string name="space">স্পেস</string>
+    <string name="voice">কণ্ঠ দিয়ে খুঁজুন</string>
+    <string name="clear_all">সব মুছুন</string>
 </resources>

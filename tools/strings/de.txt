@@ -175,3 +175,5 @@ recent_searches|Letzte Suchen
 explore|Entdecken
 all_kinds|Alle
 space|Leerzeichen
+voice|Sprachsuche
+clear_all|Alle löschen

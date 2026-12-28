@@ -175,3 +175,5 @@ recent_searches|Недавние запросы
 explore|Обзор
 all_kinds|Все
 space|Пробел
+voice|Голосовой поиск
+clear_all|Очистить всё

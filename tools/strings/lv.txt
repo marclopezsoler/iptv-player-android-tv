@@ -175,3 +175,5 @@ recent_searches|Nesenie meklējumi
 explore|Izpētīt
 all_kinds|Viss
 space|Atstarpe
+voice|Meklēt ar balsi
+clear_all|Notīrīt visu

@@ -175,3 +175,5 @@ recent_searches|Utafutaji wa karibuni
 explore|Gundua
 all_kinds|Zote
 space|Nafasi
+voice|Tafuta kwa sauti
+clear_all|Futa zote

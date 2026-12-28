@@ -175,3 +175,5 @@ recent_searches|সাম্প্রতিক অনুসন্ধান
 explore|অন্বেষণ
 all_kinds|সব
 space|স্পেস
+voice|কণ্ঠ দিয়ে খুঁজুন
+clear_all|সব মুছুন

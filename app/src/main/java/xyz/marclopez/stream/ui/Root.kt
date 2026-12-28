@@ -111,14 +111,14 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                 if (!entry.route.video) Veil(entry)
                 key(entry, profile?.id) {
                     val video = entry.route.video
-                    Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = if (Hand.touch && !video) Modifier.fillMaxSize().safeDrawingPadding() else Modifier.fillMaxSize()) {
+                    Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = if (Hand.phone && entry.route == Route.Main) Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)) else if (Hand.touch && !video) Modifier.fillMaxSize().safeDrawingPadding() else Modifier.fillMaxSize()) { Returning(Hand.touch && !video && nav.stack.size > 1 && entry.route !is Route.Ask && entry.route !is Route.All && entry.route !is Route.Some && entry.route !is Route.Details) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
-                    }
+                    } }
                 } }
                 notice?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
                 AlertCards(alerts)
@@ -147,7 +147,8 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
     when (val r = entry.route) {
         Route.Main -> if (Hand.phone) PhoneMain(m, profiles, onExit) else Main(m, profiles, onExit)
         is Route.Details -> DetailsScreen(m, r.item)
-        is Route.All -> AllScreen(m, r.kind, r.category)
+        is Route.All -> AllScreen(m, r.kind, r.category, r.year)
+        is Route.Some -> SomeScreen(m, r)
         is Route.Categories -> CategoriesScreen(m, r.kind)
         is Route.Guide -> LeftToRight { GuideScreen(m, r.category) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
@@ -282,9 +283,9 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
             }) {
                 if (Hand.touch) { atTop = true; go(t); return@TabItem }
-                runCatching { requesters.getValue(t).requestFocus() }
-                if (t == Tab.SEARCH) { tab = t; m.values["tab"] = t; typeNow.value = true }
-                if (t == Tab.SETTINGS) go(t)
+                // OK goes straight into the screen, which is usually there already from passing over its name.
+                atTop = true
+                if (tab != t) go(t) else { if (t == Tab.SEARCH) typeNow.value = true else if (!runCatching { content.requestFocus() }.getOrDefault(false)) moved++ }
             }
         }
     }

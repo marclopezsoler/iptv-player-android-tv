@@ -175,3 +175,5 @@ recent_searches|最近の検索
 explore|見つける
 all_kinds|すべて
 space|空白
+voice|音声で検索
+clear_all|すべて消去

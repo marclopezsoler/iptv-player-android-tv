@@ -236,6 +236,9 @@ interface CatalogDao {
     @Query("SELECT i.`key` FROM Item i LEFT JOIN Progress w ON w.profileId = i.profileId AND w.kind = i.kind AND w.`key` = i.`key` WHERE i.profileId = :p AND i.kind = 'LIVE' ORDER BY w.updatedAt DESC, i.position LIMIT 3")
     suspend fun someChannels(p: Long): List<String>
     @Query("SELECT i.* $VISIBLE ORDER BY i.added DESC LIMIT :limit") suspend fun recent(p: Long, kind: Kind, limit: Int): List<Item>
+    /** The newest year up to [now] with at least [least] titles. */
+    @Query("SELECT i.year $VISIBLE AND i.year <= :now GROUP BY i.year HAVING COUNT(*) >= :least ORDER BY i.year DESC LIMIT 1") suspend fun newestYear(p: Long, kind: Kind, now: Int, least: Int): Int?
+    @Query("SELECT i.* $VISIBLE ORDER BY c.position, i.position") suspend fun everything(p: Long, kind: Kind): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND categoryId = :c ORDER BY added DESC LIMIT :limit") suspend fun row(p: Long, kind: Kind, c: String, limit: Int): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = 'LIVE' AND categoryId = :c ORDER BY position") suspend fun channels(p: Long, c: String): List<Item>
     @RawQuery suspend fun page(q: SupportSQLiteQuery): List<Item>

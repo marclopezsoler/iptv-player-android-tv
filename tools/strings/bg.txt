@@ -175,3 +175,5 @@ recent_searches|Скорошни търсения
 explore|Разгледайте
 all_kinds|Всичко
 space|Интервал
+voice|Гласово търсене
+clear_all|Изчисти всички

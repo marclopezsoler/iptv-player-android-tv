@@ -176,4 +176,6 @@
     <string name="explore">Objevovat</string>
     <string name="all_kinds">Vše</string>
     <string name="space">Mezera</string>
+    <string name="voice">Hledat hlasem</string>
+    <string name="clear_all">Vymazat vše</string>
 </resources>

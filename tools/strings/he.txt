@@ -175,3 +175,5 @@ recent_searches|חיפושים אחרונים
 explore|גילוי
 all_kinds|הכול
 space|רווח
+voice|חיפוש קולי
+clear_all|ניקוי הכול

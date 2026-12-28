@@ -175,3 +175,5 @@ recent_searches|عمليات البحث الأخيرة
 explore|استكشاف
 all_kinds|الكل
 space|مسافة
+voice|البحث بالصوت
+clear_all|مسح الكل

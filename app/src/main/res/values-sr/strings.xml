@@ -176,4 +176,6 @@
     <string name="explore">Истражи</string>
     <string name="all_kinds">Све</string>
     <string name="space">Размак</string>
+    <string name="voice">Гласовна претрага</string>
+    <string name="clear_all">Обриши све</string>
 </resources>

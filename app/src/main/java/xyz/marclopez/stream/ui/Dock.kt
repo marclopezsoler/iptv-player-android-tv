@@ -278,9 +278,9 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
 
 /** A round button with only a picture on it. */
 @Composable
-fun RoundButton(m: ScreenMemory, key: String, icon: ImageVector, label: String, onClick: () -> Unit) =
+fun RoundButton(m: ScreenMemory, key: String, icon: ImageVector, label: String, small: Boolean = false, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1.05f, shape = CircleShape, ring = false) { f ->
-        Box(Modifier.size(if (Hand.touch) 44.dp else 38.dp).glass().wash(if (f) Ink.hi else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Ink.onHi else Ink.text) }
+        Box(Modifier.size(if (Hand.touch && !small) 44.dp else 38.dp).glass().wash(if (f) Ink.hi else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Ink.onHi else Ink.text) }
     }
 
 @Composable

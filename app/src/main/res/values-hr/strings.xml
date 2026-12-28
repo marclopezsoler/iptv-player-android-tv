@@ -176,4 +176,6 @@
     <string name="explore">Istraži</string>
     <string name="all_kinds">Sve</string>
     <string name="space">Razmak</string>
+    <string name="voice">Glasovno pretraživanje</string>
+    <string name="clear_all">Izbriši sve</string>
 </resources>

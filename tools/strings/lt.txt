@@ -175,3 +175,5 @@ recent_searches|Naujausios paieškos
 explore|Naršyti
 all_kinds|Viskas
 space|Tarpas
+voice|Paieška balsu
+clear_all|Išvalyti viską

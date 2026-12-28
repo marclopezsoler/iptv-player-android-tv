@@ -176,4 +176,6 @@
     <string name="explore">Utforsk</string>
     <string name="all_kinds">Alle</string>
     <string name="space">Mellomrom</string>
+    <string name="voice">Søk med stemmen</string>
+    <string name="clear_all">Fjern alle</string>
 </resources>

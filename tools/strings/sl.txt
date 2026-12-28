@@ -175,3 +175,5 @@ recent_searches|Nedavna iskanja
 explore|Razišči
 all_kinds|Vse
 space|Presledek
+voice|Glasovno iskanje
+clear_all|Počisti vse

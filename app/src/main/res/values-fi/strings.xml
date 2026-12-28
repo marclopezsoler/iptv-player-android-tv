@@ -176,4 +176,6 @@
     <string name="explore">Tutustu</string>
     <string name="all_kinds">Kaikki</string>
     <string name="space">Välilyönti</string>
+    <string name="voice">Puhehaku</string>
+    <string name="clear_all">Tyhjennä kaikki</string>
 </resources>

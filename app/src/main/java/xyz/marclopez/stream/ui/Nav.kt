@@ -15,7 +15,10 @@ sealed interface Route {
     data object Main : Route
     data class Login(val editing: Profile? = null) : Route
     data class Details(val item: Item) : Route
-    data class All(val kind: Kind, val category: Category?) : Route
+    /** Every title of a category or of a [year], or simply all of them. */
+    data class All(val kind: Kind, val category: Category?, val year: Int? = null) : Route
+    /** A row in full, for rows that are not a category. [resume] goes on where each was left. */
+    data class Some(val title: String, val items: List<Item>, val resume: Boolean = false) : Route
     data class Categories(val kind: Kind) : Route
     data class Guide(val category: String?) : Route
     data object Now : Route

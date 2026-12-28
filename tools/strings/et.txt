@@ -175,3 +175,5 @@ recent_searches|Hiljutised otsingud
 explore|Avasta
 all_kinds|Kõik
 space|Tühik
+voice|Häälotsing
+clear_all|Kustuta kõik

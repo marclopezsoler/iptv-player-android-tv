@@ -176,4 +176,6 @@
     <string name="explore">Objavovať</string>
     <string name="all_kinds">Všetko</string>
     <string name="space">Medzera</string>
+    <string name="voice">Hľadať hlasom</string>
+    <string name="clear_all">Vymazať všetko</string>
 </resources>

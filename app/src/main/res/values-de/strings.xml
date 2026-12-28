@@ -176,4 +176,6 @@
     <string name="explore">Entdecken</string>
     <string name="all_kinds">Alle</string>
     <string name="space">Leerzeichen</string>
+    <string name="voice">Sprachsuche</string>
+    <string name="clear_all">Alle löschen</string>
 </resources>

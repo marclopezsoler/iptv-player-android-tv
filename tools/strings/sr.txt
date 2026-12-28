@@ -175,3 +175,5 @@ recent_searches|Недавне претраге
 explore|Истражи
 all_kinds|Све
 space|Размак
+voice|Гласовна претрага
+clear_all|Обриши све

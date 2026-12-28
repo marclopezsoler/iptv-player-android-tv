@@ -175,3 +175,5 @@ recent_searches|Πρόσφατες αναζητήσεις
 explore|Εξερεύνηση
 all_kinds|Όλα
 space|Κενό
+voice|Φωνητική αναζήτηση
+clear_all|Διαγραφή όλων

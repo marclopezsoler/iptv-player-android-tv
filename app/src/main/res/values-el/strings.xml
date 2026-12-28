@@ -176,4 +176,6 @@
     <string name="explore">Εξερεύνηση</string>
     <string name="all_kinds">Όλα</string>
     <string name="space">Κενό</string>
+    <string name="voice">Φωνητική αναζήτηση</string>
+    <string name="clear_all">Διαγραφή όλων</string>
 </resources>

@@ -176,4 +176,6 @@
     <string name="explore">Explorați</string>
     <string name="all_kinds">Toate</string>
     <string name="space">Spațiu</string>
+    <string name="voice">Căutare vocală</string>
+    <string name="clear_all">Șterge tot</string>
 </resources>

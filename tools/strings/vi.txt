@@ -175,3 +175,5 @@ recent_searches|Tìm kiếm gần đây
 explore|Khám phá
 all_kinds|Tất cả
 space|Dấu cách
+voice|Tìm kiếm bằng giọng nói
+clear_all|Xóa tất cả

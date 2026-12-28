@@ -176,4 +176,6 @@
     <string name="explore">Keşfet</string>
     <string name="all_kinds">Tümü</string>
     <string name="space">Boşluk</string>
+    <string name="voice">Sesle ara</string>
+    <string name="clear_all">Tümünü temizle</string>
 </resources>

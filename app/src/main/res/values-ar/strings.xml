@@ -176,4 +176,6 @@
     <string name="explore">استكشاف</string>
     <string name="all_kinds">الكل</string>
     <string name="space">مسافة</string>
+    <string name="voice">البحث بالصوت</string>
+    <string name="clear_all">مسح الكل</string>
 </resources>

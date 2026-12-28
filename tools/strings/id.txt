@@ -175,3 +175,5 @@ recent_searches|Pencarian terbaru
 explore|Jelajahi
 all_kinds|Semua
 space|Spasi
+voice|Telusuri dengan suara
+clear_all|Hapus semua
