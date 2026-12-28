@@ -1,4 +1,4 @@
-HSPLapp/finestra/tv/**;->**(**)**
+HSPLxyz/marclopez/stream/**;->**(**)**
 HSPLandroidx/compose/**;->**(**)**
 HSPLandroidx/collection/**;->**(**)**
 HSPLandroidx/lifecycle/**;->**(**)**
@@ -10,7 +10,7 @@ HSPLkotlin/**;->**(**)**
 HSPLkotlinx/coroutines/**;->**(**)**
 HSPLkotlinx/serialization/**;->**(**)**
 HSPLokio/**;->**(**)**
-Lapp/finestra/tv/**;
+Lxyz/marclopez/stream/**;
 Landroidx/compose/**;
 Landroidx/collection/**;
 Landroidx/lifecycle/**;

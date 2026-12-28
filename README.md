@@ -115,7 +115,7 @@ Needs JDK 17 or later and the Android SDK.
 ./gradlew :app:assembleDebug
 ```
 
-For a signed release build, create `signing/finestra.jks` with a key named `finestra`, and `signing/signing.properties` with `password=…`. Both are ignored by git.
+For a signed release build, create `signing/stream.jks` with a key named `stream`, and `signing/signing.properties` with `password=…`. Both are ignored by git.
 
 `tools/fake_provider.py <folder>` runs a made-up provider for testing (needs Python and ffmpeg; user and password are both `test`).
 

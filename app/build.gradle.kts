@@ -12,23 +12,23 @@ val signing = Properties().apply {
 }
 
 android {
-    namespace = "app.finestra.tv"
+    namespace = "xyz.marclopez.stream"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
-        applicationId = "app.finestra.tv"
+        applicationId = "xyz.marclopez.stream"
         minSdk = 28
         targetSdk = 34
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
         // Many TV devices are 32-bit only, the Chromecast with Google TV among them.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
     androidResources { localeFilters += file("../tools/strings").list()!!.map { it.removeSuffix(".txt") }.map { mapOf("he" to "iw", "id" to "in", "pt-BR" to "pt-rBR", "zh-Hant" to "b+zh+Hant")[it] ?: it } }
     signingConfigs {
         if (signing.isNotEmpty()) create("own") {
-            storeFile = rootProject.file("signing/finestra.jks")
+            storeFile = rootProject.file("signing/stream.jks")
             storePassword = signing.getProperty("password")
-            keyAlias = "finestra"
+            keyAlias = "stream"
             keyPassword = signing.getProperty("password")
         }
     }

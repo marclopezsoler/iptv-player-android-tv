@@ -1,0 +1,107 @@
+package xyz.marclopez.stream.ui
+
+import kotlinx.coroutines.flow.first
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.runtime.*
+import xyz.marclopez.stream.StreamApp
+import xyz.marclopez.stream.catalog.*
+import xyz.marclopez.stream.source.Kind
+import kotlinx.coroutines.flow.Flow
+
+enum class Tab { HOME, FILMS, SERIES, LIVE, SEARCH, SETTINGS }
+
+sealed interface Route {
+    data object Main : Route
+    data class Login(val editing: Profile? = null) : Route
+    data class Details(val item: Item) : Route
+    data class All(val kind: Kind, val category: Category?) : Route
+    data class Categories(val kind: Kind) : Route
+    data class Guide(val category: String?) : Route
+    data class CatchUp(val channel: Item) : Route
+    data object Settings : Route
+    data class Film(val item: Item, val startMs: Long) : Route
+    data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
+    data class Channel(val channel: Item, val list: List<Item>) : Route
+    data class Past(val channel: Item, val programme: Programme) : Route
+    data class Choose(val title: String, val options: List<Option>, val selected: String, val onPick: (String) -> Unit) : Route
+    data class Ask(val text: String, val yes: String, val action: () -> Unit) : Route
+}
+
+/** Remembers scroll, loaded content and focus for a screen while others are on top of it. */
+class ScreenMemory {
+    var last: String? = null
+    var pending: String? = null
+    private val lists = HashMap<String, LazyListState>()
+    private val grids = HashMap<String, LazyGridState>()
+    val values = HashMap<String, Any?>()
+    fun list(id: String) = lists.getOrPut(id) { LazyListState() }
+    /** For a row inside a scrolling page: its [cards] are built one by one in spare moments before it comes into view. */
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+    fun row(id: String, cards: Int) = lists.getOrPut(id) { LazyListState(prefetchStrategy = androidx.compose.foundation.lazy.LazyListPrefetchStrategy(cards)) }
+    fun grid(id: String) = grids.getOrPut(id) { LazyGridState() }
+}
+
+class Entry(val route: Route) {
+    var memory = ScreenMemory(); private set
+    private var owner = 0L
+
+    /** What a screen remembers belongs to one profile and is dropped when another takes over. */
+    fun memoryFor(profile: Long): ScreenMemory {
+        if (owner != 0L && owner != profile) memory = ScreenMemory()
+        owner = profile
+        return memory
+    }
+}
+
+class Navigator {
+    val stack = mutableStateListOf<Entry>()
+    val top get() = stack.last()
+    /** 1 after going deeper, -1 after coming back, 0 for a fresh start. */
+    var direction = 0; private set
+    fun push(r: Route) { direction = 1; stack += Entry(r) }
+    fun pop() {
+        if (stack.size < 2) return
+        direction = -1
+        stack.removeAt(stack.lastIndex)
+        top.memory.pending = top.memory.last
+    }
+    fun replaceTop(r: Route) { stack[stack.lastIndex] = Entry(r) }
+    fun reset(r: Route) { direction = 0; stack.clear(); stack += Entry(r) }
+}
+
+val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }
+val LocalApp = staticCompositionLocalOf<StreamApp> { error("app") }
+val LocalProfile = compositionLocalOf<Profile> { error("profile") }
+
+/** Straight back to where it was left; a series with nothing under way opens its page. */
+suspend fun CatalogDao.resume(item: Item): Route = when (item.kind) {
+    Kind.MOVIE -> Route.Film(item, progress(item.profileId, Kind.MOVIE, item.key)?.positionMs ?: 0)
+    Kind.LIVE -> Route.Channel(item, channels(item.profileId, item.categoryId))
+    Kind.SERIES -> {
+        val x = progressOf(item.profileId, Kind.SERIES, item.key).first().firstOrNull()?.takeIf { !it.watched }
+        val e = x?.let { episodes(item.profileId, item.key).find { e -> e.key == it.key } }
+        if (e != null) Route.Show(item, e, x.positionMs) else Route.Details(item)
+    }
+}
+
+/** Loads once per [keys]; on return to a screen the earlier value is there from the first frame. */
+@Composable
+fun <T> loaded(memory: ScreenMemory, id: String, vararg keys: Any?, load: suspend () -> T): State<T?> {
+    @Suppress("UNCHECKED_CAST")
+    val state = remember(id) { mutableStateOf(memory.values[id] as T?) }
+    LaunchedEffect(id, *keys) {
+        val v = load()
+        memory.values[id] = v
+        state.value = v
+    }
+    return state
+}
+
+@Composable
+fun <T> Flow<T>.kept(memory: ScreenMemory, id: String): State<T?> {
+    @Suppress("UNCHECKED_CAST")
+    val state = remember(id) { mutableStateOf(memory.values[id] as T?) }
+    LaunchedEffect(id) { collect { memory.values[id] = it; state.value = it } }
+    return state
+}
