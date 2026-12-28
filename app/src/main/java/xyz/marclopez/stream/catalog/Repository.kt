@@ -23,8 +23,17 @@ data class RefreshState(val busy: Set<Kind> = emptySet(), val problems: Map<Kind
 
 data class Continue(val item: Item, val progress: Progress)
 
-data class SearchResults(val movies: List<Item> = emptyList(), val series: List<Item> = emptyList(), val channels: List<Item> = emptyList()) {
-    val isEmpty get() = movies.isEmpty() && series.isEmpty() && channels.isEmpty()
+data class SearchResults(val movies: List<Item> = emptyList(), val series: List<Item> = emptyList(), val channels: List<Item> = emptyList(), val airing: List<OnAir> = emptyList()) {
+    val isEmpty get() = movies.isEmpty() && series.isEmpty() && channels.isEmpty() && airing.isEmpty()
+
+    /** What was most likely meant: the title closest to the words typed. */
+    fun best(text: String): Item? {
+        val plain = TitleCleaner.normalise(text)
+        return listOfNotNull(movies.firstOrNull(), series.firstOrNull(), channels.firstOrNull()).minByOrNull {
+            val t = TitleCleaner.normalise(it.title)
+            if (t == plain) 0 else if (t.startsWith("$plain ")) 1 else if (t.startsWith(plain)) 2 else 3
+        }
+    }
 }
 
 /** What the player needs for one stream. */
@@ -33,6 +42,9 @@ data class Playable(val urls: List<Pair<String, String?>>, val title: String, va
 private const val HOUR = 3_600_000L
 
 data class OnAir(val channel: Item, val programme: Programme, val genre: Genre)
+
+/** A category to look around in, with a picture of something from it. */
+data class Corner(val category: Category, val poster: String?)
 
 sealed interface Refusal {
     data class Limit(val most: Int) : Refusal
@@ -356,7 +368,8 @@ class Repository(
         )
     }
 
-    suspend fun search(p: Long, text: String): SearchResults = coroutineScope {
+    /** Programmes on air are looked through too when [guide] says whose. */
+    suspend fun search(p: Long, text: String, guide: Profile? = null): SearchResults = coroutineScope {
         val plain = TitleCleaner.normalise(text)
         if (plain.isEmpty()) return@coroutineScope SearchResults()
         // Quoted so that words such as OR and NEAR are searched for, not obeyed.
@@ -364,7 +377,25 @@ class Repository(
         val m = async { dao.search(p, Kind.MOVIE, match, plain, 40) }
         val s = async { dao.search(p, Kind.SERIES, match, plain, 40) }
         val l = async { dao.search(p, Kind.LIVE, match, plain, 40) }
-        SearchResults(m.await(), s.await(), l.await())
+        val a = async { if (plain.length < 3 || guide == null) emptyList() else titlesOnAir(guide).filter { (t, _) -> t.startsWith(plain) || " $plain" in t }.map { it.second }.take(20) }
+        SearchResults(m.await(), s.await(), l.await(), a.await())
+    }
+
+    private val airing = ConcurrentHashMap<Long, Pair<Long, List<Pair<String, OnAir>>>>()
+    /** Looked up once a minute, not at every letter. */
+    private suspend fun titlesOnAir(p: Profile): List<Pair<String, OnAir>> {
+        airing[p.id]?.let { (at, l) -> if (clock() - at in 0..60_000) return l }
+        return onAir(p).map { TitleCleaner.normalise(it.programme.title) to it }.also { airing[p.id] = clock() to it }
+    }
+
+    /** Categories to begin with when nothing has been typed yet. */
+    suspend fun corners(p: Profile): List<Corner> {
+        val used = HashSet<String>()
+        return (if (p.login == Login.FREE) listOf(Kind.LIVE to 12) else listOf(Kind.MOVIE to 9, Kind.SERIES to 6)).flatMap { (kind, most) ->
+            dao.categoriesOnce(p.id, kind).filter { !it.hidden && !it.adult }.take(most).map { c ->
+                Corner(c, if (kind == Kind.LIVE) null else dao.row(p.id, kind, c.remoteId, 12).filter { !it.adult }.mapNotNull { it.poster }.firstOrNull { used.add(it) })
+            }
+        }
     }
 
     /** Saves the shown order. Negative positions mark an order chosen by the user. */
@@ -374,7 +405,7 @@ class Repository(
 
     suspend fun detail(p: Profile, item: Item): Detail? {
         val saved = dao.detail(p.id, item.kind, item.key)
-        val stale = saved == null || (item.kind == Kind.SERIES && clock() - saved.fetchedAt > 12 * HOUR)
+        val stale = saved == null || saved.fetchedAt == 0L || (item.kind == Kind.SERIES && clock() - saved.fetchedAt > 12 * HOUR)
         if (p.login != Login.XTREAM || !stale) return saved
         return try {
             val r = if (item.kind == Kind.MOVIE) client(p).movie(item.key) else {
@@ -382,8 +413,25 @@ class Repository(
                 if (eps.isNotEmpty()) dao.replaceEpisodes(p.id, item.key, eps.map { it.toRow(p.id) })
                 d
             }
-            Detail(p.id, item.kind, item.key, r.plot, r.cast, r.director, r.genre, r.durationSecs, r.backdrop, r.poster, r.rating, r.year, clock()).also { dao.saveDetail(it) }
+            Detail(p.id, item.kind, item.key, r.plot, r.cast, r.director, r.genre, r.durationSecs, r.backdrop, r.poster, r.rating, r.year, clock(), r.trailer).also { dao.saveDetail(it) }
         } catch (e: SourceException) { saved ?: throw e }
+    }
+
+    /** What to offer after [item], best first: names like its own, the same people, and the newest of its category. */
+    suspend fun related(p: Long, item: Item, detail: Detail?): List<Pair<String, List<Item>>> {
+        // "Night Harbour 2: The Return" is looked for as "night harbour".
+        val words = TitleCleaner.normalise(item.title.substringBefore(':').substringBefore(" - ")).split(' ').filter { it.isNotEmpty() && !it.all(Char::isDigit) }
+        val match = words.take(3).joinToString(" ") { "\"$it*\"" }
+        val named = if (words.sumOf { it.length } < 4) emptyList() else dao.search(p, item.kind, match, words.joinToString(" "), 60)
+        val cast = detail?.cast.orEmpty().split(',').map { it.trim() }.filter { it.length > 4 }
+        val director = detail?.director?.substringBefore(',')?.trim()?.takeIf { it.length > 4 }
+        // Stands for "nobody": no name contains it.
+        fun who(n: String?) = n ?: "\u0001"
+        val people = if (cast.isEmpty() && director == null) emptyList() else dao.samePeople(p, item.kind, item.key, who(cast.getOrNull(0)), who(cast.getOrNull(1)), who(cast.getOrNull(2)), who(director))
+        // The same film is often listed several times, in other categories or qualities.
+        fun plainName(i: Item) = TitleCleaner.normalise(i.title)
+        return listOf("name" to named, "people" to people, "category" to dao.row(p, item.kind, item.categoryId, 30))
+            .map { (id, l) -> id to l.filter { it.key != item.key && plainName(it) != plainName(item) }.distinctBy(::plainName).take(20) }.filter { it.second.isNotEmpty() }
     }
 
     // ---- Library

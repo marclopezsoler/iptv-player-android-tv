@@ -162,3 +162,16 @@ kids|Lapset
 music|Musiikki
 how|Näin se toimii
 how_scan|Skannaa se puhelimen kameralla.
+similar_titles|Samankaltaisia nimiä
+same_people|Samat näyttelijät tai ohjaaja
+trailer|Traileri
+no_trailer_app|Mikään tämän laitteen sovellus ei voi avata traileria.
+lock|Lukitse näyttö
+unlock|Avaa lukitus
+brightness|Kirkkaus
+volume|Äänenvoimakkuus
+no_undo|Tätä ei voi kumota.
+recent_searches|Viimeisimmät haut
+explore|Tutustu
+all_kinds|Kaikki
+space|Välilyönti

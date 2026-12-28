@@ -20,7 +20,11 @@ def place(im, cx, cy, width):
     m = mark.resize((width, round(width * mark.height / mark.width)), Image.LANCZOS)
     im.paste(m, (round(cx - m.width / 2), round(cy - m.height / 2)), m)
 
-icon = ground(432, 432); place(icon, 216, 216, 316); icon.save(f"{res}/drawable-nodpi/icon.png", optimize=True)
+
+# Phones cut the launcher icon to their own shape, so the ball stands alone and well inside, over a plain ground.
+os.makedirs(f"{res}/mipmap-anydpi", exist_ok=True)
+fore = Image.new("RGBA", (432, 432)); m = mark.resize((250, round(250 * mark.height / mark.width)), Image.LANCZOS); fore.paste(m, (91, round(216 - m.height / 2)), m)
+fore.save(f"{res}/drawable-nodpi/icon_front.png", optimize=True)
 
 S = 4; size, gap = 214, 30
 font = ImageFont.truetype(f"{res}/font/inter.ttf", 84 * S); font.set_variation_by_axes([32, 650])

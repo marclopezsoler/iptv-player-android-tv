@@ -162,3 +162,16 @@ kids|Kids
 music|Music
 how|How it works
 how_scan|Scan it with your phone's camera.
+similar_titles|Similar titles
+same_people|Same actors or director
+trailer|Trailer
+no_trailer_app|No app on this device can open the trailer.
+lock|Lock the screen
+unlock|Unlock
+brightness|Brightness
+volume|Volume
+no_undo|This cannot be undone.
+recent_searches|Recent searches
+explore|Explore
+all_kinds|All
+space|Space

@@ -164,4 +164,17 @@
     <string name="music">Music</string>
     <string name="how">How it works</string>
     <string name="how_scan">Scan it with your phone\'s camera.</string>
+    <string name="similar_titles">Similar titles</string>
+    <string name="same_people">Same actors or director</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">No app on this device can open the trailer.</string>
+    <string name="lock">Lock the screen</string>
+    <string name="unlock">Unlock</string>
+    <string name="brightness">Brightness</string>
+    <string name="volume">Volume</string>
+    <string name="no_undo">This cannot be undone.</string>
+    <string name="recent_searches">Recent searches</string>
+    <string name="explore">Explore</string>
+    <string name="all_kinds">All</string>
+    <string name="space">Space</string>
 </resources>

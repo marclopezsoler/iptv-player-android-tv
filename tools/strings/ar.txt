@@ -162,3 +162,16 @@ kids|أطفال
 music|موسيقى
 how|كيف يعمل
 how_scan|امسحه بكاميرا هاتفك.
+similar_titles|عناوين مشابهة
+same_people|الممثلون أو المخرج أنفسهم
+trailer|الإعلان
+no_trailer_app|لا يوجد تطبيق على هذا الجهاز يمكنه فتح الإعلان.
+lock|قفل الشاشة
+unlock|إلغاء القفل
+brightness|السطوع
+volume|مستوى الصوت
+no_undo|لا يمكن التراجع عن هذا.
+recent_searches|عمليات البحث الأخيرة
+explore|استكشاف
+all_kinds|الكل
+space|مسافة

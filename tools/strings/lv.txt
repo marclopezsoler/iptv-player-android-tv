@@ -162,3 +162,16 @@ kids|Bērniem
 music|Mūzika
 how|Kā tas darbojas
 how_scan|Noskenē to ar tālruņa kameru.
+similar_titles|Līdzīgi nosaukumi
+same_people|Tie paši aktieri vai režisors
+trailer|Treileris
+no_trailer_app|Neviena šīs ierīces lietotne nevar atvērt treileri.
+lock|Bloķēt ekrānu
+unlock|Atbloķēt
+brightness|Spilgtums
+volume|Skaļums
+no_undo|To nevar atsaukt.
+recent_searches|Nesenie meklējumi
+explore|Izpētīt
+all_kinds|Viss
+space|Atstarpe

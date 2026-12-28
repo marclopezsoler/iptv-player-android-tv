@@ -163,4 +163,17 @@
     <string name="music">Musik</string>
     <string name="how">Sådan fungerer det</string>
     <string name="how_scan">Scan den med telefonens kamera.</string>
+    <string name="similar_titles">Lignende titler</string>
+    <string name="same_people">Samme skuespillere eller instruktør</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">Ingen app på denne enhed kan åbne traileren.</string>
+    <string name="lock">Lås skærmen</string>
+    <string name="unlock">Lås op</string>
+    <string name="brightness">Lysstyrke</string>
+    <string name="volume">Lydstyrke</string>
+    <string name="no_undo">Dette kan ikke fortrydes.</string>
+    <string name="recent_searches">Seneste søgninger</string>
+    <string name="explore">Udforsk</string>
+    <string name="all_kinds">Alle</string>
+    <string name="space">Mellemrum</string>
 </resources>

@@ -162,3 +162,16 @@ kids|Çocuk
 music|Müzik
 how|Nasıl çalışır
 how_scan|Telefonunuzun kamerasıyla tarayın.
+similar_titles|Benzer adlar
+same_people|Aynı oyuncular veya yönetmen
+trailer|Fragman
+no_trailer_app|Bu cihazda fragmanı açabilecek bir uygulama yok.
+lock|Ekranı kilitle
+unlock|Kilidi aç
+brightness|Parlaklık
+volume|Ses düzeyi
+no_undo|Bu işlem geri alınamaz.
+recent_searches|Son aramalar
+explore|Keşfet
+all_kinds|Tümü
+space|Boşluk

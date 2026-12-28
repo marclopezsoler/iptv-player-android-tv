@@ -163,4 +163,17 @@
     <string name="music">Musiikki</string>
     <string name="how">Näin se toimii</string>
     <string name="how_scan">Skannaa se puhelimen kameralla.</string>
+    <string name="similar_titles">Samankaltaisia nimiä</string>
+    <string name="same_people">Samat näyttelijät tai ohjaaja</string>
+    <string name="trailer">Traileri</string>
+    <string name="no_trailer_app">Mikään tämän laitteen sovellus ei voi avata traileria.</string>
+    <string name="lock">Lukitse näyttö</string>
+    <string name="unlock">Avaa lukitus</string>
+    <string name="brightness">Kirkkaus</string>
+    <string name="volume">Äänenvoimakkuus</string>
+    <string name="no_undo">Tätä ei voi kumota.</string>
+    <string name="recent_searches">Viimeisimmät haut</string>
+    <string name="explore">Tutustu</string>
+    <string name="all_kinds">Kaikki</string>
+    <string name="space">Välilyönti</string>
 </resources>

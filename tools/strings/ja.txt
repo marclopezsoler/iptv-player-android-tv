@@ -162,3 +162,16 @@ kids|キッズ
 music|音楽
 how|使い方
 how_scan|スマートフォンのカメラで読み取ってください。
+similar_titles|似たタイトル
+same_people|同じ出演者・監督
+trailer|予告編
+no_trailer_app|この端末には予告編を開けるアプリがありません。
+lock|画面をロック
+unlock|ロック解除
+brightness|明るさ
+volume|音量
+no_undo|この操作は取り消せません。
+recent_searches|最近の検索
+explore|見つける
+all_kinds|すべて
+space|空白

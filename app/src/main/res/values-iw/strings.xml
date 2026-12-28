@@ -163,4 +163,17 @@
     <string name="music">מוזיקה</string>
     <string name="how">איך זה עובד</string>
     <string name="how_scan">סרקו אותו במצלמת הטלפון.</string>
+    <string name="similar_titles">שמות דומים</string>
+    <string name="same_people">אותם שחקנים או במאי</string>
+    <string name="trailer">טריילר</string>
+    <string name="no_trailer_app">אין במכשיר הזה אפליקציה שיכולה לפתוח את הטריילר.</string>
+    <string name="lock">נעילת המסך</string>
+    <string name="unlock">ביטול הנעילה</string>
+    <string name="brightness">בהירות</string>
+    <string name="volume">עוצמת קול</string>
+    <string name="no_undo">אי אפשר לבטל את הפעולה הזו.</string>
+    <string name="recent_searches">חיפושים אחרונים</string>
+    <string name="explore">גילוי</string>
+    <string name="all_kinds">הכול</string>
+    <string name="space">רווח</string>
 </resources>

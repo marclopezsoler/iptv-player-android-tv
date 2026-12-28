@@ -162,3 +162,16 @@ kids|儿童
 music|音乐
 how|使用说明
 how_scan|用手机相机扫描。
+similar_titles|相似片名
+same_people|相同演员或导演
+trailer|预告片
+no_trailer_app|此设备上没有可打开预告片的应用。
+lock|锁定屏幕
+unlock|解锁
+brightness|亮度
+volume|音量
+no_undo|此操作无法撤销。
+recent_searches|最近搜索
+explore|探索
+all_kinds|全部
+space|空格

@@ -162,3 +162,16 @@ kids|Anak
 music|Musik
 how|Cara kerjanya
 how_scan|Pindai dengan kamera ponsel.
+similar_titles|Judul serupa
+same_people|Aktor atau sutradara yang sama
+trailer|Trailer
+no_trailer_app|Tidak ada aplikasi di perangkat ini yang dapat membuka trailer.
+lock|Kunci layar
+unlock|Buka kunci
+brightness|Kecerahan
+volume|Volume
+no_undo|Tindakan ini tidak dapat dibatalkan.
+recent_searches|Pencarian terbaru
+explore|Jelajahi
+all_kinds|Semua
+space|Spasi

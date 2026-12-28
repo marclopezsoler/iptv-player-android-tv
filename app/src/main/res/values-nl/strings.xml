@@ -163,4 +163,17 @@
     <string name="music">Muziek</string>
     <string name="how">Zo werkt het</string>
     <string name="how_scan">Scan de code met de camera van je telefoon.</string>
+    <string name="similar_titles">Vergelijkbare titels</string>
+    <string name="same_people">Zelfde acteurs of regisseur</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">Geen enkele app op dit apparaat kan de trailer openen.</string>
+    <string name="lock">Scherm vergrendelen</string>
+    <string name="unlock">Ontgrendelen</string>
+    <string name="brightness">Helderheid</string>
+    <string name="volume">Volume</string>
+    <string name="no_undo">Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="recent_searches">Recente zoekopdrachten</string>
+    <string name="explore">Ontdekken</string>
+    <string name="all_kinds">Alles</string>
+    <string name="space">Spatie</string>
 </resources>

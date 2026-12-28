@@ -162,3 +162,16 @@ kids|Otroci
 music|Glasba
 how|Kako deluje
 how_scan|Skenirajte jo s kamero telefona.
+similar_titles|Podobni naslovi
+same_people|Isti igralci ali režiser
+trailer|Napovednik
+no_trailer_app|Nobena aplikacija v tej napravi ne more odpreti napovednika.
+lock|Zakleni zaslon
+unlock|Odkleni
+brightness|Svetlost
+volume|Glasnost
+no_undo|Tega ni mogoče razveljaviti.
+recent_searches|Nedavna iskanja
+explore|Razišči
+all_kinds|Vse
+space|Presledek

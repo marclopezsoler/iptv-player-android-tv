@@ -163,4 +163,17 @@
     <string name="music">Mūzika</string>
     <string name="how">Kā tas darbojas</string>
     <string name="how_scan">Noskenē to ar tālruņa kameru.</string>
+    <string name="similar_titles">Līdzīgi nosaukumi</string>
+    <string name="same_people">Tie paši aktieri vai režisors</string>
+    <string name="trailer">Treileris</string>
+    <string name="no_trailer_app">Neviena šīs ierīces lietotne nevar atvērt treileri.</string>
+    <string name="lock">Bloķēt ekrānu</string>
+    <string name="unlock">Atbloķēt</string>
+    <string name="brightness">Spilgtums</string>
+    <string name="volume">Skaļums</string>
+    <string name="no_undo">To nevar atsaukt.</string>
+    <string name="recent_searches">Nesenie meklējumi</string>
+    <string name="explore">Izpētīt</string>
+    <string name="all_kinds">Viss</string>
+    <string name="space">Atstarpe</string>
 </resources>

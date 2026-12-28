@@ -54,11 +54,12 @@ import coil3.request.crossfade
 import kotlinx.coroutines.delay
 
 /** Room the menu at the bottom of the screen takes. */
-val MenuSpace = 62.dp
-val DockHeight get() = if (Look.style == Style.STREAM) 134.dp else 122.dp
+val MenuSpace = 68.dp
+val DockHeight = 100.dp
 
-/** Cards are larger in the app's own style, which has no panel around them. */
-private val Large get() = if (Look.style == Style.STREAM) 1.24f else 1f
+/** An open card. Small enough to leave most of the picture behind it in view. */
+private val OpenWidth = 154.dp
+private val OpenHeight = 87.dp
 
 /** Follows [value] once it has stopped changing, so sweeping along a row does not load everything on the way. */
 @Composable
@@ -157,7 +158,7 @@ fun BigTitle(text: String, max: Dp, modifier: Modifier = Modifier, largest: Int 
     val size = remember(text, width, largest) {
         // Width grows with size, so measuring once is enough.
         val at = measurer.measure(text, Type.display(largest), maxLines = 1, softWrap = false).size.width
-        listOf(74, 64, 54, 46, 40).firstOrNull { it <= largest && (it < 74 || Look.style != Style.STREAM) && at.toFloat() * it / largest <= width }
+        listOf(74, 64, 54, 46, 40).firstOrNull { it <= largest && it < 74 && at.toFloat() * it / largest <= width }
     }
     Text(text, modifier.widthIn(max = max), style = Type.display(size ?: 38), maxLines = if (size == null) 2 else 1, overflow = TextOverflow.Ellipsis, textAlign = if (center) TextAlign.Center else TextAlign.Start)
 }
@@ -176,12 +177,12 @@ fun Modifier.stay(up: FocusRequester? = null, down: FocusRequester? = null) = fo
 
 private val Still = object : BringIntoViewSpec { override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float) = 0f }
 
-/** A glass shelf of cards; the glass stays while what is on it changes. Null means still loading. */
+/** A line of cards. Null means still loading. */
 @Composable
 fun <T> Dock(
     memory: ScreenMemory, id: String, items: List<T>?, key: (T) -> String, modifier: Modifier = Modifier, height: Dp = DockHeight, start: Int = 0,
     enter: FocusRequester = remember { FocusRequester() }, above: FocusRequester? = null, card: @Composable (item: T, key: String, onFocus: () -> Unit) -> Unit,
-) = Box(modifier.height(height).shelf()) {
+) = Box(modifier.height(height).fillMaxWidth()) {
     if (items == null) Loader()
     else key(id) { Appear(Unit, dx = 14.dp, modifier = Modifier.fillMaxSize()) {
         val state: LazyListState = memory.list("dock/$id")
@@ -199,7 +200,7 @@ fun <T> Dock(
         }
         CompositionLocalProvider(LocalBringIntoViewSpec provides Still) {
             LazyRow(
-                Modifier.fillMaxSize().stay(up = above).focusRestorer(enter).focusGroup(), state, contentPadding = PaddingValues(horizontal = if (Look.style == Style.STREAM) Side else 15.dp),
+                Modifier.fillMaxSize().stay(up = above).focusRestorer(enter).focusGroup(), state, contentPadding = PaddingValues(horizontal = Side),
                 horizontalArrangement = Arrangement.spacedBy(11.dp), verticalAlignment = Alignment.CenterVertically,
             ) {
                 itemsIndexed(items, key = { _, it -> key(it) }) { n, it ->
@@ -223,7 +224,7 @@ fun DockCard(
         Box(
             // Read while measuring: the card grows without being built again for each step.
             Modifier.layout { inside, _ ->
-                val w = (lerp(if (tall) 58.dp else 104.dp, 168.dp, f.value) * Large).roundToPx(); val h = (lerp(if (tall) 87.dp else 82.dp, 95.dp, f.value) * Large).roundToPx()
+                val w = lerp(if (tall) 54.dp else 104.dp, OpenWidth, f.value).roundToPx(); val h = lerp(if (tall) 81.dp else 66.dp, OpenHeight, f.value).roundToPx()
                 inside.measure(Constraints.fixed(w, h)).let { layout(w, h) { it.place(0, 0) } }
             },
         ) {
@@ -243,7 +244,7 @@ private fun full(url: Any?): Any? {
     if (url == null || url == "") return null
     val context = LocalContext.current
     val density = LocalDensity.current
-    return remember(url) { with(density) { ImageRequest.Builder(context).data(url).size((168.dp * Large).roundToPx(), (95.dp * Large).roundToPx()).scale(Scale.FILL).crossfade(220).build() } }
+    return remember(url) { with(density) { ImageRequest.Builder(context).data(url).size(OpenWidth.roundToPx(), OpenHeight.roundToPx()).scale(Scale.FILL).crossfade(220).build() } }
 }
 
 /** Words above the dock that choose what it holds. */
@@ -255,7 +256,7 @@ fun Chips(memory: ScreenMemory, ids: List<String>, chosen: String, current: Focu
     Pivoted(.3f) {
         LazyRow(
             modifier.fillMaxWidth().stay().focusGroup(), state,
-            contentPadding = PaddingValues(horizontal = if (Look.style == Style.STREAM) Side - 13.dp else Side + 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
+            contentPadding = PaddingValues(horizontal = if (Hand.phone) Side else Side - 13.dp), horizontalArrangement = Arrangement.spacedBy(if (Hand.phone) 8.dp else 4.dp),
         ) {
             itemsIndexed(ids, key = { _, it -> it }) { _, id ->
                 Chip(memory, "chip/$id", name(id), id == chosen, if (id == chosen) Modifier.focusRequester(current) else Modifier, { if (Hand.touch) onChoose(id); onClick(id) }) { onChoose(id) }
@@ -269,7 +270,9 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
     var focused by remember { mutableStateOf(false) }
     if (focused) LaunchedEffect(Unit) { delay(160); onSelect() }
     Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = CircleShape, ring = false) { f ->
-        Words(text, Modifier.wash(if (f) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = if (Hand.touch) 12.dp else 6.dp), Type.label, if (f) Ink.onHi else if (selected) Ink.text else if (Hand.phone) Ink.soft else Color(0xC7FFFFFF))
+        // On a phone these are the same buttons as all others, the chosen one filled.
+        if (Hand.phone) Words(text, Modifier.glass().wash(if (selected) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 16.dp, vertical = 13.dp), Type.label, if (selected) Ink.onHi else Ink.text)
+        else Words(text, Modifier.wash(if (f) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = if (Hand.touch) 12.dp else 6.dp), Type.label, if (f) Ink.onHi else if (selected) Ink.text else Color(0xC7FFFFFF))
     }
 }
 

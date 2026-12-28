@@ -162,3 +162,16 @@ kids|Jeunesse
 music|Musique
 how|Comment ça marche
 how_scan|Scannez-le avec l'appareil photo de votre téléphone.
+similar_titles|Titres similaires
+same_people|Mêmes acteurs ou réalisateur
+trailer|Bande-annonce
+no_trailer_app|Aucune application de cet appareil ne peut ouvrir la bande-annonce.
+lock|Verrouiller l'écran
+unlock|Déverrouiller
+brightness|Luminosité
+volume|Volume
+no_undo|Cette action est irréversible.
+recent_searches|Recherches récentes
+explore|Explorer
+all_kinds|Tout
+space|Espace

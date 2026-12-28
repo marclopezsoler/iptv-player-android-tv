@@ -73,7 +73,7 @@ private fun name(g: Genre) = when (g) {
 
 @Composable
 private fun Card(m: ScreenMemory, key: String, x: OnAir, now: Long, first: Boolean, onClick: () -> Unit) =
-    Focusable(m, key, onClick, scale = 1.04f, initial = first) { focused ->
+    Focusable(m, key, onClick, scale = 1.04f, initial = first, lift = false) { focused ->
         Column(Modifier.size(232.dp, 118.dp).wash(if (focused) Ink.lit else Ink.raised).padding(13.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Logo(x.channel, Modifier.size(42.dp, 30.dp).clip(corner(6.dp)), 5.dp)

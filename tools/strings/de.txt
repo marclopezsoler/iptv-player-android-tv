@@ -162,3 +162,16 @@ kids|Kinder
 music|Musik
 how|So funktioniert es
 how_scan|Scanne ihn mit der Kamera deines Handys.
+similar_titles|Ähnliche Titel
+same_people|Gleiche Besetzung oder Regie
+trailer|Trailer
+no_trailer_app|Keine App auf diesem Gerät kann den Trailer öffnen.
+lock|Bildschirm sperren
+unlock|Entsperren
+brightness|Helligkeit
+volume|Lautstärke
+no_undo|Das kann nicht rückgängig gemacht werden.
+recent_searches|Letzte Suchen
+explore|Entdecken
+all_kinds|Alle
+space|Leerzeichen

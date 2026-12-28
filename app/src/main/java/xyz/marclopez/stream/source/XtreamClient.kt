@@ -174,6 +174,7 @@ class XtreamClient(private val base: String, private val user: String, private v
             poster = i.text("movie_image", "cover_big", "cover")?.takeIf { it.startsWith("http") },
             rating = i.text("rating")?.toDoubleOrNull()?.takeIf { it > 0 },
             year = (i.text("releasedate", "releaseDate", "release_date") ?: extra?.text("year"))?.take(4)?.toIntOrNull(),
+            trailer = trailerId(i.text("youtube_trailer", "trailer")),
         )
     }
 
@@ -226,5 +227,10 @@ class XtreamClient(private val base: String, private val user: String, private v
         val at = DateTimeFormatter.ofPattern("yyyy-MM-dd:HH-mm").withZone(zone).format(Instant.ofEpochMilli(start))
         val minutes = ((stop - start) / 60_000).coerceAtLeast(1) + 5
         return "$base/timeshift/$u/$p/$minutes/$at/$id.ts"
+    }
+
+    companion object {
+        /** Providers send the bare name or a whole address. Anything else is dropped, since it ends up in another app. */
+        internal fun trailerId(raw: String?) = raw?.trim()?.let { Regex("(?:^|v=|/)([A-Za-z0-9_-]{11})(?:$|[?&#])").find(it)?.groupValues?.get(1) }
     }
 }

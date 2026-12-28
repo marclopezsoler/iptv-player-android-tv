@@ -13,8 +13,6 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -192,7 +190,7 @@ fun MultiScreen(start: List<Item>) {
                         Modifier.align(Alignment.TopStart).padding(12.dp).clip(corner(8.dp)).background(Color(0xB3000000)).animateContentSize().padding(horizontal = 10.dp, vertical = 6.dp),
                         Arrangement.spacedBy(7.dp), Alignment.CenterVertically,
                     ) {
-                        if (sounds) Sign(Icons.Rounded.VolumeUp, null, 24.dp, Ink.text)
+                        if (sounds) Sign(Ph.Sound, null, 15.dp, Ink.text)
                         if (named) Text(t.item.title, Modifier.widthIn(max = 220.dp), style = Type.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
@@ -205,11 +203,11 @@ fun MultiScreen(start: List<Item>) {
                 val m = remember { ScreenMemory() }
                 val t = tiles.getOrNull(at)
                 Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp).onPreviewKeyEvent { if (it.key == Key.DirectionUp) { if (it.type == KeyEventType.KeyDown) over = Over.NONE; true } else false }, Arrangement.spacedBy(12.dp)) {
-                    if (n < MULTI_MOST) Pill(m, "add", stringResource(R.string.add_channel), { over = Over.PICK }, icon = Icons.Rounded.Add, initial = true)
+                    if (n < MULTI_MOST) Pill(m, "add", stringResource(R.string.add_channel), { over = Over.PICK }, icon = Ph.Add, initial = true)
                     if (t != null) {
-                        if (t.engine.problem != null) Pill(m, "retry", stringResource(R.string.retry), { t.engine.retry(); over = Over.NONE }, icon = Icons.Rounded.Replay)
-                        Pill(m, "change", stringResource(R.string.change_channel), { replacing = t; over = Over.PICK }, icon = Icons.Rounded.SwapHoriz, initial = n >= MULTI_MOST)
-                        Pill(m, "remove", stringResource(R.string.remove_channel), { remove(t); over = if (tiles.isEmpty()) Over.PICK else Over.NONE }, icon = Icons.Rounded.Close)
+                        if (t.engine.problem != null) Pill(m, "retry", stringResource(R.string.retry), { t.engine.retry(); over = Over.NONE }, icon = Ph.Again)
+                        Pill(m, "change", stringResource(R.string.change_channel), { replacing = t; over = Over.PICK }, icon = Ph.Swap, initial = n >= MULTI_MOST)
+                        Pill(m, "remove", stringResource(R.string.remove_channel), { remove(t); over = if (tiles.isEmpty()) Over.PICK else Over.NONE }, icon = Ph.Close)
                     }
                 }
             }

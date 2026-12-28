@@ -162,3 +162,16 @@ kids|어린이
 music|음악
 how|이용 방법
 how_scan|휴대전화 카메라로 스캔하세요.
+similar_titles|비슷한 제목
+same_people|같은 배우 또는 감독
+trailer|예고편
+no_trailer_app|이 기기에는 예고편을 열 수 있는 앱이 없습니다.
+lock|화면 잠금
+unlock|잠금 해제
+brightness|밝기
+volume|음량
+no_undo|이 작업은 되돌릴 수 없습니다.
+recent_searches|최근 검색
+explore|둘러보기
+all_kinds|전체
+space|띄어쓰기

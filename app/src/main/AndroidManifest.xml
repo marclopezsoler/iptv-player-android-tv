@@ -9,7 +9,7 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/transfer"
         android:banner="@drawable/banner"
-        android:icon="@drawable/icon"
+        android:icon="@mipmap/launcher"
         android:label="@string/app_name"
         android:largeHeap="true"
         android:networkSecurityConfig="@xml/network"

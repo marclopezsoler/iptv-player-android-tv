@@ -144,7 +144,7 @@ class Prefs(context: Context) {
     var style: Style get() = Look.style; set(v) { Look.style = v; store.edit().putString("style", v.name).apply() }
     init {
         Look.view = View.entries.find { it.name == store.getString("view", null) } ?: View.DOCK
-        Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.STREAM
+        Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.GLASS
     }
     private var _reminders by mutableStateOf(try { Json.decodeFromString<List<Reminder>>(store.getString("reminders", "[]")!!) } catch (_: IllegalArgumentException) { emptyList() })
     var reminders: List<Reminder> get() = _reminders; set(v) { _reminders = v; store.edit().putString("reminders", Json.encodeToString(v)).apply() }
@@ -154,6 +154,13 @@ class Prefs(context: Context) {
         reminders = reminders.filter { it != r && it.start > System.currentTimeMillis() } + listOfNotNull(r.takeIf { on })
         return on
     }
+    /** The last things looked for and opened, per profile. Kept on this device; cleared with the viewing history. */
+    fun searches(profile: Long): List<String> = store.getString("searches/$profile", null)?.split('\n').orEmpty()
+    fun searched(profile: Long, text: String) {
+        val t = text.trim().replace('\n', ' ')
+        if (t.length > 1) store.edit().putString("searches/$profile", (listOf(t) + searches(profile).filterNot { it.equals(t, true) }).take(8).joinToString("\n")).apply()
+    }
+    fun forgetSearches(profile: Long) = store.edit().remove("searches/$profile").apply()
     private var _closed by mutableStateOf(store.getBoolean("closed", false))
     /** The viewer closed the session: nothing connects until they choose a profile again, also after a restart. */
     var closed: Boolean get() = _closed; set(v) { _closed = v; store.edit().putBoolean("closed", v).apply() }

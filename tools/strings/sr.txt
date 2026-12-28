@@ -162,3 +162,16 @@ kids|Деца
 music|Музика
 how|Како ради
 how_scan|Скенирајте га камером телефона.
+similar_titles|Слични наслови
+same_people|Исти глумци или редитељ
+trailer|Трејлер
+no_trailer_app|Ниједна апликација на овом уређају не може да отвори трејлер.
+lock|Закључај екран
+unlock|Откључај
+brightness|Осветљеност
+volume|Јачина звука
+no_undo|Ово се не може опозвати.
+recent_searches|Недавне претраге
+explore|Истражи
+all_kinds|Све
+space|Размак

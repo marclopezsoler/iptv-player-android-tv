@@ -163,4 +163,17 @@
     <string name="music">Zene</string>
     <string name="how">Hogyan működik</string>
     <string name="how_scan">Olvasd be a telefonod kamerájával.</string>
+    <string name="similar_titles">Hasonló címek</string>
+    <string name="same_people">Azonos színészek vagy rendező</string>
+    <string name="trailer">Előzetes</string>
+    <string name="no_trailer_app">Ezen az eszközön egyetlen alkalmazás sem tudja megnyitni az előzetest.</string>
+    <string name="lock">Képernyő zárolása</string>
+    <string name="unlock">Feloldás</string>
+    <string name="brightness">Fényerő</string>
+    <string name="volume">Hangerő</string>
+    <string name="no_undo">Ez nem vonható vissza.</string>
+    <string name="recent_searches">Legutóbbi keresések</string>
+    <string name="explore">Felfedezés</string>
+    <string name="all_kinds">Összes</string>
+    <string name="space">Szóköz</string>
 </resources>

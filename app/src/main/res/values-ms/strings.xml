@@ -163,4 +163,17 @@
     <string name="music">Muzik</string>
     <string name="how">Cara ia berfungsi</string>
     <string name="how_scan">Imbas dengan kamera telefon anda.</string>
+    <string name="similar_titles">Tajuk serupa</string>
+    <string name="same_people">Pelakon atau pengarah yang sama</string>
+    <string name="trailer">Treler</string>
+    <string name="no_trailer_app">Tiada aplikasi pada peranti ini yang boleh membuka treler.</string>
+    <string name="lock">Kunci skrin</string>
+    <string name="unlock">Buka kunci</string>
+    <string name="brightness">Kecerahan</string>
+    <string name="volume">Kelantangan</string>
+    <string name="no_undo">Tindakan ini tidak boleh dibatalkan.</string>
+    <string name="recent_searches">Carian terkini</string>
+    <string name="explore">Terokai</string>
+    <string name="all_kinds">Semua</string>
+    <string name="space">Ruang</string>
 </resources>

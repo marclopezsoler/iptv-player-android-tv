@@ -163,4 +163,17 @@
     <string name="music">Muzika</string>
     <string name="how">Kaip tai veikia</string>
     <string name="how_scan">Nuskaitykite telefono kamera.</string>
+    <string name="similar_titles">Panašūs pavadinimai</string>
+    <string name="same_people">Tie patys aktoriai arba režisierius</string>
+    <string name="trailer">Anonsas</string>
+    <string name="no_trailer_app">Jokia šio įrenginio programa negali atidaryti anonso.</string>
+    <string name="lock">Užrakinti ekraną</string>
+    <string name="unlock">Atrakinti</string>
+    <string name="brightness">Ryškumas</string>
+    <string name="volume">Garsumas</string>
+    <string name="no_undo">To negalima anuliuoti.</string>
+    <string name="recent_searches">Naujausios paieškos</string>
+    <string name="explore">Naršyti</string>
+    <string name="all_kinds">Viskas</string>
+    <string name="space">Tarpas</string>
 </resources>

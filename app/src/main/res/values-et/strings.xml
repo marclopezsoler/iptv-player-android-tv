@@ -163,4 +163,17 @@
     <string name="music">Muusika</string>
     <string name="how">Kuidas see töötab</string>
     <string name="how_scan">Skanni see telefoni kaameraga.</string>
+    <string name="similar_titles">Sarnased pealkirjad</string>
+    <string name="same_people">Samad näitlejad või režissöör</string>
+    <string name="trailer">Treiler</string>
+    <string name="no_trailer_app">Ükski selle seadme rakendus ei saa treilerit avada.</string>
+    <string name="lock">Lukusta ekraan</string>
+    <string name="unlock">Ava lukustus</string>
+    <string name="brightness">Heledus</string>
+    <string name="volume">Helitugevus</string>
+    <string name="no_undo">Seda ei saa tagasi võtta.</string>
+    <string name="recent_searches">Hiljutised otsingud</string>
+    <string name="explore">Avasta</string>
+    <string name="all_kinds">Kõik</string>
+    <string name="space">Tühik</string>
 </resources>

@@ -1,5 +1,16 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.*
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
+import kotlinx.coroutines.delay
 import xyz.marclopez.stream.ownName
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
@@ -24,8 +35,11 @@ import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
 
+private class Section(val id: String, val title: Int, val body: @Composable ColumnScope.() -> Unit)
+
+/** A menu of sections on the left, which follows along; the sections themselves on the right. A phone has the menu above. */
 @Composable
-fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = false) {
+fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit)? = null) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val p = LocalProfile.current
@@ -39,97 +53,139 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
     val languages = remember { languageOptions() }
     val chooseLanguage = rememberLanguageChoice()
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
-    val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
 
-    Beside({ Text(stringResource(R.string.settings), if (Hand.phone) Modifier.padding(top = 14.dp, bottom = 6.dp) else Modifier.width(250.dp).padding(top = 52.dp + if (tab) TopSpace else 0.dp), style = Type.title) }) { rest ->
+    val sections = listOfNotNull(
+        Section("look", R.string.appearance) {
+            if (!Hand.phone) {
+                val title = stringResource(R.string.view_title); val options = View.entries.map { Option(it.name, stringResource(it.label)) }
+                Setting(m, "view", title, null, stringResource(prefs.view.label)) { nav.push(Route.Choose(title, options, prefs.view.name, { Mini(View.valueOf(it), prefs.style) }) { prefs.view = View.valueOf(it) }) }
+            }
+            val title = stringResource(R.string.style_title); val options = Style.entries.map { Option(it.name, stringResource(it.label)) }
+            Setting(m, "style", title, null, stringResource(prefs.style.label)) { nav.push(Route.Choose(title, options, prefs.style.name, { Mini(prefs.view, Style.valueOf(it)) }) { prefs.style = Style.valueOf(it) }) }
+            Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) if (Hand.touch) ownName(java.util.Locale.getDefault().toLanguageTag()) else stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage)
+        },
+        Section("profiles", R.string.profiles) {
+            for (x in profiles.sortedBy { it.id }) {
+                // The full sentences speak of a TV.
+                val safe = if (Hand.touch) listOf("https", "http").firstOrNull { x.base.startsWith("$it://") }?.uppercase() else if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
+                Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, meta(stringResource(x.login.label), safe), if (x.id == p.id) stringResource(R.string.in_use) else "", icon = x.login.icon) { open = if (open == x.id) null else x.id; m.values["open"] = open }
+                if (open == x.id) {
+                    // Entered at its first button, never at the nearest one, which is Delete.
+                    val first = remember { androidx.compose.ui.focus.FocusRequester() }
+                    Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
+                        Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
+                        val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)
+                        Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.name, danger = true) { app.prefs.forgetSearches(x.id); app.scope.launch { app.repo.delete(x) } }) }, danger = true)
+                    }
+                }
+            }
+            Setting(m, "add", stringResource(R.string.add_profile), null, "", icon = Ph.Add) { nav.push(Route.Login()) }
+            Setting(m, "close", stringResource(R.string.close_session), stringResource(R.string.close_session_desc).takeIf { !Hand.touch }, "", icon = Ph.Leave) { app.closeSession(); nav.reset(Route.Profiles) }
+        },
+        if (p.login != Login.XTREAM) null else Section("account", R.string.account) {
+            Setting(m, "expiry", p.expiresAt?.let { stringResource(R.string.expires, date.format(Date(it))) } ?: stringResource(R.string.no_expiry), p.maxConnections?.let { stringResource(R.string.connections, it) }, "") {}
+        },
+        Section("catalogue", R.string.catalogue) {
+            Setting(m, "refresh", stringResource(if (refresh.busy.isEmpty()) R.string.refresh_now else R.string.refreshing), null, "") { if (refresh.busy.isEmpty()) app.refresh(p.id, force = true) }
+            for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)).filter { it.first == Kind.LIVE || p.login != Login.FREE }) {
+                val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
+                Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
+            }
+        },
+        Section("playback", R.string.playback) {
+            val audio = stringResource(R.string.audio_language); val original = stringResource(R.string.original)
+            Setting(m, "audio", audio, null, if (prefs.audio.isEmpty()) original else languageName(prefs.audio)) { nav.push(Route.Choose(audio, listOf(Option("", original)) + languages, prefs.audio) { prefs.audio = it }) }
+            val subs = stringResource(R.string.subtitle_language); val none = stringResource(R.string.off)
+            Setting(m, "subs", subs, null, if (prefs.subs.isEmpty()) none else languageName(prefs.subs)) { nav.push(Route.Choose(subs, listOf(Option("", none)) + languages, prefs.subs) { prefs.subs = it }) }
+            Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 }
+            if (!Hand.touch) Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), on = prefs.matchRate) { prefs.matchRate = !prefs.matchRate }
+            if (!Hand.phone) Setting(m, "preview", stringResource(R.string.live_preview), null, on = prefs.livePreview) { prefs.livePreview = !prefs.livePreview }
+            Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), on = prefs.alwaysDecode) { prefs.alwaysDecode = !prefs.alwaysDecode }
+        },
+        Section("privacy", R.string.privacy) {
+            if (!Hand.touch) Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), on = prefs.homeShelf) { prefs.homeShelf = !prefs.homeShelf }
+            Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), on = prefs.outsideArt) { prefs.outsideArt = !prefs.outsideArt }
+            val clear = stringResource(R.string.clear_history); val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
+            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.id); app.scope.launch { dao.dropProgress(p.id) } }) }
+        },
+        Section("about", R.string.about) {
+            Setting(m, "how", stringResource(R.string.how), SITE, "", onClick = rememberHow())
+            Setting(m, "about", stringResource(R.string.about_text, version ?: "") + FILM_CREDIT, null, "") {}
+        },
+    )
+    val ids = sections.map { it.id }
+    val name: @Composable (String) -> String = { id -> sections.find { it.id == id }?.let { stringResource(it.title) }.orEmpty() }
+    var here by remember { mutableStateOf(m.values["here"] as String? ?: ids.first()) }
+    fun look(id: String) { here = id; m.values["here"] = id }
+    val state = m.list("settings")
+    val scope = rememberCoroutineScope()
+    val names = remember { HashMap<String, FocusRequester>() }
+    val doors = remember { HashMap<String, FocusRequester>() }
+    var wanted by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(wanted) { wanted?.let { delay(90); state.animateScrollToItem(maxOf(0, ids.indexOf(it))) } }
+    val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) { if (toTabs != null) toTabs() else cancelFocusChange() } }
+
+    val list: @Composable (Modifier) -> Unit = { modifier ->
         Pivoted(.4f) {
-            LazyColumn(rest, m.list("settings"), contentPadding = if (Hand.phone) PaddingValues(start = 10.dp, end = 10.dp, bottom = 20.dp) else PaddingValues(start = 10.dp, end = 10.dp, top = 40.dp + if (tab) TopSpace else 0.dp, bottom = if (tab) 90.dp else 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                item(key = "language") { Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) if (Hand.touch) ownName(java.util.Locale.getDefault().toLanguageTag()) else stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage) }
-                header("h0", R.string.appearance)
-                if (!Hand.phone) item(key = "view") {
-                    val title = stringResource(R.string.view_title); val options = View.entries.map { Option(it.name, stringResource(it.label)) }
-                    Setting(m, "view", title, null, stringResource(prefs.view.label)) { nav.push(Route.Choose(title, options, prefs.view.name) { prefs.view = View.valueOf(it) }) }
-                }
-                item(key = "style") {
-                    val title = stringResource(R.string.style_title); val options = Style.entries.map { Option(it.name, stringResource(it.label)) }
-                    Setting(m, "style", title, null, stringResource(prefs.style.label)) { nav.push(Route.Choose(title, options, prefs.style.name) { prefs.style = Style.valueOf(it) }) }
-                }
-                header("h1", R.string.profiles)
-                for (x in profiles.sortedBy { it.id }) item(key = "p${x.id}") {
-                    Column {
-                        // The full sentences speak of a TV.
-                        val note = if (Hand.touch) listOf("https", "http").firstOrNull { x.base.startsWith("$it://") }?.uppercase() else if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
-                        Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id && !tab) { open = if (open == x.id) null else x.id; m.values["open"] = open }
-                        if (open == x.id) {
-                            // Entered at its first button, never at the nearest one, which is Delete.
-                            val first = remember { androidx.compose.ui.focus.FocusRequester() }
-                            Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
-                            Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
-                            val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)
-                            Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes) { app.scope.launch { app.repo.delete(x) } }) })
-                        }
-                        }
+            LazyColumn(modifier, state, contentPadding = if (Hand.phone) PaddingValues(start = Side, end = Side, top = 6.dp, bottom = 320.dp) else PaddingValues(start = 18.dp, end = Side, top = 22.dp + TopSpace, bottom = 300.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                items(sections, key = { it.id }) { x ->
+                    Column(Modifier.onFocusChanged { if (it.hasFocus && here != x.id) { wanted = null; look(x.id) } }) {
+                        Text(stringResource(x.title), Modifier.padding(start = 8.dp, bottom = 9.dp), style = Type.row)
+                        Column(Modifier.fillMaxWidth().glass(20.dp).padding(6.dp).focusRequester(doors.getOrPut(x.id) { FocusRequester() }).focusGroup(), content = x.body)
                     }
                 }
-                item(key = "add") { Setting(m, "add", stringResource(R.string.add_profile), null, "") { nav.push(Route.Login()) } }
-                item(key = "close") { Setting(m, "close", stringResource(R.string.close_session), stringResource(R.string.close_session_desc).takeIf { !Hand.touch }, "") { app.closeSession(); nav.reset(Route.Profiles) } }
-                if (p.login == Login.XTREAM) {
-                    header("h2", R.string.account)
-                    item(key = "expiry") { Setting(m, "expiry", p.expiresAt?.let { stringResource(R.string.expires, date.format(Date(it))) } ?: stringResource(R.string.no_expiry), p.maxConnections?.let { stringResource(R.string.connections, it) }, "") {} }
-                }
-                header("h3", R.string.catalogue)
-                item(key = "refresh") { Setting(m, "refresh", stringResource(if (refresh.busy.isEmpty()) R.string.refresh_now else R.string.refreshing), null, "") { if (refresh.busy.isEmpty()) app.refresh(p.id, force = true) } }
-                for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)).filter { it.first == Kind.LIVE || p.login != Login.FREE })
-                    item(key = "at$k") {
-                        val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
-                        Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
-                    }
-                header("h4", R.string.playback)
-                item(key = "audio") {
-                    val title = stringResource(R.string.audio_language); val none = stringResource(R.string.original)
-                    Setting(m, "audio", title, null, if (prefs.audio.isEmpty()) none else languageName(prefs.audio)) {
-                        nav.push(Route.Choose(title, listOf(Option("", none)) + languages, prefs.audio) { prefs.audio = it })
-                    }
-                }
-                item(key = "subs") {
-                    val title = stringResource(R.string.subtitle_language); val none = stringResource(R.string.off)
-                    Setting(m, "subs", title, null, if (prefs.subs.isEmpty()) none else languageName(prefs.subs)) {
-                        nav.push(Route.Choose(title, listOf(Option("", none)) + languages, prefs.subs) { prefs.subs = it })
-                    }
-                }
-                item(key = "size") { Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
-                if (!Hand.touch) item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
-                if (!Hand.phone) item(key = "preview") { Setting(m, "preview", stringResource(R.string.live_preview), null, stringResource(onOff(prefs.livePreview))) { prefs.livePreview = !prefs.livePreview } }
-                item(key = "decode") { Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), stringResource(onOff(prefs.alwaysDecode))) { prefs.alwaysDecode = !prefs.alwaysDecode } }
-                header("h6", R.string.privacy)
-                if (!Hand.touch) item(key = "shelf") { Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), stringResource(onOff(prefs.homeShelf))) { prefs.homeShelf = !prefs.homeShelf } }
-                item(key = "art") { Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), stringResource(onOff(prefs.outsideArt))) { prefs.outsideArt = !prefs.outsideArt } }
-                item(key = "clear") {
-                    val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
-                    Setting(m, "clear", stringResource(R.string.clear_history), null, "") { nav.push(Route.Ask(ask, yes) { app.scope.launch { dao.dropProgress(p.id) } }) }
-                }
-                header("h5", R.string.about)
-                item(key = "how") { Setting(m, "how", stringResource(R.string.how), SITE, "", onClick = rememberHow()) }
-                item(key = "about") { Setting(m, "about", stringResource(R.string.about_text, version ?: "") + FILM_CREDIT, null, "") {} }
             }
         }
+    }
+    if (Hand.phone) {
+        LaunchedEffect(ids) { snapshotFlow { if (state.isScrollInProgress) state.firstVisibleItemIndex else -1 }.collect { at -> ids.getOrNull(at)?.let(::look) } }
+        val chip = remember { FocusRequester() }
+        Column(Modifier.fillMaxSize()) {
+            Text(stringResource(R.string.settings), Modifier.padding(start = Side, top = 14.dp, bottom = 10.dp), style = Type.title)
+            Chips(m, ids, here, chip, name, { look(it); wanted = it }, Modifier.padding(bottom = 10.dp))
+            list(Modifier.fillMaxSize())
+        }
+        return
+    }
+    if (toTabs == null) LaunchedEffect(Unit) { if (m.pending == null && m.last == null) names[here]?.eventually { true } }
+    Text(stringResource(R.string.settings), Modifier.padding(start = 34.dp, top = 20.dp + TopSpace), style = Type.title)
+    Row(Modifier.fillMaxSize().focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
+        SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, if (toTabs == null) 22.dp else MenuSpace + 10.dp, top = 66.dp, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = { id -> scope.launch { doors.getOrPut(id) { FocusRequester() }.eventually { here == id } } })
+        list(Modifier.weight(1f).fillMaxHeight().focusProperties { onExit = away }.focusGroup())
     }
 }
 
-private fun LazyListScope.header(key: String, title: Int) = item(key = key) { Text(stringResource(title), Modifier.padding(start = 6.dp, top = 16.dp, bottom = 4.dp), style = Type.label, color = Ink.soft) }
+/** What kind of source a profile is. */
+val Login.label get() = when (this) { Login.FREE -> R.string.free; Login.XTREAM -> R.string.xtream; Login.LINK -> R.string.m3u_link; Login.FILE -> R.string.m3u_file }
+val Login.icon get() = when (this) { Login.FREE -> Ph.World; Login.XTREAM -> Ph.Server; Login.LINK -> Ph.Link; Login.FILE -> Ph.File }
 
 @Composable
-private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String, initial: Boolean = false, onClick: () -> Unit) =
-    Focusable(m, key, onClick, scale = 1.02f, initial = initial) { focused ->
-        Row(Modifier.fillMaxWidth().background(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String = "", icon: ImageVector? = null, on: Boolean? = null, onClick: () -> Unit) =
+    Focusable(m, key, onClick, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
+        val soft = if (focused) Color(0xB30B0B0D) else Color(0xB3FFFFFF)
+        Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) Box(Modifier.padding(end = 14.dp)) { Sign(icon, null, 22.dp, if (focused) Ink.onHi else Ink.text) }
             Column(Modifier.weight(1f)) {
-                Text(title, style = Type.label)
-                if (note != null) Text(note, style = Type.small, color = Ink.soft)
+                Text(title, style = Type.label, color = if (focused) Ink.onHi else Ink.text)
+                if (!note.isNullOrEmpty()) Text(note, Modifier.padding(top = 2.dp), style = Type.small, color = soft)
             }
-            Text(value, Modifier.padding(start = 14.dp).widthIn(max = if (Hand.phone) 150.dp else 400.dp), style = Type.label, color = Ink.soft)
+            if (on != null) Toggle(on, focused, stringResource(if (on) R.string.on else R.string.off))
+            else if (value.isNotEmpty()) Text(value, Modifier.padding(start = 14.dp).widthIn(max = if (Hand.phone) 150.dp else 300.dp), style = Type.label, color = soft)
         }
     }
+
+@Composable
+private fun Toggle(on: Boolean, focused: Boolean, label: String) {
+    val at = animateFloatAsState(if (on) 1f else 0f, Follow, label = "toggle")
+    val back = glideState(if (on) Color(0xFF34C759) else if (focused) Color(0x40000000) else Color(0x40FFFFFF))
+    val end = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+    Box(Modifier.padding(start = 14.dp).size(42.dp, 25.dp).semantics { contentDescription = label }.drawBehind {
+        drawRoundRect(back.value, cornerRadius = CornerRadius(size.height / 2))
+        val r = size.height / 2 - 2.5.dp.toPx()
+        drawCircle(Color.White, r, center.copy(x = center.x + end * (at.value - .5f) * (size.width - size.height)))
+    })
+}
 
 /** The licence of the scenes on the character's glasses asks for this. Names only, so it is the same in every language. */
 private const val FILM_CREDIT = "\nBig Buck Bunny, Sintel, Spring © Blender Foundation, CC BY"

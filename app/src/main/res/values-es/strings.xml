@@ -163,4 +163,17 @@
     <string name="music">Música</string>
     <string name="how">Cómo funciona</string>
     <string name="how_scan">Escanéalo con la cámara del móvil.</string>
+    <string name="similar_titles">Títulos parecidos</string>
+    <string name="same_people">Mismos actores o director</string>
+    <string name="trailer">Tráiler</string>
+    <string name="no_trailer_app">Ninguna aplicación de este dispositivo puede abrir el tráiler.</string>
+    <string name="lock">Bloquear la pantalla</string>
+    <string name="unlock">Desbloquear</string>
+    <string name="brightness">Brillo</string>
+    <string name="volume">Volumen</string>
+    <string name="no_undo">Esto no se puede deshacer.</string>
+    <string name="recent_searches">Búsquedas recientes</string>
+    <string name="explore">Explorar</string>
+    <string name="all_kinds">Todo</string>
+    <string name="space">Espacio</string>
 </resources>

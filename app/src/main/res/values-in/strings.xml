@@ -163,4 +163,17 @@
     <string name="music">Musik</string>
     <string name="how">Cara kerjanya</string>
     <string name="how_scan">Pindai dengan kamera ponsel.</string>
+    <string name="similar_titles">Judul serupa</string>
+    <string name="same_people">Aktor atau sutradara yang sama</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">Tidak ada aplikasi di perangkat ini yang dapat membuka trailer.</string>
+    <string name="lock">Kunci layar</string>
+    <string name="unlock">Buka kunci</string>
+    <string name="brightness">Kecerahan</string>
+    <string name="volume">Volume</string>
+    <string name="no_undo">Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="recent_searches">Pencarian terbaru</string>
+    <string name="explore">Jelajahi</string>
+    <string name="all_kinds">Semua</string>
+    <string name="space">Spasi</string>
 </resources>

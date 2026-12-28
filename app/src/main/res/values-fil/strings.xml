@@ -163,4 +163,17 @@
     <string name="music">Musika</string>
     <string name="how">Paano ito gumagana</string>
     <string name="how_scan">I-scan gamit ang camera ng telepono mo.</string>
+    <string name="similar_titles">Mga katulad na pamagat</string>
+    <string name="same_people">Parehong artista o direktor</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">Walang app sa device na ito na makakapagbukas ng trailer.</string>
+    <string name="lock">I-lock ang screen</string>
+    <string name="unlock">I-unlock</string>
+    <string name="brightness">Liwanag</string>
+    <string name="volume">Volume</string>
+    <string name="no_undo">Hindi na ito mababawi.</string>
+    <string name="recent_searches">Mga kamakailang paghahanap</string>
+    <string name="explore">Mag-explore</string>
+    <string name="all_kinds">Lahat</string>
+    <string name="space">Espasyo</string>
 </resources>

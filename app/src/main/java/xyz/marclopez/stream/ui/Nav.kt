@@ -29,8 +29,9 @@ sealed interface Route {
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route
     data class Past(val channel: Item, val programme: Programme) : Route
-    data class Choose(val title: String, val options: List<Option>, val selected: String, val onPick: (String) -> Unit) : Route
-    data class Ask(val text: String, val yes: String, val action: () -> Unit) : Route
+    data class Choose(val title: String, val options: List<Option>, val selected: String, val picture: (@Composable (String) -> Unit)? = null, val onPick: (String) -> Unit) : Route
+    /** A question. [key] is the part of it that matters most; [danger] marks what cannot be taken back. */
+    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val action: () -> Unit) : Route
 }
 
 val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi

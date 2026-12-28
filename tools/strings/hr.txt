@@ -162,3 +162,16 @@ kids|Djeca
 music|Glazba
 how|Kako radi
 how_scan|Skenirajte ga kamerom telefona.
+similar_titles|Slični naslovi
+same_people|Isti glumci ili redatelj
+trailer|Najava
+no_trailer_app|Nijedna aplikacija na ovom uređaju ne može otvoriti najavu.
+lock|Zaključaj zaslon
+unlock|Otključaj
+brightness|Svjetlina
+volume|Glasnoća
+no_undo|Ovo se ne može poništiti.
+recent_searches|Nedavna pretraživanja
+explore|Istraži
+all_kinds|Sve
+space|Razmak

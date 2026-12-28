@@ -1,13 +1,10 @@
 package xyz.marclopez.stream.ui
 
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.clickable
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -106,13 +103,13 @@ fun BoxScope.AlertCards(a: Alerts) {
     a.due?.let { r ->
         Appear(r, dy = (-16).dp, modifier = Modifier.align(Alignment.TopCenter).padding(top = 28.dp)) {
             Row(Modifier.then(if (Hand.touch) Modifier.safeDrawingPadding().padding(horizontal = 16.dp).clickable { a.open(r) } else Modifier).widthIn(max = 620.dp).glass(tone = .6f).padding(horizontal = 22.dp, vertical = 14.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-                Sign(Icons.Rounded.Notifications, null, 24.dp, Ink.text)
+                Sign(Ph.BellOn, null, 24.dp, Ink.text)
                 Column(Modifier.weight(1f, fill = false)) {
                     Text(r.title, style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(meta(clock(r.start), r.name), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (!Hand.touch) Text(stringResource(R.string.reminder_keys), Modifier.padding(top = 4.dp), style = Type.small, color = Ink.soft)
                 }
-                if (Hand.touch) Mover(Icons.Rounded.Close) { a.due = null }
+                if (Hand.touch) Mover(Ph.Close) { a.due = null }
             }
         }
     }

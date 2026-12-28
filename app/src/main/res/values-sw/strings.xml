@@ -163,4 +163,17 @@
     <string name="music">Muziki</string>
     <string name="how">Jinsi inavyofanya kazi</string>
     <string name="how_scan">Ichanganue kwa kamera ya simu yako.</string>
+    <string name="similar_titles">Majina yanayofanana</string>
+    <string name="same_people">Waigizaji au mwongozaji sawa</string>
+    <string name="trailer">Trela</string>
+    <string name="no_trailer_app">Hakuna programu kwenye kifaa hiki inayoweza kufungua trela.</string>
+    <string name="lock">Funga skrini</string>
+    <string name="unlock">Fungua</string>
+    <string name="brightness">Mwangaza</string>
+    <string name="volume">Sauti</string>
+    <string name="no_undo">Hatua hii haiwezi kutenduliwa.</string>
+    <string name="recent_searches">Utafutaji wa karibuni</string>
+    <string name="explore">Gundua</string>
+    <string name="all_kinds">Zote</string>
+    <string name="space">Nafasi</string>
 </resources>

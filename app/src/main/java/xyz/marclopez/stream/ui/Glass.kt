@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.SingletonImageLoader
@@ -176,7 +177,7 @@ private fun pass(from: IntArray, to: IntArray, w: Int, h: Int) {
 /** The same glass as on the TV's home screen: it bends what is behind it towards the edges and catches light on the rim. */
 private const val CODE = """
 uniform shader before; uniform shader now; uniform float fade;
-uniform float2 size; uniform float2 at; uniform float radius; uniform float dp; uniform float tone; uniform float zoom;
+uniform float2 size; uniform float2 at; uniform float radius; uniform float dp; uniform float tone; uniform float2 zoom;
 half4 main(float2 xy) {
   float2 h = size * 0.5; float2 p = xy - h; float2 q = abs(p) - h + radius;
   float2 m = max(q, float2(0.0)); float l = length(m);
@@ -199,14 +200,42 @@ half4 main(float2 xy) {
 @RequiresApi(33)
 private class Pane { val shader = RuntimeShader(CODE); val paint = Paint(Paint.ANTI_ALIAS_FLAG); var at by mutableStateOf(Offset.Zero) }
 
-/** The menu's shelf of cards has no panel of its own in the app's own style. */
-fun Modifier.shelf(): Modifier = if (Look.style == Style.STREAM) fillMaxWidth() else padding(horizontal = Side).fillMaxWidth().glass()
+/** Gives glass something to stand on where no picture has been shown yet. */
+@Composable
+fun GlassGround() {
+    val behind = LocalBehind.current
+    LaunchedEffect(behind) { if (behind.now == null) behind.show(plain(), 1) }
+}
+
+/** The last artwork, soft and dim, under the screens that have none of their own, so that their glass has something to bend. */
+@Composable
+fun Backdrop() {
+    val behind = LocalBehind.current
+    LaunchedEffect(behind) { if (behind.now == null) behind.show(plain(), 1) }
+    if (behind.now == null) return
+    val picture = behind.latest ?: return
+    val screen = LocalWindowInfo.current.containerSize
+    var at by remember { mutableStateOf(Offset.Zero) }
+    // It covers the whole screen, also behind a phone's status bar.
+    Canvas(Modifier.fillMaxSize().onGloballyPositioned { at = it.positionInRoot() }) {
+        drawImage(picture, dstOffset = androidx.compose.ui.unit.IntOffset(-at.x.toInt(), -at.y.toInt()), dstSize = screen, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(androidx.compose.ui.graphics.Color(0xA608080A), androidx.compose.ui.graphics.BlendMode.SrcAtop))
+    }
+}
+
+/** Soft grey light, for when nothing has been shown yet. */
+private fun plain(): Bitmap {
+    val out = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+    fun light(c: Canvas, x: Float, y: Float, r: Float, color: Int) = c.drawCircle(x, y, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = RadialGradient(x, y, r, color, 0, Shader.TileMode.CLAMP) })
+    Canvas(out).apply { drawColor(0xFF1B1B20.toInt()); light(this, 200f, 10f, 130f, 0xFF8A8A96.toInt()); light(this, 30f, 130f, 120f, 0xFF55555F.toInt()) }
+    return out
+}
 
 /** [tone] is how much of the light behind comes through. Before Android 13, or with nothing behind it, a plain dark panel. */
 fun Modifier.glass(radius: Dp = 26.dp, tone: Float = .5f): Modifier = composed {
     val behind = LocalBehind.current
     val style = Look.style
     val shape = remember(radius) { corner(radius) }
+    val screen = LocalWindowInfo.current.containerSize
     if (style != Style.GLASS) return@composed clip(shape).background(panel(style))
     if (Build.VERSION.SDK_INT < 33 || behind.now == null) return@composed clip(shape).background(Ink.glass).border(.75.dp, Ink.edge, shape)
     val pane = remember { Pane() }
@@ -221,8 +250,7 @@ fun Modifier.glass(radius: Dp = 26.dp, tone: Float = .5f): Modifier = composed {
         s.setFloatUniform("radius", minOf(radius.toPx(), size.height / 2, size.width / 2))
         s.setFloatUniform("dp", density)
         s.setFloatUniform("tone", tone)
-        // The whole screen is 960 dp wide.
-        s.setFloatUniform("zoom", WIDTH / (960 * density))
+        s.setFloatUniform("zoom", WIDTH / maxOf(1f, screen.width.toFloat()), HEIGHT / maxOf(1f, screen.height.toFloat()))
         pane.paint.shader = s
         drawIntoCanvas { it.nativeCanvas.drawRect(0f, 0f, size.width, size.height, pane.paint) }
     }.clip(shape)

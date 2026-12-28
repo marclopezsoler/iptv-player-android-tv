@@ -121,6 +121,8 @@ data class Detail(
     val rating: Double?,
     val year: Int?,
     val fetchedAt: Long,
+    /** Its name on YouTube, when the provider gives one. */
+    val trailer: String? = null,
 )
 
 @Entity(primaryKeys = ["profileId", "seriesKey", "key"])
@@ -253,6 +255,15 @@ interface CatalogDao {
     @Query("DELETE FROM Episode WHERE profileId = :p AND seriesKey = :s") suspend fun clearEpisodes(p: Long, s: String)
     @Transaction suspend fun replaceEpisodes(p: Long, s: String, l: List<Episode>) { clearEpisodes(p, s); insertEpisodes(l) }
 
+    /** Others by the same people, among those whose cast is already known: a provider only gives it film by film. */
+    @Query(
+        "SELECT i.* FROM Detail d JOIN Item i ON i.profileId = d.profileId AND i.kind = d.kind AND i.`key` = d.`key` " +
+            "JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
+            "WHERE d.profileId = :p AND d.kind = :kind AND d.`key` != :key AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) " +
+            "AND (instr(d.`cast`, :a) OR instr(d.`cast`, :b) OR instr(d.`cast`, :c) OR instr(d.director, :d)) ORDER BY i.year DESC LIMIT 20",
+    )
+    suspend fun samePeople(p: Long, kind: Kind, key: String, a: String, b: String, c: String, d: String): List<Item>
+
     // Library
     @Query(
         "SELECT i.* FROM Favourite f JOIN Item i ON i.profileId = f.profileId AND i.kind = f.kind AND i.key = f.key " +
@@ -294,14 +305,22 @@ interface CatalogDao {
 
 @Database(
     entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class],
-    version = 3,
+    version = 4,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
 
     companion object {
         fun open(context: Context, secrets: Secrets) = Room.databaseBuilder(context, Db::class.java, "stream.db")
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets)).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+    }
+}
+
+/** Films are asked about once more, since only new answers name a trailer. */
+val addTrailers = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE Detail ADD COLUMN trailer TEXT")
+        db.execSQL("UPDATE Detail SET fetchedAt = 0")
     }
 }
 

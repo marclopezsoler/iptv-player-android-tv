@@ -163,4 +163,17 @@
     <string name="music">เพลง</string>
     <string name="how">วิธีการทำงาน</string>
     <string name="how_scan">สแกนด้วยกล้องโทรศัพท์</string>
+    <string name="similar_titles">ชื่อเรื่องที่คล้ายกัน</string>
+    <string name="same_people">นักแสดงหรือผู้กำกับคนเดียวกัน</string>
+    <string name="trailer">ตัวอย่างภาพยนตร์</string>
+    <string name="no_trailer_app">ไม่มีแอปในอุปกรณ์นี้ที่เปิดตัวอย่างได้</string>
+    <string name="lock">ล็อกหน้าจอ</string>
+    <string name="unlock">ปลดล็อก</string>
+    <string name="brightness">ความสว่าง</string>
+    <string name="volume">ระดับเสียง</string>
+    <string name="no_undo">การดำเนินการนี้ยกเลิกไม่ได้</string>
+    <string name="recent_searches">การค้นหาล่าสุด</string>
+    <string name="explore">สำรวจ</string>
+    <string name="all_kinds">ทั้งหมด</string>
+    <string name="space">เว้นวรรค</string>
 </resources>

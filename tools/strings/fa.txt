@@ -162,3 +162,16 @@ kids|کودکان
 music|موسیقی
 how|چگونه کار می‌کند
 how_scan|آن را با دوربین گوشی اسکن کنید.
+similar_titles|عنوان‌های مشابه
+same_people|همان بازیگران یا کارگردان
+trailer|پیش‌پرده
+no_trailer_app|هیچ برنامه‌ای در این دستگاه نمی‌تواند پیش‌پرده را باز کند.
+lock|قفل صفحه
+unlock|باز کردن قفل
+brightness|روشنایی
+volume|صدا
+no_undo|این کار قابل بازگشت نیست.
+recent_searches|جستجوهای اخیر
+explore|کاوش
+all_kinds|همه
+space|فاصله

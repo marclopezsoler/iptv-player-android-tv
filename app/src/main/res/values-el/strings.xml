@@ -163,4 +163,17 @@
     <string name="music">Μουσική</string>
     <string name="how">Πώς λειτουργεί</string>
     <string name="how_scan">Σαρώστε το με την κάμερα του κινητού.</string>
+    <string name="similar_titles">Παρόμοιοι τίτλοι</string>
+    <string name="same_people">Ίδιοι ηθοποιοί ή σκηνοθέτης</string>
+    <string name="trailer">Τρέιλερ</string>
+    <string name="no_trailer_app">Καμία εφαρμογή σε αυτή τη συσκευή δεν μπορεί να ανοίξει το τρέιλερ.</string>
+    <string name="lock">Κλείδωμα οθόνης</string>
+    <string name="unlock">Ξεκλείδωμα</string>
+    <string name="brightness">Φωτεινότητα</string>
+    <string name="volume">Ένταση ήχου</string>
+    <string name="no_undo">Αυτό δεν μπορεί να αναιρεθεί.</string>
+    <string name="recent_searches">Πρόσφατες αναζητήσεις</string>
+    <string name="explore">Εξερεύνηση</string>
+    <string name="all_kinds">Όλα</string>
+    <string name="space">Κενό</string>
 </resources>

@@ -163,4 +163,17 @@
     <string name="music">موسيقى</string>
     <string name="how">كيف يعمل</string>
     <string name="how_scan">امسحه بكاميرا هاتفك.</string>
+    <string name="similar_titles">عناوين مشابهة</string>
+    <string name="same_people">الممثلون أو المخرج أنفسهم</string>
+    <string name="trailer">الإعلان</string>
+    <string name="no_trailer_app">لا يوجد تطبيق على هذا الجهاز يمكنه فتح الإعلان.</string>
+    <string name="lock">قفل الشاشة</string>
+    <string name="unlock">إلغاء القفل</string>
+    <string name="brightness">السطوع</string>
+    <string name="volume">مستوى الصوت</string>
+    <string name="no_undo">لا يمكن التراجع عن هذا.</string>
+    <string name="recent_searches">عمليات البحث الأخيرة</string>
+    <string name="explore">استكشاف</string>
+    <string name="all_kinds">الكل</string>
+    <string name="space">مسافة</string>
 </resources>

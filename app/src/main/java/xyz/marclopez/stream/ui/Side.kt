@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,7 +15,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-val MenuWidth = 226.dp
+val MenuWidth = 234.dp
 
 /** Room for the menu when the chosen layout has it at the top. */
 val TopSpace get() = if (Look.view == View.ROWS && !Hand.phone) 38.dp else 0.dp
@@ -30,7 +31,7 @@ suspend fun FocusRequester.eventually(wanted: () -> Boolean) {
 
 /** Names down the side. Moving over one shows what it holds; OK or a step towards that goes in. */
 @Composable
-fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap<String, FocusRequester>, name: @Composable (String) -> String, modifier: Modifier, onLook: (String) -> Unit, onEnter: (String) -> Unit) {
+fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap<String, FocusRequester>, name: @Composable (String) -> String, modifier: Modifier, bottom: Dp = MenuSpace + 10.dp, top: Dp = 22.dp, onLook: (String) -> Unit, onEnter: (String) -> Unit) {
     val state = m.list("menu")
     val at = ids.indexOf(here)
     var inside by remember { mutableStateOf(false) }
@@ -44,10 +45,10 @@ fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap
     val towards = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
     Pivoted(.4f) {
         LazyColumn(
-            modifier.width(MenuWidth).fillMaxHeight().onFocusChanged { inside = it.hasFocus }
+            modifier.padding(start = 22.dp, top = top + TopSpace, bottom = bottom).width(MenuWidth - 22.dp).fillMaxHeight().glass(22.dp).onFocusChanged { inside = it.hasFocus }
                 // Always entered at what is being shown. Coming back from a film, that film is waiting for the focus.
                 .focusProperties { this.onEnter = { if (m.pending?.startsWith("menu/") == false) cancelFocusChange() else names[here]?.requestFocus() } }.focusGroup(),
-            state, contentPadding = PaddingValues(start = 36.dp, top = 40.dp + TopSpace, bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(2.dp),
+            state, contentPadding = PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             items(ids, key = { it }) { id ->
                 Focusable(

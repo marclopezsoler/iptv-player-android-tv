@@ -10,8 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -120,17 +118,17 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         Column(Modifier.fillMaxSize()) {
         if (Hand.phone) {
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = Side, end = Side, top = 8.dp), Arrangement.spacedBy(8.dp)) {
-                for ((id, icon) in listOf(GUIDE to Icons.Rounded.CalendarViewDay, NOW to Icons.Rounded.LiveTv, MULTI to Icons.Rounded.GridView)) Pill(m, id, name(id), { into(id) }, icon = icon)
+                for ((id, icon) in listOf(GUIDE to Ph.Guide, NOW to Ph.Tv, MULTI to Ph.Grid)) Pill(m, id, name(id), { into(id) }, icon = icon)
             }
-            Chips(m, ids.filter { it == EDIT || it !in ELSEWHERE }, chosen, chip, name, { if (it == EDIT) into(it) else look(it) })
+            Chips(m, ids.filter { it == EDIT || it !in ELSEWHERE }, chosen, chip, name, { if (it == EDIT) into(it) else look(it) }, Modifier.padding(vertical = 8.dp))
         }
         Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
             if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, onLook = ::look, onEnter = ::into)
             Pivoted(.35f) {
                 LazyColumn(
-                    (if (Hand.phone) Modifier.weight(1f) else Modifier.width(330.dp)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
+                    (if (Hand.phone) Modifier.weight(1f) else Modifier.padding(start = 12.dp, top = 22.dp + TopSpace, bottom = MenuSpace + 10.dp).width(322.dp).glass(22.dp)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
                         .focusProperties { onExit = away; onEnter = { if (m.pending == null) runCatching { enter.requestFocus() } } }.focusGroup(),
-                    m.list("live/$chosen"), contentPadding = if (Hand.phone) PaddingValues(horizontal = Side, vertical = 4.dp) else PaddingValues(start = 14.dp, end = 10.dp, top = 40.dp + TopSpace, bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+                    m.list("live/$chosen"), contentPadding = if (Hand.phone) PaddingValues(start = Side, end = Side, top = 4.dp, bottom = PhoneBar) else PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     itemsIndexed(channels, key = { _, c -> c.key }) { n, c ->
                         ChannelRow(
@@ -167,7 +165,7 @@ private fun BoxScope.About(m: ScreenMemory, c: Item) {
         Swap(on?.desc) { if (it != null) Text(it, Modifier.padding(top = 6.dp), style = Type.body, maxLines = 3, overflow = TextOverflow.Ellipsis) }
         Swap(next) { if (it != null) Text(clock(it.start) + "  " + it.title, Modifier.padding(top = 6.dp), style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         Spacer(Modifier.height(12.dp))
-        if (c.archiveDays > 0 && LocalProfile.current.login == Login.XTREAM) Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(c)) }, icon = Icons.Rounded.History)
+        if (c.archiveDays > 0 && LocalProfile.current.login == Login.XTREAM) Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(c)) }, icon = Ph.History)
         else if (!Hand.touch) Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
     }
 }
@@ -180,21 +178,21 @@ private val ELSEWHERE = setOf(NOW, GUIDE, MULTI, EDIT)
 
 @Composable
 fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, modifier: Modifier = Modifier, onFocus: () -> Unit = {}) =
-    Focusable(m, key, onClick, modifier, onLongClick = onLong, scale = 1.02f, onFocus = onFocus, initial = initial) { focused ->
+    Focusable(m, key, onClick, modifier, onLongClick = onLong, scale = 1.02f, onFocus = onFocus, initial = initial, lift = false) { focused ->
         val now = minuteClock()
         val current = rememberGuide(m, c, 350).firstOrNull { it.start <= now }
-        Row(Modifier.fillMaxWidth().height(58.dp).wash(if (focused) Ink.lit else Ink.raised.copy(alpha = .72f)).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(58.dp).wash(if (focused) Color(0x38FFFFFF) else if (Hand.phone) Ink.raised.copy(alpha = .72f) else Color(0x00FFFFFF)).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Logo(c, Modifier.size(56.dp, 40.dp).clip(corner(7.dp)))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(c.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (current != null) {
-                    Text(current.title, style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(current.title, style = Type.small, color = if (focused) Color(0xD9FFFFFF) else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(4.dp))
                     Bar((now - current.start).toFloat() / (current.stop - current.start), Modifier.fillMaxWidth(), 2.dp)
                 }
             }
-            if (favourite) Icon(Icons.Rounded.Favorite, null, Modifier.padding(start = 8.dp).size(15.dp), tint = Ink.soft)
+            if (favourite) Icon(Ph.HeartOn, null, Modifier.padding(start = 8.dp).size(15.dp), tint = Ink.soft)
         }
     }
 
@@ -216,7 +214,7 @@ fun CatchUpScreen(m: ScreenMemory, channel: Item) {
                 itemsIndexed(shown, key = { _, x -> x.start }) { n, x ->
                     val day = days.format(Date(x.start))
                     if (n == 0 || days.format(Date(shown[n - 1].start)) != day) Text(day, Modifier.padding(top = 12.dp, bottom = 8.dp), style = Type.row)
-                    Focusable(m, "${x.start}", { nav.push(Route.Past(channel, x)) }, scale = 1.01f, initial = n == 0) { focused ->
+                    Focusable(m, "${x.start}", { nav.push(Route.Past(channel, x)) }, scale = 1.01f, initial = n == 0, lift = false) { focused ->
                         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp)) {
                             Text(clock(x.start), Modifier.width(80.dp), style = Type.label, color = Ink.soft)
                             Text(x.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)

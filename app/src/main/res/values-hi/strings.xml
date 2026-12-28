@@ -163,4 +163,17 @@
     <string name="music">संगीत</string>
     <string name="how">यह कैसे काम करता है</string>
     <string name="how_scan">इसे अपने फ़ोन के कैमरे से स्कैन करें।</string>
+    <string name="similar_titles">मिलते-जुलते नाम</string>
+    <string name="same_people">वही कलाकार या निर्देशक</string>
+    <string name="trailer">ट्रेलर</string>
+    <string name="no_trailer_app">इस डिवाइस पर कोई ऐप ट्रेलर नहीं खोल सकता।</string>
+    <string name="lock">स्क्रीन लॉक करें</string>
+    <string name="unlock">अनलॉक करें</string>
+    <string name="brightness">चमक</string>
+    <string name="volume">आवाज़</string>
+    <string name="no_undo">इसे वापस नहीं लिया जा सकता।</string>
+    <string name="recent_searches">हाल की खोजें</string>
+    <string name="explore">एक्सप्लोर करें</string>
+    <string name="all_kinds">सभी</string>
+    <string name="space">स्पेस</string>
 </resources>

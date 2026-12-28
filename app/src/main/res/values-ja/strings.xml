@@ -163,4 +163,17 @@
     <string name="music">音楽</string>
     <string name="how">使い方</string>
     <string name="how_scan">スマートフォンのカメラで読み取ってください。</string>
+    <string name="similar_titles">似たタイトル</string>
+    <string name="same_people">同じ出演者・監督</string>
+    <string name="trailer">予告編</string>
+    <string name="no_trailer_app">この端末には予告編を開けるアプリがありません。</string>
+    <string name="lock">画面をロック</string>
+    <string name="unlock">ロック解除</string>
+    <string name="brightness">明るさ</string>
+    <string name="volume">音量</string>
+    <string name="no_undo">この操作は取り消せません。</string>
+    <string name="recent_searches">最近の検索</string>
+    <string name="explore">見つける</string>
+    <string name="all_kinds">すべて</string>
+    <string name="space">空白</string>
 </resources>

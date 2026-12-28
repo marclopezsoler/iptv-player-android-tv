@@ -1,5 +1,7 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.shrinkHorizontally
@@ -8,10 +10,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -99,14 +99,11 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
     val enter = remember { FocusRequester() }
     val chip = remember { FocusRequester() }
     Box(Modifier.fillMaxSize().focusRestorer(enter).focusGroup()) {
-        // The app's own style starts everything at the left edge; the others are centred, like the TV's home screen.
-        val own = Look.style == Style.STREAM
-        val mid = if (own) Alignment.CenterStart else Alignment.Center
-        Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, left = own, preview = preview)
+        Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, left = true, preview = preview)
         Clock(Modifier.align(Alignment.TopEnd))
         // The words change once the card has finished moving: laying out large type takes longer than a frame.
         val shown = settled(now, 180)
-        Column(Modifier.align(if (own) Alignment.TopStart else Alignment.TopCenter).padding(top = 58.dp, start = if (own) Side else 0.dp).height(230.dp), if (own) Arrangement.Bottom else Arrangement.Center, if (own) Alignment.Start else Alignment.CenterHorizontally) {
+        Column(Modifier.padding(top = 58.dp, start = Side).height(258.dp), Arrangement.Bottom) {
             val x = shown.progress
             val live = shown.item.kind == Kind.LIVE
             val left = x?.takeIf { it.durationMs > it.positionMs && it.positionMs > 0 }?.let { it.durationMs - it.positionMs }
@@ -116,24 +113,27 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
                 left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
                 else -> stringResource(row.first)
             }
-            Swap(top, align = mid) { Text(it, style = Type.label) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (live) Box(Modifier.padding(end = 8.dp).size(8.dp).background(Ink.live, CircleShape))
+                Swap(top) { Text(it, style = Type.label) }
+            }
             Spacer(Modifier.height(6.dp))
-            Swap(shown.item.title, align = mid) { BigTitle(it, if (own) 640.dp else 840.dp, center = !own) }
+            Swap(shown.item.title) { BigTitle(it, 640.dp) }
             Spacer(Modifier.height(8.dp))
             val d = detail.takeIf { calm === shown }
             val about = if (live) rememberGuide(m, shown.item, 300).firstOrNull { it.start <= clockNow }?.title else {
                 val episode = x?.takeIf { it.kind == Kind.SERIES }?.let { stringResource(R.string.season_episode, it.season, it.number) }
                 meta(episode, (d?.year ?: shown.item.year)?.toString(), d?.genre, length(d?.durationSecs ?: 0), shown.item.quality)
             }
-            Swap(about.orEmpty(), align = mid) { Text(it, Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            Swap(about.orEmpty()) { Text(it, Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             Spacer(Modifier.height(18.dp))
             Row(Modifier.stay(down = chip).focusGroup()) {
                 val under = x != null && !live
                 Pill(m, "play", stringResource(if (under) R.string.resume else R.string.play), {
                     if (under || shown.item.kind != Kind.MOVIE) open(shown) else nav.push(Route.Film(shown.item, 0))
-                }, icon = Icons.Rounded.PlayArrow)
+                }, icon = Ph.Play)
                 AnimatedVisibility(!live, enter = fadeIn() + expandHorizontally(), exit = fadeOut() + shrinkHorizontally()) {
-                    Box(Modifier.padding(start = 9.dp)) { Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(shown.item)) }, icon = Icons.Rounded.Info) }
+                    Box(Modifier.padding(start = 9.dp)) { Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(shown.item)) }, icon = Ph.Info) }
                 }
             }
         }
@@ -183,7 +183,7 @@ private fun HomeRows(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, cha
         Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, left = true, preview = preview)
         Clock(Modifier.align(Alignment.TopEnd))
         val shown = settled(now, 180)
-        Column(Modifier.padding(start = Side, top = 62.dp).height(178.dp).widthIn(max = 620.dp), Arrangement.Center) {
+        Column(Modifier.padding(start = Side, top = 62.dp).height(178.dp).widthIn(max = 620.dp), Arrangement.Bottom) {
             Swap(shown.item.title) { BigTitle(it, 600.dp, largest = 46) }
             Spacer(Modifier.height(8.dp))
             val d = detail.takeIf { calm === shown }
@@ -223,7 +223,7 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
         Column(Modifier.fillMaxSize().padding(top = 66.dp)) {
             Row(Modifier.padding(horizontal = Side), Arrangement.spacedBy(16.dp)) {
                 for ((tab, name, icon, kind) in listOf(
-                    Door(Tab.LIVE, R.string.live, Icons.Rounded.LiveTv, Kind.LIVE), Door(Tab.FILMS, R.string.films, Icons.Rounded.Movie, Kind.MOVIE), Door(Tab.SERIES, R.string.series, Icons.Rounded.VideoLibrary, Kind.SERIES),
+                    Door(Tab.LIVE, R.string.live, Ph.Tv, Kind.LIVE), Door(Tab.FILMS, R.string.films, Ph.Film, Kind.MOVIE), Door(Tab.SERIES, R.string.series, Ph.Series, Kind.SERIES),
                 )) {
                     val count by loaded(m, "count/$kind", refresh.version) { app.repo.dao.count(p.id, kind) }
                     Tile(m, "tile/$tab", { go(tab) }, Modifier.weight(1f).height(158.dp), initial = tab == Tab.LIVE) { f ->
@@ -236,9 +236,9 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
             }
             Row(Modifier.padding(start = Side, end = Side, top = 16.dp), Arrangement.spacedBy(16.dp)) {
                 for ((key, name, icon, act) in listOf<Four>(
-                    Four("guide", R.string.guide, Icons.Rounded.CalendarViewDay) { nav.push(Route.Guide(null)) },
-                    Four("search", R.string.search, Icons.Rounded.Search) { go(Tab.SEARCH) },
-                    Four("settings", R.string.settings, Icons.Rounded.Settings) { nav.push(Route.Settings) },
+                    Four("guide", R.string.guide, Ph.Guide) { nav.push(Route.Guide(null)) },
+                    Four("search", R.string.search, Ph.Search) { go(Tab.SEARCH) },
+                    Four("settings", R.string.settings, Ph.Gear) { nav.push(Route.Settings) },
                 )) Tile(m, "tile/$key", act, Modifier.weight(1f).height(56.dp)) { f ->
                     Row(Modifier.fillMaxHeight(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                         Sign(icon, null, 21.dp, if (f) Ink.onHi else Ink.text); Words(stringResource(name), style = Type.label, color = if (f) Ink.onHi else Ink.text)

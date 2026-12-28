@@ -77,9 +77,9 @@ object Type {
     private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0): TextStyle = made.getOrPut("$size/$w/$line") {
         TextStyle(fontFamily = Inter, fontSize = size.sp, fontWeight = FontWeight(w), lineHeight = maxOf(line.toFloat(), size * 1.1f).sp, color = Ink.text, letterSpacing = spacing.sp, fontSynthesis = FontSynthesis.None)
     }
-    /** Heavy in the app's own style, thin and large in the others. */
-    fun display(size: Int) = s(size, if (Look.style == Style.STREAM) 700 else 300, (size * 1.1).toInt(), -.045 * size)
-    val title get() = if (Look.style == Style.STREAM) s(28, 700, 33, -1.0) else s(27, 500, 33, -0.5)
+    /** Heavy, and thin in the minimal style. */
+    fun display(size: Int) = s(size, if (Look.style == Style.MINIMAL) 300 else 700, (size * 1.1).toInt(), -.045 * size)
+    val title get() = if (Look.style != Style.MINIMAL) s(28, 700, 33, -1.0) else s(27, 500, 33, -0.5)
     val row get() = s(17, 600)
     val label get() = s(14, 600)
     val body get() = s(14, 400, 20)
@@ -165,11 +165,11 @@ fun Focusable(
 }
 
 @Composable
-fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, onFocus: () -> Unit = {}) {
+fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, danger: Boolean = false, onFocus: () -> Unit = {}) {
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
-        val fg = if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
+        val fg = if (danger && focused) Color.White else if (danger) Color(0xFFFF6961) else if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
         Row(
-            Modifier.glass().wash(if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch) 13.dp else 9.dp),
+            Modifier.glass().wash(if (danger && focused) Color(0xFFE5342B) else if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch) 13.dp else 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Sign(icon, null, 18.dp, fg)
@@ -264,7 +264,7 @@ fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>,
     val first = remember { FocusRequester() }
     Column {
         RowTitle(title, start)
-        Pivoted(if (start == Side) .05f else .03f) {
+        Pivoted(if (Hand.phone) .05f else start.value / 960) {
             LazyRow(
                 (if (enter != null) Modifier.focusRequester(enter) else Modifier).focusRestorer(first), memory.row(id, 7),
                 contentPadding = PaddingValues(start = start, end = Side, top = 12.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -278,7 +278,7 @@ fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>,
 
 /** Focusable like a button; typing starts only when OK is pressed, so moving past it never opens the keyboard. */
 @Composable
-fun Field(memory: ScreenMemory, key: String, label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, secret: Boolean = false, url: Boolean = false, initial: Boolean = false, typeNow: MutableState<Boolean>? = null, onDone: () -> Unit = {}) {
+fun Field(memory: ScreenMemory, key: String, label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, secret: Boolean = false, url: Boolean = false, initial: Boolean = false, typeNow: MutableState<Boolean>? = null, hint: String = "", onDone: () -> Unit = {}) {
     var editing by remember { mutableStateOf(false) }
     var typing by remember { mutableStateOf(false) }
     val input = remember { FocusRequester() }
@@ -289,8 +289,9 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
     val shape = corner(12.dp)
     Column(modifier) {
         if (label.isNotEmpty()) Text(label, Modifier.padding(start = 4.dp, bottom = 5.dp), style = Type.small, color = Ink.soft)
-        Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape) { focused ->
-            Box(Modifier.fillMaxWidth().wash(if (focused || editing) Ink.lit else Ink.raised).padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape, lift = false) { focused ->
+            Box(Modifier.fillMaxWidth().glass(12.dp).wash(if (focused || editing) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 16.dp, vertical = 12.dp)) {
+                if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = Type.row.copy(fontWeight = FontWeight(400)), color = Color(0x73FFFFFF), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 BasicTextField(
                     value, onChange,
                     Modifier.fillMaxWidth().focusRequester(input).focusProperties { canFocus = editing || Hand.touch }.onFocusChanged {

@@ -162,3 +162,16 @@ kids|Dla dzieci
 music|Muzyka
 how|Jak to działa
 how_scan|Zeskanuj go aparatem telefonu.
+similar_titles|Podobne tytuły
+same_people|Ci sami aktorzy lub reżyser
+trailer|Zwiastun
+no_trailer_app|Żadna aplikacja na tym urządzeniu nie może otworzyć zwiastuna.
+lock|Zablokuj ekran
+unlock|Odblokuj
+brightness|Jasność
+volume|Głośność
+no_undo|Tego nie można cofnąć.
+recent_searches|Ostatnie wyszukiwania
+explore|Odkrywaj
+all_kinds|Wszystko
+space|Spacja

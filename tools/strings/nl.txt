@@ -162,3 +162,16 @@ kids|Kinderen
 music|Muziek
 how|Zo werkt het
 how_scan|Scan de code met de camera van je telefoon.
+similar_titles|Vergelijkbare titels
+same_people|Zelfde acteurs of regisseur
+trailer|Trailer
+no_trailer_app|Geen enkele app op dit apparaat kan de trailer openen.
+lock|Scherm vergrendelen
+unlock|Ontgrendelen
+brightness|Helderheid
+volume|Volume
+no_undo|Dit kan niet ongedaan worden gemaakt.
+recent_searches|Recente zoekopdrachten
+explore|Ontdekken
+all_kinds|Alles
+space|Spatie

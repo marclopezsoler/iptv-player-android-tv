@@ -136,7 +136,7 @@ class H(BaseHTTPRequestHandler):
             i = int(q["stream_id"]) - 1000; t = int(time.time()); lo, hi = (t, t + 4 * 3600) if "short" in a else (t - 3 * 86400, t + 2 * 86400)
             r = {"epg_listings": [{"title": b64(n), "description": b64("A look at the day, live from the studio."), "start_timestamp": str(s), "stop_timestamp": str(e)} for s, e, n in shows(i, lo, hi)]}
         else: r = []
-        if A.demo and a == "get_vod_info": f = demo_art.film(pick(int(q["vod_id"]))); r["info"].update(plot=f["plot"], cast="", director="", genre=f["genre"], duration_secs=f["minutes"] * 60, rating="")
+        if A.demo and a == "get_vod_info": f = demo_art.film(pick(int(q["vod_id"]))); r["info"].update(plot=f["plot"], cast="", director="", genre=f["genre"], duration_secs=f["minutes"] * 60, rating="", youtube_trailer={"Big Buck Bunny": "aqz-KE-bpKQ", "Sintel": "eRsGyueVLvQ"}.get(f.get("title"), ""))
         if A.demo and a == "get_series_info":
             f = demo_art.film(pick(int(q["series_id"]) + 100)); r["info"].update(plot=f["plot"], backdrop_path=[f"{host(self)}/img/w{int(q['series_id']) + 100}.png?w"])
             for eps in r["episodes"].values():

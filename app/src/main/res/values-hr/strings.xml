@@ -163,4 +163,17 @@
     <string name="music">Glazba</string>
     <string name="how">Kako radi</string>
     <string name="how_scan">Skenirajte ga kamerom telefona.</string>
+    <string name="similar_titles">Slični naslovi</string>
+    <string name="same_people">Isti glumci ili redatelj</string>
+    <string name="trailer">Najava</string>
+    <string name="no_trailer_app">Nijedna aplikacija na ovom uređaju ne može otvoriti najavu.</string>
+    <string name="lock">Zaključaj zaslon</string>
+    <string name="unlock">Otključaj</string>
+    <string name="brightness">Svjetlina</string>
+    <string name="volume">Glasnoća</string>
+    <string name="no_undo">Ovo se ne može poništiti.</string>
+    <string name="recent_searches">Nedavna pretraživanja</string>
+    <string name="explore">Istraži</string>
+    <string name="all_kinds">Sve</string>
+    <string name="space">Razmak</string>
 </resources>

@@ -162,3 +162,16 @@ kids|Børn
 music|Musik
 how|Sådan fungerer det
 how_scan|Scan den med telefonens kamera.
+similar_titles|Lignende titler
+same_people|Samme skuespillere eller instruktør
+trailer|Trailer
+no_trailer_app|Ingen app på denne enhed kan åbne traileren.
+lock|Lås skærmen
+unlock|Lås op
+brightness|Lysstyrke
+volume|Lydstyrke
+no_undo|Dette kan ikke fortrydes.
+recent_searches|Seneste søgninger
+explore|Udforsk
+all_kinds|Alle
+space|Mellemrum

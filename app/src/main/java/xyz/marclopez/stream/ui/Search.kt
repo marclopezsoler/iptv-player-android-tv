@@ -1,43 +1,211 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import xyz.marclopez.stream.R
-import xyz.marclopez.stream.catalog.Item
-import xyz.marclopez.stream.catalog.SearchResults
+import androidx.compose.material3.Text
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import xyz.marclopez.stream.R
+import xyz.marclopez.stream.catalog.*
+import xyz.marclopez.stream.source.Kind
 
+private val KEYS = ('a'..'z').map { "$it" } + ('0'..'9').map { "$it" }
+private val PadWidth = 290.dp
+
+/** Pictures to look around in, then the best match first. A TV gets letters of its own beside the results. */
 @Composable
 fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
-    val repo = LocalApp.current.repo
+    val app = LocalApp.current
     val nav = LocalNav.current
     val p = LocalProfile.current
+    val pad = !Hand.touch
     var text by remember { mutableStateOf(m.values["text"] as String? ?: "") }
     var results by remember { mutableStateOf(m.values["results"] as SearchResults? ?: SearchResults()) }
+    var only by remember { mutableStateOf(m.values["only"] as String? ?: ALL) }
+    var asked by remember { mutableStateOf(m.values["text"] as String?) }
     LaunchedEffect(text) {
         if (m.values["text"] == text) return@LaunchedEffect
         delay(120)
-        results = repo.search(p.id, text)
-        m.values["text"] = text; m.values["results"] = results
+        results = app.repo.search(p.id, text, p)
+        m.values["text"] = text; m.values["results"] = results; asked = text
+        only = ALL; m.values["only"] = ALL
     }
-    Column(Modifier.fillMaxSize().padding(top = if (Hand.phone) 4.dp else 40.dp + TopSpace)) {
-        Field(m, "field", stringResource(R.string.search_hint), text, { text = it }, Modifier.padding(horizontal = Side), typeNow = typeNow)
-        if (results.isEmpty) { if (text.isNotBlank() && m.values["text"] == text) Message(stringResource(R.string.no_results)) }
-        else Pivoted(.25f) {
-            LazyColumn(Modifier.fillMaxSize(), m.list("results"), contentPadding = PaddingValues(bottom = if (Hand.phone) 20.dp else 90.dp)) {
-                fun row(id: String, title: Int, items: List<Item>) {
-                    if (items.isNotEmpty()) item(key = id) { CardRow(m, id, stringResource(title), items, { it.key }) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) } }
+    val corners by loaded(m, "corners") { app.repo.corners(p) }
+    val recent = remember(text.isBlank()) { app.prefs.searches(p.id) }
+    // Every way out through a result counts as a search worth remembering.
+    fun leave(adult: Boolean, to: Route) { if (!adult) app.prefs.searched(p.id, text); nav.push(to) }
+    fun open(i: Item) = leave(i.adult, if (i.kind == Kind.LIVE) Route.Channel(i, results.channels.takeIf { i in it } ?: listOf(i)) else Route.Details(i))
+    fun open(x: OnAir) = leave(x.channel.adult, Route.Channel(x.channel, listOf(x.channel)))
+    val start = if (pad) 24.dp else Side
+
+    val body: LazyListScope.() -> Unit = {
+        if (text.isBlank()) explore(m, recent, corners.orEmpty(), start, { text = it }) { c -> nav.push(if (c.kind == Kind.LIVE) Route.Guide(c.remoteId) else Route.All(c.kind, c)) }
+        else found(m, results, text, only, start, ::open, ::open)
+    }
+    val parts = listOfNotNull(ALL, "films".takeIf { results.movies.isNotEmpty() }, "series".takeIf { results.series.isNotEmpty() }, "channels".takeIf { results.channels.isNotEmpty() }, "now".takeIf { results.airing.isNotEmpty() })
+    val filters: @Composable () -> Unit = {
+        if (text.isNotBlank() && parts.size > 2) {
+            val pick = { id: String -> only = id; m.values["only"] = id }
+            if (Hand.phone) Chips(m, parts, only, remember { FocusRequester() }, { partName(it) }, pick, Modifier.padding(top = 12.dp))
+            else LazyRow(Modifier.focusGroup(), contentPadding = PaddingValues(start = start, end = Side, top = 6.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                items(parts, key = { it }) { Pill(m, "only/$it", partName(it), { pick(it) }, selected = it == only) }
+            }
+        }
+    }
+    val none: @Composable () -> Unit = { if (text.isNotBlank() && results.isEmpty && asked == text) Message(stringResource(R.string.no_results)) }
+
+    if (!pad) return Column(Modifier.fillMaxSize().padding(top = if (Hand.phone) 10.dp else 34.dp + TopSpace)) {
+        Field(m, "field", "", text, { text = it }, Modifier.padding(horizontal = Side), typeNow = typeNow, hint = stringResource(R.string.search_hint))
+        filters()
+        Box(Modifier.fillMaxSize()) { none(); LazyColumn(Modifier.fillMaxSize(), m.list("body"), contentPadding = PaddingValues(top = 4.dp, bottom = if (Hand.phone) PhoneBar else 110.dp), content = body) }
+    }
+    Row(Modifier.fillMaxSize().padding(start = 22.dp, top = TopSpace)) {
+        Letters(m, text, { text = it }, typeNow, Modifier.padding(top = 22.dp, bottom = MenuSpace + 10.dp).width(PadWidth))
+        Column(Modifier.weight(1f).fillMaxHeight().padding(top = 16.dp)) {
+            filters()
+            Box(Modifier.fillMaxSize()) { none(); Pivoted(.3f) { LazyColumn(Modifier.fillMaxSize(), m.list("body"), contentPadding = PaddingValues(bottom = 110.dp), content = body) } }
+        }
+    }
+}
+
+private const val ALL = "all"
+
+@Composable
+private fun partName(id: String) = stringResource(when (id) { "films" -> R.string.films; "series" -> R.string.series; "channels" -> R.string.channels; "now" -> R.string.now_on_tv; else -> R.string.all_kinds })
+
+/** Letters for the remote. The line above them opens the TV's own keyboard, for other alphabets and for speaking. */
+@Composable
+private fun Letters(m: ScreenMemory, text: String, onChange: (String) -> Unit, typeNow: MutableState<Boolean>, modifier: Modifier) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(typeNow.value) {
+        if (!typeNow.value) return@LaunchedEffect
+        for (n in 1..20) { withFrameNanos { }; if (runCatching { first.requestFocus() }.getOrDefault(false)) break }
+        typeNow.value = false
+    }
+    Column(modifier.glass(22.dp).padding(12.dp).focusGroup(), Arrangement.spacedBy(5.dp)) {
+        Field(m, "field", "", text, onChange, Modifier.padding(bottom = 5.dp), hint = stringResource(R.string.search_hint))
+        for (line in KEYS.chunked(6)) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(5.dp)) {
+            for (k in line) Letter(m, "k/$k", { onChange(text + k) }, if (k == "a") Modifier.weight(1f).focusRequester(first) else Modifier.weight(1f)) { Words(k.uppercase(), style = Type.label, color = it) }
+        }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(5.dp)) {
+            Letter(m, "k/space", { if (text.isNotEmpty() && !text.endsWith(' ')) onChange("$text ") }, Modifier.weight(2f)) { Words(stringResource(R.string.space), Modifier.padding(horizontal = 6.dp), Type.label, it) }
+            // Held down it clears the line.
+            Letter(m, "k/erase", { onChange(text.dropLast(1)) }, Modifier.weight(1f), { onChange("") }) { Sign(Ph.Erase, stringResource(R.string.delete), 19.dp, it) }
+        }
+    }
+}
+
+@Composable
+private fun Letter(m: ScreenMemory, key: String, onClick: () -> Unit, modifier: Modifier, onHold: (() -> Unit)? = null, content: @Composable (Color) -> Unit) =
+    Focusable(m, key, onClick, modifier, onLongClick = onHold, scale = 1f, shape = corner(9.dp), ring = false, lift = false) { f ->
+        Box(Modifier.fillMaxWidth().height(36.dp).wash(if (f) Ink.hi else Color(0x17FFFFFF)), Alignment.Center) { content(if (f) Ink.onHi else Ink.text) }
+    }
+
+private fun LazyListScope.explore(m: ScreenMemory, recent: List<String>, corners: List<Corner>, start: androidx.compose.ui.unit.Dp, onText: (String) -> Unit, onOpen: (Category) -> Unit) {
+    if (recent.isNotEmpty()) item(key = "recent") {
+        Column {
+            RowTitle(stringResource(R.string.recent_searches), start)
+            LazyRow(Modifier.focusGroup(), contentPadding = PaddingValues(start = start, end = Side, top = 10.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                items(recent, key = { it }) { Pill(m, "recent/$it", it, { onText(it) }, icon = Ph.History) }
+            }
+        }
+    }
+    if (corners.isNotEmpty()) item(key = "explore") { Box(Modifier.padding(bottom = 10.dp)) { RowTitle(stringResource(R.string.explore), start) } }
+    items(corners.chunked(if (Hand.phone) 2 else 3), key = { "${it[0].category.kind}/${it[0].category.remoteId}" }) { line ->
+        Row(Modifier.fillMaxWidth().padding(start = start, end = if (Hand.phone) Side else 40.dp, bottom = 12.dp), Arrangement.spacedBy(12.dp)) {
+            for (c in line) Focusable(m, "corner/${c.category.kind}/${c.category.remoteId}", { onOpen(c.category) }, Modifier.weight(1f), scale = 1.04f, shape = corner(14.dp)) {
+                Box(Modifier.fillMaxWidth().aspectRatio(16f / 9)) {
+                    if (c.poster != null) Picture(c.poster, "", Modifier.fillMaxSize(), plain = false, high = true) else Box(Modifier.fillMaxSize().background(Color(0x1FFFFFFF)))
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x33000000), Color(0xC7000000)))))
+                    Column(Modifier.align(Alignment.BottomStart).padding(12.dp)) {
+                        Text(c.category.label(), style = Type.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (c.category.kind != Kind.LIVE) Text(stringResource(if (c.category.kind == Kind.MOVIE) R.string.films else R.string.series), style = Type.small, color = Color(0xB3FFFFFF))
+                    }
                 }
-                row("films", R.string.films, results.movies)
-                row("series", R.string.series, results.series)
-                if (results.channels.isNotEmpty()) item(key = "channels") {
-                    CardRow(m, "channels", stringResource(R.string.channels), results.channels, { it.key }) { i, k -> ChannelCard(m, k, i) { nav.push(Route.Channel(i, results.channels)) } }
-                }
+            }
+            repeat((if (Hand.phone) 2 else 3) - line.size) { Spacer(Modifier.weight(1f)) }
+        }
+    }
+}
+
+private fun LazyListScope.found(m: ScreenMemory, r: SearchResults, text: String, only: String, start: androidx.compose.ui.unit.Dp, open: (Item) -> Unit, air: (OnAir) -> Unit) {
+    val end = if (Hand.phone) Side else 40.dp
+    fun has(part: String) = only == ALL || only == part
+    val best = if (only == ALL) r.best(text) else null
+    if (best != null) item(key = "best") { Best(m, best, Modifier.padding(start = start, end = end, top = 12.dp, bottom = 6.dp)) { open(best) } }
+    if (Hand.phone) {
+        val all = (if (has("films")) r.movies else emptyList()) + (if (has("series")) r.series else emptyList()) + (if (has("channels")) r.channels else emptyList())
+        items(all.filter { it != best }, key = { "${it.kind}/${it.key}" }) { i -> Hit(m, "${i.kind}/${i.key}", i, meta(i), Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 3.dp)) { open(i) } }
+        if (has("now")) items(r.airing, key = { "now/${it.channel.key}" }) { x -> Hit(m, "now/${x.channel.key}", x.channel, x.programme.title, Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 3.dp)) { air(x) } }
+        return
+    }
+    fun posters(id: String, title: Int, list: List<Item>) {
+        if (list.isEmpty() || !has(id)) return
+        if (only == ALL) item(key = id) { CardRow(m, id, stringResource(title), list, { it.key }, start = start) { i, k -> if (i.kind == Kind.LIVE) ChannelCard(m, k, i) { open(i) } else PosterCard(m, k, i, { open(i) }) } }
+        else items(list.chunked(4), key = { "$id/${it[0].key}" }) { line ->
+            Row(Modifier.padding(start = start, top = 12.dp, bottom = 6.dp), Arrangement.spacedBy(16.dp)) { for (i in line) { if (i.kind == Kind.LIVE) ChannelCard(m, "$id/${i.key}", i) { open(i) } else PosterCard(m, "$id/${i.key}", i, { open(i) }) } }
+        }
+    }
+    posters("films", R.string.films, r.movies)
+    posters("series", R.string.series, r.series)
+    posters("channels", R.string.channels, r.channels)
+    if (r.airing.isNotEmpty() && has("now")) {
+        if (only == ALL) item(key = "nowTitle") { Box(Modifier.padding(bottom = 8.dp)) { RowTitle(stringResource(R.string.now_on_tv), start) } }
+        items(r.airing.take(if (only == ALL) 4 else 20), key = { "now/${it.channel.key}" }) { x -> Hit(m, "now/${x.channel.key}", x.channel, x.programme.title, Modifier.fillMaxWidth().padding(start = start, end = end, bottom = 6.dp)) { air(x) } }
+    }
+}
+
+@Composable
+private fun meta(i: Item) = meta(stringResource(when (i.kind) { Kind.MOVIE -> R.string.films; Kind.SERIES -> R.string.series; Kind.LIVE -> R.string.live }), i.year?.toString(), i.quality)
+
+/** The likeliest result, large, ready to play. */
+@Composable
+private fun Best(m: ScreenMemory, item: Item, modifier: Modifier, onOpen: () -> Unit) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val scope = rememberCoroutineScope()
+    val profile = LocalProfile.current
+    Row(modifier.fillMaxWidth().glass(20.dp).padding(14.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
+        if (item.kind == Kind.LIVE) Logo(item, Modifier.size(118.dp, 74.dp).clip(corner(10.dp)))
+        else Picture(item.poster, item.title, Modifier.width(if (Hand.phone) 88.dp else 96.dp).aspectRatio(2f / 3).clip(corner(10.dp)))
+        Column(Modifier.weight(1f)) {
+            Text(meta(item), style = Type.small, color = Ink.soft)
+            Text(item.title, Modifier.padding(top = 3.dp, bottom = 12.dp), style = Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(Modifier.focusGroup(), Arrangement.spacedBy(9.dp)) {
+                // A series needs an episode, which its own page offers.
+                if (item.kind != Kind.SERIES) Pill(m, "best/play", stringResource(R.string.play), { if (item.kind == Kind.LIVE) onOpen() else { app.prefs.takeIf { !item.adult }?.searched(profile.id, item.title); scope.launch { nav.push(app.repo.dao.resume(item)) } } }, icon = Ph.Play)
+                if (item.kind != Kind.LIVE) Pill(m, "best/details", stringResource(R.string.details), onOpen, icon = Ph.Info)
             }
         }
     }
 }
+
+@Composable
+private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifier: Modifier, onClick: () -> Unit) =
+    Focusable(m, key, onClick, modifier, scale = 1.01f, shape = corner(12.dp), ring = false, lift = false) { f ->
+        Row(Modifier.fillMaxWidth().wash(if (f) Ink.hi else Color(0x14FFFFFF)).padding(8.dp), Arrangement.spacedBy(13.dp), Alignment.CenterVertically) {
+            if (item.kind == Kind.LIVE) Logo(item, Modifier.size(58.dp, 42.dp).clip(corner(8.dp)), 5.dp)
+            else Picture(item.poster, "", Modifier.width(42.dp).aspectRatio(2f / 3).clip(corner(7.dp)), plain = false)
+            Column(Modifier.weight(1f)) {
+                Words(item.title, style = Type.label, color = if (f) Ink.onHi else Ink.text)
+                Words(under, style = Type.small, color = if (f) Color(0x99000000) else Ink.soft)
+            }
+        }
+    }

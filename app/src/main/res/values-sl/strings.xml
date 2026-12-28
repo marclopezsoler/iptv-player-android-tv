@@ -163,4 +163,17 @@
     <string name="music">Glasba</string>
     <string name="how">Kako deluje</string>
     <string name="how_scan">Skenirajte jo s kamero telefona.</string>
+    <string name="similar_titles">Podobni naslovi</string>
+    <string name="same_people">Isti igralci ali režiser</string>
+    <string name="trailer">Napovednik</string>
+    <string name="no_trailer_app">Nobena aplikacija v tej napravi ne more odpreti napovednika.</string>
+    <string name="lock">Zakleni zaslon</string>
+    <string name="unlock">Odkleni</string>
+    <string name="brightness">Svetlost</string>
+    <string name="volume">Glasnost</string>
+    <string name="no_undo">Tega ni mogoče razveljaviti.</string>
+    <string name="recent_searches">Nedavna iskanja</string>
+    <string name="explore">Razišči</string>
+    <string name="all_kinds">Vse</string>
+    <string name="space">Presledek</string>
 </resources>

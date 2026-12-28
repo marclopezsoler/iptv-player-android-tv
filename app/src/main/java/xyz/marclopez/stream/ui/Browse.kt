@@ -1,7 +1,8 @@
 package xyz.marclopez.stream.ui
 
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.graphics.Brush
@@ -14,8 +15,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -92,33 +91,44 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val chip = remember { FocusRequester() }
     Column(Modifier.fillMaxSize()) {
     if (Hand.phone) Chips(m, list.map { it.remoteId }, here, chip, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, { id -> look(id); scope.launch { state.scrollToItem(maxOf(0, list.indexOfFirst { it.remoteId == id })) } })
-    Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
-        if (!Hand.phone) SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
-        Box(Modifier.weight(1f).fillMaxHeight().focusProperties { onExit = away }.focusGroup()) {
+    Box(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
+        // The rows use the whole width and pass under the menu.
+        Box(Modifier.fillMaxSize().focusProperties { onExit = away }.focusGroup()) {
             Pivoted(.3f) {
-                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = if (Hand.phone) 0.dp else 26.dp + TopSpace, bottom = if (Hand.phone) 20.dp else 90.dp)) {
+                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = if (Hand.phone) 0.dp else 26.dp + TopSpace, bottom = if (Hand.phone) PhoneBar else 90.dp)) {
                     items(list, key = { it.remoteId }) { c ->
                         val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                         val items = row
                         // Keeps its height while loading so rows below do not jump.
                         if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label(), RowStart); Placeholders(118.dp, 177.dp, 5, Modifier.padding(start = RowStart, top = 12.dp)) }
                         else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, start = RowStart, enter = rows.getOrPut(c.remoteId) { FocusRequester() }, more = if (items.size < 24) null else ({
-                            Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }, onFocus = { look(c.remoteId) }) {
-                                Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) { Text(stringResource(R.string.see_all), Modifier.padding(8.dp), style = Type.label) }
+                            Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }, onFocus = { look(c.remoteId) }, lift = false) { it ->
+                                SeeAll(items.last().poster, it)
                             }
                         })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { look(c.remoteId); focused = i; m.values["focused"] = i }) }
                     }
                     item(key = "edit") {
-                        Box(Modifier.padding(start = RowStart, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Icons.Rounded.Tune) }
+                        Box(Modifier.padding(start = RowStart, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Ph.Tune) }
                     }
                 }
             }
         }
+        if (!Hand.phone) SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
     }
     }
 }
 
-private val RowStart get() = if (Hand.phone) Side else 20.dp
+private val RowStart get() = if (Hand.phone) Side else MenuWidth + 20.dp
+
+/** The end of a row: a hint of what comes next, and the way to it. */
+@Composable
+private fun SeeAll(next: String?, focused: Boolean) = Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) {
+    if (!next.isNullOrEmpty()) { Picture(next, "", Modifier.fillMaxSize(), plain = false); Box(Modifier.fillMaxSize().background(Color(0xB308080A))) }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(46.dp).clip(CircleShape).wash(if (focused) Ink.hi else Color(0x33FFFFFF)), Alignment.Center) { Sign(Ph.Forward, null, 22.dp, if (focused) Ink.onHi else Ink.text) }
+        Text(stringResource(R.string.see_all), Modifier.padding(start = 10.dp, end = 10.dp, top = 12.dp), style = Type.label, textAlign = TextAlign.Center)
+    }
+}
 
 private const val PAGE = 120
 
@@ -188,11 +198,11 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
                         val by = when (it.key) { Key.DirectionLeft -> -1; Key.DirectionRight -> 1; else -> 0 }
                         if (by != 0 && it.type == KeyEventType.KeyDown) move(by)
                         by != 0
-                    }, initial = n == 0, scale = 1.02f) { focused ->
+                    }, initial = n == 0, scale = 1.02f, lift = false) { focused ->
                         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(start = 18.dp, end = if (Hand.touch) 4.dp else 18.dp, top = if (Hand.touch) 4.dp else 11.dp, bottom = if (Hand.touch) 4.dp else 11.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                             Text(c.label(), if (Hand.touch) Modifier.weight(1f) else Modifier, style = Type.label, color = if (c.hidden) Ink.soft else Ink.text)
                             if (c.hidden) Text(stringResource(R.string.hidden), style = Type.small, color = Ink.soft)
-                            if (Hand.touch) { Mover(Icons.Rounded.KeyboardArrowUp) { move(-1) }; Mover(Icons.Rounded.KeyboardArrowDown) { move(1) } }
+                            if (Hand.touch) { Mover(Ph.Up) { move(-1) }; Mover(Ph.Down) { move(1) } }
                         }
                     }
                 }

@@ -162,3 +162,16 @@ kids|بچے
 music|موسیقی
 how|یہ کیسے کام کرتا ہے
 how_scan|اسے اپنے فون کے کیمرے سے اسکین کریں۔
+similar_titles|ملتے جلتے عنوانات
+same_people|وہی اداکار یا ہدایت کار
+trailer|ٹریلر
+no_trailer_app|اس ڈیوائس پر کوئی ایپ ٹریلر نہیں کھول سکتی۔
+lock|اسکرین لاک کریں
+unlock|ان لاک کریں
+brightness|چمک
+volume|آواز
+no_undo|اسے واپس نہیں لیا جا سکتا۔
+recent_searches|حالیہ تلاشیں
+explore|دریافت کریں
+all_kinds|سب
+space|خالی جگہ

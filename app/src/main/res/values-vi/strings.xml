@@ -163,4 +163,17 @@
     <string name="music">Âm nhạc</string>
     <string name="how">Cách hoạt động</string>
     <string name="how_scan">Quét bằng camera điện thoại.</string>
+    <string name="similar_titles">Tên tương tự</string>
+    <string name="same_people">Cùng diễn viên hoặc đạo diễn</string>
+    <string name="trailer">Đoạn giới thiệu</string>
+    <string name="no_trailer_app">Không có ứng dụng nào trên thiết bị này mở được đoạn giới thiệu.</string>
+    <string name="lock">Khóa màn hình</string>
+    <string name="unlock">Mở khóa</string>
+    <string name="brightness">Độ sáng</string>
+    <string name="volume">Âm lượng</string>
+    <string name="no_undo">Không thể hoàn tác thao tác này.</string>
+    <string name="recent_searches">Tìm kiếm gần đây</string>
+    <string name="explore">Khám phá</string>
+    <string name="all_kinds">Tất cả</string>
+    <string name="space">Dấu cách</string>
 </resources>

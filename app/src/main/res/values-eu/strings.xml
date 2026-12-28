@@ -163,4 +163,17 @@
     <string name="music">Musika</string>
     <string name="how">Nola funtzionatzen duen</string>
     <string name="how_scan">Eskaneatu mugikorraren kamerarekin.</string>
+    <string name="similar_titles">Antzeko izenburuak</string>
+    <string name="same_people">Aktore edo zuzendari berak</string>
+    <string name="trailer">Trailerra</string>
+    <string name="no_trailer_app">Gailu honetako aplikaziorik ezin du trailerra ireki.</string>
+    <string name="lock">Blokeatu pantaila</string>
+    <string name="unlock">Desblokeatu</string>
+    <string name="brightness">Distira</string>
+    <string name="volume">Bolumena</string>
+    <string name="no_undo">Hau ezin da desegin.</string>
+    <string name="recent_searches">Azken bilaketak</string>
+    <string name="explore">Arakatu</string>
+    <string name="all_kinds">Dena</string>
+    <string name="space">Zuriunea</string>
 </resources>

@@ -24,8 +24,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -56,7 +54,7 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
                 val incoming = LocalIncoming.current
                 val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) incoming.value = it }
                 Spacer(Modifier.height(22.dp))
-                Pill(m, "pick", stringResource(R.string.m3u_file), { pick.launch(arrayOf("*/*")) }, icon = Icons.Rounded.FolderOpen)
+                Pill(m, "pick", stringResource(R.string.m3u_file), { pick.launch(arrayOf("*/*")) }, icon = Ph.Folder)
             }
         }
         Login.FREE -> {
@@ -64,7 +62,7 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
             val nav = LocalNav.current
             val scope = rememberCoroutineScope()
             val options = remember { countryOptions(FreeSource.COUNTRIES) }
-            ChoiceScreen(m, stringResource(R.string.free_pick), stringResource(R.string.free_note, FreeSource.CREDIT), options, editing?.base) { code ->
+            CountryScreen(m, stringResource(R.string.free_pick), stringResource(R.string.free_note, FreeSource.CREDIT), options, editing?.base) { code ->
                 scope.launch {
                     val p = app.repo.addFree(code, countryName(code), editing)
                     nav.reset(Route.Main)
@@ -84,21 +82,21 @@ private fun Choose(onPick: (Login) -> Unit) {
     Host({
             Text(stringResource(R.string.welcome), style = Type.display(if (Hand.phone) 38 else 46))
             Text(stringResource(R.string.choose_login), Modifier.padding(top = 4.dp, bottom = 20.dp), style = Type.row, color = Ink.soft)
-            Way(m, "free", Icons.Rounded.Public, R.string.free, R.string.free_desc, true) { onPick(Login.FREE) }
-            Way(m, "x", Icons.Rounded.Dns, R.string.xtream, R.string.xtream_desc) { onPick(Login.XTREAM) }
-            Way(m, "l", Icons.Rounded.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
-            Way(m, "f", Icons.Rounded.Description, R.string.m3u_file, if (Hand.touch) null else R.string.m3u_file_desc) { onPick(Login.FILE) }
-            Way(m, "how", Icons.Rounded.QrCode2, R.string.how, null, onClick = rememberHow())
-            Way(m, "language", Icons.Rounded.Translate, null, null, onClick = rememberLanguageChoice())
+            Way(m, "free", Ph.World, R.string.free, R.string.free_desc, true) { onPick(Login.FREE) }
+            Way(m, "x", Ph.Server, R.string.xtream, R.string.xtream_desc) { onPick(Login.XTREAM) }
+            Way(m, "l", Ph.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
+            Way(m, "f", Ph.File, R.string.m3u_file, if (Hand.touch) null else R.string.m3u_file_desc) { onPick(Login.FILE) }
+            Way(m, "how", Ph.Qr, R.string.how, null, onClick = rememberHow())
+            Way(m, "language", Ph.Language, null, null, onClick = rememberLanguageChoice())
     }, Modifier.padding(start = Side, end = if (Hand.phone) Side else 40.dp), Arrangement.Center)
 }
 
-/** The character beside what it presents, or on a phone above it. */
+/** The character beside what it presents, or on a phone below it. */
 @Composable
 private fun Host(content: @Composable ColumnScope.() -> Unit, inside: Modifier, arrangement: Arrangement.Vertical) {
     if (Hand.phone) Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
-        Box(Modifier.fillMaxWidth().height(230.dp), Alignment.Center) { Character(Modifier.requiredSize(400.dp).graphicsLayer { scaleX = .56f; scaleY = .56f }) }
-        Column(inside.fillMaxWidth(), content = content)
+        Column(inside.fillMaxWidth().padding(top = 26.dp), content = content)
+        Box(Modifier.fillMaxWidth().height(250.dp), Alignment.Center) { Character(Modifier.requiredSize(400.dp).graphicsLayer { scaleX = .58f; scaleY = .58f }) }
     } else Row(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1.15f).fillMaxHeight().then(inside), arrangement, content = content)
         Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) { Character(Modifier.requiredSize(400.dp).offset(y = 34.dp)) }
@@ -140,13 +138,12 @@ fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>) {
     Host({
             Text(stringResource(R.string.profiles), Modifier.padding(bottom = 20.dp), style = Type.display(46))
             for ((i, x) in profiles.withIndex()) {
-                val kind = when (x.login) { Login.FREE -> R.string.free; Login.XTREAM -> R.string.xtream; Login.LINK -> R.string.m3u_link; Login.FILE -> R.string.m3u_file }
-                Line(m, "p${x.id}", if (x.login == Login.FREE) Icons.Rounded.Public else Icons.Rounded.Person, if (x.login == Login.FREE) countryName(x.base) else x.name, stringResource(kind), i == 0) {
+                Line(m, "p${x.id}", x.login.icon, if (x.login == Login.FREE) countryName(x.base) else x.name, stringResource(x.login.label), i == 0) {
                     picked = x.id
                     app.scope.launch { app.repo.dao.touch(x.id, System.currentTimeMillis()) }
                 }
             }
-            Line(m, "add", Icons.Rounded.Add, stringResource(R.string.add_profile), null) { nav.push(Route.Login()) }
+            Line(m, "add", Ph.Add, stringResource(R.string.add_profile), null) { nav.push(Route.Login()) }
     }, if (Hand.phone) Modifier.padding(horizontal = Side) else Modifier.verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp), Arrangement.Top)
 }
 
@@ -227,14 +224,14 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
                     // A whole pasted link fills in the other boxes too.
                     val parsed = if (v.contains("username=")) ServerUrl.parse(v) else null
                     if (parsed?.username != null) { server = parsed.base; user = parsed.username; pass = parsed.password.orEmpty() } else server = v
-                }, url = true, initial = true)
-                Field(m, "user", stringResource(R.string.username), user, { user = it })
-                Field(m, "pass", stringResource(R.string.password), pass, { pass = it }, secret = true)
+                }, url = true, initial = true, hint = "example.com:8080")
+                Field(m, "user", stringResource(R.string.username), user, { user = it }, hint = "user123")
+                Field(m, "pass", stringResource(R.string.password), pass, { pass = it }, secret = true, hint = "••••••••")
             } else {
-                Field(m, "link", stringResource(R.string.playlist_link), link, { link = it; offer = false }, url = true, initial = true)
-                Field(m, "guide", stringResource(R.string.guide_link), guide, { guide = it }, url = true)
+                Field(m, "link", stringResource(R.string.playlist_link), link, { link = it; offer = false }, url = true, initial = true, hint = "example.com/list.m3u")
+                Field(m, "guide", stringResource(R.string.guide_link), guide, { guide = it }, url = true, hint = "example.com/guide.xml")
             }
-            Field(m, "name", stringResource(R.string.profile_name), name, { name = it })
+            Field(m, "name", stringResource(R.string.profile_name), name, { name = it }, hint = stringResource(R.string.home))
             if (offer) {
                 Text(stringResource(R.string.use_xtream), style = Type.body, color = Ink.soft)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

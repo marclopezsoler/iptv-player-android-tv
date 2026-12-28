@@ -162,3 +162,16 @@ kids|Kanak-kanak
 music|Muzik
 how|Cara ia berfungsi
 how_scan|Imbas dengan kamera telefon anda.
+similar_titles|Tajuk serupa
+same_people|Pelakon atau pengarah yang sama
+trailer|Treler
+no_trailer_app|Tiada aplikasi pada peranti ini yang boleh membuka treler.
+lock|Kunci skrin
+unlock|Buka kunci
+brightness|Kecerahan
+volume|Kelantangan
+no_undo|Tindakan ini tidak boleh dibatalkan.
+recent_searches|Carian terkini
+explore|Terokai
+all_kinds|Semua
+space|Ruang

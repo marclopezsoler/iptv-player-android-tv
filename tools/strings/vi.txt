@@ -162,3 +162,16 @@ kids|Thiếu nhi
 music|Âm nhạc
 how|Cách hoạt động
 how_scan|Quét bằng camera điện thoại.
+similar_titles|Tên tương tự
+same_people|Cùng diễn viên hoặc đạo diễn
+trailer|Đoạn giới thiệu
+no_trailer_app|Không có ứng dụng nào trên thiết bị này mở được đoạn giới thiệu.
+lock|Khóa màn hình
+unlock|Mở khóa
+brightness|Độ sáng
+volume|Âm lượng
+no_undo|Không thể hoàn tác thao tác này.
+recent_searches|Tìm kiếm gần đây
+explore|Khám phá
+all_kinds|Tất cả
+space|Dấu cách

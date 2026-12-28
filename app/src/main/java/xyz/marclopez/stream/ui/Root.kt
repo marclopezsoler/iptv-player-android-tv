@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.animation.core.Animatable
@@ -22,9 +23,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -75,7 +73,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             val editing = (nav.top.route as? Route.Login)?.editing?.takeIf { it.login == Login.FILE }
             val name = withContext(Dispatchers.IO) { fileName(app, uri) }
             // Any app can send a file, so nothing is added without a yes.
-            nav.push(Route.Ask(listOfNotNull(filesName, name).joinToString("\n"), addName) { app.scope.launch(Dispatchers.Main) { try {
+            nav.push(Route.Ask(listOfNotNull(filesName, name).joinToString("\n"), addName, key = name) { app.scope.launch(Dispatchers.Main) { try {
                 val stream = withContext(Dispatchers.IO) { app.contentResolver.openInputStream(uri) }
                 if (stream == null) { notice = badFile; return@launch }
                 val p = app.repo.addFile(editing?.name ?: name ?: filesName, stream, editing)
@@ -109,6 +107,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                 Posture(entry.route.video)
                 BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
                 CompositionLocalProvider(LocalBehind provides remember(profile?.id) { Behind() }) {
+                if (!entry.route.video && entry.route != Route.Main && entry.route !is Route.Details) Backdrop()
                 if (!entry.route.video) Veil(entry)
                 key(entry, profile?.id) {
                     val video = entry.route.video
@@ -117,7 +116,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
-                        else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) } }
+                        else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
                     }
                 } }
@@ -164,12 +163,28 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
 @Composable
 private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
     val nav = LocalNav.current
-    Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
-        Text(r.text, Modifier.padding(horizontal = Side).widthIn(max = 560.dp), style = Type.row, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        Spacer(Modifier.height(26.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Pill(m, "no", stringResource(R.string.cancel), { nav.pop() }, initial = true)
-            Pill(m, "yes", r.yes, { nav.pop(); r.action() })
+    // The question is the heading; what follows from it goes below in smaller letters.
+    val end = if (r.title != null) -1 else r.text.indexOfFirst { it in "?？؟\n" }
+    val title = r.title ?: if (end < 0) r.text else r.text.substring(0, end + 1).trim()
+    val rest = if (r.title != null) r.text else if (end < 0) "" else r.text.substring(end + 1).trim()
+    fun marked(s: String) = androidx.compose.ui.text.buildAnnotatedString {
+        append(s)
+        val at = r.key?.takeIf { it.isNotEmpty() }?.let { s.indexOf(it) } ?: -1
+        if (at >= 0) addStyle(androidx.compose.ui.text.SpanStyle(fontWeight = androidx.compose.ui.text.font.FontWeight(700)), at, at + r.key!!.length)
+    }
+    val plain = androidx.compose.ui.text.font.FontWeight(if (r.title != null) 700 else 400)
+    Box(Modifier.fillMaxSize().padding(horizontal = Side), Alignment.Center) {
+        Column(Modifier.widthIn(max = 470.dp).fillMaxWidth().glass(28.dp).padding(horizontal = 30.dp, vertical = 28.dp)) {
+            Box(Modifier.size(48.dp).clip(CircleShape).background(if (r.danger) Ink.live.copy(alpha = .22f) else Color(0x26FFFFFF)), Alignment.Center) {
+                Sign(if (r.danger) Ph.Trash else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
+            }
+            Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = (-.4).sp, fontWeight = plain))
+            if (rest.isNotEmpty()) Text(marked(rest), Modifier.padding(top = 8.dp), style = Type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color(0xCCFFFFFF))
+            if (r.danger) Text(stringResource(R.string.no_undo), Modifier.padding(top = 10.dp), style = Type.label, color = Color(0xFFFF6961))
+            Row(Modifier.padding(top = 24.dp), Arrangement.spacedBy(12.dp)) {
+                Pill(m, "no", stringResource(R.string.cancel), { nav.pop() }, initial = true)
+                Pill(m, "yes", r.yes, { nav.pop(); r.action() }, danger = r.danger)
+            }
         }
     }
 }
@@ -225,6 +240,7 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
         ) {
             val from = remember { intArrayOf(tab.ordinal) }
             val side = remember(tab) { (tab.ordinal - from[0]).coerceIn(-1, 1).also { from[0] = tab.ordinal } }
+            if (tab == Tab.SEARCH || tab == Tab.SETTINGS) Backdrop()
             Veil(tab)
             key(tab) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
                 val report = { top: Boolean -> atTop = top }
@@ -235,13 +251,13 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
                     Tab.SERIES -> BrowseScreen(current, Kind.SERIES, report, toTabs)
                     Tab.LIVE -> LiveScreen(current, toTabs)
                     Tab.SEARCH -> SearchScreen(current, typeNow)
-                    Tab.SETTINGS -> SettingsScreen(current, profiles, tab = true)
+                    Tab.SETTINGS -> SettingsScreen(current, profiles, toTabs)
                 }
             } }
         }
         val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.HOME || tab == Tab.LIVE || tab == Tab.SEARCH || tab == Tab.SETTINGS) 1f else 0f, tween(180), label = "tabs")
         // Rows pass underneath, so the menu stands on a shade of its own.
-        if (bar && (tab == Tab.FILMS || tab == Tab.SERIES || tab == Tab.SEARCH || tab == Tab.SETTINGS || tab == Tab.LIVE && !above)) Box(Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).fillMaxWidth().height(if (above) 74.dp else 132.dp).graphicsLayer { alpha = shown; if (above) rotationZ = 180f }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .55f to Ink.ground.copy(alpha = .93f), 1f to Ink.ground)))
+        if (bar && (tab == Tab.FILMS || tab == Tab.SERIES || tab == Tab.SEARCH || tab == Tab.SETTINGS || tab == Tab.LIVE && !above)) Box(Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).fillMaxWidth().height(if (above) 74.dp else 132.dp).graphicsLayer { alpha = shown; if (above) rotationZ = 180f }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .6f to Ink.ground.copy(alpha = .55f), 1f to Ink.ground.copy(alpha = .8f))))
         // One highlight slides from name to name.
         val spots = remember { mutableStateMapOf<Any, Rect>() }
         var hot by remember { mutableStateOf<Any?>(null) }
@@ -251,7 +267,7 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
         LaunchedEffect(spot) { if (spot != null) { launch { x.animateTo(spot.left, Follow) }; w.animateTo(spot.width, Follow) } }
         val mark = glideState(if (inTabs) Ink.hi else Color(0x33FFFFFF))
         if (bar) Row(
-            Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).padding(top = 15.dp, bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
+            Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).padding(top = 13.dp, bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }.glass().padding(4.dp)
                 .drawBehind { drawRoundRect(mark.value, Offset(x.value, 0f), Size(w.value, size.height), CornerRadius(size.height / 2)) }
                 .onPreviewKeyEvent {
                     val away = it.key == Key.DirectionUp || it.key == Key.DirectionDown
@@ -262,7 +278,7 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search, Tab.SETTINGS to R.string.settings)
-            for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else if (t == Tab.SETTINGS) Icons.Rounded.Settings else null, {
+            for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Ph.Search else if (t == Tab.SETTINGS) Ph.Gear else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
             }) {
                 if (Hand.touch) { atTop = true; go(t); return@TabItem }

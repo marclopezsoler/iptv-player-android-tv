@@ -162,3 +162,16 @@ kids|Haurrentzat
 music|Musika
 how|Nola funtzionatzen duen
 how_scan|Eskaneatu mugikorraren kamerarekin.
+similar_titles|Antzeko izenburuak
+same_people|Aktore edo zuzendari berak
+trailer|Trailerra
+no_trailer_app|Gailu honetako aplikaziorik ezin du trailerra ireki.
+lock|Blokeatu pantaila
+unlock|Desblokeatu
+brightness|Distira
+volume|Bolumena
+no_undo|Hau ezin da desegin.
+recent_searches|Azken bilaketak
+explore|Arakatu
+all_kinds|Dena
+space|Zuriunea

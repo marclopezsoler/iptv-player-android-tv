@@ -162,3 +162,16 @@ kids|बच्चे
 music|संगीत
 how|यह कैसे काम करता है
 how_scan|इसे अपने फ़ोन के कैमरे से स्कैन करें।
+similar_titles|मिलते-जुलते नाम
+same_people|वही कलाकार या निर्देशक
+trailer|ट्रेलर
+no_trailer_app|इस डिवाइस पर कोई ऐप ट्रेलर नहीं खोल सकता।
+lock|स्क्रीन लॉक करें
+unlock|अनलॉक करें
+brightness|चमक
+volume|आवाज़
+no_undo|इसे वापस नहीं लिया जा सकता।
+recent_searches|हाल की खोजें
+explore|एक्सप्लोर करें
+all_kinds|सभी
+space|स्पेस

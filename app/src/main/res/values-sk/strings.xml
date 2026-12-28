@@ -163,4 +163,17 @@
     <string name="music">Hudba</string>
     <string name="how">Ako to funguje</string>
     <string name="how_scan">Naskenujte ho fotoaparátom telefónu.</string>
+    <string name="similar_titles">Podobné názvy</string>
+    <string name="same_people">Rovnakí herci alebo režisér</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">Žiadna aplikácia v tomto zariadení nedokáže otvoriť trailer.</string>
+    <string name="lock">Zamknúť obrazovku</string>
+    <string name="unlock">Odomknúť</string>
+    <string name="brightness">Jas</string>
+    <string name="volume">Hlasitosť</string>
+    <string name="no_undo">Túto akciu nemožno vrátiť späť.</string>
+    <string name="recent_searches">Posledné hľadania</string>
+    <string name="explore">Objavovať</string>
+    <string name="all_kinds">Všetko</string>
+    <string name="space">Medzera</string>
 </resources>

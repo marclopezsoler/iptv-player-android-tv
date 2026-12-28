@@ -163,4 +163,17 @@
     <string name="music">Музика</string>
     <string name="how">Како ради</string>
     <string name="how_scan">Скенирајте га камером телефона.</string>
+    <string name="similar_titles">Слични наслови</string>
+    <string name="same_people">Исти глумци или редитељ</string>
+    <string name="trailer">Трејлер</string>
+    <string name="no_trailer_app">Ниједна апликација на овом уређају не може да отвори трејлер.</string>
+    <string name="lock">Закључај екран</string>
+    <string name="unlock">Откључај</string>
+    <string name="brightness">Осветљеност</string>
+    <string name="volume">Јачина звука</string>
+    <string name="no_undo">Ово се не може опозвати.</string>
+    <string name="recent_searches">Недавне претраге</string>
+    <string name="explore">Истражи</string>
+    <string name="all_kinds">Све</string>
+    <string name="space">Размак</string>
 </resources>

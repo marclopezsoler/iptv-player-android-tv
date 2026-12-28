@@ -162,3 +162,16 @@ kids|Lastele
 music|Muusika
 how|Kuidas see töötab
 how_scan|Skanni see telefoni kaameraga.
+similar_titles|Sarnased pealkirjad
+same_people|Samad näitlejad või režissöör
+trailer|Treiler
+no_trailer_app|Ükski selle seadme rakendus ei saa treilerit avada.
+lock|Lukusta ekraan
+unlock|Ava lukustus
+brightness|Heledus
+volume|Helitugevus
+no_undo|Seda ei saa tagasi võtta.
+recent_searches|Hiljutised otsingud
+explore|Avasta
+all_kinds|Kõik
+space|Tühik

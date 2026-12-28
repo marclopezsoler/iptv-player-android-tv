@@ -162,3 +162,16 @@ kids|Börn
 music|Tónlist
 how|Svona virkar þetta
 how_scan|Skannaðu hann með myndavél símans.
+similar_titles|Svipaðir titlar
+same_people|Sömu leikarar eða leikstjóri
+trailer|Stikla
+no_trailer_app|Ekkert forrit í þessu tæki getur opnað stikluna.
+lock|Læsa skjánum
+unlock|Opna lás
+brightness|Birtustig
+volume|Hljóðstyrkur
+no_undo|Ekki er hægt að afturkalla þetta.
+recent_searches|Nýlegar leitir
+explore|Kanna
+all_kinds|Allt
+space|Bil

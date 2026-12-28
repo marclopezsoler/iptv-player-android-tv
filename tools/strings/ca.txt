@@ -162,3 +162,16 @@ kids|Infantil
 music|Música
 how|Com funciona
 how_scan|Escaneja'l amb la càmera del mòbil.
+similar_titles|Títols semblants
+same_people|Mateixos actors o director
+trailer|Tràiler
+no_trailer_app|Cap aplicació d'aquest dispositiu pot obrir el tràiler.
+lock|Bloca la pantalla
+unlock|Desbloca
+brightness|Brillantor
+volume|Volum
+no_undo|Això no es pot desfer.
+recent_searches|Cerques recents
+explore|Explora
+all_kinds|Tot
+space|Espai

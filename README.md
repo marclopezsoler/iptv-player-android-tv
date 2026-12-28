@@ -19,9 +19,9 @@ If Stream is useful to you, a star helps others find it. [Forks](https://github.
 |---|---|
 | ![Films](docs/images/films.jpg) | ![Film page](docs/images/film.jpg) |
 
-| Live, with free channels | Programme guide |
+| Live | Programme guide |
 |---|---|
-| ![Live, with free channels](docs/images/live.jpg) | ![Programme guide](docs/images/guide.jpg) |
+| ![Live](docs/images/live.jpg) | ![Programme guide](docs/images/guide.jpg) |
 
 | Radio | Tiles layout |
 |---|---|
@@ -31,9 +31,13 @@ If Stream is useful to you, a star helps others find it. [Forks](https://github.
 |---|---|
 | ![Multiview, four channels at once](docs/images/multi.jpg) | ![Now on TV](docs/images/now.jpg) |
 
+| Search | On a phone |
+|---|---|
+| ![Search](docs/images/search.jpg) | ![Home, Live and search on a phone](docs/images/phone.jpg) |
+
 ![Rows layout](docs/images/rows.jpg)
 
-*The Live, guide and radio pictures show the free channels for Spain; those names and logos belong to their broadcasters, who are not connected to this project. Picture licences are in [CREDITS](docs/CREDITS.txt).*
+*The films are open films and the channels are made up, except in the radio picture, which shows free stations for Spain; those names and logos belong to their broadcasters, who are not connected to this project. Picture licences are in [CREDITS](docs/CREDITS.txt).*
 
 **Stream is only a player. It hosts no channels, films or series.** Use it with a service you are entitled to watch, or with the free channels below.
 
@@ -60,8 +64,11 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time.
 - Free TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
-- Full-screen artwork, with "Continue watching", favourites and recent additions in one row. The optional liquid glass style needs Android 13 or later
-- Films and series with tidied titles, artwork, sorting and instant search
+- Full-screen artwork, with "Continue watching", favourites and recent additions in one row. Liquid glass is the default style and needs Android 13 or later; older devices get plain panels
+- Films and series with tidied titles, artwork and sorting
+- Search with the best match first, also among programmes on air, with letters for the remote beside the results
+- Film pages suggest similar titles, films with the same people (from details your provider already sent) and more of the same category, and open the trailer if the provider lists one
+- On a phone: lock the screen while watching, and slide on the left for brightness or on the right for volume
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
 - A side menu lists every category of films, series and channels
 - Three layouts (dock, rows, tiles) and three styles (Stream, liquid glass, minimal), under Settings > Appearance
@@ -132,8 +139,10 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 
 ### What stays on the TV
 
+- Trailers are on YouTube. Stream never contacts it: pressing "Trailer" hands the video's code to the YouTube app, and from there YouTube knows what you watch, as always.
+- Suggestions on film pages are worked out on the device.
 - Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
-- Reminders are kept on the TV only.
+- Reminders are kept on the TV only, and so are your last eight searches per profile, which "Clear viewing history" also deletes.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
 - Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
@@ -160,6 +169,6 @@ For a signed release build, create `signing/stream.jks` with a key named `stream
 
 ## Licence
 
-GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typeface, [Inter](docs/Inter-LICENSE.txt), is under the SIL Open Font License.
+GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typeface, [Inter](docs/Inter-LICENSE.txt), is under the SIL Open Font License. Icons: [Phosphor](https://phosphoricons.com) ([MIT](docs/Phosphor-LICENSE.txt)).
 
 Not affiliated with any IPTV provider or with Google.

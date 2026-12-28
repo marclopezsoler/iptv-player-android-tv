@@ -162,3 +162,16 @@ kids|Vaikams
 music|Muzika
 how|Kaip tai veikia
 how_scan|Nuskaitykite telefono kamera.
+similar_titles|Panašūs pavadinimai
+same_people|Tie patys aktoriai arba režisierius
+trailer|Anonsas
+no_trailer_app|Jokia šio įrenginio programa negali atidaryti anonso.
+lock|Užrakinti ekraną
+unlock|Atrakinti
+brightness|Ryškumas
+volume|Garsumas
+no_undo|To negalima anuliuoti.
+recent_searches|Naujausios paieškos
+explore|Naršyti
+all_kinds|Viskas
+space|Tarpas

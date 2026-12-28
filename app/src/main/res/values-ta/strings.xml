@@ -163,4 +163,17 @@
     <string name="music">இசை</string>
     <string name="how">இது எப்படி செயல்படுகிறது</string>
     <string name="how_scan">உங்கள் போன் கேமராவால் ஸ்கேன் செய்யவும்.</string>
+    <string name="similar_titles">ஒத்த தலைப்புகள்</string>
+    <string name="same_people">அதே நடிகர்கள் அல்லது இயக்குநர்</string>
+    <string name="trailer">முன்னோட்டம்</string>
+    <string name="no_trailer_app">இந்தச் சாதனத்தில் முன்னோட்டத்தைத் திறக்கக்கூடிய செயலி இல்லை.</string>
+    <string name="lock">திரையைப் பூட்டு</string>
+    <string name="unlock">பூட்டைத் திற</string>
+    <string name="brightness">பிரகாசம்</string>
+    <string name="volume">ஒலியளவு</string>
+    <string name="no_undo">இதைச் செயல்தவிர்க்க முடியாது.</string>
+    <string name="recent_searches">சமீபத்திய தேடல்கள்</string>
+    <string name="explore">ஆராயுங்கள்</string>
+    <string name="all_kinds">அனைத்தும்</string>
+    <string name="space">இடைவெளி</string>
 </resources>

@@ -163,4 +163,17 @@
     <string name="music">موسیقی</string>
     <string name="how">چگونه کار می‌کند</string>
     <string name="how_scan">آن را با دوربین گوشی اسکن کنید.</string>
+    <string name="similar_titles">عنوان‌های مشابه</string>
+    <string name="same_people">همان بازیگران یا کارگردان</string>
+    <string name="trailer">پیش‌پرده</string>
+    <string name="no_trailer_app">هیچ برنامه‌ای در این دستگاه نمی‌تواند پیش‌پرده را باز کند.</string>
+    <string name="lock">قفل صفحه</string>
+    <string name="unlock">باز کردن قفل</string>
+    <string name="brightness">روشنایی</string>
+    <string name="volume">صدا</string>
+    <string name="no_undo">این کار قابل بازگشت نیست.</string>
+    <string name="recent_searches">جستجوهای اخیر</string>
+    <string name="explore">کاوش</string>
+    <string name="all_kinds">همه</string>
+    <string name="space">فاصله</string>
 </resources>

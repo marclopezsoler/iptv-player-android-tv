@@ -1,7 +1,5 @@
 package xyz.marclopez.stream.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Notifications
 import xyz.marclopez.stream.catalog.Reminder
 import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.graphics.graphicsLayer
@@ -147,6 +145,6 @@ private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Mo
     val shape = corner(6.dp)
     Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).wash(if (selected) Ink.hi else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
         Words(text, if (bell) Modifier.padding(start = 20.dp) else Modifier, style = Type.small, color = if (selected) Ink.onHi else if (current) Ink.text else Ink.soft)
-        if (bell) Sign(Icons.Rounded.Notifications, null, 15.dp, if (selected) Ink.onHi else Ink.text)
+        if (bell) Sign(Ph.BellOn, null, 15.dp, if (selected) Ink.onHi else Ink.text)
     }
 }

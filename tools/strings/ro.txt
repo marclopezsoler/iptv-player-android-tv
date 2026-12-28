@@ -162,3 +162,16 @@ kids|Copii
 music|Muzică
 how|Cum funcționează
 how_scan|Scanează-l cu camera telefonului.
+similar_titles|Titluri asemănătoare
+same_people|Aceiași actori sau regizor
+trailer|Trailer
+no_trailer_app|Nicio aplicație de pe acest dispozitiv nu poate deschide trailerul.
+lock|Blochează ecranul
+unlock|Deblochează
+brightness|Luminozitate
+volume|Volum
+no_undo|Această acțiune nu poate fi anulată.
+recent_searches|Căutări recente
+explore|Explorați
+all_kinds|Toate
+space|Spațiu

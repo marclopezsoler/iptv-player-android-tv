@@ -12,13 +12,13 @@ import xyz.marclopez.stream.R
 /** Where things go. */
 enum class View(val label: Int) { DOCK(R.string.view_dock), ROWS(R.string.view_rows), TILES(R.string.view_tiles) }
 
-/** What things are made of: letters, panels, corners and the highlight. The app's own first. */
-enum class Style(val label: Int) { STREAM(R.string.style_stream), GLASS(R.string.style_glass), MINIMAL(R.string.style_minimal) }
+/** What things are made of: letters, panels, corners and the highlight. All share the same layouts. Glass first. */
+enum class Style(val label: Int) { GLASS(R.string.style_glass), STREAM(R.string.style_stream), MINIMAL(R.string.style_minimal) }
 
 /** The viewer's choice, set from the preferences. Everything that reads it is drawn again when it changes. */
 object Look {
     var view by mutableStateOf(View.DOCK)
-    var style by mutableStateOf(Style.STREAM)
+    var style by mutableStateOf(Style.GLASS)
 }
 
 fun corner(radius: Dp): Shape = RoundedCornerShape(radius)

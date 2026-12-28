@@ -46,6 +46,7 @@ data class RemoteDetail(
     val poster: String?,
     val rating: Double?,
     val year: Int?,
+    val trailer: String? = null,
 )
 
 data class RemoteProgramme(val channel: String, val start: Long, val stop: Long, val title: String, val desc: String?)

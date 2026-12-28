@@ -2,8 +2,6 @@
 
 package xyz.marclopez.stream.ui
 
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -14,6 +12,7 @@ import xyz.marclopez.stream.catalog.shelfId
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import android.view.SurfaceView
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.*
@@ -29,8 +28,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -90,6 +87,12 @@ fun PlayerScreen(initial: Route) {
     val behind = remember { Behind() }
     var screen by remember { mutableStateOf<SurfaceView?>(null) }
     val seekable = !live
+    // Against accidental taps: the picture answers to nothing but the button that ends it.
+    var locked by remember { mutableStateOf(false) }
+    var asked by remember { mutableIntStateOf(0) }
+    LaunchedEffect(asked) { if (asked > 0) { delay(3000); asked = 0 } }
+    var level by remember { mutableStateOf<Level?>(null) }
+    LaunchedEffect(level) { if (level != null) { delay(900); level = null } }
 
     fun save() {
         if (player.duration <= 0 || player.currentPosition <= 0) return
@@ -194,7 +197,7 @@ fun PlayerScreen(initial: Route) {
         }
         nav.pop()
     }
-    fun back() { if (panel == Panel.NONE || panel == Panel.NEXT || engine.problem != null) leave() else panel = Panel.NONE }
+    fun back() { if (locked) asked++ else if (panel == Panel.NONE || panel == Panel.NEXT || engine.problem != null) leave() else panel = Panel.NONE }
     BackHandler { back() }
 
     if (panel != Panel.NONE && !engine.soundOnly && android.os.Build.VERSION.SDK_INT >= 33) screen?.let { LaunchedEffect(it) { behind.follow(it) } }
@@ -257,10 +260,11 @@ fun PlayerScreen(initial: Route) {
             update = { it.subtitleView?.setFractionalTextSize(size); it.keepScreenOn = engine.playing || engine.buffering },
             onRelease = { it.player = null },
         )
-        if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).taps({
+        if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).swipes(activity) { if (!locked) level = it }.taps({
+            if (locked) { asked++; return@taps }
             touched++
             if (panel == Panel.NONE || panel == Panel.SEEK || panel == Panel.INFO) { position = player.currentPosition; panel = Panel.CONTROLS } else if (panel != Panel.NEXT) panel = Panel.NONE
-        }) { side -> if (panel != Panel.NEXT) { if (seekable) nudge(side, 0) else { engine.shift(side * 10_000L); panel = Panel.CONTROLS; touched++ } } })
+        }) { side -> if (locked) asked++ else if (panel != Panel.NEXT) { if (seekable) nudge(side, 0) else { engine.shift(side * 10_000L); panel = Panel.CONTROLS; touched++ } } })
         if (engine.soundOnly && !engine.opening) (route as? Route.Channel)?.let { r ->
             Appear(r.channel.key, modifier = Modifier.fillMaxSize()) { Radio(r.channel, engine.playing) }
         }
@@ -280,7 +284,7 @@ fun PlayerScreen(initial: Route) {
                 val em = remember(problem) { ScreenMemory() }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Pill(em, "retry", stringResource(R.string.retry), { engine.retry() }, initial = true)
-                    if (live) Pill(em, "next", stringResource(R.string.next), { zap(1) }, icon = Icons.Rounded.SkipNext)
+                    if (live) Pill(em, "next", stringResource(R.string.next), { zap(1) }, icon = Ph.Next)
                     Pill(em, "back", stringResource(R.string.back), { nav.pop() })
                 }
             }
@@ -293,42 +297,42 @@ fun PlayerScreen(initial: Route) {
         Box(Modifier.fillMaxSize()) { when (open.panel) {
             Panel.NONE -> Unit
             Panel.CONTROLS, Panel.SEEK -> if (live) (route as? Route.Channel)?.channel?.let { c ->
-                Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(20.dp)) {
+                Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(if (Hand.phone) 12.dp else 20.dp)) {
                     LiveInfo(m, c, late)
-                    Row(Modifier.padding(top = 14.dp).horizontalScroll(rememberScrollState()).padding(4.dp), Arrangement.spacedBy(10.dp)) {
+                    Row(Modifier.padding(top = if (Hand.phone) 6.dp else 14.dp).horizontalScroll(rememberScrollState()).padding(if (Hand.phone) 2.dp else 4.dp), Arrangement.spacedBy(if (Hand.phone) 8.dp else 10.dp)) {
                         val running = engine.generation >= 0 && (engine.playing || engine.buffering) && player.playWhenReady
-                        Pill(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, initial = true)
-                        Pill(m, "back10", "", { engine.shift(-10_000) }, icon = Icons.Rounded.Replay10)
-                        Pill(m, "on10", "", { engine.shift(10_000) }, icon = Icons.Rounded.Forward10)
-                        if (late > AT_LIVE) Pill(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Icons.Rounded.SkipNext)
-                        app.lastChannel(c)?.let { Pill(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Icons.Rounded.SwapHoriz) }
-                        Pill(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(c))) }, icon = Icons.Rounded.GridView)
+                        Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
+                        Key(m, "back10", "10 s", { engine.shift(-10_000) }, icon = Ph.Rewind)
+                        Key(m, "on10", "10 s", { engine.shift(10_000) }, icon = Ph.Skip)
+                        if (late > AT_LIVE) Key(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Ph.Next)
+                        app.lastChannel(c)?.let { Key(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Ph.Swap) }
+                        Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(c))) }, icon = Ph.Grid)
                         if (Hand.touch) {
-                            if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Pill(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Icons.AutoMirrored.Rounded.List)
-                            Pill(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Icons.Rounded.Subtitles)
+                            if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Key(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Ph.List)
+                            Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                         }
                         SleepPill(m)
                     }
                 }
-            } else if (shown != null) Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(horizontal = 24.dp, vertical = 18.dp)) {
+            } else if (shown != null) Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(horizontal = if (Hand.phone) 14.dp else 24.dp, vertical = if (Hand.phone) 10.dp else 18.dp)) {
                 val at = pendingSeek ?: position
                 val total = maxOf(0, player.duration)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text(shown.title, Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(shown.title, Modifier.weight(1f), style = if (Hand.phone) Type.row else Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(meta(subtitle(route, shown), if (total > at) stringResource(R.string.ends_at, clock(minuteClock() + total - at)) else null), style = Type.label, maxLines = 1)
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(if (Hand.phone) 2.dp else 12.dp))
                 SeekBar(if (total > 0) at.toFloat() / total else 0f) { if (total > 0) { pendingSeek = (it * total).toLong().coerceIn(0, maxOf(0, total - 2000)); touched++ } }
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween) { Text(time(at), style = Type.small); Text("-" + time(total - at), style = Type.small, color = Ink.soft) }
-                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = 10.dp).then(if (Hand.touch) Modifier.horizontalScroll(rememberScrollState()) else Modifier), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = if (Hand.phone) 4.dp else 10.dp).then(if (Hand.touch) Modifier.horizontalScroll(rememberScrollState()) else Modifier), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val running = player.playWhenReady && engine.generation >= 0 && (engine.playing || engine.buffering)
-                    Pill(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, initial = true)
-                    Pill(m, "back10", "", { nudge(-1, 0) }, icon = Icons.Rounded.Replay10)
-                    Pill(m, "on10", "", { nudge(1, 0) }, icon = Icons.Rounded.Forward10)
-                    Pill(m, "restart", stringResource(R.string.start_over), { player.seekTo(0); position = 0 }, icon = Icons.Rounded.Replay)
-                    Pill(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Icons.Rounded.Subtitles)
+                    Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
+                    Key(m, "back10", "10 s", { nudge(-1, 0) }, icon = Ph.Rewind)
+                    Key(m, "on10", "10 s", { nudge(1, 0) }, icon = Ph.Skip)
+                    Key(m, "restart", stringResource(R.string.start_over), { player.seekTo(0); position = 0 }, icon = Ph.Again)
+                    Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                     SleepPill(m)
-                    if (next != null) Pill(m, "next", stringResource(R.string.next_episode), { saveNow(); playNext() }, icon = Icons.Rounded.SkipNext)
+                    if (next != null) Key(m, "next", stringResource(R.string.next_episode), { saveNow(); playNext() }, icon = Ph.Next)
                 }
             }
             Panel.TRACKS -> TracksPanel(m, engine, Modifier.align(Alignment.CenterEnd)) { panel = Panel.NONE }
@@ -345,7 +349,7 @@ fun PlayerScreen(initial: Route) {
                 }
             }
             Panel.INFO -> (route as? Route.Channel)?.channel?.let { c ->
-                Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(20.dp)) { LiveInfo(m, c, late) }
+                Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(if (Hand.phone) 12.dp else 20.dp)) { LiveInfo(m, c, late) }
             }
             Panel.NEXT -> next?.let { e ->
                 var left by remember { mutableIntStateOf(10) }
@@ -354,16 +358,26 @@ fun PlayerScreen(initial: Route) {
                     Text(stringResource(R.string.next_in, left), style = Type.label, color = Ink.soft)
                     Text(stringResource(R.string.season_episode, e.season, e.number) + "  " + TitleCleaner.episode(e.title), Modifier.padding(vertical = 8.dp), style = Type.row, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Pill(m, "go", stringResource(R.string.play), { playNext() }, icon = Icons.Rounded.PlayArrow, initial = true)
+                        Pill(m, "go", stringResource(R.string.play), { playNext() }, icon = Ph.Play, initial = true)
                         Pill(m, "stop", stringResource(R.string.cancel), { nav.pop() })
                     }
                 }
             }
         } }
         }
-        if (Hand.touch && problem == null && (panel == Panel.CONTROLS || panel == Panel.INFO || engine.opening)) Box(Modifier.displayCutoutPadding().padding(16.dp)) {
-            RoundButton(remember { ScreenMemory() }, "leave", Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) { leave() }
+        if (Hand.touch && problem == null && (panel == Panel.CONTROLS || panel == Panel.INFO || engine.opening)) Row(Modifier.displayCutoutPadding().padding(16.dp), Arrangement.spacedBy(10.dp)) {
+            val om = remember { ScreenMemory() }
+            RoundButton(om, "leave", Ph.Back, stringResource(R.string.back)) { leave() }
+            if (!engine.opening) RoundButton(om, "lock", Ph.Unlock, stringResource(R.string.lock)) { panel = Panel.NONE; locked = true; asked++ }
         }
+        if (locked) {
+            // Swallows every touch, so that nothing below it reacts.
+            Box(Modifier.fillMaxSize().taps({ asked++ }) { asked++ })
+            AnimatedVisibility(asked > 0, Modifier.displayCutoutPadding().padding(16.dp), enter = fadeIn(), exit = fadeOut()) {
+                Pill(remember { ScreenMemory() }, "unlock", stringResource(R.string.unlock), { locked = false; asked = 0; panel = Panel.CONTROLS }, icon = Ph.Lock)
+            }
+        }
+        level?.let { LevelCard(it, Modifier.align(Alignment.TopCenter).displayCutoutPadding().padding(top = 18.dp)) }
         if (panel == Panel.CONTROLS || panel == Panel.INFO) Clock(Modifier.align(Alignment.TopEnd))
         if (engine.silent && problem == null) Toast(stringResource(R.string.audio_unsupported), Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
     } }
@@ -395,8 +409,8 @@ private fun Radio(item: Item, playing: Boolean) = Box(Modifier.fillMaxSize().bac
 /** What is on, what follows, and how far behind the broadcast this is. */
 @Composable
 private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long) = Row(verticalAlignment = Alignment.CenterVertically) {
-    Logo(c, Modifier.size(92.dp, 62.dp).clip(corner(10.dp)))
-    Spacer(Modifier.width(18.dp))
+    Logo(c, (if (Hand.phone) Modifier.size(60.dp, 42.dp) else Modifier.size(92.dp, 62.dp)).clip(corner(10.dp)))
+    Spacer(Modifier.width(if (Hand.phone) 12.dp else 18.dp))
     key(c.key) {
         val guide = rememberGuide(m, c, 100)
         val now = minuteClock()
@@ -417,15 +431,23 @@ private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long) = Row(verticalAlign
     }
 }
 
+private val Low get() = if (Hand.phone) 12.dp else 26.dp
+
+/** A button of the player. A phone shows only its picture, to leave room for the video. */
+@Composable
+private fun Key(m: ScreenMemory, key: String, text: String, onClick: () -> Unit, icon: ImageVector, initial: Boolean = false) =
+    if (Hand.phone) RoundButton(m, key, icon, text, onClick) else Pill(m, key, text, onClick, icon = icon, initial = initial)
+
 /** Each press asks for a longer time; after the longest it is off again. */
 @Composable
 private fun SleepPill(m: ScreenMemory) {
     val app = LocalApp.current
     val at = app.sleepAt
     val left = if (at == null) 0 else ((at - System.currentTimeMillis() + 59_000) / 60_000).toInt().coerceAtLeast(1)
-    Pill(m, "sleep", if (at == null) stringResource(R.string.sleep_timer) else minutes(left), {
-        app.sleepAt = nextSleep(left).takeIf { it > 0 }?.let { System.currentTimeMillis() + it * 60_000L }
-    }, icon = Icons.Rounded.Bedtime)
+    val press = { app.sleepAt = nextSleep(left).takeIf { it > 0 }?.let { System.currentTimeMillis() + it * 60_000L } }
+    // On a TV it stays one and the same button, so that it keeps the focus while its text changes.
+    if (Hand.phone && at == null) RoundButton(m, "sleep", Ph.Moon, stringResource(R.string.sleep_timer), press)
+    else Pill(m, "sleep", if (at == null) stringResource(R.string.sleep_timer) else minutes(left), press, icon = Ph.Moon)
 }
 
 private data class Open(val panel: Panel, val number: Int)

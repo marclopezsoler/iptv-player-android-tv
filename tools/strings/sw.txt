@@ -162,3 +162,16 @@ kids|Watoto
 music|Muziki
 how|Jinsi inavyofanya kazi
 how_scan|Ichanganue kwa kamera ya simu yako.
+similar_titles|Majina yanayofanana
+same_people|Waigizaji au mwongozaji sawa
+trailer|Trela
+no_trailer_app|Hakuna programu kwenye kifaa hiki inayoweza kufungua trela.
+lock|Funga skrini
+unlock|Fungua
+brightness|Mwangaza
+volume|Sauti
+no_undo|Hatua hii haiwezi kutenduliwa.
+recent_searches|Utafutaji wa karibuni
+explore|Gundua
+all_kinds|Zote
+space|Nafasi

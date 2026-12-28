@@ -163,4 +163,17 @@
     <string name="music">Muzyka</string>
     <string name="how">Jak to działa</string>
     <string name="how_scan">Zeskanuj go aparatem telefonu.</string>
+    <string name="similar_titles">Podobne tytuły</string>
+    <string name="same_people">Ci sami aktorzy lub reżyser</string>
+    <string name="trailer">Zwiastun</string>
+    <string name="no_trailer_app">Żadna aplikacja na tym urządzeniu nie może otworzyć zwiastuna.</string>
+    <string name="lock">Zablokuj ekran</string>
+    <string name="unlock">Odblokuj</string>
+    <string name="brightness">Jasność</string>
+    <string name="volume">Głośność</string>
+    <string name="no_undo">Tego nie można cofnąć.</string>
+    <string name="recent_searches">Ostatnie wyszukiwania</string>
+    <string name="explore">Odkrywaj</string>
+    <string name="all_kinds">Wszystko</string>
+    <string name="space">Spacja</string>
 </resources>

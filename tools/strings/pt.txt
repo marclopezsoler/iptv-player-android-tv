@@ -162,3 +162,16 @@ kids|Infantil
 music|Música
 how|Como funciona
 how_scan|Leia-o com a câmara do telemóvel.
+similar_titles|Títulos semelhantes
+same_people|Mesmos atores ou realizador
+trailer|Trailer
+no_trailer_app|Nenhuma aplicação deste dispositivo consegue abrir o trailer.
+lock|Bloquear o ecrã
+unlock|Desbloquear
+brightness|Brilho
+volume|Volume
+no_undo|Isto não pode ser anulado.
+recent_searches|Pesquisas recentes
+explore|Explorar
+all_kinds|Tudo
+space|Espaço

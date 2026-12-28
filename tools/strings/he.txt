@@ -162,3 +162,16 @@ kids|ילדים
 music|מוזיקה
 how|איך זה עובד
 how_scan|סרקו אותו במצלמת הטלפון.
+similar_titles|שמות דומים
+same_people|אותם שחקנים או במאי
+trailer|טריילר
+no_trailer_app|אין במכשיר הזה אפליקציה שיכולה לפתוח את הטריילר.
+lock|נעילת המסך
+unlock|ביטול הנעילה
+brightness|בהירות
+volume|עוצמת קול
+no_undo|אי אפשר לבטל את הפעולה הזו.
+recent_searches|חיפושים אחרונים
+explore|גילוי
+all_kinds|הכול
+space|רווח

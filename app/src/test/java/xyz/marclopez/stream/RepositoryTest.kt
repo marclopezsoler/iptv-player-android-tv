@@ -108,6 +108,44 @@ class RepositoryTest {
         assertEquals(link, ShelfLink.from(android.content.Intent.parseUri(text, android.content.Intent.URI_INTENT_SCHEME)))
     }
 
+    @Test fun relatedFilmsByNamePeopleAndCategory() = runBlocking {
+        fun info(cast: String, trailer: String) = """{"info":{"cast":"$cast","director":"Marta Roca","youtube_trailer":"$trailer"},"movie_data":{}}"""
+        answer("get_vod_categories", """[{"category_id":"1","category_name":"Drama"},{"category_id":"2","category_name":"Sea"},{"category_id":"3","category_name":"XXX"}]""")
+        answer("get_vod_streams", """[
+            {"stream_id":1,"name":"Night Harbour","category_id":"1","added":"9"},{"stream_id":2,"name":"Night Harbour 2: The Return","category_id":"2","added":"8"},
+            {"stream_id":3,"name":"Night Harbour 4K","category_id":"2","added":"7"},{"stream_id":4,"name":"Far Away","category_id":"2","added":"6"},
+            {"stream_id":5,"name":"Night Harbour Uncut","category_id":"3","added":"5"},{"stream_id":6,"name":"Lamp","category_id":"1","added":"4"},{"stream_id":7,"name":"Lamp","category_id":"1","added":"3"}]""")
+        val p = xtream()
+        suspend fun film(k: String) = repo.dao.item(p.id, Kind.MOVIE, k)!!
+        answer("get_vod_info", info("Anna Puig, Joan Serra", "https://www.youtube.com/watch?v=aqz-KE-bpKQ")); val d = repo.detail(p, film("1"))
+        assertEquals("aqz-KE-bpKQ", d!!.trailer)
+        assertEquals("nobody else is known yet", listOf("name", "category"), repo.related(p.id, film("1"), d).map { it.first })
+        repo.detail(p, film("4"))
+        val r = repo.related(p.id, film("1"), d).toMap()
+        assertTrue("2" in r.getValue("name").map { it.key }); assertFalse("adult", r.getValue("name").any { it.key == "5" }); assertFalse("itself", r.values.flatten().any { it.key == "1" })
+        assertEquals(listOf("4"), r.getValue("people").map { it.key })
+        assertEquals("the same film once", 1, r.getValue("category").count { it.title == "Lamp" })
+    }
+
+    @Test fun theClosestTitleComesFirst() {
+        fun i(k: Kind, t: String) = Item(profileId = 1, kind = k, key = t, title = t, rawTitle = t, searchText = t.lowercase(), categoryId = "1", position = 0)
+        val r = SearchResults(listOf(i(Kind.MOVIE, "Newsies")), listOf(i(Kind.SERIES, "The News")), listOf(i(Kind.LIVE, "News")))
+        assertEquals("News", r.best("news")!!.title); assertEquals("Newsies", r.best("newsi")!!.title); assertNull(SearchResults().best("x"))
+    }
+
+    @Test fun cornersLeaveOutWhatIsHidden() = runBlocking {
+        val p = xtream(); val c = repo.corners(p)
+        assertEquals(listOf("Acción"), c.map { it.category.name })
+    }
+
+    @Test fun trailersAreOnlyEverNames() {
+        val c = { s: String? -> XtreamClient.trailerId(s) }
+        assertEquals("aqz-KE-bpKQ", c("aqz-KE-bpKQ")); assertEquals("aqz-KE-bpKQ", c("https://youtu.be/aqz-KE-bpKQ?t=3")); assertEquals("aqz-KE-bpKQ", c("https://www.youtube.com/watch?v=aqz-KE-bpKQ&x=1"))
+        for (bad in listOf(null, "", "intent://evil#Intent;end", "https://example.com/", "javascript:alert(1)")) assertNull(c(bad))
+    }
+
+    @Test fun lettersIgnoreAccents() { assertEquals("A", xyz.marclopez.stream.ui.letterOf("Åland")); assertEquals("E", xyz.marclopez.stream.ui.letterOf("États-Unis")); assertEquals("N", xyz.marclopez.stream.ui.letterOf("ñu")) }
+
     @Test fun loginProblems() = runBlocking {
         fun problem(body: String): Problem {
             answer("login", body)

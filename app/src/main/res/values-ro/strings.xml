@@ -163,4 +163,17 @@
     <string name="music">Muzică</string>
     <string name="how">Cum funcționează</string>
     <string name="how_scan">Scanează-l cu camera telefonului.</string>
+    <string name="similar_titles">Titluri asemănătoare</string>
+    <string name="same_people">Aceiași actori sau regizor</string>
+    <string name="trailer">Trailer</string>
+    <string name="no_trailer_app">Nicio aplicație de pe acest dispozitiv nu poate deschide trailerul.</string>
+    <string name="lock">Blochează ecranul</string>
+    <string name="unlock">Deblochează</string>
+    <string name="brightness">Luminozitate</string>
+    <string name="volume">Volum</string>
+    <string name="no_undo">Această acțiune nu poate fi anulată.</string>
+    <string name="recent_searches">Căutări recente</string>
+    <string name="explore">Explorați</string>
+    <string name="all_kinds">Toate</string>
+    <string name="space">Spațiu</string>
 </resources>

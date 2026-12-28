@@ -163,4 +163,17 @@
     <string name="music">Musique</string>
     <string name="how">Comment ça marche</string>
     <string name="how_scan">Scannez-le avec l\'appareil photo de votre téléphone.</string>
+    <string name="similar_titles">Titres similaires</string>
+    <string name="same_people">Mêmes acteurs ou réalisateur</string>
+    <string name="trailer">Bande-annonce</string>
+    <string name="no_trailer_app">Aucune application de cet appareil ne peut ouvrir la bande-annonce.</string>
+    <string name="lock">Verrouiller l\'écran</string>
+    <string name="unlock">Déverrouiller</string>
+    <string name="brightness">Luminosité</string>
+    <string name="volume">Volume</string>
+    <string name="no_undo">Cette action est irréversible.</string>
+    <string name="recent_searches">Recherches récentes</string>
+    <string name="explore">Explorer</string>
+    <string name="all_kinds">Tout</string>
+    <string name="space">Espace</string>
 </resources>

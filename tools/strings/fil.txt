@@ -162,3 +162,16 @@ kids|Pambata
 music|Musika
 how|Paano ito gumagana
 how_scan|I-scan gamit ang camera ng telepono mo.
+similar_titles|Mga katulad na pamagat
+same_people|Parehong artista o direktor
+trailer|Trailer
+no_trailer_app|Walang app sa device na ito na makakapagbukas ng trailer.
+lock|I-lock ang screen
+unlock|I-unlock
+brightness|Liwanag
+volume|Volume
+no_undo|Hindi na ito mababawi.
+recent_searches|Mga kamakailang paghahanap
+explore|Mag-explore
+all_kinds|Lahat
+space|Espasyo

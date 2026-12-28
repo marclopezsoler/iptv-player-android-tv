@@ -162,3 +162,16 @@ kids|Дітям
 music|Музика
 how|Як це працює
 how_scan|Відскануйте камерою телефона.
+similar_titles|Схожі назви
+same_people|Ті самі актори або режисер
+trailer|Трейлер
+no_trailer_app|На цьому пристрої немає застосунку, який може відкрити трейлер.
+lock|Заблокувати екран
+unlock|Розблокувати
+brightness|Яскравість
+volume|Гучність
+no_undo|Цю дію не можна скасувати.
+recent_searches|Недавні пошуки
+explore|Огляд
+all_kinds|Усе
+space|Пробіл

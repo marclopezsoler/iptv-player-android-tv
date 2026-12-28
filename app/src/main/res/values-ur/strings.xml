@@ -163,4 +163,17 @@
     <string name="music">موسیقی</string>
     <string name="how">یہ کیسے کام کرتا ہے</string>
     <string name="how_scan">اسے اپنے فون کے کیمرے سے اسکین کریں۔</string>
+    <string name="similar_titles">ملتے جلتے عنوانات</string>
+    <string name="same_people">وہی اداکار یا ہدایت کار</string>
+    <string name="trailer">ٹریلر</string>
+    <string name="no_trailer_app">اس ڈیوائس پر کوئی ایپ ٹریلر نہیں کھول سکتی۔</string>
+    <string name="lock">اسکرین لاک کریں</string>
+    <string name="unlock">ان لاک کریں</string>
+    <string name="brightness">چمک</string>
+    <string name="volume">آواز</string>
+    <string name="no_undo">اسے واپس نہیں لیا جا سکتا۔</string>
+    <string name="recent_searches">حالیہ تلاشیں</string>
+    <string name="explore">دریافت کریں</string>
+    <string name="all_kinds">سب</string>
+    <string name="space">خالی جگہ</string>
 </resources>

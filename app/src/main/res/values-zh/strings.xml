@@ -163,4 +163,17 @@
     <string name="music">音乐</string>
     <string name="how">使用说明</string>
     <string name="how_scan">用手机相机扫描。</string>
+    <string name="similar_titles">相似片名</string>
+    <string name="same_people">相同演员或导演</string>
+    <string name="trailer">预告片</string>
+    <string name="no_trailer_app">此设备上没有可打开预告片的应用。</string>
+    <string name="lock">锁定屏幕</string>
+    <string name="unlock">解锁</string>
+    <string name="brightness">亮度</string>
+    <string name="volume">音量</string>
+    <string name="no_undo">此操作无法撤销。</string>
+    <string name="recent_searches">最近搜索</string>
+    <string name="explore">探索</string>
+    <string name="all_kinds">全部</string>
+    <string name="space">空格</string>
 </resources>

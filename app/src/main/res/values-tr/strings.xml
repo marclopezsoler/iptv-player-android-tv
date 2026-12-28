@@ -163,4 +163,17 @@
     <string name="music">Müzik</string>
     <string name="how">Nasıl çalışır</string>
     <string name="how_scan">Telefonunuzun kamerasıyla tarayın.</string>
+    <string name="similar_titles">Benzer adlar</string>
+    <string name="same_people">Aynı oyuncular veya yönetmen</string>
+    <string name="trailer">Fragman</string>
+    <string name="no_trailer_app">Bu cihazda fragmanı açabilecek bir uygulama yok.</string>
+    <string name="lock">Ekranı kilitle</string>
+    <string name="unlock">Kilidi aç</string>
+    <string name="brightness">Parlaklık</string>
+    <string name="volume">Ses düzeyi</string>
+    <string name="no_undo">Bu işlem geri alınamaz.</string>
+    <string name="recent_searches">Son aramalar</string>
+    <string name="explore">Keşfet</string>
+    <string name="all_kinds">Tümü</string>
+    <string name="space">Boşluk</string>
 </resources>

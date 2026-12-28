@@ -163,4 +163,17 @@
     <string name="music">Tónlist</string>
     <string name="how">Svona virkar þetta</string>
     <string name="how_scan">Skannaðu hann með myndavél símans.</string>
+    <string name="similar_titles">Svipaðir titlar</string>
+    <string name="same_people">Sömu leikarar eða leikstjóri</string>
+    <string name="trailer">Stikla</string>
+    <string name="no_trailer_app">Ekkert forrit í þessu tæki getur opnað stikluna.</string>
+    <string name="lock">Læsa skjánum</string>
+    <string name="unlock">Opna lás</string>
+    <string name="brightness">Birtustig</string>
+    <string name="volume">Hljóðstyrkur</string>
+    <string name="no_undo">Ekki er hægt að afturkalla þetta.</string>
+    <string name="recent_searches">Nýlegar leitir</string>
+    <string name="explore">Kanna</string>
+    <string name="all_kinds">Allt</string>
+    <string name="space">Bil</string>
 </resources>

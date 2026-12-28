@@ -162,3 +162,16 @@ kids|ছোটদের
 music|সঙ্গীত
 how|এটি কীভাবে কাজ করে
 how_scan|আপনার ফোনের ক্যামেরা দিয়ে স্ক্যান করুন।
+similar_titles|একই রকম নাম
+same_people|একই অভিনেতা বা পরিচালক
+trailer|ট্রেলার
+no_trailer_app|এই ডিভাইসের কোনো অ্যাপ ট্রেলারটি খুলতে পারে না।
+lock|স্ক্রিন লক করুন
+unlock|আনলক করুন
+brightness|উজ্জ্বলতা
+volume|ভলিউম
+no_undo|এটি আর ফেরানো যাবে না।
+recent_searches|সাম্প্রতিক অনুসন্ধান
+explore|অন্বেষণ
+all_kinds|সব
+space|স্পেস

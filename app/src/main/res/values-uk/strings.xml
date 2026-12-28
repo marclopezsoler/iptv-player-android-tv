@@ -163,4 +163,17 @@
     <string name="music">Музика</string>
     <string name="how">Як це працює</string>
     <string name="how_scan">Відскануйте камерою телефона.</string>
+    <string name="similar_titles">Схожі назви</string>
+    <string name="same_people">Ті самі актори або режисер</string>
+    <string name="trailer">Трейлер</string>
+    <string name="no_trailer_app">На цьому пристрої немає застосунку, який може відкрити трейлер.</string>
+    <string name="lock">Заблокувати екран</string>
+    <string name="unlock">Розблокувати</string>
+    <string name="brightness">Яскравість</string>
+    <string name="volume">Гучність</string>
+    <string name="no_undo">Цю дію не можна скасувати.</string>
+    <string name="recent_searches">Недавні пошуки</string>
+    <string name="explore">Огляд</string>
+    <string name="all_kinds">Усе</string>
+    <string name="space">Пробіл</string>
 </resources>

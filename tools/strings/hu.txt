@@ -162,3 +162,16 @@ kids|Gyerekek
 music|Zene
 how|Hogyan működik
 how_scan|Olvasd be a telefonod kamerájával.
+similar_titles|Hasonló címek
+same_people|Azonos színészek vagy rendező
+trailer|Előzetes
+no_trailer_app|Ezen az eszközön egyetlen alkalmazás sem tudja megnyitni az előzetest.
+lock|Képernyő zárolása
+unlock|Feloldás
+brightness|Fényerő
+volume|Hangerő
+no_undo|Ez nem vonható vissza.
+recent_searches|Legutóbbi keresések
+explore|Felfedezés
+all_kinds|Összes
+space|Szóköz

@@ -162,3 +162,16 @@ kids|Deti
 music|Hudba
 how|Ako to funguje
 how_scan|Naskenujte ho fotoaparátom telefónu.
+similar_titles|Podobné názvy
+same_people|Rovnakí herci alebo režisér
+trailer|Trailer
+no_trailer_app|Žiadna aplikácia v tomto zariadení nedokáže otvoriť trailer.
+lock|Zamknúť obrazovku
+unlock|Odomknúť
+brightness|Jas
+volume|Hlasitosť
+no_undo|Túto akciu nemožno vrátiť späť.
+recent_searches|Posledné hľadania
+explore|Objavovať
+all_kinds|Všetko
+space|Medzera

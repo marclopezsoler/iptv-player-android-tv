@@ -6,6 +6,11 @@ import android.content.Context
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.net.Uri
+import android.media.AudioManager
+import android.provider.Settings
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.shape.RoundedCornerShape
+import kotlin.math.roundToInt
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -18,12 +23,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -95,6 +102,9 @@ fun Beside(head: @Composable () -> Unit, content: @Composable (Modifier) -> Unit
 }
 
 /** The sections, with the menu within reach of a thumb. */
+/** What the floating menu covers at the bottom of a phone. */
+val PhoneBar = 84.dp
+
 @Composable
 fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
     val tabs = if (LocalProfile.current.login == Login.FREE) listOf(Tab.LIVE, Tab.SEARCH, Tab.SETTINGS) else Tab.entries
@@ -105,29 +115,30 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
     fun go(t: Tab) { if (t == Tab.SEARCH) typeNow.value = true; tab = t; m.values["tab"] = t }
     BackHandler { if (tab != tabs.first()) go(tabs.first()) else onExit() }
     val current = memories.getValue(tab)
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            key(tab) { Appear(Unit, dy = 10.dp, modifier = Modifier.fillMaxSize()) {
-                when (tab) {
-                    Tab.HOME -> HomeScreen(current, {}, ::go)
-                    Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, {}, {})
-                    Tab.SERIES -> BrowseScreen(current, Kind.SERIES, {}, {})
-                    Tab.LIVE -> LiveScreen(current) {}
-                    Tab.SEARCH -> SearchScreen(current, typeNow)
-                    Tab.SETTINGS -> SettingsScreen(current, profiles, tab = true)
-                }
-            } }
-        }
-        if (WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) == 0) Row(Modifier.fillMaxWidth().background(Ink.ground).padding(top = 6.dp, bottom = 4.dp)) {
-            for (t in tabs) {
-                val (icon, name) = when (t) {
-                    Tab.HOME -> Icons.Rounded.Home to R.string.home; Tab.FILMS -> Icons.Rounded.Movie to R.string.films; Tab.SERIES -> Icons.Rounded.VideoLibrary to R.string.series
-                    Tab.LIVE -> Icons.Rounded.LiveTv to R.string.live; Tab.SEARCH -> Icons.Rounded.Search to R.string.search; Tab.SETTINGS -> Icons.Rounded.Settings to R.string.settings
-                }
-                val color = if (t == tab) Ink.text else Ink.soft
-                Column(Modifier.weight(1f).clickable(remember { MutableInteractionSource() }, null) { go(t) }.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Sign(icon, null, 24.dp, color)
-                    Text(stringResource(name), Modifier.padding(top = 3.dp, start = 2.dp, end = 2.dp), style = Type.small, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Box(Modifier.fillMaxSize()) {
+        if (tab == Tab.SETTINGS || tab == Tab.SEARCH || tab == Tab.LIVE) Backdrop() else GlassGround()
+        key(tab) { Appear(Unit, dy = 10.dp, modifier = Modifier.fillMaxSize()) {
+            when (tab) {
+                Tab.HOME -> HomeScreen(current, {}, ::go)
+                Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, {}, {})
+                Tab.SERIES -> BrowseScreen(current, Kind.SERIES, {}, {})
+                Tab.LIVE -> LiveScreen(current) {}
+                Tab.SEARCH -> SearchScreen(current, typeNow)
+                Tab.SETTINGS -> SettingsScreen(current, profiles, {})
+            }
+        } }
+        if (WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) == 0) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(PhoneBar + 24.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9060608)))))
+            Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(62.dp).glass(31.dp).padding(5.dp)) {
+                for (t in tabs) {
+                    val on = t == tab
+                    val (icon, name) = when (t) {
+                        Tab.HOME -> (if (on) Ph.HomeOn else Ph.Home) to R.string.home; Tab.FILMS -> (if (on) Ph.FilmOn else Ph.Film) to R.string.films; Tab.SERIES -> (if (on) Ph.SeriesOn else Ph.Series) to R.string.series
+                        Tab.LIVE -> (if (on) Ph.TvOn else Ph.Tv) to R.string.live; Tab.SEARCH -> (if (on) Ph.SearchOn else Ph.Search) to R.string.search; Tab.SETTINGS -> (if (on) Ph.GearOn else Ph.Gear) to R.string.settings
+                    }
+                    Box(Modifier.weight(1f).fillMaxHeight().clip(CircleShape).wash(if (on) Color(0x3DFFFFFF) else Color(0x00FFFFFF)).clickable(remember { MutableInteractionSource() }, null, role = Role.Tab) { go(t) }.semantics { selected = on }, Alignment.Center) {
+                        Sign(icon, stringResource(name), 25.dp, if (on) Ink.text else Color(0xB8FFFFFF))
+                    }
                 }
             }
         }
@@ -152,7 +163,7 @@ fun PhoneHome(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, channels: 
     // What was watched last joins at the start, where a list that keeps its place would hide it.
     val newest = rows.first().let { "${it.first}/${it.second.first().key}" }
     LaunchedEffect(newest) { if (m.values.put("newest", newest) != newest) m.row("${rows.first().first}", 7).scrollToItem(0) }
-    LazyColumn(Modifier.fillMaxSize(), m.list("phone"), contentPadding = PaddingValues(bottom = 20.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), m.list("phone"), contentPadding = PaddingValues(bottom = PhoneBar)) {
         if (lead != null) item(key = "lead") {
             val detail by loaded(m, "detail/${lead.key}", lead.key) { try { app.repo.detail(p, lead.item) } catch (_: SourceException) { null } }
             Column {
@@ -163,8 +174,8 @@ fun PhoneHome(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, channels: 
                     Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                         Pill(m, "play", stringResource(if (lead.progress != null) R.string.resume else R.string.play), {
                             if (lead.progress != null || lead.item.kind != Kind.MOVIE) scope.start(lead, app, nav, channels, null) else nav.push(Route.Film(lead.item, 0))
-                        }, icon = Icons.Rounded.PlayArrow)
-                        Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(lead.item)) }, icon = Icons.Rounded.Info)
+                        }, icon = Ph.Play)
+                        Pill(m, "more", stringResource(R.string.details), { nav.push(Route.Details(lead.item)) }, icon = Ph.Info)
                     }
                 }
             }
@@ -195,42 +206,83 @@ fun TouchGuide(m: ScreenMemory, category: String?) {
     LaunchedEffect(Unit) { if (p.login != Login.XTREAM && list.take(20).all { repo.guide(p, it, now, now + HOUR / 2).isEmpty() }) repo.refreshGuide(p.id, force = true) }
     val set = remember(app.prefs.reminders) { app.prefs.reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
     val reminded = stringResource(R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
-    LazyColumn(Modifier.fillMaxSize(), m.list("guide"), contentPadding = PaddingValues(top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), m.list("guide"), contentPadding = PaddingValues(top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item(key = "title") { Text(meta(stringResource(R.string.guide), named?.name), Modifier.padding(horizontal = Side), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         items(list, key = { it.key }) { c ->
             val guide by loaded(m, "guide/${c.key}", version, now / HOUR) { repo.guide(p, c, now, now + 24 * HOUR, whole = true) }
             val ahead = guide.orEmpty().filter { it.stop > now }
-            Column {
-                Row(Modifier.fillMaxWidth().padding(horizontal = Side), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                    Row(Modifier.weight(1f).clickable(remember { MutableInteractionSource() }, null) { nav.push(Route.Channel(c, list)) }, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                        Logo(c, Modifier.size(56.dp, 40.dp).clip(corner(7.dp)))
-                        Text(c.title, style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    if (c.archiveDays > 0 && p.login == Login.XTREAM) RoundButton(m, "past/${c.key}", Icons.Rounded.History, stringResource(R.string.catch_up)) { nav.push(Route.CatchUp(c)) }
+            // One strip per channel: who it is, and what it shows, without a gap between them.
+            Row(Modifier.padding(start = Side).fillMaxWidth().height(82.dp).clip(RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)).background(Ink.raised), verticalAlignment = Alignment.CenterVertically) {
+                Column(
+                    Modifier.width(88.dp).fillMaxHeight().clickable(remember { MutableInteractionSource() }, null) { nav.push(Route.Channel(c, list)) }.padding(horizontal = 8.dp),
+                    Arrangement.Center, Alignment.CenterHorizontally,
+                ) {
+                    Logo(c, Modifier.size(54.dp, 36.dp).clip(corner(7.dp)))
+                    Text(c.title, Modifier.padding(top = 5.dp), style = Type.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                if (guide == null) Placeholders(210.dp, 76.dp, 3, Modifier.padding(start = Side, top = 9.dp))
-                else if (ahead.isEmpty()) Text(stringResource(R.string.no_guide), Modifier.padding(start = Side, top = 9.dp), style = Type.small, color = Ink.soft)
-                else LazyRow(Modifier.padding(top = 9.dp), m.list("row/${c.key}"), contentPadding = PaddingValues(horizontal = Side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (guide == null) Placeholders(200.dp, 82.dp, 2)
+                else if (ahead.isEmpty()) Text(stringResource(R.string.no_guide), Modifier.padding(start = 14.dp), style = Type.small, color = Ink.soft)
+                else LazyRow(Modifier.fillMaxSize(), m.list("row/${c.key}"), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                    if (c.archiveDays > 0 && p.login == Login.XTREAM) item(key = "past") {
+                        Box(Modifier.width(44.dp).fillMaxHeight().background(Ink.lit).clickable(remember { MutableInteractionSource() }, null) { nav.push(Route.CatchUp(c)) }, Alignment.Center) { Sign(Ph.History, stringResource(R.string.catch_up), 20.dp, Ink.text) }
+                    }
                     items(ahead, key = { it.start }) { x ->
                         val on = x.start <= now
-                        Focusable(m, "${c.key}/${x.start}", {
-                            if (on) nav.push(Route.Channel(c, list))
-                            else app.notice.value = if (app.prefs.remind(Reminder(p.id, c.key, c.title, x.title, x.start))) reminded else forgotten
-                        }) {
-                            Column(Modifier.size(210.dp, 76.dp).background(if (on) Ink.lit else Ink.raised).padding(horizontal = 12.dp, vertical = 9.dp)) {
-                                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                                    Text(clock(x.start) + " – " + clock(x.stop), style = Type.small, color = Ink.soft)
-                                    if (!on) Sign(if (c.key to x.start in set) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone, stringResource(R.string.reminder_set).takeIf { c.key to x.start in set }, 16.dp, if (c.key to x.start in set) Ink.text else Ink.soft)
-                                }
-                                Text(x.title, Modifier.weight(1f).padding(top = 4.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                if (on) Bar((now - x.start).toFloat() / (x.stop - x.start), Modifier.fillMaxWidth(), 3.dp, Ink.live)
+                        val bell = c.key to x.start in set
+                        Column(
+                            Modifier.width(if (on) 214.dp else 176.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
+                                if (on) nav.push(Route.Channel(c, list))
+                                else app.notice.value = if (app.prefs.remind(Reminder(p.id, c.key, c.title, x.title, x.start))) reminded else forgotten
+                            }.padding(horizontal = 12.dp, vertical = 10.dp),
+                        ) {
+                            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                                Text(clock(x.start) + " – " + clock(x.stop), style = Type.small, color = Ink.soft)
+                                if (!on) Sign(if (bell) Ph.BellOn else Ph.Bell, reminded.takeIf { bell }, 16.dp, if (bell) Ink.text else Ink.soft)
                             }
+                            Text(x.title, Modifier.weight(1f).padding(top = 4.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (on) Bar((now - x.start).toFloat() / (x.stop - x.start), Modifier.fillMaxWidth(), 3.dp, Ink.live)
                         }
                     }
                 }
             }
         }
     }
+}
+
+/** What a finger moving up or down over the video is changing. */
+class Level(val sound: Boolean, val value: Float)
+
+/** Up and down on the left half is brightness, on the right half volume. The edges belong to the system. */
+fun Modifier.swipes(activity: Activity, onLevel: (Level) -> Unit): Modifier = composed {
+    val told by rememberUpdatedState(onLevel)
+    val audio = remember { activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    // The screen's own brightness comes back with the end of the video.
+    DisposableEffect(Unit) { onDispose { activity.window.attributes = activity.window.attributes.apply { screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE } } }
+    pointerInput(Unit) {
+        var sound = false; var value = -1f
+        val most = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        detectVerticalDragGestures(onDragStart = { at ->
+            sound = at.x > size.width / 2
+            val edge = 40.dp.toPx()
+            value = if (at.y < edge || at.y > size.height - edge) -1f
+                else if (sound) audio.getStreamVolume(AudioManager.STREAM_MUSIC).toFloat() / most
+                else activity.window.attributes.screenBrightness.takeIf { it >= 0 } ?: (Settings.System.getInt(activity.contentResolver, Settings.System.SCREEN_BRIGHTNESS, 128) / 255f)
+        }) { change, by ->
+            if (value < 0) return@detectVerticalDragGestures
+            change.consume()
+            value = (value - by / (size.height * .75f)).coerceIn(0f, 1f)
+            // Some phones keep the volume to themselves while they are set not to disturb.
+            if (sound) try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, (value * most).roundToInt(), 0) } catch (_: SecurityException) { }
+            else activity.window.attributes = activity.window.attributes.apply { screenBrightness = value.coerceAtLeast(.01f) }
+            told(Level(sound, value))
+        }
+    }
+}
+
+@Composable
+fun LevelCard(level: Level, modifier: Modifier) = Row(modifier.glass().padding(horizontal = 18.dp, vertical = 12.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    Sign(if (level.sound) Ph.Sound else Ph.Sun, stringResource(if (level.sound) R.string.volume else R.string.brightness), 20.dp, Ink.text)
+    Bar(level.value, Modifier.width(130.dp), 5.dp)
 }
 
 /** A tap shows or hides the controls; two on one half of the picture go back or forward. */
