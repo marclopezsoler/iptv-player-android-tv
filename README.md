@@ -72,8 +72,13 @@ The translations were written by an AI and have not been checked by native speak
 
 Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Google TV (HD output); other devices are untested.
 
-1. Download `stream.apk` from [Releases](../../releases/latest).
-2. Install it with a file manager on the TV, or from a computer: `adb install stream.apk`
+Pick one:
+
+- **Type an address on the TV:** install Downloader from Google Play, open it and type `stream.marclopez.xyz/tv`.
+- **Get updates too:** add `https://github.com/marclopezsoler/iptv-player-android-tv` in [Obtainium](https://github.com/ImranR98/Obtainium), an open source app that installs from the source and tells you about new versions.
+- **Use the file:** download `stream.apk` from [Releases](../../releases/latest) and open it with a file manager on the TV, or from a computer: `adb install stream.apk`
+
+Downloader and Obtainium are made by others, with their own privacy rules.
 
 ## Privacy and security
 
@@ -123,6 +128,6 @@ For a signed release build, create `signing/stream.jks` with a key named `stream
 
 ## Licence
 
-GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typefaces are under the SIL Open Font License: [Inter](docs/Inter-LICENSE.txt), [Jersey](docs/Jersey-LICENSE.txt), [Righteous](docs/Righteous-LICENSE.txt) and [Oxanium](docs/Oxanium-LICENSE.txt), plus [Bagel Fat One](docs/BagelFatOne-LICENSE.txt) and [Figtree](docs/Figtree-LICENSE.txt) on the website.
+GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typefaces are under the SIL Open Font License: [Inter](docs/Inter-LICENSE.txt), [Jersey](docs/Jersey-LICENSE.txt), [Righteous](docs/Righteous-LICENSE.txt) and [Oxanium](docs/Oxanium-LICENSE.txt).
 
 Not affiliated with any IPTV provider or with Google.

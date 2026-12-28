@@ -37,7 +37,7 @@ big.resize((192, 192), Image.LANCZOS).save(f"{root}/docs/site/icon.png", optimiz
 
 # The picture shown when somebody shares the website's address: the top of the page, seen through both lenses.
 # The page's own large picture, docs/site/hero.webp, is tools/logo.py rendered at 1800 pixels.
-share = Image.new("RGB", (1200, 630), (255, 74, 88)); share.paste((60, 195, 255), (600, 0, 1200, 630))
-d = ImageDraw.Draw(share); f = ImageFont.truetype(f"{root}/tools/BagelFatOne.ttf", 330); d.text((600, 292), "Stream", font=f, fill=(13, 13, 16), anchor="ms")
+share = Image.new("RGB", (1200, 630), (255, 194, 187)); share.paste((191, 229, 248), (600, 0, 1200, 630))
+d = ImageDraw.Draw(share); f = ImageFont.truetype(f"{res}/font/inter.ttf", 330); f.set_variation_by_axes([32, 650]); d.text((600, 290), "Stream", font=f, fill=(13, 13, 16), anchor="ms")
 place(share, 600, 452, 430)
 share.save(f"{root}/docs/site/share.jpg", quality=90)

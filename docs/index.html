@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stream: a private IPTV player for Android TV</title>
 <meta name="description" content="A private, open source IPTV player for Android TV and Google TV. No ads, no trackers, no account. Your keys never leave your TV.">
-<meta name="theme-color" content="#ff4a58">
+<meta name="theme-color" content="#ffc2bb">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="Stream: a private IPTV player for Android TV">
@@ -17,42 +17,41 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stream.marclopez.xyz/">
 <link rel="icon" href="site/icon.png">
-<link rel="preload" href="site/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="site/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Bagel;src:url(site/bagel.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Figtree;src:url(site/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Inter;src:url(site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Pixel;src:url(site/pixel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Retro;src:url(site/retro.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Neon;src:url(site/neo.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0}
-:root{--red:#ff4a58;--blue:#3cc3ff;--ink:#0d0d10;--pad:clamp(1.25rem,4vw,4rem)}
+:root{--red:#ffc2bb;--blue:#bfe5f8;--lens-red:#ff4a58;--lens-blue:#2fb4f2;--ink:#0d0d10;--pad:clamp(1.25rem,4vw,4rem)}
 html{scroll-behavior:smooth;background:#fff}
-body{font:500 1.125rem/1.5 Figtree,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+body{font:450 1.0625rem/1.55 Inter,system-ui,sans-serif;font-optical-sizing:auto;color:var(--ink);overflow-x:clip}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em}
 img{display:block;width:100%;height:auto}
-h1,h2{font-family:Bagel,Figtree,sans-serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
-h2{font-size:clamp(2.6rem,7vw,6rem);text-wrap:balance}
+h1,h2{font-weight:650;line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(2.4rem,6vw,5.25rem);text-wrap:balance}
 :focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 code{font:.92em ui-monospace,Menlo,monospace}
 
 /* One page seen through both lenses. */
-.hero{position:relative;overflow:hidden;min-height:61vw;padding:clamp(1rem,2vw,1.75rem) var(--pad) 0;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%);display:grid;grid-template:auto 1fr/1fr 1fr}
-h1{grid-column:1/-1;text-align:center;font-size:27.5vw;line-height:.86;white-space:nowrap}
-.ball{position:absolute;left:50%;top:20.5vw;width:46vw;margin-left:-23vw;transform:rotate(var(--tilt,0deg));transition:transform .35s ease-out}
+.hero{--ball:min(47vw,76vh);--ball:min(47vw,76dvh);position:relative;overflow:hidden;height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%);display:grid;grid-template:auto 1fr/1fr 1fr}
+h1{grid-column:1/-1;text-align:center;font-size:min(27.5vw,47vh);font-size:min(27.5vw,47dvh);line-height:1.02;letter-spacing:-.055em;white-space:nowrap}
+.ball{position:absolute;left:50%;bottom:calc(var(--ball)*-.1);width:var(--ball);margin-left:calc(var(--ball)/-2);transform:rotate(var(--tilt,0deg));transition:transform .35s ease-out}
 .hero p,.get{position:relative;align-self:end;padding-bottom:clamp(1.5rem,3vw,3rem)}
 .hero p{font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;font-weight:600;max-width:11.5em}
 .get{justify-self:end;text-align:right}
-.btn{display:inline-block;background:var(--ink);color:#fff;font:400 clamp(1.25rem,1.9vw,1.8rem)/1 Bagel,Figtree,sans-serif;text-decoration:none;padding:.8em 1.1em;border-radius:.5em}
+.btn{display:inline-block;background:var(--ink);color:#fff;font:650 clamp(1.25rem,1.9vw,1.8rem)/1 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:.8em 1.1em;border-radius:.5em}
 .btn:hover{background:#fff;color:var(--ink)}
-.get small{display:block;max-width:15em;margin-left:auto;margin-top:.8rem;font-size:1rem;font-weight:600}
+.get small{display:block;max-width:16em;margin:.8rem 0 0 auto;font-size:1rem;font-weight:600}
 
 section{padding:clamp(4rem,9vw,8.5rem) var(--pad)}
 .looks{display:grid;gap:2rem clamp(2rem,5vw,5rem)}
 .names{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
-.names button{font:400 clamp(1.7rem,3.3vw,3rem)/1.25 Bagel,sans-serif;color:#8b8b93;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
+.names button{font:650 clamp(1.7rem,3.3vw,3rem)/1.25 Inter,sans-serif;letter-spacing:-.03em;color:#8b8b93;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
 .names button:hover{color:var(--ink)}
-.names button[aria-selected=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-color:var(--red)}
-.names button:nth-child(even)[aria-selected=true]{text-decoration-color:var(--blue)}
+.names button[aria-selected=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-color:var(--lens-red)}
+.names button:nth-child(even)[aria-selected=true]{text-decoration-color:var(--lens-blue)}
 .names .px{font-family:Pixel}.names .rt{font-family:Retro}.names .ne{font-family:Neon;font-weight:600}
 .screen{position:relative;aspect-ratio:16/9;background:var(--ink)}
 .screen img{position:absolute;inset:0;opacity:0;transition:opacity .35s}
@@ -80,28 +79,29 @@ figcaption{margin-top:.8rem;max-width:34em}
 table{width:100%;border-collapse:collapse;margin-top:clamp(2rem,4vw,3.5rem)}
 caption{text-align:left;font-weight:700;padding-bottom:.6rem}
 th,td{text-align:left;vertical-align:baseline;padding:1.1rem 0;border-top:3px solid var(--ink)}
-th{font:400 clamp(1.35rem,2.6vw,2.3rem)/1.05 Bagel,Figtree,sans-serif;width:42%;padding-right:1.5rem}
+th{font:650 clamp(1.35rem,2.6vw,2.3rem)/1.05 Inter,sans-serif;letter-spacing:-.03em;width:42%;padding-right:1.5rem}
 td{font-size:1.15rem;font-weight:600}
-.us th,.us td{font:400 clamp(2.2rem,6vw,5.2rem)/1 Bagel,Figtree,sans-serif}
+.us th,.us td{font:650 clamp(2.2rem,6vw,5.2rem)/1 Inter,sans-serif;letter-spacing:-.03em}
 .who .more{margin-top:2rem}
 
 .in{background:var(--red)}
-.in ol{list-style:none;padding:0;counter-reset:n;margin:clamp(2rem,4vw,3.5rem) 0;display:grid;gap:2rem clamp(1.5rem,4vw,4rem)}
-.in li{counter-increment:n;font-size:1.25rem;font-weight:600;line-height:1.4}
-.in li::before{content:counter(n);display:block;font:400 clamp(4rem,8vw,7rem)/.9 Bagel,Figtree,sans-serif;margin-bottom:.6rem}
-@media(min-width:900px){.in ol{grid-template-columns:repeat(3,1fr)}}
+.ways{display:grid;gap:2.5rem clamp(1.5rem,4vw,4rem);margin:clamp(2rem,4vw,3.5rem) 0}
+.ways>div{border-top:3px solid var(--ink);padding-top:1.1rem}
+.ways p{margin-top:.8rem;max-width:32em}
+h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.ways .type{font:600 1.125rem/1.4 ui-monospace,Menlo,monospace;background:var(--ink);color:#fff;padding:.7em .9em;overflow-wrap:anywhere;user-select:all}
+@media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
 .in .note{max-width:46em;margin-top:2rem}
 
 footer{padding:3rem var(--pad) 4rem;display:grid;gap:.8rem;font-size:1rem}
 footer p{max-width:62em}
 
 @media(max-width:760px){
-  .hero{min-height:0;display:block;padding-bottom:88vw}
-  h1{font-size:26.5vw}
-  .hero p{max-width:none;padding:1.4rem 0 0;font-size:1.3rem}
-  .get{justify-self:stretch;text-align:left;padding:1.3rem 0 0}
-    .get small{max-width:none;margin-left:0}.hero p br:last-of-type{display:none}
-  .ball{top:auto;bottom:-9vw;width:88vw;margin-left:-44vw}
+  .hero{--ball:min(90vw,54vh);--ball:min(90vw,54dvh);display:block}
+  h1{font-size:28.5vw;line-height:1.15}
+  .hero p{max-width:none;padding:0;font-size:1.2rem}
+  .get{justify-self:stretch;text-align:left;padding:1rem 0 0}
+  .get small{max-width:none;margin-left:0}.hero p br:last-of-type{display:none}
   th,td{display:block;width:auto;padding:.9rem 0 .2rem}
   td{border:0;padding:0 0 1.1rem}
 }
@@ -116,7 +116,7 @@ footer p{max-width:62em}
     <p>A private TV player.<br>No ads, no trackers,<br> no account.</p>
     <div class="get">
       <a class="btn" href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">Download</a>
-      <small>Free, for Android TV and Google&nbsp;TV.<br><a href="#install">How to install</a></small>
+      <small>Free, for Android&nbsp;TV and&nbsp;Google&nbsp;TV.<br><a href="#install">Other ways to get it</a></small>
     </div>
   </div>
 
@@ -166,12 +166,25 @@ footer p{max-width:62em}
 
   <section class="in" id="install">
     <h2>Put it on your TV</h2>
-    <ol>
-      <li><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">Download stream.apk</a> and copy it to the TV, for example on a USB stick.</li>
-      <li>Open it with a file manager on the TV. The first time, Android asks you to allow installs from that app.</li>
-      <li>Open Stream. Choose "Free channels", or log in to your own service.</li>
-    </ol>
-    <p class="note">From a computer: <code>adb install stream.apk</code>. It needs Android 9 or later. Tested on a Chromecast with Google TV; other devices should work but are untested. It isn't on Google Play and never checks for updates, so you install new versions by hand. It speaks 49 languages, translated by an AI; corrections are welcome.</p>
+    <div class="ways">
+      <div>
+        <h3>Type an address</h3>
+        <p>Install <b>Downloader</b> from Google Play on the TV, open it and type:</p>
+        <p class="type">stream.marclopez.xyz/tv</p>
+        <p>It fetches Stream and offers to install it. No computer, no USB stick.</p>
+      </div>
+      <div>
+        <h3>Get updates too</h3>
+        <p>Add this address in <a href="https://obtainium.imranr.dev">Obtainium</a>, an open source app that installs from the source and tells you about new versions:</p>
+        <p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p>
+      </div>
+      <div>
+        <h3>Use the file</h3>
+        <p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">Download stream.apk</a>, copy it to the TV on a USB stick and open it with a file manager. Or from a computer:</p>
+        <p class="type">adb install stream.apk</p>
+      </div>
+    </div>
+    <p class="note">The first time, Android asks you to allow installs from the app you used. Downloader and Obtainium are made by others, with their own privacy rules. Stream needs Android 9 or later. Tested on a Chromecast with Google TV; other devices should work but are untested. It isn't on Google Play and never checks for updates by itself. It speaks 49 languages, translated by an AI; corrections are welcome.</p>
   </section>
 </main>
 <footer>
