@@ -124,3 +124,14 @@ app_language|Lugha ya programu
 system_language|Sawa na TV
 ends_at|Inaisha saa %1$s
 live_preview|Cheza vituo unapovinjari
+appearance|Mwonekano
+view_title|Mpangilio
+style_title|Mtindo
+view_dock|Upau
+view_rows|Safu
+view_tiles|Vigae
+style_glass|Kioo kimiminika
+style_minimal|Rahisi
+style_pixel|Pikseli
+style_retro|Retro
+style_neon|Neoni

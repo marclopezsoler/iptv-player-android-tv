@@ -125,4 +125,15 @@
     <string name="system_language">Kaip televizoriaus</string>
     <string name="ends_at">Baigiasi %1$s</string>
     <string name="live_preview">Leisti kanalus naršant</string>
+    <string name="appearance">Išvaizda</string>
+    <string name="view_title">Išdėstymas</string>
+    <string name="style_title">Stilius</string>
+    <string name="view_dock">Juosta</string>
+    <string name="view_rows">Eilutės</string>
+    <string name="view_tiles">Plytelės</string>
+    <string name="style_glass">Skystas stiklas</string>
+    <string name="style_minimal">Minimalus</string>
+    <string name="style_pixel">Pikselių</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neoninis</string>
 </resources>

@@ -74,7 +74,6 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
     val side = slip(left) { ((left - was[0]).toFloat() / HALF).also { was[0] = left } }
     val rise = slip(top) { (top - was[1]).toFloat().also { was[1] = top.toLong() } }
     val named by loaded(m, "name") { repo.dao.categoriesOnce(p.id, Kind.LIVE).find { it.remoteId == category } }
-    Crumbs(stringResource(R.string.live), stringResource(R.string.guide), named?.label(), at = row + 1, of = list.size)
     Column(
         Modifier.fillMaxSize().focusRequester(focus).onKeyEvent { e ->
             if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
@@ -90,7 +89,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                 else -> return@onKeyEvent false
             }
             true
-        }.focusable().padding(start = Side, end = Side, top = 56.dp),
+        }.focusable().padding(start = Side, end = Side, top = 30.dp),
     ) {
         Column(Modifier.height(100.dp)) {
             Text(selected?.title ?: channel.title, style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -107,7 +106,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                     val here = top + n == row
                     Row(Modifier.fillMaxWidth().height(46.dp).graphicsLayer { translationY = rise.value * 46.dp.toPx() }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                         Words(c.title, Modifier.width(names).padding(end = 10.dp), style = Type.label, color = if (here) Ink.text else Ink.soft)
-                        Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp)).graphicsLayer { translationX = side.value * perHalf.toPx() }) {
+                        Box(Modifier.weight(1f).fillMaxHeight().clip(corner(6.dp)).graphicsLayer { translationX = side.value * perHalf.toPx() }) {
                             val inView = guides[c.key].orEmpty().filter { it.stop > left && it.start < left + SPAN }
                             if (c.key !in guides) Placeholders(660.dp, 42.dp, 1)
                             else if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
@@ -134,8 +133,8 @@ private fun slip(on: Any, by: () -> Float): Animatable<Float, *> {
 
 @Composable
 private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier) {
-    val shape = RoundedCornerShape(6.dp)
-    Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).wash(if (selected) Color.White else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
-        Words(text, style = Type.small, color = if (selected) Color.Black else if (current) Ink.text else Ink.soft)
+    val shape = corner(6.dp)
+    Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).wash(if (selected) Ink.hi else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
+        Words(text, style = Type.small, color = if (selected) Ink.onHi else if (current) Ink.text else Ink.soft)
     }
 }

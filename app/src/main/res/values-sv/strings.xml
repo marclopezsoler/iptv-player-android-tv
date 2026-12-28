@@ -125,4 +125,15 @@
     <string name="system_language">Samma som tv:n</string>
     <string name="ends_at">Slutar kl. %1$s</string>
     <string name="live_preview">Spela kanaler medan du bläddrar</string>
+    <string name="appearance">Utseende</string>
+    <string name="view_title">Layout</string>
+    <string name="style_title">Stil</string>
+    <string name="view_dock">Rad längst ned</string>
+    <string name="view_rows">Rader</string>
+    <string name="view_tiles">Rutor</string>
+    <string name="style_glass">Flytande glas</string>
+    <string name="style_minimal">Minimalistisk</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
         WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
         if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent) }
         setContent { Root(application as FinestraApp, incoming, chosen, onExit = ::finish) }
+        window.setBackgroundDrawable(null) // every screen paints all of itself
     }
 
     override fun onNewIntent(intent: Intent) {

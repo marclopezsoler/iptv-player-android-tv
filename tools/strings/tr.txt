@@ -124,3 +124,14 @@ app_language|Uygulama dili
 system_language|TV ile aynı
 ends_at|Bitiş: %1$s
 live_preview|Gezinirken kanalları oynat
+appearance|Görünüm
+view_title|Düzen
+style_title|Stil
+view_dock|Çubuk
+view_rows|Satırlar
+view_tiles|Kutucuklar
+style_glass|Sıvı cam
+style_minimal|Minimal
+style_pixel|Piksel
+style_retro|Retro
+style_neon|Neon

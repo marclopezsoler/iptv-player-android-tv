@@ -124,3 +124,14 @@ app_language|Programos kalba
 system_language|Kaip televizoriaus
 ends_at|Baigiasi %1$s
 live_preview|Leisti kanalus naršant
+appearance|Išvaizda
+view_title|Išdėstymas
+style_title|Stilius
+view_dock|Juosta
+view_rows|Eilutės
+view_tiles|Plytelės
+style_glass|Skystas stiklas
+style_minimal|Minimalus
+style_pixel|Pikselių
+style_retro|Retro
+style_neon|Neoninis

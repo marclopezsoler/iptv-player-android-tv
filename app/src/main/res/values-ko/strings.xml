@@ -125,4 +125,15 @@
     <string name="system_language">TV와 동일</string>
     <string name="ends_at">%1$s에 종료</string>
     <string name="live_preview">둘러보는 동안 채널 재생</string>
+    <string name="appearance">화면 모양</string>
+    <string name="view_title">레이아웃</string>
+    <string name="style_title">스타일</string>
+    <string name="view_dock">독</string>
+    <string name="view_rows">행</string>
+    <string name="view_tiles">타일</string>
+    <string name="style_glass">리퀴드 글래스</string>
+    <string name="style_minimal">미니멀</string>
+    <string name="style_pixel">픽셀</string>
+    <string name="style_retro">레트로</string>
+    <string name="style_neon">네온</string>
 </resources>

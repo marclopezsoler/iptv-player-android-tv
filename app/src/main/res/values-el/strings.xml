@@ -125,4 +125,15 @@
     <string name="system_language">Ίδια με της τηλεόρασης</string>
     <string name="ends_at">Τελειώνει στις %1$s</string>
     <string name="live_preview">Αναπαραγωγή καναλιών κατά την περιήγηση</string>
+    <string name="appearance">Εμφάνιση</string>
+    <string name="view_title">Διάταξη</string>
+    <string name="style_title">Στιλ</string>
+    <string name="view_dock">Μπάρα</string>
+    <string name="view_rows">Σειρές</string>
+    <string name="view_tiles">Πλακίδια</string>
+    <string name="style_glass">Υγρό γυαλί</string>
+    <string name="style_minimal">Μινιμαλιστικό</string>
+    <string name="style_pixel">Πίξελ</string>
+    <string name="style_retro">Ρετρό</string>
+    <string name="style_neon">Νέον</string>
 </resources>

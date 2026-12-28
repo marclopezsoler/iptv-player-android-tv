@@ -125,4 +125,15 @@
     <string name="system_language">نفس لغة التلفزيون</string>
     <string name="ends_at">ينتهي في %1$s</string>
     <string name="live_preview">تشغيل القنوات أثناء التصفح</string>
+    <string name="appearance">المظهر</string>
+    <string name="view_title">التخطيط</string>
+    <string name="style_title">النمط</string>
+    <string name="view_dock">شريط</string>
+    <string name="view_rows">صفوف</string>
+    <string name="view_tiles">مربعات</string>
+    <string name="style_glass">زجاج سائل</string>
+    <string name="style_minimal">بسيط</string>
+    <string name="style_pixel">بكسل</string>
+    <string name="style_retro">ريترو</string>
+    <string name="style_neon">نيون</string>
 </resources>

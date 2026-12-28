@@ -124,3 +124,14 @@ app_language|Γλώσσα εφαρμογής
 system_language|Ίδια με της τηλεόρασης
 ends_at|Τελειώνει στις %1$s
 live_preview|Αναπαραγωγή καναλιών κατά την περιήγηση
+appearance|Εμφάνιση
+view_title|Διάταξη
+style_title|Στιλ
+view_dock|Μπάρα
+view_rows|Σειρές
+view_tiles|Πλακίδια
+style_glass|Υγρό γυαλί
+style_minimal|Μινιμαλιστικό
+style_pixel|Πίξελ
+style_retro|Ρετρό
+style_neon|Νέον

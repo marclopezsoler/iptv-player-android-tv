@@ -66,9 +66,8 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
         Stage(detail?.backdrop, item.poster ?: detail?.poster, left = true)
         Clock(Modifier.align(Alignment.TopEnd))
         var over by remember { mutableStateOf<Item?>(null) }
-        Crumbs(stringResource(if (series) R.string.series else R.string.films), category?.label(), at = similar.orEmpty().indexOf(over) + 1, of = similar.orEmpty().size)
         val docked = if (series) list.isNotEmpty() || (fresh == null && problem == null) else !similar.isNullOrEmpty()
-        Column(Modifier.padding(start = Side + 8.dp, top = 48.dp).height(if (series) 280.dp else if (docked) 300.dp else 460.dp).widthIn(max = 640.dp), Arrangement.Center) {
+        Column(Modifier.padding(start = Side + 8.dp, top = 26.dp).height(if (series) 300.dp else if (docked) 322.dp else 480.dp).widthIn(max = 640.dp), Arrangement.Center) {
             Text(meta((detail?.year ?: item.year)?.toString(), detail?.genre, length(detail?.durationSecs ?: 0), item.quality, stars(detail?.rating ?: item.rating)), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(4.dp))
             BigTitle(item.title, 640.dp)
@@ -138,7 +137,7 @@ private fun Favourite(m: ScreenMemory, on: Boolean, onClick: () -> Unit) =
 private fun EpisodeCard(m: ScreenMemory, key: String, image: String?, title: String, watched: Boolean, progress: Float?, onFocus: () -> Unit, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     Column(Modifier.width(150.dp).onFocusChanged { focused = it.hasFocus }) {
-        Focusable(m, key, onClick, onFocus = onFocus, scale = 1f, shape = RoundedCornerShape(13.dp), ringWidth = 2.5.dp, lift = false) {
+        Focusable(m, key, onClick, onFocus = onFocus, scale = 1f, shape = corner(13.dp), ringWidth = 2.5.dp, lift = false) {
             Picture(image, title, Modifier.fillMaxWidth().height(84.dp))
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(9.dp), 3.dp)
         }

@@ -125,4 +125,15 @@
     <string name="system_language">Sama kuin televisiossa</string>
     <string name="ends_at">Päättyy klo %1$s</string>
     <string name="live_preview">Toista kanavia selatessa</string>
+    <string name="appearance">Ulkoasu</string>
+    <string name="view_title">Asettelu</string>
+    <string name="style_title">Tyyli</string>
+    <string name="view_dock">Palkki</string>
+    <string name="view_rows">Rivit</string>
+    <string name="view_tiles">Ruudut</string>
+    <string name="style_glass">Nestemäinen lasi</string>
+    <string name="style_minimal">Minimalistinen</string>
+    <string name="style_pixel">Pikseli</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

@@ -125,4 +125,15 @@
     <string name="system_language">El mismo que el televisor</string>
     <string name="ends_at">Termina a las %1$s</string>
     <string name="live_preview">Reproducir canales al explorar</string>
+    <string name="appearance">Apariencia</string>
+    <string name="view_title">Vista</string>
+    <string name="style_title">Estilo</string>
+    <string name="view_dock">Barra</string>
+    <string name="view_rows">Filas</string>
+    <string name="view_tiles">Mosaico</string>
+    <string name="style_glass">Cristal líquido</string>
+    <string name="style_minimal">Minimalista</string>
+    <string name="style_pixel">Píxel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neón</string>
 </resources>

@@ -125,4 +125,15 @@
     <string name="system_language">Zelfde als de tv</string>
     <string name="ends_at">Eindigt om %1$s</string>
     <string name="live_preview">Kanalen afspelen tijdens het bladeren</string>
+    <string name="appearance">Weergave</string>
+    <string name="view_title">Indeling</string>
+    <string name="style_title">Stijl</string>
+    <string name="view_dock">Balk</string>
+    <string name="view_rows">Rijen</string>
+    <string name="view_tiles">Tegels</string>
+    <string name="style_glass">Vloeibaar glas</string>
+    <string name="style_minimal">Minimaal</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

@@ -125,4 +125,15 @@
     <string name="system_language">Samme som tv\'et</string>
     <string name="ends_at">Slutter kl. %1$s</string>
     <string name="live_preview">Afspil kanaler, mens du kigger rundt</string>
+    <string name="appearance">Udseende</string>
+    <string name="view_title">Layout</string>
+    <string name="style_title">Stil</string>
+    <string name="view_dock">Bjælke</string>
+    <string name="view_rows">Rækker</string>
+    <string name="view_tiles">Fliser</string>
+    <string name="style_glass">Flydende glas</string>
+    <string name="style_minimal">Minimal</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

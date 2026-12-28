@@ -125,4 +125,15 @@
     <string name="system_language">Исто као на ТВ-у</string>
     <string name="ends_at">Завршава се у %1$s</string>
     <string name="live_preview">Пуштај канале током прегледања</string>
+    <string name="appearance">Изглед</string>
+    <string name="view_title">Распоред</string>
+    <string name="style_title">Стил</string>
+    <string name="view_dock">Трака</string>
+    <string name="view_rows">Редови</string>
+    <string name="view_tiles">Плочице</string>
+    <string name="style_glass">Течно стакло</string>
+    <string name="style_minimal">Минимално</string>
+    <string name="style_pixel">Пиксел</string>
+    <string name="style_retro">Ретро</string>
+    <string name="style_neon">Неон</string>
 </resources>

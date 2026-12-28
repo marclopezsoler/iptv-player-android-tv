@@ -129,7 +129,7 @@ private fun fileName(app: FinestraApp, uri: Uri): String? {
 
 @Composable
 fun Toast(text: String, modifier: Modifier) = Text(
-    text, modifier.padding(bottom = 40.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
+    text, modifier.padding(bottom = 40.dp).clip(round()).background(Ink.glass).border(1.dp, Ink.edge, round()).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
 )
 
 @Composable
@@ -137,7 +137,7 @@ private fun Screen(entry: Entry, profiles: List<app.finestra.tv.catalog.Profile>
     val m = entry.memoryFor(LocalProfile.current.id)
     val nav = LocalNav.current
     when (val r = entry.route) {
-        Route.Main -> Main(m, onExit)
+        Route.Main -> Main(m, profiles, onExit)
         is Route.Details -> DetailsScreen(m, r.item)
         is Route.All -> AllScreen(m, r.kind, r.category)
         is Route.Categories -> CategoriesScreen(m, r.kind)
@@ -164,33 +164,51 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
 }
 
 @Composable
-private fun Main(m: ScreenMemory, onExit: () -> Unit) {
+private fun Main(m: ScreenMemory, profiles: List<app.finestra.tv.catalog.Profile>, onExit: () -> Unit) {
     val nav = LocalNav.current
     // Free channels come without films or series, so there is only one place to go.
-    val tabs = if (LocalProfile.current.login == Login.FREE) listOf(Tab.LIVE, Tab.SEARCH) else Tab.entries
+    val tabs = if (LocalProfile.current.login == Login.FREE) listOf(Tab.LIVE, Tab.SEARCH, Tab.SETTINGS) else Tab.entries
+    // Another layout starts afresh, at its own home.
+    remember(Look.view) { if (m.values.put("view", Look.view) != Look.view && m.values["tabs"] != null) { for (k in listOf("tabs", "tab", "left")) m.values.remove(k); m.pending = null } }
     var tab by remember { mutableStateOf(m.values["tab"] as Tab? ?: tabs.first()) }
-    val memories = remember { @Suppress("UNCHECKED_CAST") (m.values.getOrPut("tabs") { Tab.entries.associateWith { ScreenMemory() } } as Map<Tab, ScreenMemory>) }
+    val tiles = Look.view == View.TILES && tabs.size == Tab.entries.size
+    val bar = !tiles
+    val above = Look.view == View.ROWS
+    val memories = remember(Look.view) { @Suppress("UNCHECKED_CAST") (m.values.getOrPut("tabs") { Tab.entries.associateWith { ScreenMemory() } } as Map<Tab, ScreenMemory>) }
     val current = memories.getValue(tab)
     // Coming back from another screen: hand the focus request on to the tab that was open.
     remember { if (m.pending != null || m.values["left"] == true) { current.pending = current.last; m.pending = null }; m.values["left"] = true }
     var inTabs by remember { mutableStateOf(false) }
     val content = remember { FocusRequester() }
     val requesters = remember { Tab.entries.associateWith { FocusRequester() } }
+    // Pressing the magnifier means wanting to type.
+    val typeNow = remember { mutableStateOf(false) }
+    var focusIn by remember { mutableStateOf(false) }
+    var moved by remember { mutableIntStateOf(0) }
+    fun go(t: Tab) { memories.getValue(t).let { it.pending = it.last }; if (t == Tab.SEARCH) typeNow.value = true; tab = t; m.values["tab"] = t; moved++ }
+    // Without a menu to hold it meanwhile, the focus follows once the new section has something to give it to.
+    LaunchedEffect(moved) {
+        if (moved > 0) repeat(60) { n ->
+            withFrameNanos { }; delay(30)
+            if (focusIn) return@LaunchedEffect
+            if (n > 8) memories.getValue(tab).pending = null
+            if (n > 1) runCatching { content.requestFocus() }
+        }
+    }
     BackHandler {
         when {
+            tiles -> if (tab == Tab.HOME) onExit() else go(Tab.HOME)
             !inTabs -> runCatching { requesters.getValue(tab).requestFocus() }
             tab != tabs.first() -> { tab = tabs.first(); m.values["tab"] = tab; runCatching { requesters.getValue(tab).requestFocus() } }
             else -> onExit()
         }
     }
-    // Pressing the magnifier means wanting to type.
-    val typeNow = remember { mutableStateOf(false) }
     var atTop by remember { mutableStateOf(true) }
     Box(Modifier.fillMaxSize()) {
         // The bar floats over the page, so the usual nearest-neighbour search cannot be trusted between them.
         Box(
-            Modifier.fillMaxSize().focusRequester(content)
-                .focusProperties { this.onExit = { if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange() else if (requestedFocusDirection == FocusDirection.Down || requestedFocusDirection == FocusDirection.Up) requesters.getValue(tab).requestFocus() } }
+            Modifier.fillMaxSize().onFocusChanged { focusIn = it.hasFocus }.focusRequester(content)
+                .focusProperties { this.onExit = { if (requestedFocusDirection == FocusDirection.Left || requestedFocusDirection == FocusDirection.Right) cancelFocusChange() else if (tiles) cancelFocusChange() else if (requestedFocusDirection == FocusDirection.Down || requestedFocusDirection == FocusDirection.Up) requesters.getValue(tab).requestFocus() } }
                 .focusRestorer().focusGroup(),
         ) {
             val from = remember { intArrayOf(tab.ordinal) }
@@ -198,18 +216,20 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
             Veil(tab)
             key(tab) { Appear(Unit, dx = 32.dp * side, modifier = Modifier.fillMaxSize()) {
                 val report = { top: Boolean -> atTop = top }
+                val toTabs = { runCatching { requesters.getValue(tab).requestFocus() }; Unit }
                 when (tab) {
-                    Tab.HOME -> HomeScreen(current)
-                    Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, report)
-                    Tab.SERIES -> BrowseScreen(current, Kind.SERIES, report)
-                    Tab.LIVE -> LiveScreen(current)
+                    Tab.HOME -> HomeScreen(current, toTabs, ::go)
+                    Tab.FILMS -> BrowseScreen(current, Kind.MOVIE, report, toTabs)
+                    Tab.SERIES -> BrowseScreen(current, Kind.SERIES, report, toTabs)
+                    Tab.LIVE -> LiveScreen(current, toTabs)
                     Tab.SEARCH -> SearchScreen(current, typeNow)
+                    Tab.SETTINGS -> SettingsScreen(current, profiles, tab = true)
                 }
             } }
         }
-        val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.HOME || tab == Tab.LIVE || tab == Tab.SEARCH) 1f else 0f, tween(180), label = "tabs")
+        val shown by animateFloatAsState(if (inTabs || atTop || tab == Tab.HOME || tab == Tab.LIVE || tab == Tab.SEARCH || tab == Tab.SETTINGS) 1f else 0f, tween(180), label = "tabs")
         // Rows pass underneath, so the menu stands on a shade of its own.
-        if (tab == Tab.FILMS || tab == Tab.SERIES || tab == Tab.SEARCH) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(132.dp).graphicsLayer { alpha = shown }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .55f to Ink.ground.copy(alpha = .93f), 1f to Ink.ground)))
+        if (bar && (tab == Tab.FILMS || tab == Tab.SERIES || tab == Tab.SEARCH || tab == Tab.SETTINGS || tab == Tab.LIVE && !above)) Box(Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).fillMaxWidth().height(if (above) 74.dp else 132.dp).graphicsLayer { alpha = shown; if (above) rotationZ = 180f }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, .55f to Ink.ground.copy(alpha = .93f), 1f to Ink.ground)))
         // One highlight slides from name to name.
         val spots = remember { mutableStateMapOf<Any, Rect>() }
         var hot by remember { mutableStateOf<Any?>(null) }
@@ -217,10 +237,10 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
         val x = remember(spot != null) { Animatable(spot?.left ?: 0f) }
         val w = remember(spot != null) { Animatable(spot?.width ?: 0f) }
         LaunchedEffect(spot) { if (spot != null) { launch { x.animateTo(spot.left, Follow) }; w.animateTo(spot.width, Follow) } }
-        val mark = glideState(if (inTabs) Color.White else Color(0x33FFFFFF))
-        Row(
-            Modifier.align(Alignment.BottomCenter).padding(bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
-                .drawBehind { drawRoundRect(mark.value, Offset(x.value, 0f), Size(w.value, size.height), CornerRadius(size.height / 2)) }
+        val mark = glideState(if (inTabs) Ink.hi else Color(0x33FFFFFF))
+        if (bar) Row(
+            Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).padding(top = 15.dp, bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
+                .drawBehind { capsule(mark.value, Rect(Offset(x.value, 0f), Size(w.value, size.height))) }
                 .onPreviewKeyEvent {
                     val away = it.key == Key.DirectionUp || it.key == Key.DirectionDown
                     if (away && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }
@@ -229,15 +249,14 @@ private fun Main(m: ScreenMemory, onExit: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search)
-            for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else null, {
+            val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search, Tab.SETTINGS to R.string.settings)
+            for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else if (t == Tab.SETTINGS) Icons.Rounded.Settings else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
             }) {
                 runCatching { requesters.getValue(t).requestFocus() }
                 if (t == Tab.SEARCH) { tab = t; m.values["tab"] = t; typeNow.value = true }
+                if (t == Tab.SETTINGS) go(t)
             }
-            val gear = remember { FocusRequester() }
-            TabItem(gear, false, { spots["gear"] = it }, { hot = "gear" }, null, Icons.Rounded.Settings, {}) { nav.push(Route.Settings) }
         }
     }
 }
@@ -247,7 +266,7 @@ private fun TabItem(requester: FocusRequester, selected: Boolean, onPlace: (Rect
     var focused by remember { mutableStateOf(false) }
     // A short pause, so sweeping across the bar does not build every screen on the way.
     if (focused) LaunchedEffect(Unit) { delay(140); onSelect() }
-    val fg = if (focused) Color.Black else if (selected) Ink.text else Color(0xB3FFFFFF)
+    val fg = if (focused) Ink.onHi else if (selected) Ink.text else Color(0xB3FFFFFF)
     Box(
         Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused; if (it.isFocused) onHot() }.onPlaced { onPlace(it.boundsInParent()) }
             .clickable(remember { MutableInteractionSource() }, null, onClick = onClick)

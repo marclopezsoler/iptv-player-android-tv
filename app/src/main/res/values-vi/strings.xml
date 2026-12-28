@@ -125,4 +125,15 @@
     <string name="system_language">Giống TV</string>
     <string name="ends_at">Kết thúc lúc %1$s</string>
     <string name="live_preview">Phát kênh khi duyệt</string>
+    <string name="appearance">Giao diện</string>
+    <string name="view_title">Bố cục</string>
+    <string name="style_title">Phong cách</string>
+    <string name="view_dock">Thanh</string>
+    <string name="view_rows">Hàng</string>
+    <string name="view_tiles">Ô</string>
+    <string name="style_glass">Kính lỏng</string>
+    <string name="style_minimal">Tối giản</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

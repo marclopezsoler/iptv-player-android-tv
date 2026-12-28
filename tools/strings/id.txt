@@ -124,3 +124,14 @@ app_language|Bahasa aplikasi
 system_language|Sama dengan TV
 ends_at|Selesai pukul %1$s
 live_preview|Putar saluran saat menjelajah
+appearance|Tampilan
+view_title|Tata letak
+style_title|Gaya
+view_dock|Dok
+view_rows|Baris
+view_tiles|Ubin
+style_glass|Kaca cair
+style_minimal|Minimalis
+style_pixel|Piksel
+style_retro|Retro
+style_neon|Neon

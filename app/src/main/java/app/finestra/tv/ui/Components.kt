@@ -52,9 +52,13 @@ import coil3.request.crossfade
 import kotlinx.coroutines.delay
 
 object Ink {
-    val ground = Color(0xFF07090D)
-    val raised = Color(0xFF151B23)
-    val lit = Color(0xFF2B333E)
+    private fun of(plain: Long, pixel: Long, retro: Long, neon: Long) = Color(when (Look.style) { Style.PIXEL -> pixel; Style.RETRO -> retro; Style.NEON -> neon; else -> plain })
+    val ground get() = of(0xFF07090D, 0xFF0C0D18, 0xFF140B07, 0xFF05060F)
+    val raised get() = of(0xFF151B23, 0xFF1B1E38, 0xFF2B1710, 0xFF0E1330)
+    val lit get() = of(0xFF2B333E, 0xFF35408C, 0xFF5A3120, 0xFF26306B)
+    /** The highlight, and what is written on it. */
+    val hi get() = accent(Look.style)
+    val onHi get() = if (Look.style == Style.RETRO) Color(0xFF2A160C) else Color(0xFF0B0B0D)
     val glass = Color(0xBD090E14)
     val edge = Color(0x2EFFFFFF)
     val text = Color(0xFFF5F5F7)
@@ -65,17 +69,34 @@ object Ink {
 private fun inter(w: Int) = Font(R.font.inter, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 val Inter = FontFamily(inter(300), inter(400), inter(500), inter(600), inter(700))
 
+private val Families = mapOf(Style.PIXEL to FontFamily(Font(R.font.pixel)), Style.RETRO to FontFamily(Font(R.font.retro)), Style.NEON to FontFamily(listOf(400, 500, 600, 700).map { Font(R.font.neo, FontWeight(it), variationSettings = FontVariation.Settings(FontVariation.weight(it))) }))
+
 object Type {
-    private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0) =
-        TextStyle(fontFamily = Inter, fontSize = size.sp, fontWeight = FontWeight(w), lineHeight = line.sp, color = Ink.text, letterSpacing = spacing.sp)
-    private val displays = HashMap<Int, TextStyle>()
+    private val made = HashMap<String, TextStyle>()
+
+    /** Letters missing from a style's font come from the TV's own. */
+    private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0, big: Boolean = false): TextStyle = made.getOrPut("${Look.style}/$size/$w/$line") {
+        val style = Look.style
+        val k = if (style == Style.PIXEL) 1.2f else 1f
+        TextStyle(
+            fontFamily = Families[style] ?: Inter, fontSize = (size * k).sp, fontWeight = FontWeight(w), lineHeight = maxOf(line.toFloat(), size * k * 1.1f).sp, color = Ink.text,
+            letterSpacing = (if (style <= Style.MINIMAL) spacing else 0.0).sp, fontSynthesis = FontSynthesis.None,
+            shadow = when {
+                !big -> null
+                style == Style.PIXEL -> Shadow(Color(0xE6000000), Offset(size * .1f, size * .1f), .01f)
+                style == Style.RETRO -> Shadow(Color(0xFFB4441F), Offset(size * .08f, size * .08f), .01f)
+                style == Style.NEON -> Shadow(Color(0xFFFF2BD6), Offset.Zero, 20f)
+                else -> null
+            },
+        )
+    }
     /** Thin and large, as on the TV's own home screen. */
-    fun display(size: Int) = displays.getOrPut(size) { s(size, 300, (size * 1.1).toInt(), -.045 * size) }
-    val title = s(27, 500, 33, -0.5)
-    val row = s(17, 600)
-    val label = s(14, 600)
-    val body = s(14, 400, 20)
-    val small = s(12, 500, 16)
+    fun display(size: Int) = s(size, 300, (size * 1.1).toInt(), -.045 * size, true)
+    val title get() = s(27, 500, 33, -0.5, true)
+    val row get() = s(17, 600)
+    val label get() = s(14, 600)
+    val body get() = s(14, 400, 20)
+    val small get() = s(12, 500, 16)
 }
 
 val Side = 48.dp
@@ -112,7 +133,7 @@ fun Focusable(
     onFocus: () -> Unit = {},
     initial: Boolean = false,
     scale: Float = 1.08f,
-    shape: Shape = RoundedCornerShape(10.dp),
+    shape: Shape = corner(10.dp),
     ring: Boolean = true,
     ringWidth: Dp = 2.dp,
     lift: Boolean = true,
@@ -148,16 +169,16 @@ fun Focusable(
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .clip(shape)
             // Half of the line falls outside and is clipped away.
-            .then(if (ring) Modifier.drawWithContent { drawContent(); if (lit.value > .01f) drawOutline(shape.createOutline(size, layoutDirection, this), Color.White, lit.value.coerceIn(0f, 1f), Stroke(ringWidth.toPx() * 2)) } else Modifier),
+            .then(if (ring) Modifier.drawWithContent { drawContent(); if (lit.value > .01f) drawOutline(shape.createOutline(size, layoutDirection, this), Ink.hi, lit.value.coerceIn(0f, 1f), Stroke(ringWidth.toPx() * 2)) } else Modifier),
     ) { content(focused) }
 }
 
 @Composable
 fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, onFocus: () -> Unit = {}) {
-    Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
-        val fg = if (focused) Color.Black else if (enabled) Ink.text else Ink.soft
+    Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = round(), ring = false, onFocus = onFocus) { focused ->
+        val fg = if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
         Row(
-            Modifier.glass().wash(if (focused) Color.White else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = 18.dp, vertical = 9.dp),
+            Modifier.glass().wash(if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Sign(icon, null, 18.dp, fg)
@@ -187,9 +208,9 @@ fun SoftBackdrop(url: String?, modifier: Modifier = Modifier, alpha: Float = .45
 }
 
 @Composable
-fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color: Color = Color.White) = Box(
+fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color: Color = Ink.hi) = Box(
     modifier.height(height).drawBehind {
-        val r = CornerRadius(size.height / 2)
+        val r = CornerRadius(if (Look.style == Style.PIXEL) 0f else size.height / 2)
         drawRoundRect(Color(0x55FFFFFF), cornerRadius = r)
         val done = size.width * fraction.coerceIn(0f, 1f)
         val from = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - done else 0f
@@ -238,18 +259,18 @@ fun Logo(item: Item, modifier: Modifier, inset: Dp = 7.dp) = Box(modifier.backgr
 }
 
 @Composable
-fun RowTitle(text: String) = Text(text, Modifier.padding(start = Side, top = 14.dp), style = Type.row)
+fun RowTitle(text: String, start: Dp = Side) = Text(text, Modifier.padding(start = start, top = 14.dp), style = Type.row)
 
 @Composable
-fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>, key: (T) -> String, more: (@Composable () -> Unit)? = null, card: @Composable (T, String) -> Unit) {
+fun <T> CardRow(memory: ScreenMemory, id: String, title: String, items: List<T>, key: (T) -> String, more: (@Composable () -> Unit)? = null, start: Dp = Side, enter: FocusRequester? = null, card: @Composable (T, String) -> Unit) {
     // A row is entered at its first card, or at the one last used in it.
     val first = remember { FocusRequester() }
     Column {
-        RowTitle(title)
-        Pivoted(.05f) {
+        RowTitle(title, start)
+        Pivoted(if (start == Side) .05f else .03f) {
             LazyRow(
-                Modifier.focusRestorer(first), memory.list(id),
-                contentPadding = PaddingValues(start = Side, end = Side, top = 12.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
+                (if (enter != null) Modifier.focusRequester(enter) else Modifier).focusRestorer(first), memory.list(id),
+                contentPadding = PaddingValues(start = start, end = Side, top = 12.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 itemsIndexed(items, key = { _, it -> key(it) }) { n, it -> Box(if (n == 0) Modifier.focusRequester(first) else Modifier) { card(it, "$id/${key(it)}") } }
                 if (more != null) item(key = "more") { more() }
@@ -268,7 +289,7 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
     val manager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     if (editing) LaunchedEffect(Unit) { withFrameNanos { }; input.requestFocus(); keyboard?.show() }
-    val shape = RoundedCornerShape(12.dp)
+    val shape = corner(12.dp)
     Column(modifier) {
         if (label.isNotEmpty()) Text(label, Modifier.padding(start = 4.dp, bottom = 5.dp), style = Type.small, color = Ink.soft)
         Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape) { focused ->

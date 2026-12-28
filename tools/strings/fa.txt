@@ -124,3 +124,14 @@ app_language|زبان برنامه
 system_language|مانند تلویزیون
 ends_at|پایان در %1$s
 live_preview|پخش شبکه‌ها هنگام مرور
+appearance|ظاهر
+view_title|چیدمان
+style_title|سبک
+view_dock|نوار
+view_rows|ردیف‌ها
+view_tiles|کاشی‌ها
+style_glass|شیشهٔ مایع
+style_minimal|مینیمال
+style_pixel|پیکسلی
+style_retro|رترو
+style_neon|نئون

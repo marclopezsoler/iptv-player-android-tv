@@ -124,3 +124,14 @@ app_language|Az alkalmazás nyelve
 system_language|A tévé nyelve
 ends_at|Vége: %1$s
 live_preview|Csatornák lejátszása böngészés közben
+appearance|Megjelenés
+view_title|Elrendezés
+style_title|Stílus
+view_dock|Sáv
+view_rows|Sorok
+view_tiles|Csempék
+style_glass|Folyékony üveg
+style_minimal|Minimalista
+style_pixel|Pixel
+style_retro|Retró
+style_neon|Neon

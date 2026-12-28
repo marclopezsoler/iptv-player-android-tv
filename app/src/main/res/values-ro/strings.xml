@@ -125,4 +125,15 @@
     <string name="system_language">La fel ca televizorul</string>
     <string name="ends_at">Se termină la %1$s</string>
     <string name="live_preview">Redă canalele în timp ce răsfoiești</string>
+    <string name="appearance">Aspect</string>
+    <string name="view_title">Dispunere</string>
+    <string name="style_title">Stil</string>
+    <string name="view_dock">Bară</string>
+    <string name="view_rows">Rânduri</string>
+    <string name="view_tiles">Dale</string>
+    <string name="style_glass">Sticlă lichidă</string>
+    <string name="style_minimal">Minimalist</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

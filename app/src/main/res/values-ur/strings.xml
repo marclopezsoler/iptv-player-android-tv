@@ -125,4 +125,15 @@
     <string name="system_language">ٹی وی جیسی</string>
     <string name="ends_at">%1$s پر ختم</string>
     <string name="live_preview">براؤز کرتے وقت چینل چلائیں</string>
+    <string name="appearance">ظاہری شکل</string>
+    <string name="view_title">ترتیب</string>
+    <string name="style_title">انداز</string>
+    <string name="view_dock">ڈاک</string>
+    <string name="view_rows">قطاریں</string>
+    <string name="view_tiles">ٹائلیں</string>
+    <string name="style_glass">مائع شیشہ</string>
+    <string name="style_minimal">سادہ</string>
+    <string name="style_pixel">پکسل</string>
+    <string name="style_retro">ریٹرو</string>
+    <string name="style_neon">نیون</string>
 </resources>

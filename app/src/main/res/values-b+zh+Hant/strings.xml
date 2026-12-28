@@ -125,4 +125,15 @@
     <string name="system_language">與電視相同</string>
     <string name="ends_at">%1$s 結束</string>
     <string name="live_preview">瀏覽時播放頻道</string>
+    <string name="appearance">外觀</string>
+    <string name="view_title">版面配置</string>
+    <string name="style_title">風格</string>
+    <string name="view_dock">底部列</string>
+    <string name="view_rows">列</string>
+    <string name="view_tiles">磚塊</string>
+    <string name="style_glass">液態玻璃</string>
+    <string name="style_minimal">極簡</string>
+    <string name="style_pixel">像素</string>
+    <string name="style_retro">復古</string>
+    <string name="style_neon">霓虹</string>
 </resources>

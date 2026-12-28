@@ -24,7 +24,7 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
         results = repo.search(p.id, text)
         m.values["text"] = text; m.values["results"] = results
     }
-    Column(Modifier.fillMaxSize().padding(top = 40.dp)) {
+    Column(Modifier.fillMaxSize().padding(top = 40.dp + TopSpace)) {
         Field(m, "field", stringResource(R.string.search_hint), text, { text = it }, Modifier.padding(horizontal = Side), typeNow = typeNow)
         if (results.isEmpty) { if (text.isNotBlank() && m.values["text"] == text) Message(stringResource(R.string.no_results)) }
         else Pivoted(.25f) {

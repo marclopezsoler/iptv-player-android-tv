@@ -124,3 +124,14 @@ app_language|Lietotnes valoda
 system_language|Tāda pati kā televizorā
 ends_at|Beidzas plkst. %1$s
 live_preview|Atskaņot kanālus pārlūkošanas laikā
+appearance|Izskats
+view_title|Izkārtojums
+style_title|Stils
+view_dock|Josla
+view_rows|Rindas
+view_tiles|Flīzes
+style_glass|Šķidrais stikls
+style_minimal|Minimāls
+style_pixel|Pikseļi
+style_retro|Retro
+style_neon|Neons

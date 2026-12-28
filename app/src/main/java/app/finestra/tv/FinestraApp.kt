@@ -1,5 +1,8 @@
 package app.finestra.tv
 
+import app.finestra.tv.ui.Look
+import app.finestra.tv.ui.Style
+import app.finestra.tv.ui.View
 import java.io.IOException
 import coil3.request.ErrorResult
 import coil3.intercept.Interceptor
@@ -94,6 +97,12 @@ class Prefs(context: Context) {
     var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
     private var _preview by mutableStateOf(store.getBoolean("livePreview", true))
     var livePreview: Boolean get() = _preview; set(v) { _preview = v; store.edit().putBoolean("livePreview", v).apply() }
+    var view: View get() = Look.view; set(v) { Look.view = v; store.edit().putString("view", v.name).apply() }
+    var style: Style get() = Look.style; set(v) { Look.style = v; store.edit().putString("style", v.name).apply() }
+    init {
+        Look.view = View.entries.find { it.name == store.getString("view", null) } ?: View.DOCK
+        Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.GLASS
+    }
     private var _language by mutableStateOf(store.getString("language", "")!!)
     /** Language of the interface, or empty for the TV's own. */
     var language: String get() = _language; set(v) { _language = v; store.edit().putString("language", v).commit() }

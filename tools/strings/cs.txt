@@ -124,3 +124,14 @@ app_language|Jazyk aplikace
 system_language|Stejný jako v televizoru
 ends_at|Končí v %1$s
 live_preview|Přehrávat kanály při procházení
+appearance|Vzhled
+view_title|Rozložení
+style_title|Styl
+view_dock|Lišta
+view_rows|Řady
+view_tiles|Dlaždice
+style_glass|Tekuté sklo
+style_minimal|Minimální
+style_pixel|Pixel
+style_retro|Retro
+style_neon|Neon

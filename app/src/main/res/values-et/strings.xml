@@ -125,4 +125,15 @@
     <string name="system_language">Sama mis teleril</string>
     <string name="ends_at">Lõpeb kell %1$s</string>
     <string name="live_preview">Esita kanaleid sirvimise ajal</string>
+    <string name="appearance">Välimus</string>
+    <string name="view_title">Paigutus</string>
+    <string name="style_title">Stiil</string>
+    <string name="view_dock">Riba</string>
+    <string name="view_rows">Read</string>
+    <string name="view_tiles">Paanid</string>
+    <string name="style_glass">Vedel klaas</string>
+    <string name="style_minimal">Minimaalne</string>
+    <string name="style_pixel">Piksel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neoon</string>
 </resources>

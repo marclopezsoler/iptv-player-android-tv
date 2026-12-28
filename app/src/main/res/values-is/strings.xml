@@ -125,4 +125,15 @@
     <string name="system_language">Sama og í sjónvarpinu</string>
     <string name="ends_at">Lýkur kl. %1$s</string>
     <string name="live_preview">Spila rásir meðan flett er</string>
+    <string name="appearance">Útlit</string>
+    <string name="view_title">Uppröðun</string>
+    <string name="style_title">Stíll</string>
+    <string name="view_dock">Stika</string>
+    <string name="view_rows">Raðir</string>
+    <string name="view_tiles">Flísar</string>
+    <string name="style_glass">Fljótandi gler</string>
+    <string name="style_minimal">Einfalt</string>
+    <string name="style_pixel">Pixlar</string>
+    <string name="style_retro">Retró</string>
+    <string name="style_neon">Neon</string>
 </resources>

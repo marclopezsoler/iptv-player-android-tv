@@ -125,4 +125,15 @@
     <string name="system_language">टीवी जैसी</string>
     <string name="ends_at">%1$s पर समाप्त</string>
     <string name="live_preview">ब्राउज़ करते समय चैनल चलाएँ</string>
+    <string name="appearance">रूप</string>
+    <string name="view_title">लेआउट</string>
+    <string name="style_title">स्टाइल</string>
+    <string name="view_dock">डॉक</string>
+    <string name="view_rows">पंक्तियाँ</string>
+    <string name="view_tiles">टाइल</string>
+    <string name="style_glass">लिक्विड ग्लास</string>
+    <string name="style_minimal">मिनिमल</string>
+    <string name="style_pixel">पिक्सेल</string>
+    <string name="style_retro">रेट्रो</string>
+    <string name="style_neon">नियॉन</string>
 </resources>

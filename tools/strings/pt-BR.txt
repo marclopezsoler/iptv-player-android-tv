@@ -124,3 +124,14 @@ app_language|Idioma do app
 system_language|Igual ao da TV
 ends_at|Termina às %1$s
 live_preview|Reproduzir canais ao navegar
+appearance|Aparência
+view_title|Layout
+style_title|Estilo
+view_dock|Barra
+view_rows|Fileiras
+view_tiles|Blocos
+style_glass|Vidro líquido
+style_minimal|Minimalista
+style_pixel|Pixel
+style_retro|Retrô
+style_neon|Neon

@@ -125,4 +125,15 @@
     <string name="system_language">Як на телевізорі</string>
     <string name="ends_at">Закінчиться о %1$s</string>
     <string name="live_preview">Відтворювати канали під час перегляду списку</string>
+    <string name="appearance">Вигляд</string>
+    <string name="view_title">Розташування</string>
+    <string name="style_title">Стиль</string>
+    <string name="view_dock">Панель</string>
+    <string name="view_rows">Ряди</string>
+    <string name="view_tiles">Плитки</string>
+    <string name="style_glass">Рідке скло</string>
+    <string name="style_minimal">Мінімалізм</string>
+    <string name="style_pixel">Пікселі</string>
+    <string name="style_retro">Ретро</string>
+    <string name="style_neon">Неон</string>
 </resources>

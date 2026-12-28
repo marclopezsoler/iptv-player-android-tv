@@ -3,6 +3,7 @@ package app.finestra.tv.ui
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -15,14 +16,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.finestra.tv.R
 import app.finestra.tv.catalog.*
 import app.finestra.tv.source.Kind
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -30,7 +35,7 @@ import kotlinx.coroutines.launch
 fun Category.label() = name.ifBlank { stringResource(R.string.other) }
 
 @Composable
-fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
+fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: () -> Unit) {
     val repo = LocalApp.current.repo
     val nav = LocalNav.current
     val p = LocalProfile.current
@@ -43,31 +48,60 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit) {
     ReportTop(state, onTop)
     var focused by remember { mutableStateOf(m.values["focused"] as Item?) }
     Stage(null, settled(focused)?.poster)
-    var spot by remember { mutableStateOf(m.values["spot"] as Spot?) }
-    Pivoted(.3f) {
-        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 44.dp, bottom = 90.dp)) {
-            items(list, key = { it.remoteId }) { c ->
-                val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
-                val items = row
-                // Keeps its height while loading so rows below do not jump.
-                if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label()); Placeholders(118.dp, 177.dp, 7, Modifier.padding(start = Side, top = 12.dp)) }
-                else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, more = if (items.size < 24) null else ({
-                    Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }) {
-                        Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) { Text(stringResource(R.string.see_all), Modifier.padding(8.dp), style = Type.label) }
+    // The category being looked at, whether from the menu or from its row.
+    var here by remember { mutableStateOf(m.values["here"] as String? ?: list.first().remoteId) }
+    fun look(id: String) { here = id; m.values["here"] = id }
+    val names = remember { HashMap<String, FocusRequester>() }
+    val rows = remember { HashMap<String, FocusRequester>() }
+    val scope = rememberCoroutineScope()
+    var wanted by remember { mutableStateOf<String?>(null) }
+
+    suspend fun show(id: String) {
+        val n = list.indexOfFirst { it.remoteId == id }
+        if (n < 0) return
+        // Far away it starts next door, so only the last step is seen moving.
+        val from = state.firstVisibleItemIndex
+        if (n > from + 2) state.scrollToItem(n - 1) else if (n < from - 2) state.scrollToItem(n + 1)
+        state.animateScrollToItem(n)
+    }
+    // A short pause, so sweeping down the menu does not load every row on the way.
+    LaunchedEffect(wanted) { wanted?.let { delay(140); show(it) } }
+
+    fun enter(id: String) {
+        scope.launch {
+            wanted = null
+            state.scrollToItem(maxOf(0, list.indexOfFirst { it.remoteId == id }))
+            rows.getOrPut(id) { FocusRequester() }.eventually { here == id }
+        }
+    }
+    val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) toTabs() }
+
+    Row(Modifier.fillMaxSize().focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
+        SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
+        Box(Modifier.weight(1f).fillMaxHeight().focusProperties { onExit = away }.focusGroup()) {
+            Pivoted(.3f) {
+                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 26.dp + TopSpace, bottom = 90.dp)) {
+                    items(list, key = { it.remoteId }) { c ->
+                        val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
+                        val items = row
+                        // Keeps its height while loading so rows below do not jump.
+                        if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label(), RowStart); Placeholders(118.dp, 177.dp, 5, Modifier.padding(start = RowStart, top = 12.dp)) }
+                        else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, start = RowStart, enter = rows.getOrPut(c.remoteId) { FocusRequester() }, more = if (items.size < 24) null else ({
+                            Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }, onFocus = { look(c.remoteId) }) {
+                                Box(Modifier.width(118.dp).height(177.dp).background(Ink.raised), Alignment.Center) { Text(stringResource(R.string.see_all), Modifier.padding(8.dp), style = Type.label) }
+                            }
+                        })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { look(c.remoteId); focused = i; m.values["focused"] = i }) }
                     }
-                })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { focused = i; m.values["focused"] = i; spot = Spot(c, items.indexOf(i) + 1, items.size); m.values["spot"] = spot }) }
-            }
-            item(key = "edit") {
-                Box(Modifier.padding(start = Side, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Icons.Rounded.Tune) }
+                    item(key = "edit") {
+                        Box(Modifier.padding(start = RowStart, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Icons.Rounded.Tune) }
+                    }
+                }
             }
         }
     }
-    // Rows pass underneath.
-    Box(Modifier.fillMaxWidth().height(74.dp).background(Brush.verticalGradient(0f to Ink.ground.copy(alpha = .94f), .6f to Ink.ground.copy(alpha = .8f), 1f to Color.Transparent)))
-    Crumbs(stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), spot?.category?.label(), at = spot?.at ?: 0, of = spot?.of ?: 0, more = spot?.of == 24)
 }
 
-private data class Spot(val category: Category, val at: Int, val of: Int)
+private val RowStart = 20.dp
 
 private const val PAGE = 120
 
@@ -89,9 +123,8 @@ fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?) {
         }
     }
     var fetched by remember(sort) { mutableStateOf(items.isNotEmpty()) }
-    Crumbs(stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), category?.label())
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.padding(start = Side, end = Side, top = 54.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.padding(start = Side, end = Side, top = 30.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(category?.label() ?: "", Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             for ((s, n) in listOf(Sort.ADDED to R.string.sort_added, Sort.TITLE to R.string.sort_title, Sort.YEAR to R.string.sort_year, Sort.RATING to R.string.sort_rating))
                 Pill(m, "sort/$s", stringResource(n), { sort = s; m.values["sort"] = s }, selected = s == sort)

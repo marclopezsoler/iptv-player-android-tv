@@ -124,3 +124,14 @@ app_language|App-Sprache
 system_language|Wie der Fernseher
 ends_at|Endet um %1$s
 live_preview|Kanäle beim Stöbern abspielen
+appearance|Darstellung
+view_title|Ansicht
+style_title|Stil
+view_dock|Leiste
+view_rows|Reihen
+view_tiles|Kacheln
+style_glass|Flüssiges Glas
+style_minimal|Minimal
+style_pixel|Pixel
+style_retro|Retro
+style_neon|Neon

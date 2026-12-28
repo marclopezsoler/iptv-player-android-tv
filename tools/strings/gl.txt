@@ -124,3 +124,14 @@ app_language|Idioma da aplicación
 system_language|O mesmo que o televisor
 ends_at|Remata ás %1$s
 live_preview|Reproducir canles mentres exploras
+appearance|Aparencia
+view_title|Vista
+style_title|Estilo
+view_dock|Barra
+view_rows|Filas
+view_tiles|Mosaico
+style_glass|Vidro líquido
+style_minimal|Minimalista
+style_pixel|Píxel
+style_retro|Retro
+style_neon|Neon

@@ -102,6 +102,6 @@ fun Loader(modifier: Modifier = Modifier.fillMaxSize(), text: String? = null, wa
 fun Placeholders(width: Dp, height: Dp, count: Int, modifier: Modifier = Modifier) {
     val pulse = rememberInfiniteTransition(label = "pulse").animateFloat(.45f, 1f, infiniteRepeatable(tween(850), RepeatMode.Reverse), label = "pulse")
     Row(modifier.graphicsLayer { alpha = pulse.value }, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        repeat(count) { Box(Modifier.requiredSize(width, height).clip(RoundedCornerShape(10.dp)).background(Ink.raised)) }
+        repeat(count) { Box(Modifier.requiredSize(width, height).clip(corner(10.dp)).background(Ink.raised)) }
     }
 }

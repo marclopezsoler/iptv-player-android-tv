@@ -124,3 +124,14 @@ app_language|অ্যাপের ভাষা
 system_language|টিভির মতো
 ends_at|%1$s-এ শেষ হবে
 live_preview|ব্রাউজ করার সময় চ্যানেল চালান
+appearance|চেহারা
+view_title|বিন্যাস
+style_title|স্টাইল
+view_dock|ডক
+view_rows|সারি
+view_tiles|টাইল
+style_glass|তরল কাচ
+style_minimal|মিনিমাল
+style_pixel|পিক্সেল
+style_retro|রেট্রো
+style_neon|নিয়ন

@@ -125,4 +125,15 @@
     <string name="system_language">টিভির মতো</string>
     <string name="ends_at">%1$s-এ শেষ হবে</string>
     <string name="live_preview">ব্রাউজ করার সময় চ্যানেল চালান</string>
+    <string name="appearance">চেহারা</string>
+    <string name="view_title">বিন্যাস</string>
+    <string name="style_title">স্টাইল</string>
+    <string name="view_dock">ডক</string>
+    <string name="view_rows">সারি</string>
+    <string name="view_tiles">টাইল</string>
+    <string name="style_glass">তরল কাচ</string>
+    <string name="style_minimal">মিনিমাল</string>
+    <string name="style_pixel">পিক্সেল</string>
+    <string name="style_retro">রেট্রো</string>
+    <string name="style_neon">নিয়ন</string>
 </resources>

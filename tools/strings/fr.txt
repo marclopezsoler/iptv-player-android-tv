@@ -124,3 +124,14 @@ app_language|Langue de l'application
 system_language|Identique au téléviseur
 ends_at|Se termine à %1$s
 live_preview|Lire les chaînes en parcourant
+appearance|Apparence
+view_title|Disposition
+style_title|Style
+view_dock|Barre
+view_rows|Rangées
+view_tiles|Mosaïque
+style_glass|Verre liquide
+style_minimal|Minimaliste
+style_pixel|Pixel
+style_retro|Rétro
+style_neon|Néon

@@ -125,4 +125,15 @@
     <string name="system_language">டிவியில் உள்ளதே</string>
     <string name="ends_at">%1$s மணிக்கு முடியும்</string>
     <string name="live_preview">உலாவும்போது சேனல்களை இயக்கு</string>
+    <string name="appearance">தோற்றம்</string>
+    <string name="view_title">தளவமைப்பு</string>
+    <string name="style_title">பாணி</string>
+    <string name="view_dock">டாக்</string>
+    <string name="view_rows">வரிசைகள்</string>
+    <string name="view_tiles">டைல்கள்</string>
+    <string name="style_glass">திரவக் கண்ணாடி</string>
+    <string name="style_minimal">மினிமல்</string>
+    <string name="style_pixel">பிக்சல்</string>
+    <string name="style_retro">ரெட்ரோ</string>
+    <string name="style_neon">நியான்</string>
 </resources>

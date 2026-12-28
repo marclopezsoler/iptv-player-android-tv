@@ -124,3 +124,14 @@ app_language|앱 언어
 system_language|TV와 동일
 ends_at|%1$s에 종료
 live_preview|둘러보는 동안 채널 재생
+appearance|화면 모양
+view_title|레이아웃
+style_title|스타일
+view_dock|독
+view_rows|행
+view_tiles|타일
+style_glass|리퀴드 글래스
+style_minimal|미니멀
+style_pixel|픽셀
+style_retro|레트로
+style_neon|네온

@@ -125,4 +125,15 @@
     <string name="system_language">כמו בטלוויזיה</string>
     <string name="ends_at">מסתיים ב-%1$s</string>
     <string name="live_preview">הפעלת ערוצים בזמן דפדוף</string>
+    <string name="appearance">מראה</string>
+    <string name="view_title">פריסה</string>
+    <string name="style_title">סגנון</string>
+    <string name="view_dock">סרגל</string>
+    <string name="view_rows">שורות</string>
+    <string name="view_tiles">אריחים</string>
+    <string name="style_glass">זכוכית נוזלית</string>
+    <string name="style_minimal">מינימלי</string>
+    <string name="style_pixel">פיקסל</string>
+    <string name="style_retro">רטרו</string>
+    <string name="style_neon">ניאון</string>
 </resources>

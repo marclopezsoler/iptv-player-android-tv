@@ -126,4 +126,15 @@
     <string name="system_language">Same as the TV</string>
     <string name="ends_at">Ends at %1$s</string>
     <string name="live_preview">Play channels while browsing</string>
+    <string name="appearance">Appearance</string>
+    <string name="view_title">Layout</string>
+    <string name="style_title">Style</string>
+    <string name="view_dock">Dock</string>
+    <string name="view_rows">Rows</string>
+    <string name="view_tiles">Tiles</string>
+    <string name="style_glass">Liquid glass</string>
+    <string name="style_minimal">Minimal</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

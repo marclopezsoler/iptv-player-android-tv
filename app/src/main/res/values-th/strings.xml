@@ -125,4 +125,15 @@
     <string name="system_language">เหมือนกับทีวี</string>
     <string name="ends_at">จบเวลา %1$s</string>
     <string name="live_preview">เล่นช่องขณะเลือกดู</string>
+    <string name="appearance">รูปลักษณ์</string>
+    <string name="view_title">เลย์เอาต์</string>
+    <string name="style_title">สไตล์</string>
+    <string name="view_dock">แถบ</string>
+    <string name="view_rows">แถว</string>
+    <string name="view_tiles">ไทล์</string>
+    <string name="style_glass">กระจกเหลว</string>
+    <string name="style_minimal">มินิมอล</string>
+    <string name="style_pixel">พิกเซล</string>
+    <string name="style_retro">เรโทร</string>
+    <string name="style_neon">นีออน</string>
 </resources>

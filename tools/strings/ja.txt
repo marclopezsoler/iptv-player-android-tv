@@ -124,3 +124,14 @@ app_language|アプリの言語
 system_language|テレビと同じ
 ends_at|%1$s に終了
 live_preview|選択中のチャンネルを再生
+appearance|外観
+view_title|レイアウト
+style_title|スタイル
+view_dock|ドック
+view_rows|行
+view_tiles|タイル
+style_glass|リキッドガラス
+style_minimal|ミニマル
+style_pixel|ピクセル
+style_retro|レトロ
+style_neon|ネオン

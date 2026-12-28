@@ -124,3 +124,14 @@ app_language|Appspråk
 system_language|Samma som tv:n
 ends_at|Slutar kl. %1$s
 live_preview|Spela kanaler medan du bläddrar
+appearance|Utseende
+view_title|Layout
+style_title|Stil
+view_dock|Rad längst ned
+view_rows|Rader
+view_tiles|Rutor
+style_glass|Flytande glas
+style_minimal|Minimalistisk
+style_pixel|Pixel
+style_retro|Retro
+style_neon|Neon

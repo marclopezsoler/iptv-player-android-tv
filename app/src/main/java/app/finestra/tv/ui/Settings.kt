@@ -25,7 +25,7 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
+fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = false) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val p = LocalProfile.current
@@ -42,15 +42,24 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>) {
     val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
 
     Row(Modifier.fillMaxSize().padding(horizontal = Side)) {
-        Text(stringResource(R.string.settings), Modifier.width(250.dp).padding(top = 52.dp), style = Type.title)
+        Text(stringResource(R.string.settings), Modifier.width(250.dp).padding(top = 52.dp + if (tab) TopSpace else 0.dp), style = Type.title)
         Pivoted(.4f) {
-            LazyColumn(Modifier.weight(1f), m.list("settings"), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            LazyColumn(Modifier.weight(1f), m.list("settings"), contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 40.dp + if (tab) TopSpace else 0.dp, bottom = if (tab) 90.dp else 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 item(key = "language") { Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage) }
+                header("h0", R.string.appearance)
+                item(key = "view") {
+                    val title = stringResource(R.string.view_title); val options = View.entries.map { Option(it.name, stringResource(it.label)) }
+                    Setting(m, "view", title, null, stringResource(prefs.view.label)) { nav.push(Route.Choose(title, options, prefs.view.name) { prefs.view = View.valueOf(it) }) }
+                }
+                item(key = "style") {
+                    val title = stringResource(R.string.style_title); val options = Style.entries.map { Option(it.name, stringResource(it.label)) }
+                    Setting(m, "style", title, null, stringResource(prefs.style.label)) { nav.push(Route.Choose(title, options, prefs.style.name) { prefs.style = Style.valueOf(it) }) }
+                }
                 header("h1", R.string.profiles)
                 for (x in profiles.sortedBy { it.id }) item(key = "p${x.id}") {
                     Column {
                         val note = if (x.login != Login.FILE && x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else null
-                        Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id) { open = if (open == x.id) null else x.id; m.values["open"] = open }
+                        Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id && !tab) { open = if (open == x.id) null else x.id; m.values["open"] = open }
                         if (open == x.id) {
                             // Entered at its first button, never at the nearest one, which is Delete.
                             val first = remember { androidx.compose.ui.focus.FocusRequester() }

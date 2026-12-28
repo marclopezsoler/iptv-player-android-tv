@@ -31,7 +31,8 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Full-screen artwork with liquid glass menus: "Continue watching", favourites and recent additions in one row (Android 13 or later; plain dark panels before that)
 - Films and series with tidied titles, artwork, sorting and instant search
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
-- A line at the top always shows where you are and how far along the row, such as "Live › News 3 / 24"
+- A side menu lists every category of films, series and channels
+- Three layouts (dock, rows, tiles) and five styles (liquid glass, minimal, pixel, retro, neon), under Settings > Appearance
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
 - Built-in player: resume, next episode, audio and subtitle choice
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
@@ -74,6 +75,6 @@ For a signed release build, create `signing/finestra.jks` with a key named `fine
 
 ## Licence
 
-GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The Inter typeface is under the [SIL Open Font License](docs/Inter-LICENSE.txt).
+GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typefaces are under the SIL Open Font License: [Inter](docs/Inter-LICENSE.txt), [Jersey](docs/Jersey-LICENSE.txt), [Righteous](docs/Righteous-LICENSE.txt) and [Oxanium](docs/Oxanium-LICENSE.txt).
 
 Not affiliated with any IPTV provider or with Google.

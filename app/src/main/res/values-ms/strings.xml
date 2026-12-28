@@ -125,4 +125,15 @@
     <string name="system_language">Sama seperti TV</string>
     <string name="ends_at">Tamat pada %1$s</string>
     <string name="live_preview">Mainkan saluran semasa menyemak imbas</string>
+    <string name="appearance">Penampilan</string>
+    <string name="view_title">Susun atur</string>
+    <string name="style_title">Gaya</string>
+    <string name="view_dock">Dok</string>
+    <string name="view_rows">Baris</string>
+    <string name="view_tiles">Jubin</string>
+    <string name="style_glass">Kaca cecair</string>
+    <string name="style_minimal">Minimalis</string>
+    <string name="style_pixel">Piksel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>

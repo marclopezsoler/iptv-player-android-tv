@@ -124,3 +124,14 @@ app_language|ภาษาของแอป
 system_language|เหมือนกับทีวี
 ends_at|จบเวลา %1$s
 live_preview|เล่นช่องขณะเลือกดู
+appearance|รูปลักษณ์
+view_title|เลย์เอาต์
+style_title|สไตล์
+view_dock|แถบ
+view_rows|แถว
+view_tiles|ไทล์
+style_glass|กระจกเหลว
+style_minimal|มินิมอล
+style_pixel|พิกเซล
+style_retro|เรโทร
+style_neon|นีออน

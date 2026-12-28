@@ -11,7 +11,13 @@ import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.graphicsLayer
 import coil3.size.Scale
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.platform.LocalWindowInfo
+import coil3.SingletonImageLoader
+import coil3.request.SuccessResult
+import coil3.toBitmap
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -57,32 +63,72 @@ fun <T> settled(value: T, millis: Long = 260): T {
     return v
 }
 
-/** Artwork behind the whole screen. Without a wide picture the poster becomes a soft wash of its own colours. */
+/** What fills the screen behind everything: artwork, a playing preview, or a soft copy of a poster, darkened so that words stay readable. */
 @Composable
 fun Stage(wide: Any?, poster: String?, modifier: Modifier = Modifier.fillMaxSize(), left: Boolean = false, preview: Preview? = null) {
     val context = LocalContext.current
     val engine = preview?.engine
     val playing = engine != null && !engine.opening && !engine.soundOnly && engine.problem == null
-    val art by animateFloatAsState(if (playing) 0f else 1f, tween(if (playing) 450 else 120), label = "art")
-    val shade by animateFloatAsState(if (playing) .84f else 1f, tween(450), label = "shade")
-    LocalBehind.current.Art(wide?.takeIf { it != "" } ?: poster)
+    val art = animateFloatAsState(if (playing) 0f else 1f, tween(if (playing) 450 else 120), label = "art")
+    val shade = animateFloatAsState(if (playing) .84f else 1f, tween(450), label = "shade")
+    val big = wide?.takeIf { it != "" }
+    LocalBehind.current.Art(big ?: poster)
+    // The whole screen is painted as few times as possible: that is what a TV's graphics chip is slowest at.
+    var old by remember { mutableStateOf<ImageBitmap?>(null) }
+    var now by remember { mutableStateOf<ImageBitmap?>(null) }
+    val fade = remember { Animatable(1f) }
+    val size = LocalWindowInfo.current.containerSize
+    LaunchedEffect(big, poster) {
+        val next = when {
+            big != null -> {
+                val request = ImageRequest.Builder(context).data(big).size(size.width, size.height).scale(Scale.FILL).build()
+                (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image?.toBitmap()?.asImageBitmap()
+            }
+            !poster.isNullOrEmpty() -> softCopy(context, poster)
+            else -> null
+        }
+        old = now; fade.snapTo(0f); now = next
+        fade.animateTo(1f, tween(300))
+        old = null
+    }
+    val dark = remember(left, LocalLayoutDirection.current) { shadeOf(left) }
+    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
     Box(modifier) {
         if (engine != null) PreviewPicture(engine, Modifier.fillMaxSize(), playing)
-        Crossfade(wide to poster, Modifier.graphicsLayer { alpha = art }.background(Ink.ground), animationSpec = tween(300), label = "stage") { (w, p) ->
-            if (w != null && w != "") AsyncImage(remember(w) { ImageRequest.Builder(context).data(w).crossfade(false).build() }, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
-            else SoftBackdrop(p, Modifier.fillMaxSize(), alpha = .7f)
+        Canvas(Modifier.fillMaxSize()) {
+            val a = art.value
+            val whole = IntSize(this.size.width.toInt(), this.size.height.toInt())
+            if (a > 0) {
+                val n = now; val o = old; val f = fade.value
+                if (n == null || f < 1f) { if (o != null) cover(o, whole, a) else drawRect(Ink.ground, alpha = a) }
+                if (n != null) cover(n, whole, a * f) else if (o != null) drawRect(Ink.ground, alpha = a * f)
+            }
+            scale(if (mirrored) -1f else 1f, 1f) { drawImage(dark, dstSize = whole, alpha = shade.value, filterQuality = FilterQuality.Low) }
         }
-        Box(
-            Modifier.fillMaxSize().graphicsLayer { alpha = shade }.drawBehind {
-                val dark = Color(0xFF05090E)
-                drawRect(Brush.verticalGradient(0f to dark.copy(alpha = .55f), .3f to dark.copy(alpha = .22f), .52f to dark.copy(alpha = .4f), 1f to dark.copy(alpha = .95f)))
-                if (left) {
-                    val from = if (layoutDirection == LayoutDirection.Rtl) size.width else 0f
-                    drawRect(Brush.horizontalGradient(0f to dark.copy(alpha = .82f), .6f to Color.Transparent, startX = from, endX = size.width - from))
-                }
-            },
-        )
     }
+}
+
+/** Fills the screen, keeping the top of the picture. */
+private fun DrawScope.cover(b: ImageBitmap, whole: IntSize, alpha: Float) {
+    val k = maxOf(whole.width.toFloat() / b.width, whole.height.toFloat() / b.height)
+    val w = (whole.width / k).toInt().coerceIn(1, b.width); val h = (whole.height / k).toInt().coerceIn(1, b.height)
+    drawImage(b, IntOffset((b.width - w) / 2, 0), IntSize(w, h), IntOffset.Zero, whole, alpha, filterQuality = FilterQuality.Low)
+}
+
+/** Both shades in one small picture, stretched over the screen. */
+private fun shadeOf(left: Boolean): ImageBitmap {
+    val w = if (left) 96 else 2; val h = 136
+    fun mix(at: Float, vararg stops: Pair<Float, Float>): Float {
+        val n = stops.indexOfFirst { at <= it.first }.coerceAtLeast(1)
+        val (x0, y0) = stops[n - 1]; val (x1, y1) = stops[n]
+        return y0 + (y1 - y0) * ((at - x0) / (x1 - x0)).coerceIn(0f, 1f)
+    }
+    val px = IntArray(w * h) { i ->
+        val down = mix((i / w + .5f) / h, 0f to .55f, .3f to .22f, .52f to .42f, .76f to .72f, 1f to .95f)
+        val side = if (left) mix((i % w + .5f) / w, 0f to .82f, .6f to 0f, 1f to 0f) else 0f
+        ((1 - (1 - down) * (1 - side)) * 255 + .5f).toInt() shl 24 or 0x05090E
+    }
+    return android.graphics.Bitmap.createBitmap(px, w, h, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
 }
 
 /** As large as fits on one line; the longest names take two. */
@@ -155,7 +201,7 @@ fun DockCard(
     var open by remember { mutableStateOf(false) }
     val f = animateFloatAsState(if (open) 1f else 0f, Follow, label = "open")
     val moving by remember { derivedStateOf { f.value > 0f } }
-    Focusable(memory, key, onClick, Modifier.onFocusChanged { open = it.hasFocus }, onLongClick, onFocus, initial, scale = 1f, shape = RoundedCornerShape(15.dp), ringWidth = 2.5.dp, lift = false) {
+    Focusable(memory, key, onClick, Modifier.onFocusChanged { open = it.hasFocus }, onLongClick, onFocus, initial, scale = 1f, shape = corner(15.dp), ringWidth = 2.5.dp, lift = false) {
         Box(
             // Read while measuring: the card grows without being built again for each step.
             Modifier.layout { inside, _ ->
@@ -182,21 +228,6 @@ private fun full(url: Any?): Any? {
     return remember(url) { with(density) { ImageRequest.Builder(context).data(url).size(168.dp.roundToPx(), 95.dp.roundToPx()).scale(Scale.FILL).crossfade(220).build() } }
 }
 
-/** Where you are, and how far along the row. */
-@Composable
-fun Crumbs(vararg parts: String?, modifier: Modifier = Modifier, at: Int = 0, of: Int = 0, more: Boolean = false) = Row(
-    modifier.padding(start = Side + 8.dp, top = 25.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
-) {
-    val path = parts.filterNot { it.isNullOrBlank() }.map { it!! }
-    val on = if (LocalLayoutDirection.current == LayoutDirection.Rtl) "‹" else "›"
-    path.forEachIndexed { n, p ->
-        if (n > 0) Text(on, style = Type.label, color = Color(0x80FFFFFF))
-        Swap(p) { Words(it, Modifier.widthIn(max = 300.dp), Type.label, if (n == path.lastIndex) Ink.text else Color(0xA6FFFFFF)) }
-    }
-    // Kept left to right in every language: place, then total.
-    if (at > 0 && of > 1) Text("\u2066$at / $of${if (more) "+" else ""}\u2069", Modifier.padding(start = 3.dp).clip(CircleShape).background(Color(0x26FFFFFF)).padding(horizontal = 9.dp, vertical = 2.dp), style = Type.small)
-}
-
 /** Words above the dock that choose what it holds. */
 @Composable
 fun Chips(memory: ScreenMemory, ids: List<String>, chosen: String, current: FocusRequester, name: @Composable (String) -> String, onChoose: (String) -> Unit, modifier: Modifier = Modifier, onClick: (String) -> Unit = {}) {
@@ -218,16 +249,16 @@ fun Chips(memory: ScreenMemory, ids: List<String>, chosen: String, current: Focu
 private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit, onSelect: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     if (focused) LaunchedEffect(Unit) { delay(160); onSelect() }
-    Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = CircleShape, ring = false) { f ->
-        Words(text, Modifier.wash(if (f) Color.White else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = 6.dp), Type.label, if (f) Color.Black else if (selected) Ink.text else Color(0xC7FFFFFF))
+    Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = round(), ring = false) { f ->
+        Words(text, Modifier.wash(if (f) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = 6.dp), Type.label, if (f) Ink.onHi else if (selected) Ink.text else Color(0xC7FFFFFF))
     }
 }
 
 /** A round button with only a picture on it. */
 @Composable
 fun RoundButton(m: ScreenMemory, key: String, icon: ImageVector, label: String, onClick: () -> Unit) =
-    Focusable(m, key, onClick, scale = 1.05f, shape = CircleShape, ring = false) { f ->
-        Box(Modifier.size(38.dp).glass().wash(if (f) Color.White else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Color.Black else Ink.text) }
+    Focusable(m, key, onClick, scale = 1.05f, shape = round(), ring = false) { f ->
+        Box(Modifier.size(38.dp).glass().wash(if (f) Ink.hi else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Ink.onHi else Ink.text) }
     }
 
 @Composable

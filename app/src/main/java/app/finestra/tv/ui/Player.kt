@@ -299,7 +299,7 @@ fun PlayerScreen(initial: Route) {
             }
             Panel.INFO -> (route as? Route.Channel)?.channel?.let { c ->
                 Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Logo(c, Modifier.size(92.dp, 62.dp).clip(RoundedCornerShape(10.dp)))
+                    Logo(c, Modifier.size(92.dp, 62.dp).clip(corner(10.dp)))
                     Spacer(Modifier.width(18.dp))
                     key(c.key) {
                         val guide = rememberGuide(m, c, 100)
@@ -345,7 +345,7 @@ private fun subtitle(route: Route, playable: Playable?): String? =
 private fun Radio(item: Item, playing: Boolean) = Box(Modifier.fillMaxSize().background(Color.Black)) {
     SoftBackdrop(item.poster, Modifier.fillMaxSize())
     Column(Modifier.align(Alignment.Center).padding(bottom = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Logo(item, Modifier.size(176.dp).clip(RoundedCornerShape(22.dp)))
+        Logo(item, Modifier.size(176.dp).clip(corner(22.dp)))
         Spacer(Modifier.height(24.dp))
         Text(item.title, Modifier.widthIn(max = 620.dp), style = Type.title, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(16.dp))
@@ -353,7 +353,7 @@ private fun Radio(item: Item, playing: Boolean) = Box(Modifier.fillMaxSize().bac
         Row(Modifier.height(22.dp), Arrangement.spacedBy(5.dp), Alignment.Bottom) {
             for (ms in listOf(520, 380, 610, 450)) {
                 val level = beat.animateFloat(.25f, 1f, infiniteRepeatable(tween(ms), RepeatMode.Reverse), label = "bar")
-                Box(Modifier.size(5.dp, 22.dp).graphicsLayer { scaleY = if (playing) level.value else .2f; transformOrigin = TransformOrigin(.5f, 1f) }.clip(RoundedCornerShape(2.dp)).background(Ink.soft))
+                Box(Modifier.size(5.dp, 22.dp).graphicsLayer { scaleY = if (playing) level.value else .2f; transformOrigin = TransformOrigin(.5f, 1f) }.clip(corner(2.dp)).background(Ink.soft))
             }
         }
     }
@@ -385,7 +385,7 @@ private fun Opening(route: Route, playable: Playable?, titled: Boolean) {
         AsyncImage(art, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alpha = .28f)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             if (titled) {
-                if (item.kind == Kind.LIVE && item.poster != null) { Logo(item, Modifier.size(112.dp, 74.dp).clip(RoundedCornerShape(12.dp))); Spacer(Modifier.height(16.dp)) }
+                if (item.kind == Kind.LIVE && item.poster != null) { Logo(item, Modifier.size(112.dp, 74.dp).clip(corner(12.dp))); Spacer(Modifier.height(16.dp)) }
                 Text(playable?.title ?: item.title, Modifier.widthIn(max = 620.dp), style = Type.title, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 subtitle(route, playable)?.let { Spacer(Modifier.height(6.dp)); Text(it, style = Type.label, color = Ink.soft) }
                 Spacer(Modifier.height(26.dp))
@@ -415,8 +415,8 @@ private fun TracksPanel(m: ScreenMemory, engine: Engine, modifier: Modifier, onD
 @Composable
 private fun TrackRow(m: ScreenMemory, key: String, name: String, on: Boolean, initial: Boolean, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1.03f, ring = false, initial = initial) { focused ->
-        Row(Modifier.fillMaxWidth().background(if (focused) Color.White else Color.Transparent).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.SpaceBetween) {
-            Text(name, Modifier.weight(1f), style = Type.label, color = if (focused) Color.Black else Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (on) Text("✓", style = Type.label, color = if (focused) Color.Black else Ink.text)
+        Row(Modifier.fillMaxWidth().background(if (focused) Ink.hi else Color.Transparent).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.SpaceBetween) {
+            Text(name, Modifier.weight(1f), style = Type.label, color = if (focused) Ink.onHi else Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (on) Text("✓", style = Type.label, color = if (focused) Ink.onHi else Ink.text)
         }
     }

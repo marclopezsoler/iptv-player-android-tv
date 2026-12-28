@@ -124,3 +124,14 @@ app_language|ஆப் மொழி
 system_language|டிவியில் உள்ளதே
 ends_at|%1$s மணிக்கு முடியும்
 live_preview|உலாவும்போது சேனல்களை இயக்கு
+appearance|தோற்றம்
+view_title|தளவமைப்பு
+style_title|பாணி
+view_dock|டாக்
+view_rows|வரிசைகள்
+view_tiles|டைல்கள்
+style_glass|திரவக் கண்ணாடி
+style_minimal|மினிமல்
+style_pixel|பிக்சல்
+style_retro|ரெட்ரோ
+style_neon|நியான்

@@ -125,4 +125,15 @@
     <string name="system_language">Sawa na TV</string>
     <string name="ends_at">Inaisha saa %1$s</string>
     <string name="live_preview">Cheza vituo unapovinjari</string>
+    <string name="appearance">Mwonekano</string>
+    <string name="view_title">Mpangilio</string>
+    <string name="style_title">Mtindo</string>
+    <string name="view_dock">Upau</string>
+    <string name="view_rows">Safu</string>
+    <string name="view_tiles">Vigae</string>
+    <string name="style_glass">Kioo kimiminika</string>
+    <string name="style_minimal">Rahisi</string>
+    <string name="style_pixel">Pikseli</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neoni</string>
 </resources>

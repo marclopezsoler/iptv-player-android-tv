@@ -124,3 +124,14 @@ app_language|שפת האפליקציה
 system_language|כמו בטלוויזיה
 ends_at|מסתיים ב-%1$s
 live_preview|הפעלת ערוצים בזמן דפדוף
+appearance|מראה
+view_title|פריסה
+style_title|סגנון
+view_dock|סרגל
+view_rows|שורות
+view_tiles|אריחים
+style_glass|זכוכית נוזלית
+style_minimal|מינימלי
+style_pixel|פיקסל
+style_retro|רטרו
+style_neon|ניאון

@@ -124,3 +124,14 @@ app_language|Rakenduse keel
 system_language|Sama mis teleril
 ends_at|Lõpeb kell %1$s
 live_preview|Esita kanaleid sirvimise ajal
+appearance|Välimus
+view_title|Paigutus
+style_title|Stiil
+view_dock|Riba
+view_rows|Read
+view_tiles|Paanid
+style_glass|Vedel klaas
+style_minimal|Minimaalne
+style_pixel|Piksel
+style_retro|Retro
+style_neon|Neoon

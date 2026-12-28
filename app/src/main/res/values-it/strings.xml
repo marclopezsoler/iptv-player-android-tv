@@ -125,4 +125,15 @@
     <string name="system_language">Come il televisore</string>
     <string name="ends_at">Finisce alle %1$s</string>
     <string name="live_preview">Riproduci i canali mentre sfogli</string>
+    <string name="appearance">Aspetto</string>
+    <string name="view_title">Disposizione</string>
+    <string name="style_title">Stile</string>
+    <string name="view_dock">Barra</string>
+    <string name="view_rows">Righe</string>
+    <string name="view_tiles">Riquadri</string>
+    <string name="style_glass">Vetro liquido</string>
+    <string name="style_minimal">Minimal</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retrò</string>
+    <string name="style_neon">Neon</string>
 </resources>

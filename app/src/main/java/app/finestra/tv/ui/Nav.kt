@@ -9,7 +9,7 @@ import app.finestra.tv.catalog.*
 import app.finestra.tv.source.Kind
 import kotlinx.coroutines.flow.Flow
 
-enum class Tab { HOME, FILMS, SERIES, LIVE, SEARCH }
+enum class Tab { HOME, FILMS, SERIES, LIVE, SEARCH, SETTINGS }
 
 sealed interface Route {
     data object Main : Route

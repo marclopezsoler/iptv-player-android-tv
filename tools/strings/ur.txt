@@ -124,3 +124,14 @@ app_language|ایپ کی زبان
 system_language|ٹی وی جیسی
 ends_at|%1$s پر ختم
 live_preview|براؤز کرتے وقت چینل چلائیں
+appearance|ظاہری شکل
+view_title|ترتیب
+style_title|انداز
+view_dock|ڈاک
+view_rows|قطاریں
+view_tiles|ٹائلیں
+style_glass|مائع شیشہ
+style_minimal|سادہ
+style_pixel|پکسل
+style_retro|ریٹرو
+style_neon|نیون

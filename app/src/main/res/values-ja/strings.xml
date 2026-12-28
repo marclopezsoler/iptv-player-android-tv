@@ -125,4 +125,15 @@
     <string name="system_language">テレビと同じ</string>
     <string name="ends_at">%1$s に終了</string>
     <string name="live_preview">選択中のチャンネルを再生</string>
+    <string name="appearance">外観</string>
+    <string name="view_title">レイアウト</string>
+    <string name="style_title">スタイル</string>
+    <string name="view_dock">ドック</string>
+    <string name="view_rows">行</string>
+    <string name="view_tiles">タイル</string>
+    <string name="style_glass">リキッドガラス</string>
+    <string name="style_minimal">ミニマル</string>
+    <string name="style_pixel">ピクセル</string>
+    <string name="style_retro">レトロ</string>
+    <string name="style_neon">ネオン</string>
 </resources>

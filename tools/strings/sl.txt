@@ -124,3 +124,14 @@ app_language|Jezik aplikacije
 system_language|Enak kot na TV-ju
 ends_at|Konča se ob %1$s
 live_preview|Predvajaj kanale med brskanjem
+appearance|Videz
+view_title|Razporeditev
+style_title|Slog
+view_dock|Vrstica
+view_rows|Vrste
+view_tiles|Ploščice
+style_glass|Tekoče steklo
+style_minimal|Minimalno
+style_pixel|Piksel
+style_retro|Retro
+style_neon|Neon

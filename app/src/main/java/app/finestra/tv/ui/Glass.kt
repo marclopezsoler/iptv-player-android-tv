@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.IntSize
 import android.graphics.*
 import android.os.Build
@@ -99,6 +100,20 @@ fun Veil(on: Any?) {
     }
 }
 
+/** A poster as a soft, dim backdrop, ready to be stretched over the screen. */
+suspend fun softCopy(context: android.content.Context, url: String): ImageBitmap? {
+    val r = ImageRequest.Builder(context).data(url).size(WIDTH, HEIGHT).allowHardware(false).build()
+    val b = (SingletonImageLoader.get(context).execute(r) as? SuccessResult)?.image?.toBitmap() ?: return null
+    val ground = Ink.ground.toArgb()
+    return withContext(Dispatchers.Default) {
+        // Shrunk first, so that nothing of the poster itself can be made out.
+        val tiny = Bitmap.createScaledBitmap(fill(b), 16, 9, true)
+        val out = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        Canvas(out).apply { drawColor(ground); drawBitmap(tiny, null, RectF(0f, 0f, WIDTH.toFloat(), HEIGHT.toFloat()), Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 178 }) }
+        blur(blur(out)).asImageBitmap()
+    }
+}
+
 /** Cropped the way the artwork itself is: full width, from the top. */
 private fun fill(b: Bitmap): Bitmap {
     val out = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
@@ -185,7 +200,9 @@ private class Pane { val shader = RuntimeShader(CODE); val paint = Paint(Paint.A
 /** [tone] is how much of the light behind comes through. Before Android 13, or with nothing behind it, a plain dark panel. */
 fun Modifier.glass(radius: Dp = 26.dp, tone: Float = .5f): Modifier = composed {
     val behind = LocalBehind.current
-    val shape = remember(radius) { RoundedCornerShape(radius) }
+    val style = Look.style
+    val shape = remember(radius, style) { corner(radius, style) }
+    if (style != Style.GLASS) return@composed drawBehind { panel(style, radius) }.clip(shape)
     if (Build.VERSION.SDK_INT < 33 || behind.now == null) return@composed clip(shape).background(Ink.glass).border(.75.dp, Ink.edge, shape)
     val pane = remember { Pane() }
     onGloballyPositioned { pane.at = it.positionInRoot() }.drawBehind {

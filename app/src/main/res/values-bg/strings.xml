@@ -125,4 +125,15 @@
     <string name="system_language">Като на телевизора</string>
     <string name="ends_at">Свършва в %1$s</string>
     <string name="live_preview">Пускане на каналите при разглеждане</string>
+    <string name="appearance">Облик</string>
+    <string name="view_title">Подредба</string>
+    <string name="style_title">Стил</string>
+    <string name="view_dock">Лента</string>
+    <string name="view_rows">Редове</string>
+    <string name="view_tiles">Плочки</string>
+    <string name="style_glass">Течно стъкло</string>
+    <string name="style_minimal">Минимален</string>
+    <string name="style_pixel">Пиксел</string>
+    <string name="style_retro">Ретро</string>
+    <string name="style_neon">Неон</string>
 </resources>

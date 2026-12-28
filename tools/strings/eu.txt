@@ -124,3 +124,14 @@ app_language|Aplikazioaren hizkuntza
 system_language|Telebistaren berdina
 ends_at|Amaiera: %1$s
 live_preview|Erreproduzitu kanalak arakatu bitartean
+appearance|Itxura
+view_title|Antolaera
+style_title|Estiloa
+view_dock|Barra
+view_rows|Errenkadak
+view_tiles|Mosaikoa
+style_glass|Beira likidoa
+style_minimal|Minimalista
+style_pixel|Pixela
+style_retro|Retroa
+style_neon|Neoia

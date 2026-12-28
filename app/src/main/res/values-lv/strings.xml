@@ -125,4 +125,15 @@
     <string name="system_language">Tāda pati kā televizorā</string>
     <string name="ends_at">Beidzas plkst. %1$s</string>
     <string name="live_preview">Atskaņot kanālus pārlūkošanas laikā</string>
+    <string name="appearance">Izskats</string>
+    <string name="view_title">Izkārtojums</string>
+    <string name="style_title">Stils</string>
+    <string name="view_dock">Josla</string>
+    <string name="view_rows">Rindas</string>
+    <string name="view_tiles">Flīzes</string>
+    <string name="style_glass">Šķidrais stikls</string>
+    <string name="style_minimal">Minimāls</string>
+    <string name="style_pixel">Pikseļi</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neons</string>
 </resources>

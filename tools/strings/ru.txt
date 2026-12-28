@@ -124,3 +124,14 @@ app_language|Язык приложения
 system_language|Как на телевизоре
 ends_at|Закончится в %1$s
 live_preview|Воспроизводить каналы при просмотре списка
+appearance|Оформление
+view_title|Расположение
+style_title|Стиль
+view_dock|Панель
+view_rows|Ряды
+view_tiles|Плитки
+style_glass|Жидкое стекло
+style_minimal|Минимализм
+style_pixel|Пиксели
+style_retro|Ретро
+style_neon|Неон

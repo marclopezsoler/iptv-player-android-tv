@@ -2,7 +2,6 @@ package app.finestra.tv.ui
 
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.focusGroup
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,7 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,7 +54,7 @@ fun rememberGuide(m: ScreenMemory, item: Item, wait: Long): List<Programme> {
 }
 
 @Composable
-fun LiveScreen(m: ScreenMemory) {
+fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val app = LocalApp.current
     val repo = app.repo
     val nav = LocalNav.current
@@ -84,56 +83,81 @@ fun LiveScreen(m: ScreenMemory) {
     }
     val favKeys = remember(fav) { fav.mapTo(HashSet()) { it.key } }
     var focusedKey by remember { mutableStateOf(m.values["channel"] as String?) }
-    val now = channels.find { it.key == focusedKey } ?: channels.getOrNull((m.values["dock/live/$chosen"] as Int? ?: 0).coerceIn(0, maxOf(0, channels.lastIndex)))
-    val names = remember(list) { list.associateBy { it.remoteId } }
+    val now = channels.find { it.key == focusedKey } ?: channels.find { it.key == m.values["at/$chosen"] } ?: channels.firstOrNull()
+    val categories = remember(list) { list.associateBy { it.remoteId } }
     val ids = remember(list, fav.isEmpty()) { listOfNotNull(GUIDE, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + EDIT }
 
+    val names = remember { HashMap<String, FocusRequester>() }
     val enter = remember { FocusRequester() }
-    val chip = remember { FocusRequester() }
-    Box(Modifier.fillMaxSize().focusRestorer(enter).focusGroup()) {
+    var inList by remember { mutableStateOf(false) }
+    var spot by remember { mutableStateOf(m.values["spot"] as String? ?: chosen) }
+    val here = if (inList) chosen else spot
+    val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) toTabs() }
+    fun open(c: Item, preview: Preview) {
+        scope.launch { if (chosen != FAVOURITES) repo.dao.opened(p.id, Kind.LIVE, chosen, System.currentTimeMillis()) }
+        preview.handOver(c.key)
+        nav.push(Route.Channel(c, channels))
+    }
+    Box(Modifier.fillMaxSize()) {
         val calm = settled(now)
         val frame = remember(calm) { calm?.let { app.homeArt.frameOf(shelfId(p.id, Kind.LIVE, it.key)) } }
         val preview = rememberPreview(calm)
         Stage(frame, calm?.poster, left = true, preview = preview)
+        Row(Modifier.fillMaxSize().focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
+            SideMenu(
+                m, ids, here, names, { when (it) { GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } },
+                Modifier.focusProperties { onExit = away },
+                onLook = { spot = it; m.values["spot"] = it; if (it != GUIDE && it != EDIT) { chosen = it; m.values["chosen"] = it } },
+                onEnter = {
+                    when (it) {
+                        GUIDE -> nav.push(Route.Guide(chosen.takeIf { c -> c != FAVOURITES }))
+                        EDIT -> nav.push(Route.Categories(Kind.LIVE))
+                        else -> scope.launch { enter.eventually { spot == it } }
+                    }
+                },
+            )
+            Pivoted(.35f) {
+                LazyColumn(
+                    Modifier.width(330.dp).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
+                        .focusProperties { onExit = away; onEnter = { if (m.pending == null) runCatching { enter.requestFocus() } } }.focusGroup(),
+                    m.list("live/$chosen"), contentPadding = PaddingValues(start = 14.dp, end = 10.dp, top = 40.dp + TopSpace, bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    itemsIndexed(channels, key = { _, c -> c.key }) { n, c ->
+                        ChannelRow(
+                            m, c.key, c, c.key in favKeys, { open(c, preview) }, { scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } },
+                            initial = p.login == Login.FREE && n == 0, modifier = if (c === now) Modifier.focusRequester(enter) else Modifier,
+                        ) { focusedKey = c.key; m.values["channel"] = c.key; m.values["at/$chosen"] = c.key }
+                    }
+                }
+            }
+            Box(Modifier.weight(1f).fillMaxHeight()) { if (settled(now, 180) != null) About(m, settled(now, 180)!!) }
+        }
         Clock(Modifier.align(Alignment.TopEnd))
-        val shown = settled(now, 180)
-        Crumbs(stringResource(R.string.live), if (chosen == FAVOURITES) stringResource(R.string.favourites) else names[chosen]?.label(), at = channels.indexOf(now) + 1, of = channels.size)
-        if (shown != null) {
-            val time = minuteClock()
-            val guide = rememberGuide(m, shown, 200)
-            val on = guide.firstOrNull { it.start <= time }
-            val next = guide.firstOrNull { it.start > time }
-            Column(Modifier.padding(start = Side + 8.dp, top = 58.dp).height(230.dp), Arrangement.Center) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.size(7.dp).clip(CircleShape).background(Ink.live))
-                    Swap(if (on == null) stringResource(R.string.live) else shown.title) { Text(it, Modifier.widthIn(max = 480.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    Swap(shown.key in favKeys) { if (it) Icon(Icons.Rounded.Favorite, null, Modifier.size(14.dp)) }
-                }
-                Spacer(Modifier.height(6.dp))
-                Swap(on?.title ?: shown.title) { BigTitle(it, 700.dp, largest = 54) }
-                Spacer(Modifier.height(8.dp))
-                Swap(if (on == null) stringResource(R.string.no_guide) else meta(clock(on.start) + " – " + clock(on.stop), next?.let { clock(it.start) + "  " + it.title })) { Text(it, Modifier.widthIn(max = 640.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                Swap(on?.desc) { if (it != null) Text(it, Modifier.padding(top = 8.dp).widthIn(max = 560.dp), style = Type.body, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-                Spacer(Modifier.height(12.dp))
-                Swap(shown.archiveDays > 0 && p.login == Login.XTREAM) {
-                    if (it) Box(Modifier.stay(down = chip).focusGroup()) { Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(shown)) }, icon = Icons.Rounded.History) }
-                    else Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
-                }
-            }
+    }
+}
+
+/** What is on now and next, over the picture. */
+@Composable
+private fun BoxScope.About(m: ScreenMemory, c: Item) {
+    val nav = LocalNav.current
+    val time = minuteClock()
+    val guide = rememberGuide(m, c, 200)
+    val on = guide.firstOrNull { it.start <= time }
+    val next = guide.firstOrNull { it.start > time }
+    Column(Modifier.align(Alignment.BottomStart).padding(start = 22.dp, end = Side, bottom = MenuSpace + 26.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(7.dp).clip(round()).background(Ink.live))
+            Swap(if (on == null) stringResource(R.string.live) else c.title) { Text(it, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
-        Column(Modifier.align(Alignment.BottomCenter).padding(bottom = MenuSpace + 8.dp)) {
-            Chips(m, ids, chosen, chip, { when (it) { GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> names.getValue(it).label() } },
-                { if (it != GUIDE && it != EDIT) { chosen = it; m.values["chosen"] = it } }, Modifier.padding(bottom = 7.dp)) {
-                if (it == EDIT) nav.push(Route.Categories(Kind.LIVE)) else nav.push(Route.Guide((if (it == GUIDE) chosen else it).takeIf { c -> c != FAVOURITES }))
-            }
-                Dock(m, "live/$chosen", channels.takeIf { chosen == FAVOURITES || stored != null }, { it.key }, enter = enter, above = chip) { c, k, onFocus ->
-                    DockChannel(m, k, c, minuteClock(), p.login == Login.FREE && c === channels.first(), {
-                        scope.launch { if (chosen != FAVOURITES) repo.dao.opened(p.id, Kind.LIVE, chosen, System.currentTimeMillis()) }
-                        preview.handOver(c.key)
-                        nav.push(Route.Channel(c, channels))
-                    }, { scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } }) { onFocus(); focusedKey = c.key; m.values["channel"] = c.key }
-                }
-        }
+        Spacer(Modifier.height(6.dp))
+        Swap(on?.title ?: c.title) { BigTitle(it, 330.dp, largest = 38) }
+        Spacer(Modifier.height(8.dp))
+        Swap(if (on == null) stringResource(R.string.no_guide) else clock(on.start) + " – " + clock(on.stop)) { Text(it, style = Type.label) }
+        Swap(on?.desc) { if (it != null) Text(it, Modifier.padding(top = 6.dp), style = Type.body, maxLines = 3, overflow = TextOverflow.Ellipsis) }
+        Swap(next) { if (it != null) Text(clock(it.start) + "  " + it.title, Modifier.padding(top = 6.dp), style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        Spacer(Modifier.height(12.dp))
+        if (c.archiveDays > 0 && LocalProfile.current.login == Login.XTREAM) Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(c)) }, icon = Icons.Rounded.History)
+        else Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
     }
 }
 
@@ -141,25 +165,12 @@ private const val GUIDE = "\u0000guide"
 private const val EDIT = "\u0000edit"
 
 @Composable
-private fun DockChannel(m: ScreenMemory, key: String, c: Item, now: Long, initial: Boolean, onClick: () -> Unit, onLong: () -> Unit, onFocus: () -> Unit) =
-    Focusable(m, key, onClick, onLongClick = onLong, scale = 1f, shape = RoundedCornerShape(16.dp), ring = false, onFocus = onFocus, initial = initial) { focused ->
-        val on = rememberGuide(m, c, 350).firstOrNull { it.start <= now }
-        Column(Modifier.size(112.dp, 96.dp).wash(if (focused) Color.White else Color(0x1FFFFFFF)).padding(10.dp)) {
-            Logo(c, Modifier.size(52.dp, 36.dp).clip(RoundedCornerShape(9.dp)), 4.dp)
-            Spacer(Modifier.weight(1f))
-            Words(c.title, style = Type.small, color = if (focused) Color.Black else Ink.text)
-            Spacer(Modifier.height(5.dp))
-            Box(Modifier.height(3.dp)) { if (on != null) Bar((now - on.start).toFloat() / (on.stop - on.start), Modifier.fillMaxWidth(), 3.dp, if (focused) Color.Black else Color.White) }
-        }
-    }
-
-@Composable
-fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, onFocus: () -> Unit = {}) =
-    Focusable(m, key, onClick, onLongClick = onLong, scale = 1.02f, onFocus = onFocus, initial = initial) { focused ->
+fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, modifier: Modifier = Modifier, onFocus: () -> Unit = {}) =
+    Focusable(m, key, onClick, modifier, onLongClick = onLong, scale = 1.02f, onFocus = onFocus, initial = initial) { focused ->
         val now = minuteClock()
         val current = rememberGuide(m, c, 350).firstOrNull { it.start <= now }
-        Row(Modifier.fillMaxWidth().height(58.dp).wash(if (focused) Ink.lit else Ink.raised).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Logo(c, Modifier.size(56.dp, 40.dp).clip(RoundedCornerShape(7.dp)))
+        Row(Modifier.fillMaxWidth().height(58.dp).wash(if (focused) Ink.lit else Ink.raised.copy(alpha = .72f)).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Logo(c, Modifier.size(56.dp, 40.dp).clip(corner(7.dp)))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(c.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -181,8 +192,7 @@ fun CatchUpScreen(m: ScreenMemory, channel: Item) {
     val now = remember { System.currentTimeMillis() }
     val list by loaded(m, "past") { repo.guide(p, channel, now - channel.archiveDays * 24 * HOUR, now + 4 * HOUR, whole = true).filter { it.stop < now }.reversed() }
     val days = remember { DateFormat.getDateInstance(DateFormat.FULL) }
-    Crumbs(stringResource(R.string.live), channel.title, stringResource(R.string.catch_up))
-    Column(Modifier.fillMaxSize().padding(start = Side, end = Side, top = 58.dp)) {
+    Column(Modifier.fillMaxSize().padding(start = Side, end = Side, top = 40.dp)) {
         Text(channel.title, style = Type.title)
         Spacer(Modifier.height(14.dp))
         val shown = list ?: return@Column Loader()

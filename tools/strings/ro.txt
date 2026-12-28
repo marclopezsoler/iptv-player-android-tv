@@ -124,3 +124,14 @@ app_language|Limba aplicației
 system_language|La fel ca televizorul
 ends_at|Se termină la %1$s
 live_preview|Redă canalele în timp ce răsfoiești
+appearance|Aspect
+view_title|Dispunere
+style_title|Stil
+view_dock|Bară
+view_rows|Rânduri
+view_tiles|Dale
+style_glass|Sticlă lichidă
+style_minimal|Minimalist
+style_pixel|Pixel
+style_retro|Retro
+style_neon|Neon

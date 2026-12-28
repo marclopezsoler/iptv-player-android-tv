@@ -124,3 +124,14 @@ app_language|Tungumál forrits
 system_language|Sama og í sjónvarpinu
 ends_at|Lýkur kl. %1$s
 live_preview|Spila rásir meðan flett er
+appearance|Útlit
+view_title|Uppröðun
+style_title|Stíll
+view_dock|Stika
+view_rows|Raðir
+view_tiles|Flísar
+style_glass|Fljótandi gler
+style_minimal|Einfalt
+style_pixel|Pixlar
+style_retro|Retró
+style_neon|Neon

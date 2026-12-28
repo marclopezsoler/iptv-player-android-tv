@@ -125,4 +125,15 @@
     <string name="system_language">Stejný jako v televizoru</string>
     <string name="ends_at">Končí v %1$s</string>
     <string name="live_preview">Přehrávat kanály při procházení</string>
+    <string name="appearance">Vzhled</string>
+    <string name="view_title">Rozložení</string>
+    <string name="style_title">Styl</string>
+    <string name="view_dock">Lišta</string>
+    <string name="view_rows">Řady</string>
+    <string name="view_tiles">Dlaždice</string>
+    <string name="style_glass">Tekuté sklo</string>
+    <string name="style_minimal">Minimální</string>
+    <string name="style_pixel">Pixel</string>
+    <string name="style_retro">Retro</string>
+    <string name="style_neon">Neon</string>
 </resources>
