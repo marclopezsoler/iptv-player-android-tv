@@ -211,7 +211,7 @@ fun MultiScreen(start: List<Item>) {
                     }
                 }
             }
-            Over.PICK -> Picker(Modifier.align(Alignment.CenterStart)) { c -> val r = replacing; replacing = null; over = Over.NONE; scope.launch { add(c, r); if (tiles.isEmpty()) over = Over.PICK } }
+            Over.PICK -> Picker(Modifier.align(Alignment.CenterStart), ::back) { c -> val r = replacing; replacing = null; over = Over.NONE; scope.launch { add(c, r); if (tiles.isEmpty()) over = Over.PICK } }
         }
         if (!Hand.touch && teach > 0 && over == Over.NONE && n > 1 && !full && says == null) Toast(stringResource(R.string.multi_hint), Modifier.align(Alignment.BottomCenter))
         says?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
@@ -234,7 +234,7 @@ private class Group(val profile: Profile, val category: Category?)
 
 /** Channels of every profile on this TV: one from a provider can stand beside free ones. */
 @Composable
-private fun Picker(modifier: Modifier, onPick: (Item) -> Unit) {
+private fun Picker(modifier: Modifier, onBack: () -> Unit, onPick: (Item) -> Unit) {
     val app = LocalApp.current
     val repo = app.repo
     val mine = LocalProfile.current
@@ -253,7 +253,8 @@ private fun Picker(modifier: Modifier, onPick: (Item) -> Unit) {
     }
     BackHandler(chosen != null) { group = null }
     val top = remember { ScreenMemory() }
-    Box(modifier.fillMaxHeight().padding(26.dp).width(370.dp).glass(tone = .5f)) {
+    Column(modifier.fillMaxHeight().padding(26.dp).width(370.dp).glass(tone = .5f)) {
+        Pill(top, "leave", stringResource(R.string.back), { if (group != null) group = null else onBack() }, Modifier.padding(start = 14.dp, top = 14.dp), icon = Ph.Back)
         Pivoted(.35f) {
             if (chosen == null) LazyColumn(Modifier.fillMaxSize(), top.list("groups"), contentPadding = PaddingValues(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 itemsIndexed(groups.orEmpty()) { n, g ->

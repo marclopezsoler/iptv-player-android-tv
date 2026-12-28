@@ -302,9 +302,11 @@ fun PlayerScreen(initial: Route) {
                     Row(Modifier.padding(top = if (Hand.phone) 6.dp else 14.dp).horizontalScroll(rememberScrollState()).padding(if (Hand.phone) 2.dp else 4.dp), Arrangement.spacedBy(if (Hand.phone) 8.dp else 10.dp)) {
                         val running = engine.generation >= 0 && (engine.playing || engine.buffering) && player.playWhenReady
                         Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
+                        val gone = late > AT_LIVE || !player.playWhenReady
+                        if (Hand.touch && gone) Pill(m, "live", stringResource(R.string.back_to_live), { engine.toLive(); touched++ }, icon = Ph.Next)
                         Key(m, "back10", "10 s", { engine.shift(-10_000) }, icon = Ph.Rewind)
                         Key(m, "on10", "10 s", { engine.shift(10_000) }, icon = Ph.Skip)
-                        if (late > AT_LIVE) Key(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Ph.Next)
+                        if (!Hand.touch && gone) Key(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Ph.Next)
                         app.lastChannel(c)?.let { Key(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Ph.Swap) }
                         Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(c))) }, icon = Ph.Grid)
                         if (Hand.touch) {

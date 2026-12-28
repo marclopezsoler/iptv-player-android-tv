@@ -15,6 +15,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.*
 import androidx.compose.ui.graphics.Color
@@ -114,13 +116,17 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
                 else -> scope.launch { enter.eventually { spot == it } }
             }
         }
-        val chip = remember { FocusRequester() }
         Column(Modifier.fillMaxSize()) {
         if (Hand.phone) {
-            Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = Side, end = Side, top = 8.dp), Arrangement.spacedBy(8.dp)) {
-                for ((id, icon) in listOf(GUIDE to Ph.Guide, NOW to Ph.Tv, MULTI to Ph.Grid)) Pill(m, id, name(id), { into(id) }, icon = icon)
+            // One line: the category, which opens the list of all of them, and the three other ways to look at TV.
+            Row(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = 8.dp, bottom = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                val title = stringResource(R.string.live); val options = ids.filter { it == EDIT || it !in ELSEWHERE }.map { Option(it, name(it)) }
+                Row(Modifier.weight(1f).heightIn(min = 44.dp).clip(corner(12.dp)).clickable(role = Role.DropdownList) { nav.push(Route.Choose(title, options, chosen) { if (it == EDIT) nav.push(Route.Categories(Kind.LIVE)) else look(it) }) }, Arrangement.spacedBy(7.dp), Alignment.CenterVertically) {
+                    Text(name(chosen), Modifier.weight(1f, fill = false), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Sign(Ph.Down, null, 17.dp, Ink.soft)
+                }
+                for ((id, icon) in listOf(GUIDE to Ph.Guide, NOW to Ph.Tv, MULTI to Ph.Grid)) RoundButton(m, id, icon, name(id)) { into(id) }
             }
-            Chips(m, ids.filter { it == EDIT || it !in ELSEWHERE }, chosen, chip, name, { if (it == EDIT) into(it) else look(it) }, Modifier.padding(vertical = 8.dp))
         }
         Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
             if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, onLook = ::look, onEnter = ::into)

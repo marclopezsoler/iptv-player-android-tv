@@ -103,7 +103,7 @@ fun Beside(head: @Composable () -> Unit, content: @Composable (Modifier) -> Unit
 
 /** The sections, with the menu within reach of a thumb. */
 /** What the floating menu covers at the bottom of a phone. */
-val PhoneBar = 84.dp
+val PhoneBar = 72.dp
 
 @Composable
 fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
@@ -129,7 +129,7 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
         } }
         if (WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) == 0) {
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(PhoneBar + 24.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9060608)))))
-            Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(62.dp).glass(31.dp).padding(5.dp)) {
+            Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(50.dp).glass(25.dp).padding(4.dp)) {
                 for (t in tabs) {
                     val on = t == tab
                     val (icon, name) = when (t) {
@@ -137,7 +137,7 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
                         Tab.LIVE -> (if (on) Ph.TvOn else Ph.Tv) to R.string.live; Tab.SEARCH -> (if (on) Ph.SearchOn else Ph.Search) to R.string.search; Tab.SETTINGS -> (if (on) Ph.GearOn else Ph.Gear) to R.string.settings
                     }
                     Box(Modifier.weight(1f).fillMaxHeight().clip(CircleShape).wash(if (on) Color(0x3DFFFFFF) else Color(0x00FFFFFF)).clickable(remember { MutableInteractionSource() }, null, role = Role.Tab) { go(t) }.semantics { selected = on }, Alignment.Center) {
-                        Sign(icon, stringResource(name), 25.dp, if (on) Ink.text else Color(0xB8FFFFFF))
+                        Sign(icon, stringResource(name), 23.dp, if (on) Ink.text else Color(0xB8FFFFFF))
                     }
                 }
             }
