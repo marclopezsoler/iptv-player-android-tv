@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fake Xtream/M3U provider for testing. User "test", password "test".
 
-usage: fake_provider.py MEDIA_DIR [--port 8899] [--big] [--poster-only]
+usage: fake_provider.py MEDIA_DIR [--port 8899] [--big] [--poster-only] [--demo]
+--demo: English names and drawn artwork, for screenshots (needs Pillow).
 GET /_fail?mode=off|drop|500|403 changes how streams and lists behave.
 """
 import argparse, base64, json, os, subprocess, sys, time, zlib, struct, random
@@ -10,7 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 A = argparse.ArgumentParser(); A.add_argument("media"); A.add_argument("--port", type=int, default=8899)
-A.add_argument("--big", action="store_true"); A.add_argument("--poster-only", action="store_true"); A = A.parse_args()
+A.add_argument("--big", action="store_true"); A.add_argument("--poster-only", action="store_true"); A.add_argument("--demo", action="store_true"); A = A.parse_args()
+if A.demo: import demo_art
 CLIPS = {  # name: (fps, video, audio, seconds, extension)
     "aac24": ("24000/1001", "libx264", "aac", 300, "mkv"), "ac3": ("25", "libx264", "ac3", 60, "mkv"),
     "eac3": ("24", "libx264", "eac3", 60, "mkv"), "dts": ("25", "libx264", "dca", 60, "mkv"),
@@ -53,10 +55,32 @@ def series(h):
     for i in range(NS): yield {"series_id": i, "name": f"Sèrie {name(i+7)}", "cover": f"{host(h)}/img/s{i}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % (NC - 1)), "rating": "7", "plot": "Una sèrie de prova."}
 def live(h):
     for i in range(NL): yield {"num": i, "name": f"Canal {i+1} {'50' if i % 2 == 0 else '25'}", "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % (NC - 1)), "tv_archive": int(i % 3 == 0), "tv_archive_duration": 3}
+DEMO_LIVE = 4
+if A.demo:
+    ONE = "Silent Hidden Last Northern Golden Broken Distant Paper Winter Crimson Quiet Endless Glass Midnight Salt Amber".split()
+    TWO = "Harbour Orchard Signal Valley Lantern Horizon Station River Garden Compass Island Summer Archive Mountain Letters Tide".split()
+    CHANNELS = "Aurora One,Harbour News,Summit Sport,Kite Kids,Lumen Cinema,Meadow Nature,Atlas Travel,Copper Music,Beacon 24,Orbit Science,Pepper Kitchen,Velvet Drama".split(",")
+    SHOWS = "Morning Briefing,The Long Road,City at Night,Open Kitchen,Wild Coast,Match Replay,Small Wonders,Evening News,Night Train,Makers,Deep Blue,The Quiet Hour".split(",")
+    CATS = {"Canals": "News,Entertainment,Sport,Kids,Films,Nature,Music".split(","), "Cinema": ["New releases", "Drama", "Adventure", "Science fiction", "Comedy", "Thriller", "Family", "Documentaries"] + [f"Films {y}" for y in range(2026, 2012, -1)], "Sèries": "New episodes,Drama,Mystery,Comedy,Documentary,Kids".split(",")}
+    NF, NS, NL = 440, 90, 63
+    def name(i): return f"{ONE[i * 5 % 16]} {TWO[(i * 7 + i // 16) % 16]}"
+    def cats(p): return [{"category_id": str(i + 1), "category_name": c} for i, c in enumerate(CATS[p])]
+    def films(h):
+        for i in range(NF): yield {"num": i, "name": f"{name(i)} ({2026 - i % 14})", "stream_id": i, "stream_icon": f"{host(h)}/img/{i}.png?p", "rating": str(6 + i % 4), "added": str(now - i * 3600), "category_id": str(1 + i % len(CATS["Cinema"])), "container_extension": "mkv"}
+    def series(h):
+        for i in range(NS): yield {"series_id": i, "name": name(i + 100), "cover": f"{host(h)}/img/{i + 100}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % len(CATS["Sèries"])), "rating": "8", "plot": "Four neighbours share one secret, and the whole town starts to guess."}
+    def channel(i): return CHANNELS[i % 12] + ("" if i < 12 else f" {i // 12 + 1}")
+    def live(h):
+        for i in range(NL): yield {"num": i, "name": channel(i), "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % len(CATS["Canals"])), "tv_archive": 1, "tv_archive_duration": 3}
+    for i in range(DEMO_LIVE):  # a slow move across a drawn landscape
+        f = os.path.join(A.media, f"demo{i}")
+        if not os.path.exists(f + ".ts"):
+            demo_art.scene(f"live{i}", 2240, 1080).save(f + ".png")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-r", "25", "-i", f + ".png", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "60", "-vf", "crop=1920:1080:x='160+150*sin(t*2*PI/60)':y=0,scale=1280:720", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "3M", "-g", "50", "-pix_fmt", "yuv420p", "-c:a", "aac", f + ".ts"], check=True)
 def shows(ch, a, b):
     t = a - a % 3600
     while t < b:
-        yield t, t + 3600, f"Programa {(t // 3600 + ch) % 97}"
+        yield t, t + 3600, SHOWS[(t // 3600 + ch * 5) % 12] if A.demo else f"Programa {(t // 3600 + ch) % 97}"
         t += 3600
 b64 = lambda s: base64.b64encode(s.encode()).decode()
 MODE = "off"; OPEN = {"now": 0, "max": 0}
@@ -76,7 +100,11 @@ class H(BaseHTTPRequestHandler):
         try:
             if seg[0] == "_fail": MODE = q["mode"]; return self.send(json.dumps({"mode": MODE, "connections": OPEN}))
             if seg[0] == "img":
-                s = seg[1]; return self.send(png(s, 640, 360) if "w" in u.query else png(s, 160, 160) if "l" in u.query else png(s, 200, 300), "image/png")
+                s = seg[1]
+                if A.demo:
+                    i = int("".join(c for c in s if c.isdigit()))
+                    return self.send(demo_art.wide(i) if "w" in u.query else demo_art.logo(i, channel(i)) if "l" in u.query else demo_art.poster(i, name(i)), "image/png")
+                return self.send(png(s, 640, 360) if "w" in u.query else png(s, 160, 160) if "l" in u.query else png(s, 200, 300), "image/png")
             if MODE == "500": return self.send("", code=500)
             if MODE == "403": return self.send("", code=403)
             if seg[0] == "list.m3u": return self.send(self.playlist(), "audio/x-mpegurl")
@@ -100,6 +128,11 @@ class H(BaseHTTPRequestHandler):
             i = int(q["stream_id"]) - 1000; t = int(time.time()); lo, hi = (t, t + 4 * 3600) if "short" in a else (t - 3 * 86400, t + 2 * 86400)
             r = {"epg_listings": [{"title": b64(n), "description": b64("Descripció del programa."), "start_timestamp": str(s), "stop_timestamp": str(e)} for s, e, n in shows(i, lo, hi)]}
         else: r = []
+        if A.demo and a == "get_vod_info": r["info"].update(plot="Two sisters return to the coastal village where they grew up, and find that nothing is quite as they remember.", cast="Ada Marlow, Tom Ferris, Lena Voss", director="Iris Calder", duration_secs=6720, rating="7.8")
+        if A.demo and a == "get_series_info":
+            r["info"].update(plot="Four neighbours share one secret, and the whole town starts to guess.", backdrop_path=[f"{host(self)}/img/w{int(q['series_id']) + 100}.png?w"])
+            for eps in r["episodes"].values():
+                for e in eps: e.update(title=f"{name(e['episode_num'] + 40)}"); e["info"] = {"duration_secs": 2820, "plot": "A letter arrives, twenty years late."}
         self.send(json.dumps(r))
     def xmltv(self):
         f = lambda t: time.strftime("%Y%m%d%H%M%S +0000", time.gmtime(t)); t = int(time.time())
@@ -114,6 +147,7 @@ class H(BaseHTTPRequestHandler):
         n = int(seg[-1].split(".")[0]); is_live = seg[0] == "live"
         if is_live and not seg[-1].endswith(".ts"): return self.send("", code=404)
         path = clip("live50" if n % 2 == 0 else "live25") if seg[0] in ("live", "timeshift") else clip("ac3" if seg[0] == "series" else KINDS[n % 6])
+        if A.demo: path = os.path.join(A.media, f"demo{n % DEMO_LIVE}.ts")
         OPEN["now"] += 1; OPEN["max"] = max(OPEN["max"], OPEN["now"])
         try:
             size = os.path.getsize(path)

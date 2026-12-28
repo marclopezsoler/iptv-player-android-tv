@@ -2,13 +2,29 @@
 
 A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no account, no server in between: it connects only to the sources you add and to the addresses they list.
 
-![Home](docs/images/home.png)
+![Home](docs/images/home.jpg)
 
 | Films | Film page |
 |---|---|
-| ![Films](docs/images/films.png) | ![Film page](docs/images/film.png) |
+| ![Films](docs/images/films.jpg) | ![Film page](docs/images/film.jpg) |
 
-*Screenshots use the made-up provider in `tools/`.*
+| Live, with free channels | Programme guide |
+|---|---|
+| ![Live, with free channels](docs/images/live.jpg) | ![Programme guide](docs/images/guide.jpg) |
+
+| Radio | Tiles layout |
+|---|---|
+| ![Radio](docs/images/radio.jpg) | ![Tiles layout](docs/images/tiles.jpg) |
+
+| Rows layout | Neon style |
+|---|---|
+| ![Rows layout](docs/images/rows.jpg) | ![Neon style](docs/images/neon.jpg) |
+
+| Retro style | Pixel style |
+|---|---|
+| ![Retro style](docs/images/retro.jpg) | ![Pixel style](docs/images/pixel.jpg) |
+
+*The films and series shown are made up and drawn by `tools/demo_art.py`. The Live, guide and radio pictures show the free channels for Spain; those names and logos belong to their broadcasters, who are not connected to this project.*
 
 **Stream is only a player. It hosts no channels, films or series.** Use it with a service you are entitled to watch, or with the free channels below.
 
