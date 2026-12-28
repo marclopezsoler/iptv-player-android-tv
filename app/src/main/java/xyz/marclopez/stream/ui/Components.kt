@@ -86,7 +86,8 @@ object Type {
     val small get() = s(12, 500, 16)
 }
 
-val Side = 48.dp
+/** Free space at the sides of a page. */
+val Side get() = if (Hand.phone) 16.dp else 48.dp
 
 /** Keeps the focused card near the start instead of letting it hug the far edge. */
 class Pivot(private val at: Float) : BringIntoViewSpec {
@@ -153,7 +154,10 @@ fun Focusable(
                     else -> false
                 }
             }
-            .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .then(
+                if (Hand.touch) Modifier.combinedClickable(remember { MutableInteractionSource() }, indication = null, onLongClick = onLongClick, onClick = { memory.last = key; onClick() })
+                else Modifier.clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+            )
             .clip(shape)
             // Half of the line falls outside and is clipped away.
             .then(if (ring) Modifier.drawWithContent { drawContent(); if (lit.value > .01f) drawOutline(shape.createOutline(size, layoutDirection, this), Ink.hi, lit.value.coerceIn(0f, 1f), Stroke(ringWidth.toPx() * 2)) } else Modifier),
@@ -165,7 +169,7 @@ fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, m
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
         val fg = if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
         Row(
-            Modifier.glass().wash(if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = 18.dp, vertical = 9.dp),
+            Modifier.glass().wash(if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch) 13.dp else 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Sign(icon, null, 18.dp, fg)
@@ -289,7 +293,9 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
             Box(Modifier.fillMaxWidth().wash(if (focused || editing) Ink.lit else Ink.raised).padding(horizontal = 16.dp, vertical = 12.dp)) {
                 BasicTextField(
                     value, onChange,
-                    Modifier.fillMaxWidth().focusRequester(input).focusProperties { canFocus = editing }.onFocusChanged {
+                    Modifier.fillMaxWidth().focusRequester(input).focusProperties { canFocus = editing || Hand.touch }.onFocusChanged {
+                        // A finger lands on the text box itself.
+                        if (Hand.touch && it.isFocused) editing = true
                         if (typing && !it.isFocused) editing = false
                         typing = it.isFocused
                     }.onPreviewKeyEvent {

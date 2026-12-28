@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.</string>
     <string name="close_session">Loka lotu</string>
     <string name="close_session_desc">Stream aftengist. Innskráningin þín verður áfram í þessu sjónvarpi.</string>
+    <string name="now_on_tv">Núna í sjónvarpinu</string>
+    <string name="multiview">Margar rásir</string>
+    <string name="last_channel">Fyrri rás</string>
+    <string name="sleep_timer">Svefntímastillir</string>
+    <string name="sleep_soon">Spilun stöðvast eftir eina mínútu. Ýttu á hvaða hnapp sem er til að halda áfram.</string>
+    <string name="back_to_live">Aftur í beina útsendingu</string>
+    <string name="remind_me">OK stillir áminningu</string>
+    <string name="reminder_set">Áminning stillt. Hún birtist 5 mínútum áður ef Stream er opið.</string>
+    <string name="reminder_off">Áminning fjarlægð</string>
+    <string name="reminder_keys">OK til að horfa. Til baka til að loka.</string>
+    <string name="add_channel">Bæta við rás</string>
+    <string name="change_channel">Skipta um rás</string>
+    <string name="remove_channel">Fjarlægja</string>
+    <string name="multi_limit">Rásir sem þjónustan þín leyfir í einu: %d</string>
+    <string name="multi_device">Þetta sjónvarp getur ekki sýnt þessa rás með hinum.</string>
+    <string name="multi_hint">OK fyrir hljóðið. Aftur OK fyrir allan skjáinn. Haltu OK inni fyrir meira.</string>
+    <string name="football">Fótbolti</string>
+    <string name="sport">Íþróttir</string>
+    <string name="news">Fréttir</string>
+    <string name="kids">Börn</string>
+    <string name="music">Tónlist</string>
+    <string name="how">Svona virkar þetta</string>
+    <string name="how_scan">Skannaðu hann með myndavél símans.</string>
 </resources>

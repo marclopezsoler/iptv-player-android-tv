@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.</string>
     <string name="close_session">Zatvori sesiju</string>
     <string name="close_session_desc">Stream prekida vezu. Podaci za prijavu ostaju na ovom televizoru.</string>
+    <string name="now_on_tv">Sada na TV-u</string>
+    <string name="multiview">Više kanala</string>
+    <string name="last_channel">Prethodni kanal</string>
+    <string name="sleep_timer">Mjerač za spavanje</string>
+    <string name="sleep_soon">Reprodukcija se zaustavlja za minutu. Pritisnite bilo koju tipku za nastavak.</string>
+    <string name="back_to_live">Natrag na uživo</string>
+    <string name="remind_me">OK postavlja podsjetnik</string>
+    <string name="reminder_set">Podsjetnik postavljen. Pojavit će se 5 minuta prije ako je Stream otvoren.</string>
+    <string name="reminder_off">Podsjetnik uklonjen</string>
+    <string name="reminder_keys">OK za gledanje. Natrag za zatvaranje.</string>
+    <string name="add_channel">Dodaj kanal</string>
+    <string name="change_channel">Promijeni kanal</string>
+    <string name="remove_channel">Ukloni</string>
+    <string name="multi_limit">Broj kanala koje davatelj dopušta istodobno: %d</string>
+    <string name="multi_device">Ovaj televizor ne može prikazati ovaj kanal zajedno s ostalima.</string>
+    <string name="multi_hint">OK za zvuk. Ponovno OK za cijeli zaslon. Držite OK za više.</string>
+    <string name="football">Nogomet</string>
+    <string name="sport">Sport</string>
+    <string name="news">Vijesti</string>
+    <string name="kids">Djeca</string>
+    <string name="music">Glazba</string>
+    <string name="how">Kako radi</string>
+    <string name="how_scan">Skenirajte ga kamerom telefona.</string>
 </resources>

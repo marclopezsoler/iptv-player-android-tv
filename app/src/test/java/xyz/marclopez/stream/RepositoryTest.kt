@@ -64,6 +64,31 @@ class RepositoryTest {
     private suspend fun xtream(user: String = "ann", pass: String = "pw") =
         repo.addXtream("Casa", server.url("/").toString(), user, pass).also { repo.refresh(it.id) }
 
+    @Test fun askingForOneMoreChannelRespectsTheAccount() = runBlocking {
+        fun account(used: Int, most: String) = answer("login", """{"user_info":{"auth":1,"status":"Active","max_connections":$most,"active_cons":"$used"}}""")
+        val p = xtream()
+        account(0, "\"2\""); assertNull(repo.room(p, 0, 1)); account(1, "2"); assertNull(repo.room(p, 1, 1))
+        assertEquals(Refusal.Limit(2), repo.room(p, 2, 1))
+        account(2, "2"); assertEquals("another device is using one", Refusal.Busy, repo.room(p, 1, 1))
+        account(9, "0"); assertNull("no limit given", repo.room(p, 3, 1))
+        val calls = asked.size
+        assertNull(repo.room(p.copy(login = Login.FREE), 3, 1)); assertEquals("free channels ask nobody", calls, asked.size)
+    }
+
+    @Test fun nowOnTvListsEachProgrammeOnce() = runBlocking {
+        answer("get_live_categories", """[{"category_id":"5","category_name":"Deportes"},{"category_id":"6","category_name":"XXX"},{"category_id":"7","category_name":"General"}]""")
+        answer("get_live_streams", """[{"stream_id":50,"name":"Sport HD","category_id":"5","epg_channel_id":"Sport.es"},{"stream_id":51,"name":"Sport SD","category_id":"5","epg_channel_id":"Sport.es"},
+            {"stream_id":60,"name":"Late","category_id":"6","epg_channel_id":"late.es"},{"stream_id":70,"name":"Uno","category_id":"7","epg_channel_id":"uno.es"},{"stream_id":71,"name":"Dos","category_id":"7"}]""")
+        val f = java.text.SimpleDateFormat("yyyyMMddHHmmss Z", java.util.Locale.ROOT)
+        fun x(c: String, title: String, from: Int, to: Int) = """<programme channel="$c" start="${f.format(now + from * 60_000L)}" stop="${f.format(now + to * 60_000L)}"><title>$title</title></programme>"""
+        answers["/xmltv.php"] = { MockResponse().setBody("<tv>" + x("sport.es", "LaLiga: A - B", -10, 50) + x("sport.es", "Resumen", 50, 90) + x("late.es", "No", -10, 50) + x("uno.es", "Telediario", -5, 30) + "</tv>") }
+        val p = xtream()
+        repo.refreshOnAir(p.id)
+        assertEquals(listOf("LaLiga: A - B" to Genre.FOOTBALL, "Telediario" to Genre.NEWS), repo.onAir(p).map { it.programme.title to it.genre })
+        val calls = asked.size; repo.refreshOnAir(p.id); assertEquals("not again so soon", calls, asked.size)
+        now += 55 * 60_000; assertEquals(listOf("Resumen"), repo.onAir(p).map { it.programme.title })
+    }
+
     @Test fun homeScreenListsWhatWasWatchedButNothingAdult() = runBlocking {
         answer("get_live_categories", """[{"category_id":"5","category_name":"News"},{"category_id":"6","category_name":"XXX"}]""")
         answer("get_live_streams", """[{"stream_id":50,"name":"News 24","category_id":"5"},{"stream_id":60,"name":"Late","category_id":"6"}]""")

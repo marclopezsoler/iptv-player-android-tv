@@ -139,3 +139,26 @@ outside_art|Muatkan gambar dari laman lain
 outside_art_desc|Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.
 close_session|Tutup sesi
 close_session_desc|Stream memutuskan sambungan. Butiran log masuk anda kekal pada TV ini.
+now_on_tv|Kini di TV
+multiview|Berbilang paparan
+last_channel|Saluran sebelumnya
+sleep_timer|Pemasa tidur
+sleep_soon|Main balik berhenti dalam satu minit. Tekan mana-mana butang untuk terus menonton.
+back_to_live|Kembali ke siaran langsung
+remind_me|OK menetapkan peringatan
+reminder_set|Peringatan ditetapkan. Ia muncul 5 minit lebih awal jika Stream dibuka.
+reminder_off|Peringatan dibuang
+reminder_keys|OK untuk menonton. Kembali untuk tutup.
+add_channel|Tambah saluran
+change_channel|Tukar saluran
+remove_channel|Buang
+multi_limit|Saluran yang dibenarkan pembekal anda serentak: %d
+multi_device|TV ini tidak dapat memaparkan saluran ini bersama yang lain.
+multi_hint|OK untuk bunyinya. OK sekali lagi untuk skrin penuh. Tahan OK untuk pilihan lain.
+football|Bola sepak
+sport|Sukan
+news|Berita
+kids|Kanak-kanak
+music|Muzik
+how|Cara ia berfungsi
+how_scan|Imbas dengan kamera telefon anda.

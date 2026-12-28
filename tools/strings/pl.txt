@@ -139,3 +139,26 @@ outside_art|Wczytuj obrazy z innych stron
 outside_art_desc|Plakaty i logo często pochodzą z innych stron, które widzą wtedy Twój adres IP. Wyłączone: tylko obrazy z serwera Twojego dostawcy.
 close_session|Zamknij sesję
 close_session_desc|Stream się rozłącza. Dane logowania zostają na tym telewizorze.
+now_on_tv|Teraz w TV
+multiview|Wiele kanałów
+last_channel|Poprzedni kanał
+sleep_timer|Wyłącznik czasowy
+sleep_soon|Odtwarzanie zatrzyma się za minutę. Naciśnij dowolny przycisk, aby oglądać dalej.
+back_to_live|Wróć do transmisji na żywo
+remind_me|OK ustawia przypomnienie
+reminder_set|Przypomnienie ustawione. Pojawi się 5 minut wcześniej, jeśli Stream jest otwarty.
+reminder_off|Przypomnienie usunięte
+reminder_keys|OK, aby oglądać. Wstecz, aby zamknąć.
+add_channel|Dodaj kanał
+change_channel|Zmień kanał
+remove_channel|Usuń
+multi_limit|Liczba kanałów, na które dostawca pozwala jednocześnie: %d
+multi_device|Ten telewizor nie może pokazać tego kanału razem z pozostałymi.
+multi_hint|OK włącza dźwięk. Ponownie OK to pełny ekran. Przytrzymaj OK, aby zobaczyć więcej.
+football|Piłka nożna
+sport|Sport
+news|Wiadomości
+kids|Dla dzieci
+music|Muzyka
+how|Jak to działa
+how_scan|Zeskanuj go aparatem telefonu.

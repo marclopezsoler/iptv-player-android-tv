@@ -139,3 +139,26 @@ outside_art|載入其他網站的圖片
 outside_art_desc|海報和標誌常來自其他網站，這些網站會看到你的 IP 位址。關閉：只顯示你的供應商伺服器上的圖片。
 close_session|關閉連線
 close_session_desc|Stream 會中斷連線。你的登入資料會保留在這台電視上。
+now_on_tv|現正播出
+multiview|多畫面
+last_channel|上一個頻道
+sleep_timer|睡眠定時器
+sleep_soon|播放將在一分鐘後停止。按任意鍵繼續觀看。
+back_to_live|回到直播
+remind_me|按 OK 設定提醒
+reminder_set|已設定提醒。若 Stream 已開啟,會在 5 分鐘前顯示。
+reminder_off|已移除提醒
+reminder_keys|OK 觀看,返回關閉。
+add_channel|新增頻道
+change_channel|更換頻道
+remove_channel|移除
+multi_limit|供應商允許同時觀看的頻道數:%d
+multi_device|這部電視無法同時顯示此頻道與其他頻道。
+multi_hint|OK 聽聲音,再按 OK 全螢幕,長按 OK 查看更多。
+football|足球
+sport|體育
+news|新聞
+kids|兒童
+music|音樂
+how|使用說明
+how_scan|用手機相機掃描。

@@ -139,3 +139,26 @@ outside_art|Carrega imatges d'altres webs
 outside_art_desc|Els cartells i logotips sovint venen d'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.
 close_session|Tanca la sessió
 close_session_desc|Stream es desconnecta. Les dades d'accés es queden en aquest televisor.
+now_on_tv|Ara a la tele
+multiview|Multipantalla
+last_channel|Últim canal
+sleep_timer|Temporitzador
+sleep_soon|La reproducció s'atura d'aquí a un minut. Prem qualsevol botó per continuar mirant.
+back_to_live|Torna al directe
+remind_me|OK posa un recordatori
+reminder_set|Recordatori posat. Sortirà 5 minuts abans, si Stream és obert.
+reminder_off|Recordatori tret
+reminder_keys|OK per mirar-ho. Enrere per tancar.
+add_channel|Afegeix un canal
+change_channel|Canvia el canal
+remove_channel|Treu
+multi_limit|Canals que el teu proveïdor permet alhora: %d
+multi_device|Aquest televisor no pot mostrar aquest canal juntament amb els altres.
+multi_hint|OK per sentir-lo. OK un altre cop per a pantalla completa. Mantén OK per a més opcions.
+football|Futbol
+sport|Esports
+news|Notícies
+kids|Infantil
+music|Música
+how|Com funciona
+how_scan|Escaneja'l amb la càmera del mòbil.

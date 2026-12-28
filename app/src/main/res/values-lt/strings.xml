@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.</string>
     <string name="close_session">Uždaryti seansą</string>
     <string name="close_session_desc">„Stream“ atsijungia. Prisijungimo duomenys lieka šiame televizoriuje.</string>
+    <string name="now_on_tv">Dabar per TV</string>
+    <string name="multiview">Keli kanalai</string>
+    <string name="last_channel">Ankstesnis kanalas</string>
+    <string name="sleep_timer">Miego laikmatis</string>
+    <string name="sleep_soon">Atkūrimas sustos po minutės. Norėdami žiūrėti toliau, paspauskite bet kurį mygtuką.</string>
+    <string name="back_to_live">Grįžti į tiesioginę transliaciją</string>
+    <string name="remind_me">OK nustato priminimą</string>
+    <string name="reminder_set">Priminimas nustatytas. Jis pasirodys prieš 5 minutes, jei Stream atidaryta.</string>
+    <string name="reminder_off">Priminimas pašalintas</string>
+    <string name="reminder_keys">OK žiūrėti. Atgal uždaryti.</string>
+    <string name="add_channel">Pridėti kanalą</string>
+    <string name="change_channel">Keisti kanalą</string>
+    <string name="remove_channel">Pašalinti</string>
+    <string name="multi_limit">Kanalai, kuriuos teikėjas leidžia vienu metu: %d</string>
+    <string name="multi_device">Šis televizorius negali rodyti šio kanalo kartu su kitais.</string>
+    <string name="multi_hint">OK garsui. Dar kartą OK visam ekranui. Laikykite OK, kad matytumėte daugiau.</string>
+    <string name="football">Futbolas</string>
+    <string name="sport">Sportas</string>
+    <string name="news">Naujienos</string>
+    <string name="kids">Vaikams</string>
+    <string name="music">Muzika</string>
+    <string name="how">Kaip tai veikia</string>
+    <string name="how_scan">Nuskaitykite telefono kamera.</string>
 </resources>

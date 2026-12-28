@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Los carteles y logotipos suelen venir de otras webs, que ven tu dirección IP. Desactivado: solo imágenes del servidor de tu proveedor.</string>
     <string name="close_session">Cerrar sesión</string>
     <string name="close_session_desc">Stream se desconecta. Tus datos de acceso se quedan en este televisor.</string>
+    <string name="now_on_tv">Ahora en la tele</string>
+    <string name="multiview">Multipantalla</string>
+    <string name="last_channel">Último canal</string>
+    <string name="sleep_timer">Temporizador</string>
+    <string name="sleep_soon">La reproducción se detiene en un minuto. Pulsa cualquier botón para seguir viendo.</string>
+    <string name="back_to_live">Volver al directo</string>
+    <string name="remind_me">OK pone un recordatorio</string>
+    <string name="reminder_set">Recordatorio puesto. Saldrá 5 minutos antes, si Stream está abierto.</string>
+    <string name="reminder_off">Recordatorio quitado</string>
+    <string name="reminder_keys">OK para verlo. Atrás para cerrar.</string>
+    <string name="add_channel">Añadir canal</string>
+    <string name="change_channel">Cambiar canal</string>
+    <string name="remove_channel">Quitar</string>
+    <string name="multi_limit">Canales que tu proveedor permite a la vez: %d</string>
+    <string name="multi_device">Este televisor no puede mostrar este canal junto con los demás.</string>
+    <string name="multi_hint">OK para oírlo. OK otra vez para pantalla completa. Mantén OK para más opciones.</string>
+    <string name="football">Fútbol</string>
+    <string name="sport">Deportes</string>
+    <string name="news">Noticias</string>
+    <string name="kids">Infantil</string>
+    <string name="music">Música</string>
+    <string name="how">Cómo funciona</string>
+    <string name="how_scan">Escanéalo con la cámara del móvil.</string>
 </resources>

@@ -139,3 +139,26 @@ outside_art|Ielādēt attēlus no citām vietnēm
 outside_art_desc|Plakāti un logotipi bieži nāk no citām vietnēm, kuras redz jūsu IP adresi. Izslēgts: tikai attēli no jūsu pakalpojuma sniedzēja servera.
 close_session|Aizvērt sesiju
 close_session_desc|Stream atvienojas. Pieteikšanās dati paliek šajā televizorā.
+now_on_tv|Šobrīd TV
+multiview|Vairāki kanāli
+last_channel|Iepriekšējais kanāls
+sleep_timer|Miega taimeris
+sleep_soon|Atskaņošana apstāsies pēc minūtes. Lai turpinātu, nospiediet jebkuru pogu.
+back_to_live|Atpakaļ uz tiešraidi
+remind_me|OK iestata atgādinājumu
+reminder_set|Atgādinājums iestatīts. Tas parādīsies 5 minūtes iepriekš, ja Stream ir atvērts.
+reminder_off|Atgādinājums noņemts
+reminder_keys|OK, lai skatītos. Atpakaļ, lai aizvērtu.
+add_channel|Pievienot kanālu
+change_channel|Mainīt kanālu
+remove_channel|Noņemt
+multi_limit|Kanāli, ko pakalpojuma sniedzējs atļauj vienlaikus: %d
+multi_device|Šis televizors nevar rādīt šo kanālu kopā ar pārējiem.
+multi_hint|OK skaņai. Vēlreiz OK pilnekrānam. Turiet OK, lai redzētu vairāk.
+football|Futbols
+sport|Sports
+news|Ziņas
+kids|Bērniem
+music|Mūzika
+how|Kā tas darbojas
+how_scan|Noskenē to ar tālruņa kameru.

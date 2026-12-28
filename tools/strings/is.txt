@@ -139,3 +139,26 @@ outside_art|Sækja myndir af öðrum vefjum
 outside_art_desc|Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.
 close_session|Loka lotu
 close_session_desc|Stream aftengist. Innskráningin þín verður áfram í þessu sjónvarpi.
+now_on_tv|Núna í sjónvarpinu
+multiview|Margar rásir
+last_channel|Fyrri rás
+sleep_timer|Svefntímastillir
+sleep_soon|Spilun stöðvast eftir eina mínútu. Ýttu á hvaða hnapp sem er til að halda áfram.
+back_to_live|Aftur í beina útsendingu
+remind_me|OK stillir áminningu
+reminder_set|Áminning stillt. Hún birtist 5 mínútum áður ef Stream er opið.
+reminder_off|Áminning fjarlægð
+reminder_keys|OK til að horfa. Til baka til að loka.
+add_channel|Bæta við rás
+change_channel|Skipta um rás
+remove_channel|Fjarlægja
+multi_limit|Rásir sem þjónustan þín leyfir í einu: %d
+multi_device|Þetta sjónvarp getur ekki sýnt þessa rás með hinum.
+multi_hint|OK fyrir hljóðið. Aftur OK fyrir allan skjáinn. Haltu OK inni fyrir meira.
+football|Fótbolti
+sport|Íþróttir
+news|Fréttir
+kids|Börn
+music|Tónlist
+how|Svona virkar þetta
+how_scan|Skannaðu hann með myndavél símans.

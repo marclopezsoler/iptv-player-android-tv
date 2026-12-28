@@ -139,3 +139,26 @@ outside_art|Képek betöltése más webhelyekről
 outside_art_desc|A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.
 close_session|Munkamenet bezárása
 close_session_desc|A Stream bontja a kapcsolatot. A belépési adataid ezen a tévén maradnak.
+now_on_tv|Most a tévében
+multiview|Több csatorna
+last_channel|Előző csatorna
+sleep_timer|Elalvási időzítő
+sleep_soon|A lejátszás egy perc múlva leáll. A folytatáshoz nyomj meg egy gombot.
+back_to_live|Vissza az élőhöz
+remind_me|Az OK emlékeztetőt állít be
+reminder_set|Emlékeztető beállítva. 5 perccel előtte jelenik meg, ha a Stream meg van nyitva.
+reminder_off|Emlékeztető törölve
+reminder_keys|OK a megtekintéshez. Vissza a bezáráshoz.
+add_channel|Csatorna hozzáadása
+change_channel|Csatornaváltás
+remove_channel|Eltávolítás
+multi_limit|A szolgáltató által egyszerre engedélyezett csatornák: %d
+multi_device|Ez a tévé nem tudja ezt a csatornát a többivel együtt megjeleníteni.
+multi_hint|OK a hanghoz. Újabb OK a teljes képernyőhöz. Tartsd nyomva az OK gombot a továbbiakhoz.
+football|Futball
+sport|Sport
+news|Hírek
+kids|Gyerekek
+music|Zene
+how|Hogyan működik
+how_scan|Olvasd be a telefonod kamerájával.

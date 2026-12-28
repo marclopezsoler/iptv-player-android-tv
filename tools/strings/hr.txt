@@ -139,3 +139,26 @@ outside_art|Učitaj slike s drugih stranica
 outside_art_desc|Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.
 close_session|Zatvori sesiju
 close_session_desc|Stream prekida vezu. Podaci za prijavu ostaju na ovom televizoru.
+now_on_tv|Sada na TV-u
+multiview|Više kanala
+last_channel|Prethodni kanal
+sleep_timer|Mjerač za spavanje
+sleep_soon|Reprodukcija se zaustavlja za minutu. Pritisnite bilo koju tipku za nastavak.
+back_to_live|Natrag na uživo
+remind_me|OK postavlja podsjetnik
+reminder_set|Podsjetnik postavljen. Pojavit će se 5 minuta prije ako je Stream otvoren.
+reminder_off|Podsjetnik uklonjen
+reminder_keys|OK za gledanje. Natrag za zatvaranje.
+add_channel|Dodaj kanal
+change_channel|Promijeni kanal
+remove_channel|Ukloni
+multi_limit|Broj kanala koje davatelj dopušta istodobno: %d
+multi_device|Ovaj televizor ne može prikazati ovaj kanal zajedno s ostalima.
+multi_hint|OK za zvuk. Ponovno OK za cijeli zaslon. Držite OK za više.
+football|Nogomet
+sport|Sport
+news|Vijesti
+kids|Djeca
+music|Glazba
+how|Kako radi
+how_scan|Skenirajte ga kamerom telefona.

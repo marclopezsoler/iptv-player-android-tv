@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Постери й логотипи часто надходять з інших сайтів, і ті бачать вашу IP-адресу. Вимкнено: лише зображення із сервера вашого провайдера.</string>
     <string name="close_session">Закрити сеанс</string>
     <string name="close_session_desc">Stream від\'єднується. Дані для входу залишаються на цьому телевізорі.</string>
+    <string name="now_on_tv">Зараз на ТБ</string>
+    <string name="multiview">Кілька каналів</string>
+    <string name="last_channel">Попередній канал</string>
+    <string name="sleep_timer">Таймер сну</string>
+    <string name="sleep_soon">Відтворення зупиниться за хвилину. Натисніть будь-яку кнопку, щоб дивитися далі.</string>
+    <string name="back_to_live">Повернутися в ефір</string>
+    <string name="remind_me">OK — нагадати</string>
+    <string name="reminder_set">Нагадування встановлено. Воно з\'явиться за 5 хвилин, якщо Stream відкрито.</string>
+    <string name="reminder_off">Нагадування видалено</string>
+    <string name="reminder_keys">OK — дивитися. Назад — закрити.</string>
+    <string name="add_channel">Додати канал</string>
+    <string name="change_channel">Змінити канал</string>
+    <string name="remove_channel">Прибрати</string>
+    <string name="multi_limit">Каналів, які провайдер дозволяє одночасно: %d</string>
+    <string name="multi_device">Цей телевізор не може показати цей канал разом з іншими.</string>
+    <string name="multi_hint">OK — звук. Ще раз OK — на весь екран. Утримуйте OK, щоб побачити більше.</string>
+    <string name="football">Футбол</string>
+    <string name="sport">Спорт</string>
+    <string name="news">Новини</string>
+    <string name="kids">Дітям</string>
+    <string name="music">Музика</string>
+    <string name="how">Як це працює</string>
+    <string name="how_scan">Відскануйте камерою телефона.</string>
 </resources>

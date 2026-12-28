@@ -251,13 +251,14 @@ private fun full(url: Any?): Any? {
 fun Chips(memory: ScreenMemory, ids: List<String>, chosen: String, current: FocusRequester, name: @Composable (String) -> String, onChoose: (String) -> Unit, modifier: Modifier = Modifier, onClick: (String) -> Unit = {}) {
     val state = memory.list("chips")
     remember(memory) { ids.indexOf(chosen).takeIf { it > 2 && state.firstVisibleItemIndex == 0 }?.let { state.requestScrollToItem(it - 1) } }
+    if (Hand.touch) LaunchedEffect(chosen) { ids.indexOf(chosen).takeIf { it >= 0 }?.let { state.animateScrollToItem(maxOf(0, it - 1)) } }
     Pivoted(.3f) {
         LazyRow(
             modifier.fillMaxWidth().stay().focusGroup(), state,
             contentPadding = PaddingValues(horizontal = if (Look.style == Style.STREAM) Side - 13.dp else Side + 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             itemsIndexed(ids, key = { _, it -> it }) { _, id ->
-                Chip(memory, "chip/$id", name(id), id == chosen, if (id == chosen) Modifier.focusRequester(current) else Modifier, { onClick(id) }) { onChoose(id) }
+                Chip(memory, "chip/$id", name(id), id == chosen, if (id == chosen) Modifier.focusRequester(current) else Modifier, { if (Hand.touch) onChoose(id); onClick(id) }) { onChoose(id) }
             }
         }
     }
@@ -268,7 +269,7 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
     var focused by remember { mutableStateOf(false) }
     if (focused) LaunchedEffect(Unit) { delay(160); onSelect() }
     Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = CircleShape, ring = false) { f ->
-        Words(text, Modifier.wash(if (f) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = 6.dp), Type.label, if (f) Ink.onHi else if (selected) Ink.text else Color(0xC7FFFFFF))
+        Words(text, Modifier.wash(if (f) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = if (Hand.touch) 12.dp else 6.dp), Type.label, if (f) Ink.onHi else if (selected) Ink.text else if (Hand.phone) Ink.soft else Color(0xC7FFFFFF))
     }
 }
 
@@ -276,7 +277,7 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
 @Composable
 fun RoundButton(m: ScreenMemory, key: String, icon: ImageVector, label: String, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1.05f, shape = CircleShape, ring = false) { f ->
-        Box(Modifier.size(38.dp).glass().wash(if (f) Ink.hi else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Ink.onHi else Ink.text) }
+        Box(Modifier.size(if (Hand.touch) 44.dp else 38.dp).glass().wash(if (f) Ink.hi else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Ink.onHi else Ink.text) }
     }
 
 @Composable

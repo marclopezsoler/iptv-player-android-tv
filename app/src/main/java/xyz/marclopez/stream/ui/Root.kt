@@ -1,5 +1,7 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -60,7 +62,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val nav = remember { Navigator() }
     val profiles by app.repo.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
-    var notice by remember { mutableStateOf<String?>(null) }
+    var notice by app.notice
     if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else Route.Main)
 
     val badFile = stringResource(R.string.err_bad_data)
@@ -100,23 +102,27 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     LaunchedEffect(profile == null) { if (profile == null && nav.stack.none { it.route is Route.Login }) nav.reset(Route.Login()) }
 
     MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
-        CompositionLocalProvider(LocalNav provides nav, LocalApp provides app) {
-            Box(Modifier.fillMaxSize().background(Ink.ground)) {
+        CompositionLocalProvider(LocalNav provides nav, LocalApp provides app, LocalIncoming provides incoming) {
+            val alerts = rememberAlerts(app, nav, profile)
+            Box(Modifier.fillMaxSize().background(Ink.ground).onPreviewKeyEvent(alerts::key).then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
                 val entry = nav.top
+                Posture(entry.route.video)
                 BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
                 CompositionLocalProvider(LocalBehind provides remember(profile?.id) { Behind() }) {
-                if (entry.route !is Route.Film && entry.route !is Route.Show && entry.route !is Route.Channel && entry.route !is Route.Past) Veil(entry)
+                if (!entry.route.video) Veil(entry)
                 key(entry, profile?.id) {
-                    val video = entry.route is Route.Film || entry.route is Route.Show || entry.route is Route.Channel || entry.route is Route.Past
-                    Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = Modifier.fillMaxSize()) {
+                    val video = entry.route.video
+                    Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = if (Hand.touch && !video) Modifier.fillMaxSize().safeDrawingPadding() else Modifier.fillMaxSize()) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
+                        else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
                     }
                 } }
                 notice?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
+                AlertCards(alerts)
             }
         }
     }
@@ -132,7 +138,7 @@ private fun fileName(app: StreamApp, uri: Uri): String? {
 
 @Composable
 fun Toast(text: String, modifier: Modifier) = Text(
-    text, modifier.padding(bottom = 40.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
+    text, modifier.padding(horizontal = 16.dp).padding(bottom = if (Hand.phone) 96.dp else 40.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
 )
 
 @Composable
@@ -140,16 +146,18 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
     val m = entry.memoryFor(LocalProfile.current.id)
     val nav = LocalNav.current
     when (val r = entry.route) {
-        Route.Main -> Main(m, profiles, onExit)
+        Route.Main -> if (Hand.phone) PhoneMain(m, profiles, onExit) else Main(m, profiles, onExit)
         is Route.Details -> DetailsScreen(m, r.item)
         is Route.All -> AllScreen(m, r.kind, r.category)
         is Route.Categories -> CategoriesScreen(m, r.kind)
         is Route.Guide -> LeftToRight { GuideScreen(m, r.category) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
+        Route.Now -> NowScreen(m)
+        is Route.Multi -> LeftToRight { MultiScreen(r.start) }
         Route.Settings -> SettingsScreen(m, profiles)
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
-        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles -> Unit
+        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How -> Unit
     }
 }
 
@@ -157,7 +165,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
 private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
     val nav = LocalNav.current
     Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
-        Text(r.text, Modifier.widthIn(max = 560.dp), style = Type.row, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(r.text, Modifier.padding(horizontal = Side).widthIn(max = 560.dp), style = Type.row, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Spacer(Modifier.height(26.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Pill(m, "no", stringResource(R.string.cancel), { nav.pop() }, initial = true)
@@ -201,6 +209,7 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
     BackHandler {
         when {
             tiles -> if (tab == Tab.HOME) onExit() else go(Tab.HOME)
+            Hand.touch -> if (tab == tabs.first()) onExit() else go(tabs.first())
             !inTabs -> runCatching { requesters.getValue(tab).requestFocus() }
             tab != tabs.first() -> { tab = tabs.first(); m.values["tab"] = tab; runCatching { requesters.getValue(tab).requestFocus() } }
             else -> onExit()
@@ -256,6 +265,7 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
             for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Icons.Rounded.Search else if (t == Tab.SETTINGS) Icons.Rounded.Settings else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
             }) {
+                if (Hand.touch) { atTop = true; go(t); return@TabItem }
                 runCatching { requesters.getValue(t).requestFocus() }
                 if (t == Tab.SEARCH) { tab = t; m.values["tab"] = t; typeNow.value = true }
                 if (t == Tab.SETTINGS) go(t)

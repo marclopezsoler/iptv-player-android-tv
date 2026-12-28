@@ -139,3 +139,26 @@ outside_art|加载其他网站的图片
 outside_art_desc|海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。
 close_session|关闭会话
 close_session_desc|Stream 会断开连接。你的登录信息会保留在这台电视上。
+now_on_tv|正在播出
+multiview|多画面
+last_channel|上一个频道
+sleep_timer|睡眠定时器
+sleep_soon|播放将在一分钟后停止。按任意键继续观看。
+back_to_live|回到直播
+remind_me|按 OK 设置提醒
+reminder_set|已设置提醒。如果 Stream 已打开,会提前 5 分钟显示。
+reminder_off|已移除提醒
+reminder_keys|OK 观看,返回关闭。
+add_channel|添加频道
+change_channel|更换频道
+remove_channel|移除
+multi_limit|服务商允许同时观看的频道数:%d
+multi_device|这台电视无法同时显示此频道和其他频道。
+multi_hint|OK 听声音,再按 OK 全屏,长按 OK 查看更多。
+football|足球
+sport|体育
+news|新闻
+kids|儿童
+music|音乐
+how|使用说明
+how_scan|用手机相机扫描。

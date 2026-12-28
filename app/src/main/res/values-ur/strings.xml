@@ -140,4 +140,27 @@
     <string name="outside_art_desc">پوسٹر اور لوگو اکثر دوسری ویب سائٹس سے آتے ہیں، جو آپ کا IP پتہ دیکھ سکتی ہیں۔ بند: صرف آپ کے فراہم کنندہ کے سرور کی تصاویر۔</string>
     <string name="close_session">سیشن بند کریں</string>
     <string name="close_session_desc">Stream منقطع ہو جاتا ہے۔ آپ کا لاگ اِن اس ٹی وی پر رہتا ہے۔</string>
+    <string name="now_on_tv">ابھی ٹی وی پر</string>
+    <string name="multiview">ملٹی ویو</string>
+    <string name="last_channel">پچھلا چینل</string>
+    <string name="sleep_timer">سلیپ ٹائمر</string>
+    <string name="sleep_soon">ایک منٹ میں پلے بیک رک جائے گا۔ دیکھتے رہنے کے لیے کوئی بھی بٹن دبائیں۔</string>
+    <string name="back_to_live">لائیو پر واپس</string>
+    <string name="remind_me">OK سے یاد دہانی لگائیں</string>
+    <string name="reminder_set">یاد دہانی لگ گئی۔ اگر Stream کھلا ہو تو 5 منٹ پہلے ظاہر ہوگی۔</string>
+    <string name="reminder_off">یاد دہانی ہٹا دی گئی</string>
+    <string name="reminder_keys">دیکھنے کے لیے OK۔ بند کرنے کے لیے واپس۔</string>
+    <string name="add_channel">چینل شامل کریں</string>
+    <string name="change_channel">چینل بدلیں</string>
+    <string name="remove_channel">ہٹائیں</string>
+    <string name="multi_limit">آپ کا فراہم کنندہ ایک ساتھ اتنے چینلز کی اجازت دیتا ہے: %d</string>
+    <string name="multi_device">یہ ٹی وی اس چینل کو باقی چینلز کے ساتھ نہیں دکھا سکتا۔</string>
+    <string name="multi_hint">آواز کے لیے OK۔ فل اسکرین کے لیے دوبارہ OK۔ مزید کے لیے OK دبائے رکھیں۔</string>
+    <string name="football">فٹ بال</string>
+    <string name="sport">کھیل</string>
+    <string name="news">خبریں</string>
+    <string name="kids">بچے</string>
+    <string name="music">موسیقی</string>
+    <string name="how">یہ کیسے کام کرتا ہے</string>
+    <string name="how_scan">اسے اپنے فون کے کیمرے سے اسکین کریں۔</string>
 </resources>

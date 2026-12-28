@@ -139,3 +139,26 @@ outside_art|Carregar imagens de outros sites
 outside_art_desc|Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.
 close_session|Fechar sessão
 close_session_desc|O Stream desliga-se. Os seus dados de acesso ficam neste televisor.
+now_on_tv|Agora na TV
+multiview|Multiecrã
+last_channel|Último canal
+sleep_timer|Temporizador
+sleep_soon|A reprodução para dentro de um minuto. Prima qualquer botão para continuar a ver.
+back_to_live|Voltar ao direto
+remind_me|OK define um lembrete
+reminder_set|Lembrete definido. Aparece 5 minutos antes, se o Stream estiver aberto.
+reminder_off|Lembrete removido
+reminder_keys|OK para ver. Voltar para fechar.
+add_channel|Adicionar canal
+change_channel|Mudar canal
+remove_channel|Remover
+multi_limit|Canais que o seu fornecedor permite em simultâneo: %d
+multi_device|Este televisor não consegue mostrar este canal juntamente com os outros.
+multi_hint|OK para o som. OK novamente para ecrã inteiro. Mantenha OK premido para mais opções.
+football|Futebol
+sport|Desporto
+news|Notícias
+kids|Infantil
+music|Música
+how|Como funciona
+how_scan|Leia-o com a câmara do telemóvel.

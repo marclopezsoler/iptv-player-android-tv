@@ -59,7 +59,9 @@ DEMO_LIVE = 4
 if A.demo:
     demo_art.fetch(A.media)
     CHANNELS = "Aurora One,Harbour News,Summit Sport,Kite Kids,Lumen Cinema,Meadow Nature,Atlas Travel,Copper Music,Beacon 24,Orbit Science,Pepper Kitchen,Velvet Drama".split(",")
-    SHOWS = "Morning Briefing,The Long Road,City at Night,Open Kitchen,Wild Coast,Match Replay,Small Wonders,Evening News,Night Train,Makers,Deep Blue,The Quiet Hour".split(",")
+    # What each channel shows, and the category it is in, so that "Now on TV" makes sense in pictures.
+    SHOWS = [x.split(",") for x in ("Morning Briefing,City at Night,The Quiet Hour,Makers", "Evening News,Weather and Sea,World Report,Harbour Live", "Football: Aurora v Harbour,Tennis: Summit Open,Cycling: Coast Stage,Match Replay", "Small Wonders,Kite Club,Moon Bus,The Paper Zoo", "The Long Road,Night Train,A Winter Letter,Lighthouse Nine", "Wild Coast,Deep Blue,Meadow Year,Birds of Passage", "Slow Trains,Island Hopping,Old Towns,Border Roads", "Late Session,Copper Live,Studio One,Vinyl Hour", "News at the Hour,The Interview,Markets Today,Front Pages", "How Stars Form,Ocean Labs,The Small World,Orbit Tonight", "Open Kitchen,Bread and Salt,Market Day,Five Spices", "The Harbour House,Two Sisters,Velvet Street,The Inheritance")]
+    PLACE = [1, 0, 2, 3, 4, 5, 1, 6, 0, 5, 1, 1]
     CATS = {"Canals": "News,Entertainment,Sport,Kids,Films,Nature,Music".split(","), "Cinema": ["New releases", "Drama", "Adventure", "Science fiction", "Comedy", "Thriller", "Family", "Documentaries"] + [f"Films {y}" for y in range(2023, 2009, -1)], "Sèries": "New episodes,Drama,Mystery,Comedy,Documentary,Kids".split(",")}
     NF, NS, NL = 440, 90, 63
     pick = lambda i: (i + i // 15 * 4) % 15  # every row starts with another film
@@ -71,19 +73,24 @@ if A.demo:
         for i in range(NS): yield {"series_id": i, "name": name(i + 100), "cover": f"{host(h)}/img/{i + 100}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % len(CATS["Sèries"])), "rating": "", "plot": ""}
     def channel(i): return CHANNELS[i % 12] + ("" if i < 12 else f" {i // 12 + 1}")
     def live(h):
-        for i in range(NL): yield {"num": i, "name": channel(i), "stream_id": 1000 + i, "stream_icon": "", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % len(CATS["Canals"])), "tv_archive": 1, "tv_archive_duration": 3}
+        for i in range(NL): yield {"num": i, "name": channel(i), "stream_id": 1000 + i, "stream_icon": "", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + PLACE[i % 12]), "tv_archive": 1, "tv_archive_duration": 3}
     for i in range(DEMO_LIVE):  # a slow move across a still
         f = os.path.join(A.media, f"demo{i}")
         if not os.path.exists(f + ".ts"):
             demo_art.still((2, 7, 0, 3)[i]).resize((2240, 1260)).crop((0, 90, 2240, 1170)).save(f + ".png")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-r", "25", "-i", f + ".png", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "60", "-vf", "crop=1920:1080:x='160+150*sin(t*2*PI/60)':y=0,scale=1280:720", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "3M", "-g", "50", "-pix_fmt", "yuv420p", "-c:a", "aac", f + ".ts"], check=True)
+    f = os.path.join(A.media, "demofilm.mkv")  # one with several languages, for pictures of the choice
+    if not os.path.exists(f):
+        srt = os.path.join(A.media, "demo.srt"); open(srt, "w").write("1\n00:00:01,000 --> 00:09:59,000\nIs somebody there?\n")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "9", "-i", os.path.join(A.media, "demo2.ts"), "-f", "lavfi", "-t", "600", "-i", "anullsrc=r=48000:cl=5.1", "-i", srt, "-map", "0:v"] + ["-map", "1:a"] * 3 + ["-map", "2:s"] * 3 + ["-c:v", "copy", "-c:a:0", "eac3", "-c:a:1", "ac3", "-c:a:2", "dca", "-strict", "-2", "-c:s", "srt", "-t", "600"]
+            + [x for i, l in enumerate(("eng", "spa", "fra")) for k in "as" for x in (f"-metadata:s:{k}:{i}", f"language={l}")] + [f], check=True)
 def shows(ch, a, b):
     t = a - a % 3600
     while t < b:
-        yield t, t + 3600, SHOWS[(t // 3600 + ch * 5) % 12] if A.demo else f"Programa {(t // 3600 + ch) % 97}"
+        yield t, t + 3600, SHOWS[ch % 12][(t // 3600 + ch // 12) % 4] if A.demo else f"Programa {(t // 3600 + ch) % 97}"
         t += 3600
 b64 = lambda s: base64.b64encode(s.encode()).decode()
-MODE = "off"; OPEN = {"now": 0, "max": 0}
+MODE = "off"; MOST = 1; OPEN = {"now": 0, "max": 0}
 
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -94,11 +101,12 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body[: len(body) // 2] if MODE == "drop" and kind == "application/json" else body)
         if MODE == "drop": self.close_connection = True
     def do_GET(self):
-        global MODE
+        global MODE, MOST
         u = urlparse(self.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}; seg = u.path.strip("/").split("/")
         print(time.strftime("%H:%M:%S"), self.client_address[0], u.path.replace("/test/test", ""), q.get("action", ""), self.headers.get("Range", ""), flush=True)
         try:
             if seg[0] == "_fail": MODE = q["mode"]; return self.send(json.dumps({"mode": MODE, "connections": OPEN}))
+            if seg[0] == "_most": MOST = int(q["n"]); return self.send(json.dumps({"most": MOST, "connections": OPEN}))
             if seg[0] == "img":
                 s = seg[1]
                 if A.demo:
@@ -115,7 +123,7 @@ class H(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError): pass
     def api(self, q):
         a = q.get("action")
-        if not a: r = {"user_info": {"auth": 1, "status": "Active", "exp_date": str(now + 86400 * 280), "max_connections": "1", "active_cons": "0"}, "server_info": {"timezone": "Europe/Madrid"}}
+        if not a: r = {"user_info": {"auth": 1, "status": "Active", "exp_date": str(now + 86400 * 280), "max_connections": str(MOST), "active_cons": str(OPEN["now"])}, "server_info": {"timezone": "Europe/Madrid"}}
         elif a.endswith("_categories"): r = cats({"get_live_categories": "Canals", "get_vod_categories": "Cinema", "get_series_categories": "Sèries"}[a])
         elif a == "get_vod_streams": r = list(films(self))
         elif a == "get_series": r = list(series(self))
@@ -147,13 +155,13 @@ class H(BaseHTTPRequestHandler):
         n = int(seg[-1].split(".")[0]); is_live = seg[0] == "live"
         if is_live and not seg[-1].endswith(".ts"): return self.send("", code=404)
         path = clip("live50" if n % 2 == 0 else "live25") if seg[0] in ("live", "timeshift") else clip("ac3" if seg[0] == "series" else KINDS[n % 6])
-        if A.demo: path = os.path.join(A.media, f"demo{n % DEMO_LIVE}.ts")
+        if A.demo: path = os.path.join(A.media, "demofilm.mkv" if seg[0] == "movie" else f"demo{n % DEMO_LIVE}.ts")
         OPEN["now"] += 1; OPEN["max"] = max(OPEN["max"], OPEN["now"])
         try:
             size = os.path.getsize(path)
             if is_live:
                 self.send_response(200); self.send_header("Content-Type", "video/mp2t"); self.send_header("Connection", "close"); self.end_headers(); self.close_connection = True
-                rate = size / CLIPS["live50"][3]; t0 = time.time(); sent = 0
+                rate = size / (60 if A.demo else CLIPS["live50"][3]); t0 = time.time(); sent = 0
                 with open(path, "rb") as f:
                     while d := f.read(188 * 200):
                         if MODE == "drop": return

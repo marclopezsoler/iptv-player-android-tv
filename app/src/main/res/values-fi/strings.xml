@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.</string>
     <string name="close_session">Sulje istunto</string>
     <string name="close_session_desc">Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.</string>
+    <string name="now_on_tv">Nyt TV:ssä</string>
+    <string name="multiview">Monta kanavaa</string>
+    <string name="last_channel">Edellinen kanava</string>
+    <string name="sleep_timer">Uniajastin</string>
+    <string name="sleep_soon">Toisto päättyy minuutin kuluttua. Jatka katselua painamalla mitä tahansa painiketta.</string>
+    <string name="back_to_live">Takaisin suoraan lähetykseen</string>
+    <string name="remind_me">OK asettaa muistutuksen</string>
+    <string name="reminder_set">Muistutus asetettu. Se näkyy 5 minuuttia ennen, jos Stream on auki.</string>
+    <string name="reminder_off">Muistutus poistettu</string>
+    <string name="reminder_keys">OK katsoaksesi. Takaisin sulkeaksesi.</string>
+    <string name="add_channel">Lisää kanava</string>
+    <string name="change_channel">Vaihda kanava</string>
+    <string name="remove_channel">Poista</string>
+    <string name="multi_limit">Kanavia, jotka palveluntarjoajasi sallii yhtä aikaa: %d</string>
+    <string name="multi_device">Tämä televisio ei voi näyttää tätä kanavaa muiden kanssa.</string>
+    <string name="multi_hint">OK kuuluviin. Uudelleen OK koko näytölle. Pidä OK painettuna lisää varten.</string>
+    <string name="football">Jalkapallo</string>
+    <string name="sport">Urheilu</string>
+    <string name="news">Uutiset</string>
+    <string name="kids">Lapset</string>
+    <string name="music">Musiikki</string>
+    <string name="how">Näin se toimii</string>
+    <string name="how_scan">Skannaa se puhelimen kameralla.</string>
 </resources>

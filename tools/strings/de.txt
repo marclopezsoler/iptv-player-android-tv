@@ -139,3 +139,26 @@ outside_art|Bilder von anderen Websites laden
 outside_art_desc|Poster und Logos kommen oft von anderen Websites, die dann deine IP-Adresse sehen. Aus: nur Bilder vom Server deines Anbieters.
 close_session|Sitzung schließen
 close_session_desc|Stream trennt die Verbindung. Deine Zugangsdaten bleiben auf diesem Fernseher.
+now_on_tv|Jetzt im TV
+multiview|Mehrere Sender
+last_channel|Letzter Sender
+sleep_timer|Sleeptimer
+sleep_soon|Die Wiedergabe endet in einer Minute. Zum Weiterschauen beliebige Taste drücken.
+back_to_live|Zurück zu Live
+remind_me|OK erinnert dich
+reminder_set|Erinnerung gesetzt. Sie erscheint 5 Minuten vorher, wenn Stream geöffnet ist.
+reminder_off|Erinnerung entfernt
+reminder_keys|OK zum Ansehen. Zurück zum Schließen.
+add_channel|Sender hinzufügen
+change_channel|Sender wechseln
+remove_channel|Entfernen
+multi_limit|Sender, die dein Anbieter gleichzeitig erlaubt: %d
+multi_device|Dieser Fernseher kann diesen Sender nicht zusammen mit den anderen zeigen.
+multi_hint|OK für den Ton. Nochmal OK für Vollbild. OK halten für mehr.
+football|Fußball
+sport|Sport
+news|Nachrichten
+kids|Kinder
+music|Musik
+how|So funktioniert es
+how_scan|Scanne ihn mit der Kamera deines Handys.

@@ -139,3 +139,26 @@ outside_art|טעינת תמונות מאתרים אחרים
 outside_art_desc|כרזות וסמלילים מגיעים לעיתים קרובות מאתרים אחרים, שרואים את כתובת ה-IP שלך. כבוי: רק תמונות מהשרת של הספק שלך.
 close_session|סגירת החיבור
 close_session_desc|Stream מתנתק. פרטי הכניסה שלך נשארים בטלוויזיה הזו.
+now_on_tv|עכשיו בטלוויזיה
+multiview|ריבוי ערוצים
+last_channel|הערוץ הקודם
+sleep_timer|טיימר שינה
+sleep_soon|ההפעלה תיפסק בעוד דקה. לחצו על מקש כלשהו כדי להמשיך לצפות.
+back_to_live|חזרה לשידור חי
+remind_me|OK מגדיר תזכורת
+reminder_set|התזכורת הוגדרה. היא תופיע 5 דקות לפני, אם Stream פתוח.
+reminder_off|התזכורת הוסרה
+reminder_keys|OK לצפייה. חזרה לסגירה.
+add_channel|הוספת ערוץ
+change_channel|החלפת ערוץ
+remove_channel|הסרה
+multi_limit|מספר הערוצים שהספק שלך מאפשר בו-זמנית: %d
+multi_device|הטלוויזיה הזו לא יכולה להציג את הערוץ הזה יחד עם האחרים.
+multi_hint|OK לשמע. שוב OK למסך מלא. לחיצה ארוכה על OK לעוד אפשרויות.
+football|כדורגל
+sport|ספורט
+news|חדשות
+kids|ילדים
+music|מוזיקה
+how|איך זה עובד
+how_scan|סרקו אותו במצלמת הטלפון.

@@ -2,6 +2,13 @@
 
 package xyz.marclopez.stream.ui
 
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.List
+import androidx.compose.ui.zIndex
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import xyz.marclopez.stream.player.AT_LIVE
 import xyz.marclopez.stream.catalog.Item
 import xyz.marclopez.stream.catalog.shelfId
 import kotlinx.coroutines.withContext
@@ -133,6 +140,7 @@ fun PlayerScreen(initial: Route) {
     }
     // Half a minute on one channel is watching; less is only passing through.
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.id, it.channel.key) } } }
+    LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(3000); app.watched(it) } } }
     LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null) panel = Panel.NEXT else if (!live) nav.pop() } }
     DisposableEffect(Unit) {
         engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(p.id, f) } }
@@ -148,7 +156,9 @@ fun PlayerScreen(initial: Route) {
     // Position, polled only while something shows it.
     var position by remember { mutableLongStateOf(0) }
     var pendingSeek by remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(panel) { while (panel == Panel.CONTROLS || panel == Panel.SEEK) { position = player.currentPosition; delay(400) } }
+    var late by remember { mutableLongStateOf(0) }
+    LaunchedEffect(panel) { while (panel == Panel.CONTROLS || panel == Panel.SEEK || (live && panel == Panel.INFO)) { position = player.currentPosition; late = engine.behind; delay(400) } }
+    val armed = remember { booleanArrayOf(false) }
     LaunchedEffect(pendingSeek) { pendingSeek?.let { delay(450); player.seekTo(it); position = it; pendingSeek = null } }
     LaunchedEffect(panel, touched, engine.playing) {
         if ((panel == Panel.CONTROLS && engine.playing) || panel == Panel.INFO || panel == Panel.SEEK) { delay(if (panel == Panel.SEEK) 2500 else 5000); panel = Panel.NONE }
@@ -166,6 +176,12 @@ fun PlayerScreen(initial: Route) {
         val i = r.list.indexOfFirst { it.key == r.channel.key }
         route = r.copy(channel = r.list[Math.floorMod(i + by, r.list.size)])
         panel = Panel.INFO; touched++
+    }
+    fun jumpBack() {
+        val here = (route as? Route.Channel) ?: return
+        val to = app.lastChannel(here.channel) ?: return
+        app.watched(here); app.watched(to)
+        route = to; panel = Panel.INFO; touched++
     }
     fun playNext() { val r = route as? Route.Show ?: return; next?.let { route = Route.Show(r.series, it, 0); panel = Panel.NONE } }
 
@@ -193,11 +209,12 @@ fun PlayerScreen(initial: Route) {
             // Left alone, Compose spends the first Back on moving focus out of the panel.
             if (e.key == Key.Back) { if (!down) back(); return@onPreviewKeyEvent true }
             val media = when (e.key) {
-                Key.MediaPlayPause, Key.Spacebar -> { if (down) { if (player.playWhenReady) player.pause() else player.play(); if (seekable) panel = Panel.CONTROLS }; true }
+                Key.MediaPlayPause, Key.Spacebar -> { if (down) { if (player.playWhenReady) player.pause() else player.play(); panel = Panel.CONTROLS }; true }
                 Key.MediaPlay -> { if (down) player.play(); true }
                 Key.MediaPause -> { if (down) player.pause(); true }
                 Key.MediaStop -> { if (down) nav.pop(); true }
-                Key.MediaFastForward, Key.MediaRewind -> { if (down && seekable) nudge(if (e.key == Key.MediaRewind) -1 else 1, e.nativeKeyEvent.repeatCount); true }
+                Key.MediaFastForward, Key.MediaRewind -> { val by = if (e.key == Key.MediaRewind) -1 else 1; if (down && seekable) nudge(by, e.nativeKeyEvent.repeatCount) else if (down && e.nativeKeyEvent.repeatCount % 8 == 0) { engine.shift(by * 10_000L); panel = Panel.CONTROLS }; true }
+                Key.LastChannel -> { if (down) jumpBack(); live }
                 Key.ChannelUp -> { if (down) zap(1); live }
                 Key.ChannelDown -> { if (down) zap(-1); live }
                 else -> false
@@ -207,14 +224,20 @@ fun PlayerScreen(initial: Route) {
             if (engine.problem != null || (panel != Panel.NONE && panel != Panel.SEEK && panel != Panel.INFO)) return@onPreviewKeyEvent false
             val known = e.key in setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight, Key.DirectionCenter, Key.Enter)
             if (!known) return@onPreviewKeyEvent false
+            // On a channel OK opens the controls when let go, and held down it returns to the channel before.
+            if (live && (e.key == Key.DirectionCenter || e.key == Key.Enter)) {
+                if (down && e.nativeKeyEvent.repeatCount == 0) armed[0] = true
+                else if (down && e.nativeKeyEvent.isLongPress && armed[0]) { armed[0] = false; jumpBack() }
+                else if (!down && armed[0]) { armed[0] = false; panel = Panel.CONTROLS }
+                return@onPreviewKeyEvent true
+            }
             if (!down) return@onPreviewKeyEvent true
             when (e.key) {
                 Key.DirectionUp -> if (live) zap(1) else { position = player.currentPosition; panel = Panel.CONTROLS }
                 Key.DirectionDown -> if (live) zap(-1) else panel = Panel.TRACKS
                 Key.DirectionLeft -> if (live) panel = Panel.CHANNELS else nudge(-1, e.nativeKeyEvent.repeatCount)
                 Key.DirectionRight -> if (live) panel = Panel.TRACKS else nudge(1, e.nativeKeyEvent.repeatCount)
-                else -> if (live) panel = if (panel == Panel.INFO) Panel.NONE else Panel.INFO
-                else if (e.nativeKeyEvent.repeatCount == 0) { position = player.currentPosition; if (player.playWhenReady) player.pause() else player.play(); panel = Panel.CONTROLS }
+                else -> if (e.nativeKeyEvent.repeatCount == 0) { position = player.currentPosition; if (player.playWhenReady) player.pause() else player.play(); panel = Panel.CONTROLS }
             }
             true
         }.focusRequester(root).focusable(),
@@ -225,6 +248,7 @@ fun PlayerScreen(initial: Route) {
                     useController = false; layoutParams = ViewGroup.LayoutParams(-1, -1); isFocusable = false; descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
                     setShutterBackgroundColor(android.graphics.Color.BLACK)
                     this.player = player
+                    setKeepContentOnPlayerReset(true)
                     screen = videoSurfaceView as? SurfaceView
                     subtitleView?.setStyle(CaptionStyleCompat(android.graphics.Color.WHITE, 0, 0, CaptionStyleCompat.EDGE_TYPE_OUTLINE, android.graphics.Color.BLACK, null))
                 }
@@ -233,6 +257,10 @@ fun PlayerScreen(initial: Route) {
             update = { it.subtitleView?.setFractionalTextSize(size); it.keepScreenOn = engine.playing || engine.buffering },
             onRelease = { it.player = null },
         )
+        if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).taps({
+            touched++
+            if (panel == Panel.NONE || panel == Panel.SEEK || panel == Panel.INFO) { position = player.currentPosition; panel = Panel.CONTROLS } else if (panel != Panel.NEXT) panel = Panel.NONE
+        }) { side -> if (panel != Panel.NEXT) { if (seekable) nudge(side, 0) else { engine.shift(side * 10_000L); panel = Panel.CONTROLS; touched++ } } })
         if (engine.soundOnly && !engine.opening) (route as? Route.Channel)?.let { r ->
             Appear(r.channel.key, modifier = Modifier.fillMaxSize()) { Radio(r.channel, engine.playing) }
         }
@@ -260,11 +288,29 @@ fun PlayerScreen(initial: Route) {
         // Each opening gets its own number, so a panel reopened while it is still leaving starts afresh, focus included.
         val count = remember { intArrayOf(0) }
         val state = remember(panel, problem == null) { Open(if (problem == null) panel else Panel.NONE, ++count[0]) }
-        AnimatedContent(state, Modifier.fillMaxSize(), transitionSpec = { (enterFor(targetState.panel) togetherWith exitFor(initialState.panel)).using(null) }, label = "panel") { open ->
+        AnimatedContent(state, if (Hand.touch) Modifier.fillMaxSize().displayCutoutPadding() else Modifier.fillMaxSize(), transitionSpec = { (enterFor(targetState.panel) togetherWith exitFor(initialState.panel)).using(null) }, label = "panel") { open ->
         val m = remember { ScreenMemory() }
         Box(Modifier.fillMaxSize()) { when (open.panel) {
             Panel.NONE -> Unit
-            Panel.CONTROLS, Panel.SEEK -> if (shown != null) Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(horizontal = 24.dp, vertical = 18.dp)) {
+            Panel.CONTROLS, Panel.SEEK -> if (live) (route as? Route.Channel)?.channel?.let { c ->
+                Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(20.dp)) {
+                    LiveInfo(m, c, late)
+                    Row(Modifier.padding(top = 14.dp).horizontalScroll(rememberScrollState()).padding(4.dp), Arrangement.spacedBy(10.dp)) {
+                        val running = engine.generation >= 0 && (engine.playing || engine.buffering) && player.playWhenReady
+                        Pill(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, initial = true)
+                        Pill(m, "back10", "", { engine.shift(-10_000) }, icon = Icons.Rounded.Replay10)
+                        Pill(m, "on10", "", { engine.shift(10_000) }, icon = Icons.Rounded.Forward10)
+                        if (late > AT_LIVE) Pill(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Icons.Rounded.SkipNext)
+                        app.lastChannel(c)?.let { Pill(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Icons.Rounded.SwapHoriz) }
+                        Pill(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(c))) }, icon = Icons.Rounded.GridView)
+                        if (Hand.touch) {
+                            if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Pill(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Icons.AutoMirrored.Rounded.List)
+                            Pill(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Icons.Rounded.Subtitles)
+                        }
+                        SleepPill(m)
+                    }
+                }
+            } else if (shown != null) Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(horizontal = 24.dp, vertical = 18.dp)) {
                 val at = pendingSeek ?: position
                 val total = maxOf(0, player.duration)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -272,15 +318,16 @@ fun PlayerScreen(initial: Route) {
                     Text(meta(subtitle(route, shown), if (total > at) stringResource(R.string.ends_at, clock(minuteClock() + total - at)) else null), style = Type.label, maxLines = 1)
                 }
                 Spacer(Modifier.height(12.dp))
-                Bar(if (total > 0) at.toFloat() / total else 0f, Modifier.fillMaxWidth(), 6.dp)
+                SeekBar(if (total > 0) at.toFloat() / total else 0f) { if (total > 0) { pendingSeek = (it * total).toLong().coerceIn(0, maxOf(0, total - 2000)); touched++ } }
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween) { Text(time(at), style = Type.small); Text("-" + time(total - at), style = Type.small, color = Ink.soft) }
-                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = 10.dp).then(if (Hand.touch) Modifier.horizontalScroll(rememberScrollState()) else Modifier), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val running = player.playWhenReady && engine.generation >= 0 && (engine.playing || engine.buffering)
                     Pill(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, initial = true)
                     Pill(m, "back10", "", { nudge(-1, 0) }, icon = Icons.Rounded.Replay10)
                     Pill(m, "on10", "", { nudge(1, 0) }, icon = Icons.Rounded.Forward10)
                     Pill(m, "restart", stringResource(R.string.start_over), { player.seekTo(0); position = 0 }, icon = Icons.Rounded.Replay)
                     Pill(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Icons.Rounded.Subtitles)
+                    SleepPill(m)
                     if (next != null) Pill(m, "next", stringResource(R.string.next_episode), { saveNow(); playNext() }, icon = Icons.Rounded.SkipNext)
                 }
             }
@@ -298,24 +345,7 @@ fun PlayerScreen(initial: Route) {
                 }
             }
             Panel.INFO -> (route as? Route.Channel)?.channel?.let { c ->
-                Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Logo(c, Modifier.size(92.dp, 62.dp).clip(corner(10.dp)))
-                    Spacer(Modifier.width(18.dp))
-                    key(c.key) {
-                        val guide = rememberGuide(m, c, 100)
-                        val now = minuteClock()
-                        Column(Modifier.weight(1f)) {
-                            Text(c.title, style = Type.row)
-                            val on = guide.firstOrNull { it.start <= now }
-                            if (on == null) Text(stringResource(R.string.no_guide), style = Type.small, color = Ink.soft) else {
-                                Text(clock(on.start) + " – " + clock(on.stop) + "   " + on.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Spacer(Modifier.height(6.dp))
-                                Bar((now - on.start).toFloat() / (on.stop - on.start), Modifier.fillMaxWidth(), color = Ink.live)
-                            }
-                            guide.firstOrNull { it.start > now }?.let { Spacer(Modifier.height(6.dp)); Text(stringResource(R.string.next) + "   " + clock(it.start) + "  " + it.title, style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                        }
-                    }
-                }
+                Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().glass(tone = .42f).padding(20.dp)) { LiveInfo(m, c, late) }
             }
             Panel.NEXT -> next?.let { e ->
                 var left by remember { mutableIntStateOf(10) }
@@ -330,6 +360,9 @@ fun PlayerScreen(initial: Route) {
                 }
             }
         } }
+        }
+        if (Hand.touch && problem == null && (panel == Panel.CONTROLS || panel == Panel.INFO || engine.opening)) Box(Modifier.displayCutoutPadding().padding(16.dp)) {
+            RoundButton(remember { ScreenMemory() }, "leave", Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) { leave() }
         }
         if (panel == Panel.CONTROLS || panel == Panel.INFO) Clock(Modifier.align(Alignment.TopEnd))
         if (engine.silent && problem == null) Toast(stringResource(R.string.audio_unsupported), Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
@@ -357,6 +390,42 @@ private fun Radio(item: Item, playing: Boolean) = Box(Modifier.fillMaxSize().bac
             }
         }
     }
+}
+
+/** What is on, what follows, and how far behind the broadcast this is. */
+@Composable
+private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long) = Row(verticalAlignment = Alignment.CenterVertically) {
+    Logo(c, Modifier.size(92.dp, 62.dp).clip(corner(10.dp)))
+    Spacer(Modifier.width(18.dp))
+    key(c.key) {
+        val guide = rememberGuide(m, c, 100)
+        val now = minuteClock()
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(c.title, Modifier.weight(1f), style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (behind > AT_LIVE) Text("−" + time(behind), style = Type.label)
+                else { Box(Modifier.size(7.dp).clip(CircleShape).background(Ink.live)); Text(stringResource(R.string.live), Modifier.padding(start = 7.dp), style = Type.small) }
+            }
+            val on = guide.firstOrNull { it.start <= now }
+            if (on == null) Text(stringResource(R.string.no_guide), style = Type.small, color = Ink.soft) else {
+                Text(clock(on.start) + " – " + clock(on.stop) + "   " + on.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(6.dp))
+                Bar((now - on.start).toFloat() / (on.stop - on.start), Modifier.fillMaxWidth(), color = Ink.live)
+            }
+            guide.firstOrNull { it.start > now }?.let { Spacer(Modifier.height(6.dp)); Text(stringResource(R.string.next) + "   " + clock(it.start) + "  " + it.title, style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
+    }
+}
+
+/** Each press asks for a longer time; after the longest it is off again. */
+@Composable
+private fun SleepPill(m: ScreenMemory) {
+    val app = LocalApp.current
+    val at = app.sleepAt
+    val left = if (at == null) 0 else ((at - System.currentTimeMillis() + 59_000) / 60_000).toInt().coerceAtLeast(1)
+    Pill(m, "sleep", if (at == null) stringResource(R.string.sleep_timer) else minutes(left), {
+        app.sleepAt = nextSleep(left).takeIf { it > 0 }?.let { System.currentTimeMillis() + it * 60_000L }
+    }, icon = Icons.Rounded.Bedtime)
 }
 
 private data class Open(val panel: Panel, val number: Int)

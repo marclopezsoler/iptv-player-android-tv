@@ -139,3 +139,26 @@ outside_art|Load pictures from other sites
 outside_art_desc|Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider's server.
 close_session|Close session
 close_session_desc|Stream disconnects. Your login stays on this TV.
+now_on_tv|Now on TV
+multiview|Multiview
+last_channel|Last channel
+sleep_timer|Sleep timer
+sleep_soon|Playback stops in one minute. Press any key to keep watching.
+back_to_live|Back to live
+remind_me|OK sets a reminder
+reminder_set|Reminder set. It appears 5 minutes before, if Stream is open.
+reminder_off|Reminder removed
+reminder_keys|OK to watch. Back to close.
+add_channel|Add channel
+change_channel|Change channel
+remove_channel|Remove
+multi_limit|Channels your provider allows at the same time: %d
+multi_device|This TV can't show this channel together with the others.
+multi_hint|OK for its sound. OK again for full screen. Hold OK for more.
+football|Football
+sport|Sport
+news|News
+kids|Kids
+music|Music
+how|How it works
+how_scan|Scan it with your phone's camera.

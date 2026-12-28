@@ -286,6 +286,10 @@ interface CatalogDao {
             "WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL AND (f.key IS NOT NULL OR c.openedAt > :since)",
     )
     suspend fun wantedGuide(p: Long, since: Long): List<String>
+    @Query("SELECT DISTINCT i.epgId $VISIBLE AND i.epgId IS NOT NULL") suspend fun allGuide(p: Long, kind: Kind): List<String>
+    @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t)) ORDER BY c.position, i.position")
+    suspend fun channelsOnAir(p: Long, kind: Kind, t: Long): List<Item>
+    @Query("SELECT * FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t") suspend fun onAir(p: Long, t: Long): List<Programme>
 }
 
 @Database(

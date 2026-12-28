@@ -140,4 +140,27 @@
     <string name="outside_art_desc">غالبًا ما تأتي الملصقات والشعارات من مواقع أخرى، فترى هذه المواقع عنوان IP الخاص بك. عند الإيقاف: صور من خادم مزوّدك فقط.</string>
     <string name="close_session">إغلاق الجلسة</string>
     <string name="close_session_desc">يقطع Stream الاتصال، وتبقى بيانات الدخول محفوظة على هذا التلفاز.</string>
+    <string name="now_on_tv">يُعرض الآن</string>
+    <string name="multiview">عرض متعدد</string>
+    <string name="last_channel">القناة السابقة</string>
+    <string name="sleep_timer">مؤقت النوم</string>
+    <string name="sleep_soon">سيتوقف التشغيل بعد دقيقة. اضغط أي زر للمتابعة.</string>
+    <string name="back_to_live">العودة إلى البث المباشر</string>
+    <string name="remind_me">OK لضبط تذكير</string>
+    <string name="reminder_set">تم ضبط التذكير. يظهر قبل 5 دقائق إذا كان Stream مفتوحًا.</string>
+    <string name="reminder_off">تمت إزالة التذكير</string>
+    <string name="reminder_keys">OK للمشاهدة. رجوع للإغلاق.</string>
+    <string name="add_channel">إضافة قناة</string>
+    <string name="change_channel">تغيير القناة</string>
+    <string name="remove_channel">إزالة</string>
+    <string name="multi_limit">عدد القنوات التي يسمح بها مزوّدك في الوقت نفسه: %d</string>
+    <string name="multi_device">لا يستطيع هذا التلفزيون عرض هذه القناة مع القنوات الأخرى.</string>
+    <string name="multi_hint">OK لسماع صوتها. OK مرة أخرى لملء الشاشة. اضغط مطولًا على OK للمزيد.</string>
+    <string name="football">كرة القدم</string>
+    <string name="sport">رياضة</string>
+    <string name="news">أخبار</string>
+    <string name="kids">أطفال</string>
+    <string name="music">موسيقى</string>
+    <string name="how">كيف يعمل</string>
+    <string name="how_scan">امسحه بكاميرا هاتفك.</string>
 </resources>

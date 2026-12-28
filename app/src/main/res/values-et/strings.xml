@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Plakatid ja logod tulevad sageli teistelt saitidelt, mis näevad sinu IP-aadressi. Väljas: ainult pildid sinu teenusepakkuja serverist.</string>
     <string name="close_session">Sulge seanss</string>
     <string name="close_session_desc">Stream katkestab ühenduse. Sinu sisselogimisandmed jäävad sellesse telerisse.</string>
+    <string name="now_on_tv">Praegu teles</string>
+    <string name="multiview">Mitu kanalit</string>
+    <string name="last_channel">Eelmine kanal</string>
+    <string name="sleep_timer">Unetaimer</string>
+    <string name="sleep_soon">Taasesitus peatub minuti pärast. Jätkamiseks vajuta mis tahes nuppu.</string>
+    <string name="back_to_live">Tagasi otse-eetrisse</string>
+    <string name="remind_me">OK seab meeldetuletuse</string>
+    <string name="reminder_set">Meeldetuletus seatud. See ilmub 5 minutit varem, kui Stream on avatud.</string>
+    <string name="reminder_off">Meeldetuletus eemaldatud</string>
+    <string name="reminder_keys">OK vaatamiseks. Tagasi sulgemiseks.</string>
+    <string name="add_channel">Lisa kanal</string>
+    <string name="change_channel">Vaheta kanalit</string>
+    <string name="remove_channel">Eemalda</string>
+    <string name="multi_limit">Kanaleid, mida teenusepakkuja korraga lubab: %d</string>
+    <string name="multi_device">See teler ei saa seda kanalit koos teistega näidata.</string>
+    <string name="multi_hint">OK heli jaoks. Uuesti OK täisekraani jaoks. Hoia OK all, et näha rohkem.</string>
+    <string name="football">Jalgpall</string>
+    <string name="sport">Sport</string>
+    <string name="news">Uudised</string>
+    <string name="kids">Lastele</string>
+    <string name="music">Muusika</string>
+    <string name="how">Kuidas see töötab</string>
+    <string name="how_scan">Skanni see telefoni kaameraga.</string>
 </resources>

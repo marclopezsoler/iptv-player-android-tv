@@ -139,3 +139,26 @@ outside_art|Įkelti vaizdus iš kitų svetainių
 outside_art_desc|Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.
 close_session|Uždaryti seansą
 close_session_desc|„Stream“ atsijungia. Prisijungimo duomenys lieka šiame televizoriuje.
+now_on_tv|Dabar per TV
+multiview|Keli kanalai
+last_channel|Ankstesnis kanalas
+sleep_timer|Miego laikmatis
+sleep_soon|Atkūrimas sustos po minutės. Norėdami žiūrėti toliau, paspauskite bet kurį mygtuką.
+back_to_live|Grįžti į tiesioginę transliaciją
+remind_me|OK nustato priminimą
+reminder_set|Priminimas nustatytas. Jis pasirodys prieš 5 minutes, jei Stream atidaryta.
+reminder_off|Priminimas pašalintas
+reminder_keys|OK žiūrėti. Atgal uždaryti.
+add_channel|Pridėti kanalą
+change_channel|Keisti kanalą
+remove_channel|Pašalinti
+multi_limit|Kanalai, kuriuos teikėjas leidžia vienu metu: %d
+multi_device|Šis televizorius negali rodyti šio kanalo kartu su kitais.
+multi_hint|OK garsui. Dar kartą OK visam ekranui. Laikykite OK, kad matytumėte daugiau.
+football|Futbolas
+sport|Sportas
+news|Naujienos
+kids|Vaikams
+music|Muzika
+how|Kaip tai veikia
+how_scan|Nuskaitykite telefono kamera.

@@ -139,3 +139,26 @@ outside_art|Pakia picha kutoka tovuti nyingine
 outside_art_desc|Mabango na nembo mara nyingi hutoka tovuti nyingine, ambazo huona anwani yako ya IP. Imezimwa: picha za seva ya mtoa huduma wako pekee.
 close_session|Funga kipindi
 close_session_desc|Stream inakata muunganisho. Taarifa zako za kuingia zinabaki kwenye TV hii.
+now_on_tv|Sasa kwenye TV
+multiview|Vituo vingi
+last_channel|Kituo kilichopita
+sleep_timer|Kipima muda cha kulala
+sleep_soon|Uchezaji utasimama baada ya dakika moja. Bonyeza kitufe chochote kuendelea kutazama.
+back_to_live|Rudi kwenye moja kwa moja
+remind_me|OK huweka kikumbusho
+reminder_set|Kikumbusho kimewekwa. Kitaonekana dakika 5 kabla, ikiwa Stream imefunguliwa.
+reminder_off|Kikumbusho kimeondolewa
+reminder_keys|OK kutazama. Rudi kufunga.
+add_channel|Ongeza kituo
+change_channel|Badilisha kituo
+remove_channel|Ondoa
+multi_limit|Vituo ambavyo mtoa huduma wako anaruhusu kwa wakati mmoja: %d
+multi_device|TV hii haiwezi kuonyesha kituo hiki pamoja na vingine.
+multi_hint|OK kwa sauti yake. OK tena kwa skrini nzima. Shikilia OK kwa zaidi.
+football|Kandanda
+sport|Michezo
+news|Habari
+kids|Watoto
+music|Muziki
+how|Jinsi inavyofanya kazi
+how_scan|Ichanganue kwa kamera ya simu yako.

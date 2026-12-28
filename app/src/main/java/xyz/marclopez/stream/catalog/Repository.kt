@@ -32,6 +32,17 @@ data class Playable(val urls: List<Pair<String, String?>>, val title: String, va
 
 private const val HOUR = 3_600_000L
 
+data class OnAir(val channel: Item, val programme: Programme, val genre: Genre)
+
+sealed interface Refusal {
+    data class Limit(val most: Int) : Refusal
+    data object Busy : Refusal
+}
+
+/** A programme to be told about shortly before it starts. */
+@kotlinx.serialization.Serializable
+data class Reminder(val profile: Long, val channel: String, val name: String, val title: String, val start: Long)
+
 class Repository(
     val dao: CatalogDao,
     private val http: OkHttpClient,
@@ -448,6 +459,41 @@ class Repository(
         return try { val c = client(p); c.login(); if (c.full()) Problem.TOO_MANY else Problem.UNAVAILABLE } catch (e: SourceException) { e.problem }
     }
 
+    /** Whether one more channel may play when [mine] of this account's already do: null when it may, otherwise what to say. */
+    suspend fun room(p: Profile, mine: Int, wait: Long = 2500): Refusal? {
+        if (p.login != Login.XTREAM) return null
+        repeat(3) { n ->
+            // A provider can take a few seconds to notice that a channel was closed.
+            if (n > 0) kotlinx.coroutines.delay(wait)
+            val (used, most) = try { client(p).connections() } catch (_: SourceException) { mine to p.maxConnections?.takeIf { it > 0 } }
+            if (most == null) return null
+            if (mine >= most) return Refusal.Limit(most)
+            if (used < most) return null
+        }
+        return Refusal.Busy
+    }
+
+    /** Everything the saved guide has on right now, the same programme only once however many versions of the channel there are. */
+    suspend fun onAir(p: Profile): List<OnAir> {
+        val now = clock()
+        val on = dao.onAir(p.id, now).associateBy { it.channel }
+        val names = dao.categoriesOnce(p.id, Kind.LIVE).associate { it.remoteId to it.name }
+        return dao.channelsOnAir(p.id, Kind.LIVE, now)
+            .mapNotNull { c -> (on[channelKey(c)])?.let { x -> OnAir(c, x, genreOf(x.title, x.desc, c.title, names[c.categoryId].orEmpty())) } }
+            .distinctBy { (c, x) -> x.start to x.title to if (x.channel.startsWith("#")) c.title else x.channel }
+            .distinctBy { (_, x) -> Triple(x.start, x.stop, x.title) }
+    }
+
+    private val wholeAt = ConcurrentHashMap<Long, Long>()
+    /** The next hours for every channel, not only the ones usually watched. Asked for at most every three hours. */
+    suspend fun refreshOnAir(id: Long) {
+        val now = clock()
+        if (now - (wholeAt[id] ?: 0) < 3 * HOUR) return
+        wholeAt[id] = now
+        val p = profile(id) ?: return
+        if (!download(p, dao.allGuide(id, Kind.LIVE).toSet(), now, now + 6 * HOUR)) wholeAt.remove(id)
+    }
+
     // ---- Guide
 
     private val _guideVersion = MutableStateFlow(0)
@@ -486,25 +532,30 @@ class Repository(
         if (!force && now - p.guideAt < 12 * HOUR) return
         dao.forgetProgrammes(now - 7 * 24 * HOUR)
         val wanted = dao.wantedGuide(id, now - 14 * 24 * HOUR).toSet()
+        if (download(p, wanted, now - 24 * HOUR, now + 72 * HOUR)) dao.guideAt(id, now)
+    }
+
+    private suspend fun download(p: Profile, wanted: Set<String>, from: Long, to: Long): Boolean {
+        val id = p.id
         val c = credentials(p)
         val url = when (p.login) {
             Login.XTREAM -> client(p, c).guideUrl
             Login.FREE -> free.guide(p.base)
             else -> c.guideUrl
         }
-        if (wanted.isEmpty() || url.isEmpty()) return
-        try {
+        if (wanted.isEmpty() || url.isEmpty()) return false
+        return try {
             http.fetch(url) { s ->
                 val batch = ArrayList<Programme>(BATCH)
-                XmltvParser.parse(s, wanted, now - 24 * HOUR, now + 72 * HOUR) {
+                XmltvParser.parse(s, wanted, from, to) {
                     batch += Programme(id, it.channel, it.start, it.stop, it.title, it.desc)
                     if (batch.size >= BATCH) { dao.insertProgrammes(batch.toList()); batch.clear() }
                 }
                 dao.insertProgrammes(batch)
             }
-            dao.guideAt(id, now)
             _guideVersion.update { it + 1 }
-        } catch (_: SourceException) { /* Channels simply show no guide. */ }
+            true
+        } catch (_: SourceException) { false /* Channels simply show no guide. */ }
     }
 
     private companion object { const val BATCH = 500 }

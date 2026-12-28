@@ -24,11 +24,11 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
         results = repo.search(p.id, text)
         m.values["text"] = text; m.values["results"] = results
     }
-    Column(Modifier.fillMaxSize().padding(top = 40.dp + TopSpace)) {
+    Column(Modifier.fillMaxSize().padding(top = if (Hand.phone) 4.dp else 40.dp + TopSpace)) {
         Field(m, "field", stringResource(R.string.search_hint), text, { text = it }, Modifier.padding(horizontal = Side), typeNow = typeNow)
         if (results.isEmpty) { if (text.isNotBlank() && m.values["text"] == text) Message(stringResource(R.string.no_results)) }
         else Pivoted(.25f) {
-            LazyColumn(Modifier.fillMaxSize(), m.list("results"), contentPadding = PaddingValues(bottom = 90.dp)) {
+            LazyColumn(Modifier.fillMaxSize(), m.list("results"), contentPadding = PaddingValues(bottom = if (Hand.phone) 20.dp else 90.dp)) {
                 fun row(id: String, title: Int, items: List<Item>) {
                     if (items.isNotEmpty()) item(key = id) { CardRow(m, id, stringResource(title), items, { it.key }) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) } }
                 }

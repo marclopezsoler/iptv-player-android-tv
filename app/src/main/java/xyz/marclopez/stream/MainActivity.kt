@@ -1,5 +1,8 @@
 package xyz.marclopez.stream
 
+import android.content.res.Configuration
+import android.content.pm.ActivityInfo
+import xyz.marclopez.stream.ui.Hand
 import java.util.Locale
 import android.content.Context
 import android.content.Intent
@@ -29,12 +32,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Hand.read(this)
+        if (!Hand.touch) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         Locale.setDefault(resources.configuration.locales[0]) // for dates and names of countries
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
+        if (!Hand.touch) WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
         if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent) }
         setContent { Root(application as StreamApp, incoming, chosen, onExit = ::finish) }
         window.setBackgroundDrawable(null) // every screen paints all of itself
+    }
+
+    /** A folding phone becomes a tablet when it opens. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        Hand.read(this)
     }
 
     override fun onNewIntent(intent: Intent) {

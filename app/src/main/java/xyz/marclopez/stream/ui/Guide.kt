@@ -1,5 +1,8 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Notifications
+import xyz.marclopez.stream.catalog.Reminder
 import androidx.compose.animation.core.Animatable
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
@@ -30,17 +33,22 @@ private const val SPAN = 6 * HALF
 private const val DAY = 86_400_000L
 private const val ROWS = 7
 
+/** The channels of a category, or the favourites, or simply the first ones. */
+suspend fun Repository.guideChannels(profile: Long, category: String?, now: Long): List<Item> =
+    if (category == null) dao.favourites(profile, Kind.LIVE).first().ifEmpty { page(profile, Kind.LIVE, null, Sort.TITLE, 0, 200) }
+    else { dao.opened(profile, Kind.LIVE, category, now); dao.channels(profile, category) }
+
 /** The whole grid is one focus target with its own cursor: moving never scrolls or refocuses hundreds of nodes. */
 @Composable
 fun GuideScreen(m: ScreenMemory, category: String?) {
+    if (Hand.touch) return TouchGuide(m, category)
     val app = LocalApp.current
     val repo = app.repo
     val nav = LocalNav.current
     val p = LocalProfile.current
     val now = minuteClock()
     val channels by loaded(m, "channels") {
-        if (category == null) repo.dao.favourites(p.id, Kind.LIVE).first().ifEmpty { repo.page(p.id, Kind.LIVE, null, Sort.TITLE, 0, 200) }
-        else { repo.dao.opened(p.id, Kind.LIVE, category, now); repo.dao.channels(p.id, category) }
+        repo.guideChannels(p.id, category, now)
     }
     val list = channels ?: return Loader()
     if (list.isEmpty()) return Message(stringResource(R.string.empty_section))
@@ -66,6 +74,8 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
         m.values["cursor"] = cursor; m.values["left"] = left
     }
     val selected = at(row, cursor)
+    val reminded = stringResource(R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    val set = remember(app.prefs.reminders) { app.prefs.reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
     val channel = list[row]
     val focus = remember { FocusRequester() }
     focus.once { true }
@@ -84,6 +94,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                 Key.DirectionLeft -> show((selected?.start ?: cursor) - 1)
                 Key.DirectionCenter, Key.Enter -> when {
                     selected == null || (selected.start <= now && selected.stop > now) -> nav.push(Route.Channel(channel, list))
+                    selected.start > now -> app.notice.value = if (app.prefs.remind(Reminder(p.id, channel.key, channel.title, selected.title, selected.start))) reminded else forgotten
                     selected.stop <= now && channel.archiveDays > 0 && p.login == Login.XTREAM -> nav.push(Route.Past(channel, selected))
                 }
                 else -> return@onKeyEvent false
@@ -93,7 +104,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
     ) {
         Column(Modifier.height(100.dp)) {
             Text(selected?.title ?: channel.title, style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(meta(channel.title, selected?.let { clock(it.start) + " – " + clock(it.stop) }), style = Type.label, color = Ink.soft)
+            Text(meta(channel.title, selected?.let { clock(it.start) + " – " + clock(it.stop) }, stringResource(R.string.remind_me).takeIf { selected != null && selected.start > now && channel.key to selected.start !in set }), style = Type.label, color = Ink.soft)
             Spacer(Modifier.height(6.dp))
             Text(selected?.desc ?: "", style = Type.body, color = Ink.soft, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
@@ -112,7 +123,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                             else if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
                             for (x in inView) {
                                 val a = maxOf(x.start, left); val b = minOf(x.stop, left + SPAN)
-                                Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)))
+                                Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)), c.key to x.start in set)
                             }
                         }
                     }
@@ -132,9 +143,10 @@ private fun slip(on: Any, by: () -> Float): Animatable<Float, *> {
 }
 
 @Composable
-private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier) {
+private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier, bell: Boolean = false) {
     val shape = corner(6.dp)
     Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).wash(if (selected) Ink.hi else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
-        Words(text, style = Type.small, color = if (selected) Ink.onHi else if (current) Ink.text else Ink.soft)
+        Words(text, if (bell) Modifier.padding(start = 20.dp) else Modifier, style = Type.small, color = if (selected) Ink.onHi else if (current) Ink.text else Ink.soft)
+        if (bell) Sign(Icons.Rounded.Notifications, null, 15.dp, if (selected) Ink.onHi else Ink.text)
     }
 }

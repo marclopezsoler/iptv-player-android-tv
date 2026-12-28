@@ -2,7 +2,7 @@
 
 # Stream
 
-A private, open source IPTV app for Android TV, Google TV and Chromecast with Google TV. It plays free TV and radio, M3U playlists and Xtream Codes services, with a TV guide (EPG), films and series, and nobody in between.
+A private, open source IPTV app for Android TV, Google TV, Chromecast with Google TV, and Android phones and tablets. It plays free TV and radio, M3U playlists and Xtream Codes services, with a TV guide (EPG), films and series, and nobody in between.
 
 Website: https://stream.marclopez.xyz
 
@@ -27,6 +27,10 @@ If Stream is useful to you, a star helps others find it. [Forks](https://github.
 |---|---|
 | ![Radio](docs/images/radio.jpg) | ![Tiles layout](docs/images/tiles.jpg) |
 
+| Multiview | Now on TV |
+|---|---|
+| ![Multiview, four channels at once](docs/images/multi.jpg) | ![Now on TV](docs/images/now.jpg) |
+
 ![Rows layout](docs/images/rows.jpg)
 
 *The Live, guide and radio pictures show the free channels for Spain; those names and logos belong to their broadcasters, who are not connected to this project. Picture licences are in [CREDITS](docs/CREDITS.txt).*
@@ -47,6 +51,12 @@ The lists are fetched only if you choose this, straight from those sites, and no
 
 ## Features
 
+- **Multiview**: up to four channels at once, from your provider, the free lists or both. OK moves the sound, OK again fills the screen, Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
+- **Now on TV**: everything on right now, sorted into football, sport, films, news, kids and music. The sorting is a guess from the titles and channel names in the guide
+- **Pause and rewind live TV**: a few minutes, depending on the free space on the TV
+- **Reminders**: press OK on a future programme in the guide. The reminder appears 5 minutes before, if Stream is open
+- **Last channel**: hold OK to jump between two channels
+- **Sleep timer**: stops playback and closes the connection
 - **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time.
 - Free TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
@@ -67,7 +77,9 @@ The translations were written by an AI and have not been checked by native speak
 
 ## Install
 
-Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Google TV (HD output); other devices are untested.
+On a phone or tablet, open `stream.marclopez.xyz` and press the download button. It is the same file as on the TV: the app shows the interface that suits the device.
+
+Needs Android 9 or later. Developed and tested on a Chromecast with Google TV (HD output); other devices are untested.
 
 Pick one:
 
@@ -102,7 +114,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 
 | Who | When | What they can see |
 |---|---|---|
-| Your provider or playlist | When you add it, on refresh and while you browse or watch | Your IP address, your login and what you open |
+| Your provider or playlist, and its guide | When you add it, on refresh, when you open Now on TV, before adding a channel to multiview, and while you browse or watch | Your IP address, your login and what you open |
 | TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |
@@ -120,6 +132,9 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 
 ### What stays on the TV
 
+- Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
+- Reminders are kept on the TV only.
+- The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
 - Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
 - Showing what you were watching on the TV's home screen is off by default. If you turn it on, the app writes titles, progress and a picture to Android TV's shared Watch Next list, which the home screen app can read; on most TVs that app is Google's. The picture is the artwork, or a still of the video taken on the TV. No adult content, hidden categories, addresses or logins are written.

@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Plakater og logoer kommer ofte fra andre websteder, som kan se din IP-adresse. Fra: kun billeder fra din udbyders server.</string>
     <string name="close_session">Afslut session</string>
     <string name="close_session_desc">Stream afbryder forbindelsen. Dit login bliver på dette tv.</string>
+    <string name="now_on_tv">I tv nu</string>
+    <string name="multiview">Flere kanaler</string>
+    <string name="last_channel">Forrige kanal</string>
+    <string name="sleep_timer">Sleep-timer</string>
+    <string name="sleep_soon">Afspilningen stopper om et minut. Tryk på en knap for at fortsætte.</string>
+    <string name="back_to_live">Tilbage til live</string>
+    <string name="remind_me">OK sætter en påmindelse</string>
+    <string name="reminder_set">Påmindelse sat. Den vises 5 minutter før, hvis Stream er åben.</string>
+    <string name="reminder_off">Påmindelse fjernet</string>
+    <string name="reminder_keys">OK for at se. Tilbage for at lukke.</string>
+    <string name="add_channel">Tilføj kanal</string>
+    <string name="change_channel">Skift kanal</string>
+    <string name="remove_channel">Fjern</string>
+    <string name="multi_limit">Kanaler, din udbyder tillader på samme tid: %d</string>
+    <string name="multi_device">Dette tv kan ikke vise denne kanal sammen med de andre.</string>
+    <string name="multi_hint">OK for lyden. OK igen for fuld skærm. Hold OK nede for mere.</string>
+    <string name="football">Fodbold</string>
+    <string name="sport">Sport</string>
+    <string name="news">Nyheder</string>
+    <string name="kids">Børn</string>
+    <string name="music">Musik</string>
+    <string name="how">Sådan fungerer det</string>
+    <string name="how_scan">Scan den med telefonens kamera.</string>
 </resources>

@@ -139,3 +139,26 @@ outside_art|Tải hình ảnh từ trang khác
 outside_art_desc|Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.
 close_session|Đóng phiên
 close_session_desc|Stream ngắt kết nối. Thông tin đăng nhập của bạn vẫn ở trên TV này.
+now_on_tv|Đang phát trên TV
+multiview|Nhiều kênh
+last_channel|Kênh trước
+sleep_timer|Hẹn giờ tắt
+sleep_soon|Nội dung sẽ dừng sau một phút. Nhấn phím bất kỳ để xem tiếp.
+back_to_live|Về trực tiếp
+remind_me|OK để đặt lời nhắc
+reminder_set|Đã đặt lời nhắc. Lời nhắc hiện trước 5 phút nếu Stream đang mở.
+reminder_off|Đã xóa lời nhắc
+reminder_keys|OK để xem. Quay lại để đóng.
+add_channel|Thêm kênh
+change_channel|Đổi kênh
+remove_channel|Gỡ bỏ
+multi_limit|Số kênh nhà cung cấp của bạn cho phép cùng lúc: %d
+multi_device|TV này không thể hiển thị kênh này cùng với các kênh khác.
+multi_hint|OK để nghe tiếng. OK lần nữa để xem toàn màn hình. Giữ OK để xem thêm.
+football|Bóng đá
+sport|Thể thao
+news|Tin tức
+kids|Thiếu nhi
+music|Âm nhạc
+how|Cách hoạt động
+how_scan|Quét bằng camera điện thoại.

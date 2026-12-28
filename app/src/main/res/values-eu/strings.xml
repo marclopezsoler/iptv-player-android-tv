@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Kartelak eta logotipoak beste webgune batzuetatik etorri ohi dira, eta haiek zure IP helbidea ikusten dute. Desaktibatuta: zure hornitzailearen zerbitzariko irudiak soilik.</string>
     <string name="close_session">Itxi saioa</string>
     <string name="close_session_desc">Stream deskonektatu egiten da. Zure sarbide-datuak telebista honetan geratzen dira.</string>
+    <string name="now_on_tv">Orain telebistan</string>
+    <string name="multiview">Pantaila anitza</string>
+    <string name="last_channel">Azken kanala</string>
+    <string name="sleep_timer">Itzaltzeko tenporizadorea</string>
+    <string name="sleep_soon">Erreprodukzioa minutu batean geldituko da. Sakatu edozein botoi ikusten jarraitzeko.</string>
+    <string name="back_to_live">Itzuli zuzenekora</string>
+    <string name="remind_me">OK sakatuta gogorarazpena jartzen da</string>
+    <string name="reminder_set">Gogorarazpena jarrita. 5 minutu lehenago agertuko da, Stream irekita badago.</string>
+    <string name="reminder_off">Gogorarazpena kenduta</string>
+    <string name="reminder_keys">OK ikusteko. Atzera ixteko.</string>
+    <string name="add_channel">Gehitu kanala</string>
+    <string name="change_channel">Aldatu kanala</string>
+    <string name="remove_channel">Kendu</string>
+    <string name="multi_limit">Zure hornitzaileak aldi berean onartzen dituen kanalak: %d</string>
+    <string name="multi_device">Telebista honek ezin du kanal hau besteekin batera erakutsi.</string>
+    <string name="multi_hint">OK entzuteko. OK berriro pantaila osorako. Eduki OK sakatuta aukera gehiagorako.</string>
+    <string name="football">Futbola</string>
+    <string name="sport">Kirolak</string>
+    <string name="news">Albisteak</string>
+    <string name="kids">Haurrentzat</string>
+    <string name="music">Musika</string>
+    <string name="how">Nola funtzionatzen duen</string>
+    <string name="how_scan">Eskaneatu mugikorraren kamerarekin.</string>
 </resources>

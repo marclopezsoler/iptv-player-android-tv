@@ -139,3 +139,26 @@ outside_art|Načítat obrázky z jiných webů
 outside_art_desc|Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.
 close_session|Ukončit relaci
 close_session_desc|Stream se odpojí. Přihlašovací údaje zůstanou v této televizi.
+now_on_tv|Právě v TV
+multiview|Více kanálů
+last_channel|Předchozí kanál
+sleep_timer|Časovač vypnutí
+sleep_soon|Přehrávání se za minutu zastaví. Pokračujte stisknutím libovolného tlačítka.
+back_to_live|Zpět na živě
+remind_me|OK nastaví připomenutí
+reminder_set|Připomenutí nastaveno. Zobrazí se 5 minut předem, pokud je Stream otevřený.
+reminder_off|Připomenutí odebráno
+reminder_keys|OK pro sledování. Zpět pro zavření.
+add_channel|Přidat kanál
+change_channel|Změnit kanál
+remove_channel|Odebrat
+multi_limit|Počet kanálů, které poskytovatel povoluje současně: %d
+multi_device|Tato televize nedokáže zobrazit tento kanál spolu s ostatními.
+multi_hint|OK pro zvuk. Znovu OK pro celou obrazovku. Podržte OK pro další možnosti.
+football|Fotbal
+sport|Sport
+news|Zprávy
+kids|Děti
+music|Hudba
+how|Jak to funguje
+how_scan|Naskenujte ho fotoaparátem telefonu.

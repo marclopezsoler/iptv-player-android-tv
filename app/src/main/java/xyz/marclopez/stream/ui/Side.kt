@@ -17,7 +17,7 @@ import kotlinx.coroutines.delay
 val MenuWidth = 226.dp
 
 /** Room for the menu when the chosen layout has it at the top. */
-val TopSpace get() = if (Look.view == View.ROWS) 38.dp else 0.dp
+val TopSpace get() = if (Look.view == View.ROWS && !Hand.phone) 38.dp else 0.dp
 
 /** Asks again until what it belongs to has loaded, for as long as it is [wanted]. */
 suspend fun FocusRequester.eventually(wanted: () -> Boolean) {
@@ -51,7 +51,7 @@ fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap
         ) {
             items(ids, key = { it }) { id ->
                 Focusable(
-                    m, "menu/$id", { onEnter(id) },
+                    m, "menu/$id", { if (Hand.touch) onLook(id); onEnter(id) },
                     Modifier.fillMaxWidth().focusRequester(names.getOrPut(id) { FocusRequester() }).onPreviewKeyEvent { e ->
                         if (e.key != towards) false else { if (e.type == KeyEventType.KeyDown) onEnter(id); true }
                     },

@@ -139,3 +139,26 @@ outside_art|他のサイトの画像を読み込む
 outside_art_desc|ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。
 close_session|セッションを終了
 close_session_desc|Stream は接続を切ります。ログイン情報はこのテレビに残ります。
+now_on_tv|放送中
+multiview|マルチ画面
+last_channel|前のチャンネル
+sleep_timer|スリープタイマー
+sleep_soon|1分後に再生を停止します。続けて見るにはいずれかのボタンを押してください。
+back_to_live|ライブに戻る
+remind_me|OKでリマインダーを設定
+reminder_set|リマインダーを設定しました。Streamを開いていれば5分前に表示されます。
+reminder_off|リマインダーを削除しました
+reminder_keys|OKで視聴、戻るで閉じます。
+add_channel|チャンネルを追加
+change_channel|チャンネルを変更
+remove_channel|外す
+multi_limit|プロバイダーが同時に許可するチャンネル数：%d
+multi_device|このテレビでは、このチャンネルをほかと同時に表示できません。
+multi_hint|OKで音声、もう一度OKで全画面。長押しでその他の操作。
+football|サッカー
+sport|スポーツ
+news|ニュース
+kids|キッズ
+music|音楽
+how|使い方
+how_scan|スマートフォンのカメラで読み取ってください。

@@ -140,4 +140,27 @@
     <string name="outside_art_desc">A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.</string>
     <string name="close_session">Munkamenet bezárása</string>
     <string name="close_session_desc">A Stream bontja a kapcsolatot. A belépési adataid ezen a tévén maradnak.</string>
+    <string name="now_on_tv">Most a tévében</string>
+    <string name="multiview">Több csatorna</string>
+    <string name="last_channel">Előző csatorna</string>
+    <string name="sleep_timer">Elalvási időzítő</string>
+    <string name="sleep_soon">A lejátszás egy perc múlva leáll. A folytatáshoz nyomj meg egy gombot.</string>
+    <string name="back_to_live">Vissza az élőhöz</string>
+    <string name="remind_me">Az OK emlékeztetőt állít be</string>
+    <string name="reminder_set">Emlékeztető beállítva. 5 perccel előtte jelenik meg, ha a Stream meg van nyitva.</string>
+    <string name="reminder_off">Emlékeztető törölve</string>
+    <string name="reminder_keys">OK a megtekintéshez. Vissza a bezáráshoz.</string>
+    <string name="add_channel">Csatorna hozzáadása</string>
+    <string name="change_channel">Csatornaváltás</string>
+    <string name="remove_channel">Eltávolítás</string>
+    <string name="multi_limit">A szolgáltató által egyszerre engedélyezett csatornák: %d</string>
+    <string name="multi_device">Ez a tévé nem tudja ezt a csatornát a többivel együtt megjeleníteni.</string>
+    <string name="multi_hint">OK a hanghoz. Újabb OK a teljes képernyőhöz. Tartsd nyomva az OK gombot a továbbiakhoz.</string>
+    <string name="football">Futball</string>
+    <string name="sport">Sport</string>
+    <string name="news">Hírek</string>
+    <string name="kids">Gyerekek</string>
+    <string name="music">Zene</string>
+    <string name="how">Hogyan működik</string>
+    <string name="how_scan">Olvasd be a telefonod kamerájával.</string>
 </resources>

@@ -139,3 +139,26 @@ outside_art|Lataa kuvia muilta sivustoilta
 outside_art_desc|Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.
 close_session|Sulje istunto
 close_session_desc|Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.
+now_on_tv|Nyt TV:ssä
+multiview|Monta kanavaa
+last_channel|Edellinen kanava
+sleep_timer|Uniajastin
+sleep_soon|Toisto päättyy minuutin kuluttua. Jatka katselua painamalla mitä tahansa painiketta.
+back_to_live|Takaisin suoraan lähetykseen
+remind_me|OK asettaa muistutuksen
+reminder_set|Muistutus asetettu. Se näkyy 5 minuuttia ennen, jos Stream on auki.
+reminder_off|Muistutus poistettu
+reminder_keys|OK katsoaksesi. Takaisin sulkeaksesi.
+add_channel|Lisää kanava
+change_channel|Vaihda kanava
+remove_channel|Poista
+multi_limit|Kanavia, jotka palveluntarjoajasi sallii yhtä aikaa: %d
+multi_device|Tämä televisio ei voi näyttää tätä kanavaa muiden kanssa.
+multi_hint|OK kuuluviin. Uudelleen OK koko näytölle. Pidä OK painettuna lisää varten.
+football|Jalkapallo
+sport|Urheilu
+news|Uutiset
+kids|Lapset
+music|Musiikki
+how|Näin se toimii
+how_scan|Skannaa se puhelimen kameralla.

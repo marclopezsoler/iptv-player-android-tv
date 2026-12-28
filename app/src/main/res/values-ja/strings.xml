@@ -140,4 +140,27 @@
     <string name="outside_art_desc">ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。</string>
     <string name="close_session">セッションを終了</string>
     <string name="close_session_desc">Stream は接続を切ります。ログイン情報はこのテレビに残ります。</string>
+    <string name="now_on_tv">放送中</string>
+    <string name="multiview">マルチ画面</string>
+    <string name="last_channel">前のチャンネル</string>
+    <string name="sleep_timer">スリープタイマー</string>
+    <string name="sleep_soon">1分後に再生を停止します。続けて見るにはいずれかのボタンを押してください。</string>
+    <string name="back_to_live">ライブに戻る</string>
+    <string name="remind_me">OKでリマインダーを設定</string>
+    <string name="reminder_set">リマインダーを設定しました。Streamを開いていれば5分前に表示されます。</string>
+    <string name="reminder_off">リマインダーを削除しました</string>
+    <string name="reminder_keys">OKで視聴、戻るで閉じます。</string>
+    <string name="add_channel">チャンネルを追加</string>
+    <string name="change_channel">チャンネルを変更</string>
+    <string name="remove_channel">外す</string>
+    <string name="multi_limit">プロバイダーが同時に許可するチャンネル数：%d</string>
+    <string name="multi_device">このテレビでは、このチャンネルをほかと同時に表示できません。</string>
+    <string name="multi_hint">OKで音声、もう一度OKで全画面。長押しでその他の操作。</string>
+    <string name="football">サッカー</string>
+    <string name="sport">スポーツ</string>
+    <string name="news">ニュース</string>
+    <string name="kids">キッズ</string>
+    <string name="music">音楽</string>
+    <string name="how">使い方</string>
+    <string name="how_scan">スマートフォンのカメラで読み取ってください。</string>
 </resources>

@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.</string>
     <string name="close_session">Isara ang session</string>
     <string name="close_session_desc">Madidiskonekta ang Stream. Mananatili ang login mo sa TV na ito.</string>
+    <string name="now_on_tv">Palabas ngayon</string>
+    <string name="multiview">Multiview</string>
+    <string name="last_channel">Nakaraang channel</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="sleep_soon">Hihinto ang pag-play sa loob ng isang minuto. Pumindot ng kahit anong button para magpatuloy.</string>
+    <string name="back_to_live">Bumalik sa live</string>
+    <string name="remind_me">OK para magtakda ng paalala</string>
+    <string name="reminder_set">Naitakda ang paalala. Lalabas ito 5 minuto bago magsimula, kung bukas ang Stream.</string>
+    <string name="reminder_off">Inalis ang paalala</string>
+    <string name="reminder_keys">OK para manood. Bumalik para isara.</string>
+    <string name="add_channel">Magdagdag ng channel</string>
+    <string name="change_channel">Palitan ang channel</string>
+    <string name="remove_channel">Alisin</string>
+    <string name="multi_limit">Mga channel na sabay-sabay na pinapayagan ng provider mo: %d</string>
+    <string name="multi_device">Hindi maipapakita ng TV na ito ang channel na ito kasabay ng iba.</string>
+    <string name="multi_hint">OK para sa tunog. OK ulit para sa full screen. Pindutin nang matagal ang OK para sa iba pa.</string>
+    <string name="football">Football</string>
+    <string name="sport">Sport</string>
+    <string name="news">Balita</string>
+    <string name="kids">Pambata</string>
+    <string name="music">Musika</string>
+    <string name="how">Paano ito gumagana</string>
+    <string name="how_scan">I-scan gamit ang camera ng telepono mo.</string>
 </resources>

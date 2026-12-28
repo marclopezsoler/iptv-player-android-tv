@@ -29,13 +29,13 @@ fun ChoiceScreen(m: ScreenMemory, title: String, note: String?, options: List<Op
     val at = remember(options) { maxOf(0, options.indexOfFirst { it.key == selected }) }
     val state = m.grid("options")
     remember(options) { if (m.last == null) state.requestScrollToItem(maxOf(0, at - 6)) }
-    Column(Modifier.fillMaxSize().padding(horizontal = Side)) {
-        Text(title, Modifier.padding(top = 44.dp, start = 10.dp), style = Type.title)
+    Column(Modifier.fillMaxSize().padding(horizontal = if (Hand.phone) 6.dp else Side)) {
+        Text(title, Modifier.padding(top = if (Hand.phone) 14.dp else 44.dp, start = 10.dp), style = Type.title)
         if (note != null) Text(note, Modifier.padding(top = 6.dp, start = 10.dp).widthIn(max = 720.dp), style = Type.body, color = Ink.soft)
         Spacer(Modifier.height(12.dp))
         Pivoted(.35f) {
             LazyVerticalGrid(
-                GridCells.Fixed(3), Modifier.fillMaxSize(), state, contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 60.dp),
+                GridCells.Fixed(if (Hand.phone) 1 else 3), Modifier.fillMaxSize(), state, contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 60.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 itemsIndexed(options, key = { _, o -> "o/${o.key}" }) { n, o ->

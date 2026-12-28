@@ -139,3 +139,26 @@ outside_art|Hent billeder fra andre websteder
 outside_art_desc|Plakater og logoer kommer ofte fra andre websteder, som kan se din IP-adresse. Fra: kun billeder fra din udbyders server.
 close_session|Afslut session
 close_session_desc|Stream afbryder forbindelsen. Dit login bliver på dette tv.
+now_on_tv|I tv nu
+multiview|Flere kanaler
+last_channel|Forrige kanal
+sleep_timer|Sleep-timer
+sleep_soon|Afspilningen stopper om et minut. Tryk på en knap for at fortsætte.
+back_to_live|Tilbage til live
+remind_me|OK sætter en påmindelse
+reminder_set|Påmindelse sat. Den vises 5 minutter før, hvis Stream er åben.
+reminder_off|Påmindelse fjernet
+reminder_keys|OK for at se. Tilbage for at lukke.
+add_channel|Tilføj kanal
+change_channel|Skift kanal
+remove_channel|Fjern
+multi_limit|Kanaler, din udbyder tillader på samme tid: %d
+multi_device|Dette tv kan ikke vise denne kanal sammen med de andre.
+multi_hint|OK for lyden. OK igen for fuld skærm. Hold OK nede for mere.
+football|Fodbold
+sport|Sport
+news|Nyheder
+kids|Børn
+music|Musik
+how|Sådan fungerer det
+how_scan|Scan den med telefonens kamera.

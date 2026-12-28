@@ -139,3 +139,26 @@ outside_art|Naloži slike z drugih spletnih mest
 outside_art_desc|Plakati in logotipi pogosto prihajajo z drugih spletnih mest, ki vidijo vaš naslov IP. Izklopljeno: samo slike s strežnika vašega ponudnika.
 close_session|Zapri sejo
 close_session_desc|Stream prekine povezavo. Podatki za prijavo ostanejo na tem televizorju.
+now_on_tv|Zdaj na TV
+multiview|Več kanalov
+last_channel|Prejšnji kanal
+sleep_timer|Časovnik za spanje
+sleep_soon|Predvajanje se bo ustavilo čez minuto. Za nadaljevanje pritisnite poljuben gumb.
+back_to_live|Nazaj v živo
+remind_me|OK nastavi opomnik
+reminder_set|Opomnik nastavljen. Prikaže se 5 minut prej, če je Stream odprt.
+reminder_off|Opomnik odstranjen
+reminder_keys|OK za ogled. Nazaj za zapiranje.
+add_channel|Dodaj kanal
+change_channel|Zamenjaj kanal
+remove_channel|Odstrani
+multi_limit|Število kanalov, ki jih ponudnik dovoljuje hkrati: %d
+multi_device|Ta televizor tega kanala ne more prikazati skupaj z drugimi.
+multi_hint|OK za zvok. Znova OK za celoten zaslon. Držite OK za več.
+football|Nogomet
+sport|Šport
+news|Novice
+kids|Otroci
+music|Glasba
+how|Kako deluje
+how_scan|Skenirajte jo s kamero telefona.

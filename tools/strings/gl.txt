@@ -139,3 +139,26 @@ outside_art|Cargar imaxes doutras webs
 outside_art_desc|Os carteis e logotipos adoitan vir doutras webs, que ven o teu enderezo IP. Desactivado: só imaxes do servidor do teu provedor.
 close_session|Pechar a sesión
 close_session_desc|Stream desconéctase. Os teus datos de acceso quedan neste televisor.
+now_on_tv|Agora na tele
+multiview|Multipantalla
+last_channel|Última canle
+sleep_timer|Temporizador
+sleep_soon|A reprodución detense nun minuto. Preme calquera botón para seguir vendo.
+back_to_live|Volver ao directo
+remind_me|OK pon un recordatorio
+reminder_set|Recordatorio posto. Sairá 5 minutos antes, se Stream está aberto.
+reminder_off|Recordatorio quitado
+reminder_keys|OK para velo. Atrás para pechar.
+add_channel|Engadir canle
+change_channel|Cambiar canle
+remove_channel|Quitar
+multi_limit|Canles que o teu provedor permite á vez: %d
+multi_device|Este televisor non pode mostrar esta canle xunto coas demais.
+multi_hint|OK para oíla. OK outra vez para pantalla completa. Mantén OK para máis opcións.
+football|Fútbol
+sport|Deportes
+news|Novas
+kids|Infantil
+music|Música
+how|Como funciona
+how_scan|Escanéao coa cámara do móbil.

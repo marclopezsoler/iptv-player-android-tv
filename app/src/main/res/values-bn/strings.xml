@@ -140,4 +140,27 @@
     <string name="outside_art_desc">পোস্টার ও লোগো প্রায়ই অন্য ওয়েবসাইট থেকে আসে, যারা আপনার IP ঠিকানা দেখতে পায়। বন্ধ থাকলে: শুধু আপনার প্রদানকারীর সার্ভারের ছবি।</string>
     <string name="close_session">সেশন বন্ধ করুন</string>
     <string name="close_session_desc">Stream সংযোগ বিচ্ছিন্ন করে। আপনার লগইন এই টিভিতে থেকে যায়।</string>
+    <string name="now_on_tv">এখন টিভিতে</string>
+    <string name="multiview">মাল্টিভিউ</string>
+    <string name="last_channel">আগের চ্যানেল</string>
+    <string name="sleep_timer">স্লিপ টাইমার</string>
+    <string name="sleep_soon">এক মিনিটের মধ্যে প্লেব্যাক বন্ধ হবে। দেখতে থাকতে যেকোনো বোতাম চাপুন।</string>
+    <string name="back_to_live">লাইভে ফিরুন</string>
+    <string name="remind_me">OK চাপলে রিমাইন্ডার সেট হবে</string>
+    <string name="reminder_set">রিমাইন্ডার সেট হয়েছে। Stream খোলা থাকলে ৫ মিনিট আগে দেখা যাবে।</string>
+    <string name="reminder_off">রিমাইন্ডার সরানো হয়েছে</string>
+    <string name="reminder_keys">দেখতে OK। বন্ধ করতে ব্যাক।</string>
+    <string name="add_channel">চ্যানেল যোগ করুন</string>
+    <string name="change_channel">চ্যানেল বদলান</string>
+    <string name="remove_channel">সরান</string>
+    <string name="multi_limit">আপনার প্রোভাইডার একসঙ্গে যতগুলি চ্যানেল চালাতে দেয়: %d</string>
+    <string name="multi_device">এই টিভি অন্যগুলির সঙ্গে এই চ্যানেলটি দেখাতে পারে না।</string>
+    <string name="multi_hint">শব্দের জন্য OK। ফুল স্ক্রিনের জন্য আবার OK। আরও বিকল্পের জন্য OK ধরে রাখুন।</string>
+    <string name="football">ফুটবল</string>
+    <string name="sport">খেলা</string>
+    <string name="news">খবর</string>
+    <string name="kids">ছোটদের</string>
+    <string name="music">সঙ্গীত</string>
+    <string name="how">এটি কীভাবে কাজ করে</string>
+    <string name="how_scan">আপনার ফোনের ক্যামেরা দিয়ে স্ক্যান করুন।</string>
 </resources>

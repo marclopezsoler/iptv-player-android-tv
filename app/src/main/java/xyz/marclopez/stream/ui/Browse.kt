@@ -1,5 +1,9 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
@@ -84,11 +88,15 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     }
     val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) toTabs() }
 
-    Row(Modifier.fillMaxSize().focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
-        SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
+    if (Hand.phone) LaunchedEffect(list) { snapshotFlow { if (state.isScrollInProgress) state.firstVisibleItemIndex else -1 }.collect { at -> list.getOrNull(at)?.let { look(it.remoteId) } } }
+    val chip = remember { FocusRequester() }
+    Column(Modifier.fillMaxSize()) {
+    if (Hand.phone) Chips(m, list.map { it.remoteId }, here, chip, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, { id -> look(id); scope.launch { state.scrollToItem(maxOf(0, list.indexOfFirst { it.remoteId == id })) } })
+    Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
+        if (!Hand.phone) SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
         Box(Modifier.weight(1f).fillMaxHeight().focusProperties { onExit = away }.focusGroup()) {
             Pivoted(.3f) {
-                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 26.dp + TopSpace, bottom = 90.dp)) {
+                LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = if (Hand.phone) 0.dp else 26.dp + TopSpace, bottom = if (Hand.phone) 20.dp else 90.dp)) {
                     items(list, key = { it.remoteId }) { c ->
                         val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                         val items = row
@@ -107,9 +115,10 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
             }
         }
     }
+    }
 }
 
-private val RowStart = 20.dp
+private val RowStart get() = if (Hand.phone) Side else 20.dp
 
 private const val PAGE = 120
 
@@ -132,15 +141,16 @@ fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?) {
     }
     var fetched by remember(sort) { mutableStateOf(items.isNotEmpty()) }
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.padding(start = Side, end = Side, top = 30.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(category?.label() ?: "", Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (Hand.phone) Text(category?.label() ?: "", Modifier.padding(start = Side, end = Side, top = 14.dp, bottom = 10.dp), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Row(if (Hand.phone) Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Side) else Modifier.padding(start = Side, end = Side, top = 30.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (!Hand.phone) Text(category?.label() ?: "", Modifier.weight(1f), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
             for ((s, n) in listOf(Sort.ADDED to R.string.sort_added, Sort.TITLE to R.string.sort_title, Sort.YEAR to R.string.sort_year, Sort.RATING to R.string.sort_rating))
                 Pill(m, "sort/$s", stringResource(n), { sort = s; m.values["sort"] = s }, selected = s == sort)
         }
         if (!fetched) { LaunchedEffect(sort) { snapshotFlow { items.isNotEmpty() }.first { it }; fetched = true }; Loader() }
         else Appear(sort, dy = 18.dp) { Pivoted(.25f) {
-            LazyVerticalGrid(GridCells.Fixed(6), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(start = Side, end = Side, top = 14.dp, bottom = 40.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                itemsIndexed(items, key = { _, it -> it.id }) { n, i -> PosterCard(m, "item/${i.key}", i, { nav.push(Route.Details(i)) }, initial = n == 0) }
+            LazyVerticalGrid(if (Hand.phone) GridCells.Adaptive(100.dp) else GridCells.Fixed(6), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(start = Side, end = Side, top = 14.dp, bottom = 40.dp), horizontalArrangement = Arrangement.spacedBy(if (Hand.phone) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                itemsIndexed(items, key = { _, it -> it.id }) { n, i -> PosterCard(m, "item/${i.key}", i, { nav.push(Route.Details(i)) }, if (Hand.phone) Modifier.fillMaxWidth() else Modifier, initial = n == 0) }
             }
         } }
     }
@@ -154,14 +164,15 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
     val list = remember { mutableStateListOf<Category>() }
     val state = m.list("list")
     LaunchedEffect(Unit) { list += repo.dao.categoriesOnce(p.id, kind) }
-    Row(Modifier.fillMaxSize().padding(horizontal = Side)) {
-        Column(Modifier.width(300.dp).padding(top = 60.dp, end = 30.dp)) {
+    Beside({
+        Column(if (Hand.phone) Modifier.padding(top = 14.dp) else Modifier.width(300.dp).padding(top = 60.dp, end = 30.dp)) {
             Text(stringResource(R.string.edit_categories), style = Type.title)
             Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.edit_hint), style = Type.body, color = Ink.soft)
+            if (!Hand.touch) Text(stringResource(R.string.edit_hint), style = Type.body, color = Ink.soft)
         }
+    }) { rest ->
         Pivoted(.4f) {
-            LazyColumn(Modifier.weight(1f), state, contentPadding = PaddingValues(vertical = 40.dp, horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            LazyColumn(rest, state, contentPadding = PaddingValues(vertical = if (Hand.phone) 4.dp else 40.dp, horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 itemsIndexed(list, key = { _, c -> c.remoteId }) { n, c ->
                     fun move(by: Int) {
                         val from = list.indexOfFirst { it.remoteId == c.remoteId }
@@ -178,9 +189,10 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
                         if (by != 0 && it.type == KeyEventType.KeyDown) move(by)
                         by != 0
                     }, initial = n == 0, scale = 1.02f) { focused ->
-                        Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween) {
-                            Text(c.label(), style = Type.label, color = if (c.hidden) Ink.soft else Ink.text)
+                        Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(start = 18.dp, end = if (Hand.touch) 4.dp else 18.dp, top = if (Hand.touch) 4.dp else 11.dp, bottom = if (Hand.touch) 4.dp else 11.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                            Text(c.label(), if (Hand.touch) Modifier.weight(1f) else Modifier, style = Type.label, color = if (c.hidden) Ink.soft else Ink.text)
                             if (c.hidden) Text(stringResource(R.string.hidden), style = Type.small, color = Ink.soft)
+                            if (Hand.touch) { Mover(Icons.Rounded.KeyboardArrowUp) { move(-1) }; Mover(Icons.Rounded.KeyboardArrowDown) { move(1) } }
                         }
                     }
                 }

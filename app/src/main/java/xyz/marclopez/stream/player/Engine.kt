@@ -12,7 +12,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.media3.common.*
+import androidx.media3.common.util.Util
+import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.exoplayer.audio.AudioCapabilities
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -29,6 +34,9 @@ import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 import kotlin.math.roundToInt
+
+/** Closer than this counts as live. */
+const val AT_LIVE = 9_000L
 
 data class Track(val group: Tracks.Group, val index: Int, val name: String?, val selected: Boolean)
 
@@ -52,7 +60,15 @@ private object Patience : DefaultLoadErrorHandlingPolicy(1) {
         if (info.exception is HttpDataSource.InvalidResponseCodeException) C.TIME_UNSET else super.getRetryDelayMsFor(info)
 }
 
-class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs) : Player.Listener {
+/** Mixes everything down itself, so that several channels can be heard one at a time even with Dolby sound. */
+private class QuietRenderers(context: android.content.Context) : DefaultRenderersFactory(context) {
+    @Suppress("DEPRECATION")
+    override fun buildAudioSink(context: android.content.Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink =
+        DefaultAudioSink.Builder().setAudioCapabilities(AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES).build()
+}
+
+/** [small] is for one of several pictures at a time: less memory, and sound only when asked for. */
+class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs, private val small: Boolean = false) : Player.Listener {
     var playing by mutableStateOf(false); private set
     var buffering by mutableStateOf(true); private set
     var ended by mutableStateOf(false); private set
@@ -80,26 +96,35 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     var preview = false
         set(on) { field = on; if (!on && rate > 0) match(rate) }
 
+    @Volatile private var rewind: Rewind? = null
+    /** When the picture at position zero was broadcast. */
+    private var began = 0L
+    private val sound = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build()
+    private val calls = http.newBuilder().readTimeout(15, TimeUnit.SECONDS).build()
+
+    private fun source(factory: okhttp3.Call.Factory): DataSource.Factory = ResolvingDataSource.Factory(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(factory))) { spec ->
+        // A stream may name further addresses; none of them may lead into this device.
+        if (!playable(spec.uri.toString()) && spec.uri.scheme != "data") throw java.io.IOException("address not allowed")
+        spec
+    }
+    private val plain = source(calls)
+
     val player: ExoPlayer = ExoPlayer.Builder(
         activity,
-        DefaultRenderersFactory(activity).setEnableDecoderFallback(true).setExtensionRendererMode(
+        (if (small) QuietRenderers(activity) else DefaultRenderersFactory(activity)).setEnableDecoderFallback(true).setExtensionRendererMode(
             if (prefs.alwaysDecode) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON,
         ),
     )
         .setMediaSourceFactory(
             DefaultMediaSourceFactory(
-                ResolvingDataSource.Factory(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(http.newBuilder().readTimeout(15, TimeUnit.SECONDS).build()))) { spec ->
-                    // A stream may name further addresses; none of them may lead into this device.
-                    if (!playable(spec.uri.toString()) && spec.uri.scheme != "data") throw java.io.IOException("address not allowed")
-                    spec
-                },
+                { rewind?.let { r -> RewindSource(r) { source { q -> calls.newCall(q).also { c -> r.hangUp = c::cancel } }.createDataSource() } } ?: plain.createDataSource() },
                 DefaultExtractorsFactory().setTsExtractorFlags(
                     DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or DefaultTsPayloadReaderFactory.FLAG_ENABLE_HDMV_DTS_AUDIO_STREAMS,
                 ),
             ).setLoadErrorHandlingPolicy(Patience),
         )
-        .setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(15_000, 50_000, 1_200, 3_000).setTargetBufferBytes(48 * 1024 * 1024).setPrioritizeTimeOverSizeThresholds(false).build())
-        .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+        .setLoadControl(DefaultLoadControl.Builder().apply { if (small) setBufferDurationsMs(8_000, 20_000, 1_500, 3_000) else setBufferDurationsMs(15_000, 50_000, 1_200, 3_000) }.setTargetBufferBytes((if (small) 14 else 48) * 1024 * 1024).setPrioritizeTimeOverSizeThresholds(false).build())
+        .setAudioAttributes(sound, !small)
         // Otherwise the library reports every playback to Android's own statistics service.
         .setUsePlatformDiagnostics(false)
         .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_OFF)
@@ -112,7 +137,9 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .apply { if (prefs.audio.isNotEmpty()) setPreferredAudioLanguage(prefs.audio) }
             .apply { if (prefs.subs.isNotEmpty()) setPreferredTextLanguage(prefs.subs) else setIgnoredTextSelectionFlags(C.SELECTION_FLAG_DEFAULT) }
+            .apply { if (small) setMaxVideoSize(1280, 720).setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true) }
             .build()
+        if (small) player.volume = 0f
         player.setVideoFrameMetadataListener { time, _, format, _ -> if (!rateKnown) measure(time, format.frameRate) }
     }
 
@@ -121,7 +148,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         this.urls = urls; this.live = live; this.startAt = startAt
         attempt = 0; retries = 0; started = false; generation++
         // Accounts often allow one connection, so the old one closes before the next opens.
-        player.stop(); player.clearMediaItems()
+        player.stop(); player.clearMediaItems(); forget()
+        player.playWhenReady = true
         problem = null; ended = false; silent = false; soundOnly = false; buffering = true; opening = true
         main.postDelayed(::load, 150)
     }
@@ -129,19 +157,63 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     /** Lets go of the stream but stays ready for the next. */
     fun quiet() {
         main.removeCallbacksAndMessages(null)
-        player.stop(); player.clearMediaItems()
+        player.stop(); player.clearMediaItems(); forget()
         problem = null; opening = true
     }
 
     private fun load() {
         rateKnown = false; rate = 0f; times.clear()
         val url = urls.getOrNull(attempt)?.first ?: return
+        forget()
+        // Playlists in pieces keep a stretch of their own on the server; anything else is kept here.
+        if (live && !small && Util.inferContentType(android.net.Uri.parse(url)) == C.CONTENT_TYPE_OTHER) {
+            val dir = activity.cacheDir.resolve("rewind").resolve("${System.nanoTime()}")
+            rewind = Rewind(dir, minOf(64L * 1024 * 1024, Runtime.getRuntime().maxMemory() / 6), rewindBudget(activity.cacheDir.usableSpace), clock = android.os.SystemClock::elapsedRealtime)
+            began = 0
+        }
         player.setMediaItem(MediaItem.fromUri(url), if (live) C.TIME_UNSET else startAt)
         player.prepare()
-        player.play()
     }
 
-    fun retry() { attempt = 0; retries = 0; problem = null; buffering = true; if (!live && player.currentPosition > 0) startAt = player.currentPosition; load() }
+    private fun forget() { rewind?.close(); rewind = null }
+
+    // ---- Going back in a live channel
+
+    /** How far behind the broadcast this is. */
+    val behind: Long get() {
+        if (!live) return 0
+        val r = rewind
+        if (r != null) {
+            if (began == 0L) began = r.oldest ?: return 0
+            return maxOf(0, android.os.SystemClock.elapsedRealtime() - began - player.currentPosition)
+        }
+        val t = player.currentTimeline
+        if (t.isEmpty || !player.isCurrentMediaItemSeekable) return 0
+        return maxOf(0, t.getWindow(player.currentMediaItemIndex, Timeline.Window()).defaultPositionMs - player.currentPosition)
+    }
+
+    /** Whether there is anything to go back to. */
+    val canGoBack: Boolean get() = live && !small && (rewind?.let { !it.direct && it.oldest != null } ?: player.isCurrentMediaItemSeekable)
+
+    /** Moves by [ms] within what is kept, no further than the broadcast itself. */
+    fun shift(ms: Long) {
+        if (!canGoBack || opening) return
+        val late = behind
+        val r = rewind ?: return player.seekTo(maxOf(0, player.currentPosition + minOf(ms, late)))
+        if (ms > 0 && late < AT_LIVE) return
+        // A little earlier than the very latest, or it would stop at once to wait for more.
+        val at = r.startFrom(android.os.SystemClock.elapsedRealtime() - maxOf(2500, late - ms)) ?: return
+        began = at
+        player.setMediaItem(player.currentMediaItem ?: return, C.TIME_UNSET)
+        player.prepare()
+    }
+
+    fun toLive() { if (rewind == null) player.seekToDefaultPosition() else shift(behind); player.play() }
+
+    /** For one of several pictures: only one is heard, and only that one asks other apps to be quiet. */
+    fun loud(on: Boolean) { player.setAudioAttributes(sound, on); player.volume = if (on) 1f else 0f }
+
+    fun retry() { player.playWhenReady = true; attempt = 0; retries = 0; problem = null; buffering = true; if (!live && player.currentPosition > 0) startAt = player.currentPosition; load() }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         playing = isPlaying
@@ -229,7 +301,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
 
     fun release() {
         main.removeCallbacksAndMessages(null)
-        player.release()
+        player.release(); forget()
         activity.window.attributes = activity.window.attributes.apply { preferredDisplayModeId = 0 }
     }
 }

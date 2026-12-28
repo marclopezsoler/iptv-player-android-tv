@@ -139,3 +139,26 @@ outside_art|Mag-load ng mga larawan mula sa ibang site
 outside_art_desc|Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.
 close_session|Isara ang session
 close_session_desc|Madidiskonekta ang Stream. Mananatili ang login mo sa TV na ito.
+now_on_tv|Palabas ngayon
+multiview|Multiview
+last_channel|Nakaraang channel
+sleep_timer|Sleep timer
+sleep_soon|Hihinto ang pag-play sa loob ng isang minuto. Pumindot ng kahit anong button para magpatuloy.
+back_to_live|Bumalik sa live
+remind_me|OK para magtakda ng paalala
+reminder_set|Naitakda ang paalala. Lalabas ito 5 minuto bago magsimula, kung bukas ang Stream.
+reminder_off|Inalis ang paalala
+reminder_keys|OK para manood. Bumalik para isara.
+add_channel|Magdagdag ng channel
+change_channel|Palitan ang channel
+remove_channel|Alisin
+multi_limit|Mga channel na sabay-sabay na pinapayagan ng provider mo: %d
+multi_device|Hindi maipapakita ng TV na ito ang channel na ito kasabay ng iba.
+multi_hint|OK para sa tunog. OK ulit para sa full screen. Pindutin nang matagal ang OK para sa iba pa.
+football|Football
+sport|Sport
+news|Balita
+kids|Pambata
+music|Musika
+how|Paano ito gumagana
+how_scan|I-scan gamit ang camera ng telepono mo.

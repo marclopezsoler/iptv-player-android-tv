@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.</string>
     <string name="close_session">Închide sesiunea</string>
     <string name="close_session_desc">Stream se deconectează. Datele tale de conectare rămân pe acest televizor.</string>
+    <string name="now_on_tv">Acum la TV</string>
+    <string name="multiview">Mai multe canale</string>
+    <string name="last_channel">Canalul anterior</string>
+    <string name="sleep_timer">Temporizator de somn</string>
+    <string name="sleep_soon">Redarea se oprește într-un minut. Apasă orice buton pentru a continua.</string>
+    <string name="back_to_live">Înapoi la direct</string>
+    <string name="remind_me">OK setează un memento</string>
+    <string name="reminder_set">Memento setat. Apare cu 5 minute înainte, dacă Stream este deschis.</string>
+    <string name="reminder_off">Memento eliminat</string>
+    <string name="reminder_keys">OK pentru vizionare. Înapoi pentru închidere.</string>
+    <string name="add_channel">Adaugă un canal</string>
+    <string name="change_channel">Schimbă canalul</string>
+    <string name="remove_channel">Elimină</string>
+    <string name="multi_limit">Canale permise simultan de furnizorul tău: %d</string>
+    <string name="multi_device">Acest televizor nu poate afișa acest canal împreună cu celelalte.</string>
+    <string name="multi_hint">OK pentru sunet. Încă o dată OK pentru ecran complet. Ține apăsat OK pentru mai multe.</string>
+    <string name="football">Fotbal</string>
+    <string name="sport">Sport</string>
+    <string name="news">Știri</string>
+    <string name="kids">Copii</string>
+    <string name="music">Muzică</string>
+    <string name="how">Cum funcționează</string>
+    <string name="how_scan">Scanează-l cu camera telefonului.</string>
 </resources>

@@ -1,5 +1,10 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.ui.draw.clip
 import android.animation.ValueAnimator
 import android.graphics.ImageDecoder
 import android.graphics.drawable.AnimatedImageDrawable
@@ -46,7 +51,13 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
         Login.FILE -> Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
             Text(stringResource(R.string.m3u_file), style = Type.title)
             Spacer(Modifier.height(14.dp))
-            Text(stringResource(R.string.m3u_file_help), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
+            Text(stringResource(R.string.m3u_file_help), Modifier.padding(horizontal = Side).widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
+            if (Hand.touch) {
+                val incoming = LocalIncoming.current
+                val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) incoming.value = it }
+                Spacer(Modifier.height(22.dp))
+                Pill(m, "pick", stringResource(R.string.m3u_file), { pick.launch(arrayOf("*/*")) }, icon = Icons.Rounded.FolderOpen)
+            }
         }
         Login.FREE -> {
             val app = LocalApp.current
@@ -69,20 +80,51 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
 @Composable
 private fun Choose(onPick: (Login) -> Unit) {
     val m = remember { ScreenMemory() }
-    Row(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1.15f).fillMaxHeight().padding(start = Side, end = 40.dp), Arrangement.Center) {
-            Text(stringResource(R.string.welcome), style = Type.display(46))
+    val nav = LocalNav.current
+    Host({
+            Text(stringResource(R.string.welcome), style = Type.display(if (Hand.phone) 38 else 46))
             Text(stringResource(R.string.choose_login), Modifier.padding(top = 4.dp, bottom = 20.dp), style = Type.row, color = Ink.soft)
             Way(m, "free", Icons.Rounded.Public, R.string.free, R.string.free_desc, true) { onPick(Login.FREE) }
             Way(m, "x", Icons.Rounded.Dns, R.string.xtream, R.string.xtream_desc) { onPick(Login.XTREAM) }
             Way(m, "l", Icons.Rounded.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
-            Way(m, "f", Icons.Rounded.Description, R.string.m3u_file, R.string.m3u_file_desc) { onPick(Login.FILE) }
+            Way(m, "f", Icons.Rounded.Description, R.string.m3u_file, if (Hand.touch) null else R.string.m3u_file_desc) { onPick(Login.FILE) }
+            Way(m, "how", Icons.Rounded.QrCode2, R.string.how, null, onClick = rememberHow())
             Way(m, "language", Icons.Rounded.Translate, null, null, onClick = rememberLanguageChoice())
-        }
-        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) {
-            Character(Modifier.requiredSize(400.dp).offset(y = 34.dp))
-        }
+    }, Modifier.padding(start = Side, end = if (Hand.phone) Side else 40.dp), Arrangement.Center)
+}
+
+/** The character beside what it presents, or on a phone above it. */
+@Composable
+private fun Host(content: @Composable ColumnScope.() -> Unit, inside: Modifier, arrangement: Arrangement.Vertical) {
+    if (Hand.phone) Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+        Box(Modifier.fillMaxWidth().height(230.dp), Alignment.Center) { Character(Modifier.requiredSize(400.dp).graphicsLayer { scaleX = .56f; scaleY = .56f }) }
+        Column(inside.fillMaxWidth(), content = content)
+    } else Row(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1.15f).fillMaxHeight().then(inside), arrangement, content = content)
+        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) { Character(Modifier.requiredSize(400.dp).offset(y = 34.dp)) }
     }
+}
+
+/** A TV shows a code to scan. A phone opens the website in its browser, only when this is pressed. */
+@Composable
+fun rememberHow(): () -> Unit {
+    val nav = LocalNav.current
+    val browser = LocalUriHandler.current
+    return { if (Hand.touch) runCatching { browser.openUri("https://$SITE") } else nav.push(Route.How) }
+}
+
+/** Where the website is. The app only shows it; nothing here connects to it. */
+const val SITE = "stream.marclopez.xyz"
+
+/** Leads to the website, large enough to scan from the sofa. */
+@Composable
+fun HowScreen() = Row(Modifier.fillMaxSize().padding(horizontal = Side), Arrangement.spacedBy(56.dp), Alignment.CenterVertically) {
+    Column(Modifier.weight(1f)) {
+        Text(stringResource(R.string.how), style = Type.display(46))
+        Text(stringResource(R.string.how_scan), Modifier.padding(top = 10.dp, bottom = 22.dp), style = Type.row, color = Ink.soft)
+        Text(SITE, style = Type.title)
+    }
+    Image(painterResource(R.drawable.qr), SITE, Modifier.size(400.dp).clip(corner(18.dp)))
 }
 
 /** Shown while the session is closed. Nothing connects until one is chosen. */
@@ -95,8 +137,7 @@ fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>) {
     LaunchedEffect(picked, profiles.firstOrNull()?.id) {
         if (picked != null && picked == profiles.firstOrNull()?.id) { app.prefs.closed = false; nav.reset(Route.Main) }
     }
-    Row(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1.15f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp)) {
+    Host({
             Text(stringResource(R.string.profiles), Modifier.padding(bottom = 20.dp), style = Type.display(46))
             for ((i, x) in profiles.withIndex()) {
                 val kind = when (x.login) { Login.FREE -> R.string.free; Login.XTREAM -> R.string.xtream; Login.LINK -> R.string.m3u_link; Login.FILE -> R.string.m3u_file }
@@ -106,9 +147,7 @@ fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>) {
                 }
             }
             Line(m, "add", Icons.Rounded.Add, stringResource(R.string.add_profile), null) { nav.push(Route.Login()) }
-        }
-        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) { Character(Modifier.requiredSize(400.dp).offset(y = 34.dp)) }
-    }
+    }, if (Hand.phone) Modifier.padding(horizontal = Side) else Modifier.verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp), Arrangement.Top)
 }
 
 /** The plush ball, with a film playing on its glasses. The film stays off when the TV has animations turned off. */
@@ -180,8 +219,8 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
             } catch (e: SourceException) { problem = e.problem } finally { busy = false }
         }
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 34.dp, bottom = 220.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.width(500.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = if (Hand.phone) 14.dp else 34.dp, bottom = if (Hand.touch) 40.dp else 220.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(if (Hand.phone) Modifier.fillMaxWidth().padding(horizontal = Side) else Modifier.width(500.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(if (way == Login.XTREAM) R.string.xtream else R.string.m3u_link), style = Type.title)
             if (way == Login.XTREAM) {
                 Field(m, "server", stringResource(R.string.server), server, { v ->

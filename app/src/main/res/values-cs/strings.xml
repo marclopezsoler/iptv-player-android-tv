@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.</string>
     <string name="close_session">Ukončit relaci</string>
     <string name="close_session_desc">Stream se odpojí. Přihlašovací údaje zůstanou v této televizi.</string>
+    <string name="now_on_tv">Právě v TV</string>
+    <string name="multiview">Více kanálů</string>
+    <string name="last_channel">Předchozí kanál</string>
+    <string name="sleep_timer">Časovač vypnutí</string>
+    <string name="sleep_soon">Přehrávání se za minutu zastaví. Pokračujte stisknutím libovolného tlačítka.</string>
+    <string name="back_to_live">Zpět na živě</string>
+    <string name="remind_me">OK nastaví připomenutí</string>
+    <string name="reminder_set">Připomenutí nastaveno. Zobrazí se 5 minut předem, pokud je Stream otevřený.</string>
+    <string name="reminder_off">Připomenutí odebráno</string>
+    <string name="reminder_keys">OK pro sledování. Zpět pro zavření.</string>
+    <string name="add_channel">Přidat kanál</string>
+    <string name="change_channel">Změnit kanál</string>
+    <string name="remove_channel">Odebrat</string>
+    <string name="multi_limit">Počet kanálů, které poskytovatel povoluje současně: %d</string>
+    <string name="multi_device">Tato televize nedokáže zobrazit tento kanál spolu s ostatními.</string>
+    <string name="multi_hint">OK pro zvuk. Znovu OK pro celou obrazovku. Podržte OK pro další možnosti.</string>
+    <string name="football">Fotbal</string>
+    <string name="sport">Sport</string>
+    <string name="news">Zprávy</string>
+    <string name="kids">Děti</string>
+    <string name="music">Hudba</string>
+    <string name="how">Jak to funguje</string>
+    <string name="how_scan">Naskenujte ho fotoaparátem telefonu.</string>
 </resources>

@@ -37,7 +37,7 @@ fun ReportTop(state: LazyListState, report: (Boolean) -> Unit) {
 }
 
 /** One thing in the dock and what the screen says about it while it is chosen. */
-private class DockItem(val item: Item, val progress: Progress?, val wide: String?, val frame: java.io.File? = null) { val key get() = "${item.kind}${item.key}" }
+class DockItem(val item: Item, val progress: Progress?, val wide: String?, val frame: java.io.File? = null) { val key get() = "${item.kind}${item.key}" }
 
 @Composable
 fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
@@ -67,7 +67,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
         listOf(R.string.continue_watching to resume, R.string.favourites to plain(favFilms) + plain(favSeries), R.string.favourite_channels to plain(favChannels), R.string.recent_films to plain(recent), R.string.recent_series to plain(series))
             .filter { it.second.isNotEmpty() }
     }
-    if (Look.view == View.TILES) return HomeTiles(m, rows.find { it.first == R.string.continue_watching }?.second.orEmpty(), favChannels.orEmpty(), go)
+    if (Look.view == View.TILES && !Hand.phone) return HomeTiles(m, rows.find { it.first == R.string.continue_watching }?.second.orEmpty(), favChannels.orEmpty(), go)
     if (rows.isEmpty()) {
         val problem = refresh.problems.values.firstOrNull()
         if (problem != null && refresh.busy.isEmpty()) Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
@@ -78,6 +78,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
         return
     }
 
+    if (Hand.phone) return PhoneHome(m, rows, favChannels.orEmpty())
     if (Look.view == View.ROWS) return HomeRows(m, rows, favChannels.orEmpty(), toTabs)
 
     var chosen by remember { mutableStateOf(m.values["row"] as Int? ?: rows.first().first) }
@@ -151,7 +152,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
     }
 }
 
-private fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamApp, nav: Navigator, channels: List<Item>, preview: Preview?) = launch {
+fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamApp, nav: Navigator, channels: List<Item>, preview: Preview?) = launch {
     val back = if (d.progress != null) app.repo.dao.resume(d.item) else null
     if (d.item.kind == Kind.LIVE) preview?.handOver(d.item.key)
     nav.push(back ?: if (d.item.kind == Kind.LIVE) Route.Channel(d.item, channels.takeIf { d.item in it } ?: listOf(d.item)) else Route.Details(d.item))
@@ -159,7 +160,7 @@ private fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamAp
 
 /** One card in a plain row: wide for what was being watched and for channels, tall for the rest. */
 @Composable
-private fun HomeCard(m: ScreenMemory, k: String, d: DockItem, wide: Boolean, onClick: () -> Unit, onFocus: () -> Unit = {}, initial: Boolean = false) {
+fun HomeCard(m: ScreenMemory, k: String, d: DockItem, wide: Boolean, onClick: () -> Unit, onFocus: () -> Unit = {}, initial: Boolean = false) {
     val nav = LocalNav.current
     if (wide) WideCard(m, k, (d.wide ?: d.frame?.path ?: d.item.poster), d.item.title, null, d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, onClick, initial, onFocus, if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) }))
     else PosterCard(m, k, d.item, onClick, initial = initial, onFocus = onFocus)

@@ -18,9 +18,13 @@ sealed interface Route {
     data class All(val kind: Kind, val category: Category?) : Route
     data class Categories(val kind: Kind) : Route
     data class Guide(val category: String?) : Route
+    data object Now : Route
+    /** Several channels at once, beginning with [start]. */
+    data class Multi(val start: List<Item>) : Route
     data class CatchUp(val channel: Item) : Route
     data object Settings : Route
     data object Profiles : Route
+    data object How : Route
     data class Film(val item: Item, val startMs: Long) : Route
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route
@@ -28,6 +32,8 @@ sealed interface Route {
     data class Choose(val title: String, val options: List<Option>, val selected: String, val onPick: (String) -> Unit) : Route
     data class Ask(val text: String, val yes: String, val action: () -> Unit) : Route
 }
+
+val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi
 
 /** Remembers scroll, loaded content and focus for a screen while others are on top of it. */
 class ScreenMemory {

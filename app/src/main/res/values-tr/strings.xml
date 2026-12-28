@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Afişler ve logolar çoğu zaman başka sitelerden gelir ve bu siteler IP adresinizi görür. Kapalı: yalnızca sağlayıcınızın sunucusundaki görseller.</string>
     <string name="close_session">Oturumu kapat</string>
     <string name="close_session_desc">Stream bağlantıyı keser. Giriş bilgilerin bu televizyonda kalır.</string>
+    <string name="now_on_tv">Şimdi TV\'de</string>
+    <string name="multiview">Çoklu görünüm</string>
+    <string name="last_channel">Önceki kanal</string>
+    <string name="sleep_timer">Uyku zamanlayıcısı</string>
+    <string name="sleep_soon">Oynatma bir dakika içinde duracak. İzlemeye devam etmek için bir tuşa basın.</string>
+    <string name="back_to_live">Canlıya dön</string>
+    <string name="remind_me">OK hatırlatıcı kurar</string>
+    <string name="reminder_set">Hatırlatıcı kuruldu. Stream açıksa 5 dakika önce görünür.</string>
+    <string name="reminder_off">Hatırlatıcı kaldırıldı</string>
+    <string name="reminder_keys">İzlemek için OK. Kapatmak için Geri.</string>
+    <string name="add_channel">Kanal ekle</string>
+    <string name="change_channel">Kanalı değiştir</string>
+    <string name="remove_channel">Kaldır</string>
+    <string name="multi_limit">Sağlayıcınızın aynı anda izin verdiği kanal sayısı: %d</string>
+    <string name="multi_device">Bu TV, bu kanalı diğerleriyle birlikte gösteremiyor.</string>
+    <string name="multi_hint">Sesi için OK. Tam ekran için tekrar OK. Daha fazlası için OK\'i basılı tutun.</string>
+    <string name="football">Futbol</string>
+    <string name="sport">Spor</string>
+    <string name="news">Haberler</string>
+    <string name="kids">Çocuk</string>
+    <string name="music">Müzik</string>
+    <string name="how">Nasıl çalışır</string>
+    <string name="how_scan">Telefonunuzun kamerasıyla tarayın.</string>
 </resources>

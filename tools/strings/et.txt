@@ -139,3 +139,26 @@ outside_art|Laadi pilte teistelt saitidelt
 outside_art_desc|Plakatid ja logod tulevad sageli teistelt saitidelt, mis näevad sinu IP-aadressi. Väljas: ainult pildid sinu teenusepakkuja serverist.
 close_session|Sulge seanss
 close_session_desc|Stream katkestab ühenduse. Sinu sisselogimisandmed jäävad sellesse telerisse.
+now_on_tv|Praegu teles
+multiview|Mitu kanalit
+last_channel|Eelmine kanal
+sleep_timer|Unetaimer
+sleep_soon|Taasesitus peatub minuti pärast. Jätkamiseks vajuta mis tahes nuppu.
+back_to_live|Tagasi otse-eetrisse
+remind_me|OK seab meeldetuletuse
+reminder_set|Meeldetuletus seatud. See ilmub 5 minutit varem, kui Stream on avatud.
+reminder_off|Meeldetuletus eemaldatud
+reminder_keys|OK vaatamiseks. Tagasi sulgemiseks.
+add_channel|Lisa kanal
+change_channel|Vaheta kanalit
+remove_channel|Eemalda
+multi_limit|Kanaleid, mida teenusepakkuja korraga lubab: %d
+multi_device|See teler ei saa seda kanalit koos teistega näidata.
+multi_hint|OK heli jaoks. Uuesti OK täisekraani jaoks. Hoia OK all, et näha rohkem.
+football|Jalgpall
+sport|Sport
+news|Uudised
+kids|Lastele
+music|Muusika
+how|Kuidas see töötab
+how_scan|Skanni see telefoni kaameraga.

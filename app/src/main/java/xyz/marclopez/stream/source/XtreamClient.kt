@@ -114,11 +114,14 @@ class XtreamClient(private val base: String, private val user: String, private v
         return AccountInfo(expires, u.int("max_connections"), o.obj("server_info")?.text("timezone"), o.obj("server_info")?.int("https_port")?.takeIf { it in 1..65535 })
     }
 
-    /** True when every connection the account allows is taken. */
-    suspend fun full(): Boolean {
-        val u = (element(api(null)) as? JsonObject)?.obj("user_info") ?: return false
-        return (u.int("active_cons") ?: 0) >= (u.int("max_connections")?.takeIf { it > 0 } ?: Int.MAX_VALUE)
+    /** Connections in use and allowed; no number when the provider sets no limit. */
+    suspend fun connections(): Pair<Int, Int?> {
+        val u = (element(api(null)) as? JsonObject)?.obj("user_info") ?: return 0 to null
+        return (u.int("active_cons") ?: 0) to u.int("max_connections")?.takeIf { it > 0 }
     }
+
+    /** True when every connection the account allows is taken. */
+    suspend fun full(): Boolean = connections().let { (used, most) -> most != null && used >= most }
 
     suspend fun categories(kind: Kind): List<RemoteCategory> {
         val out = mutableListOf<RemoteCategory>()

@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Οι αφίσες και τα λογότυπα προέρχονται συχνά από άλλους ιστότοπους, που βλέπουν τη διεύθυνση IP σας. Ανενεργό: μόνο εικόνες από τον διακομιστή του παρόχου σας.</string>
     <string name="close_session">Κλείσιμο συνεδρίας</string>
     <string name="close_session_desc">Το Stream αποσυνδέεται. Τα στοιχεία σύνδεσης μένουν σε αυτή την τηλεόραση.</string>
+    <string name="now_on_tv">Τώρα στην TV</string>
+    <string name="multiview">Πολλά κανάλια</string>
+    <string name="last_channel">Προηγούμενο κανάλι</string>
+    <string name="sleep_timer">Χρονοδιακόπτης ύπνου</string>
+    <string name="sleep_soon">Η αναπαραγωγή σταματά σε ένα λεπτό. Πατήστε ένα πλήκτρο για να συνεχίσετε.</string>
+    <string name="back_to_live">Επιστροφή στη ζωντανή ροή</string>
+    <string name="remind_me">Το OK ορίζει υπενθύμιση</string>
+    <string name="reminder_set">Η υπενθύμιση ορίστηκε. Εμφανίζεται 5 λεπτά πριν, αν το Stream είναι ανοιχτό.</string>
+    <string name="reminder_off">Η υπενθύμιση αφαιρέθηκε</string>
+    <string name="reminder_keys">OK για προβολή. Πίσω για κλείσιμο.</string>
+    <string name="add_channel">Προσθήκη καναλιού</string>
+    <string name="change_channel">Αλλαγή καναλιού</string>
+    <string name="remove_channel">Αφαίρεση</string>
+    <string name="multi_limit">Κανάλια που επιτρέπει ταυτόχρονα ο πάροχός σας: %d</string>
+    <string name="multi_device">Αυτή η τηλεόραση δεν μπορεί να δείξει αυτό το κανάλι μαζί με τα άλλα.</string>
+    <string name="multi_hint">OK για τον ήχο. Ξανά OK για πλήρη οθόνη. Κρατήστε το OK για περισσότερα.</string>
+    <string name="football">Ποδόσφαιρο</string>
+    <string name="sport">Αθλητικά</string>
+    <string name="news">Ειδήσεις</string>
+    <string name="kids">Παιδικά</string>
+    <string name="music">Μουσική</string>
+    <string name="how">Πώς λειτουργεί</string>
+    <string name="how_scan">Σαρώστε το με την κάμερα του κινητού.</string>
 </resources>

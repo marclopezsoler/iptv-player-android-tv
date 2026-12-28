@@ -140,4 +140,27 @@
     <string name="outside_art_desc">पोस्टर और लोगो अक्सर दूसरी वेबसाइटों से आते हैं, जिन्हें आपका IP पता दिखता है। बंद: सिर्फ़ आपके प्रदाता के सर्वर की तस्वीरें।</string>
     <string name="close_session">सेशन बंद करें</string>
     <string name="close_session_desc">Stream डिसकनेक्ट हो जाता है। आपका लॉगिन इस टीवी पर बना रहता है।</string>
+    <string name="now_on_tv">अभी टीवी पर</string>
+    <string name="multiview">मल्टीव्यू</string>
+    <string name="last_channel">पिछला चैनल</string>
+    <string name="sleep_timer">स्लीप टाइमर</string>
+    <string name="sleep_soon">एक मिनट में प्लेबैक रुक जाएगा। देखते रहने के लिए कोई भी बटन दबाएँ।</string>
+    <string name="back_to_live">लाइव पर वापस</string>
+    <string name="remind_me">OK से रिमाइंडर लगाएँ</string>
+    <string name="reminder_set">रिमाइंडर लग गया। Stream खुला होने पर यह 5 मिनट पहले दिखेगा।</string>
+    <string name="reminder_off">रिमाइंडर हटाया गया</string>
+    <string name="reminder_keys">देखने के लिए OK। बंद करने के लिए वापस।</string>
+    <string name="add_channel">चैनल जोड़ें</string>
+    <string name="change_channel">चैनल बदलें</string>
+    <string name="remove_channel">हटाएँ</string>
+    <string name="multi_limit">आपका प्रदाता एक साथ इतने चैनल चलाने देता है: %d</string>
+    <string name="multi_device">यह टीवी इस चैनल को बाकी चैनलों के साथ नहीं दिखा सकता।</string>
+    <string name="multi_hint">आवाज़ के लिए OK। फ़ुल स्क्रीन के लिए फिर OK। और विकल्पों के लिए OK दबाए रखें।</string>
+    <string name="football">फ़ुटबॉल</string>
+    <string name="sport">खेल</string>
+    <string name="news">समाचार</string>
+    <string name="kids">बच्चे</string>
+    <string name="music">संगीत</string>
+    <string name="how">यह कैसे काम करता है</string>
+    <string name="how_scan">इसे अपने फ़ोन के कैमरे से स्कैन करें।</string>
 </resources>

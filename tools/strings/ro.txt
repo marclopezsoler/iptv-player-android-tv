@@ -139,3 +139,26 @@ outside_art|Încarcă imagini de pe alte site-uri
 outside_art_desc|Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.
 close_session|Închide sesiunea
 close_session_desc|Stream se deconectează. Datele tale de conectare rămân pe acest televizor.
+now_on_tv|Acum la TV
+multiview|Mai multe canale
+last_channel|Canalul anterior
+sleep_timer|Temporizator de somn
+sleep_soon|Redarea se oprește într-un minut. Apasă orice buton pentru a continua.
+back_to_live|Înapoi la direct
+remind_me|OK setează un memento
+reminder_set|Memento setat. Apare cu 5 minute înainte, dacă Stream este deschis.
+reminder_off|Memento eliminat
+reminder_keys|OK pentru vizionare. Înapoi pentru închidere.
+add_channel|Adaugă un canal
+change_channel|Schimbă canalul
+remove_channel|Elimină
+multi_limit|Canale permise simultan de furnizorul tău: %d
+multi_device|Acest televizor nu poate afișa acest canal împreună cu celelalte.
+multi_hint|OK pentru sunet. Încă o dată OK pentru ecran complet. Ține apăsat OK pentru mai multe.
+football|Fotbal
+sport|Sport
+news|Știri
+kids|Copii
+music|Muzică
+how|Cum funcționează
+how_scan|Scanează-l cu camera telefonului.

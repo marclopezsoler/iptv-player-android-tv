@@ -1,5 +1,10 @@
 package xyz.marclopez.stream
 
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.encodeToString
+import xyz.marclopez.stream.ui.Route
+import xyz.marclopez.stream.catalog.Item
+import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.ui.Look
 import xyz.marclopez.stream.ui.Style
 import xyz.marclopez.stream.ui.View
@@ -54,6 +59,22 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         }
     }
 
+    /** The channel being watched and the one before it, to jump between two. */
+    private var current: Route.Channel? = null
+    private var before: Route.Channel? = null
+    fun watched(r: Route.Channel) {
+        if (current?.channel?.key != r.channel.key || current?.channel?.profileId != r.channel.profileId) { before = current; current = r }
+    }
+    /** Where one press leads from [here]. A channel only passed through does not count. */
+    fun lastChannel(here: Item): Route.Channel? = listOfNotNull(current, before).firstOrNull { it.channel.profileId == here.profileId && it.channel.key != here.key }
+
+    /** When playback stops by itself. */
+    var sleepAt by mutableStateOf<Long?>(null)
+    /** Playback stopped by itself: nothing starts again until a key is pressed. */
+    var resting by mutableStateOf(false)
+    /** A short message at the bottom of the screen. */
+    val notice = mutableStateOf<String?>(null)
+
     /** Ends every connection and makes no new ones until a profile is chosen. The logins stay on the TV. */
     fun closeSession() {
         prefs.closed = true
@@ -64,6 +85,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     override fun onCreate() {
         super.onCreate()
+        scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first
@@ -123,6 +145,14 @@ class Prefs(context: Context) {
     init {
         Look.view = View.entries.find { it.name == store.getString("view", null) } ?: View.DOCK
         Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.STREAM
+    }
+    private var _reminders by mutableStateOf(try { Json.decodeFromString<List<Reminder>>(store.getString("reminders", "[]")!!) } catch (_: IllegalArgumentException) { emptyList() })
+    var reminders: List<Reminder> get() = _reminders; set(v) { _reminders = v; store.edit().putString("reminders", Json.encodeToString(v)).apply() }
+    /** Returns whether it is now set. */
+    fun remind(r: Reminder): Boolean {
+        val on = r !in reminders
+        reminders = reminders.filter { it != r && it.start > System.currentTimeMillis() } + listOfNotNull(r.takeIf { on })
+        return on
     }
     private var _closed by mutableStateOf(store.getBoolean("closed", false))
     /** The viewer closed the session: nothing connects until they choose a profile again, also after a restart. */

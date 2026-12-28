@@ -41,13 +41,12 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
     val onOff = { b: Boolean -> if (b) R.string.on else R.string.off }
 
-    Row(Modifier.fillMaxSize().padding(horizontal = Side)) {
-        Text(stringResource(R.string.settings), Modifier.width(250.dp).padding(top = 52.dp + if (tab) TopSpace else 0.dp), style = Type.title)
+    Beside({ Text(stringResource(R.string.settings), if (Hand.phone) Modifier.padding(top = 14.dp, bottom = 6.dp) else Modifier.width(250.dp).padding(top = 52.dp + if (tab) TopSpace else 0.dp), style = Type.title) }) { rest ->
         Pivoted(.4f) {
-            LazyColumn(Modifier.weight(1f), m.list("settings"), contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 40.dp + if (tab) TopSpace else 0.dp, bottom = if (tab) 90.dp else 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                item(key = "language") { Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage) }
+            LazyColumn(rest, m.list("settings"), contentPadding = if (Hand.phone) PaddingValues(start = 10.dp, end = 10.dp, bottom = 20.dp) else PaddingValues(start = 10.dp, end = 10.dp, top = 40.dp + if (tab) TopSpace else 0.dp, bottom = if (tab) 90.dp else 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                item(key = "language") { Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) if (Hand.touch) ownName(java.util.Locale.getDefault().toLanguageTag()) else stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage) }
                 header("h0", R.string.appearance)
-                item(key = "view") {
+                if (!Hand.phone) item(key = "view") {
                     val title = stringResource(R.string.view_title); val options = View.entries.map { Option(it.name, stringResource(it.label)) }
                     Setting(m, "view", title, null, stringResource(prefs.view.label)) { nav.push(Route.Choose(title, options, prefs.view.name) { prefs.view = View.valueOf(it) }) }
                 }
@@ -58,7 +57,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                 header("h1", R.string.profiles)
                 for (x in profiles.sortedBy { it.id }) item(key = "p${x.id}") {
                     Column {
-                        val note = if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
+                        // The full sentences speak of a TV.
+                        val note = if (Hand.touch) listOf("https", "http").firstOrNull { x.base.startsWith("$it://") }?.uppercase() else if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
                         Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, note, if (x.id == p.id) stringResource(R.string.in_use) else "", initial = x.id == p.id && !tab) { open = if (open == x.id) null else x.id; m.values["open"] = open }
                         if (open == x.id) {
                             // Entered at its first button, never at the nearest one, which is Delete.
@@ -73,7 +73,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                     }
                 }
                 item(key = "add") { Setting(m, "add", stringResource(R.string.add_profile), null, "") { nav.push(Route.Login()) } }
-                item(key = "close") { Setting(m, "close", stringResource(R.string.close_session), stringResource(R.string.close_session_desc), "") { app.closeSession(); nav.reset(Route.Profiles) } }
+                item(key = "close") { Setting(m, "close", stringResource(R.string.close_session), stringResource(R.string.close_session_desc).takeIf { !Hand.touch }, "") { app.closeSession(); nav.reset(Route.Profiles) } }
                 if (p.login == Login.XTREAM) {
                     header("h2", R.string.account)
                     item(key = "expiry") { Setting(m, "expiry", p.expiresAt?.let { stringResource(R.string.expires, date.format(Date(it))) } ?: stringResource(R.string.no_expiry), p.maxConnections?.let { stringResource(R.string.connections, it) }, "") {} }
@@ -99,17 +99,18 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                     }
                 }
                 item(key = "size") { Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
-                item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
-                item(key = "preview") { Setting(m, "preview", stringResource(R.string.live_preview), null, stringResource(onOff(prefs.livePreview))) { prefs.livePreview = !prefs.livePreview } }
+                if (!Hand.touch) item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
+                if (!Hand.phone) item(key = "preview") { Setting(m, "preview", stringResource(R.string.live_preview), null, stringResource(onOff(prefs.livePreview))) { prefs.livePreview = !prefs.livePreview } }
                 item(key = "decode") { Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), stringResource(onOff(prefs.alwaysDecode))) { prefs.alwaysDecode = !prefs.alwaysDecode } }
                 header("h6", R.string.privacy)
-                item(key = "shelf") { Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), stringResource(onOff(prefs.homeShelf))) { prefs.homeShelf = !prefs.homeShelf } }
+                if (!Hand.touch) item(key = "shelf") { Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), stringResource(onOff(prefs.homeShelf))) { prefs.homeShelf = !prefs.homeShelf } }
                 item(key = "art") { Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), stringResource(onOff(prefs.outsideArt))) { prefs.outsideArt = !prefs.outsideArt } }
                 item(key = "clear") {
                     val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
                     Setting(m, "clear", stringResource(R.string.clear_history), null, "") { nav.push(Route.Ask(ask, yes) { app.scope.launch { dao.dropProgress(p.id) } }) }
                 }
                 header("h5", R.string.about)
+                item(key = "how") { Setting(m, "how", stringResource(R.string.how), SITE, "", onClick = rememberHow()) }
                 item(key = "about") { Setting(m, "about", stringResource(R.string.about_text, version ?: "") + FILM_CREDIT, null, "") {} }
             }
         }
@@ -126,7 +127,7 @@ private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, 
                 Text(title, style = Type.label)
                 if (note != null) Text(note, style = Type.small, color = Ink.soft)
             }
-            Text(value, Modifier.padding(start = 14.dp), style = Type.label, color = Ink.soft)
+            Text(value, Modifier.padding(start = 14.dp).widthIn(max = if (Hand.phone) 150.dp else 400.dp), style = Type.label, color = Ink.soft)
         }
     }
 

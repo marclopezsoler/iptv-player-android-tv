@@ -67,7 +67,7 @@ fun rememberPreview(item: Item?): Preview {
     val p = LocalProfile.current
     val activity = LocalActivity.current!!
     val preview = remember { Preview().apply { Handover.take(item?.key)?.let { engine = it; key = item?.key } } }
-    if (!app.prefs.livePreview) return preview
+    if (!app.prefs.livePreview || app.resting) return preview
     var awake by remember { mutableStateOf(true) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {

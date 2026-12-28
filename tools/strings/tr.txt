@@ -139,3 +139,26 @@ outside_art|Diğer sitelerden görsel yükle
 outside_art_desc|Afişler ve logolar çoğu zaman başka sitelerden gelir ve bu siteler IP adresinizi görür. Kapalı: yalnızca sağlayıcınızın sunucusundaki görseller.
 close_session|Oturumu kapat
 close_session_desc|Stream bağlantıyı keser. Giriş bilgilerin bu televizyonda kalır.
+now_on_tv|Şimdi TV'de
+multiview|Çoklu görünüm
+last_channel|Önceki kanal
+sleep_timer|Uyku zamanlayıcısı
+sleep_soon|Oynatma bir dakika içinde duracak. İzlemeye devam etmek için bir tuşa basın.
+back_to_live|Canlıya dön
+remind_me|OK hatırlatıcı kurar
+reminder_set|Hatırlatıcı kuruldu. Stream açıksa 5 dakika önce görünür.
+reminder_off|Hatırlatıcı kaldırıldı
+reminder_keys|İzlemek için OK. Kapatmak için Geri.
+add_channel|Kanal ekle
+change_channel|Kanalı değiştir
+remove_channel|Kaldır
+multi_limit|Sağlayıcınızın aynı anda izin verdiği kanal sayısı: %d
+multi_device|Bu TV, bu kanalı diğerleriyle birlikte gösteremiyor.
+multi_hint|Sesi için OK. Tam ekran için tekrar OK. Daha fazlası için OK'i basılı tutun.
+football|Futbol
+sport|Spor
+news|Haberler
+kids|Çocuk
+music|Müzik
+how|Nasıl çalışır
+how_scan|Telefonunuzun kamerasıyla tarayın.

@@ -139,3 +139,26 @@ outside_art|Afbeeldingen van andere sites laden
 outside_art_desc|Posters en logo's komen vaak van andere websites, die dan je IP-adres zien. Uit: alleen afbeeldingen van de server van je aanbieder.
 close_session|Sessie sluiten
 close_session_desc|Stream verbreekt de verbinding. Je inloggegevens blijven op deze tv.
+now_on_tv|Nu op tv
+multiview|Meerdere zenders
+last_channel|Vorige zender
+sleep_timer|Slaaptimer
+sleep_soon|Het afspelen stopt over een minuut. Druk op een knop om verder te kijken.
+back_to_live|Terug naar live
+remind_me|OK zet een herinnering
+reminder_set|Herinnering ingesteld. Die verschijnt 5 minuten van tevoren als Stream open is.
+reminder_off|Herinnering verwijderd
+reminder_keys|OK om te kijken. Terug om te sluiten.
+add_channel|Zender toevoegen
+change_channel|Zender wijzigen
+remove_channel|Verwijderen
+multi_limit|Zenders die je aanbieder tegelijk toestaat: %d
+multi_device|Deze tv kan deze zender niet samen met de andere tonen.
+multi_hint|OK voor het geluid. Nog eens OK voor volledig scherm. Houd OK ingedrukt voor meer.
+football|Voetbal
+sport|Sport
+news|Nieuws
+kids|Kinderen
+music|Muziek
+how|Zo werkt het
+how_scan|Scan de code met de camera van je telefoon.

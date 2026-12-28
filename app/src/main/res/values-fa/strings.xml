@@ -140,4 +140,27 @@
     <string name="outside_art_desc">پوسترها و نشان‌ها اغلب از سایت‌های دیگر می‌آیند و آن سایت‌ها نشانی IP شما را می‌بینند. خاموش: فقط تصاویر سرور ارائه‌دهنده شما.</string>
     <string name="close_session">بستن نشست</string>
     <string name="close_session_desc">Stream قطع می‌شود. اطلاعات ورود شما روی این تلویزیون می‌ماند.</string>
+    <string name="now_on_tv">اکنون در تلویزیون</string>
+    <string name="multiview">چند کانال همزمان</string>
+    <string name="last_channel">کانال قبلی</string>
+    <string name="sleep_timer">زمان‌سنج خواب</string>
+    <string name="sleep_soon">پخش تا یک دقیقه دیگر متوقف می‌شود. برای ادامه، دکمه‌ای را فشار دهید.</string>
+    <string name="back_to_live">بازگشت به پخش زنده</string>
+    <string name="remind_me">OK یادآور تنظیم می‌کند</string>
+    <string name="reminder_set">یادآور تنظیم شد. اگر Stream باز باشد، ۵ دقیقه قبل نمایش داده می‌شود.</string>
+    <string name="reminder_off">یادآور حذف شد</string>
+    <string name="reminder_keys">OK برای تماشا. بازگشت برای بستن.</string>
+    <string name="add_channel">افزودن کانال</string>
+    <string name="change_channel">تغییر کانال</string>
+    <string name="remove_channel">حذف</string>
+    <string name="multi_limit">تعداد کانال‌هایی که ارائه‌دهنده شما همزمان اجازه می‌دهد: %d</string>
+    <string name="multi_device">این تلویزیون نمی‌تواند این کانال را همراه بقیه نشان دهد.</string>
+    <string name="multi_hint">OK برای صدا. دوباره OK برای تمام‌صفحه. برای گزینه‌های بیشتر OK را نگه دارید.</string>
+    <string name="football">فوتبال</string>
+    <string name="sport">ورزش</string>
+    <string name="news">اخبار</string>
+    <string name="kids">کودکان</string>
+    <string name="music">موسیقی</string>
+    <string name="how">چگونه کار می‌کند</string>
+    <string name="how_scan">آن را با دوربین گوشی اسکن کنید.</string>
 </resources>

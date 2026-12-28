@@ -139,3 +139,26 @@ outside_art|다른 사이트의 이미지 불러오기
 outside_art_desc|포스터와 로고는 다른 웹사이트에서 오는 경우가 많으며, 해당 사이트가 IP 주소를 볼 수 있습니다. 끔: 제공업체 서버의 이미지만 표시합니다.
 close_session|세션 닫기
 close_session_desc|Stream의 연결이 끊어집니다. 로그인 정보는 이 TV에 남아 있습니다.
+now_on_tv|지금 방송 중
+multiview|멀티뷰
+last_channel|이전 채널
+sleep_timer|취침 타이머
+sleep_soon|1분 후 재생이 멈춥니다. 계속 보려면 아무 버튼이나 누르세요.
+back_to_live|실시간으로 돌아가기
+remind_me|OK를 누르면 알림 설정
+reminder_set|알림을 설정했습니다. Stream이 열려 있으면 5분 전에 표시됩니다.
+reminder_off|알림을 삭제했습니다
+reminder_keys|OK를 누르면 시청, 뒤로를 누르면 닫기.
+add_channel|채널 추가
+change_channel|채널 변경
+remove_channel|제거
+multi_limit|제공업체가 동시에 허용하는 채널 수: %d
+multi_device|이 TV에서는 이 채널을 다른 채널과 함께 표시할 수 없습니다.
+multi_hint|OK를 누르면 소리, 한 번 더 누르면 전체 화면. 길게 누르면 더 보기.
+football|축구
+sport|스포츠
+news|뉴스
+kids|어린이
+music|음악
+how|이용 방법
+how_scan|휴대전화 카메라로 스캔하세요.

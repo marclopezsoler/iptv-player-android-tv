@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Плакатите и логата често идват от други сайтове, които виждат вашия IP адрес. Изключено: само изображения от сървъра на доставчика ви.</string>
     <string name="close_session">Затваряне на сесията</string>
     <string name="close_session_desc">Stream прекъсва връзката. Данните за вход остават на този телевизор.</string>
+    <string name="now_on_tv">Сега по телевизията</string>
+    <string name="multiview">Няколко канала</string>
+    <string name="last_channel">Предишен канал</string>
+    <string name="sleep_timer">Таймер за заспиване</string>
+    <string name="sleep_soon">Възпроизвеждането спира след една минута. Натиснете бутон, за да продължите.</string>
+    <string name="back_to_live">Обратно на живо</string>
+    <string name="remind_me">OK задава напомняне</string>
+    <string name="reminder_set">Напомнянето е зададено. Показва се 5 минути по-рано, ако Stream е отворен.</string>
+    <string name="reminder_off">Напомнянето е премахнато</string>
+    <string name="reminder_keys">OK за гледане. Назад за затваряне.</string>
+    <string name="add_channel">Добавяне на канал</string>
+    <string name="change_channel">Смяна на канала</string>
+    <string name="remove_channel">Премахване</string>
+    <string name="multi_limit">Канали, които доставчикът ви позволява едновременно: %d</string>
+    <string name="multi_device">Този телевизор не може да покаже този канал заедно с останалите.</string>
+    <string name="multi_hint">OK за звука. Още веднъж OK за цял екран. Задръжте OK за още.</string>
+    <string name="football">Футбол</string>
+    <string name="sport">Спорт</string>
+    <string name="news">Новини</string>
+    <string name="kids">Детски</string>
+    <string name="music">Музика</string>
+    <string name="how">Как работи</string>
+    <string name="how_scan">Сканирайте го с камерата на телефона.</string>
 </resources>

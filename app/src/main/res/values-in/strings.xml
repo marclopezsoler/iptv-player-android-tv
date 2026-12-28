@@ -140,4 +140,27 @@
     <string name="outside_art_desc">Poster dan logo sering berasal dari situs lain, yang dapat melihat alamat IP Anda. Nonaktif: hanya gambar dari server penyedia Anda.</string>
     <string name="close_session">Tutup sesi</string>
     <string name="close_session_desc">Stream memutus koneksi. Data login Anda tetap ada di TV ini.</string>
+    <string name="now_on_tv">Sedang tayang</string>
+    <string name="multiview">Multitampilan</string>
+    <string name="last_channel">Saluran sebelumnya</string>
+    <string name="sleep_timer">Timer tidur</string>
+    <string name="sleep_soon">Pemutaran berhenti dalam satu menit. Tekan tombol apa saja untuk lanjut menonton.</string>
+    <string name="back_to_live">Kembali ke siaran langsung</string>
+    <string name="remind_me">OK memasang pengingat</string>
+    <string name="reminder_set">Pengingat dipasang. Muncul 5 menit sebelumnya jika Stream terbuka.</string>
+    <string name="reminder_off">Pengingat dihapus</string>
+    <string name="reminder_keys">OK untuk menonton. Kembali untuk menutup.</string>
+    <string name="add_channel">Tambah saluran</string>
+    <string name="change_channel">Ganti saluran</string>
+    <string name="remove_channel">Hapus</string>
+    <string name="multi_limit">Saluran yang diizinkan penyedia Anda secara bersamaan: %d</string>
+    <string name="multi_device">TV ini tidak dapat menampilkan saluran ini bersama yang lain.</string>
+    <string name="multi_hint">OK untuk suaranya. OK lagi untuk layar penuh. Tahan OK untuk opsi lain.</string>
+    <string name="football">Sepak bola</string>
+    <string name="sport">Olahraga</string>
+    <string name="news">Berita</string>
+    <string name="kids">Anak</string>
+    <string name="music">Musik</string>
+    <string name="how">Cara kerjanya</string>
+    <string name="how_scan">Pindai dengan kamera ponsel.</string>
 </resources>

@@ -140,4 +140,27 @@
     <string name="outside_art_desc">โปสเตอร์และโลโก้มักมาจากเว็บไซต์อื่น ซึ่งจะเห็นที่อยู่ IP ของคุณ ปิด: เฉพาะรูปภาพจากเซิร์ฟเวอร์ของผู้ให้บริการของคุณ</string>
     <string name="close_session">ปิดเซสชัน</string>
     <string name="close_session_desc">Stream จะตัดการเชื่อมต่อ ข้อมูลเข้าสู่ระบบของคุณยังอยู่ในทีวีเครื่องนี้</string>
+    <string name="now_on_tv">กำลังออกอากาศ</string>
+    <string name="multiview">หลายช่องพร้อมกัน</string>
+    <string name="last_channel">ช่องก่อนหน้า</string>
+    <string name="sleep_timer">ตั้งเวลาปิด</string>
+    <string name="sleep_soon">การเล่นจะหยุดในอีกหนึ่งนาที กดปุ่มใดก็ได้เพื่อดูต่อ</string>
+    <string name="back_to_live">กลับไปที่รายการสด</string>
+    <string name="remind_me">กด OK เพื่อตั้งการเตือน</string>
+    <string name="reminder_set">ตั้งการเตือนแล้ว จะแสดงล่วงหน้า 5 นาทีหากเปิด Stream อยู่</string>
+    <string name="reminder_off">ลบการเตือนแล้ว</string>
+    <string name="reminder_keys">OK เพื่อดู ย้อนกลับเพื่อปิด</string>
+    <string name="add_channel">เพิ่มช่อง</string>
+    <string name="change_channel">เปลี่ยนช่อง</string>
+    <string name="remove_channel">นำออก</string>
+    <string name="multi_limit">จำนวนช่องที่ผู้ให้บริการของคุณอนุญาตพร้อมกัน: %d</string>
+    <string name="multi_device">ทีวีเครื่องนี้แสดงช่องนี้พร้อมกับช่องอื่นไม่ได้</string>
+    <string name="multi_hint">OK เพื่อฟังเสียง กด OK อีกครั้งเพื่อเต็มจอ กด OK ค้างไว้เพื่อดูตัวเลือกเพิ่มเติม</string>
+    <string name="football">ฟุตบอล</string>
+    <string name="sport">กีฬา</string>
+    <string name="news">ข่าว</string>
+    <string name="kids">เด็ก</string>
+    <string name="music">เพลง</string>
+    <string name="how">วิธีการทำงาน</string>
+    <string name="how_scan">สแกนด้วยกล้องโทรศัพท์</string>
 </resources>

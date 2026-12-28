@@ -1,5 +1,7 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.background
@@ -85,7 +87,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     var focusedKey by remember { mutableStateOf(m.values["channel"] as String?) }
     val now = channels.find { it.key == focusedKey } ?: channels.find { it.key == m.values["at/$chosen"] } ?: channels.firstOrNull()
     val categories = remember(list) { list.associateBy { it.remoteId } }
-    val ids = remember(list, fav.isEmpty()) { listOfNotNull(GUIDE, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + EDIT }
+    val ids = remember(list, fav.isEmpty()) { listOfNotNull(NOW, GUIDE, MULTI, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + EDIT }
 
     val names = remember { HashMap<String, FocusRequester>() }
     val enter = remember { FocusRequester() }
@@ -101,26 +103,34 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     Box(Modifier.fillMaxSize()) {
         val calm = settled(now)
         val frame = remember(calm) { calm?.let { app.homeArt.frameOf(shelfId(p.id, Kind.LIVE, it.key)) } }
-        val preview = rememberPreview(calm)
-        Stage(frame, calm?.poster, left = true, preview = preview)
-        Row(Modifier.fillMaxSize().focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
-            SideMenu(
-                m, ids, here, names, { when (it) { GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } },
-                Modifier.focusProperties { onExit = away },
-                onLook = { spot = it; m.values["spot"] = it; if (it != GUIDE && it != EDIT) { chosen = it; m.values["chosen"] = it } },
-                onEnter = {
-                    when (it) {
-                        GUIDE -> nav.push(Route.Guide(chosen.takeIf { c -> c != FAVOURITES }))
-                        EDIT -> nav.push(Route.Categories(Kind.LIVE))
-                        else -> scope.launch { enter.eventually { spot == it } }
-                    }
-                },
-            )
+        val preview = rememberPreview(calm.takeIf { !Hand.phone })
+        if (!Hand.phone) Stage(frame, calm?.poster, left = true, preview = preview)
+        val name: @Composable (String) -> String = { when (it) { NOW -> stringResource(R.string.now_on_tv); MULTI -> stringResource(R.string.multiview); GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } }
+        fun look(it: String) { spot = it; m.values["spot"] = it; if (it !in ELSEWHERE) { chosen = it; m.values["chosen"] = it } }
+        fun into(it: String) {
+            when (it) {
+                NOW -> nav.push(Route.Now)
+                MULTI -> nav.push(Route.Multi(emptyList()))
+                GUIDE -> nav.push(Route.Guide(chosen.takeIf { c -> c != FAVOURITES }))
+                EDIT -> nav.push(Route.Categories(Kind.LIVE))
+                else -> scope.launch { enter.eventually { spot == it } }
+            }
+        }
+        val chip = remember { FocusRequester() }
+        Column(Modifier.fillMaxSize()) {
+        if (Hand.phone) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = Side, end = Side, top = 8.dp), Arrangement.spacedBy(8.dp)) {
+                for ((id, icon) in listOf(GUIDE to Icons.Rounded.CalendarViewDay, NOW to Icons.Rounded.LiveTv, MULTI to Icons.Rounded.GridView)) Pill(m, id, name(id), { into(id) }, icon = icon)
+            }
+            Chips(m, ids.filter { it == EDIT || it !in ELSEWHERE }, chosen, chip, name, { if (it == EDIT) into(it) else look(it) })
+        }
+        Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
+            if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, onLook = ::look, onEnter = ::into)
             Pivoted(.35f) {
                 LazyColumn(
-                    Modifier.width(330.dp).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
+                    (if (Hand.phone) Modifier.weight(1f) else Modifier.width(330.dp)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
                         .focusProperties { onExit = away; onEnter = { if (m.pending == null) runCatching { enter.requestFocus() } } }.focusGroup(),
-                    m.list("live/$chosen"), contentPadding = PaddingValues(start = 14.dp, end = 10.dp, top = 40.dp + TopSpace, bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+                    m.list("live/$chosen"), contentPadding = if (Hand.phone) PaddingValues(horizontal = Side, vertical = 4.dp) else PaddingValues(start = 14.dp, end = 10.dp, top = 40.dp + TopSpace, bottom = 90.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     itemsIndexed(channels, key = { _, c -> c.key }) { n, c ->
                         ChannelRow(
@@ -130,9 +140,10 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
                     }
                 }
             }
-            Box(Modifier.weight(1f).fillMaxHeight()) { if (settled(now, 180) != null) About(m, settled(now, 180)!!) }
+            if (!Hand.phone) Box(Modifier.weight(1f).fillMaxHeight()) { if (settled(now, 180) != null) About(m, settled(now, 180)!!) }
         }
-        Clock(Modifier.align(Alignment.TopEnd))
+        }
+        if (!Hand.phone) Clock(Modifier.align(Alignment.TopEnd))
     }
 }
 
@@ -157,12 +168,15 @@ private fun BoxScope.About(m: ScreenMemory, c: Item) {
         Swap(next) { if (it != null) Text(clock(it.start) + "  " + it.title, Modifier.padding(top = 6.dp), style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         Spacer(Modifier.height(12.dp))
         if (c.archiveDays > 0 && LocalProfile.current.login == Login.XTREAM) Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(c)) }, icon = Icons.Rounded.History)
-        else Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
+        else if (!Hand.touch) Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
     }
 }
 
 private const val GUIDE = "\u0000guide"
 private const val EDIT = "\u0000edit"
+private const val NOW = "\u0000now"
+private const val MULTI = "\u0000multi"
+private val ELSEWHERE = setOf(NOW, GUIDE, MULTI, EDIT)
 
 @Composable
 fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, modifier: Modifier = Modifier, onFocus: () -> Unit = {}) =
@@ -192,7 +206,7 @@ fun CatchUpScreen(m: ScreenMemory, channel: Item) {
     val now = remember { System.currentTimeMillis() }
     val list by loaded(m, "past") { repo.guide(p, channel, now - channel.archiveDays * 24 * HOUR, now + 4 * HOUR, whole = true).filter { it.stop < now }.reversed() }
     val days = remember { DateFormat.getDateInstance(DateFormat.FULL) }
-    Column(Modifier.fillMaxSize().padding(start = Side, end = Side, top = 40.dp)) {
+    Column(Modifier.fillMaxSize().padding(start = Side, end = Side, top = if (Hand.phone) 14.dp else 40.dp)) {
         Text(channel.title, style = Type.title)
         Spacer(Modifier.height(14.dp))
         val shown = list ?: return@Column Loader()
