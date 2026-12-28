@@ -12,6 +12,9 @@
 // The page follows the device. A choice made in the footer is kept in this browser and sent nowhere.
 try{
   const s=localStorage,l=s.lang,all={{langs}},here="{{code_}}";
+  // The button is for the device in hand. A computer cannot run the app, so there it is for the TV.
+  const n=navigator,a=n.userAgent,tv=/\bTV\b|BRAVIA|AFT[A-Z]|CrKey|SmartTV|GoogleTV|Android TV/i.test(a),ios=/iPhone|iPad|iPod/.test(a)||n.platform==="MacIntel"&&n.maxTouchPoints>1;
+  document.documentElement.dataset.on=/Android/.test(a)&&!tv&&n.maxTouchPoints>0?"phone":ios?"ios":"tv";
   if(s.theme)document.documentElement.dataset.theme=s.theme;
   if(here==="en"){const w=l||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>all.includes(x));if(w&&w!=="en")location.replace("/"+w+"/"+location.hash)}
 }catch{}
@@ -63,11 +66,19 @@ h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;lette
 .btn{display:inline-block;background:var(--fg);color:var(--on);font:650 clamp(1.25rem,1.9vw,1.8rem)/1 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:.8em 1.1em;border-radius:.5em}
 .btn:hover{background:var(--mute);color:var(--on)}
 /* As tall as the three lines on the left: the button starts at their capitals, the links share their last baseline. */
-.get{justify-self:end;box-sizing:content-box;width:min(24rem,26vw);height:3.9em;font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;display:flex;flex-direction:column}
+.get{justify-self:end;box-sizing:content-box;width:min(24rem,26vw);height:6em;font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;display:flex;flex-direction:column}
 .down{flex:1;display:flex;align-items:center;gap:.55em;margin:.29em 0 .3em;padding:0 .7em;border-radius:.5em;font-size:1em}
 .down span{font-size:.8em;line-height:1.1}
 .down svg{flex:none;width:1.15em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .down small{display:block;font-size:max(.68em,.72rem);line-height:1.2;font-weight:500;letter-spacing:0;opacity:.72}
+/* One of each pair shows, by device. Without scripts it is the TV's. */
+:root[data-on=phone] .for-tv,:root:not([data-on=phone]) .for-phone,:root:not([data-on=ios]) .for-ios{display:none}
+.also{white-space:nowrap;margin-bottom:.15em}.also a{font-size:clamp(.82rem,.68em,1.05rem);font-weight:600;display:inline-block;padding:.35em 0}
+.kind{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:clamp(1rem,2.5vh,2rem)}
+.kind button{font:650 1.15rem/1 Inter,sans-serif;letter-spacing:-.02em;color:var(--fg);background:var(--box);border:0;border-radius:.5em;padding:.8em 1.1em;min-height:44px;cursor:pointer}
+.kind [aria-selected=true]{background:var(--fg);color:var(--on)}
+.put .btn{margin-top:.6rem;font-size:1.25rem}
+.ways[hidden]{display:none}
 .links{text-align:justify;text-align-last:justify;white-space:nowrap}
 .links a{font-size:clamp(.82rem,.68em,1.05rem);font-weight:600;text-decoration:none;display:inline-block;padding:.6em 0;margin:-.6em 0;color:var(--mute)}
 .links a:hover{color:var(--fg)}
@@ -113,11 +124,8 @@ h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
 
-/* What it does, in short: two rows of four on a wide screen. */
-.feats{display:grid;gap:clamp(1.2rem,4vh,3rem) clamp(1.5rem,3vw,3rem);margin-top:clamp(1.5rem,5vh,3.5rem);padding:0;list-style:none}
-.feats p{margin-top:.5rem;max-width:26em}
-@media(min-width:600px){.feats{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px){.feats{grid-template-columns:repeat(4,1fr)}}
+/* Ten names beside one picture, so they are smaller. */
+.many .names button{font-size:clamp(1.15rem,min(2vw,3.4vh),1.9rem);min-height:min(44px,5.4vh)}
 
 /* The easiest way takes half the width, the others share the rest. */
 @media(min-width:900px){.ways.put{grid-template-columns:1.15fr 1fr;column-gap:clamp(2.5rem,7vw,7rem)}}
@@ -160,7 +168,8 @@ footer p{max-width:62em}
   section{padding-block:1.25rem}h2{font-size:2rem}h3{font-size:1.2rem}
   th{font-size:1.1rem}td{line-height:1.4;padding-bottom:.4rem}.us th,.us td{font-size:1.6rem}
   .top p,.who>p,.gh p.say{font-size:1rem;line-height:1.45}.who .more{font-size:1rem;line-height:1.45}
-  .ways{gap:1rem;margin:1rem 0}.ways p,.feats p{font-size:1rem;line-height:1.45;margin-top:.4rem}.ways .type,.put ol .type{font-size:1rem;padding:.6em .8em}.put ol{font-size:1.05rem}.in .note{font-size:1rem;line-height:1.45}
+  .ways{gap:1rem;margin:1rem 0}.ways p{font-size:1rem;line-height:1.45;margin-top:.4rem}.ways .type,.put ol .type{font-size:1rem;padding:.6em .8em}.put ol{font-size:1.05rem}.in .note{font-size:1rem;line-height:1.45}
+  .many .names{gap:0 1rem}.many .names button{font-size:1.05rem;min-height:40px}
   .gh{gap:1.2rem}.gh p.say{margin:1rem 0 1.2rem}.acts .btn{font-size:1.05rem}footer{font-size:1rem;line-height:1.45;gap:.5rem}
 }
 /* A low window, or a page zoomed in: the button comes before the picture. */
@@ -177,7 +186,8 @@ footer p{max-width:62em}
       <video muted loop playsinline autoplay disablepictureinpicture aria-hidden="true" tabindex="-1" width="960" height="282"><source src="/site/lens.mp4" type="video/mp4" media="(prefers-reduced-motion:no-preference)"></video></div>
     <p>{{tag}}</p>
     <nav class="get" aria-label="Stream">
-      <a class="btn down" href="{{apk}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>{{dl}}<small>{{sub}}</small></span></a>
+      <a class="btn down" href="{{apk}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>{{dl}}<small class="for-tv">{{sub}}</small><small class="for-phone">{{subp}}</small></span></a>
+      <span class="also"><a class="for-tv" href="#install" data-pick="phone">{{alsop}}</a><a class="for-phone" href="#install" data-pick="tv">{{alsot}}</a></span>
       <span class="links"><a href="#install">{{q1}}</a> <a href="#connect">{{q2}}</a> <a href="#privacy">{{q3}}</a> <a href="{{repo}}">GitHub</a></span>
     </nav>
   </div>
@@ -204,11 +214,26 @@ footer p{max-width:62em}
     </div>
   </section>
 
-  <section class="in">
+  <section class="looks">
+    <h2>{{power}}</h2>
+    <div class="names" role="tablist" aria-label="{{power}}">
+{{powers}}
+    </div>
+    <div>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/multi.webp" width="1920" height="1080" loading="lazy" alt="{{multi}}"></div>
+      <p class="cap" aria-live="polite">{{multi}}</p>
+    </div>
+  </section>
+
+  <section class="looks many">
     <h2>{{feat}}</h2>
-    <ul class="feats">
+    <div class="names" role="tablist" aria-label="{{feat}}">
 {{features}}
-    </ul>
+    </div>
+    <div>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/last.webp" width="1920" height="1080" loading="lazy" alt="{{feat0}}"></div>
+      <p class="cap" aria-live="polite">{{feat0}}</p>
+    </div>
   </section>
 
   <section class="who" id="privacy">
@@ -224,7 +249,26 @@ footer p{max-width:62em}
 
   <section class="in" id="install">
     <h2>{{inst}}</h2>
-    <div class="ways put">
+    <div class="kind" role="tablist" aria-label="{{inst}}">
+      <button role="tab" id="kind-tv" aria-controls="way-tv" aria-selected="true">Android&nbsp;TV</button>
+      <button role="tab" id="kind-phone" aria-controls="way-phone" aria-selected="false" tabindex="-1">{{phone}}</button>
+    </div>
+    <div class="ways put" id="way-phone" role="tabpanel" aria-labelledby="kind-phone" hidden>
+      <div>
+        <h3>{{p0}}</h3>
+        <ol>
+          <li>{{p1}}<br><a class="btn" href="{{apk}}">{{dl}}</a></li>
+          <li>{{p2}}</li>
+          <li>{{p3}}</li>
+        </ol>
+      </div>
+      <div class="other">
+        <div class="for-tv"><h4>{{p4}}</h4><p class="type">stream.marclopez.xyz</p></div>
+        <div><h4>{{w2}}</h4><p>{{w2a}}</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
+        <div class="for-ios"><h4>iPhone, iPad</h4><p>{{noios}}</p></div>
+      </div>
+    </div>
+    <div class="ways put" id="way-tv" role="tabpanel" aria-labelledby="kind-tv">
       <div>
         <h3>{{w1}} <small>{{rec}}</small></h3>
         <ol>
@@ -293,6 +337,11 @@ document.querySelectorAll('.looks').forEach(part=>{
   }
   tabs.forEach((t,k)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d=step[e.key];if(d){e.preventDefault();pick(tabs[(k+d+tabs.length)%tabs.length],true)}}});
 });
+const kinds=[...document.querySelectorAll('.kind button')];
+function kind(k,focus){kinds.forEach(b=>{const on=b.id==='kind-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()})}
+kinds.forEach((b,i)=>{b.onclick=()=>kind(b.id.slice(5));b.onkeydown=e=>{const d=step[e.key];if(d){e.preventDefault();kind(kinds[(i+d+kinds.length)%kinds.length].id.slice(5),true)}}});
+document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>kind(a.dataset.pick));
+kind(document.documentElement.dataset.on==='tv'?'tv':'phone');
 const root=document.documentElement,themes=document.querySelectorAll('button[data-theme]');
 const mark=()=>themes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===(root.dataset.theme||'')));
 themes.forEach(b=>b.onclick=()=>{const v=b.dataset.theme;if(v)root.dataset.theme=v;else delete root.dataset.theme;try{v?localStorage.theme=v:localStorage.removeItem('theme')}catch{}mark()});mark();
