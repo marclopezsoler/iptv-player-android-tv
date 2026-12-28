@@ -47,7 +47,7 @@ m3u_file|M3U file
 m3u_file_desc|Playlist na naka-save sa TV na ito
 m3u_file_help|Buksan ang .m3u file mula sa isang file manager, gaya ng X-plore, at piliin ang Stream. Makokopya ang listahan sa app na ito.
 free|Mga libreng channel
-free_desc|Pampublikong TV at radyo, walang account
+free_desc|Libreng TV at radyo, walang account
 free_pick|Pumili ng bansa
 free_note|Galing sa %s ang mga link at papunta ang mga ito sa sariling stream ng mga broadcaster. Posibleng hindi gumana ang ilan, o gumana lang sa kanilang bansa.
 profile_name|Pangalan ng profile
@@ -131,11 +131,9 @@ style_title|Istilo
 view_dock|Dock
 view_rows|Mga hanay
 view_tiles|Mga tile
+style_stream|Stream
 style_glass|Likidong salamin
 style_minimal|Minimal
-style_pixel|Pixel
-style_retro|Retro
-style_neon|Neon
 privacy|Privacy
 outside_art|Mag-load ng mga larawan mula sa ibang site
 outside_art_desc|Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.

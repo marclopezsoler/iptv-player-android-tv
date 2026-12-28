@@ -47,7 +47,7 @@ m3u_file|M3U 파일
 m3u_file_desc|이 TV에 저장된 재생목록
 m3u_file_help|X-plore 같은 파일 관리자에서 .m3u 파일을 열고 Stream을 선택하세요. 목록이 이 앱으로 복사됩니다.
 free|무료 채널
-free_desc|공영 TV와 라디오, 계정 불필요
+free_desc|무료 TV와 라디오, 계정 불필요
 free_pick|국가 선택
 free_note|링크의 출처는 %s이며 방송사의 자체 스트림으로 연결됩니다. 일부는 작동하지 않거나 해당 국가에서만 재생될 수 있습니다.
 profile_name|프로필 이름
@@ -131,11 +131,9 @@ style_title|스타일
 view_dock|독
 view_rows|행
 view_tiles|타일
+style_stream|Stream
 style_glass|리퀴드 글래스
 style_minimal|미니멀
-style_pixel|픽셀
-style_retro|레트로
-style_neon|네온
 privacy|개인정보 보호
 outside_art|다른 사이트의 이미지 불러오기
 outside_art_desc|포스터와 로고는 다른 웹사이트에서 오는 경우가 많으며, 해당 사이트가 IP 주소를 볼 수 있습니다. 끔: 제공업체 서버의 이미지만 표시합니다.

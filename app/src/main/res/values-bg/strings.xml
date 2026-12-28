@@ -132,11 +132,9 @@
     <string name="view_dock">Лента</string>
     <string name="view_rows">Редове</string>
     <string name="view_tiles">Плочки</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Течно стъкло</string>
     <string name="style_minimal">Минимален</string>
-    <string name="style_pixel">Пиксел</string>
-    <string name="style_retro">Ретро</string>
-    <string name="style_neon">Неон</string>
     <string name="privacy">Поверителност</string>
     <string name="outside_art">Зареждане на изображения от други сайтове</string>
     <string name="outside_art_desc">Плакатите и логата често идват от други сайтове, които виждат вашия IP адрес. Изключено: само изображения от сървъра на доставчика ви.</string>

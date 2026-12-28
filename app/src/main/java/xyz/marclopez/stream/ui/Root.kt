@@ -129,7 +129,7 @@ private fun fileName(app: StreamApp, uri: Uri): String? {
 
 @Composable
 fun Toast(text: String, modifier: Modifier) = Text(
-    text, modifier.padding(bottom = 40.dp).clip(round()).background(Ink.glass).border(1.dp, Ink.edge, round()).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
+    text, modifier.padding(bottom = 40.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
 )
 
 @Composable
@@ -240,7 +240,7 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
         val mark = glideState(if (inTabs) Ink.hi else Color(0x33FFFFFF))
         if (bar) Row(
             Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).padding(top = 15.dp, bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
-                .drawBehind { capsule(mark.value, Rect(Offset(x.value, 0f), Size(w.value, size.height))) }
+                .drawBehind { drawRoundRect(mark.value, Offset(x.value, 0f), Size(w.value, size.height), CornerRadius(size.height / 2)) }
                 .onPreviewKeyEvent {
                     val away = it.key == Key.DirectionUp || it.key == Key.DirectionDown
                     if (away && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }

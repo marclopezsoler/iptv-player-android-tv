@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">इस टीवी पर सेव की गई प्लेलिस्ट</string>
     <string name="m3u_file_help">X-plore जैसे किसी फ़ाइल मैनेजर से .m3u फ़ाइल खोलें और Stream चुनें। सूची इस ऐप्लिकेशन में कॉपी हो जाती है।</string>
     <string name="free">मुफ़्त चैनल</string>
-    <string name="free_desc">सार्वजनिक टीवी और रेडियो, बिना खाते के</string>
+    <string name="free_desc">मुफ़्त टीवी और रेडियो, बिना खाते के</string>
     <string name="free_pick">देश चुनें</string>
     <string name="free_note">ये लिंक %s से लिए गए हैं और सीधे चैनलों की अपनी स्ट्रीम पर ले जाते हैं। हो सकता है कि कुछ न चलें या सिर्फ़ अपने देश में चलें।</string>
     <string name="profile_name">प्रोफ़ाइल का नाम</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">डॉक</string>
     <string name="view_rows">पंक्तियाँ</string>
     <string name="view_tiles">टाइल</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">लिक्विड ग्लास</string>
     <string name="style_minimal">मिनिमल</string>
-    <string name="style_pixel">पिक्सेल</string>
-    <string name="style_retro">रेट्रो</string>
-    <string name="style_neon">नियॉन</string>
     <string name="privacy">गोपनीयता</string>
     <string name="outside_art">दूसरी साइटों से तस्वीरें लोड करें</string>
     <string name="outside_art_desc">पोस्टर और लोगो अक्सर दूसरी वेबसाइटों से आते हैं, जिन्हें आपका IP पता दिखता है। बंद: सिर्फ़ आपके प्रदाता के सर्वर की तस्वीरें।</string>

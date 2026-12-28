@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">פלייליסט ששמור בטלוויזיה הזו</string>
     <string name="m3u_file_help">יש לפתוח את קובץ ה-.m3u ממנהל קבצים, כמו X-plore, ולבחור ב-Stream. הרשימה תועתק לאפליקציה.</string>
     <string name="free">ערוצים בחינם</string>
-    <string name="free_desc">טלוויזיה ורדיו ציבוריים, בלי חשבון</string>
+    <string name="free_desc">טלוויזיה ורדיו בחינם, בלי חשבון</string>
     <string name="free_pick">בחירת מדינה</string>
     <string name="free_note">הקישורים מגיעים מ-%s ומובילים לשידורים של הערוצים עצמם. ייתכן שחלקם לא יפעלו, או יפעלו רק במדינה שלהם.</string>
     <string name="profile_name">שם הפרופיל</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">סרגל</string>
     <string name="view_rows">שורות</string>
     <string name="view_tiles">אריחים</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">זכוכית נוזלית</string>
     <string name="style_minimal">מינימלי</string>
-    <string name="style_pixel">פיקסל</string>
-    <string name="style_retro">רטרו</string>
-    <string name="style_neon">ניאון</string>
     <string name="privacy">פרטיות</string>
     <string name="outside_art">טעינת תמונות מאתרים אחרים</string>
     <string name="outside_art_desc">כרזות וסמלילים מגיעים לעיתים קרובות מאתרים אחרים, שרואים את כתובת ה-IP שלך. כבוי: רק תמונות מהשרת של הספק שלך.</string>

@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">فهرست پخش ذخیره‌شده در این تلویزیون</string>
     <string name="m3u_file_help">فایل .m3u را از یک برنامهٔ مدیریت فایل مثل X-plore باز کنید و Stream را انتخاب کنید. فهرست در این برنامه کپی می‌شود.</string>
     <string name="free">کانال‌های رایگان</string>
-    <string name="free_desc">تلویزیون و رادیوی همگانی، بدون حساب</string>
+    <string name="free_desc">تلویزیون و رادیوی رایگان، بدون حساب</string>
     <string name="free_pick">انتخاب کشور</string>
     <string name="free_note">لینک‌ها از %s می‌آیند و به پخش خود شبکه‌ها می‌رسند. ممکن است بعضی کار نکنند یا فقط در کشور خودشان کار کنند.</string>
     <string name="profile_name">نام نمایه</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">نوار</string>
     <string name="view_rows">ردیف‌ها</string>
     <string name="view_tiles">کاشی‌ها</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">شیشهٔ مایع</string>
     <string name="style_minimal">مینیمال</string>
-    <string name="style_pixel">پیکسلی</string>
-    <string name="style_retro">رترو</string>
-    <string name="style_neon">نئون</string>
     <string name="privacy">حریم خصوصی</string>
     <string name="outside_art">بارگیری تصاویر از سایت‌های دیگر</string>
     <string name="outside_art_desc">پوسترها و نشان‌ها اغلب از سایت‌های دیگر می‌آیند و آن سایت‌ها نشانی IP شما را می‌بینند. خاموش: فقط تصاویر سرور ارائه‌دهنده شما.</string>

@@ -1,0 +1,152 @@
+[
+ {
+  "title": "Sprite Fright",
+  "year": 2021,
+  "genre": "Horror comedy",
+  "minutes": 10,
+  "focus": 0.5,
+  "plot": "Rowdy teenagers on a trip into the woods meet peaceful mushroom creatures, who turn out to be an unexpected force of nature.",
+  "page": "https://studio.blender.org/projects/sprite-fright/",
+  "image": "https://studio.blender.org/files/public/thumbnail/ce/83/ce833b1d7d5862f1c6e64f7d5b8b0fc9_m.webp"
+ },
+ {
+  "title": "Charge",
+  "year": 2022,
+  "genre": "Science fiction",
+  "minutes": 4,
+  "focus": 0.22,
+  "plot": "Energy is scarce. An old man breaks into a battery factory and comes face to face with a deadly security droid.",
+  "page": "https://studio.blender.org/projects/charge/",
+  "image": "https://studio.blender.org/files/public/thumbnail/ae/13/ae134adfbfa91160947451873ab09c6d_m.webp"
+ },
+ {
+  "title": "Spring",
+  "year": 2019,
+  "genre": "Fantasy",
+  "minutes": 8,
+  "focus": 0.5,
+  "plot": "A shepherd girl and her dog face ancient spirits to keep the cycle of life going.",
+  "page": "https://studio.blender.org/projects/spring/",
+  "image": "https://studio.blender.org/files/public/thumbnail/ea/65/ea65feaacf95911f39844e2ea97e68b5_m.webp"
+ },
+ {
+  "title": "Sintel",
+  "year": 2010,
+  "genre": "Fantasy",
+  "minutes": 15,
+  "focus": 0.62,
+  "plot": "A lonely young woman searches the world for the baby dragon she once saved.",
+  "page": "https://studio.blender.org/projects/sintel/",
+  "image": "https://studio.blender.org/files/public/thumbnail/03/f7/03f7b0d15c55b428680d4c6bb313f742_m.webp"
+ },
+ {
+  "title": "Cosmos Laundromat",
+  "year": 2015,
+  "genre": "Adventure",
+  "minutes": 12,
+  "focus": 0.72,
+  "plot": "On a desolate island, a sheep named Franck meets a quirky salesman who offers him the gift of a lifetime.",
+  "page": "https://studio.blender.org/projects/cosmos-laundromat/",
+  "image": "https://studio.blender.org/files/public/thumbnail/75/54/7554352c0ec78a8540a8e5f3b3671927_m.webp"
+ },
+ {
+  "title": "Agent 327",
+  "year": 2017,
+  "genre": "Action",
+  "minutes": 4,
+  "focus": 0.75,
+  "plot": "A clue leads Agent 327 to a shady barbershop in Amsterdam.",
+  "page": "https://studio.blender.org/projects/agent-327/",
+  "image": "https://studio.blender.org/files/public/thumbnail/37/cd/37cdbd9f849e917fcb4c7269cba43343_m.webp"
+ },
+ {
+  "title": "Wing It!",
+  "year": 2023,
+  "genre": "Comedy",
+  "minutes": 4,
+  "focus": 0.55,
+  "plot": "A cat, a dog and a spaceship that was never meant to fly.",
+  "page": "https://studio.blender.org/projects/wing-it/",
+  "image": "https://studio.blender.org/files/public/thumbnail/c2/6d/c26d3b56aeb6bc9bf1ba6ee8e27b7ccd_m.webp"
+ },
+ {
+  "title": "Tears of Steel",
+  "year": 2012,
+  "genre": "Science fiction",
+  "minutes": 12,
+  "focus": 0.45,
+  "plot": "Warriors and scientists gather in Amsterdam to restage a moment from the past and save the world from robots.",
+  "page": "https://studio.blender.org/projects/tears-of-steel/",
+  "image": "https://studio.blender.org/files/public/thumbnail/3c/83/3c833d978e7de4b58eaa1a12be541664_m.webp"
+ },
+ {
+  "title": "Big Buck Bunny",
+  "year": 2008,
+  "genre": "Comedy",
+  "minutes": 10,
+  "focus": 0.75,
+  "plot": "A giant rabbit with a heart bigger than himself takes on three bullying rodents.",
+  "page": "https://studio.blender.org/projects/big-buck-bunny/",
+  "image": "https://studio.blender.org/files/public/thumbnail/92/96/9296b1255fff3ef0e25da43f70616349_m.webp"
+ },
+ {
+  "title": "Hero",
+  "year": 2018,
+  "genre": "Animation",
+  "minutes": 4,
+  "focus": 0.8,
+  "plot": "A drawn short film made entirely in Blender.",
+  "page": "https://studio.blender.org/projects/hero/",
+  "image": "https://studio.blender.org/files/public/thumbnail/d7/ee/d7ee634f13f6adacfaaf8e1017148bdc_m.webp"
+ },
+ {
+  "title": "Coffee Run",
+  "year": 2020,
+  "genre": "Animation",
+  "minutes": 3,
+  "focus": 0.75,
+  "plot": "Fuelled by caffeine, a young woman runs through the bittersweet memories of a past relationship.",
+  "page": "https://studio.blender.org/projects/coffee-run/",
+  "image": "https://studio.blender.org/files/public/thumbnail/7a/43/7a43fa6b0bc44e62f1cbb21473800e07_m.webp"
+ },
+ {
+  "title": "Elephants Dream",
+  "year": 2006,
+  "genre": "Animation",
+  "minutes": 11,
+  "focus": 0.75,
+  "plot": "Two men explore an endless machine that only one of them seems to understand.",
+  "page": "https://studio.blender.org/projects/elephants-dream/",
+  "image": "https://studio.blender.org/files/public/thumbnail/04/77/0477dfea1d88a94ba1a75f99f433b8f6_m.webp"
+ },
+ {
+  "title": "Caminandes: Llamigos",
+  "year": 2016,
+  "genre": "Family",
+  "minutes": 3,
+  "focus": 0.85,
+  "plot": "Koro the llama meets Oti, a pesky penguin, in a fight over tasty red berries.",
+  "page": "https://studio.blender.org/projects/caminandes-3/",
+  "image": "https://studio.blender.org/files/public/thumbnail/6e/84/6e84fd08dda59d66aeb2152cb879f160_m.webp"
+ },
+ {
+  "title": "Glass Half",
+  "year": 2015,
+  "genre": "Comedy",
+  "minutes": 3,
+  "focus": 0.6,
+  "plot": "Two amateur critics meet in a gallery and argue about everything they see.",
+  "page": "https://studio.blender.org/projects/glass-half/",
+  "image": "https://studio.blender.org/files/public/thumbnail/ca/e4/cae4b30a27c3a0fe21d494d20b4fce83_m.webp"
+ },
+ {
+  "title": "The Daily Dweebs",
+  "year": 2017,
+  "genre": "Family",
+  "minutes": 1,
+  "focus": 0.75,
+  "plot": "A day in the life of a very curious pet.",
+  "page": "https://studio.blender.org/projects/dailydweebs/",
+  "image": "https://studio.blender.org/files/public/thumbnail/61/64/6164ee908b8421a93f2914e04d9705ff_m.webp"
+ }
+]

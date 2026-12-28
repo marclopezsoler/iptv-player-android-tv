@@ -47,7 +47,7 @@ m3u_file|Faili ya M3U
 m3u_file_desc|Orodha iliyohifadhiwa kwenye TV hii
 m3u_file_help|Fungua faili ya .m3u kwenye kidhibiti cha faili, kama vile X-plore, kisha uchague Stream. Orodha itanakiliwa kwenye programu hii.
 free|Chaneli zisizolipishwa
-free_desc|TV na redio za umma, bila akaunti
+free_desc|TV na redio za bure, bila akaunti
 free_pick|Chagua nchi
 free_note|Viungo vinatoka %s na vinaelekeza kwenye mitiririko ya watangazaji wenyewe. Huenda baadhi visifanye kazi, au vifanye kazi ndani ya nchi yao pekee.
 profile_name|Jina la wasifu
@@ -131,11 +131,9 @@ style_title|Mtindo
 view_dock|Upau
 view_rows|Safu
 view_tiles|Vigae
+style_stream|Stream
 style_glass|Kioo kimiminika
 style_minimal|Rahisi
-style_pixel|Pikseli
-style_retro|Retro
-style_neon|Neoni
 privacy|Faragha
 outside_art|Pakia picha kutoka tovuti nyingine
 outside_art_desc|Mabango na nembo mara nyingi hutoka tovuti nyingine, ambazo huona anwani yako ya IP. Imezimwa: picha za seva ya mtoa huduma wako pekee.

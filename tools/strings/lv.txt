@@ -131,11 +131,9 @@ style_title|Stils
 view_dock|Josla
 view_rows|Rindas
 view_tiles|Flīzes
+style_stream|Stream
 style_glass|Šķidrais stikls
 style_minimal|Minimāls
-style_pixel|Pikseļi
-style_retro|Retro
-style_neon|Neons
 privacy|Privātums
 outside_art|Ielādēt attēlus no citām vietnēm
 outside_art_desc|Plakāti un logotipi bieži nāk no citām vietnēm, kuras redz jūsu IP adresi. Izslēgts: tikai attēli no jūsu pakalpojuma sniedzēja servera.

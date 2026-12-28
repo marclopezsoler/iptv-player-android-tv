@@ -132,11 +132,9 @@
     <string name="view_dock">Barra</string>
     <string name="view_rows">Errenkadak</string>
     <string name="view_tiles">Mosaikoa</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Beira likidoa</string>
     <string name="style_minimal">Minimalista</string>
-    <string name="style_pixel">Pixela</string>
-    <string name="style_retro">Retroa</string>
-    <string name="style_neon">Neoia</string>
     <string name="privacy">Pribatutasuna</string>
     <string name="outside_art">Kargatu irudiak beste webgune batzuetatik</string>
     <string name="outside_art_desc">Kartelak eta logotipoak beste webgune batzuetatik etorri ohi dira, eta haiek zure IP helbidea ikusten dute. Desaktibatuta: zure hornitzailearen zerbitzariko irudiak soilik.</string>

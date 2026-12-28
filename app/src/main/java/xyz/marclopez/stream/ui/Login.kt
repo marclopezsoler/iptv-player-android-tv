@@ -1,5 +1,7 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import xyz.marclopez.stream.ownName
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.activity.compose.LocalActivity
@@ -55,31 +57,37 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
     }
 }
 
+/** The first screen. */
 @Composable
 private fun Choose(onPick: (Login) -> Unit) {
     val m = remember { ScreenMemory() }
-    Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.welcome), style = Type.display(46))
-        Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.choose_login), style = Type.row, color = Ink.soft)
-        Spacer(Modifier.height(38.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1.15f).fillMaxHeight().padding(start = Side, end = 40.dp), Arrangement.Center) {
+            Text(stringResource(R.string.welcome), style = Type.display(46))
+            Text(stringResource(R.string.choose_login), Modifier.padding(top = 4.dp, bottom = 20.dp), style = Type.row, color = Ink.soft)
             Way(m, "free", Icons.Rounded.Public, R.string.free, R.string.free_desc, true) { onPick(Login.FREE) }
             Way(m, "x", Icons.Rounded.Dns, R.string.xtream, R.string.xtream_desc) { onPick(Login.XTREAM) }
             Way(m, "l", Icons.Rounded.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
             Way(m, "f", Icons.Rounded.Description, R.string.m3u_file, R.string.m3u_file_desc) { onPick(Login.FILE) }
+            Way(m, "language", Icons.Rounded.Translate, null, null, onClick = rememberLanguageChoice())
         }
-        Spacer(Modifier.height(30.dp))
-        Pill(m, "language", ownName(LocalConfiguration.current.locales[0].toLanguageTag()), rememberLanguageChoice(), icon = Icons.Rounded.Translate)
+        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) {
+            Image(painterResource(R.drawable.ball), null, Modifier.requiredSize(400.dp).offset(y = 34.dp))
+        }
     }
 }
 
+/** One way in. Without a [title], the choice of language. */
 @Composable
-private fun Way(m: ScreenMemory, key: String, icon: ImageVector, title: Int, text: Int, initial: Boolean = false, onClick: () -> Unit) =
-    Focusable(m, key, onClick, initial = initial, scale = 1.06f) { focused ->
-        Column(Modifier.size(202.dp, 156.dp).background(if (focused) Ink.lit else Ink.raised).padding(18.dp), Arrangement.SpaceBetween) {
-            Icon(icon, null, Modifier.size(28.dp), tint = Ink.text)
-            Column { Text(stringResource(title), style = Type.row); Text(stringResource(text), style = Type.small, color = Ink.soft) }
+private fun Way(m: ScreenMemory, key: String, icon: ImageVector, title: Int?, text: Int?, initial: Boolean = false, onClick: () -> Unit) =
+    Focusable(m, key, onClick, initial = initial, scale = 1.02f, shape = corner(14.dp), ring = false) { focused ->
+        val fg = if (focused) Ink.onHi else Ink.text
+        Row(Modifier.fillMaxWidth().background(if (focused) Ink.hi else Color.Transparent).padding(horizontal = 14.dp, vertical = 9.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+            Icon(icon, null, Modifier.size(24.dp), tint = fg)
+            Column {
+                Text(if (title == null) ownName(LocalConfiguration.current.locales[0].toLanguageTag()) else stringResource(title), style = Type.row, color = fg)
+                if (text != null) Text(stringResource(text), style = Type.small, color = fg)
+            }
         }
     }
 

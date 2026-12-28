@@ -47,7 +47,7 @@ m3u_file|M3U 檔案
 m3u_file_desc|儲存在這台電視上的播放清單
 m3u_file_help|請在檔案管理員（例如 X-plore）中開啟 .m3u 檔案，然後選擇 Stream。清單會複製到這個應用程式。
 free|免費頻道
-free_desc|公共電視和廣播，免帳號
+free_desc|免費電視和廣播，免帳號
 free_pick|選擇國家/地區
 free_note|連結來自 %s，指向各電視台和電台自己的串流。部分連結可能無法播放，或僅限當地觀看。
 profile_name|個人檔案名稱
@@ -131,11 +131,9 @@ style_title|風格
 view_dock|底部列
 view_rows|列
 view_tiles|磚塊
+style_stream|Stream
 style_glass|液態玻璃
 style_minimal|極簡
-style_pixel|像素
-style_retro|復古
-style_neon|霓虹
 privacy|隱私
 outside_art|載入其他網站的圖片
 outside_art_desc|海報和標誌常來自其他網站，這些網站會看到你的 IP 位址。關閉：只顯示你的供應商伺服器上的圖片。

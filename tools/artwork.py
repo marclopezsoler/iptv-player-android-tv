@@ -35,9 +35,9 @@ big = ground(1024, 1024); place(big, 512, 512, 780)
 corners = Image.new("L", (1024, 1024), 0); ImageDraw.Draw(corners).rounded_rectangle((0, 0, 1023, 1023), 230, fill=255); big.putalpha(corners)
 big.resize((192, 192), Image.LANCZOS).save(f"{root}/docs/site/icon.png", optimize=True)
 
-# The picture shown when somebody shares the website's address: the top of the page, seen through both lenses.
+# The picture shown when somebody shares the website's address: the top of the page.
 # The page's own large picture, docs/site/hero.webp, is tools/logo.py rendered at 1800 pixels.
-share = Image.new("RGB", (1200, 630), (255, 194, 187)); share.paste((191, 229, 248), (600, 0, 1200, 630))
+share = Image.new("RGB", (1200, 630), (233, 233, 236))
 d = ImageDraw.Draw(share); f = ImageFont.truetype(f"{res}/font/inter.ttf", 330); f.set_variation_by_axes([32, 650]); d.text((600, 290), "Stream", font=f, fill=(13, 13, 16), anchor="ms")
 place(share, 600, 452, 430)
 share.save(f"{root}/docs/site/share.jpg", quality=90)

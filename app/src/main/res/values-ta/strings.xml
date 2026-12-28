@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">இந்த டிவியில் சேமித்த பிளேலிஸ்ட்</string>
     <string name="m3u_file_help">X-plore போன்ற ஃபைல் மேனேஜரில் .m3u ஃபைலைத் திறந்து, Stream-ஐத் தேர்ந்தெடுக்கவும். பட்டியல் இந்த ஆப்ஸில் நகலெடுக்கப்படும்.</string>
     <string name="free">இலவச சேனல்கள்</string>
-    <string name="free_desc">பொது டிவி, ரேடியோ; கணக்கு தேவையில்லை</string>
+    <string name="free_desc">இலவச டிவி, ரேடியோ; கணக்கு தேவையில்லை</string>
     <string name="free_pick">நாட்டைத் தேர்ந்தெடுக்கவும்</string>
     <string name="free_note">இந்த இணைப்புகள் %s வழங்குபவை; ஒளிபரப்பாளர்களின் சொந்த ஸ்ட்ரீம்களுக்கே செல்லும். சில இயங்காமல் போகலாம், அல்லது அவற்றின் நாட்டில் மட்டும் இயங்கலாம்.</string>
     <string name="profile_name">சுயவிவரப் பெயர்</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">டாக்</string>
     <string name="view_rows">வரிசைகள்</string>
     <string name="view_tiles">டைல்கள்</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">திரவக் கண்ணாடி</string>
     <string name="style_minimal">மினிமல்</string>
-    <string name="style_pixel">பிக்சல்</string>
-    <string name="style_retro">ரெட்ரோ</string>
-    <string name="style_neon">நியான்</string>
     <string name="privacy">தனியுரிமை</string>
     <string name="outside_art">பிற தளங்களிலிருந்து படங்களை ஏற்று</string>
     <string name="outside_art_desc">போஸ்டர்களும் சின்னங்களும் பெரும்பாலும் பிற தளங்களிலிருந்து வருகின்றன; அவை உங்கள் IP முகவரியைப் பார்க்கும். முடக்கினால்: உங்கள் வழங்குநரின் சேவையகப் படங்கள் மட்டும்.</string>

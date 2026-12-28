@@ -47,7 +47,7 @@ m3u_file|M3U فائل
 m3u_file_desc|اس TV پر محفوظ پلے لسٹ
 m3u_file_help|کسی فائل مینیجر، جیسے X-plore، سے .m3u فائل کھولیں اور Stream منتخب کریں۔ فہرست اس ایپ میں کاپی ہو جاتی ہے۔
 free|مفت چینلز
-free_desc|عوامی TV اور ریڈیو، اکاؤنٹ کے بغیر
+free_desc|مفت TV اور ریڈیو، اکاؤنٹ کے بغیر
 free_pick|ملک منتخب کریں
 free_note|یہ لنکس %s سے لیے گئے ہیں اور نشریاتی اداروں کی اپنی اسٹریمز پر لے جاتے ہیں۔ ممکن ہے کچھ نہ چلیں، یا صرف اپنے ملک میں چلیں۔
 profile_name|پروفائل کا نام
@@ -131,11 +131,9 @@ style_title|انداز
 view_dock|ڈاک
 view_rows|قطاریں
 view_tiles|ٹائلیں
+style_stream|Stream
 style_glass|مائع شیشہ
 style_minimal|سادہ
-style_pixel|پکسل
-style_retro|ریٹرو
-style_neon|نیون
 privacy|رازداری
 outside_art|دوسری سائٹس سے تصاویر لوڈ کریں
 outside_art_desc|پوسٹر اور لوگو اکثر دوسری ویب سائٹس سے آتے ہیں، جو آپ کا IP پتہ دیکھ سکتی ہیں۔ بند: صرف آپ کے فراہم کنندہ کے سرور کی تصاویر۔

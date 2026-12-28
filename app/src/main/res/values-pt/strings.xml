@@ -132,11 +132,9 @@
     <string name="view_dock">Barra</string>
     <string name="view_rows">Filas</string>
     <string name="view_tiles">Mosaico</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Vidro líquido</string>
     <string name="style_minimal">Minimalista</string>
-    <string name="style_pixel">Píxel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Néon</string>
     <string name="privacy">Privacidade</string>
     <string name="outside_art">Carregar imagens de outros sites</string>
     <string name="outside_art_desc">Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.</string>

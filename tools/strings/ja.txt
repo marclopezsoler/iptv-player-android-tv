@@ -47,7 +47,7 @@ m3u_file|M3Uファイル
 m3u_file_desc|このテレビに保存されているプレイリスト
 m3u_file_help|X-ploreなどのファイルマネージャーで.m3uファイルを開き、Streamを選択してください。リストはこのアプリにコピーされます。
 free|無料チャンネル
-free_desc|公共のテレビとラジオ、アカウント不要
+free_desc|無料のテレビとラジオ、アカウント不要
 free_pick|国を選択
 free_note|リンクは%sから提供され、各放送局の公式ストリームにつながります。再生できないものや、その国でしか視聴できないものもあります。
 profile_name|プロフィール名
@@ -131,11 +131,9 @@ style_title|スタイル
 view_dock|ドック
 view_rows|行
 view_tiles|タイル
+style_stream|Stream
 style_glass|リキッドガラス
 style_minimal|ミニマル
-style_pixel|ピクセル
-style_retro|レトロ
-style_neon|ネオン
 privacy|プライバシー
 outside_art|他のサイトの画像を読み込む
 outside_art_desc|ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。

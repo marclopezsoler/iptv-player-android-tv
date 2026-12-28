@@ -132,11 +132,9 @@
     <string name="view_dock">Lišta</string>
     <string name="view_rows">Řady</string>
     <string name="view_tiles">Dlaždice</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Tekuté sklo</string>
     <string name="style_minimal">Minimální</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Soukromí</string>
     <string name="outside_art">Načítat obrázky z jiných webů</string>
     <string name="outside_art_desc">Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.</string>

@@ -98,11 +98,14 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
     val enter = remember { FocusRequester() }
     val chip = remember { FocusRequester() }
     Box(Modifier.fillMaxSize().focusRestorer(enter).focusGroup()) {
-        Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, preview = preview)
+        // The app's own style starts everything at the left edge; the others are centred, like the TV's home screen.
+        val own = Look.style == Style.STREAM
+        val mid = if (own) Alignment.CenterStart else Alignment.Center
+        Stage(detail?.backdrop ?: calm.wide ?: calm.frame, calm.item.poster, left = own, preview = preview)
         Clock(Modifier.align(Alignment.TopEnd))
         // The words change once the card has finished moving: laying out large type takes longer than a frame.
         val shown = settled(now, 180)
-        Column(Modifier.align(Alignment.TopCenter).padding(top = 58.dp).height(230.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+        Column(Modifier.align(if (own) Alignment.TopStart else Alignment.TopCenter).padding(top = 58.dp, start = if (own) Side else 0.dp).height(230.dp), if (own) Arrangement.Bottom else Arrangement.Center, if (own) Alignment.Start else Alignment.CenterHorizontally) {
             val x = shown.progress
             val live = shown.item.kind == Kind.LIVE
             val left = x?.takeIf { it.durationMs > it.positionMs && it.positionMs > 0 }?.let { it.durationMs - it.positionMs }
@@ -112,16 +115,16 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
                 left != null -> meta(length((left / 1000).toInt())?.let { "−$it" }, stringResource(R.string.ends_at, clock(clockNow + left)))
                 else -> stringResource(row.first)
             }
-            Swap(top, align = Alignment.Center) { Text(it, style = Type.label) }
+            Swap(top, align = mid) { Text(it, style = Type.label) }
             Spacer(Modifier.height(6.dp))
-            Swap(shown.item.title, align = Alignment.Center) { BigTitle(it, 840.dp, center = true) }
+            Swap(shown.item.title, align = mid) { BigTitle(it, if (own) 640.dp else 840.dp, center = !own) }
             Spacer(Modifier.height(8.dp))
             val d = detail.takeIf { calm === shown }
             val about = if (live) rememberGuide(m, shown.item, 300).firstOrNull { it.start <= clockNow }?.title else {
                 val episode = x?.takeIf { it.kind == Kind.SERIES }?.let { stringResource(R.string.season_episode, it.season, it.number) }
                 meta(episode, (d?.year ?: shown.item.year)?.toString(), d?.genre, length(d?.durationSecs ?: 0), shown.item.quality)
             }
-            Swap(about.orEmpty(), align = Alignment.Center) { Text(it, Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            Swap(about.orEmpty(), align = mid) { Text(it, Modifier.widthIn(max = 700.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             Spacer(Modifier.height(18.dp))
             Row(Modifier.stay(down = chip).focusGroup()) {
                 val under = x != null && !live

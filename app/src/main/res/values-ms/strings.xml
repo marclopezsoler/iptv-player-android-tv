@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">Senarai main yang disimpan pada TV ini</string>
     <string name="m3u_file_help">Buka fail .m3u daripada pengurus fail, seperti X-plore, kemudian pilih Stream. Senarai akan disalin ke dalam apl ini.</string>
     <string name="free">Saluran percuma</string>
-    <string name="free_desc">TV dan radio awam, tanpa akaun</string>
+    <string name="free_desc">TV dan radio percuma, tanpa akaun</string>
     <string name="free_pick">Pilih negara</string>
     <string name="free_note">Pautan diperoleh daripada %s dan menghala ke strim penyiar itu sendiri. Sesetengahnya mungkin tidak berfungsi, atau hanya boleh ditonton di negara asalnya.</string>
     <string name="profile_name">Nama profil</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">Dok</string>
     <string name="view_rows">Baris</string>
     <string name="view_tiles">Jubin</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Kaca cecair</string>
     <string name="style_minimal">Minimalis</string>
-    <string name="style_pixel">Piksel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privasi</string>
     <string name="outside_art">Muatkan gambar dari laman lain</string>
     <string name="outside_art_desc">Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.</string>

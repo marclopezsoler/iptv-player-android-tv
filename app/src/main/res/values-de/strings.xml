@@ -132,11 +132,9 @@
     <string name="view_dock">Leiste</string>
     <string name="view_rows">Reihen</string>
     <string name="view_tiles">Kacheln</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Flüssiges Glas</string>
     <string name="style_minimal">Minimal</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Datenschutz</string>
     <string name="outside_art">Bilder von anderen Websites laden</string>
     <string name="outside_art_desc">Poster und Logos kommen oft von anderen Websites, die dann deine IP-Adresse sehen. Aus: nur Bilder vom Server deines Anbieters.</string>

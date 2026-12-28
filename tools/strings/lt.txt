@@ -131,11 +131,9 @@ style_title|Stilius
 view_dock|Juosta
 view_rows|Eilutės
 view_tiles|Plytelės
+style_stream|Stream
 style_glass|Skystas stiklas
 style_minimal|Minimalus
-style_pixel|Pikselių
-style_retro|Retro
-style_neon|Neoninis
 privacy|Privatumas
 outside_art|Įkelti vaizdus iš kitų svetainių
 outside_art_desc|Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.

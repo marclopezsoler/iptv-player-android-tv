@@ -132,11 +132,9 @@
     <string name="view_dock">ডক</string>
     <string name="view_rows">সারি</string>
     <string name="view_tiles">টাইল</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">তরল কাচ</string>
     <string name="style_minimal">মিনিমাল</string>
-    <string name="style_pixel">পিক্সেল</string>
-    <string name="style_retro">রেট্রো</string>
-    <string name="style_neon">নিয়ন</string>
     <string name="privacy">গোপনীয়তা</string>
     <string name="outside_art">অন্য সাইট থেকে ছবি লোড করুন</string>
     <string name="outside_art_desc">পোস্টার ও লোগো প্রায়ই অন্য ওয়েবসাইট থেকে আসে, যারা আপনার IP ঠিকানা দেখতে পায়। বন্ধ থাকলে: শুধু আপনার প্রদানকারীর সার্ভারের ছবি।</string>

@@ -2,7 +2,7 @@
 """Fake Xtream/M3U provider for testing. User "test", password "test".
 
 usage: fake_provider.py MEDIA_DIR [--port 8899] [--big] [--poster-only] [--demo]
---demo: English names and drawn artwork, for screenshots (needs Pillow).
+--demo: English names and Blender Studio's open films, for screenshots (needs Pillow).
 GET /_fail?mode=off|drop|500|403 changes how streams and lists behave.
 """
 import argparse, base64, json, os, subprocess, sys, time, zlib, struct, random
@@ -57,25 +57,25 @@ def live(h):
     for i in range(NL): yield {"num": i, "name": f"Canal {i+1} {'50' if i % 2 == 0 else '25'}", "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % (NC - 1)), "tv_archive": int(i % 3 == 0), "tv_archive_duration": 3}
 DEMO_LIVE = 4
 if A.demo:
-    ONE = "Silent Hidden Last Northern Golden Broken Distant Paper Winter Crimson Quiet Endless Glass Midnight Salt Amber".split()
-    TWO = "Harbour Orchard Signal Valley Lantern Horizon Station River Garden Compass Island Summer Archive Mountain Letters Tide".split()
+    demo_art.fetch(A.media)
     CHANNELS = "Aurora One,Harbour News,Summit Sport,Kite Kids,Lumen Cinema,Meadow Nature,Atlas Travel,Copper Music,Beacon 24,Orbit Science,Pepper Kitchen,Velvet Drama".split(",")
     SHOWS = "Morning Briefing,The Long Road,City at Night,Open Kitchen,Wild Coast,Match Replay,Small Wonders,Evening News,Night Train,Makers,Deep Blue,The Quiet Hour".split(",")
-    CATS = {"Canals": "News,Entertainment,Sport,Kids,Films,Nature,Music".split(","), "Cinema": ["New releases", "Drama", "Adventure", "Science fiction", "Comedy", "Thriller", "Family", "Documentaries"] + [f"Films {y}" for y in range(2026, 2012, -1)], "Sèries": "New episodes,Drama,Mystery,Comedy,Documentary,Kids".split(",")}
+    CATS = {"Canals": "News,Entertainment,Sport,Kids,Films,Nature,Music".split(","), "Cinema": ["New releases", "Drama", "Adventure", "Science fiction", "Comedy", "Thriller", "Family", "Documentaries"] + [f"Films {y}" for y in range(2023, 2009, -1)], "Sèries": "New episodes,Drama,Mystery,Comedy,Documentary,Kids".split(",")}
     NF, NS, NL = 440, 90, 63
-    def name(i): return f"{ONE[i * 5 % 16]} {TWO[(i * 7 + i // 16) % 16]}"
+    pick = lambda i: (i + i // 15 * 4) % 15  # every row starts with another film
+    def name(i): return demo_art.film(pick(i))["title"]
     def cats(p): return [{"category_id": str(i + 1), "category_name": c} for i, c in enumerate(CATS[p])]
     def films(h):
-        for i in range(NF): yield {"num": i, "name": f"{name(i)} ({2026 - i % 14})", "stream_id": i, "stream_icon": f"{host(h)}/img/{i}.png?p", "rating": str(6 + i % 4), "added": str(now - i * 3600), "category_id": str(1 + i % len(CATS["Cinema"])), "container_extension": "mkv"}
+        for i in range(NF): yield {"num": i, "name": f"{name(i)} ({demo_art.film(pick(i))["year"]})", "stream_id": i, "stream_icon": f"{host(h)}/img/{i}.png?p", "rating": "", "added": str(now - i * 3600), "category_id": str(1 + i // 15 % len(CATS["Cinema"])), "container_extension": "mkv"}
     def series(h):
-        for i in range(NS): yield {"series_id": i, "name": name(i + 100), "cover": f"{host(h)}/img/{i + 100}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % len(CATS["Sèries"])), "rating": "8", "plot": "Four neighbours share one secret, and the whole town starts to guess."}
+        for i in range(NS): yield {"series_id": i, "name": name(i + 100), "cover": f"{host(h)}/img/{i + 100}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % len(CATS["Sèries"])), "rating": "", "plot": ""}
     def channel(i): return CHANNELS[i % 12] + ("" if i < 12 else f" {i // 12 + 1}")
     def live(h):
-        for i in range(NL): yield {"num": i, "name": channel(i), "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % len(CATS["Canals"])), "tv_archive": 1, "tv_archive_duration": 3}
-    for i in range(DEMO_LIVE):  # a slow move across a drawn landscape
+        for i in range(NL): yield {"num": i, "name": channel(i), "stream_id": 1000 + i, "stream_icon": "", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % len(CATS["Canals"])), "tv_archive": 1, "tv_archive_duration": 3}
+    for i in range(DEMO_LIVE):  # a slow move across a still
         f = os.path.join(A.media, f"demo{i}")
         if not os.path.exists(f + ".ts"):
-            demo_art.scene(f"live{i}", 2240, 1080).save(f + ".png")
+            demo_art.still((2, 7, 0, 3)[i]).resize((2240, 1260)).crop((0, 90, 2240, 1170)).save(f + ".png")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-r", "25", "-i", f + ".png", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "60", "-vf", "crop=1920:1080:x='160+150*sin(t*2*PI/60)':y=0,scale=1280:720", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "3M", "-g", "50", "-pix_fmt", "yuv420p", "-c:a", "aac", f + ".ts"], check=True)
 def shows(ch, a, b):
     t = a - a % 3600
@@ -103,7 +103,7 @@ class H(BaseHTTPRequestHandler):
                 s = seg[1]
                 if A.demo:
                     i = int("".join(c for c in s if c.isdigit()))
-                    return self.send(demo_art.wide(i) if "w" in u.query else demo_art.logo(i, channel(i)) if "l" in u.query else demo_art.poster(i, name(i)), "image/png")
+                    return self.send(demo_art.wide(pick(i)) if "w" in u.query else demo_art.poster(pick(i)), "image/jpeg")
                 return self.send(png(s, 640, 360) if "w" in u.query else png(s, 160, 160) if "l" in u.query else png(s, 200, 300), "image/png")
             if MODE == "500": return self.send("", code=500)
             if MODE == "403": return self.send("", code=403)
@@ -126,13 +126,13 @@ class H(BaseHTTPRequestHandler):
             r = {"info": {"plot": "Una sèrie de prova.", "backdrop_path": [f"{host(self)}/img/ws{q['series_id']}.png?w"]}, "episodes": {str(s): [{"id": str(int(q["series_id"]) * 100 + s * 10 + e), "episode_num": e, "season": s, "title": f"Episodi {e}", "container_extension": "mkv", "info": {"duration_secs": 60, "plot": "Resum."}} for e in range(1, 7)] for s in (1, 2)}}
         elif a in ("get_short_epg", "get_simple_data_table"):
             i = int(q["stream_id"]) - 1000; t = int(time.time()); lo, hi = (t, t + 4 * 3600) if "short" in a else (t - 3 * 86400, t + 2 * 86400)
-            r = {"epg_listings": [{"title": b64(n), "description": b64("Descripció del programa."), "start_timestamp": str(s), "stop_timestamp": str(e)} for s, e, n in shows(i, lo, hi)]}
+            r = {"epg_listings": [{"title": b64(n), "description": b64("A look at the day, live from the studio."), "start_timestamp": str(s), "stop_timestamp": str(e)} for s, e, n in shows(i, lo, hi)]}
         else: r = []
-        if A.demo and a == "get_vod_info": r["info"].update(plot="Two sisters return to the coastal village where they grew up, and find that nothing is quite as they remember.", cast="Ada Marlow, Tom Ferris, Lena Voss", director="Iris Calder", duration_secs=6720, rating="7.8")
+        if A.demo and a == "get_vod_info": f = demo_art.film(pick(int(q["vod_id"]))); r["info"].update(plot=f["plot"], cast="", director="", genre=f["genre"], duration_secs=f["minutes"] * 60, rating="")
         if A.demo and a == "get_series_info":
-            r["info"].update(plot="Four neighbours share one secret, and the whole town starts to guess.", backdrop_path=[f"{host(self)}/img/w{int(q['series_id']) + 100}.png?w"])
+            f = demo_art.film(pick(int(q["series_id"]) + 100)); r["info"].update(plot=f["plot"], backdrop_path=[f"{host(self)}/img/w{int(q['series_id']) + 100}.png?w"])
             for eps in r["episodes"].values():
-                for e in eps: e.update(title=f"{name(e['episode_num'] + 40)}"); e["info"] = {"duration_secs": 2820, "plot": "A letter arrives, twenty years late."}
+                for e in eps: e.update(title=f"Part {e['episode_num']}"); e["info"] = {"duration_secs": 600, "plot": ""}
         self.send(json.dumps(r))
     def xmltv(self):
         f = lambda t: time.strftime("%Y%m%d%H%M%S +0000", time.gmtime(t)); t = int(time.time())

@@ -132,11 +132,9 @@
     <string name="view_dock">Barra</string>
     <string name="view_rows">Righe</string>
     <string name="view_tiles">Riquadri</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Vetro liquido</string>
     <string name="style_minimal">Minimal</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retrò</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privacy</string>
     <string name="outside_art">Carica immagini da altri siti</string>
     <string name="outside_art_desc">Locandine e loghi arrivano spesso da altri siti, che vedono il tuo indirizzo IP. Disattivato: solo immagini dal server del tuo fornitore.</string>

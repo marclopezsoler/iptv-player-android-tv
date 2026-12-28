@@ -131,11 +131,9 @@ style_title|Estilo
 view_dock|Barra
 view_rows|Filas
 view_tiles|Mosaico
+style_stream|Stream
 style_glass|Cristal líquido
 style_minimal|Minimalista
-style_pixel|Píxel
-style_retro|Retro
-style_neon|Neón
 privacy|Privacidad
 outside_art|Cargar imágenes de otras webs
 outside_art_desc|Los carteles y logotipos suelen venir de otras webs, que ven tu dirección IP. Desactivado: solo imágenes del servidor de tu proveedor.

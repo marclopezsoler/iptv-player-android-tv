@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Writes the website into docs/: one plain page per language, plus what search engines and AI crawlers look for."""
+import json, os, re
+from texts import T, NAMES
+
+HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, "../../docs")
+SITE = "https://stream.marclopez.xyz"; REPO = "https://github.com/marclopezsoler/iptv-player-android-tv"; APK = REPO + "/releases/latest/download/stream.apk"
+page = open(os.path.join(HERE, "page.html"), encoding="utf-8").read()
+link = lambda u, t: f'<a href="{u}">{t}</a>'
+url = lambda l: SITE + ("/" if l == "en" else f"/{l}/")
+
+def app(lang):  # the names the app itself uses
+    return dict(x.split("|", 1) for x in open(os.path.join(HERE, f"../strings/{lang}.txt"), encoding="utf-8").read().splitlines() if "|" in x)
+
+def write(path, text):
+    path = os.path.join(DOCS, path); os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w", encoding="utf-8").write(text)
+
+for l, t in T.items():
+    assert t.keys() == T["en"].keys() and len(t["rows"]) == 6 and len(t["say"]) == 3, l
+    a = app(l); v = {k: x for k, x in t.items() if isinstance(x, str)}
+    v["w2a"] = t["w2a"].format(o=link("https://obtainium.imranr.dev", "Obtainium")); v["w3a"] = t["w3a"].format(d=link(APK, t["w3d"]))
+    v["by"] = t["by"].format(m=link("https://marclopez.xyz", "Marc López"))
+    def tabs(items): return "\n".join(f'      <button role="tab" aria-selected="{str(n == 0).lower()}"{"" if n == 0 else " tabindex=-1"} data-img="{img}" data-say="{say}">{name}</button>' for n, (img, name, say) in enumerate(items))
+    v["tabs"] = tabs([("home", a["view_dock"], t["say"][0]), ("rows", a["view_rows"], t["say"][1]), ("tiles", a["view_tiles"], t["say"][2])])
+    v["sources"] = tabs([("live", a["live"], t["live"]), ("radio", {"ca": "Ràdio", "zh": "广播"}.get(l, "Radio"), t["radio"]), ("guide", a["guide"], t["guide"]), ("films", a["films"], t["films"])])
+    v["say0"] = t["say"][0]
+    v.update(n1=a["free"], n2=a["xtream"], n3=a["m3u_link"], n4=a["m3u_file"])
+    v["table"] = "\n".join(f'      <tr><th scope="row">{x}</th><td>{y}</td></tr>' for x, y in t["rows"])
+    v["alternates"] = "\n".join(f'<link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{url(x)}">' for x in T) + f'\n<link rel="alternate" hreflang="x-default" href="{url("en")}">'
+    v["languages"] = " ".join(f'<a href="{"/" if x == "en" else f"/{x}/"}" lang="{x}" hreflang="{x}" data-lang="{x}"{" aria-current=page" if x == l else ""}>{NAMES[x]}</a>' for x in T)
+    v["ld"] = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stream", "description": t["desc"], "url": url(l), "inLanguage": l, "keywords": t["keys"], "alternateName": "Stream IPTV player", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android TV 9+, Google TV",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": True, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": APK, "sameAs": REPO, "image": SITE + "/site/share.jpg", "screenshot": [f"{SITE}/images/{x}.jpg" for x in ("home", "live", "guide", "films")],
+        "author": {"@type": "Person", "name": "Marc López", "url": "https://marclopez.xyz"}}, ensure_ascii=False)
+    v.update(url=url(l), htmllang="zh-Hans" if l == "zh" else l, code_=l, repo=REPO, apk=APK, langs=json.dumps(list(T)))
+    out = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], page)
+    write("index.html" if l == "en" else f"{l}/index.html", out)
+
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(f"<url><loc>{url(l)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{url(x)}"/>' for x in T) + "</url>" for l in T) + "\n</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+e = T["en"]; plain = lambda s: re.sub("<[^>]+>", "", s).replace("&nbsp;", " ")
+write("llms.txt", f"# Stream\n\n> {e['desc']} Licensed under GPL-3.0.\n\n{plain(e['f1'])}\n\n## What it does\n\n- {plain(e['openp'])}\n- {e['live']}\n- {e['films']}\n- Layouts: Dock, Rows, Tiles. 49 interface languages.\n- Needs Android 9 or later. Tested on a Chromecast with Google TV.\n\n## Privacy: what each party can see\n\n- Us: Nothing\n" + "\n".join(f"- {x}: {plain(y)}" for x, y in e["rows"]) + f"\n\n{e['key']}\n\n## Install\n\n- On the TV, with the Downloader app: {SITE.removeprefix('https://')}/tv\n- With Obtainium, for updates: {REPO}\n- File: {APK}\n\n## How to connect\n\n{e['connp']}\n\n- Free channels: {e['c1']}\n- Xtream Codes: {e['c2'].rstrip(':')}, for example tv.example.com:8080.\n- M3U link: {e['c3']}\n- M3U file: {e['c4']}\n\n{plain(e['connn'])}\n\n## Links\n\n- [Source code]({REPO})\n- [Privacy and security in detail]({REPO}#privacy-and-security)\n- [Report a problem]({REPO}/issues)\n\n## Languages\n\n" + "\n".join(f"- [{NAMES[x]}]({url(x)})" for x in T) + "\n")
+print("wrote", ", ".join(T))

@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">Playlist na naka-save sa TV na ito</string>
     <string name="m3u_file_help">Buksan ang .m3u file mula sa isang file manager, gaya ng X-plore, at piliin ang Stream. Makokopya ang listahan sa app na ito.</string>
     <string name="free">Mga libreng channel</string>
-    <string name="free_desc">Pampublikong TV at radyo, walang account</string>
+    <string name="free_desc">Libreng TV at radyo, walang account</string>
     <string name="free_pick">Pumili ng bansa</string>
     <string name="free_note">Galing sa %s ang mga link at papunta ang mga ito sa sariling stream ng mga broadcaster. Posibleng hindi gumana ang ilan, o gumana lang sa kanilang bansa.</string>
     <string name="profile_name">Pangalan ng profile</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">Dock</string>
     <string name="view_rows">Mga hanay</string>
     <string name="view_tiles">Mga tile</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Likidong salamin</string>
     <string name="style_minimal">Minimal</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privacy</string>
     <string name="outside_art">Mag-load ng mga larawan mula sa ibang site</string>
     <string name="outside_art_desc">Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.</string>

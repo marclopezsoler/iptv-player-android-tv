@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">قائمة تشغيل محفوظة على هذا التلفزيون</string>
     <string name="m3u_file_help">لإضافة القائمة، يُفتح ملف .m3u من تطبيق لإدارة الملفات مثل X-plore ثم يُختار Stream. تُنسخ القائمة إلى هذا التطبيق.</string>
     <string name="free">قنوات مجانية</string>
-    <string name="free_desc">تلفزيون وراديو عام، بدون حساب</string>
+    <string name="free_desc">تلفزيون وراديو مجاني، بدون حساب</string>
     <string name="free_pick">اختيار البلد</string>
     <string name="free_note">مصدر الروابط هو %s، وهي تؤدي إلى بث القنوات نفسها. قد لا يعمل بعضها، أو قد يعمل داخل بلده فقط.</string>
     <string name="profile_name">اسم الملف الشخصي</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">شريط</string>
     <string name="view_rows">صفوف</string>
     <string name="view_tiles">مربعات</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">زجاج سائل</string>
     <string name="style_minimal">بسيط</string>
-    <string name="style_pixel">بكسل</string>
-    <string name="style_retro">ريترو</string>
-    <string name="style_neon">نيون</string>
     <string name="privacy">الخصوصية</string>
     <string name="outside_art">تحميل الصور من مواقع أخرى</string>
     <string name="outside_art_desc">غالبًا ما تأتي الملصقات والشعارات من مواقع أخرى، فترى هذه المواقع عنوان IP الخاص بك. عند الإيقاف: صور من خادم مزوّدك فقط.</string>

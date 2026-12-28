@@ -55,7 +55,10 @@ import kotlinx.coroutines.delay
 
 /** Room the menu at the bottom of the screen takes. */
 val MenuSpace = 62.dp
-val DockHeight = 122.dp
+val DockHeight get() = if (Look.style == Style.STREAM) 134.dp else 122.dp
+
+/** Cards are larger in the app's own style, which has no panel around them. */
+private val Large get() = if (Look.style == Style.STREAM) 1.24f else 1f
 
 /** Follows [value] once it has stopped changing, so sweeping along a row does not load everything on the way. */
 @Composable
@@ -154,7 +157,7 @@ fun BigTitle(text: String, max: Dp, modifier: Modifier = Modifier, largest: Int 
     val size = remember(text, width, largest) {
         // Width grows with size, so measuring once is enough.
         val at = measurer.measure(text, Type.display(largest), maxLines = 1, softWrap = false).size.width
-        listOf(74, 64, 54, 46, 40).firstOrNull { it <= largest && at.toFloat() * it / largest <= width }
+        listOf(74, 64, 54, 46, 40).firstOrNull { it <= largest && (it < 74 || Look.style != Style.STREAM) && at.toFloat() * it / largest <= width }
     }
     Text(text, modifier.widthIn(max = max), style = Type.display(size ?: 38), maxLines = if (size == null) 2 else 1, overflow = TextOverflow.Ellipsis, textAlign = if (center) TextAlign.Center else TextAlign.Start)
 }
@@ -178,7 +181,7 @@ private val Still = object : BringIntoViewSpec { override fun calculateScrollDis
 fun <T> Dock(
     memory: ScreenMemory, id: String, items: List<T>?, key: (T) -> String, modifier: Modifier = Modifier, height: Dp = DockHeight, start: Int = 0,
     enter: FocusRequester = remember { FocusRequester() }, above: FocusRequester? = null, card: @Composable (item: T, key: String, onFocus: () -> Unit) -> Unit,
-) = Box(modifier.padding(horizontal = Side).fillMaxWidth().height(height).glass()) {
+) = Box(modifier.height(height).shelf()) {
     if (items == null) Loader()
     else key(id) { Appear(Unit, dx = 14.dp, modifier = Modifier.fillMaxSize()) {
         val state: LazyListState = memory.list("dock/$id")
@@ -196,7 +199,7 @@ fun <T> Dock(
         }
         CompositionLocalProvider(LocalBringIntoViewSpec provides Still) {
             LazyRow(
-                Modifier.fillMaxSize().stay(up = above).focusRestorer(enter).focusGroup(), state, contentPadding = PaddingValues(horizontal = 15.dp),
+                Modifier.fillMaxSize().stay(up = above).focusRestorer(enter).focusGroup(), state, contentPadding = PaddingValues(horizontal = if (Look.style == Style.STREAM) Side else 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(11.dp), verticalAlignment = Alignment.CenterVertically,
             ) {
                 itemsIndexed(items, key = { _, it -> key(it) }) { n, it ->
@@ -220,7 +223,7 @@ fun DockCard(
         Box(
             // Read while measuring: the card grows without being built again for each step.
             Modifier.layout { inside, _ ->
-                val w = lerp(if (tall) 58.dp else 104.dp, 168.dp, f.value).roundToPx(); val h = lerp(if (tall) 87.dp else 82.dp, 95.dp, f.value).roundToPx()
+                val w = (lerp(if (tall) 58.dp else 104.dp, 168.dp, f.value) * Large).roundToPx(); val h = (lerp(if (tall) 87.dp else 82.dp, 95.dp, f.value) * Large).roundToPx()
                 inside.measure(Constraints.fixed(w, h)).let { layout(w, h) { it.place(0, 0) } }
             },
         ) {
@@ -240,7 +243,7 @@ private fun full(url: Any?): Any? {
     if (url == null || url == "") return null
     val context = LocalContext.current
     val density = LocalDensity.current
-    return remember(url) { with(density) { ImageRequest.Builder(context).data(url).size(168.dp.roundToPx(), 95.dp.roundToPx()).scale(Scale.FILL).crossfade(220).build() } }
+    return remember(url) { with(density) { ImageRequest.Builder(context).data(url).size((168.dp * Large).roundToPx(), (95.dp * Large).roundToPx()).scale(Scale.FILL).crossfade(220).build() } }
 }
 
 /** Words above the dock that choose what it holds. */
@@ -251,7 +254,7 @@ fun Chips(memory: ScreenMemory, ids: List<String>, chosen: String, current: Focu
     Pivoted(.3f) {
         LazyRow(
             modifier.fillMaxWidth().stay().focusGroup(), state,
-            contentPadding = PaddingValues(horizontal = Side + 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
+            contentPadding = PaddingValues(horizontal = if (Look.style == Style.STREAM) Side - 13.dp else Side + 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             itemsIndexed(ids, key = { _, it -> it }) { _, id ->
                 Chip(memory, "chip/$id", name(id), id == chosen, if (id == chosen) Modifier.focusRequester(current) else Modifier, { onClick(id) }) { onChoose(id) }
@@ -264,7 +267,7 @@ fun Chips(memory: ScreenMemory, ids: List<String>, chosen: String, current: Focu
 private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit, onSelect: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     if (focused) LaunchedEffect(Unit) { delay(160); onSelect() }
-    Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = round(), ring = false) { f ->
+    Focusable(m, key, onClick, modifier.onFocusChanged { focused = it.hasFocus }, scale = 1f, shape = CircleShape, ring = false) { f ->
         Words(text, Modifier.wash(if (f) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 13.dp, vertical = 6.dp), Type.label, if (f) Ink.onHi else if (selected) Ink.text else Color(0xC7FFFFFF))
     }
 }
@@ -272,7 +275,7 @@ private fun Chip(m: ScreenMemory, key: String, text: String, selected: Boolean, 
 /** A round button with only a picture on it. */
 @Composable
 fun RoundButton(m: ScreenMemory, key: String, icon: ImageVector, label: String, onClick: () -> Unit) =
-    Focusable(m, key, onClick, scale = 1.05f, shape = round(), ring = false) { f ->
+    Focusable(m, key, onClick, scale = 1.05f, shape = CircleShape, ring = false) { f ->
         Box(Modifier.size(38.dp).glass().wash(if (f) Ink.hi else Color(0x00FFFFFF)), Alignment.Center) { Sign(icon, label, 19.dp, if (f) Ink.onHi else Ink.text) }
     }
 

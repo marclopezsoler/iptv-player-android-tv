@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">Orodha iliyohifadhiwa kwenye TV hii</string>
     <string name="m3u_file_help">Fungua faili ya .m3u kwenye kidhibiti cha faili, kama vile X-plore, kisha uchague Stream. Orodha itanakiliwa kwenye programu hii.</string>
     <string name="free">Chaneli zisizolipishwa</string>
-    <string name="free_desc">TV na redio za umma, bila akaunti</string>
+    <string name="free_desc">TV na redio za bure, bila akaunti</string>
     <string name="free_pick">Chagua nchi</string>
     <string name="free_note">Viungo vinatoka %s na vinaelekeza kwenye mitiririko ya watangazaji wenyewe. Huenda baadhi visifanye kazi, au vifanye kazi ndani ya nchi yao pekee.</string>
     <string name="profile_name">Jina la wasifu</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">Upau</string>
     <string name="view_rows">Safu</string>
     <string name="view_tiles">Vigae</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Kioo kimiminika</string>
     <string name="style_minimal">Rahisi</string>
-    <string name="style_pixel">Pikseli</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neoni</string>
     <string name="privacy">Faragha</string>
     <string name="outside_art">Pakia picha kutoka tovuti nyingine</string>
     <string name="outside_art_desc">Mabango na nembo mara nyingi hutoka tovuti nyingine, ambazo huona anwani yako ya IP. Imezimwa: picha za seva ya mtoa huduma wako pekee.</string>

@@ -1,0 +1,58 @@
+# Stream
+
+> Free IPTV app for Android TV, Google TV and Chromecast with Google TV. No ads, no trackers, no account. Watch free TV and radio, or your own Xtream Codes or M3U service. Licensed under GPL-3.0.
+
+Stream is only a player. It hosts no channels, films or series. Use it with a service you are entitled to watch, or with the free channels.
+
+## What it does
+
+- Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Already pay for a service? Log in with Xtream Codes, an M3U link or an M3U file.
+- Stay on a channel for a moment and it starts playing behind the menu.
+- Every category in one side menu. It remembers where you stopped, on your TV only.
+- Layouts: Dock, Rows, Tiles. 49 interface languages.
+- Needs Android 9 or later. Tested on a Chromecast with Google TV.
+
+## Privacy: what each party can see
+
+- Us: Nothing
+- Your provider: Your IP address, your login and what you open.
+- Your internet provider: Which servers you connect to. If your TV provider only offers plain http, also your login and what you watch. Settings shows when that is so.
+- The broadcaster: Your IP address and the channel. Channels may show their own ads.
+- The free channel lists: Your IP address and the country you picked. Only if you use them.
+- Poster websites: Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.
+- Your TV's home screen: Nothing, until you turn it on in Settings.
+
+On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over.
+
+## Install
+
+- On the TV, with the Downloader app: stream.marclopez.xyz/tv
+- With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk
+
+## How to connect
+
+Open Stream and choose one of four ways in. Add more later in Settings: each one is a separate profile.
+
+- Free channels: No account and no details. Choose a country and its TV and radio load.
+- Xtream Codes: For a paid service. Your provider gives you three things: server address, username and password. Type them as they are, for example tv.example.com:8080.
+- M3U link: Your provider gave you one long address instead. Type it whole. If it contains a username and password, Stream offers the Xtream Codes way, which loads more.
+- M3U file: Put the .m3u file on the TV, open it with a file manager and choose Stream. It asks before adding it.
+
+Typing is easier from your phone: the remote in the Google TV app has a keyboard. Leave out http:// and https:// and Stream tries the encrypted connection first. Doesn't connect? Stream tells you why. Check capital letters, the number after the colon, and whether your plan allows more than one device at once. Stream doesn't sell or hand out accounts.
+
+## Links
+
+- [Source code](https://github.com/marclopezsoler/iptv-player-android-tv)
+- [Privacy and security in detail](https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security)
+- [Report a problem](https://github.com/marclopezsoler/iptv-player-android-tv/issues)
+
+## Languages
+
+- [English](https://stream.marclopez.xyz/)
+- [Español](https://stream.marclopez.xyz/es/)
+- [Català](https://stream.marclopez.xyz/ca/)
+- [Français](https://stream.marclopez.xyz/fr/)
+- [Italiano](https://stream.marclopez.xyz/it/)
+- [Deutsch](https://stream.marclopez.xyz/de/)
+- [中文](https://stream.marclopez.xyz/zh/)

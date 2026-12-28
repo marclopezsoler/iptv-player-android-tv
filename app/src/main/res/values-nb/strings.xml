@@ -132,11 +132,9 @@
     <string name="view_dock">Linje</string>
     <string name="view_rows">Rader</string>
     <string name="view_tiles">Fliser</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Flytende glass</string>
     <string name="style_minimal">Minimalistisk</string>
-    <string name="style_pixel">Piksel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Personvern</string>
     <string name="outside_art">Last inn bilder fra andre nettsteder</string>
     <string name="outside_art_desc">Plakater og logoer kommer ofte fra andre nettsteder, som da ser IP-adressen din. Av: bare bilder fra leverandørens server.</string>

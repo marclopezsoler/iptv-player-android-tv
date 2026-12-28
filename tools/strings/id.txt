@@ -47,7 +47,7 @@ m3u_file|File M3U
 m3u_file_desc|Playlist yang tersimpan di TV ini
 m3u_file_help|Buka file .m3u dari pengelola file, seperti X-plore, lalu pilih Stream. Daftarnya akan disalin ke aplikasi ini.
 free|Channel gratis
-free_desc|TV dan radio publik, tanpa akun
+free_desc|TV dan radio gratis, tanpa akun
 free_pick|Pilih negara
 free_note|Link berasal dari %s dan mengarah ke streaming milik stasiun penyiarannya sendiri. Sebagian mungkin tidak berfungsi, atau hanya bisa diputar di negaranya.
 profile_name|Nama profil
@@ -131,11 +131,9 @@ style_title|Gaya
 view_dock|Dok
 view_rows|Baris
 view_tiles|Ubin
+style_stream|Stream
 style_glass|Kaca cair
 style_minimal|Minimalis
-style_pixel|Piksel
-style_retro|Retro
-style_neon|Neon
 privacy|Privasi
 outside_art|Muat gambar dari situs lain
 outside_art_desc|Poster dan logo sering berasal dari situs lain, yang dapat melihat alamat IP Anda. Nonaktif: hanya gambar dari server penyedia Anda.

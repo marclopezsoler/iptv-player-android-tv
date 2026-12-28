@@ -131,11 +131,9 @@ style_title|Stil
 view_dock|Çubuk
 view_rows|Satırlar
 view_tiles|Kutucuklar
+style_stream|Stream
 style_glass|Sıvı cam
 style_minimal|Minimal
-style_pixel|Piksel
-style_retro|Retro
-style_neon|Neon
 privacy|Gizlilik
 outside_art|Diğer sitelerden görsel yükle
 outside_art_desc|Afişler ve logolar çoğu zaman başka sitelerden gelir ve bu siteler IP adresinizi görür. Kapalı: yalnızca sağlayıcınızın sunucusundaki görseller.

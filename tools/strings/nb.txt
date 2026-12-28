@@ -131,11 +131,9 @@ style_title|Stil
 view_dock|Linje
 view_rows|Rader
 view_tiles|Fliser
+style_stream|Stream
 style_glass|Flytende glass
 style_minimal|Minimalistisk
-style_pixel|Piksel
-style_retro|Retro
-style_neon|Neon
 privacy|Personvern
 outside_art|Last inn bilder fra andre nettsteder
 outside_art_desc|Plakater og logoer kommer ofte fra andre nettsteder, som da ser IP-adressen din. Av: bare bilder fra leverandørens server.

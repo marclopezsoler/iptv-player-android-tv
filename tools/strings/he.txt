@@ -47,7 +47,7 @@ m3u_file|קובץ M3U
 m3u_file_desc|פלייליסט ששמור בטלוויזיה הזו
 m3u_file_help|יש לפתוח את קובץ ה-.m3u ממנהל קבצים, כמו X-plore, ולבחור ב-Stream. הרשימה תועתק לאפליקציה.
 free|ערוצים בחינם
-free_desc|טלוויזיה ורדיו ציבוריים, בלי חשבון
+free_desc|טלוויזיה ורדיו בחינם, בלי חשבון
 free_pick|בחירת מדינה
 free_note|הקישורים מגיעים מ-%s ומובילים לשידורים של הערוצים עצמם. ייתכן שחלקם לא יפעלו, או יפעלו רק במדינה שלהם.
 profile_name|שם הפרופיל
@@ -131,11 +131,9 @@ style_title|סגנון
 view_dock|סרגל
 view_rows|שורות
 view_tiles|אריחים
+style_stream|Stream
 style_glass|זכוכית נוזלית
 style_minimal|מינימלי
-style_pixel|פיקסל
-style_retro|רטרו
-style_neon|ניאון
 privacy|פרטיות
 outside_art|טעינת תמונות מאתרים אחרים
 outside_art_desc|כרזות וסמלילים מגיעים לעיתים קרובות מאתרים אחרים, שרואים את כתובת ה-IP שלך. כבוי: רק תמונות מהשרת של הספק שלך.

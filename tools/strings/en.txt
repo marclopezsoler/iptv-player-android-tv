@@ -47,7 +47,7 @@ m3u_file|M3U file
 m3u_file_desc|A playlist stored on this TV
 m3u_file_help|Open the .m3u file from a file manager, such as X-plore, and choose Stream. The list is copied into this app.
 free|Free channels
-free_desc|Public TV and radio, no account
+free_desc|Free TV and radio, no account
 free_pick|Choose a country
 free_note|The links come from %s and lead to the broadcasters' own streams. Some may not work, or only inside their country.
 profile_name|Profile name
@@ -131,11 +131,9 @@ style_title|Style
 view_dock|Dock
 view_rows|Rows
 view_tiles|Tiles
+style_stream|Stream
 style_glass|Liquid glass
 style_minimal|Minimal
-style_pixel|Pixel
-style_retro|Retro
-style_neon|Neon
 privacy|Privacy
 outside_art|Load pictures from other sites
 outside_art_desc|Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider's server.

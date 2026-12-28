@@ -132,11 +132,9 @@
     <string name="view_dock">Pasek</string>
     <string name="view_rows">Rzędy</string>
     <string name="view_tiles">Kafelki</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Płynne szkło</string>
     <string name="style_minimal">Minimalistyczny</string>
-    <string name="style_pixel">Piksele</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Prywatność</string>
     <string name="outside_art">Wczytuj obrazy z innych stron</string>
     <string name="outside_art_desc">Plakaty i logo często pochodzą z innych stron, które widzą wtedy Twój adres IP. Wyłączone: tylko obrazy z serwera Twojego dostawcy.</string>

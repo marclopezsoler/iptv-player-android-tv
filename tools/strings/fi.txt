@@ -131,11 +131,9 @@ style_title|Tyyli
 view_dock|Palkki
 view_rows|Rivit
 view_tiles|Ruudut
+style_stream|Stream
 style_glass|Nestemäinen lasi
 style_minimal|Minimalistinen
-style_pixel|Pikseli
-style_retro|Retro
-style_neon|Neon
 privacy|Yksityisyys
 outside_art|Lataa kuvia muilta sivustoilta
 outside_art_desc|Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.

@@ -103,7 +103,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
         if (series && list.isEmpty() && docked) Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = 26.dp).fillMaxWidth().height(134.dp).glass(), Alignment.CenterStart) { Placeholders(150.dp, 84.dp, 5, Modifier.padding(start = 15.dp)) }
         val more = similar
         if (!series && !more.isNullOrEmpty()) Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 26.dp)) {
-            Row(Modifier.padding(start = Side + 17.dp, end = Side, bottom = 9.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.padding(start = if (Look.style == Style.STREAM) Side else Side + 17.dp, end = Side, bottom = 9.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(category?.label().orEmpty(), style = Type.label, color = Ink.soft)
                 Swap(over?.title.orEmpty()) { Text(it, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
             }

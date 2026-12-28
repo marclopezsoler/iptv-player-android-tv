@@ -131,11 +131,9 @@ style_title|Стиль
 view_dock|Панель
 view_rows|Ряди
 view_tiles|Плитки
+style_stream|Stream
 style_glass|Рідке скло
 style_minimal|Мінімалізм
-style_pixel|Пікселі
-style_retro|Ретро
-style_neon|Неон
 privacy|Конфіденційність
 outside_art|Завантажувати зображення з інших сайтів
 outside_art_desc|Постери й логотипи часто надходять з інших сайтів, і ті бачать вашу IP-адресу. Вимкнено: лише зображення із сервера вашого провайдера.

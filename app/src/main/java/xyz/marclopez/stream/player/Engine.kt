@@ -100,6 +100,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         )
         .setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(15_000, 50_000, 1_200, 3_000).setTargetBufferBytes(48 * 1024 * 1024).setPrioritizeTimeOverSizeThresholds(false).build())
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+        // Otherwise the library reports every playback to Android's own statistics service.
+        .setUsePlatformDiagnostics(false)
         .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_OFF)
         .setSeekParameters(androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC)
         .build().also { it.addListener(this) }

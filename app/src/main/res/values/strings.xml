@@ -49,7 +49,7 @@
     <string name="m3u_file_desc">A playlist stored on this TV</string>
     <string name="m3u_file_help">Open the .m3u file from a file manager, such as X-plore, and choose Stream. The list is copied into this app.</string>
     <string name="free">Free channels</string>
-    <string name="free_desc">Public TV and radio, no account</string>
+    <string name="free_desc">Free TV and radio, no account</string>
     <string name="free_pick">Choose a country</string>
     <string name="free_note">The links come from %s and lead to the broadcasters\' own streams. Some may not work, or only inside their country.</string>
     <string name="profile_name">Profile name</string>
@@ -133,11 +133,9 @@
     <string name="view_dock">Dock</string>
     <string name="view_rows">Rows</string>
     <string name="view_tiles">Tiles</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Liquid glass</string>
     <string name="style_minimal">Minimal</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privacy</string>
     <string name="outside_art">Load pictures from other sites</string>
     <string name="outside_art_desc">Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider\'s server.</string>

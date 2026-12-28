@@ -132,11 +132,9 @@
     <string name="view_dock">Traka</string>
     <string name="view_rows">Redovi</string>
     <string name="view_tiles">Pločice</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Tekuće staklo</string>
     <string name="style_minimal">Minimalno</string>
-    <string name="style_pixel">Piksel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privatnost</string>
     <string name="outside_art">Učitaj slike s drugih stranica</string>
     <string name="outside_art_desc">Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.</string>

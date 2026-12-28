@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">Playlist yang tersimpan di TV ini</string>
     <string name="m3u_file_help">Buka file .m3u dari pengelola file, seperti X-plore, lalu pilih Stream. Daftarnya akan disalin ke aplikasi ini.</string>
     <string name="free">Channel gratis</string>
-    <string name="free_desc">TV dan radio publik, tanpa akun</string>
+    <string name="free_desc">TV dan radio gratis, tanpa akun</string>
     <string name="free_pick">Pilih negara</string>
     <string name="free_note">Link berasal dari %s dan mengarah ke streaming milik stasiun penyiarannya sendiri. Sebagian mungkin tidak berfungsi, atau hanya bisa diputar di negaranya.</string>
     <string name="profile_name">Nama profil</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">Dok</string>
     <string name="view_rows">Baris</string>
     <string name="view_tiles">Ubin</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Kaca cair</string>
     <string name="style_minimal">Minimalis</string>
-    <string name="style_pixel">Piksel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privasi</string>
     <string name="outside_art">Muat gambar dari situs lain</string>
     <string name="outside_art_desc">Poster dan logo sering berasal dari situs lain, yang dapat melihat alamat IP Anda. Nonaktif: hanya gambar dari server penyedia Anda.</string>

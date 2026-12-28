@@ -131,11 +131,9 @@ style_title|স্টাইল
 view_dock|ডক
 view_rows|সারি
 view_tiles|টাইল
+style_stream|Stream
 style_glass|তরল কাচ
 style_minimal|মিনিমাল
-style_pixel|পিক্সেল
-style_retro|রেট্রো
-style_neon|নিয়ন
 privacy|গোপনীয়তা
 outside_art|অন্য সাইট থেকে ছবি লোড করুন
 outside_art_desc|পোস্টার ও লোগো প্রায়ই অন্য ওয়েবসাইট থেকে আসে, যারা আপনার IP ঠিকানা দেখতে পায়। বন্ধ থাকলে: শুধু আপনার প্রদানকারীর সার্ভারের ছবি।

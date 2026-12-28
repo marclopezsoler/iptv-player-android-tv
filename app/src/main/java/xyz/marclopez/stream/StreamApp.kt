@@ -101,11 +101,8 @@ class Prefs(context: Context) {
     var subSize: Int get() = _subSize; set(v) { _subSize = v; store.edit().putInt("subSize", v).apply() }
     private var _matchRate by mutableStateOf(store.getBoolean("matchRate", true))
     var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
-    init {
-        // Off until asked for. Whoever had the app before this rule keeps what they had.
-        if (!store.contains("homeShelf")) store.edit().putBoolean("homeShelf", context.packageManager.getPackageInfo(context.packageName, 0).run { lastUpdateTime > firstInstallTime }).apply()
-    }
     private var _shelf by mutableStateOf(store.getBoolean("homeShelf", false))
+    /** What was being watched, on the TV's home screen. Off until asked for: other apps can read it there. */
     var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
     private var _art by mutableStateOf(store.getBoolean("outsideArt", true))
     /** Whether posters and logos may come from servers the viewer did not add. */
@@ -116,7 +113,7 @@ class Prefs(context: Context) {
     var style: Style get() = Look.style; set(v) { Look.style = v; store.edit().putString("style", v.name).apply() }
     init {
         Look.view = View.entries.find { it.name == store.getString("view", null) } ?: View.DOCK
-        Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.GLASS
+        Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.STREAM
     }
     private var _language by mutableStateOf(store.getString("language", "")!!)
     /** Language of the interface, or empty for the TV's own. */

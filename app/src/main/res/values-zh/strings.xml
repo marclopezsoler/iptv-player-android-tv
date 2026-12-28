@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">保存在此电视上的播放列表</string>
     <string name="m3u_file_help">请在文件管理器（如 X-plore）中打开 .m3u 文件，然后选择 Stream。列表会复制到本应用中。</string>
     <string name="free">免费频道</string>
-    <string name="free_desc">公共电视和广播，无需账号</string>
+    <string name="free_desc">免费电视和广播，无需账号</string>
     <string name="free_pick">选择国家/地区</string>
     <string name="free_note">链接来自 %s，指向各电视台和电台自己的直播源。部分链接可能无法播放，或仅限所在国家/地区观看。</string>
     <string name="profile_name">配置文件名称</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">底栏</string>
     <string name="view_rows">行</string>
     <string name="view_tiles">磁贴</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">液态玻璃</string>
     <string name="style_minimal">极简</string>
-    <string name="style_pixel">像素</string>
-    <string name="style_retro">复古</string>
-    <string name="style_neon">霓虹</string>
     <string name="privacy">隐私</string>
     <string name="outside_art">加载其他网站的图片</string>
     <string name="outside_art_desc">海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。</string>

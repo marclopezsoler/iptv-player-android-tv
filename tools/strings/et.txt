@@ -131,11 +131,9 @@ style_title|Stiil
 view_dock|Riba
 view_rows|Read
 view_tiles|Paanid
+style_stream|Stream
 style_glass|Vedel klaas
 style_minimal|Minimaalne
-style_pixel|Piksel
-style_retro|Retro
-style_neon|Neoon
 privacy|Privaatsus
 outside_art|Laadi pilte teistelt saitidelt
 outside_art_desc|Plakatid ja logod tulevad sageli teistelt saitidelt, mis näevad sinu IP-aadressi. Väljas: ainult pildid sinu teenusepakkuja serverist.

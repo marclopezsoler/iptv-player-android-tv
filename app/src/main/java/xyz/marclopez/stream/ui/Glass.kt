@@ -1,5 +1,7 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.ImageBitmap
@@ -197,12 +199,15 @@ half4 main(float2 xy) {
 @RequiresApi(33)
 private class Pane { val shader = RuntimeShader(CODE); val paint = Paint(Paint.ANTI_ALIAS_FLAG); var at by mutableStateOf(Offset.Zero) }
 
+/** The menu's shelf of cards has no panel of its own in the app's own style. */
+fun Modifier.shelf(): Modifier = if (Look.style == Style.STREAM) fillMaxWidth() else padding(horizontal = Side).fillMaxWidth().glass()
+
 /** [tone] is how much of the light behind comes through. Before Android 13, or with nothing behind it, a plain dark panel. */
 fun Modifier.glass(radius: Dp = 26.dp, tone: Float = .5f): Modifier = composed {
     val behind = LocalBehind.current
     val style = Look.style
-    val shape = remember(radius, style) { corner(radius, style) }
-    if (style != Style.GLASS) return@composed drawBehind { panel(style, radius) }.clip(shape)
+    val shape = remember(radius) { corner(radius) }
+    if (style != Style.GLASS) return@composed clip(shape).background(panel(style))
     if (Build.VERSION.SDK_INT < 33 || behind.now == null) return@composed clip(shape).background(Ink.glass).border(.75.dp, Ink.edge, shape)
     val pane = remember { Pane() }
     onGloballyPositioned { pane.at = it.positionInRoot() }.drawBehind {

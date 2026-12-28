@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">이 TV에 저장된 재생목록</string>
     <string name="m3u_file_help">X-plore 같은 파일 관리자에서 .m3u 파일을 열고 Stream을 선택하세요. 목록이 이 앱으로 복사됩니다.</string>
     <string name="free">무료 채널</string>
-    <string name="free_desc">공영 TV와 라디오, 계정 불필요</string>
+    <string name="free_desc">무료 TV와 라디오, 계정 불필요</string>
     <string name="free_pick">국가 선택</string>
     <string name="free_note">링크의 출처는 %s이며 방송사의 자체 스트림으로 연결됩니다. 일부는 작동하지 않거나 해당 국가에서만 재생될 수 있습니다.</string>
     <string name="profile_name">프로필 이름</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">독</string>
     <string name="view_rows">행</string>
     <string name="view_tiles">타일</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">리퀴드 글래스</string>
     <string name="style_minimal">미니멀</string>
-    <string name="style_pixel">픽셀</string>
-    <string name="style_retro">레트로</string>
-    <string name="style_neon">네온</string>
     <string name="privacy">개인정보 보호</string>
     <string name="outside_art">다른 사이트의 이미지 불러오기</string>
     <string name="outside_art_desc">포스터와 로고는 다른 웹사이트에서 오는 경우가 많으며, 해당 사이트가 IP 주소를 볼 수 있습니다. 끔: 제공업체 서버의 이미지만 표시합니다.</string>

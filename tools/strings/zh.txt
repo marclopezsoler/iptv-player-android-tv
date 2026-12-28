@@ -47,7 +47,7 @@ m3u_file|M3U 文件
 m3u_file_desc|保存在此电视上的播放列表
 m3u_file_help|请在文件管理器（如 X-plore）中打开 .m3u 文件，然后选择 Stream。列表会复制到本应用中。
 free|免费频道
-free_desc|公共电视和广播，无需账号
+free_desc|免费电视和广播，无需账号
 free_pick|选择国家/地区
 free_note|链接来自 %s，指向各电视台和电台自己的直播源。部分链接可能无法播放，或仅限所在国家/地区观看。
 profile_name|配置文件名称
@@ -131,11 +131,9 @@ style_title|风格
 view_dock|底栏
 view_rows|行
 view_tiles|磁贴
+style_stream|Stream
 style_glass|液态玻璃
 style_minimal|极简
-style_pixel|像素
-style_retro|复古
-style_neon|霓虹
 privacy|隐私
 outside_art|加载其他网站的图片
 outside_art_desc|海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。

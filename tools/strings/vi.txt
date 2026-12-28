@@ -47,7 +47,7 @@ m3u_file|Tệp M3U
 m3u_file_desc|Danh sách phát lưu trên TV này
 m3u_file_help|Mở tệp .m3u trong trình quản lý tệp, chẳng hạn như X-plore, rồi chọn Stream. Danh sách sẽ được sao chép vào ứng dụng này.
 free|Kênh miễn phí
-free_desc|Truyền hình và radio công cộng, không cần tài khoản
+free_desc|Truyền hình và radio miễn phí, không cần tài khoản
 free_pick|Chọn quốc gia
 free_note|Các đường liên kết lấy từ %s và dẫn đến luồng phát của chính các đài. Một số có thể không hoạt động hoặc chỉ xem được tại quốc gia của đài.
 profile_name|Tên hồ sơ
@@ -131,11 +131,9 @@ style_title|Phong cách
 view_dock|Thanh
 view_rows|Hàng
 view_tiles|Ô
+style_stream|Stream
 style_glass|Kính lỏng
 style_minimal|Tối giản
-style_pixel|Pixel
-style_retro|Retro
-style_neon|Neon
 privacy|Quyền riêng tư
 outside_art|Tải hình ảnh từ trang khác
 outside_art_desc|Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.

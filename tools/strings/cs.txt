@@ -131,11 +131,9 @@ style_title|Styl
 view_dock|Lišta
 view_rows|Řady
 view_tiles|Dlaždice
+style_stream|Stream
 style_glass|Tekuté sklo
 style_minimal|Minimální
-style_pixel|Pixel
-style_retro|Retro
-style_neon|Neon
 privacy|Soukromí
 outside_art|Načítat obrázky z jiných webů
 outside_art_desc|Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.

@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">このテレビに保存されているプレイリスト</string>
     <string name="m3u_file_help">X-ploreなどのファイルマネージャーで.m3uファイルを開き、Streamを選択してください。リストはこのアプリにコピーされます。</string>
     <string name="free">無料チャンネル</string>
-    <string name="free_desc">公共のテレビとラジオ、アカウント不要</string>
+    <string name="free_desc">無料のテレビとラジオ、アカウント不要</string>
     <string name="free_pick">国を選択</string>
     <string name="free_note">リンクは%sから提供され、各放送局の公式ストリームにつながります。再生できないものや、その国でしか視聴できないものもあります。</string>
     <string name="profile_name">プロフィール名</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">ドック</string>
     <string name="view_rows">行</string>
     <string name="view_tiles">タイル</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">リキッドガラス</string>
     <string name="style_minimal">ミニマル</string>
-    <string name="style_pixel">ピクセル</string>
-    <string name="style_retro">レトロ</string>
-    <string name="style_neon">ネオン</string>
     <string name="privacy">プライバシー</string>
     <string name="outside_art">他のサイトの画像を読み込む</string>
     <string name="outside_art_desc">ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。</string>

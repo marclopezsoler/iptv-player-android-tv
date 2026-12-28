@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream: lettore IPTV privato e open source per Android TV</title>
+<meta name="description" content="App IPTV gratuita per Android TV, Google TV e Chromecast con Google TV. Niente pubblicità, niente tracker, niente account. Guarda TV e radio gratis, o il tuo servizio Xtream Codes o M3U.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9e9ec" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme:dark)">
+<script>
+// The page follows the device. A choice made in the footer is kept in this browser and sent nowhere.
+try{
+  const s=localStorage,l=s.lang,all=["en", "es", "ca", "fr", "it", "de", "zh"],here="it";
+  if(s.theme)document.documentElement.dataset.theme=s.theme;
+  if(here==="en"){const w=l||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>all.includes(x));if(w&&w!=="en")location.replace("/"+w+"/"+location.hash)}
+}catch{}
+</script>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Stream: lettore IPTV privato e open source per Android TV">
+<meta property="og:description" content="App IPTV gratuita per Android TV, Google TV e Chromecast con Google TV. Niente pubblicità, niente tracker, niente account. Guarda TV e radio gratis, o il tuo servizio Xtream Codes o M3U.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stream.marclopez.xyz/it/">
+<meta property="og:image" content="https://stream.marclopez.xyz/site/share.jpg">
+<meta property="og:image:alt" content="Una palla di peluche bianca con occhiali 3D rossi e blu, che sorride">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="keywords" content="app IPTV per TV, lettore IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lettore M3U, Xtream Codes, canali gratuiti, radio online, guida TV, EPG, IPTV open source">
+<link rel="canonical" href="https://stream.marclopez.xyz/it/">
+<link rel="alternate" hreflang="en" href="https://stream.marclopez.xyz/">
+<link rel="alternate" hreflang="es" href="https://stream.marclopez.xyz/es/">
+<link rel="alternate" hreflang="ca" href="https://stream.marclopez.xyz/ca/">
+<link rel="alternate" hreflang="fr" href="https://stream.marclopez.xyz/fr/">
+<link rel="alternate" hreflang="it" href="https://stream.marclopez.xyz/it/">
+<link rel="alternate" hreflang="de" href="https://stream.marclopez.xyz/de/">
+<link rel="alternate" hreflang="zh-Hans" href="https://stream.marclopez.xyz/zh/">
+<link rel="alternate" hreflang="x-default" href="https://stream.marclopez.xyz/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stream", "description": "App IPTV gratuita per Android TV, Google TV e Chromecast con Google TV. Niente pubblicità, niente tracker, niente account. Guarda TV e radio gratis, o il tuo servizio Xtream Codes o M3U.", "url": "https://stream.marclopez.xyz/it/", "inLanguage": "it", "keywords": "app IPTV per TV, lettore IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lettore M3U, Xtream Codes, canali gratuiti, radio online, guida TV, EPG, IPTV open source", "alternateName": "Stream IPTV player", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android TV 9+, Google TV", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk", "sameAs": "https://github.com/marclopezsoler/iptv-player-android-tv", "image": "https://stream.marclopez.xyz/site/share.jpg", "screenshot": ["https://stream.marclopez.xyz/images/home.jpg", "https://stream.marclopez.xyz/images/live.jpg", "https://stream.marclopez.xyz/images/guide.jpg", "https://stream.marclopez.xyz/images/films.jpg"], "author": {"@type": "Person", "name": "Marc López", "url": "https://marclopez.xyz"}}</script>
+<link rel="icon" href="/site/icon.png">
+<link rel="preload" href="/site/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+/* Everything is described once for light and once for dark; the device decides, unless the footer was used. */
+:root{color-scheme:light;--bg:#e9e9ec;--fg:#0d0d10;--mute:#5f5f68;--box:#fff;--on:#fff;--lens-red:#ff4a58;--lens-blue:#2fb4f2;--round:clamp(.8rem,1.6vw,1.5rem);--pad:clamp(1.25rem,4vw,4rem)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--box:#2a2a2f;--on:#0d0d10}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--box:#2a2a2f;--on:#0d0d10}
+html{background:var(--bg)}
+body{font:450 1.0625rem/1.55 Inter,system-ui,sans-serif;font-optical-sizing:auto;color:var(--fg);overflow-x:clip}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em}
+a,button,.btn{transition:color .25s ease,background-color .25s ease,text-decoration-color .25s ease}
+a:hover{text-decoration-color:transparent}
+img{display:block;width:100%;height:auto}
+h1,h2{font-weight:650;line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(2.1rem,min(6vw,8.5vh),5.25rem);text-wrap:balance}
+:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+code{font:.92em ui-monospace,Menlo,monospace}
+
+/* The ball hangs over the edge of the first screen. That strip is extra: the next section's own screen starts below it. */
+main{--ball:min(38vw,62vh);--ball:min(38vw,62dvh);--over:calc(var(--ball)*.1)}
+.hero{position:relative;z-index:1;margin-bottom:var(--over);height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
+h1{grid-column:1/-1;text-align:center;font-size:min(27.5vw,47vh);font-size:min(27.5vw,47dvh);line-height:1.02;letter-spacing:-.055em;white-space:nowrap}
+.ball{position:absolute;left:50%;bottom:calc(var(--over)*-1);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);}
+.hero p,.get{position:relative;align-self:end;padding-bottom:clamp(1.5rem,3vw,3rem)}
+.hero p{font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;font-weight:600;white-space:nowrap}
+.btn{display:inline-block;background:var(--fg);color:var(--on);font:650 clamp(1.25rem,1.9vw,1.8rem)/1 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:.8em 1.1em;border-radius:.5em}
+.btn:hover{background:var(--mute);color:var(--on)}
+/* As tall as the three lines on the left: the button starts at their capitals, the links share their last baseline. */
+.get{justify-self:end;box-sizing:content-box;width:min(24rem,26vw);height:3.9em;font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;display:flex;flex-direction:column}
+.down{flex:1;display:flex;align-items:center;gap:.55em;margin:.29em 0 .3em;padding:0 .7em;border-radius:.5em;font-size:1em}
+.down span{font-size:.8em;line-height:1.1}
+.down svg{flex:none;width:1.15em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.down small{display:block;font-size:max(.68em,.72rem);line-height:1.2;font-weight:500;letter-spacing:0;opacity:.72}
+.links{text-align:justify;text-align-last:justify;white-space:nowrap}
+.links a{font-size:clamp(.82rem,.68em,1.05rem);font-weight:600;text-decoration:none;display:inline-block;padding:.6em 0;margin:-.6em 0;color:var(--mute)}
+.links a:hover{color:var(--fg)}
+
+/* One screen per section. On a very small screen a section grows rather than hide anything. */
+section{min-height:100vh;min-height:100dvh;padding:clamp(1.75rem,6vh,5rem) var(--pad);display:flex;flex-direction:column;justify-content:center}
+
+.looks{display:grid;align-content:center;gap:clamp(1rem,2.5vh,2rem) clamp(2rem,5vw,5rem)}
+.names{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
+.names button{font:650 clamp(1.7rem,3.3vw,3rem)/1.25 Inter,sans-serif;letter-spacing:-.03em;color:var(--mute);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
+.names button:hover{color:var(--fg)}
+.names button[aria-selected=true]{color:var(--fg)}
+.screen{position:relative;aspect-ratio:16/9;background:#18181b;border-radius:var(--round);overflow:hidden}
+.screen img{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
+.screen img.on{opacity:1}
+.cap{margin-top:.8rem;min-height:1.6em}
+@media(min-width:900px){
+  .looks{grid-template-columns:auto 1fr}
+  .looks>:first-child{grid-column:1/-1}
+  .top{display:grid;grid-template-columns:auto minmax(0,40em);gap:clamp(2rem,5vw,5rem);align-items:end;justify-content:space-between}.top h2{max-width:9em}.top p{margin:0}
+  .top~div .screen{--rest:24.5rem}
+  .screen{width:min(100%,calc((100vh - var(--rest,21rem))*16/9))}
+  .names{flex-direction:column;flex-wrap:nowrap}
+}
+
+.top p{max-width:40em;margin-top:.8rem;font-size:1.05rem}
+
+.who>p{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem);font-size:1.1rem}
+table{width:100%;border-collapse:collapse;margin-top:clamp(1.2rem,3.5vh,3rem)}
+caption{text-align:left;font-weight:700;padding-bottom:.6rem}
+th,td{text-align:left;vertical-align:baseline;padding:clamp(.3rem,1vh,.8rem) 0}
+th{font:650 clamp(1.1rem,min(2.2vw,3vh),1.9rem)/1.05 Inter,sans-serif;letter-spacing:-.03em;width:36%;padding-right:1.5rem}
+td{font-size:clamp(.9rem,2vh,1.075rem);line-height:1.4;color:var(--mute)}
+.us th,.us td{color:var(--fg);padding-bottom:clamp(.5rem,1.6vh,1.4rem);font:650 clamp(1.9rem,min(4.6vw,6vh),4rem)/1 Inter,sans-serif;letter-spacing:-.03em}
+.who .more{margin-top:clamp(1rem,2.5vh,2rem)}
+
+.ways{display:grid;gap:2.5rem clamp(1.5rem,4vw,4rem);margin:clamp(1.5rem,5vh,3.5rem) 0}
+.ways p{margin-top:.8rem;max-width:32em}
+h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.ways .type{font:600 1.125rem/1.4 ui-monospace,Menlo,monospace;background:var(--box);padding:.7em .9em;border-radius:.6rem;overflow-wrap:anywhere;user-select:all}
+@media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.ways.four{grid-template-columns:repeat(4,1fr);column-gap:clamp(1.2rem,2.5vw,2.5rem)}}
+.in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
+.in .note{max-width:52em}
+
+.gh{justify-content:space-between;gap:2.5rem}
+.gh>div:first-child{margin:auto 0}
+.gh p.say{max-width:36em;margin:1.5rem 0 2rem;font-size:1.2rem}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.acts .btn{font-size:1.25rem}.acts .alt{background:var(--box);color:var(--fg)}
+.pick{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;align-items:center}
+.pick b{min-width:5.5em}.pick a,.pick button{font:inherit;color:var(--mute);background:none;border:0;padding:.35rem 0;cursor:pointer;text-decoration:none}
+.pick a:hover,.pick button:hover,.pick [aria-current],.pick [aria-pressed=true]{color:var(--fg)}
+footer{display:grid;gap:.6rem;font-size:.95rem}
+footer p{max-width:62em}
+
+@media(max-width:1100px){.hero p{white-space:normal;max-width:25vw}.get{height:auto}.down{padding-block:.45em}.links{white-space:normal;text-align-last:left;word-spacing:.4em}}
+@media(max-width:760px){
+  main{--ball:min(74vw,45vh);--ball:min(74vw,45dvh)}
+  .hero{display:block}
+  h1{font-size:28.5vw;line-height:1.15}
+  .hero p{white-space:normal;max-width:none;padding:0;font-size:1.2rem}
+  .get{width:100%;height:auto;padding:1rem 0 0;font-size:1.2rem}.down{margin:0 0 .6em;padding:.65em .8em}.links{white-space:nowrap;text-align-last:justify;word-spacing:0}.links a{font-size:.88rem}
+  .hero p br:last-of-type{display:none}
+  th,td{display:block;width:auto}
+  td{padding:0 0 .35rem;font-size:.95rem;line-height:1.35}
+  th,.us th{padding:.35rem 0 0}.us th,.us td{display:inline-block;padding:.2rem .6rem .4rem 0}
+  section{padding-block:1.25rem}h2{font-size:2rem}h3{font-size:1.2rem}
+  th{font-size:1rem}td{font-size:.83rem;line-height:1.3;padding-bottom:.2rem}.us th,.us td{font-size:1.6rem}
+  .top p,.who>p,.gh p.say{font-size:1rem;line-height:1.45}.who .more{font-size:.9rem;line-height:1.4}
+  .ways{gap:1rem;margin:1rem 0}.ways p{font-size:.9rem;line-height:1.4;margin-top:.4rem}.ways .type{font-size:.9rem;padding:.5em .8em}.in .note{font-size:.8rem;line-height:1.4}
+  .gh{gap:1.2rem}.gh p.say{margin:1rem 0 1.2rem}.acts .btn{font-size:1.05rem}footer{font-size:.8rem;line-height:1.4;gap:.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <h1>Stream</h1>
+    <img class="ball" src="/site/hero.webp" width="1500" height="1500" alt="Una palla di peluche bianca con occhiali 3D rossi e blu, che sorride" fetchpriority="high">
+    <p>Un lettore IPTV privato.<br>Niente pubblicità né tracker,<br> niente account.</p>
+    <nav class="get" aria-label="Stream">
+      <a class="btn down" href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Scarica Stream<small>Gratis, per Android&nbsp;TV</small></span></a>
+      <span class="links"><a href="#install">Installare</a> <a href="#connect">Collegare</a> <a href="#privacy">Privacy</a> <a href="https://github.com/marclopezsoler/iptv-player-android-tv">GitHub</a></span>
+    </nav>
+  </div>
+
+  <section class="looks">
+    <h2>Vestilo come vuoi</h2>
+    <div class="names" role="tablist" aria-label="Vestilo come vuoi">
+      <button role="tab" aria-selected="true" data-img="home" data-say="Il film riempie lo schermo, il resto sta in una riga.">Barra</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="rows" data-say="Menu in alto, locandine sotto.">Righe</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="tiles" data-say="Diretta, Film e Serie, a un clic.">Riquadri</button>
+    </div>
+    <div>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/home.webp" width="1920" height="1080" alt="Il film riempie lo schermo, il resto sta in una riga."></div>
+      <p class="cap" aria-live="polite">Il film riempie lo schermo, il resto sta in una riga.</p>
+    </div>
+  </section>
+
+  <section class="looks">
+    <div class="top"><h2>Accendi e c'è la TV</h2><p>Scegli un Paese e Stream carica i suoi canali e le radio gratuite, dalle liste di TDTChannels, Free-TV e Radio Browser. Alcuni si vedono solo nel loro Paese. Senza registrazione. Paghi già un servizio? Accedi con Xtream Codes, un link M3U o un file M3U.</p></div>
+    <div class="names" role="tablist" aria-label="Accendi e c'è la TV">
+      <button role="tab" aria-selected="true" data-img="live" data-say="Fermati un attimo su un canale e parte dietro il menu.">In diretta</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="radio" data-say="La radio è accanto ai canali TV.">Radio</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="guide" data-say="Cosa c'è ora e dopo, se la fonte lo include.">Guida</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="Tutte le categorie in un menu laterale. Ricorda dove eri rimasto, solo sulla tua TV.">Film</button>
+    </div>
+    <div>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="Fermati un attimo su un canale e parte dietro il menu."></div>
+      <p class="cap" aria-live="polite">Fermati un attimo su un canale e parte dietro il menu.</p>
+    </div>
+  </section>
+
+  <section class="who" id="privacy">
+    <h2>Chi sa cosa guardi?</h2>
+    <p>Installi Stream e non contatta nessuno. Quando aggiungi una fonte, si collega solo a quelli di questo elenco.</p>
+    <table>
+      <caption>Cosa può vedere ciascuno</caption>
+      <tr class="us"><th scope="row">Noi</th><td>Niente</td></tr>
+      <tr><th scope="row">Il tuo fornitore</th><td>Il tuo indirizzo IP, le credenziali e ciò che apri.</td></tr>
+      <tr><th scope="row">Il tuo operatore internet</th><td>A quali server ti colleghi. Se il tuo fornitore TV offre solo <code>http</code> non cifrato, anche le credenziali e ciò che guardi. Le impostazioni lo indicano.</td></tr>
+      <tr><th scope="row">L'emittente</th><td>Il tuo indirizzo IP e il canale. I canali possono avere la propria pubblicità.</td></tr>
+      <tr><th scope="row">Le liste di canali gratuiti</th><td>Il tuo indirizzo IP e il Paese scelto. Solo se le usi.</td></tr>
+      <tr><th scope="row">I siti delle locandine</th><td>Il tuo indirizzo IP e l'immagine. Per i canali gratuiti della Spagna sono soprattutto Facebook e X. Puoi disattivarli.</td></tr>
+      <tr><th scope="row">La schermata Home della TV</th><td>Niente, finché non lo attivi nelle impostazioni.</td></tr>
+    </table>
+    <p class="more">Sulla TV, le tue credenziali sono salvate cifrate, con una chiave che la TV crea e conserva. Noi non l'abbiamo, quindi non possiamo leggerla, reimpostarla o consegnarla. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">Verificalo nel codice</a></p>
+  </section>
+
+  <section class="in" id="install">
+    <h2>Mettilo sulla tua TV</h2>
+    <div class="ways">
+      <div><h3>Digita un indirizzo</h3><p>Installa <b>Downloader</b> da Google Play sulla TV, aprilo e digita:</p><p class="type">stream.marclopez.xyz/tv</p><p>Scarica Stream e ti propone di installarlo. Senza computer né chiavetta.</p></div>
+      <div><h3>Con gli aggiornamenti</h3><p>Aggiungi questo indirizzo in <a href="https://obtainium.imranr.dev">Obtainium</a>, un'app open source che installa dalla fonte e ti avvisa delle nuove versioni:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
+      <div><h3>Usa il file</h3><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">Scarica stream.apk</a>, copialo sulla TV con una chiavetta USB e aprilo con un gestore di file. Oppure da un computer:</p><p class="type">adb install stream.apk</p></div>
+    </div>
+    <p class="note">La prima volta Android chiede il permesso di installare. Downloader e Obtainium sono di terzi. Downloader si apre su una pagina con pubblicità e tracker: scegli «Reject All». Richiede Android 9 o successivo; provato su un Chromecast con Google TV. L'app parla 49 lingue, tradotte da un'IA.</p>
+  </section>
+
+  <section class="in" id="connect">
+    <div><h2>Come collegarti</h2><p class="lead">Apri Stream e scegli uno dei quattro modi per entrare. Puoi aggiungerne altri in Impostazioni: ognuno è un profilo a parte.</p></div>
+    <div class="ways four">
+      <div><h3>Canali gratuiti</h3><p>Nessun account, nessun dato. Scegli un Paese e si caricano TV e radio.</p></div>
+      <div><h3>Xtream Codes</h3><p>Per un servizio a pagamento. Il fornitore ti dà tre cose: indirizzo del server, nome utente e password. Scrivile così come sono:</p><p class="type">tv.example.com:8080</p></div>
+      <div><h3>Link M3U</h3><p>Il fornitore ti ha dato un solo indirizzo lungo. Scrivilo per intero. Se contiene nome utente e password, Stream propone Xtream Codes, che carica più contenuti.</p><p class="type">example.com/list.m3u</p></div>
+      <div><h3>File M3U</h3><p>Metti il file .m3u sulla TV, aprilo con un gestore di file e scegli Stream. Chiede conferma prima di aggiungerlo.</p></div>
+    </div>
+    <p class="note"><b>Dal telefono si scrive meglio:</b> il telecomando dell'app Google TV ha la tastiera. <b>Senza http:// né https://</b>, Stream prova prima la connessione cifrata. <b>Non si collega?</b> Stream ti dice perché. Controlla le maiuscole, il numero dopo i due punti e se il tuo piano consente più dispositivi insieme. Stream non vende né fornisce account.</p>
+  </section>
+
+  <section class="gh">
+    <div>
+    <h2>È anche tuo</h2>
+    <p class="say">Tutto il codice è pubblico, con licenza GPL-3.0. Una stella aiuta gli altri a trovarlo. Un fork lo rende tuo. Una traduzione migliore o un bug segnalato lo migliora per tutti.</p>
+    <div class="acts"><a class="btn" href="https://github.com/marclopezsoler/iptv-player-android-tv">★ Stella su GitHub</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv/fork">Fai un fork</a><a class="btn alt" href="https://github.com/marclopezsoler/iptv-player-android-tv/issues">Segnala o proponi</a></div>
+    </div>
+<footer>
+  <nav class="pick" aria-label="Lingua"><b>Lingua</b> <a href="/" lang="en" hreflang="en" data-lang="en">English</a> <a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a> <a href="/ca/" lang="ca" hreflang="ca" data-lang="ca">Català</a> <a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a> <a href="/it/" lang="it" hreflang="it" data-lang="it" aria-current=page>Italiano</a> <a href="/de/" lang="de" hreflang="de" data-lang="de">Deutsch</a> <a href="/zh/" lang="zh" hreflang="zh" data-lang="zh">中文</a></nav>
+  <div class="pick" role="group" aria-label="Tema"><b>Tema</b> <button data-theme="">Dispositivo</button> <button data-theme="light">Chiaro</button> <button data-theme="dark">Scuro</button></div>
+  <p>Stream è solo un lettore. Non ospita canali, film o serie. Usalo con un servizio a cui hai diritto, o con i canali gratuiti.</p>
+  <p>Nomi e loghi dei canali appartengono alle emittenti. Nessun legame con emittenti, fornitori IPTV o Google.</p>
+  <p>Fatto da <a href="https://marclopez.xyz">Marc López</a>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv">GitHub</a>, GPL-3.0. <a href="/CREDITS.txt">Licenze</a>.</p>
+</footer>
+  </section>
+</main>
+<script>
+const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
+document.querySelectorAll('.looks').forEach(part=>{
+  const tabs=[...part.querySelectorAll('[role=tab]')],box=part.querySelector('.screen'),cap=part.querySelector('.cap');
+  let want;
+  async function pick(t,focus){
+    tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1});
+    if(focus)t.focus();
+    const n=want=t.dataset.img;cap.textContent=t.dataset.say;
+    let i=box.querySelector(`[src="/site/${n}.webp"]`);
+    if(!i){i=new Image(1920,1080);i.src=`/site/${n}.webp`;i.alt=t.dataset.say;box.append(i)}
+    try{await i.decode()}catch{}
+    if(want===n)for(const o of box.children){o.classList.toggle('on',o===i);o.setAttribute('aria-hidden',o!==i)}
+  }
+  tabs.forEach((t,k)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d=step[e.key];if(d){e.preventDefault();pick(tabs[(k+d+tabs.length)%tabs.length],true)}}});
+});
+const root=document.documentElement,themes=document.querySelectorAll('button[data-theme]');
+const mark=()=>themes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===(root.dataset.theme||'')));
+themes.forEach(b=>b.onclick=()=>{const v=b.dataset.theme;if(v)root.dataset.theme=v;else delete root.dataset.theme;try{v?localStorage.theme=v:localStorage.removeItem('theme')}catch{}mark()});mark();
+document.querySelectorAll('[data-lang]').forEach(a=>a.onclick=()=>{try{localStorage.lang=a.dataset.lang}catch{}});
+</script>
+</body>
+</html>

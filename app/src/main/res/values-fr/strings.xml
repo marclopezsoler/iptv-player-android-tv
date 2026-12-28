@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">Une liste enregistrée sur ce téléviseur</string>
     <string name="m3u_file_help">Ouvrez le fichier .m3u depuis un gestionnaire de fichiers, comme X-plore, et choisissez Stream. La liste est copiée dans l\'application.</string>
     <string name="free">Chaînes gratuites</string>
-    <string name="free_desc">TV et radio publiques, sans compte</string>
+    <string name="free_desc">TV et radio gratuites, sans compte</string>
     <string name="free_pick">Choisissez un pays</string>
     <string name="free_note">Les liens proviennent de %s et mènent aux flux des diffuseurs eux-mêmes. Certains peuvent ne pas fonctionner, ou seulement dans leur pays.</string>
     <string name="profile_name">Nom du profil</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">Barre</string>
     <string name="view_rows">Rangées</string>
     <string name="view_tiles">Mosaïque</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Verre liquide</string>
     <string name="style_minimal">Minimaliste</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Rétro</string>
-    <string name="style_neon">Néon</string>
     <string name="privacy">Confidentialité</string>
     <string name="outside_art">Charger les images d\'autres sites</string>
     <string name="outside_art_desc">Les affiches et logos viennent souvent d\'autres sites, qui voient alors votre adresse IP. Désactivé : seulement les images du serveur de votre fournisseur.</string>

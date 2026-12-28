@@ -132,11 +132,9 @@
     <string name="view_dock">Панель</string>
     <string name="view_rows">Ряди</string>
     <string name="view_tiles">Плитки</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Рідке скло</string>
     <string name="style_minimal">Мінімалізм</string>
-    <string name="style_pixel">Пікселі</string>
-    <string name="style_retro">Ретро</string>
-    <string name="style_neon">Неон</string>
     <string name="privacy">Конфіденційність</string>
     <string name="outside_art">Завантажувати зображення з інших сайтів</string>
     <string name="outside_art_desc">Постери й логотипи часто надходять з інших сайтів, і ті бачать вашу IP-адресу. Вимкнено: лише зображення із сервера вашого провайдера.</string>

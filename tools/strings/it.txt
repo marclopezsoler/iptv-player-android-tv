@@ -131,11 +131,9 @@ style_title|Stile
 view_dock|Barra
 view_rows|Righe
 view_tiles|Riquadri
+style_stream|Stream
 style_glass|Vetro liquido
 style_minimal|Minimal
-style_pixel|Pixel
-style_retro|Retrò
-style_neon|Neon
 privacy|Privacy
 outside_art|Carica immagini da altri siti
 outside_art_desc|Locandine e loghi arrivano spesso da altri siti, che vedono il tuo indirizzo IP. Disattivato: solo immagini dal server del tuo fornitore.

@@ -131,11 +131,9 @@ style_title|Estil
 view_dock|Barra
 view_rows|Files
 view_tiles|Mosaic
+style_stream|Stream
 style_glass|Vidre líquid
 style_minimal|Minimal
-style_pixel|Píxel
-style_retro|Retro
-style_neon|Neó
 privacy|Privadesa
 outside_art|Carrega imatges d'altres webs
 outside_art_desc|Els cartells i logotips sovint venen d'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.

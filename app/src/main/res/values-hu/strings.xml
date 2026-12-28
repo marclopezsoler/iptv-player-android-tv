@@ -132,11 +132,9 @@
     <string name="view_dock">Sáv</string>
     <string name="view_rows">Sorok</string>
     <string name="view_tiles">Csempék</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Folyékony üveg</string>
     <string name="style_minimal">Minimalista</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retró</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Adatvédelem</string>
     <string name="outside_art">Képek betöltése más webhelyekről</string>
     <string name="outside_art_desc">A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.</string>

@@ -47,7 +47,7 @@ m3u_file|Fichier M3U
 m3u_file_desc|Une liste enregistrée sur ce téléviseur
 m3u_file_help|Ouvrez le fichier .m3u depuis un gestionnaire de fichiers, comme X-plore, et choisissez Stream. La liste est copiée dans l'application.
 free|Chaînes gratuites
-free_desc|TV et radio publiques, sans compte
+free_desc|TV et radio gratuites, sans compte
 free_pick|Choisissez un pays
 free_note|Les liens proviennent de %s et mènent aux flux des diffuseurs eux-mêmes. Certains peuvent ne pas fonctionner, ou seulement dans leur pays.
 profile_name|Nom du profil
@@ -131,11 +131,9 @@ style_title|Style
 view_dock|Barre
 view_rows|Rangées
 view_tiles|Mosaïque
+style_stream|Stream
 style_glass|Verre liquide
 style_minimal|Minimaliste
-style_pixel|Pixel
-style_retro|Rétro
-style_neon|Néon
 privacy|Confidentialité
 outside_art|Charger les images d'autres sites
 outside_art_desc|Les affiches et logos viennent souvent d'autres sites, qui voient alors votre adresse IP. Désactivé : seulement les images du serveur de votre fournisseur.

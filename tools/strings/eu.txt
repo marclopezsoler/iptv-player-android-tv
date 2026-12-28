@@ -131,11 +131,9 @@ style_title|Estiloa
 view_dock|Barra
 view_rows|Errenkadak
 view_tiles|Mosaikoa
+style_stream|Stream
 style_glass|Beira likidoa
 style_minimal|Minimalista
-style_pixel|Pixela
-style_retro|Retroa
-style_neon|Neoia
 privacy|Pribatutasuna
 outside_art|Kargatu irudiak beste webgune batzuetatik
 outside_art_desc|Kartelak eta logotipoak beste webgune batzuetatik etorri ohi dira, eta haiek zure IP helbidea ikusten dute. Desaktibatuta: zure hornitzailearen zerbitzariko irudiak soilik.

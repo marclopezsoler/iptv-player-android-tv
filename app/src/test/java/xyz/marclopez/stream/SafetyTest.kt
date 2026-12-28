@@ -66,6 +66,7 @@ class SafetyTest {
         val found = File("src/main/java").walk().filter { it.extension == "kt" }
             .flatMap { Regex("https?://([a-z0-9-]+(?:\\.[a-z0-9-]+)+)").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
         assertEquals(setOf("www.tdtchannels.com", "raw.githubusercontent.com", "all.api.radio-browser.info"), found)
+        assertTrue(File("src/main/java").walk().filter { it.extension == "kt" && "ExoPlayer.Builder(" in it.readText() }.all { "setUsePlatformDiagnostics(false)" in it.readText() })
         val libraries = File("build.gradle.kts").readText()
         for (no in listOf("firebase", "gms", "analytics", "crashlytics", "sentry", "ads", "webkit")) assertFalse(no, Regex("libs\\.[a-z.]*$no").containsMatchIn(libraries))
     }
@@ -84,10 +85,10 @@ class SafetyTest {
         assertFalse(Prefs(context).homeShelf)
         Prefs(context).homeShelf = true
         assertTrue(Prefs(context).homeShelf)
-        // An update from a version without this rule leaves things as they were.
+        // Neither an update nor cleared data turns it on.
         context.getSharedPreferences("settings", 0).edit().clear().commit()
         org.robolectric.Shadows.shadowOf(context.packageManager).getInternalMutablePackageInfo(context.packageName).lastUpdateTime = Long.MAX_VALUE
-        assertTrue(Prefs(context).homeShelf)
+        assertFalse(Prefs(context).homeShelf)
     }
 
     @Test fun onlyNetworkAddressesPlay() {

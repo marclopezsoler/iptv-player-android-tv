@@ -132,11 +132,9 @@
     <string name="view_dock">Barra</string>
     <string name="view_rows">Files</string>
     <string name="view_tiles">Mosaic</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Vidre líquid</string>
     <string name="style_minimal">Minimal</string>
-    <string name="style_pixel">Píxel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neó</string>
     <string name="privacy">Privadesa</string>
     <string name="outside_art">Carrega imatges d\'altres webs</string>
     <string name="outside_art_desc">Els cartells i logotips sovint venen d\'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.</string>

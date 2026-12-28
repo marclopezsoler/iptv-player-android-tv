@@ -131,11 +131,9 @@ style_title|Стил
 view_dock|Трака
 view_rows|Редови
 view_tiles|Плочице
+style_stream|Stream
 style_glass|Течно стакло
 style_minimal|Минимално
-style_pixel|Пиксел
-style_retro|Ретро
-style_neon|Неон
 privacy|Приватност
 outside_art|Учитај слике са других сајтова
 outside_art_desc|Постери и логотипи често долазе са других сајтова, који тада виде вашу IP адресу. Искључено: само слике са сервера вашег провајдера.

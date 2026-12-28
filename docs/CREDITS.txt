@@ -1,0 +1,26 @@
+Pictures
+
+The films shown in the pictures of this project are open films by Blender Studio.
+(c) Blender Foundation, https://studio.blender.org
+Licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: cropped, titles added, shown inside the app.
+
+- Sprite Fright (2021): https://studio.blender.org/projects/sprite-fright/
+- Charge (2022): https://studio.blender.org/projects/charge/
+- Spring (2019): https://studio.blender.org/projects/spring/
+- Sintel (2010): https://studio.blender.org/projects/sintel/
+- Cosmos Laundromat (2015): https://studio.blender.org/projects/cosmos-laundromat/
+- Agent 327 (2017): https://studio.blender.org/projects/agent-327/
+- Wing It! (2023): https://studio.blender.org/projects/wing-it/
+- Tears of Steel (2012): https://studio.blender.org/projects/tears-of-steel/
+- Big Buck Bunny (2008): https://studio.blender.org/projects/big-buck-bunny/
+- Hero (2018): https://studio.blender.org/projects/hero/
+- Coffee Run (2020): https://studio.blender.org/projects/coffee-run/
+- Elephants Dream (2006): https://studio.blender.org/projects/elephants-dream/
+- Caminandes: Llamigos (2016): https://studio.blender.org/projects/caminandes-3/
+- Glass Half (2015): https://studio.blender.org/projects/glass-half/
+- The Daily Dweebs (2017): https://studio.blender.org/projects/dailydweebs/
+
+Channel names and logos belong to their broadcasters.
+
+Typeface: Inter, under the SIL Open Font License, see Inter-LICENSE.txt

@@ -132,11 +132,9 @@
     <string name="view_dock">Balk</string>
     <string name="view_rows">Rijen</string>
     <string name="view_tiles">Tegels</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Vloeibaar glas</string>
     <string name="style_minimal">Minimaal</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Privacy</string>
     <string name="outside_art">Afbeeldingen van andere sites laden</string>
     <string name="outside_art_desc">Posters en logo\'s komen vaak van andere websites, die dan je IP-adres zien. Uit: alleen afbeeldingen van de server van je aanbieder.</string>

@@ -132,11 +132,9 @@
     <string name="view_dock">Palkki</string>
     <string name="view_rows">Rivit</string>
     <string name="view_tiles">Ruudut</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Nestemäinen lasi</string>
     <string name="style_minimal">Minimalistinen</string>
-    <string name="style_pixel">Pikseli</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Yksityisyys</string>
     <string name="outside_art">Lataa kuvia muilta sivustoilta</string>
     <string name="outside_art_desc">Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.</string>

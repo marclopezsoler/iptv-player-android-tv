@@ -48,7 +48,7 @@
     <string name="m3u_file_desc">اس TV پر محفوظ پلے لسٹ</string>
     <string name="m3u_file_help">کسی فائل مینیجر، جیسے X-plore، سے .m3u فائل کھولیں اور Stream منتخب کریں۔ فہرست اس ایپ میں کاپی ہو جاتی ہے۔</string>
     <string name="free">مفت چینلز</string>
-    <string name="free_desc">عوامی TV اور ریڈیو، اکاؤنٹ کے بغیر</string>
+    <string name="free_desc">مفت TV اور ریڈیو، اکاؤنٹ کے بغیر</string>
     <string name="free_pick">ملک منتخب کریں</string>
     <string name="free_note">یہ لنکس %s سے لیے گئے ہیں اور نشریاتی اداروں کی اپنی اسٹریمز پر لے جاتے ہیں۔ ممکن ہے کچھ نہ چلیں، یا صرف اپنے ملک میں چلیں۔</string>
     <string name="profile_name">پروفائل کا نام</string>
@@ -132,11 +132,9 @@
     <string name="view_dock">ڈاک</string>
     <string name="view_rows">قطاریں</string>
     <string name="view_tiles">ٹائلیں</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">مائع شیشہ</string>
     <string name="style_minimal">سادہ</string>
-    <string name="style_pixel">پکسل</string>
-    <string name="style_retro">ریٹرو</string>
-    <string name="style_neon">نیون</string>
     <string name="privacy">رازداری</string>
     <string name="outside_art">دوسری سائٹس سے تصاویر لوڈ کریں</string>
     <string name="outside_art_desc">پوسٹر اور لوگو اکثر دوسری ویب سائٹس سے آتے ہیں، جو آپ کا IP پتہ دیکھ سکتی ہیں۔ بند: صرف آپ کے فراہم کنندہ کے سرور کی تصاویر۔</string>

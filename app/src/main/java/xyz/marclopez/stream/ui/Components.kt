@@ -52,13 +52,14 @@ import coil3.request.crossfade
 import kotlinx.coroutines.delay
 
 object Ink {
-    private fun of(plain: Long, pixel: Long, retro: Long, neon: Long) = Color(when (Look.style) { Style.PIXEL -> pixel; Style.RETRO -> retro; Style.NEON -> neon; else -> plain })
-    val ground get() = of(0xFF07090D, 0xFF0C0D18, 0xFF140B07, 0xFF05060F)
-    val raised get() = of(0xFF151B23, 0xFF1B1E38, 0xFF2B1710, 0xFF0E1330)
-    val lit get() = of(0xFF2B333E, 0xFF35408C, 0xFF5A3120, 0xFF26306B)
+    private fun of(own: Long, other: Long) = Color(if (Look.style == Style.STREAM) own else other)
+    val ground get() = of(0xFF0E0E10, 0xFF07090D)
+    val raised get() = of(0xFF1E1E22, 0xFF151B23)
+    val lit get() = of(0xFF37373E, 0xFF2B333E)
     /** The highlight, and what is written on it. */
-    val hi get() = accent(Look.style)
-    val onHi get() = if (Look.style == Style.RETRO) Color(0xFF2A160C) else Color(0xFF0B0B0D)
+    val hi = Color.White
+    val onHi = Color(0xFF0B0B0D)
+    val onFlat = Color(0xFF0D0D10)
     val glass = Color(0xBD090E14)
     val edge = Color(0x2EFFFFFF)
     val text = Color(0xFFF5F5F7)
@@ -69,30 +70,16 @@ object Ink {
 private fun inter(w: Int) = Font(R.font.inter, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 val Inter = FontFamily(inter(300), inter(400), inter(500), inter(600), inter(700))
 
-private val Families = mapOf(Style.PIXEL to FontFamily(Font(R.font.pixel)), Style.RETRO to FontFamily(Font(R.font.retro)), Style.NEON to FontFamily(listOf(400, 500, 600, 700).map { Font(R.font.neo, FontWeight(it), variationSettings = FontVariation.Settings(FontVariation.weight(it))) }))
-
 object Type {
     private val made = HashMap<String, TextStyle>()
 
-    /** Letters missing from a style's font come from the TV's own. */
-    private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0, big: Boolean = false): TextStyle = made.getOrPut("${Look.style}/$size/$w/$line") {
-        val style = Look.style
-        val k = if (style == Style.PIXEL) 1.2f else 1f
-        TextStyle(
-            fontFamily = Families[style] ?: Inter, fontSize = (size * k).sp, fontWeight = FontWeight(w), lineHeight = maxOf(line.toFloat(), size * k * 1.1f).sp, color = Ink.text,
-            letterSpacing = (if (style <= Style.MINIMAL) spacing else 0.0).sp, fontSynthesis = FontSynthesis.None,
-            shadow = when {
-                !big -> null
-                style == Style.PIXEL -> Shadow(Color(0xE6000000), Offset(size * .1f, size * .1f), .01f)
-                style == Style.RETRO -> Shadow(Color(0xFFB4441F), Offset(size * .08f, size * .08f), .01f)
-                style == Style.NEON -> Shadow(Color(0xFFFF2BD6), Offset.Zero, 20f)
-                else -> null
-            },
-        )
+    /** Letters missing from the font come from the TV's own. */
+    private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0): TextStyle = made.getOrPut("$size/$w/$line") {
+        TextStyle(fontFamily = Inter, fontSize = size.sp, fontWeight = FontWeight(w), lineHeight = maxOf(line.toFloat(), size * 1.1f).sp, color = Ink.text, letterSpacing = spacing.sp, fontSynthesis = FontSynthesis.None)
     }
-    /** Thin and large, as on the TV's own home screen. */
-    fun display(size: Int) = s(size, 300, (size * 1.1).toInt(), -.045 * size, true)
-    val title get() = s(27, 500, 33, -0.5, true)
+    /** Heavy in the app's own style, thin and large in the others. */
+    fun display(size: Int) = s(size, if (Look.style == Style.STREAM) 700 else 300, (size * 1.1).toInt(), -.045 * size)
+    val title get() = if (Look.style == Style.STREAM) s(28, 700, 33, -1.0) else s(27, 500, 33, -0.5)
     val row get() = s(17, 600)
     val label get() = s(14, 600)
     val body get() = s(14, 400, 20)
@@ -175,7 +162,7 @@ fun Focusable(
 
 @Composable
 fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, onFocus: () -> Unit = {}) {
-    Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = round(), ring = false, onFocus = onFocus) { focused ->
+    Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
         val fg = if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
         Row(
             Modifier.glass().wash(if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = 18.dp, vertical = 9.dp),
@@ -190,9 +177,9 @@ fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, m
 @Composable
 fun Picture(url: Any?, title: String, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Crop, plain: Boolean = true, high: Boolean = false) {
     var failed by remember(url) { mutableStateOf(url == null || url == "") }
-    Box(modifier.background(Ink.raised), contentAlignment = Alignment.Center) {
+    Box(modifier.background(if (failed) flat(title) else Ink.raised), contentAlignment = Alignment.Center) {
         if (failed) {
-            if (plain) Text(title, Modifier.padding(10.dp), style = Type.label, color = Ink.soft, maxLines = 5, overflow = TextOverflow.Ellipsis)
+            if (plain) Text(title, Modifier.align(Alignment.BottomStart).padding(10.dp), style = Type.row.copy(lineHeight = 19.sp), color = Ink.onFlat, maxLines = 5, overflow = TextOverflow.Ellipsis)
         } else AsyncImage(url, null, Modifier.fillMaxSize(), contentScale = scale, alignment = if (high) BiasAlignment(0f, -.5f) else Alignment.Center, onError = { failed = true })
     }
 }
@@ -210,7 +197,7 @@ fun SoftBackdrop(url: String?, modifier: Modifier = Modifier, alpha: Float = .45
 @Composable
 fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color: Color = Ink.hi) = Box(
     modifier.height(height).drawBehind {
-        val r = CornerRadius(if (Look.style == Style.PIXEL) 0f else size.height / 2)
+        val r = CornerRadius(size.height / 2)
         drawRoundRect(Color(0x55FFFFFF), cornerRadius = r)
         val done = size.width * fraction.coerceIn(0f, 1f)
         val from = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - done else 0f
@@ -251,11 +238,17 @@ fun ChannelCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Un
     }
 }
 
+/** "Aurora One" is AO, "Copper" is CO. */
+private fun initials(name: String) = name.split(' ').filter { it.firstOrNull()?.isLetterOrDigit() == true }.let { w -> if (w.size > 1) "${w[0].first()}${w[1].first()}" else name.take(2) }.uppercase()
+
 @Composable
-fun Logo(item: Item, modifier: Modifier, inset: Dp = 7.dp) = Box(modifier.background(Ink.raised), contentAlignment = Alignment.Center) {
+fun Logo(item: Item, modifier: Modifier, inset: Dp = 7.dp) {
     var broken by remember(item.poster) { mutableStateOf(false) }
-    if (item.poster == null || broken) Text(item.title.take(2).uppercase(), style = Type.row, color = Ink.soft)
+    val none = item.poster.isNullOrEmpty() || broken
+    Box(modifier.background(if (none) flat(item.title) else Ink.raised), contentAlignment = Alignment.Center) {
+    if (none) Text(initials(item.title), style = Type.row, color = Ink.onFlat, maxLines = 1)
     else AsyncImage(item.poster, null, Modifier.fillMaxSize().padding(inset), contentScale = ContentScale.Fit, onError = { broken = true })
+    }
 }
 
 @Composable

@@ -132,11 +132,9 @@
     <string name="view_dock">Stika</string>
     <string name="view_rows">Raðir</string>
     <string name="view_tiles">Flísar</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Fljótandi gler</string>
     <string name="style_minimal">Einfalt</string>
-    <string name="style_pixel">Pixlar</string>
-    <string name="style_retro">Retró</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Persónuvernd</string>
     <string name="outside_art">Sækja myndir af öðrum vefjum</string>
     <string name="outside_art_desc">Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.</string>

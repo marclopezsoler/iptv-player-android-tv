@@ -146,7 +146,7 @@ private fun BoxScope.About(m: ScreenMemory, c: Item) {
     val next = guide.firstOrNull { it.start > time }
     Column(Modifier.align(Alignment.BottomStart).padding(start = 22.dp, end = Side, bottom = MenuSpace + 26.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(7.dp).clip(round()).background(Ink.live))
+            Box(Modifier.size(7.dp).clip(CircleShape).background(Ink.live))
             Swap(if (on == null) stringResource(R.string.live) else c.title) { Text(it, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
         Spacer(Modifier.height(6.dp))

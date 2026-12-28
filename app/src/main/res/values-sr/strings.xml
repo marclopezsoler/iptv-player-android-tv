@@ -132,11 +132,9 @@
     <string name="view_dock">Трака</string>
     <string name="view_rows">Редови</string>
     <string name="view_tiles">Плочице</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Течно стакло</string>
     <string name="style_minimal">Минимално</string>
-    <string name="style_pixel">Пиксел</string>
-    <string name="style_retro">Ретро</string>
-    <string name="style_neon">Неон</string>
     <string name="privacy">Приватност</string>
     <string name="outside_art">Учитај слике са других сајтова</string>
     <string name="outside_art_desc">Постери и логотипи често долазе са других сајтова, који тада виде вашу IP адресу. Искључено: само слике са сервера вашег провајдера.</string>

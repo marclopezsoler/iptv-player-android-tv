@@ -132,11 +132,9 @@
     <string name="view_dock">Bară</string>
     <string name="view_rows">Rânduri</string>
     <string name="view_tiles">Dale</string>
+    <string name="style_stream">Stream</string>
     <string name="style_glass">Sticlă lichidă</string>
     <string name="style_minimal">Minimalist</string>
-    <string name="style_pixel">Pixel</string>
-    <string name="style_retro">Retro</string>
-    <string name="style_neon">Neon</string>
     <string name="privacy">Confidențialitate</string>
     <string name="outside_art">Încarcă imagini de pe alte site-uri</string>
     <string name="outside_art_desc">Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.</string>

@@ -47,7 +47,7 @@ m3u_file|Fail M3U
 m3u_file_desc|Senarai main yang disimpan pada TV ini
 m3u_file_help|Buka fail .m3u daripada pengurus fail, seperti X-plore, kemudian pilih Stream. Senarai akan disalin ke dalam apl ini.
 free|Saluran percuma
-free_desc|TV dan radio awam, tanpa akaun
+free_desc|TV dan radio percuma, tanpa akaun
 free_pick|Pilih negara
 free_note|Pautan diperoleh daripada %s dan menghala ke strim penyiar itu sendiri. Sesetengahnya mungkin tidak berfungsi, atau hanya boleh ditonton di negara asalnya.
 profile_name|Nama profil
@@ -131,11 +131,9 @@ style_title|Gaya
 view_dock|Dok
 view_rows|Baris
 view_tiles|Jubin
+style_stream|Stream
 style_glass|Kaca cecair
 style_minimal|Minimalis
-style_pixel|Piksel
-style_retro|Retro
-style_neon|Neon
 privacy|Privasi
 outside_art|Muatkan gambar dari laman lain
 outside_art_desc|Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.
