@@ -22,7 +22,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Poster websites: Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.
 - Your TV's home screen: Nothing, until you turn it on in Settings.
 
-On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over.
+On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded.
 
 ## Install
 
