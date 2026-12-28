@@ -21,9 +21,13 @@ def place(im, cx, cy, width):
     im.paste(m, (round(cx - m.width / 2), round(cy - m.height / 2)), m)
 
 
-# Phones cut the launcher icon to their own shape, so the ball stands alone and well inside, over a plain ground.
+# The amazed face of the website's large picture.
+wow = Image.open(f"{root}/docs/site/hero.webp").convert("RGBA")
+wow = wow.crop(wow.getchannel("A").point(lambda v: 255 * (v > 128)).getbbox())
+
+# Phones cut the launcher icon to their own shape and never leave it see-through. The ball is larger than that shape, so its fur is all there is.
 os.makedirs(f"{res}/mipmap-anydpi", exist_ok=True)
-fore = Image.new("RGBA", (432, 432)); m = mark.resize((250, round(250 * mark.height / mark.width)), Image.LANCZOS); fore.paste(m, (91, round(216 - m.height / 2)), m)
+fore = Image.new("RGBA", (432, 432)); m = wow.resize((336, round(336 * wow.height / wow.width)), Image.LANCZOS); fore.paste(m, (48, round(216 - m.height / 2)), m)
 fore.save(f"{res}/drawable-nodpi/icon_front.png", optimize=True)
 
 S = 4; size, gap = 214, 30
@@ -32,13 +36,13 @@ l, t, r, b = font.getbbox("Stream", anchor="ls")
 text = Image.new("L", (640 * S, 360 * S), 0)
 x = (640 - (size + gap + (r - l) / S)) / 2
 ImageDraw.Draw(text).text(((x + size + gap) * S - l, 180 * S - (t + b) / 2), "Stream", font=font, fill=255, anchor="ls")
+mark = wow
 banner = ground(640, 360); place(banner, x + size / 2, 180, size)
 banner.paste("white", mask=text.resize((640, 360), Image.LANCZOS)); banner.save(f"{res}/drawable-nodpi/banner.png", optimize=True)
 
-# The website's tab icon has the amazed face of the website's large picture.
-big = ground(1024, 1024); wow = Image.open(f"{root}/docs/site/hero.webp").convert("RGBA").resize((820, 820), Image.LANCZOS); big.paste(wow, (102, 102), wow)
-corners = Image.new("L", (1024, 1024), 0); ImageDraw.Draw(corners).rounded_rectangle((0, 0, 1023, 1023), 230, fill=255); big.putalpha(corners)
-big.resize((192, 192), Image.LANCZOS).save(f"{root}/docs/site/icon.png", optimize=True)
+# The website's tab icon: the character alone, with nothing behind it.
+tab = Image.new("RGBA", (1024, 1024)); m = wow.resize((1024, round(1024 * wow.height / wow.width)), Image.LANCZOS); tab.paste(m, (0, round(512 - m.height / 2)))
+tab.resize((192, 192), Image.LANCZOS).save(f"{root}/docs/site/icon.png", optimize=True)
 
 # The picture shown when somebody shares the website's address: the top of the page.
 # The page's own large picture, docs/site/hero.webp, is tools/logo.py rendered at 1800 pixels.

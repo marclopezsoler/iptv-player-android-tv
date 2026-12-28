@@ -39,7 +39,7 @@ try{
 <link rel="alternate" hreflang="zh-Hans" href="https://stream.marclopez.xyz/zh/">
 <link rel="alternate" hreflang="x-default" href="https://stream.marclopez.xyz/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stream", "description": "Kostenlose IPTV-App für Android TV, Google TV und Chromecast mit Google TV. Keine Werbung, keine Tracker, kein Konto. Freies TV und Radio oder dein eigener Xtream-Codes- oder M3U-Dienst.", "url": "https://stream.marclopez.xyz/de/", "inLanguage": "de", "keywords": "IPTV-App für TV, IPTV-Player, IPTV Android TV, IPTV Google TV, IPTV Chromecast, M3U-Player, Xtream Codes, kostenlose Sender, Internetradio, TV-Programm, EPG, IPTV Open Source", "alternateName": "Stream IPTV player", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 9+, Android TV 9+, Google TV", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk", "sameAs": "https://github.com/marclopezsoler/iptv-player-android-tv", "image": "https://stream.marclopez.xyz/site/share.jpg", "screenshot": ["https://stream.marclopez.xyz/images/home.jpg", "https://stream.marclopez.xyz/images/live.jpg", "https://stream.marclopez.xyz/images/guide.jpg", "https://stream.marclopez.xyz/images/films.jpg"], "author": {"@type": "Person", "name": "Marc López", "url": "https://marclopez.xyz"}}</script>
-<link rel="icon" href="/site/icon.png?2">
+<link rel="icon" href="/site/icon.png?3">
 <link rel="preload" href="/site/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
@@ -61,8 +61,8 @@ code{font:.92em ui-monospace,Menlo,monospace}
 
 /* The ball hangs over the edge of the first screen. That strip is extra: the next section's own screen starts below it. */
 /* Its top covers the feet of the word above it. */
-main{--h1:min(27.5vw,47vh);--h1:min(27.5vw,47dvh);--top:calc(var(--h1)*.74);--ball:min(44vw,calc((100vh - var(--top))/.9));--ball:min(44vw,calc((100dvh - var(--top))/.9));--over:max(0px,calc(var(--top) + var(--ball) - 100vh));--over:max(0px,calc(var(--top) + var(--ball) - 100dvh))}
-.hero{position:relative;z-index:1;margin-bottom:calc(var(--over) + 12vh);height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
+main{--h1:min(27.5vw,47vh);--h1:min(27.5vw,47svh);--top:calc(var(--h1)*.74);--ball:min(44vw,calc((100vh - var(--top))/.9));--ball:min(44vw,calc((100svh - var(--top))/.9));--over:max(0px,calc(var(--top) + var(--ball) - 100vh));--over:max(0px,calc(var(--top) + var(--ball) - 100svh))}
+.hero{position:relative;z-index:1;margin-bottom:calc(var(--over) + 12vh);height:100vh;height:100svh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
 h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;letter-spacing:-.055em;white-space:nowrap;-webkit-user-select:none;user-select:none}
 .ball{position:absolute;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);transform-origin:50% 0}
 /* The film it is watching, on the lenses only. Without it the lenses are plain red and blue. */
@@ -91,7 +91,7 @@ h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;lette
 .links a:hover{color:var(--fg)}
 
 /* One screen per section. On a very small screen a section grows rather than hide anything. */
-section{min-height:100vh;min-height:100dvh;padding:clamp(1.75rem,6vh,5rem) var(--pad);display:flex;flex-direction:column;justify-content:center}
+section{min-height:100vh;min-height:100svh;padding:clamp(1.75rem,6vh,5rem) var(--pad);display:flex;flex-direction:column;justify-content:center}
 
 .looks{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(1rem,2.5vh,2rem) clamp(2rem,5vw,5rem)}
 .names{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
@@ -159,11 +159,11 @@ footer p{max-width:62em}
 @media(max-width:1100px){.hero p{white-space:normal;max-width:25vw}.get{height:auto}.down{padding-block:.45em}.links{white-space:normal;text-align-last:left;word-spacing:.4em}}
 /* An upright tablet: the ball fills the height, and the words have the width to themselves below it. */
 @media(min-width:761px) and (orientation:portrait){
-  main{--ball:min(94vw,calc(100vh - var(--top) - 9rem));--ball:min(94vw,calc(100dvh - var(--top) - 9rem))}
+  main{--ball:min(94vw,calc(100vh - var(--top) - 9rem));--ball:min(94vw,calc(100svh - var(--top) - 9rem))}
   .hero p{white-space:nowrap;max-width:none}.get{width:min(24rem,44vw)}.links{white-space:nowrap;text-align-last:justify;word-spacing:0}
 }
 @media(max-width:760px){
-  main{--h1:28.5vw;--top:calc(var(--h1)*.8);--ball:min(94vw,calc(100vh - var(--top) - 16.5rem));--ball:min(94vw,calc(100dvh - var(--top) - 16.5rem))}
+  main{--h1:28.5vw;--top:calc(var(--h1)*.8);--ball:min(94vw,calc(100vh - var(--top) - 16.5rem));--ball:min(94vw,calc(100svh - var(--top) - 16.5rem))}
   .hero{grid-template:1fr auto auto/1fr}
   h1{line-height:1.15}
   .hero p{white-space:normal;max-width:none;padding:0;font-size:1.2rem}
@@ -182,6 +182,9 @@ footer p{max-width:62em}
 /* A low window, or a page zoomed in: the button comes before the picture. */
 @media(max-height:480px){.hero{min-height:0}}
 @media(max-height:480px) and (max-width:760px){main{--h1:min(28.5vw,30vh);--over:0px}.hero{height:auto;grid-template:auto auto auto/1fr}.ball{display:none}}
+/* Room between the parts, on every screen. */
+section+section{margin-top:clamp(6rem,18vh,12rem)}
+@media(hover:none){.hero{margin-bottom:calc(var(--over) + 2vh)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -313,8 +316,8 @@ footer p{max-width:62em}
       <div class="other">
         <h3>Andere Wege</h3>
         <div><h4>Mit Updates</h4><p>Füge diese Adresse in <a href="https://obtainium.imranr.dev">Obtainium</a> hinzu, einer Open-Source-App, die direkt von der Quelle installiert und neue Versionen meldet:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Datei nutzen</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.1/stream.apk">stream.apk herunterladen</a>, per USB-Stick auf den Fernseher kopieren und mit einem Dateimanager öffnen. Oder vom Computer:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Version 2.1, <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.1">Neuerungen</a>. SHA-256: <code>ec9071b9ca16ca89d7310a81da645536826beab9331b05967ea00ce266825c85</code></p></div>
+        <div><h4>Datei nutzen</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.1.1/stream.apk">stream.apk herunterladen</a>, per USB-Stick auf den Fernseher kopieren und mit einem Dateimanager öffnen. Oder vom Computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Version 2.1.1, <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.1.1">Neuerungen</a>. SHA-256: <code>c90949aec7f8838244546d1d930c1a4ab43bb9b2b180a1e4b26a704faaa9bf9b</code></p></div>
       </div>
     </div>
     <p class="note">Downloader und Obtainium stammen von anderen. Benötigt Android 9 oder neuer; getestet auf einem Chromecast mit Google TV. Die App spricht 49 Sprachen, übersetzt von einer KI.</p>
@@ -348,12 +351,12 @@ footer p{max-width:62em}
 </main>
 <script>
 // Scrolling pulls the ball up over the word a little. Both stay clear of the next section.
-const word=document.querySelector('h1'),ball=document.querySelector('.ball'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const word=document.querySelector('h1'),ball=document.querySelector('.ball'),calm=matchMedia('(prefers-reduced-motion:reduce),(hover:none)');
 // Scrolling, the ball sinks and grows a little while the name rises. It stops short of the words that follow.
 let due=0,room=0;const beside=document.querySelectorAll('.hero>p,.hero>nav');const measure=()=>{ball.style.transform='';const b=ball.getBoundingClientRect(),n=document.querySelector('.hero~* h2');room=n?Math.max(0,Math.min(innerHeight*.24,n.getBoundingClientRect().top-b.bottom-28)):0};
-const drift=()=>{due=0;const t=calm.matches?0:Math.max(0,Math.min(scrollY/innerHeight,1)),grow=Math.min(.06,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.08}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
-addEventListener('scroll',()=>{due=due||requestAnimationFrame(drift)},{passive:true});calm.addEventListener('change',drift);
-const fit=()=>{measure();drift()};addEventListener('resize',fit);addEventListener('load',fit);document.fonts.ready.then(fit);fit();
+const drift=()=>{due=0;if(calm.matches&&!ball.style.transform&&!word.style.transform)return;const t=calm.matches?0:Math.max(0,Math.min(scrollY/innerHeight,1)),grow=Math.min(.06,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.08}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
+addEventListener('scroll',()=>{if(!calm.matches)due=due||requestAnimationFrame(drift)},{passive:true});calm.addEventListener('change',drift);
+const fit=()=>{measure();drift()};let wide=innerWidth;addEventListener('resize',()=>{if(calm.matches&&wide===innerWidth)return;wide=innerWidth;fit()});addEventListener('load',fit);document.fonts.ready.then(fit);fit();
 const film=document.querySelector('.ball video'),lit=()=>film.classList.add('on');
 film.addEventListener('playing',lit);if(!film.paused&&film.readyState>2)lit();
 new IntersectionObserver(([e])=>{if(film.currentSrc)e.isIntersecting?film.play().catch(()=>{}):film.pause()}).observe(film);
