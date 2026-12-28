@@ -33,7 +33,7 @@ If Stream is useful to you, a star helps others find it. [Forks](https://github.
 
 | Search | On a phone |
 |---|---|
-| ![Search](docs/images/search.jpg) | ![Home, Live and search on a phone](docs/images/phone.jpg) |
+| ![Search](docs/images/search.jpg) | ![Home, a category and search on a phone](docs/images/phone.jpg) |
 
 ![Rows layout](docs/images/rows.jpg)
 
@@ -64,9 +64,9 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time.
 - Free TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
-- Full-screen artwork, with "Continue watching", favourites and recent additions in one row. Liquid glass is the default style and needs Android 13 or later; older devices get plain panels
+- Full-screen artwork, with your favourites, "Continue watching", recent additions and this year's films and series (or the closest year there is). Liquid glass is the default style and needs Android 13 or later; older devices get plain panels
 - Films and series with tidied titles, artwork and sorting
-- Search with the best match first, also among programmes on air, with letters for the remote beside the results
+- Search with the best match first, also among programmes on air, with letters for the remote beside the results, or by voice. Every list can be searched on its own too
 - Film pages suggest similar titles, films with the same people (from details your provider already sent) and more of the same category, and open the trailer if the provider lists one
 - On a phone: lock the screen while watching, and slide on the left for brightness or on the right for volume
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
@@ -139,6 +139,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 
 ### What stays on the TV
 
+- Searching by voice uses the speech app your device already has, usually Google's. Stream has no access to the microphone: it opens that app when you press the microphone, and gets back only the words.
 - Trailers are on YouTube. Stream never contacts it: pressing "Trailer" hands the video's code to the YouTube app, and from there YouTube knows what you watch, as always.
 - Suggestions on film pages are worked out on the device.
 - Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
