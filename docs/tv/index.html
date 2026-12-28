@@ -6,19 +6,21 @@
 <title>Install Stream</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta http-equiv="refresh" content="1;url=https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">
 <link rel="icon" href="../site/icon.png">
 <style>
 @font-face{font-family:Inter;src:url(../site/inter.woff2) format("woff2");font-weight:300 700}
 body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:1.25rem;padding:1.5rem;box-sizing:border-box;text-align:center;font:500 clamp(1.25rem,2.2vw,2rem)/1.4 Inter,sans-serif;color:#0d0d10;background:#e9e9ec}
-img{width:min(50vh,70vw);height:auto}p{margin:0}
+.ball{position:relative;width:min(50vh,70vw)}img{display:block;width:100%;height:auto}
+video{position:absolute;left:13.467%;top:33.133%;width:73.2%;height:21.467%;object-fit:fill;opacity:.45;-webkit-mask:url(../site/lens.webp) 0 0/100% 100% no-repeat;mask:url(../site/lens.webp) 0 0/100% 100% no-repeat}
+p{margin:0}
 a{background:#0d0d10;color:#fff;font-weight:650;text-decoration:none;padding:.8em 1.2em;border-radius:.5em}
 a:focus{outline:5px solid #2fb4f2;outline-offset:3px}
 </style>
 </head>
 <body>
-<img src="../site/hero.webp" width="1500" height="1500" alt="">
+<div class="ball"><img src="../site/hero.webp" width="1500" height="1500" alt=""><video muted loop playsinline autoplay disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="../site/lens.mp4" type="video/mp4" media="(prefers-reduced-motion:no-preference)"></video></div>
 <p>Stream is downloading. If nothing happens, press the button.</p>
 <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk" autofocus>Download Stream</a>
 </body>

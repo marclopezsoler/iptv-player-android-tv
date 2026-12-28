@@ -1,5 +1,13 @@
 package xyz.marclopez.stream.ui
 
+import android.animation.ValueAnimator
+import android.graphics.ImageDecoder
+import android.graphics.drawable.AnimatedImageDrawable
+import android.widget.ImageView
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
 import xyz.marclopez.stream.ownName
@@ -72,7 +80,24 @@ private fun Choose(onPick: (Login) -> Unit) {
             Way(m, "language", Icons.Rounded.Translate, null, null, onClick = rememberLanguageChoice())
         }
         Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) {
-            Image(painterResource(R.drawable.ball), null, Modifier.requiredSize(400.dp).offset(y = 34.dp))
+            Character(Modifier.requiredSize(400.dp).offset(y = 34.dp))
+        }
+    }
+}
+
+/** The plush ball, with a film playing on its glasses. The film stays off when the TV has animations turned off. */
+@Composable
+private fun Character(modifier: Modifier) = Box(modifier) {
+    Image(painterResource(R.drawable.ball), null, Modifier.fillMaxSize())
+    if (ValueAnimator.areAnimatorsEnabled()) {
+        val resources = LocalContext.current.resources
+        val film by produceState<AnimatedImageDrawable?>(null) {
+            value = withContext(Dispatchers.IO) { runCatching { ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.drawable.lens)) as? AnimatedImageDrawable }.getOrNull() }
+        }
+        film?.let { f ->
+            DisposableEffect(f) { f.start(); onDispose { f.stop() } }
+            // Where the lenses are in the picture of the ball
+            AndroidView({ ImageView(it).apply { scaleType = ImageView.ScaleType.FIT_XY; isFocusable = false; setImageDrawable(f) } }, Modifier.offset(53.9.dp, 132.5.dp).size(292.8.dp, 85.9.dp))
         }
     }
 }

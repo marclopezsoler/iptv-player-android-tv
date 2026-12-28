@@ -109,7 +109,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                     Setting(m, "clear", stringResource(R.string.clear_history), null, "") { nav.push(Route.Ask(ask, yes) { app.scope.launch { dao.dropProgress(p.id) } }) }
                 }
                 header("h5", R.string.about)
-                item(key = "about") { Setting(m, "about", stringResource(R.string.about_text, version ?: ""), null, "") {} }
+                item(key = "about") { Setting(m, "about", stringResource(R.string.about_text, version ?: "") + FILM_CREDIT, null, "") {} }
             }
         }
     }
@@ -128,3 +128,6 @@ private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, 
             Text(value, Modifier.padding(start = 14.dp), style = Type.label, color = Ink.soft)
         }
     }
+
+/** The licence of the scenes on the character's glasses asks for this. Names only, so it is the same in every language. */
+private const val FILM_CREDIT = "\nBig Buck Bunny, Sintel, Spring © Blender Foundation, CC BY"

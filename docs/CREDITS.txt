@@ -21,6 +21,11 @@ Changes: cropped, titles added, shown inside the app.
 - Glass Half (2015): https://studio.blender.org/projects/glass-half/
 - The Daily Dweebs (2017): https://studio.blender.org/projects/dailydweebs/
 
+The film in the character's glasses, on the website and in the app, uses short scenes from these, mirrored and tinted:
+- Big Buck Bunny, trailer (2008), (c) Blender Foundation, https://peach.blender.org, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+- Sintel, trailer (2010), (c) Blender Foundation, https://durian.blender.org, CC BY 3.0
+- Spring (2019), (c) Blender Foundation, https://studio.blender.org/projects/spring/, CC BY 4.0
+
 Channel names and logos belong to their broadcasters.
 
 Typeface: Inter, under the SIL Open Font License, see Inter-LICENSE.txt

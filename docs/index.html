@@ -17,7 +17,7 @@ try{
 }catch{}
 </script>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="Stream: private, open source IPTV player for Android TV">
 <meta property="og:description" content="Free IPTV app for Android TV, Google TV and Chromecast with Google TV. No ads, no trackers, no account. Watch free TV and radio, or your own Xtream Codes or M3U service.">
 <meta property="og:type" content="website">
@@ -61,6 +61,9 @@ main{--ball:min(38vw,62vh);--ball:min(38vw,62dvh);--over:calc(var(--ball)*.1)}
 .hero{position:relative;z-index:1;margin-bottom:var(--over);height:100vh;height:100dvh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
 h1{grid-column:1/-1;text-align:center;font-size:min(27.5vw,47vh);font-size:min(27.5vw,47dvh);line-height:1.02;letter-spacing:-.055em;white-space:nowrap}
 .ball{position:absolute;left:50%;bottom:calc(var(--over)*-1);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);}
+/* The film it is watching, on the lenses only. Without it the lenses are plain red and blue. */
+.ball video{position:absolute;left:13.467%;top:33.133%;width:73.2%;height:21.467%;object-fit:fill;opacity:0;transition:opacity .8s ease;-webkit-mask:url(/site/lens.webp) 0 0/100% 100% no-repeat;mask:url(/site/lens.webp) 0 0/100% 100% no-repeat}
+.ball video.on{opacity:.45}
 .hero p,.get{position:relative;align-self:end;padding-bottom:clamp(1.5rem,3vw,3rem)}
 .hero p{font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;font-weight:600;white-space:nowrap}
 .btn{display:inline-block;background:var(--fg);color:var(--on);font:650 clamp(1.25rem,1.9vw,1.8rem)/1 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:.8em 1.1em;border-radius:.5em}
@@ -151,7 +154,8 @@ footer p{max-width:62em}
 <main>
   <div class="hero">
     <h1>Stream</h1>
-    <img class="ball" src="/site/hero.webp" width="1500" height="1500" alt="A white plush ball wearing red and blue 3D glasses, mouth open in amazement" fetchpriority="high">
+    <div class="ball"><img src="/site/hero.webp" width="1500" height="1500" alt="A white plush ball wearing red and blue 3D glasses, mouth open in amazement" fetchpriority="high">
+      <video muted loop playsinline autoplay disablepictureinpicture aria-hidden="true" tabindex="-1" width="960" height="282"><source src="/site/lens.mp4" type="video/mp4" media="(prefers-reduced-motion:no-preference)"></video></div>
     <p>A private IPTV player.<br>No ads, no trackers,<br> no account.</p>
     <nav class="get" aria-label="Stream">
       <a class="btn down" href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download Stream<small>Free, for Android&nbsp;TV</small></span></a>
@@ -239,6 +243,9 @@ footer p{max-width:62em}
   </section>
 </main>
 <script>
+const film=document.querySelector('.ball video'),lit=()=>film.classList.add('on');
+film.addEventListener('playing',lit);if(!film.paused&&film.readyState>2)lit();
+new IntersectionObserver(([e])=>{if(film.currentSrc)e.isIntersecting?film.play().catch(()=>{}):film.pause()}).observe(film);
 const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
 document.querySelectorAll('.looks').forEach(part=>{
   const tabs=[...part.querySelectorAll('[role=tab]')],box=part.querySelector('.screen'),cap=part.querySelector('.cap');
