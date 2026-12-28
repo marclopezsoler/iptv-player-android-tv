@@ -137,4 +137,7 @@
     <string name="style_pixel">Píxel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Néon</string>
+    <string name="privacy">Privacidade</string>
+    <string name="outside_art">Carregar imagens de outros sites</string>
+    <string name="outside_art_desc">Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.</string>
 </resources>

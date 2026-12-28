@@ -137,4 +137,7 @@
     <string name="style_pixel">像素</string>
     <string name="style_retro">复古</string>
     <string name="style_neon">霓虹</string>
+    <string name="privacy">隐私</string>
+    <string name="outside_art">加载其他网站的图片</string>
+    <string name="outside_art_desc">海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。</string>
 </resources>

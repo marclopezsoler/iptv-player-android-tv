@@ -136,3 +136,6 @@ style_minimal|Minimal
 style_pixel|Piksel
 style_retro|Retro
 style_neon|Neon
+privacy|Gizlilik
+outside_art|Diğer sitelerden görsel yükle
+outside_art_desc|Afişler ve logolar çoğu zaman başka sitelerden gelir ve bu siteler IP adresinizi görür. Kapalı: yalnızca sağlayıcınızın sunucusundaki görseller.

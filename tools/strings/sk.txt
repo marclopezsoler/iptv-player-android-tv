@@ -136,3 +136,6 @@ style_minimal|Minimálny
 style_pixel|Pixel
 style_retro|Retro
 style_neon|Neón
+privacy|Súkromie
+outside_art|Načítavať obrázky z iných webov
+outside_art_desc|Plagáty a logá často pochádzajú z iných webov, ktoré vidia vašu IP adresu. Vypnuté: iba obrázky zo servera vášho poskytovateľa.

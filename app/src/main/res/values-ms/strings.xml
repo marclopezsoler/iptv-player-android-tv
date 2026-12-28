@@ -137,4 +137,7 @@
     <string name="style_pixel">Piksel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Privasi</string>
+    <string name="outside_art">Muatkan gambar dari laman lain</string>
+    <string name="outside_art_desc">Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.</string>
 </resources>

@@ -137,4 +137,7 @@
     <string name="style_pixel">پیکسلی</string>
     <string name="style_retro">رترو</string>
     <string name="style_neon">نئون</string>
+    <string name="privacy">حریم خصوصی</string>
+    <string name="outside_art">بارگیری تصاویر از سایت‌های دیگر</string>
+    <string name="outside_art_desc">پوسترها و نشان‌ها اغلب از سایت‌های دیگر می‌آیند و آن سایت‌ها نشانی IP شما را می‌بینند. خاموش: فقط تصاویر سرور ارائه‌دهنده شما.</string>
 </resources>

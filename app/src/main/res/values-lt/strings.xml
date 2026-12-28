@@ -137,4 +137,7 @@
     <string name="style_pixel">Pikselių</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neoninis</string>
+    <string name="privacy">Privatumas</string>
+    <string name="outside_art">Įkelti vaizdus iš kitų svetainių</string>
+    <string name="outside_art_desc">Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.</string>
 </resources>

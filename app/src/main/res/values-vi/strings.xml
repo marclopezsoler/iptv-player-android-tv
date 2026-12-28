@@ -137,4 +137,7 @@
     <string name="style_pixel">Pixel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Quyền riêng tư</string>
+    <string name="outside_art">Tải hình ảnh từ trang khác</string>
+    <string name="outside_art_desc">Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.</string>
 </resources>

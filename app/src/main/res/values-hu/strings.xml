@@ -137,4 +137,7 @@
     <string name="style_pixel">Pixel</string>
     <string name="style_retro">Retró</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Adatvédelem</string>
+    <string name="outside_art">Képek betöltése más webhelyekről</string>
+    <string name="outside_art_desc">A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.</string>
 </resources>

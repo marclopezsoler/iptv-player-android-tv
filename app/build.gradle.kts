@@ -18,8 +18,8 @@ android {
         applicationId = "app.finestra.tv"
         minSdk = 28
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
         // Many TV devices are 32-bit only, the Chromecast with Google TV among them.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
@@ -40,6 +40,8 @@ android {
             signingConfig = signingConfigs.findByName("own")
         }
     }
+    // Android's tools would otherwise add a list of libraries that only Google can decrypt.
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
     buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

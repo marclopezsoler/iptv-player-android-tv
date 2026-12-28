@@ -137,4 +137,7 @@
     <string name="style_pixel">พิกเซล</string>
     <string name="style_retro">เรโทร</string>
     <string name="style_neon">นีออน</string>
+    <string name="privacy">ความเป็นส่วนตัว</string>
+    <string name="outside_art">โหลดรูปภาพจากเว็บไซต์อื่น</string>
+    <string name="outside_art_desc">โปสเตอร์และโลโก้มักมาจากเว็บไซต์อื่น ซึ่งจะเห็นที่อยู่ IP ของคุณ ปิด: เฉพาะรูปภาพจากเซิร์ฟเวอร์ของผู้ให้บริการของคุณ</string>
 </resources>

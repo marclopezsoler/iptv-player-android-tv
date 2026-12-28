@@ -136,3 +136,6 @@ style_minimal|Einfalt
 style_pixel|Pixlar
 style_retro|Retró
 style_neon|Neon
+privacy|Persónuvernd
+outside_art|Sækja myndir af öðrum vefjum
+outside_art_desc|Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.

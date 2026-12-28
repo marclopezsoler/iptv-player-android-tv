@@ -136,3 +136,6 @@ style_minimal|Minimalistyczny
 style_pixel|Piksele
 style_retro|Retro
 style_neon|Neon
+privacy|Prywatność
+outside_art|Wczytuj obrazy z innych stron
+outside_art_desc|Plakaty i logo często pochodzą z innych stron, które widzą wtedy Twój adres IP. Wyłączone: tylko obrazy z serwera Twojego dostawcy.

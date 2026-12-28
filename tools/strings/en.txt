@@ -136,3 +136,6 @@ style_minimal|Minimal
 style_pixel|Pixel
 style_retro|Retro
 style_neon|Neon
+privacy|Privacy
+outside_art|Load pictures from other sites
+outside_art_desc|Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider's server.

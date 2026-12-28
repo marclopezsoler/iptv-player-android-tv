@@ -137,4 +137,7 @@
     <string name="style_pixel">Pixel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Privacy</string>
+    <string name="outside_art">Mag-load ng mga larawan mula sa ibang site</string>
+    <string name="outside_art_desc">Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.</string>
 </resources>

@@ -136,3 +136,6 @@ style_minimal|Rahisi
 style_pixel|Pikseli
 style_retro|Retro
 style_neon|Neoni
+privacy|Faragha
+outside_art|Pakia picha kutoka tovuti nyingine
+outside_art_desc|Mabango na nembo mara nyingi hutoka tovuti nyingine, ambazo huona anwani yako ya IP. Imezimwa: picha za seva ya mtoa huduma wako pekee.

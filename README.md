@@ -1,6 +1,11 @@
 # Stream
 
-A clean, fast IPTV player for Android TV and Google TV. No ads, no trackers, no account, no server in between: it connects only to the sources you add and to the addresses they list.
+A private IPTV player for Android TV and Google TV, made to reach open channels with nobody in between.
+
+- **No ads, no trackers, no account, no server of ours.** A fresh install contacts nobody until you add a source.
+- **Your keys stay yours.** Your login is encrypted on the TV with a key that the TV creates and keeps. We never have it, so we cannot read, reset or hand over anything.
+- **Nothing is shared.** No analytics, no crash reports, no cloud backup, and no viewing history given to other apps unless you turn that on.
+- **Open channels first.** Public TV and radio by country, with no sign-up.
 
 ![Home](docs/images/home.jpg)
 
@@ -53,7 +58,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Built-in player: resume, next episode, audio and subtitle choice
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
-- Shows what you were watching on the TV's home screen, with a picture, ready to resume
+- Can show what you were watching on the TV's home screen, ready to resume (off by default)
 - Hide and reorder categories; adult ones start hidden (this is not a PIN lock)
 - 49 languages, chosen in the app or taken from the TV, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
 
@@ -68,13 +73,36 @@ Needs Android 9 or later on the TV. Developed and tested on a Chromecast with Go
 
 ## Privacy and security
 
-- Your account is encrypted on the device (AES-256-GCM): name, server address, username, password, playlist links and expiry date, with a key held by the Android Keystore. Stream addresses from your own playlists, which often contain a login or a token, are encrypted too. Imported playlist files are deleted once read.
+### Who the app talks to
+
+Stream has no server and no advertising, analytics or crash-reporting code, and it does not use Google Play services. A fresh install sends nothing. After that, it connects only to:
+
+| Who | When | What they can see |
+|---|---|---|
+| Your provider or playlist | When you add it, on refresh and while you browse or watch | Your IP address, your login and what you open |
+| TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
+| The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel |
+| Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture |
+
+No player can hide your IP address from the server it plays from. Requests carry no name, no identifier and no cookies: servers only see the name of the network library, which many apps share.
+
+### Your keys
+
+- Your account is encrypted on the device (AES-256-GCM): name, server address, username, password, playlist links and expiry date. The key is created on the TV and held by the Android Keystore, which does not let apps read it out, not even this one. Stream addresses from your own playlists, which often contain a login or a token, are encrypted too. Imported playlist files are deleted once read.
+- There is no recovery and no copy. If the TV is reset, you log in again.
 - Not encrypted: the names of channels and films, artwork links (which can show the provider's address, but not your login), favourites and history. Other apps cannot read them.
+- Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. If you type a server without `http://` or `https://`, the encrypted connection is tried first. The app marks unencrypted profiles, and moves them to the encrypted address by itself if the provider has one that works.
+
+### What stays on the TV
+
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
 - Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
-- If you type a server without `http://` or `https://`, the encrypted connection is tried first. Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. The app marks those profiles, and moves them to the encrypted address by itself if the provider has one that works.
+- Showing what you were watching on the TV's home screen is off by default. If you turn it on, the app writes titles, progress and a picture to Android TV's shared Watch Next list, which the home screen app can read; on most TVs that app is Google's. The picture is the artwork, or a still of the video taken on the TV. No adult content, hidden categories, addresses or logins are written. Anyone updating from 1.5 or earlier keeps the setting they had, which was on unless they had changed it.
+- The app file contains no hidden data for Google: the encrypted library list that Android's build tools add by default is left out.
 
-To show what you were watching on the TV's home screen, the app writes titles, progress and a picture to Android TV's shared Watch Next list, which the home screen app can read. The picture is the film's or series' artwork, or a still of the video you were watching; stills are taken on the TV and are not sent anywhere by Stream. On most TVs the home screen app is Google's. No adult content, hidden categories, addresses or logins are written, and you can turn it off in Settings.
+### Check it yourself
+
+All the code is here. The tests fail if any address other than the three free lists is ever written into the app, or if an advertising or analytics library is added.
 
 ## Build
 

@@ -137,4 +137,7 @@
     <string name="style_pixel">Πίξελ</string>
     <string name="style_retro">Ρετρό</string>
     <string name="style_neon">Νέον</string>
+    <string name="privacy">Απόρρητο</string>
+    <string name="outside_art">Φόρτωση εικόνων από άλλους ιστότοπους</string>
+    <string name="outside_art_desc">Οι αφίσες και τα λογότυπα προέρχονται συχνά από άλλους ιστότοπους, που βλέπουν τη διεύθυνση IP σας. Ανενεργό: μόνο εικόνες από τον διακομιστή του παρόχου σας.</string>
 </resources>

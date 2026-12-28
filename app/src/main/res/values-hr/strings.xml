@@ -137,4 +137,7 @@
     <string name="style_pixel">Piksel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Privatnost</string>
+    <string name="outside_art">Učitaj slike s drugih stranica</string>
+    <string name="outside_art_desc">Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.</string>
 </resources>

@@ -61,6 +61,35 @@ class SafetyTest {
         assertFalse(seen.any { "TOPSECRET" in it })
     }
 
+    /** The promise in the README. Anything new that the app could contact, or ask Android for, has to be added here on purpose. */
+    @Test fun onlyTheFreeListsAreBuiltIn() {
+        val found = File("src/main/java").walk().filter { it.extension == "kt" }
+            .flatMap { Regex("https?://([a-z0-9-]+(?:\\.[a-z0-9-]+)+)").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
+        assertEquals(setOf("www.tdtchannels.com", "raw.githubusercontent.com", "all.api.radio-browser.info"), found)
+        val libraries = File("build.gradle.kts").readText()
+        for (no in listOf("firebase", "gms", "analytics", "crashlytics", "sentry", "ads", "webkit")) assertFalse(no, Regex("libs\\.[a-z.]*$no").containsMatchIn(libraries))
+    }
+
+    @Test fun picturesFromElsewhereCanBeRefused() {
+        val own = setOf<String?>("tv.example")
+        assertTrue(mayLoad("http://tv.example:8080/a.png", false, own))
+        assertFalse(mayLoad("https://pictures.example/a.png", false, own))
+        assertFalse(mayLoad("https://tv.example.evil.example/a.png", false, own))
+        assertTrue(mayLoad("https://pictures.example/a.png", true, own))
+        for (no in listOf("file:///data/x", "content://x/1", "/data/x")) assertFalse(no, mayLoad(no, true, own))
+    }
+
+    @Test fun nothingIsSharedWithTheHomeScreenUntilAskedFor() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        assertFalse(Prefs(context).homeShelf)
+        Prefs(context).homeShelf = true
+        assertTrue(Prefs(context).homeShelf)
+        // An update from a version without this rule leaves things as they were.
+        context.getSharedPreferences("settings", 0).edit().clear().commit()
+        org.robolectric.Shadows.shadowOf(context.packageManager).getInternalMutablePackageInfo(context.packageName).lastUpdateTime = Long.MAX_VALUE
+        assertTrue(Prefs(context).homeShelf)
+    }
+
     @Test fun onlyNetworkAddressesPlay() {
         for (ok in listOf("http://a/1", "HTTPS://a/1", "udp://239.0.0.1:1")) assertTrue(ok, playable(ok))
         for (no in listOf("file:///x", "content://x", "android.resource://x/1", "javascript:1", "/data/x", "")) assertFalse(no, playable(no))

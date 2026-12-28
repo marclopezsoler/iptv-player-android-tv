@@ -137,4 +137,7 @@
     <string name="style_pixel">Пиксели</string>
     <string name="style_retro">Ретро</string>
     <string name="style_neon">Неон</string>
+    <string name="privacy">Конфиденциальность</string>
+    <string name="outside_art">Загружать изображения с других сайтов</string>
+    <string name="outside_art_desc">Постеры и логотипы часто приходят с других сайтов, и те видят ваш IP-адрес. Выключено: только изображения с сервера вашего провайдера.</string>
 </resources>

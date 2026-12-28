@@ -137,4 +137,7 @@
     <string name="style_pixel">ピクセル</string>
     <string name="style_retro">レトロ</string>
     <string name="style_neon">ネオン</string>
+    <string name="privacy">プライバシー</string>
+    <string name="outside_art">他のサイトの画像を読み込む</string>
+    <string name="outside_art_desc">ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。</string>
 </resources>

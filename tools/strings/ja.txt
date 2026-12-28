@@ -136,3 +136,6 @@ style_minimal|ミニマル
 style_pixel|ピクセル
 style_retro|レトロ
 style_neon|ネオン
+privacy|プライバシー
+outside_art|他のサイトの画像を読み込む
+outside_art_desc|ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。

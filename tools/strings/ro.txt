@@ -136,3 +136,6 @@ style_minimal|Minimalist
 style_pixel|Pixel
 style_retro|Retro
 style_neon|Neon
+privacy|Confidențialitate
+outside_art|Încarcă imagini de pe alte site-uri
+outside_art_desc|Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.

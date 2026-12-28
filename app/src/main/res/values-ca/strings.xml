@@ -137,4 +137,7 @@
     <string name="style_pixel">Píxel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neó</string>
+    <string name="privacy">Privadesa</string>
+    <string name="outside_art">Carrega imatges d\'altres webs</string>
+    <string name="outside_art_desc">Els cartells i logotips sovint venen d\'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.</string>
 </resources>

@@ -137,4 +137,7 @@
     <string name="style_pixel">픽셀</string>
     <string name="style_retro">레트로</string>
     <string name="style_neon">네온</string>
+    <string name="privacy">개인정보 보호</string>
+    <string name="outside_art">다른 사이트의 이미지 불러오기</string>
+    <string name="outside_art_desc">포스터와 로고는 다른 웹사이트에서 오는 경우가 많으며, 해당 사이트가 IP 주소를 볼 수 있습니다. 끔: 제공업체 서버의 이미지만 표시합니다.</string>
 </resources>

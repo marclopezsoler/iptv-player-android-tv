@@ -25,21 +25,23 @@ import coil3.request.allowRgb565
 import coil3.request.crossfade
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
 class FinestraApp : Application(), SingletonImageLoader.Factory {
     /** Refreshes outlive screens; nothing here runs once the app is closed. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val http: OkHttpClient by lazy {
-        OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS)
-            .addInterceptor { it.proceed(it.request().newBuilder().header("User-Agent", "Finestra/1.0").build()) }.build()
-    }
+    /** Sends no name of its own: servers only see the library's, which many apps share. No cookies are kept. */
+    val http: OkHttpClient by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
     private val secrets by lazy { KeystoreSecrets(this) }
     private val db by lazy { Db.open(this, secrets) }
     val repo by lazy { Repository(db.dao(), http, secrets, filesDir) }
     val prefs by lazy { Prefs(this) }
     val homeArt by lazy { HomeArt(this) }
+
+    /** Servers the viewer added. Pictures from anywhere else can be turned off. */
+    private val ownHosts by lazy { repo.profiles().map { l -> l.mapNotNullTo(HashSet<String?>()) { it.base.toHttpUrlOrNull()?.host } as Set<String?> }.stateIn(scope, SharingStarted.Eagerly, null) }
 
     private var refreshing: Job? = null
     fun refresh(profile: Long, force: Boolean = false) {
@@ -66,8 +68,14 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
         }
     }
 
+    private val artRule = Interceptor { chain ->
+        val data = chain.request.data
+        val elsewhere = prefs.outsideArt
+        if (data is String && !mayLoad(data, elsewhere, if (elsewhere) emptySet() else ownHosts.filterNotNull().first())) ErrorResult(null, chain.request, IOException("not allowed")) else chain.proceed()
+    }
+
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
-        .components { add(webOnly); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        .components { add(artRule); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
         .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
         .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
         .allowRgb565(true)
@@ -75,10 +83,10 @@ class FinestraApp : Application(), SingletonImageLoader.Factory {
         .build()
 }
 
-/** Artwork addresses come from the provider and may only lead to the web. */
-private val webOnly = Interceptor { chain ->
-    val data = chain.request.data
-    if (data is String && !data.startsWith("http://", true) && !data.startsWith("https://", true)) ErrorResult(null, chain.request, IOException("not a web address")) else chain.proceed()
+/** Artwork addresses come from the provider. They may only lead to the web, and to [own] servers alone if the viewer wants that. */
+fun mayLoad(url: String, elsewhere: Boolean, own: Set<String?>): Boolean {
+    val host = url.toHttpUrlOrNull()?.host ?: return false
+    return elsewhere || host in own
 }
 
 class Prefs(context: Context) {
@@ -93,8 +101,15 @@ class Prefs(context: Context) {
     var subSize: Int get() = _subSize; set(v) { _subSize = v; store.edit().putInt("subSize", v).apply() }
     private var _matchRate by mutableStateOf(store.getBoolean("matchRate", true))
     var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
-    private var _shelf by mutableStateOf(store.getBoolean("homeShelf", true))
+    init {
+        // Off until asked for. Whoever had the app before this rule keeps what they had.
+        if (!store.contains("homeShelf")) store.edit().putBoolean("homeShelf", context.packageManager.getPackageInfo(context.packageName, 0).run { lastUpdateTime > firstInstallTime }).apply()
+    }
+    private var _shelf by mutableStateOf(store.getBoolean("homeShelf", false))
     var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
+    private var _art by mutableStateOf(store.getBoolean("outsideArt", true))
+    /** Whether posters and logos may come from servers the viewer did not add. */
+    var outsideArt: Boolean get() = _art; set(v) { _art = v; store.edit().putBoolean("outsideArt", v).apply() }
     private var _preview by mutableStateOf(store.getBoolean("livePreview", true))
     var livePreview: Boolean get() = _preview; set(v) { _preview = v; store.edit().putBoolean("livePreview", v).apply() }
     var view: View get() = Look.view; set(v) { Look.view = v; store.edit().putString("view", v.name).apply() }

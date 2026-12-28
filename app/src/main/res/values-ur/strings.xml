@@ -137,4 +137,7 @@
     <string name="style_pixel">پکسل</string>
     <string name="style_retro">ریٹرو</string>
     <string name="style_neon">نیون</string>
+    <string name="privacy">رازداری</string>
+    <string name="outside_art">دوسری سائٹس سے تصاویر لوڈ کریں</string>
+    <string name="outside_art_desc">پوسٹر اور لوگو اکثر دوسری ویب سائٹس سے آتے ہیں، جو آپ کا IP پتہ دیکھ سکتی ہیں۔ بند: صرف آپ کے فراہم کنندہ کے سرور کی تصاویر۔</string>
 </resources>

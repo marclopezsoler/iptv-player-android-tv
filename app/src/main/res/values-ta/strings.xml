@@ -137,4 +137,7 @@
     <string name="style_pixel">பிக்சல்</string>
     <string name="style_retro">ரெட்ரோ</string>
     <string name="style_neon">நியான்</string>
+    <string name="privacy">தனியுரிமை</string>
+    <string name="outside_art">பிற தளங்களிலிருந்து படங்களை ஏற்று</string>
+    <string name="outside_art_desc">போஸ்டர்களும் சின்னங்களும் பெரும்பாலும் பிற தளங்களிலிருந்து வருகின்றன; அவை உங்கள் IP முகவரியைப் பார்க்கும். முடக்கினால்: உங்கள் வழங்குநரின் சேவையகப் படங்கள் மட்டும்.</string>
 </resources>

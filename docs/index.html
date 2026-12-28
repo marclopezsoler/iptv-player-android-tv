@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stream: an IPTV player for Android TV</title>
-<meta name="description" content="A clean, fast, open source IPTV player for Android TV and Google TV. No ads, no trackers, no account.">
+<title>Stream: a private IPTV player for Android TV</title>
+<meta name="description" content="A private, open source IPTV player for Android TV and Google TV. No ads, no trackers, no account. Your keys never leave your TV.">
 <meta name="theme-color" content="#07090f">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta property="og:title" content="Stream: an IPTV player for Android TV">
-<meta property="og:description" content="Clean, fast and open source. No ads, no trackers, no account.">
+<meta property="og:title" content="Stream: a private IPTV player for Android TV">
+<meta property="og:description" content="No ads, no trackers, no account. Your keys never leave your TV.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stream.marclopez.xyz/">
 <meta property="og:image" content="https://stream.marclopez.xyz/site/share.jpg">
@@ -92,7 +92,7 @@ footer p{max-width:75ch}
   <div class="wrap intro">
     <h1>Stream</h1>
     <div>
-      <p>An IPTV player for Android TV and Google TV. No ads, no trackers, no account.</p>
+      <p>A private IPTV player for your TV. No ads, no trackers, no account, and nobody else holds your keys.</p>
       <div class="go">
         <a class="pill main" href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk">Download for TV</a>
         <a class="pill" href="#install">How to install</a>
@@ -115,27 +115,28 @@ footer p{max-width:75ch}
     <p id="say" aria-live="polite">Dock layout: artwork fills the screen, and everything sits in one glass row.</p>
   </div>
 
+  <section class="wrap" id="privacy">
+    <h2>Your TV, the channel, nobody in between</h2>
+    <p class="lead">Install Stream and it contacts nobody. It only connects once you choose what to watch, and only to the places that need to answer.</p>
+    <dl>
+      <div><dt>Your keys are yours</dt><dd>Your login is encrypted on the TV, with a key the TV creates and keeps. We never have it, so we cannot read it, reset it or hand it over.</dd></div>
+      <div><dt>No data collected</dt><dd>No server of ours, no analytics, no crash reports, no ads, no cloud backup. Nothing about you is sent to us, because there is nowhere to send it.</dd></div>
+      <div><dt>Nothing shared</dt><dd>Android TV lets apps show your viewing history on the home screen, which is usually Google's. In Stream that is off until you turn it on.</dd></div>
+      <div><dt>What others can still see</dt><dd>Whoever sends you a channel, a list or a poster sees your IP address, as with any website. You can turn off posters from other sites. If your provider only offers unencrypted <code>http</code>, the app tells you.</dd></div>
+      <div><dt>Check it yourself</dt><dd>All the code is public under GPL-3.0. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">See exactly who the app talks to, and when</a>.</dd></div>
+    </dl>
+  </section>
+
   <section class="wrap">
-    <h2>Something to watch from the first minute</h2>
+    <h2>Open channels, no sign-up</h2>
     <p class="lead">No provider? Pick a country and Stream loads its free public TV and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Already have a service? Log in with Xtream Codes, an M3U link or an M3U file.</p>
     <div class="pair">
       <figure class="full"><img src="images/live.jpg" width="1280" height="720" loading="lazy" alt="Live TV: categories on the left, channels with their current programme, and details of the selected one"><figcaption><b>Live.</b> Stay on a channel for a moment and it starts playing behind the menu. Press OK and it carries on full screen.</figcaption></figure>
       <figure><img src="images/guide.jpg" width="1280" height="720" loading="lazy" alt="Programme guide: a grid of channels and times"><figcaption><b>Guide.</b> What is on now and what comes next, where the source includes it.</figcaption></figure>
       <figure><img src="images/radio.jpg" width="1280" height="720" loading="lazy" alt="Radio stations listed by region"><figcaption><b>Radio.</b> Stations sit next to the TV channels.</figcaption></figure>
       <figure><img src="images/films.jpg" width="1280" height="720" loading="lazy" alt="Films: every category in a side menu, with rows of posters"><figcaption><b>Films and series.</b> Every category stays in view on the left, so you can jump straight to it.</figcaption></figure>
-      <figure><img src="images/film.jpg" width="1280" height="720" loading="lazy" alt="Film page with description, cast and a Play button"><figcaption><b>Pick up where you left off.</b> Unfinished films can also show on the TV's own home screen.</figcaption></figure>
+      <figure><img src="images/film.jpg" width="1280" height="720" loading="lazy" alt="Film page with description, cast and a Play button"><figcaption><b>Pick up where you left off.</b> Films and series remember your place, on your TV only.</figcaption></figure>
     </div>
-  </section>
-
-  <section class="wrap">
-    <h2>What it does with your data</h2>
-    <dl>
-      <div><dt>Connections</dt><dd>Only to the sources you add and the addresses they list. There is no Stream server.</dd></div>
-      <div><dt>Your login</dt><dd>Encrypted on the TV, with a key held by Android. If your provider only offers unencrypted <code>http</code>, the app tells you, because no player can change that.</dd></div>
-      <div><dt>Backups</dt><dd>None. Nothing goes to the cloud or to another device.</dd></div>
-      <div><dt>The code</dt><dd>All of it is public under GPL-3.0. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">Read the full privacy notes</a>.</dd></div>
-      <div><dt>Languages</dt><dd>49, right-to-left ones included. An AI wrote the translations, and corrections are welcome.</dd></div>
-    </dl>
   </section>
 
   <section class="wrap" id="install">
@@ -145,7 +146,7 @@ footer p{max-width:75ch}
       <li>Open it with a file manager on the TV. Android asks you to allow installs from that app the first time.</li>
       <li>Open Stream and choose "Free channels", or log in to your own service.</li>
     </ol>
-    <p class="lead">From a computer: <code>adb install stream.apk</code>. Tested on a Chromecast with Google TV; other devices should work but are untested. It is not on Google Play, so new versions have to be installed by hand.</p>
+    <p class="lead">From a computer: <code>adb install stream.apk</code>. Tested on a Chromecast with Google TV; other devices should work but are untested. It is not on Google Play and never checks for updates by itself, so new versions have to be installed by hand. It speaks 49 languages; an AI wrote the translations, and corrections are welcome.</p>
   </section>
 </main>
 <footer class="wrap">

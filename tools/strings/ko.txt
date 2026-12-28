@@ -136,3 +136,6 @@ style_minimal|미니멀
 style_pixel|픽셀
 style_retro|레트로
 style_neon|네온
+privacy|개인정보 보호
+outside_art|다른 사이트의 이미지 불러오기
+outside_art_desc|포스터와 로고는 다른 웹사이트에서 오는 경우가 많으며, 해당 사이트가 IP 주소를 볼 수 있습니다. 끔: 제공업체 서버의 이미지만 표시합니다.

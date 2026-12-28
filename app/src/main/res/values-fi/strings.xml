@@ -137,4 +137,7 @@
     <string name="style_pixel">Pikseli</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Yksityisyys</string>
+    <string name="outside_art">Lataa kuvia muilta sivustoilta</string>
+    <string name="outside_art_desc">Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.</string>
 </resources>

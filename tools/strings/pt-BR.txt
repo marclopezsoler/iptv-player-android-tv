@@ -136,3 +136,6 @@ style_minimal|Minimalista
 style_pixel|Pixel
 style_retro|Retrô
 style_neon|Neon
+privacy|Privacidade
+outside_art|Carregar imagens de outros sites
+outside_art_desc|Pôsteres e logotipos costumam vir de outros sites, que veem seu endereço IP. Desativado: só imagens do servidor do seu provedor.

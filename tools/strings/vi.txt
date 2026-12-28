@@ -136,3 +136,6 @@ style_minimal|Tối giản
 style_pixel|Pixel
 style_retro|Retro
 style_neon|Neon
+privacy|Quyền riêng tư
+outside_art|Tải hình ảnh từ trang khác
+outside_art_desc|Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.

@@ -136,3 +136,6 @@ style_minimal|极简
 style_pixel|像素
 style_retro|复古
 style_neon|霓虹
+privacy|隐私
+outside_art|加载其他网站的图片
+outside_art_desc|海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。

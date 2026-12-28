@@ -136,3 +136,6 @@ style_minimal|Minimalno
 style_pixel|Piksel
 style_retro|Retro
 style_neon|Neon
+privacy|Zasebnost
+outside_art|Naloži slike z drugih spletnih mest
+outside_art_desc|Plakati in logotipi pogosto prihajajo z drugih spletnih mest, ki vidijo vaš naslov IP. Izklopljeno: samo slike s strežnika vašega ponudnika.

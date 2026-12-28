@@ -136,3 +136,6 @@ style_minimal|Minimalista
 style_pixel|Pixel
 style_retro|Retró
 style_neon|Neon
+privacy|Adatvédelem
+outside_art|Képek betöltése más webhelyekről
+outside_art_desc|A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.

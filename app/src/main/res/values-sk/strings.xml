@@ -137,4 +137,7 @@
     <string name="style_pixel">Pixel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neón</string>
+    <string name="privacy">Súkromie</string>
+    <string name="outside_art">Načítavať obrázky z iných webov</string>
+    <string name="outside_art_desc">Plagáty a logá často pochádzajú z iných webov, ktoré vidia vašu IP adresu. Vypnuté: iba obrázky zo servera vášho poskytovateľa.</string>
 </resources>

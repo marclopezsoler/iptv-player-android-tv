@@ -136,3 +136,6 @@ style_minimal|Minimalis
 style_pixel|Piksel
 style_retro|Retro
 style_neon|Neon
+privacy|Privasi
+outside_art|Muatkan gambar dari laman lain
+outside_art_desc|Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.

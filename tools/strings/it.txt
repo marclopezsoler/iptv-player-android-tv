@@ -136,3 +136,6 @@ style_minimal|Minimal
 style_pixel|Pixel
 style_retro|Retrò
 style_neon|Neon
+privacy|Privacy
+outside_art|Carica immagini da altri siti
+outside_art_desc|Locandine e loghi arrivano spesso da altri siti, che vedono il tuo indirizzo IP. Disattivato: solo immagini dal server del tuo fornitore.

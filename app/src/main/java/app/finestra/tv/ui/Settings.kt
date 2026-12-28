@@ -101,7 +101,9 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                 item(key = "rate") { Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), stringResource(onOff(prefs.matchRate))) { prefs.matchRate = !prefs.matchRate } }
                 item(key = "preview") { Setting(m, "preview", stringResource(R.string.live_preview), null, stringResource(onOff(prefs.livePreview))) { prefs.livePreview = !prefs.livePreview } }
                 item(key = "decode") { Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), stringResource(onOff(prefs.alwaysDecode))) { prefs.alwaysDecode = !prefs.alwaysDecode } }
+                header("h6", R.string.privacy)
                 item(key = "shelf") { Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), stringResource(onOff(prefs.homeShelf))) { prefs.homeShelf = !prefs.homeShelf } }
+                item(key = "art") { Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), stringResource(onOff(prefs.outsideArt))) { prefs.outsideArt = !prefs.outsideArt } }
                 item(key = "clear") {
                     val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
                     Setting(m, "clear", stringResource(R.string.clear_history), null, "") { nav.push(Route.Ask(ask, yes) { app.scope.launch { dao.dropProgress(p.id) } }) }

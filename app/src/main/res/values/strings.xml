@@ -138,4 +138,7 @@
     <string name="style_pixel">Pixel</string>
     <string name="style_retro">Retro</string>
     <string name="style_neon">Neon</string>
+    <string name="privacy">Privacy</string>
+    <string name="outside_art">Load pictures from other sites</string>
+    <string name="outside_art_desc">Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider\'s server.</string>
 </resources>
