@@ -2,6 +2,8 @@
 
 A private IPTV player for Android TV and Google TV, made to reach open channels with nobody in between.
 
+Website: https://stream.marclopez.xyz
+
 - **No ads, no trackers, no account, no server of ours.** A fresh install contacts nobody until you add a source.
 - **Your keys stay yours.** Your login is encrypted on the TV with a key that the TV creates and keeps. We never have it, so we cannot read, reset or hand over anything.
 - **Nothing is shared.** No analytics, no crash reports, no cloud backup, and no viewing history given to other apps unless you turn that on.
