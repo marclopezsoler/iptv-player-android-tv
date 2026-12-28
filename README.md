@@ -47,6 +47,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 
 ## Features
 
+- **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time.
 - Free TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
 - Full-screen artwork, with "Continue watching", favourites and recent additions in one row. The optional liquid glass style needs Android 13 or later

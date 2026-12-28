@@ -138,4 +138,6 @@
     <string name="privacy">Confidențialitate</string>
     <string name="outside_art">Încarcă imagini de pe alte site-uri</string>
     <string name="outside_art_desc">Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.</string>
+    <string name="close_session">Închide sesiunea</string>
+    <string name="close_session_desc">Stream se deconectează. Datele tale de conectare rămân pe acest televizor.</string>
 </resources>

@@ -138,4 +138,6 @@
     <string name="privacy">Integritet</string>
     <string name="outside_art">Läs in bilder från andra webbplatser</string>
     <string name="outside_art_desc">Affischer och logotyper kommer ofta från andra webbplatser, som då ser din IP-adress. Av: bara bilder från din leverantörs server.</string>
+    <string name="close_session">Stäng sessionen</string>
+    <string name="close_session_desc">Stream kopplar från. Dina inloggningsuppgifter finns kvar på den här tv:n.</string>
 </resources>

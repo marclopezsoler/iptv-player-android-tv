@@ -138,4 +138,6 @@
     <string name="privacy">Конфіденційність</string>
     <string name="outside_art">Завантажувати зображення з інших сайтів</string>
     <string name="outside_art_desc">Постери й логотипи часто надходять з інших сайтів, і ті бачать вашу IP-адресу. Вимкнено: лише зображення із сервера вашого провайдера.</string>
+    <string name="close_session">Закрити сеанс</string>
+    <string name="close_session_desc">Stream від\'єднується. Дані для входу залишаються на цьому телевізорі.</string>
 </resources>

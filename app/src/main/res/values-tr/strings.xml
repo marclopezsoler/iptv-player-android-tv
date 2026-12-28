@@ -138,4 +138,6 @@
     <string name="privacy">Gizlilik</string>
     <string name="outside_art">Diğer sitelerden görsel yükle</string>
     <string name="outside_art_desc">Afişler ve logolar çoğu zaman başka sitelerden gelir ve bu siteler IP adresinizi görür. Kapalı: yalnızca sağlayıcınızın sunucusundaki görseller.</string>
+    <string name="close_session">Oturumu kapat</string>
+    <string name="close_session_desc">Stream bağlantıyı keser. Giriş bilgilerin bu televizyonda kalır.</string>
 </resources>

@@ -137,3 +137,5 @@ style_minimal|極簡
 privacy|隱私
 outside_art|載入其他網站的圖片
 outside_art_desc|海報和標誌常來自其他網站，這些網站會看到你的 IP 位址。關閉：只顯示你的供應商伺服器上的圖片。
+close_session|關閉連線
+close_session_desc|Stream 會中斷連線。你的登入資料會保留在這台電視上。

@@ -85,6 +85,32 @@ private fun Choose(onPick: (Login) -> Unit) {
     }
 }
 
+/** Shown while the session is closed. Nothing connects until one is chosen. */
+@Composable
+fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    var picked by remember { mutableStateOf<Long?>(null) }
+    // The chosen one is current once it is first in the list; opening earlier would connect to the previous one.
+    LaunchedEffect(picked, profiles.firstOrNull()?.id) {
+        if (picked != null && picked == profiles.firstOrNull()?.id) { app.prefs.closed = false; nav.reset(Route.Main) }
+    }
+    Row(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1.15f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp)) {
+            Text(stringResource(R.string.profiles), Modifier.padding(bottom = 20.dp), style = Type.display(46))
+            for ((i, x) in profiles.withIndex()) {
+                val kind = when (x.login) { Login.FREE -> R.string.free; Login.XTREAM -> R.string.xtream; Login.LINK -> R.string.m3u_link; Login.FILE -> R.string.m3u_file }
+                Line(m, "p${x.id}", if (x.login == Login.FREE) Icons.Rounded.Public else Icons.Rounded.Person, if (x.login == Login.FREE) countryName(x.base) else x.name, stringResource(kind), i == 0) {
+                    picked = x.id
+                    app.scope.launch { app.repo.dao.touch(x.id, System.currentTimeMillis()) }
+                }
+            }
+            Line(m, "add", Icons.Rounded.Add, stringResource(R.string.add_profile), null) { nav.push(Route.Login()) }
+        }
+        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.BottomCenter) { Character(Modifier.requiredSize(400.dp).offset(y = 34.dp)) }
+    }
+}
+
 /** The plush ball, with a film playing on its glasses. The film stays off when the TV has animations turned off. */
 @Composable
 private fun Character(modifier: Modifier) = Box(modifier) {
@@ -105,13 +131,17 @@ private fun Character(modifier: Modifier) = Box(modifier) {
 /** One way in. Without a [title], the choice of language. */
 @Composable
 private fun Way(m: ScreenMemory, key: String, icon: ImageVector, title: Int?, text: Int?, initial: Boolean = false, onClick: () -> Unit) =
+    Line(m, key, icon, if (title == null) ownName(LocalConfiguration.current.locales[0].toLanguageTag()) else stringResource(title), text?.let { stringResource(it) }, initial, onClick)
+
+@Composable
+private fun Line(m: ScreenMemory, key: String, icon: ImageVector, title: String, text: String?, initial: Boolean = false, onClick: () -> Unit) =
     Focusable(m, key, onClick, initial = initial, scale = 1.02f, shape = corner(14.dp), ring = false) { focused ->
         val fg = if (focused) Ink.onHi else Ink.text
         Row(Modifier.fillMaxWidth().background(if (focused) Ink.hi else Color.Transparent).padding(horizontal = 14.dp, vertical = 9.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             Icon(icon, null, Modifier.size(24.dp), tint = fg)
             Column {
-                Text(if (title == null) ownName(LocalConfiguration.current.locales[0].toLanguageTag()) else stringResource(title), style = Type.row, color = fg)
-                if (text != null) Text(stringResource(text), style = Type.small, color = fg)
+                Text(title, style = Type.row, color = fg)
+                if (text != null) Text(text, style = Type.small, color = fg)
             }
         }
     }

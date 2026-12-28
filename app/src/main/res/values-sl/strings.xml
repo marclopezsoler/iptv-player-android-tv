@@ -138,4 +138,6 @@
     <string name="privacy">Zasebnost</string>
     <string name="outside_art">Naloži slike z drugih spletnih mest</string>
     <string name="outside_art_desc">Plakati in logotipi pogosto prihajajo z drugih spletnih mest, ki vidijo vaš naslov IP. Izklopljeno: samo slike s strežnika vašega ponudnika.</string>
+    <string name="close_session">Zapri sejo</string>
+    <string name="close_session_desc">Stream prekine povezavo. Podatki za prijavo ostanejo na tem televizorju.</string>
 </resources>

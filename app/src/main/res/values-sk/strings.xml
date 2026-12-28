@@ -138,4 +138,6 @@
     <string name="privacy">Súkromie</string>
     <string name="outside_art">Načítavať obrázky z iných webov</string>
     <string name="outside_art_desc">Plagáty a logá často pochádzajú z iných webov, ktoré vidia vašu IP adresu. Vypnuté: iba obrázky zo servera vášho poskytovateľa.</string>
+    <string name="close_session">Ukončiť reláciu</string>
+    <string name="close_session_desc">Stream sa odpojí. Prihlasovacie údaje zostanú v tomto televízore.</string>
 </resources>

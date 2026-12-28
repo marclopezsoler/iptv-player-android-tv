@@ -137,3 +137,5 @@ style_minimal|Tối giản
 privacy|Quyền riêng tư
 outside_art|Tải hình ảnh từ trang khác
 outside_art_desc|Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.
+close_session|Đóng phiên
+close_session_desc|Stream ngắt kết nối. Thông tin đăng nhập của bạn vẫn ở trên TV này.

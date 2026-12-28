@@ -139,4 +139,6 @@
     <string name="privacy">Privacy</string>
     <string name="outside_art">Load pictures from other sites</string>
     <string name="outside_art_desc">Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider\'s server.</string>
+    <string name="close_session">Close session</string>
+    <string name="close_session_desc">Stream disconnects. Your login stays on this TV.</string>
 </resources>

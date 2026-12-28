@@ -137,3 +137,5 @@ style_minimal|Minimalista
 privacy|Privacidade
 outside_art|Carregar imagens de outros sites
 outside_art_desc|Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.
+close_session|Fechar sessão
+close_session_desc|O Stream desliga-se. Os seus dados de acesso ficam neste televisor.

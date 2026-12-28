@@ -138,4 +138,6 @@
     <string name="privacy">গোপনীয়তা</string>
     <string name="outside_art">অন্য সাইট থেকে ছবি লোড করুন</string>
     <string name="outside_art_desc">পোস্টার ও লোগো প্রায়ই অন্য ওয়েবসাইট থেকে আসে, যারা আপনার IP ঠিকানা দেখতে পায়। বন্ধ থাকলে: শুধু আপনার প্রদানকারীর সার্ভারের ছবি।</string>
+    <string name="close_session">সেশন বন্ধ করুন</string>
+    <string name="close_session_desc">Stream সংযোগ বিচ্ছিন্ন করে। আপনার লগইন এই টিভিতে থেকে যায়।</string>
 </resources>

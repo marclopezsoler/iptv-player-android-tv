@@ -137,3 +137,5 @@ style_minimal|Minimaliste
 privacy|Confidentialité
 outside_art|Charger les images d'autres sites
 outside_art_desc|Les affiches et logos viennent souvent d'autres sites, qui voient alors votre adresse IP. Désactivé : seulement les images du serveur de votre fournisseur.
+close_session|Fermer la session
+close_session_desc|Stream se déconnecte. Vos identifiants restent sur ce téléviseur.

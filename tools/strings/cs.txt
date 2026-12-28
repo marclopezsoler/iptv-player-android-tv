@@ -137,3 +137,5 @@ style_minimal|Minimální
 privacy|Soukromí
 outside_art|Načítat obrázky z jiných webů
 outside_art_desc|Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.
+close_session|Ukončit relaci
+close_session_desc|Stream se odpojí. Přihlašovací údaje zůstanou v této televizi.

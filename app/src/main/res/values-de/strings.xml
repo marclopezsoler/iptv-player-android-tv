@@ -138,4 +138,6 @@
     <string name="privacy">Datenschutz</string>
     <string name="outside_art">Bilder von anderen Websites laden</string>
     <string name="outside_art_desc">Poster und Logos kommen oft von anderen Websites, die dann deine IP-Adresse sehen. Aus: nur Bilder vom Server deines Anbieters.</string>
+    <string name="close_session">Sitzung schließen</string>
+    <string name="close_session_desc">Stream trennt die Verbindung. Deine Zugangsdaten bleiben auf diesem Fernseher.</string>
 </resources>

@@ -138,4 +138,6 @@
     <string name="privacy">Privacidade</string>
     <string name="outside_art">Carregar imagens de outros sites</string>
     <string name="outside_art_desc">Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.</string>
+    <string name="close_session">Fechar sessão</string>
+    <string name="close_session_desc">O Stream desliga-se. Os seus dados de acesso ficam neste televisor.</string>
 </resources>

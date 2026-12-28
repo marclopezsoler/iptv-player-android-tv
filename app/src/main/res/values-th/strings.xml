@@ -138,4 +138,6 @@
     <string name="privacy">ความเป็นส่วนตัว</string>
     <string name="outside_art">โหลดรูปภาพจากเว็บไซต์อื่น</string>
     <string name="outside_art_desc">โปสเตอร์และโลโก้มักมาจากเว็บไซต์อื่น ซึ่งจะเห็นที่อยู่ IP ของคุณ ปิด: เฉพาะรูปภาพจากเซิร์ฟเวอร์ของผู้ให้บริการของคุณ</string>
+    <string name="close_session">ปิดเซสชัน</string>
+    <string name="close_session_desc">Stream จะตัดการเชื่อมต่อ ข้อมูลเข้าสู่ระบบของคุณยังอยู่ในทีวีเครื่องนี้</string>
 </resources>

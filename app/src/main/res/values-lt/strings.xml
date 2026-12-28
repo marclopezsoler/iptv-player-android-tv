@@ -138,4 +138,6 @@
     <string name="privacy">Privatumas</string>
     <string name="outside_art">Įkelti vaizdus iš kitų svetainių</string>
     <string name="outside_art_desc">Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.</string>
+    <string name="close_session">Uždaryti seansą</string>
+    <string name="close_session_desc">„Stream“ atsijungia. Prisijungimo duomenys lieka šiame televizoriuje.</string>
 </resources>

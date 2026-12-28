@@ -138,4 +138,6 @@
     <string name="privacy">Privacy</string>
     <string name="outside_art">Afbeeldingen van andere sites laden</string>
     <string name="outside_art_desc">Posters en logo\'s komen vaak van andere websites, die dan je IP-adres zien. Uit: alleen afbeeldingen van de server van je aanbieder.</string>
+    <string name="close_session">Sessie sluiten</string>
+    <string name="close_session_desc">Stream verbreekt de verbinding. Je inloggegevens blijven op deze tv.</string>
 </resources>

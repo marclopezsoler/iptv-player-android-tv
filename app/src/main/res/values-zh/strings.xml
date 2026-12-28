@@ -138,4 +138,6 @@
     <string name="privacy">隐私</string>
     <string name="outside_art">加载其他网站的图片</string>
     <string name="outside_art_desc">海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。</string>
+    <string name="close_session">关闭会话</string>
+    <string name="close_session_desc">Stream 会断开连接。你的登录信息会保留在这台电视上。</string>
 </resources>

@@ -138,4 +138,6 @@
     <string name="privacy">Quyền riêng tư</string>
     <string name="outside_art">Tải hình ảnh từ trang khác</string>
     <string name="outside_art_desc">Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.</string>
+    <string name="close_session">Đóng phiên</string>
+    <string name="close_session_desc">Stream ngắt kết nối. Thông tin đăng nhập của bạn vẫn ở trên TV này.</string>
 </resources>

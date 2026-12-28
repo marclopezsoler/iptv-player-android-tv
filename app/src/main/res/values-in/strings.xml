@@ -138,4 +138,6 @@
     <string name="privacy">Privasi</string>
     <string name="outside_art">Muat gambar dari situs lain</string>
     <string name="outside_art_desc">Poster dan logo sering berasal dari situs lain, yang dapat melihat alamat IP Anda. Nonaktif: hanya gambar dari server penyedia Anda.</string>
+    <string name="close_session">Tutup sesi</string>
+    <string name="close_session_desc">Stream memutus koneksi. Data login Anda tetap ada di TV ini.</string>
 </resources>

@@ -138,4 +138,6 @@
     <string name="privacy">Privātums</string>
     <string name="outside_art">Ielādēt attēlus no citām vietnēm</string>
     <string name="outside_art_desc">Plakāti un logotipi bieži nāk no citām vietnēm, kuras redz jūsu IP adresi. Izslēgts: tikai attēli no jūsu pakalpojuma sniedzēja servera.</string>
+    <string name="close_session">Aizvērt sesiju</string>
+    <string name="close_session_desc">Stream atvienojas. Pieteikšanās dati paliek šajā televizorā.</string>
 </resources>

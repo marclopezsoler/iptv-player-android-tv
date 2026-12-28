@@ -44,12 +44,21 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     private val ownHosts by lazy { repo.profiles().map { l -> l.mapNotNullTo(HashSet<String?>()) { it.base.toHttpUrlOrNull()?.host } as Set<String?> }.stateIn(scope, SharingStarted.Eagerly, null) }
 
     private var refreshing: Job? = null
+    /** [force] comes from the viewer adding or refreshing a source, which also ends a closed session. */
     fun refresh(profile: Long, force: Boolean = false) {
+        if (force) prefs.closed = false else if (prefs.closed) return
         if (refreshing?.isActive == true && !force) return
         refreshing = scope.launch {
             repo.refresh(profile, force)
             repo.refreshGuide(profile, force)
         }
+    }
+
+    /** Ends every connection and makes no new ones until a profile is chosen. The logins stay on the TV. */
+    fun closeSession() {
+        prefs.closed = true
+        refreshing?.cancel()
+        scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
@@ -115,6 +124,9 @@ class Prefs(context: Context) {
         Look.view = View.entries.find { it.name == store.getString("view", null) } ?: View.DOCK
         Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.STREAM
     }
+    private var _closed by mutableStateOf(store.getBoolean("closed", false))
+    /** The viewer closed the session: nothing connects until they choose a profile again, also after a restart. */
+    var closed: Boolean get() = _closed; set(v) { _closed = v; store.edit().putBoolean("closed", v).apply() }
     private var _language by mutableStateOf(store.getString("language", "")!!)
     /** Language of the interface, or empty for the TV's own. */
     var language: String get() = _language; set(v) { _language = v; store.edit().putString("language", v).commit() }

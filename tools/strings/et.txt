@@ -137,3 +137,5 @@ style_minimal|Minimaalne
 privacy|Privaatsus
 outside_art|Laadi pilte teistelt saitidelt
 outside_art_desc|Plakatid ja logod tulevad sageli teistelt saitidelt, mis näevad sinu IP-aadressi. Väljas: ainult pildid sinu teenusepakkuja serverist.
+close_session|Sulge seanss
+close_session_desc|Stream katkestab ühenduse. Sinu sisselogimisandmed jäävad sellesse telerisse.

@@ -137,3 +137,5 @@ style_minimal|Minimalistinen
 privacy|Yksityisyys
 outside_art|Lataa kuvia muilta sivustoilta
 outside_art_desc|Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.
+close_session|Sulje istunto
+close_session_desc|Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.

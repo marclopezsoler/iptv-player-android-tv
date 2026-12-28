@@ -138,4 +138,6 @@
     <string name="privacy">Adatvédelem</string>
     <string name="outside_art">Képek betöltése más webhelyekről</string>
     <string name="outside_art_desc">A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.</string>
+    <string name="close_session">Munkamenet bezárása</string>
+    <string name="close_session_desc">A Stream bontja a kapcsolatot. A belépési adataid ezen a tévén maradnak.</string>
 </resources>

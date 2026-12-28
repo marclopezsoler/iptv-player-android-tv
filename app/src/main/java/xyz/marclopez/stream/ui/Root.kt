@@ -61,7 +61,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val profiles by app.repo.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
     var notice by remember { mutableStateOf<String?>(null) }
-    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else Route.Main)
+    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else Route.Main)
 
     val badFile = stringResource(R.string.err_bad_data)
     val filesName = stringResource(R.string.m3u_file)
@@ -85,6 +85,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     LaunchedEffect(Unit) {
         snapshotFlow { chosen.value }.filterNotNull().collect { link ->
             chosen.value = null
+            if (app.prefs.closed) return@collect // choosing a profile comes first
             val p = app.repo.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
             val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
             val route = app.repo.dao.resume(item)
@@ -94,8 +95,9 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 
     val profile = list.firstOrNull()
-    LaunchedEffect(profile?.id) { profile?.let { app.refresh(it.id) } }
-    if (profile == null && nav.stack.none { it.route is Route.Login }) nav.reset(Route.Login())
+    LaunchedEffect(profile?.id, app.prefs.closed) { profile?.let { app.refresh(it.id) } }
+    // Only when the last profile goes. A first login leaves its screen slightly before the new profile shows up here.
+    LaunchedEffect(profile == null) { if (profile == null && nav.stack.none { it.route is Route.Login }) nav.reset(Route.Login()) }
 
     MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app) {
@@ -108,6 +110,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                     val video = entry.route is Route.Film || entry.route is Route.Show || entry.route is Route.Channel || entry.route is Route.Past
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = Modifier.fillMaxSize()) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
+                        else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
@@ -146,7 +149,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         Route.Settings -> SettingsScreen(m, profiles)
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
-        is Route.Ask, is Route.Choose, is Route.Login -> Unit
+        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles -> Unit
     }
 }
 

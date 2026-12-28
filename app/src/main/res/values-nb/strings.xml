@@ -138,4 +138,6 @@
     <string name="privacy">Personvern</string>
     <string name="outside_art">Last inn bilder fra andre nettsteder</string>
     <string name="outside_art_desc">Plakater og logoer kommer ofte fra andre nettsteder, som da ser IP-adressen din. Av: bare bilder fra leverandørens server.</string>
+    <string name="close_session">Avslutt økten</string>
+    <string name="close_session_desc">Stream kobler fra. Innloggingen din blir værende på denne TV-en.</string>
 </resources>

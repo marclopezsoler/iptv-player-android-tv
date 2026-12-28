@@ -138,4 +138,6 @@
     <string name="privacy">Prywatność</string>
     <string name="outside_art">Wczytuj obrazy z innych stron</string>
     <string name="outside_art_desc">Plakaty i logo często pochodzą z innych stron, które widzą wtedy Twój adres IP. Wyłączone: tylko obrazy z serwera Twojego dostawcy.</string>
+    <string name="close_session">Zamknij sesję</string>
+    <string name="close_session_desc">Stream się rozłącza. Dane logowania zostają na tym telewizorze.</string>
 </resources>

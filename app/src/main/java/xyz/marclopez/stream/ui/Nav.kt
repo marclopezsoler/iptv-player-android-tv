@@ -20,6 +20,7 @@ sealed interface Route {
     data class Guide(val category: String?) : Route
     data class CatchUp(val channel: Item) : Route
     data object Settings : Route
+    data object Profiles : Route
     data class Film(val item: Item, val startMs: Long) : Route
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route

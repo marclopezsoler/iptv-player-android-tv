@@ -73,6 +73,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, tab: Boolean = fals
                     }
                 }
                 item(key = "add") { Setting(m, "add", stringResource(R.string.add_profile), null, "") { nav.push(Route.Login()) } }
+                item(key = "close") { Setting(m, "close", stringResource(R.string.close_session), stringResource(R.string.close_session_desc), "") { app.closeSession(); nav.reset(Route.Profiles) } }
                 if (p.login == Login.XTREAM) {
                     header("h2", R.string.account)
                     item(key = "expiry") { Setting(m, "expiry", p.expiresAt?.let { stringResource(R.string.expires, date.format(Date(it))) } ?: stringResource(R.string.no_expiry), p.maxConnections?.let { stringResource(R.string.connections, it) }, "") {} }

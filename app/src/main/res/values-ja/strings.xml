@@ -138,4 +138,6 @@
     <string name="privacy">プライバシー</string>
     <string name="outside_art">他のサイトの画像を読み込む</string>
     <string name="outside_art_desc">ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。</string>
+    <string name="close_session">セッションを終了</string>
+    <string name="close_session_desc">Stream は接続を切ります。ログイン情報はこのテレビに残ります。</string>
 </resources>

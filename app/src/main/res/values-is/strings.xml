@@ -138,4 +138,6 @@
     <string name="privacy">Persónuvernd</string>
     <string name="outside_art">Sækja myndir af öðrum vefjum</string>
     <string name="outside_art_desc">Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.</string>
+    <string name="close_session">Loka lotu</string>
+    <string name="close_session_desc">Stream aftengist. Innskráningin þín verður áfram í þessu sjónvarpi.</string>
 </resources>

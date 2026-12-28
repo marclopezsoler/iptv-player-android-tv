@@ -137,3 +137,5 @@ style_minimal|Minimalno
 privacy|Zasebnost
 outside_art|Naloži slike z drugih spletnih mest
 outside_art_desc|Plakati in logotipi pogosto prihajajo z drugih spletnih mest, ki vidijo vaš naslov IP. Izklopljeno: samo slike s strežnika vašega ponudnika.
+close_session|Zapri sejo
+close_session_desc|Stream prekine povezavo. Podatki za prijavo ostanejo na tem televizorju.
