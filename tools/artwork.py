@@ -31,7 +31,8 @@ ImageDraw.Draw(text).text(((x + size + gap) * S - l, 180 * S - (t + b) / 2), "St
 banner = ground(640, 360); place(banner, x + size / 2, 180, size)
 banner.paste("white", mask=text.resize((640, 360), Image.LANCZOS)); banner.save(f"{res}/drawable-nodpi/banner.png", optimize=True)
 
-big = ground(1024, 1024); place(big, 512, 512, 780)
+# The website's tab icon has the amazed face of the website's large picture.
+big = ground(1024, 1024); wow = Image.open(f"{root}/docs/site/hero.webp").convert("RGBA").resize((820, 820), Image.LANCZOS); big.paste(wow, (102, 102), wow)
 corners = Image.new("L", (1024, 1024), 0); ImageDraw.Draw(corners).rounded_rectangle((0, 0, 1023, 1023), 230, fill=255); big.putalpha(corners)
 big.resize((192, 192), Image.LANCZOS).save(f"{root}/docs/site/icon.png", optimize=True)
 
