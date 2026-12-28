@@ -97,7 +97,7 @@ Stream does not sell or hand out accounts.
 
 ### Who the app talks to
 
-Stream has no server and no advertising, analytics or crash-reporting code, and it does not use Google Play services. A fresh install sends nothing. After that, it connects only to:
+The app has no server of its own and no advertising, analytics or crash-reporting code, and it does not use Google Play services. A fresh install sends nothing. After that, it connects only to:
 
 | Who | When | What they can see |
 |---|---|---|
