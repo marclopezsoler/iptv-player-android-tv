@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Places the logo (tools/logo.png, made by tools/logo.py) on the launcher icon, the TV banner and the website."""
 import os
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 res = f"{root}/app/src/main/res"
 
@@ -35,15 +35,9 @@ big = ground(1024, 1024); place(big, 512, 512, 780)
 corners = Image.new("L", (1024, 1024), 0); ImageDraw.Draw(corners).rounded_rectangle((0, 0, 1023, 1023), 230, fill=255); big.putalpha(corners)
 big.resize((192, 192), Image.LANCZOS).save(f"{root}/docs/site/icon.png", optimize=True)
 
-side = max(mark.size); hero = Image.new("RGBA", (side, side)); hero.paste(mark, ((side - mark.width) // 2, (side - mark.height) // 2))
-hero.resize((480, 480), Image.LANCZOS).save(f"{root}/docs/site/logo.webp", quality=88, method=6)
-
-# The picture shown when somebody shares the website's address, lit by the two lenses.
-share = ground(1200, 630)
-for x, colour in ((150, (255, 59, 78)), (560, (34, 199, 255))):
-    light = Image.new("L", share.size); ImageDraw.Draw(light).ellipse((x - 170, 145, x + 170, 485), fill=70); share.paste(colour, mask=light.filter(ImageFilter.GaussianBlur(90)))
-place(share, 340, 315, 400)
-d = ImageDraw.Draw(share); f = ImageFont.truetype(f"{res}/font/inter.ttf", 132); f.set_variation_by_axes([32, 300]); d.text((590, 300), "Stream", font=f, fill="white", anchor="ls")
-f = ImageFont.truetype(f"{res}/font/inter.ttf", 34); f.set_variation_by_axes([32, 400])
-for i, line in enumerate(("A private IPTV player for your TV.", "No ads, no trackers, no account.")): d.text((598, 366 + i * 48), line, font=f, fill=(196, 200, 212), anchor="ls")
+# The picture shown when somebody shares the website's address: the top of the page, seen through both lenses.
+# The page's own large picture, docs/site/hero.webp, is tools/logo.py rendered at 1800 pixels.
+share = Image.new("RGB", (1200, 630), (255, 74, 88)); share.paste((60, 195, 255), (600, 0, 1200, 630))
+d = ImageDraw.Draw(share); f = ImageFont.truetype(f"{root}/tools/BagelFatOne.ttf", 330); d.text((600, 292), "Stream", font=f, fill=(13, 13, 16), anchor="ms")
+place(share, 600, 452, 430)
 share.save(f"{root}/docs/site/share.jpg", quality=90)

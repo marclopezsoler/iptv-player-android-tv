@@ -123,6 +123,6 @@ For a signed release build, create `signing/stream.jks` with a key named `stream
 
 ## Licence
 
-GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typefaces are under the SIL Open Font License: [Inter](docs/Inter-LICENSE.txt), [Jersey](docs/Jersey-LICENSE.txt), [Righteous](docs/Righteous-LICENSE.txt) and [Oxanium](docs/Oxanium-LICENSE.txt).
+GPL-3.0, see [LICENSE](LICENSE). Sound decoding uses [Jellyfin's FFmpeg decoder for Media3](https://github.com/jellyfin/jellyfin-androidx-media) (GPL-3.0). The typefaces are under the SIL Open Font License: [Inter](docs/Inter-LICENSE.txt), [Jersey](docs/Jersey-LICENSE.txt), [Righteous](docs/Righteous-LICENSE.txt) and [Oxanium](docs/Oxanium-LICENSE.txt), plus [Bagel Fat One](docs/BagelFatOne-LICENSE.txt) and [Figtree](docs/Figtree-LICENSE.txt) on the website.
 
 Not affiliated with any IPTV provider or with Google.
