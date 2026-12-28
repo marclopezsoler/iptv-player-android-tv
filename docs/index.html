@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stream.marclopez.xyz/">
 <meta property="og:image" content="https://stream.marclopez.xyz/site/share.jpg">
+<meta property="og:image:alt" content="The Stream logo, a white plush ball in red and blue 3D glasses">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stream.marclopez.xyz/">
 <link rel="icon" href="site/icon.png">
@@ -31,14 +32,14 @@ img{display:block;width:100%;height:auto}
 main{overflow-x:clip}
 .wrap{width:min(100% - 2.5rem,var(--wide));margin-inline:auto}
 h1,h2{font-weight:300;letter-spacing:-.028em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(4rem,13vw,9.5rem);line-height:.95;margin-left:-.05em}
+h1{font-size:clamp(3.6rem,11.5vw,8rem);line-height:.95;display:flex;align-items:center;gap:.16em}
+h1 img{width:1.32em;flex:none}
 h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{display:flex;align-items:center;justify-content:space-between;padding-block:1.5rem}
-header img{width:44px;border-radius:10px}
+header{display:flex;justify-content:flex-end;padding-block:1.5rem}
 header a{text-decoration:none;font-weight:500}
 header a:hover{text-decoration:underline}
-.intro{position:relative;z-index:1;padding-block:clamp(2rem,6vw,5rem) clamp(2.5rem,5vw,4rem);display:grid;gap:1.75rem 4rem;align-items:end;grid-template-columns:1fr}
+.intro{position:relative;z-index:1;padding-block:clamp(1rem,3vw,2.5rem) clamp(2.5rem,5vw,4rem);display:grid;gap:1.75rem 4rem;align-items:center;grid-template-columns:1fr}
 @media(min-width:900px){.intro{grid-template-columns:1.35fr 1fr}}
 .intro p:first-child{font-size:1.25rem;line-height:1.5;max-width:30ch;text-wrap:balance}
 .go{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
@@ -85,12 +86,11 @@ footer p{max-width:75ch}
 </head>
 <body>
 <header class="wrap">
-  <img src="site/icon.png" width="44" height="44" alt="">
   <a href="https://github.com/marclopezsoler/iptv-player-android-tv">GitHub</a>
 </header>
 <main>
   <div class="wrap intro">
-    <h1>Stream</h1>
+    <h1><img src="site/logo.webp" width="480" height="480" alt="" fetchpriority="high">Stream</h1>
     <div>
       <p>A private IPTV player for your TV. No ads, no trackers, no account, and nobody else holds your keys.</p>
       <div class="go">
