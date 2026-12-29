@@ -46,7 +46,8 @@ sealed interface Route {
     /** What can be done with a [channel]: a few actions on a card. */
     data class Menu(val channel: Item, val actions: List<Act>) : Route
     /** A question. [key] is the part of it that matters most; [danger] marks what cannot be taken back. */
-    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val action: () -> Unit) : Route
+    /** [leaving]: asked on the way out, so going back once more leaves the app. */
+    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val action: () -> Unit) : Route
 }
 
 class Act(val name: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val run: () -> Unit)

@@ -136,7 +136,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             CompositionLocalProvider(LocalHints provides hints) { Box(Modifier.fillMaxSize().background(Ink.ground).onFocusChanged { hints.held = it.hasFocus }.onPreviewKeyEvent { alerts.key(it) || hints.key(it, rtl) }.then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
                 val entry = nav.top
                 Posture(entry.route.video)
-                BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
+                BackHandler { if (nav.stack.size > 1 && (nav.top.route as? Route.Ask)?.leaving != true) nav.pop() else onExit() }
+                val closing = stringResource(R.string.close_session); val closed = if (Hand.touch) "" else stringResource(R.string.close_session_desc)
+                // Back on the first screen asks, instead of leaving at once.
+                val leave = { nav.push(Route.Ask(closed, closing, title = closing, leaving = true) { app.closeSession(); nav.reset(Route.Profiles) }) }
                 CompositionLocalProvider(LocalBehind provides remember(profile?.id) { Behind() }) {
                 if (!entry.route.video && entry.route != Route.Main && entry.route !is Route.Details) Backdrop()
                 if (!entry.route.video) Veil(entry)
@@ -148,7 +151,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
-                        else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
+                        else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, leave) }
                     } }
                 }
                 HintCard(hints)
@@ -237,7 +240,7 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
     Box(Modifier.fillMaxSize().padding(horizontal = Side), Alignment.Center) {
         Column(Modifier.widthIn(max = 470.dp).fillMaxWidth().glass(28.dp).padding(horizontal = 30.dp, vertical = 28.dp)) {
             Box(Modifier.size(48.dp).clip(CircleShape).background(if (r.danger) Ink.live.copy(alpha = .22f) else Color(0x26FFFFFF)), Alignment.Center) {
-                Sign(if (r.danger) Ph.Trash else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
+                Sign(if (r.danger) Ph.Trash else if (r.leaving) Ph.Leave else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
             }
             Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = Type.title.letterSpacing * .4f, fontWeight = plain))
             if (rest.isNotEmpty()) Text(marked(rest), Modifier.padding(top = 8.dp), style = Type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color(0xCCFFFFFF))
