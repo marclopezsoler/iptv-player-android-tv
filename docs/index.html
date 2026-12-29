@@ -253,7 +253,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <button role="tab" aria-selected="true" data-img="live" data-say="Stay on a channel for a moment and it starts playing behind the menu.">Live</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="radio" data-say="Radio sits next to the TV channels.">Radio</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="guide" data-say="What's on now and next, where the source includes it.">Guide</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="Every category in one side menu. It remembers where you stopped, on your TV only.">Films</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="Every category in one side menu. It remembers where you stopped.">Films</button>
     </div>
     <div>
       <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="Stay on a channel for a moment and it starts playing behind the menu."></div>
@@ -278,22 +278,23 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
   <section class="looks many">
     <h2>What you get</h2>
     <div class="names" role="tablist" aria-label="What you get">
-      <button role="tab" aria-selected="true" data-img="search" data-say="The best match comes first, ready to play. It also looks through what's on right now, where there is a guide.">Search</button>
+      <button role="tab" aria-selected="true" data-img="sync" data-say="Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.">Sync between devices</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="The best match comes first, ready to play. It also looks through what's on right now, where there is a guide.">Search</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.">Trailers and similar titles</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="Hold OK and jump between two channels. Good for two matches.">Last channel</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="Stops playing after the time you choose, and lets go of the connection.">Sleep timer</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="Your channels, films and series in one row, next to “Continue watching”.">Favourites</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Films and episodes start where you stopped, and the next episode is one press away.">Resume</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="All in one row on Home, and first in Films, Series and Live, each with its own.">Favourites</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Films and episodes start where you stopped, and the next episode is offered over the last half minute.">Resume</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="Switch language while you watch, and choose the size of the subtitles.">Audio and subtitles</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="Watch what has already been on, where your provider offers it.">Past programmes</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="Decoded in the app, even if your TV can't do it.">Dolby and DTS sound</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="rate" data-say="Matches the TV's refresh rate to the video.">Smooth motion</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="profiles" data-say="Keep free channels and your own services side by side.">Several profiles</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="profiles" data-say="Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.">Several profiles</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="cats" data-say="Hide or reorder them. Adult ones start hidden, without a PIN.">Your categories</button>
     </div>
     <div>
-      <div class="screen" role="tabpanel"><img class="on" src="/site/search.webp" width="1920" height="1080" loading="lazy" alt="The best match comes first, ready to play. It also looks through what's on right now, where there is a guide."></div>
-      <p class="cap" aria-live="polite">The best match comes first, ready to play. It also looks through what's on right now, where there is a guide.</p>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/sync.webp" width="1920" height="1080" loading="lazy" alt="Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists."></div>
+      <p class="cap" aria-live="polite">Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.</p>
     </div>
   </section>
 
@@ -309,6 +310,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <tr><th scope="row">The free channel lists</th><td>Your IP address and the country you picked. Only if you use them.</td></tr>
       <tr><th scope="row">Poster websites</th><td>Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.</td></tr>
       <tr><th scope="row">Your TV's home screen</th><td>Nothing, until you turn it on in Settings.</td></tr>
+      <tr><th scope="row">Your other devices</th><td>Favourites, lists and what you watched, if you turn on syncing. Never your login.</td></tr>
     </table>
     <p class="more">On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">Check it in the code</a></p>
   </section>
@@ -347,8 +349,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>Other ways</h3>
         <div><h4>Get updates too</h4><p>Add this address in <a href="https://obtainium.imranr.dev">Obtainium</a>, an open source app that installs from the source and tells you about new versions:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Use the file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.4.2/stream.apk">Download stream.apk</a>, copy it to the TV on a USB stick and open it with a file manager. Or from a computer:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Version 2.4.2, <time datetime="2026-12-29">2026-12-29</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.4.2">Release notes</a>. SHA-256: <code>4a6b695552e9871cabe516bd853debaaa53a85c43073015d228d2719804bb460</code></p></div>
+        <div><h4>Use the file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.5/stream.apk">Download stream.apk</a>, copy it to the TV on a USB stick and open it with a file manager. Or from a computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Version 2.5, <time datetime="2026-12-29">2026-12-29</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.5">Release notes</a>. SHA-256: <code>01549e88f31e930b6379f0a4d8bb6c4dbbb1d4571ecf3143dafd59318de2bed7</code></p></div>
       </div>
     </div>
     <p class="note">Downloader and Obtainium are made by others. Needs Android 9 or later; tested on a Chromecast with Google TV. The app speaks 49 languages, translated by an AI.</p>

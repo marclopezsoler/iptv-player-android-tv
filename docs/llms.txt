@@ -8,7 +8,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 
 - Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Already pay for a service? Log in with Xtream Codes, an M3U link or an M3U file.
 - Stay on a channel for a moment and it starts playing behind the menu.
-- Every category in one side menu. It remembers where you stopped, on your TV only.
+- Every category in one side menu. It remembers where you stopped.
 - Multiview: Up to four channels at once, if your provider and your TV can. OK moves the sound, OK again fills the screen.
 - Now on TV: Everything on right now, sorted into football, films, news and more. From the guide, where there is one.
 - Pause live TV: Pause live TV or go back a few minutes. How far depends on the free space on your TV.
@@ -17,13 +17,14 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Trailers and similar titles: Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.
 - Last channel: Hold OK and jump between two channels. Good for two matches.
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
-- Favourites: Your channels, films and series in one row, next to “Continue watching”.
-- Resume: Films and episodes start where you stopped, and the next episode is one press away.
+- Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
+- Favourites: All in one row on Home, and first in Films, Series and Live, each with its own.
+- Resume: Films and episodes start where you stopped, and the next episode is offered over the last half minute.
 - Audio and subtitles: Switch language while you watch, and choose the size of the subtitles.
 - Past programmes: Watch what has already been on, where your provider offers it.
 - Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
 - Smooth motion: Matches the TV's refresh rate to the video.
-- Several profiles: Keep free channels and your own services side by side.
+- Several profiles: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.
 - Your categories: Hide or reorder them. Adult ones start hidden, without a PIN.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
 - Style: The film fills the screen and everything else floats on liquid glass. Before Android 13 you get plain panels.
@@ -39,6 +40,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - The free channel lists: Your IP address and the country you picked. Only if you use them.
 - Poster websites: Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.
 - Your TV's home screen: Nothing, until you turn it on in Settings.
+- Your other devices: Favourites, lists and what you watched, if you turn on syncing. Never your login.
 
 On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded.
 
@@ -47,7 +49,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.4.2, 2026-12-29, SHA-256 4a6b695552e9871cabe516bd853debaaa53a85c43073015d228d2719804bb460)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.5, 2026-12-29, SHA-256 01549e88f31e930b6379f0a4d8bb6c4dbbb1d4571ecf3143dafd59318de2bed7)
 
 ## How to connect
 

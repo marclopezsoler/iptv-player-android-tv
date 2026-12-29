@@ -253,7 +253,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <button role="tab" aria-selected="true" data-img="live" data-say="在频道上稍作停留，画面就会在菜单后开始播放。">直播</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="radio" data-say="广播就在电视频道旁边。">广播</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="guide" data-say="正在播放和即将播放的节目（需片源提供）。">节目单</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="所有分类都在侧边菜单中。观看进度只保存在你的电视上。">电影</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="所有分类都在侧边菜单中。会记住你上次看到的位置。">电影</button>
     </div>
     <div>
       <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="在频道上稍作停留，画面就会在菜单后开始播放。"></div>
@@ -278,22 +278,23 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
   <section class="looks many">
     <h2>功能一览</h2>
     <div class="names" role="tablist" aria-label="功能一览">
-      <button role="tab" aria-selected="true" data-img="search" data-say="最匹配的结果排在最前，可直接播放。有节目指南时，还会搜索正在播出的节目。">搜索</button>
+      <button role="tab" aria-selected="true" data-img="sync" data-say="在一个屏幕上开始看电影，在另一个屏幕上继续。收藏、列表和观看进度通过你自己的 Wi-Fi 在设备之间直接传送，全程加密，没有服务器。默认关闭，由你开启。不适用于 M3U 播放列表。">设备间同步</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="最匹配的结果排在最前，可直接播放。有节目指南时，还会搜索正在播出的节目。">搜索</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="影片页面会推荐相似影片；如果服务商提供预告片，会在 YouTube 中打开。">预告片和相似影片</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="长按 OK 在两个频道间切换，适合同时看两场比赛。">上一个频道</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="到时间自动停止播放，并释放连接。">睡眠定时器</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="你的频道、电影和剧集排成一行，紧邻“继续观看”。">收藏</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="电影和剧集从上次停下的地方继续，下一集一键即达。">续播</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="全部收藏在主页排成一行，并排在电影、剧集和直播的最前面，各有各的收藏。">收藏</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="电影和剧集从上次停下的地方继续，下一集会在最后半分钟提示。">续播</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="观看时切换语言，并可调整字幕大小。">音轨和字幕</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="回看已播出的节目，需服务商支持。">往期节目</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="由应用解码，即使电视本身不支持。">杜比和 DTS 音效</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="rate" data-say="让电视刷新率与视频匹配。">流畅画面</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="profiles" data-say="免费频道和你自己的服务可同时保留。">多个配置</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="profiles" data-say="免费频道和你自己的服务可同时保留。可以关闭应用并保持登录，也可以关闭会话。">多个配置</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="cats" data-say="可隐藏或重新排序。成人分类默认隐藏，但没有 PIN 锁。">你的分类</button>
     </div>
     <div>
-      <div class="screen" role="tabpanel"><img class="on" src="/site/search.webp" width="1920" height="1080" loading="lazy" alt="最匹配的结果排在最前，可直接播放。有节目指南时，还会搜索正在播出的节目。"></div>
-      <p class="cap" aria-live="polite">最匹配的结果排在最前，可直接播放。有节目指南时，还会搜索正在播出的节目。</p>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/sync.webp" width="1920" height="1080" loading="lazy" alt="在一个屏幕上开始看电影，在另一个屏幕上继续。收藏、列表和观看进度通过你自己的 Wi-Fi 在设备之间直接传送，全程加密，没有服务器。默认关闭，由你开启。不适用于 M3U 播放列表。"></div>
+      <p class="cap" aria-live="polite">在一个屏幕上开始看电影，在另一个屏幕上继续。收藏、列表和观看进度通过你自己的 Wi-Fi 在设备之间直接传送，全程加密，没有服务器。默认关闭，由你开启。不适用于 M3U 播放列表。</p>
     </div>
   </section>
 
@@ -309,6 +310,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <tr><th scope="row">免费频道列表</th><td>你的 IP 地址和所选国家。仅在你使用时。</td></tr>
       <tr><th scope="row">海报网站</th><td>你的 IP 地址和图片。西班牙免费频道的台标大多来自 Facebook 和 X。可以关闭。</td></tr>
       <tr><th scope="row">电视主屏幕</th><td>什么也看不到，除非你在设置中开启。</td></tr>
+      <tr><th scope="row">你的其他设备</th><td>收藏、列表和观看记录，仅在你开启同步时。绝不包括登录信息。</td></tr>
     </table>
     <p class="more">在你的电视上，登录信息以加密方式保存，密钥由电视自己生成并保管。我们没有这个密钥，因此无法读取、重置或交给他人。下载由 GitHub 提供，它会看到你的 IP 地址；我们只能看到每个版本的下载次数。 <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">在代码中核实</a></p>
   </section>
@@ -347,8 +349,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>其他方式</h3>
         <div><h4>同时获取更新</h4><p>在 <a href="https://obtainium.imranr.dev">Obtainium</a> 中添加此地址。这是一款开源应用，可直接从源头安装并提醒新版本：</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>使用文件</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.4.2/stream.apk">下载 stream.apk</a>，用 U 盘复制到电视，再用文件管理器打开。或在电脑上运行：</p><p class="type">adb install stream.apk</p>
-          <p class="sum">版本 2.4.2, <time datetime="2026-12-29">2026-12-29</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.4.2">更新说明</a>. SHA-256: <code>4a6b695552e9871cabe516bd853debaaa53a85c43073015d228d2719804bb460</code></p></div>
+        <div><h4>使用文件</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.5/stream.apk">下载 stream.apk</a>，用 U 盘复制到电视，再用文件管理器打开。或在电脑上运行：</p><p class="type">adb install stream.apk</p>
+          <p class="sum">版本 2.5, <time datetime="2026-12-29">2026-12-29</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.5">更新说明</a>. SHA-256: <code>01549e88f31e930b6379f0a4d8bb6c4dbbb1d4571ecf3143dafd59318de2bed7</code></p></div>
       </div>
     </div>
     <p class="note">Downloader 和 Obtainium 由第三方开发。需要 Android 9 或更高版本；已在带 Google TV 的 Chromecast 上测试。应用支持 49 种语言，由 AI 翻译。</p>
