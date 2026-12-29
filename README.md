@@ -2,6 +2,8 @@
 
 # Stream
 
+[![Downloads](docs/stats/badge.svg)](https://stream.marclopez.xyz/stats/)
+
 A private, open source IPTV app for Android TV, Google TV, Chromecast with Google TV, and Android phones and tablets. It plays free TV and radio, M3U playlists and Xtream Codes services, with a TV guide (EPG), films and series, and nobody in between.
 
 Website: https://stream.marclopez.xyz
@@ -128,7 +130,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 
 Your internet provider can see which servers the TV connects to and, wherever a source uses plain `http`, everything that is sent, login included. No player can hide your IP address from the server it plays from. Requests carry no name, no identifier and no cookies: servers only see the name of the network library, which many apps share.
 
-Downloads come from GitHub, which sees your IP address. All we see is how many times each version was downloaded. A [daily job](.github/workflows/downloads.yml) saves those totals, and nothing else, in [`downloads.csv`](downloads.csv).
+Downloads come from GitHub, which sees your IP address. All we see is how many times each version was downloaded. A [daily job](.github/workflows/downloads.yml) saves those totals, and nothing else, in [`downloads.csv`](docs/stats/downloads.csv). They are shown at [stream.marclopez.xyz/stats](https://stream.marclopez.xyz/stats/).
 
 ### Your keys
 

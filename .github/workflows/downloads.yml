@@ -1,5 +1,5 @@
-# Once a day, writes down how many times each version has been downloaded.
-# GitHub already keeps these totals. Only the date, the version and the number are saved, in downloads.csv.
+# Once a day, writes down how many times each version has been downloaded, for the README's badge and /stats.
+# GitHub already keeps these totals. Only the date, the version and the number are saved, in docs/stats/downloads.csv.
 name: Download count
 on:
   schedule:
@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency: downloads
 jobs:
   count:
@@ -16,21 +17,18 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: |
           set -euo pipefail
-          today=$(date -u +%F)
-          file="repos/$REPO/contents/downloads.csv"
-          sha=""
-          echo "date,version,downloads" > old.csv
-          if gh api "$file?ref=main" > old.json 2>/dev/null; then
-            sha=$(jq -r .sha old.json)
-            jq -r .content old.json | base64 -d > old.csv
-          fi
-          # Running twice in a day replaces that day's lines.
-          grep -v "^$today," old.csv > new.csv
-          gh api --paginate "repos/$REPO/releases" --jq '.[] | [.tag_name, ([.assets[] | select(.name | endswith(".apk")) | .download_count] | add // 0)] | @tsv' |
-            sort -V | awk -v d="$today" '{ print d "," $1 "," $2 }' >> new.csv
-          args=(-X PUT "$file" -f branch=main -f message="Downloads on $today" -f content="$(base64 -w0 new.csv)")
-          if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
-          gh api "${args[@]}" --jq .commit.sha
-          tail -n 12 new.csv
+          python3 tools/downloads.py
+          git add docs/stats
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Downloads on $(date -u +%F)"
+          git pull -q --rebase
+          git push -q
+          # A commit made here does not rebuild the website by itself.
+          gh api -X POST "repos/$REPO/pages/builds" --jq .status
