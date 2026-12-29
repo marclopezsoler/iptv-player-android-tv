@@ -33,6 +33,8 @@ try{
 {{alternates}}
 <script type="application/ld+json">{{ld}}</script>
 <link rel="icon" href="/site/icon.png?3">
+<link rel="preload" href="/site/hero.webp" as="image" type="image/webp" imagesrcset="/site/hero-800.webp 800w, /site/hero.webp 1500w" imagesizes="(max-width:760px) 94vw, 44vw" fetchpriority="high">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/site/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
@@ -55,13 +57,37 @@ code{font:.92em ui-monospace,Menlo,monospace}
 /* The ball hangs over the edge of the first screen. That strip is extra: the next section's own screen starts below it. */
 /* Its top covers the feet of the word above it. */
 main{--h1:min(27.5vw,47vh);--h1:min(27.5vw,47svh);--top:calc(var(--h1)*.74);--ball:min(44vw,calc((100vh - var(--top))/.9));--ball:min(44vw,calc((100svh - var(--top))/.9));--over:max(0px,calc(var(--top) + var(--ball) - 100vh));--over:max(0px,calc(var(--top) + var(--ball) - 100svh))}
-.hero{position:relative;z-index:1;margin-bottom:var(--over);height:100vh;height:100svh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
+.hero{position:relative;z-index:1;margin-bottom:calc(var(--over) + 10vh);margin-bottom:calc(var(--over) + 10svh);height:100vh;height:100svh;min-height:30rem;padding:0 var(--pad);display:grid;grid-template:auto 1fr/1fr 1fr}
 h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;letter-spacing:-.055em;white-space:nowrap;-webkit-user-select:none;user-select:none}
-.ball{position:absolute;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);transform-origin:50% 0}
+.ball{position:absolute;z-index:1;left:50%;top:var(--top);pointer-events:none;width:var(--ball);margin-left:calc(var(--ball)/-2);transform-origin:50% 0}
+/* The entrance: the face glides up as soon as its picture is here, solid before the letters
+   behind it show, the name fades in letter by letter, the glasses
+   light up, and the words follow. "translate" and "scale" add to the movement on scroll instead of replacing it. */
+.ball img{display:block}
+.js .ball{opacity:0}
+.js .ball.in{opacity:1;animation:glide 1.2s cubic-bezier(.16,1,.3,1) backwards,show .22s ease-out backwards}
+.js .ball.in video{transition-delay:.8s}
+.js h1 span{animation:show .7s ease calc(.12s + var(--n)*60ms) backwards}
+.js .hero>p,.js .get>*{animation:slide .9s cubic-bezier(.16,1,.3,1) var(--late,.45s) backwards}
+.js .get>:nth-child(1){--late:.55s}.js .get>:nth-child(2){--late:.65s}.js .get>:nth-child(3){--late:.75s}
+@keyframes glide{from{translate:0 14%;scale:.94}}
+@keyframes show{from{opacity:0}}
+@keyframes slide{from{opacity:0;translate:0 2.2rem}}
+/* Further down, each thing arrives once, when it is reached: titles rise line by line out of a hidden edge, the rest
+   comes up in turn, pictures grow into place. Only a script makes them wait, so without one everything is there. */
+.wait{opacity:0}
+.come{animation:come .9s cubic-bezier(.16,1,.3,1) var(--in,0s) backwards}
+footer.come{animation-name:show}
+.screen.come{animation:grow 1.2s cubic-bezier(.16,1,.3,1) var(--in,0s) backwards;transform-origin:50% 100%}
+.rising{display:grid}.line{display:block;white-space:nowrap;overflow:hidden;overflow:clip;overflow-clip-margin:0px;padding:.12em .06em .2em;margin:-.12em -.06em -.2em}
+.line>span{display:block;animation:line 1s cubic-bezier(.16,1,.3,1) calc(var(--in,0s) + var(--n)*110ms) backwards}
+@keyframes come{from{opacity:0;translate:0 3.2rem}}
+@keyframes grow{from{opacity:0;translate:0 4rem;scale:.8}}
+@keyframes line{from{translate:0 125%}}
 /* The film it is watching, on the lenses only. Without it the lenses are plain red and blue. */
 .ball video{position:absolute;left:13.467%;top:33.133%;width:73.2%;height:21.467%;object-fit:fill;opacity:0;transition:opacity .8s ease;-webkit-mask:url(/site/lens.webp) 0 0/100% 100% no-repeat;mask:url(/site/lens.webp) 0 0/100% 100% no-repeat}
 .ball video.on{opacity:.45}
-.hero p,.get{position:relative;align-self:end;padding-bottom:clamp(1.5rem,3vw,3rem)}
+.hero p,.get{position:relative;z-index:2;align-self:end;padding-bottom:clamp(1.5rem,3vw,3rem)}
 .hero p{font-size:clamp(1.125rem,1.65vw,1.6rem);line-height:1.3;font-weight:600;white-space:nowrap}
 .btn{display:inline-block;background:var(--fg);color:var(--on);font:650 clamp(1.25rem,1.9vw,1.8rem)/1 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;padding:.8em 1.1em;border-radius:.5em}
 .btn:hover{background:var(--mute);color:var(--on)}
@@ -84,6 +110,10 @@ h1{grid-column:1/-1;text-align:center;font-size:var(--h1);line-height:1.02;lette
 .links a:hover{color:var(--fg)}
 
 /* One screen per section. On a very small screen a section grows rather than hide anything. */
+/* Scrolling goes from section to section. One taller than the screen scrolls freely until its end has been seen.
+   Under a finger the browser does it; with a wheel or keys the script does, as only it can say how long it takes. */
+@media(pointer:coarse){html{scroll-snap-type:y mandatory}.hero,section{scroll-snap-align:start;scroll-snap-stop:always}
+  .tall{position:relative}.tall::after{content:'';position:absolute;bottom:0;height:1px;width:1px;scroll-snap-align:end;scroll-snap-stop:always}}
 section{min-height:100vh;min-height:100svh;padding:clamp(1.75rem,6vh,5rem) var(--pad);display:flex;flex-direction:column;justify-content:center}
 
 .looks{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(1rem,2.5vh,2rem) clamp(2rem,5vw,5rem)}
@@ -177,15 +207,16 @@ footer p{max-width:62em}
 @media(max-height:480px) and (max-width:760px){main{--h1:min(28.5vw,30vh);--over:0px}.hero{height:auto;grid-template:auto auto auto/1fr}.ball{display:none}}
 /* Room between the parts, on every screen. */
 section+section{margin-top:clamp(6rem,18vh,12rem)}
-@media(min-width:1000px) and (hover:hover) and (pointer:fine){.hero{margin-bottom:calc(var(--over) + 12vh)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){.hero{margin-bottom:calc(var(--over) + 42vh)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
   <div class="hero">
     <h1>Stream</h1>
-    <div class="ball"><img src="/site/hero.webp" width="1500" height="1500" alt="{{alt}}" fetchpriority="high">
+    <script>{const h=document.querySelector('h1'),t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map((c,n)=>`<span aria-hidden="true" style="--n:${n}">${c}</span>`).join('')}</script>
+    <div class="ball"><img src="/site/hero.webp" srcset="/site/hero-800.webp 800w, /site/hero.webp 1500w" sizes="(max-width:760px) 94vw, 44vw" width="1500" height="1500" alt="{{alt}}" fetchpriority="high">
       <video muted loop playsinline autoplay disablepictureinpicture aria-hidden="true" tabindex="-1" width="960" height="282"><source src="/site/lens.mp4" type="video/mp4" media="(prefers-reduced-motion:no-preference)"></video></div>
     <p>{{tag}}</p>
     <nav class="get" aria-label="Stream">
@@ -313,21 +344,74 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
   <div class="pick" role="group" aria-label="{{theme}}"><b>{{theme}}</b> <button data-theme="">{{auto}}</button> <button data-theme="light">{{light}}</button> <button data-theme="dark">{{dark}}</button></div>
   <p>{{f1}}</p>
   <p>{{f2}}</p>
-  <p>{{by}} <a href="{{repo}}">GitHub</a>, GPL-3.0. <a href="/CREDITS.txt">{{lic}}</a>. <a href="/stats/">{{stats}}</a>.</p>
+  <p>{{by}} <a href="{{repo}}">GitHub</a>, GPL-3.0. <a href="/CREDITS.txt">{{lic}}</a>. <a href="{{repo}}/releases">{{news}}</a>. <a href="{{base}}stats/">{{stats}}</a>. <a href="{{base}}legal/">{{legal}}</a>.</p>
 </footer>
   </section>
 </main>
 <script>
 // Only on a wide screen with a mouse. Some phones claim to have one, so the width counts too.
-const word=document.querySelector('h1'),ball=document.querySelector('.ball'),moves=matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+const root=document.documentElement,word=document.querySelector('h1'),ball=document.querySelector('.ball'),moves=matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 // Scrolling, the ball sinks and grows a little while the name rises. It stops short of the words that follow.
-let due=0,room=0;const beside=document.querySelectorAll('.hero>p,.hero>nav');const measure=()=>{ball.style.transform='';const b=ball.getBoundingClientRect(),n=document.querySelector('.hero~* h2');room=n?Math.max(0,Math.min(innerHeight*.24,n.getBoundingClientRect().top-b.bottom-28)):0};
-const drift=()=>{due=0;if(!moves.matches&&!ball.style.transform&&!word.style.transform)return;const t=!moves.matches?0:Math.max(0,Math.min(scrollY/innerHeight,1)),grow=Math.min(.06,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.08}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
+let due=0,room=0,trip=innerHeight;const beside=document.querySelectorAll('.hero>p,.hero>nav');const measure=()=>{ball.style.transform='';trip=document.querySelector('section').getBoundingClientRect().top+scrollY||innerHeight;const b=ball.getBoundingClientRect(),n=document.querySelector('.hero~* h2');room=n?Math.max(0,Math.min(innerHeight*.5,n.getBoundingClientRect().top-b.bottom-innerHeight*.14)):0};
+const drift=()=>{due=0;if(!moves.matches&&!ball.style.transform&&!word.style.transform)return;const t=!moves.matches?0:Math.max(0,Math.min(scrollY/trip,1)),grow=Math.min(.16,room/(ball.offsetHeight||1));word.style.transform=t?`translateY(${t*innerHeight*-.22}px)`:'';ball.style.transform=t?`translateY(${t*(room-grow*ball.offsetHeight)}px) scale(${1+grow*t})`:'';for(const e of beside)e.style.transform=t?`translateY(${t*room}px)`:''};
 addEventListener('scroll',()=>{if(moves.matches)due=due||requestAnimationFrame(drift)},{passive:true});moves.addEventListener('change',drift);
 const fit=()=>{measure();drift()};let wide=innerWidth;addEventListener('resize',()=>{if(!moves.matches&&wide===innerWidth)return;wide=innerWidth;fit()});addEventListener('load',fit);document.fonts.ready.then(fit);fit();
+// The face enters once it can be drawn whole. Where it stands is measured again when it has settled.
+const face=ball.querySelector('img'),here=()=>ball.classList.add('in'),ready=()=>face.decode().catch(()=>{}).then(here);
+if(face.complete)ready();else{face.addEventListener('load',ready);face.addEventListener('error',here)}
+ball.addEventListener('animationend',e=>{if(e.animationName==='glide')fit()});
 const film=document.querySelector('.ball video'),lit=()=>film.classList.add('on');
 film.addEventListener('playing',lit);if(!film.paused&&film.readyState>2)lit();
 new IntersectionObserver(([e])=>{if(film.currentSrc)e.isIntersecting?film.play().catch(()=>{}):film.pause()}).observe(film);
+// From section to section with a wheel or keys, gently, and a little slower beside the face, which moves too.
+const stops=[document.querySelector('.hero'),...document.querySelectorAll('section')],mouse=matchMedia('(pointer:fine)');
+// A tall one also stops at its end, so a flick cannot carry past what has not been seen.
+const tall=()=>stops.forEach(e=>e.classList.toggle('tall',e.offsetHeight>innerHeight+24));tall();addEventListener('load',tall);addEventListener('resize',tall);
+const ease=x=>(1-Math.cos(Math.PI*x))/2;
+let going=0,since=0,heard=0,force=0,spent=false;
+const go=to=>{const from=scrollY,t0=performance.now(),long=matchMedia('(prefers-reduced-motion:reduce)').matches?0:Math.min(from,to)<innerHeight*.5?800:650;since=t0;const id=going=t0||1;
+  const move=t=>{if(going!==id)return;const x=long?Math.min(1,Math.max(0,t-t0)/long):1;scrollTo(0,from+(to-from)*ease(x));if(x<1)requestAnimationFrame(move);else{scrollTo(0,to);going=0}};requestAnimationFrame(move)};
+// Where to be next in this direction, or how much of this section is still unseen.
+const ahead=way=>{const y=scrollY,at=stops.map(e=>{const b=e.getBoundingClientRect(),top=Math.round(b.top+y);return{top,end:Math.max(top,Math.round(b.bottom+y-innerHeight))}});
+  const k=Math.max(0,at.findLastIndex(a=>a.top<=y+2)),me=at[k];
+  if(way>0){if(y<me.end-2)return{rest:me.end-y};return at[k+1]&&{to:at[k+1].top}}
+  if(y>me.end+2)return{to:me.end};if(y>me.top+2)return{rest:y-me.top};return at[k-1]&&{to:at[k-1].end}};
+const turn=way=>{const n=ahead(way);if(n)go('to' in n?n.to:scrollY+way*Math.min(n.rest,innerHeight*.85));return !!n};
+addEventListener('wheel',e=>{
+  if(!mouse.matches||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
+  const now=performance.now(),size=Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),way=Math.sign(e.deltaY),quiet=now-heard>110,harder=size>force*1.6+8,again=now-since>950&&size>=100&&size>=force;
+  heard=now;force=size;
+  // What follows a flick by itself must not turn a second page.
+  if(quiet||harder&&now-since>700||again)spent=false;
+  if(going||spent){e.preventDefault();return}
+  const n=ahead(way);if(!n)return;
+  if('rest' in n){if(size>=n.rest){e.preventDefault();since=now;spent=true;scrollTo(0,scrollY+way*n.rest)}return}
+  e.preventDefault();spent=true;go(n.to);
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
+  const on=e.target.closest&&e.target.closest('a,button'),way={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===' '&&!on?(e.shiftKey?-1:1):0);
+  if(way&&(going||turn(way)))e.preventDefault();
+});
+// Titles are cut into the lines they happen to have now, and put back whole once they have risen.
+function rise(h){
+  const whole=h.innerHTML,bits=[...new Intl.Segmenter(root.lang,{granularity:'word'}).segment(h.textContent)].map(x=>x.segment),lines=[];
+  h.innerHTML='';const parts=bits.map(b=>{const e=document.createElement('span');e.textContent=b;h.append(e);return e});
+  let y=null;for(const e of parts){const t=e.textContent;if(t.trim()&&(y===null||e.offsetTop>y+4)){y=e.offsetTop;lines.push('')}if(lines.length)lines[lines.length-1]+=t}
+  h.innerHTML='';h.classList.add('rising');lines.forEach((t,n)=>{const l=document.createElement('span'),i=document.createElement('span');l.className='line';i.textContent=t.trim()+(n<lines.length-1?' ':'');i.style.setProperty('--n',n);l.append(i);h.append(l)});
+  const last=h.lastChild&&h.lastChild.firstChild;if(last)last.addEventListener('animationend',()=>{h.innerHTML=whole;h.classList.remove('rising')},{once:true});else{h.innerHTML=whole;h.classList.remove('rising')}
+}
+if(window.IntersectionObserver&&window.Intl&&Intl.Segmenter&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,.four>div,.note,.lead,.say,.acts .btn,footer');
+  const seen=new IntersectionObserver(all=>{
+    let k=0;for(const {target:e,isIntersecting:here,boundingClientRect:b} of all){
+      if(!here){if(b.height&&b.bottom<0){seen.unobserve(e);e.classList.remove('wait')}continue}
+      seen.unobserve(e);e.style.setProperty('--in',(e.className.includes('screen')?120:Math.min(k++*60,540))+'ms');e.classList.remove('wait');
+      if(e.tagName==='H2')rise(e);else{e.classList.add('come');e.addEventListener('animationend',x=>{if(x.target===e)e.classList.remove('come')})}
+    }
+  },{rootMargin:'0px 0px -6% 0px'});
+  things.forEach(e=>{e.classList.add('wait');seen.observe(e)});
+}
 const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};
 document.querySelectorAll('.looks').forEach(part=>{
   const tabs=[...part.querySelectorAll('[role=tab]')],box=part.querySelector('.screen'),cap=part.querySelector('.cap');
@@ -344,11 +428,11 @@ document.querySelectorAll('.looks').forEach(part=>{
   tabs.forEach((t,k)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d=step[e.key];if(d){e.preventDefault();pick(tabs[(k+d+tabs.length)%tabs.length],true)}}});
 });
 const kinds=[...document.querySelectorAll('.kind button')];
-function kind(k,focus){kinds.forEach(b=>{const on=b.id==='kind-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()})}
+function kind(k,focus){requestAnimationFrame(()=>tall());kinds.forEach(b=>{const on=b.id==='kind-'+k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()})}
 kinds.forEach((b,i)=>{b.onclick=()=>kind(b.id.slice(5));b.onkeydown=e=>{const d=step[e.key];if(d){e.preventDefault();kind(kinds[(i+d+kinds.length)%kinds.length].id.slice(5),true)}}});
 document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>kind(a.dataset.pick));
 kind(document.documentElement.dataset.on==='tv'?'tv':'phone');
-const root=document.documentElement,themes=document.querySelectorAll('button[data-theme]');
+const themes=document.querySelectorAll('button[data-theme]');
 const mark=()=>themes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===(root.dataset.theme||'')));
 themes.forEach(b=>b.onclick=()=>{const v=b.dataset.theme;if(v)root.dataset.theme=v;else delete root.dataset.theme;try{v?localStorage.theme=v:localStorage.removeItem('theme')}catch{}mark()});mark();
 document.querySelectorAll('[data-lang]').forEach(a=>a.onclick=()=>{try{localStorage.lang=a.dataset.lang}catch{}});

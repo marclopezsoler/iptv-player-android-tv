@@ -26,8 +26,8 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Several profiles: Keep free channels and your own services side by side.
 - Your categories: Hide or reorder them. Adult ones start hidden, without a PIN.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
-- Style: {e['say'][0]}
-- Phones: {e['phonep']}
+- Style: The film fills the screen and everything else floats on liquid glass. Before Android 13 you get plain panels.
+- Phones: The same app for phones and tablets. Slide on the picture for brightness and volume, and lock the screen against stray taps.
 - Needs Android 9 or later. Tested on a Chromecast with Google TV.
 
 ## Privacy: what each party can see
@@ -47,7 +47,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.2, 2026-12-28, SHA-256 10229059edb6a655a3fd94d57a89467a0e321a847706f5c1d8fa6e4cffcffa19)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.4, 2026-12-29, SHA-256 5b6b00bfb4f27b445cf98faf323206d93cc9b6f0ee411d3091db74814bba0235)
 
 ## How to connect
 
@@ -65,6 +65,7 @@ Typing is easier from your phone: the remote in the Google TV app has a keyboard
 - [Source code](https://github.com/marclopezsoler/iptv-player-android-tv)
 - [Privacy and security in detail](https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security)
 - [Report a problem](https://github.com/marclopezsoler/iptv-player-android-tv/issues)
+- [Legal note](https://stream.marclopez.xyz/legal/)
 
 ## Languages
 

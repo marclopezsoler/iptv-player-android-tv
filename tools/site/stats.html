@@ -1,0 +1,41 @@
+<main>
+<h1>{{h}}</h1>
+<p class="sum" id="sum">–</p>
+<p class="mute" id="when"></p>
+<section id="days" hidden><h2>{{days}}</h2><figure><svg id="plot" role="img" tabindex="0"></svg><div id="tip"></div></figure></section>
+<section id="versions" hidden><h2>{{by}}</h2><table><tbody id="rows"></tbody></table></section>
+<div class="note"><p>{{n1}}</p><p>{{n2}} <a href="/stats/downloads.csv">{{csv}}</a></p></div>
+</main>
+<script>
+const $=x=>document.getElementById(x),lang=document.documentElement.lang,w={{words}};
+const num=n=>n.toLocaleString(lang),day=(d,o={day:"numeric",month:"short"})=>new Date(d+"T12:00Z").toLocaleDateString(lang,{...o,timeZone:"UTC"});
+fetch("/stats/downloads.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  // The highest number seen counts, so a version taken off GitHub stays in the total.
+  const best=new Map,days=new Map;
+  for(const l of t.trim().split("\n").slice(1)){const[d,v,n]=l.split(",");best.set(v,Math.max(best.get(v)||0,+n));days.set(d,[...best.values()].reduce((a,b)=>a+b,0))}
+  const D=[...days],last=D.at(-1);if(!last)throw 0;
+  $("sum").textContent=num(last[1]);$("when").textContent=w.on+" "+day(last[0],{day:"numeric",month:"long",year:"numeric"});
+  const cmp=(a,b)=>{a=a.slice(1).split(".");b=b.slice(1).split(".");for(let i=0;i<3;i++){const x=(b[i]||0)-(a[i]||0);if(x)return x}return 0},top=Math.max(1,...best.values());
+  for(const[v,n]of[...best].sort((a,b)=>cmp(a[0],b[0]))){const r=$("rows").insertRow(),h=document.createElement("th"),c=document.createElement("div"),b=document.createElement("i");h.scope="row";h.textContent=v.slice(1);b.style.width=`calc((100% - 4rem)*${n/top})`;c.append(b,num(n));r.append(h);r.insertCell().append(c)}
+  $("versions").hidden=false;if(D.length<2)return;$("days").hidden=false;
+  // One line: the total at the end of each day saved.
+  const svg=$("plot"),tip=$("tip"),el=(n,a,t)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.append(e);return e};
+  const raw=last[1]/3,p=10**Math.floor(Math.log10(raw)),step=Math.max(1,[1,2,5,10].find(x=>x*p>=raw)*p),max=Math.ceil(last[1]/step)*step,at=d=>Date.parse(d);
+  let X,Y,dot,rule;
+  const draw=()=>{svg.textContent="";const w2=svg.clientWidth,h=svg.clientHeight,L=num(max).length*8+14,R=num(last[1]).length*9+16,a=at(D[0][0]),z=at(last[0]);
+    X=d=>L+(at(d)-a)/(z-a)*(w2-L-R);Y=n=>h-28-n/max*(h-40);
+    for(let n=0;n<=max;n+=step){el("path",{d:`M${L} ${Y(n)}H${w2-R}`,stroke:"var(--line)"});el("text",{x:L-10,y:Y(n)+4,"text-anchor":"end"},num(n))}
+    el("text",{x:L,y:h-6},day(D[0][0]));el("text",{x:w2-R,y:h-6,"text-anchor":"end"},day(last[0]));
+    rule=el("path",{stroke:"var(--mute)",opacity:0});
+    el("path",{d:"M"+D.map(([d,n])=>X(d)+" "+Y(n)).join("L"),fill:"none",stroke:"var(--fg)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"});
+    dot=el("circle",{r:5,fill:"var(--fg)",stroke:"var(--bg)","stroke-width":2});off();
+    el("text",{x:w2-R+10,y:Y(last[1])+5,style:"fill:var(--fg);font-weight:650;font-size:15px"},num(last[1]))};
+  let now=D.length-1;const off=()=>{now=D.length-1;dot.setAttribute("cx",X(last[0]));dot.setAttribute("cy",Y(last[1]));rule.setAttribute("opacity",0);tip.style.opacity=0};
+  const show=i=>{now=i;const[d,n]=D[i],x=X(d);dot.setAttribute("cx",x);dot.setAttribute("cy",Y(n));rule.setAttribute("d",`M${x} 12V${Y(0)}`);rule.setAttribute("opacity",1);tip.innerHTML="<b></b> ";tip.firstChild.textContent=num(n);tip.append(day(d));tip.style.opacity=1;tip.style.transform=`translateX(${Math.max(0,Math.min(x-tip.offsetWidth/2,svg.clientWidth-tip.offsetWidth))}px)`};
+  svg.setAttribute("aria-label",`${document.querySelector("#days h2").textContent}: ${D.map(([d,n])=>day(d)+" "+num(n)).join(", ")}`);
+  const near=e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;D.forEach(([d],i)=>{if(Math.abs(X(d)-x)<Math.abs(X(D[b][0])-x))b=i});show(b)};
+  svg.onpointermove=svg.onpointerdown=near;svg.onpointerleave=svg.onblur=off;
+  svg.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();show(Math.max(0,Math.min(D.length-1,now+m)))}};
+  new ResizeObserver(draw).observe(svg);
+}).catch(()=>{if($("sum").textContent==="–")$("when").textContent=w.err});
+</script>

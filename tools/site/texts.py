@@ -1,7 +1,7 @@
 """The website's words. One entry per language, all with the same keys."""
 T = {}
 T["en"] = dict(
- lic="Licences", stats="Downloads", keys="IPTV app for TV, IPTV player, Android TV IPTV, Google TV IPTV, Chromecast IPTV, M3U player, Xtream Codes player, free TV channels, internet radio, TV guide, EPG, open source IPTV",
+ lic="Licences", stats="Downloads", legal="Legal note", news="What's new", keys="IPTV app for TV, IPTV player, Android TV IPTV, Google TV IPTV, Chromecast IPTV, M3U player, Xtream Codes player, free TV channels, internet radio, TV guide, EPG, open source IPTV",
  title="Stream: private, open source IPTV player for Android TV", desc="Free IPTV app for Android TV, Google TV and Chromecast with Google TV. No ads, no trackers, no account. Watch free TV and radio, or your own Xtream Codes or M3U service.",
  tag="Free TV channels and radio.<br>Open source. No account,<br> no trackers, no added ads.", dl="Download Stream", sub="Free, for Android&nbsp;TV", q1="Install", q2="Connect", q3="Privacy", star="Star on GitHub",
  look="Dress it how you like", say=["The film fills the screen and everything else floats on liquid glass. Before Android 13 you get plain panels.", "Menu on top, posters below.", "Live, Films and Series, one press away."],
@@ -27,7 +27,7 @@ T["en"] = dict(
  ("Your categories", "Hide or reorder them. Adult ones start hidden, without a PIN.")],
 )
 T["es"] = dict(
- lic="Licencias", stats="Descargas", keys="app IPTV para TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canales gratis, TDT online, radio online, guía de TV, EPG, IPTV código abierto",
+ lic="Licencias", stats="Descargas", legal="Aviso legal", news="Novedades", keys="app IPTV para TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canales gratis, TDT online, radio online, guía de TV, EPG, IPTV código abierto",
  title="Stream: reproductor IPTV privado y de código abierto para Android TV", desc="App IPTV gratis para Android TV, Google TV y Chromecast con Google TV. Sin anuncios, sin rastreadores, sin cuenta. Mira TV y radio gratis, o tu propio servicio Xtream Codes o M3U.",
  tag="Canales de TV y radio gratis.<br>Código abierto. Sin cuenta,<br> rastreo ni anuncios propios.", dl="Descargar Stream", sub="Gratis, para Android&nbsp;TV", q1="Instalar", q2="Conectar", q3="Privacidad", star="Estrella en GitHub",
  look="Vístelo como quieras", say=["La película llena la pantalla y lo demás flota sobre cristal líquido. Antes de Android 13, paneles lisos.", "Menú arriba, carteles debajo.", "Directo, Películas y Series, a un clic."],
@@ -53,7 +53,7 @@ T["es"] = dict(
  ("Tus categorías", "Ocúltalas o reordénalas. Las de adultos empiezan ocultas, sin PIN.")],
 )
 T["ca"] = dict(
- lic="Llicències", stats="Descàrregues", keys="app IPTV per a TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canals gratuïts, TDT en línia, ràdio en línia, guia de TV, EPG, IPTV codi obert",
+ lic="Llicències", stats="Descàrregues", legal="Avís legal", news="Novetats", keys="app IPTV per a TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canals gratuïts, TDT en línia, ràdio en línia, guia de TV, EPG, IPTV codi obert",
  title="Stream: reproductor IPTV privat i de codi obert per a Android TV", desc="App IPTV gratuïta per a Android TV, Google TV i Chromecast amb Google TV. Sense anuncis, sense rastrejadors, sense compte. Mira TV i ràdio gratis, o el teu servei Xtream Codes o M3U.",
  tag="Canals de TV i ràdio gratis.<br>Codi obert. Sense compte,<br> rastreig ni anuncis propis.", dl="Baixa Stream", sub="Gratis, per a Android&nbsp;TV", q1="Instal·lar", q2="Connectar", q3="Privadesa", star="Estrella a GitHub",
  look="Vesteix-lo com vulguis", say=["La pel·lícula omple la pantalla i la resta flota sobre vidre líquid. Abans d'Android 13, plafons llisos.", "Menú a dalt, cartells a sota.", "Directe, Pel·lícules i Sèries, a un clic."],
@@ -79,7 +79,7 @@ T["ca"] = dict(
  ("Les teves categories", "Amaga-les o reordena-les. Les d'adults comencen amagades, sense PIN.")],
 )
 T["fr"] = dict(
- lic="Licences", stats="Téléchargements", keys="application IPTV pour TV, lecteur IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lecteur M3U, Xtream Codes, chaînes gratuites, radio en ligne, guide TV, EPG, IPTV open source",
+ lic="Licences", stats="Téléchargements", legal="Mentions légales", news="Nouveautés", keys="application IPTV pour TV, lecteur IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lecteur M3U, Xtream Codes, chaînes gratuites, radio en ligne, guide TV, EPG, IPTV open source",
  title="Stream : lecteur IPTV privé et open source pour Android TV", desc="Application IPTV gratuite pour Android TV, Google TV et Chromecast avec Google TV. Sans pub, sans traqueur, sans compte. Regardez la TV et la radio gratuites, ou votre service Xtream Codes ou M3U.",
  tag="Télé et radio gratuites.<br>Open source. Sans compte,<br> ni traqueur, ni pub ajoutée.", dl="Télécharger Stream", sub="Gratuit, pour Android&nbsp;TV", q1="Installer", q2="Connecter", q3="Vie privée", star="Étoile sur GitHub",
  look="Habillez-le à votre goût", say=["Le film remplit l'écran, le reste flotte sur du verre liquide. Avant Android 13, des panneaux simples.", "Menu en haut, affiches en dessous.", "Direct, Films et Séries, à un clic."],
@@ -105,7 +105,7 @@ T["fr"] = dict(
  ("Vos catégories", "Masquez-les ou réordonnez-les. Celles pour adultes sont masquées au départ, sans code PIN.")],
 )
 T["it"] = dict(
- lic="Licenze", stats="Download", keys="app IPTV per TV, lettore IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lettore M3U, Xtream Codes, canali gratuiti, radio online, guida TV, EPG, IPTV open source",
+ lic="Licenze", stats="Download", legal="Note legali", news="Novità", keys="app IPTV per TV, lettore IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lettore M3U, Xtream Codes, canali gratuiti, radio online, guida TV, EPG, IPTV open source",
  title="Stream: lettore IPTV privato e open source per Android TV", desc="App IPTV gratuita per Android TV, Google TV e Chromecast con Google TV. Niente pubblicità, niente tracker, niente account. Guarda TV e radio gratis, o il tuo servizio Xtream Codes o M3U.",
  tag="Canali TV e radio gratis.<br>Open source. Senza account,<br> tracker o spot aggiunti.", dl="Scarica Stream", sub="Gratis, per Android&nbsp;TV", q1="Installare", q2="Collegare", q3="Privacy", star="Stella su GitHub",
  look="Vestilo come vuoi", say=["Il film riempie lo schermo e il resto galleggia su vetro liquido. Prima di Android 13, pannelli semplici.", "Menu in alto, locandine sotto.", "Diretta, Film e Serie, a un clic."],
@@ -131,7 +131,7 @@ T["it"] = dict(
  ("Le tue categorie", "Nascondile o riordinale. Quelle per adulti sono nascoste all'inizio, senza PIN.")],
 )
 T["de"] = dict(
- lic="Lizenzen", stats="Downloads", keys="IPTV-App für TV, IPTV-Player, IPTV Android TV, IPTV Google TV, IPTV Chromecast, M3U-Player, Xtream Codes, kostenlose Sender, Internetradio, TV-Programm, EPG, IPTV Open Source",
+ lic="Lizenzen", stats="Downloads", legal="Rechtlicher Hinweis", news="Neuigkeiten", keys="IPTV-App für TV, IPTV-Player, IPTV Android TV, IPTV Google TV, IPTV Chromecast, M3U-Player, Xtream Codes, kostenlose Sender, Internetradio, TV-Programm, EPG, IPTV Open Source",
  title="Stream: privater Open-Source-IPTV-Player für Android TV", desc="Kostenlose IPTV-App für Android TV, Google TV und Chromecast mit Google TV. Keine Werbung, keine Tracker, kein Konto. Freies TV und Radio oder dein eigener Xtream-Codes- oder M3U-Dienst.",
  tag="Kostenlos TV und Radio.<br>Open Source. Ohne Konto,<br> Tracker und eigene Werbung.", dl="Stream laden", sub="Kostenlos, für Android&nbsp;TV", q1="Installieren", q2="Verbinden", q3="Datenschutz", star="Stern auf GitHub",
  look="Zieh ihn an, wie du willst", say=["Der Film füllt den Bildschirm, alles andere schwebt auf flüssigem Glas. Vor Android 13 gibt es schlichte Flächen.", "Menü oben, Poster darunter.", "Live, Filme und Serien, einen Klick entfernt."],
@@ -157,7 +157,7 @@ T["de"] = dict(
  ("Deine Kategorien", "Ausblenden oder umsortieren. Die für Erwachsene sind anfangs ausgeblendet, ohne PIN.")],
 )
 T["zh"] = dict(
- lic="许可证", stats="下载量", keys="电视 IPTV 应用, IPTV 播放器, Android TV IPTV, Google TV IPTV, Chromecast IPTV, M3U 播放器, Xtream Codes, 免费电视频道, 网络广播, 节目指南, EPG, 开源 IPTV",
+ lic="许可证", stats="下载量", legal="法律声明", news="新功能", keys="电视 IPTV 应用, IPTV 播放器, Android TV IPTV, Google TV IPTV, Chromecast IPTV, M3U 播放器, Xtream Codes, 免费电视频道, 网络广播, 节目指南, EPG, 开源 IPTV",
  title="Stream：适用于 Android TV 的私密开源 IPTV 播放器", desc="适用于 Android TV、Google TV 和带 Google TV 的 Chromecast 的免费 IPTV 应用。无广告、无跟踪、无需账号。可观看免费电视和广播，或使用你自己的 Xtream Codes 或 M3U 服务。",
  tag="免费电视频道和广播。<br>开源，无需账号，<br>无跟踪，不添加广告。", dl="下载 Stream", sub="免费，适用于 Android&nbsp;TV", q1="安装", q2="连接", q3="隐私", star="在 GitHub 上加星",
  look="外观随你换", say=["影片铺满屏幕，其余内容浮在液态玻璃上。Android 13 之前的设备显示普通面板。", "菜单在上，海报在下。", "直播、电影、剧集，一键直达。"],

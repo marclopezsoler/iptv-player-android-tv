@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream preview</title><meta name="robots" content="noindex"><link rel="icon" href="/site/icon.png">
+<style>
+@font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f6,#0b0b0d);--fg:light-dark(#141416,#f5f5f7);--mute:light-dark(#62626a,#9a9aa3);--soft:light-dark(#e5e5ea,#1d1d21)}
+*{box-sizing:border-box;margin:0}
+body{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);color:var(--fg);font:500 15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+header a{color:inherit;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick{display:flex;background:var(--soft);border-radius:99px;padding:4px}
+.pick button{padding:7px 20px;border-radius:99px;color:var(--mute);transition:.25s ease}
+.pick button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#back{padding:9px 18px;border-radius:99px;background:var(--soft);transition:.25s ease}#back:disabled{opacity:.35;cursor:default}
+main{display:grid;place-items:center;min-height:0;container-type:size}
+#dev{position:relative;aspect-ratio:var(--w)/var(--h);width:min(94cqw,calc(98cqh*var(--w)/var(--h)));background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 0 8px #000,0 0 0 9px #55555c,0 24px 60px #0005;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dev.ph{width:min(86cqw,calc(94cqh*var(--w)/var(--h)));border-radius:34px}
+#dev img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .25s ease}
+#dev button{position:absolute;border-radius:14px;outline:0}
+#dev button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #fff,0 0 0 5px #0006;opacity:0;transition:opacity .25s ease}
+#dev button:focus-visible::after,#dev.hint button::after{opacity:1}
+@media(hover:hover){#dev button:hover::after{opacity:.7}}
+footer{padding:20px 24px;text-align:center;color:var(--mute);min-height:62px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a href="/">Stream</a><div class="pick"><button data-dev="tv">TV</button><button data-dev="ph">Phone</button></div><button id="back">Back</button></header>
+<main><div id="dev"></div></main>
+<footer id="say" aria-live="polite"></footer>
+<script>
+const D={{data}},dev=document.getElementById("dev"),say=document.getElementById("say"),back=document.getElementById("back");
+const HOW={tv:"Click, or use the arrow keys, Enter and Esc. In Live, hold Beacon 24 for its options.",ph:"Tap a button. In Live, hold Beacon 24 for its options."};
+let kind=innerWidth<700?"ph":"tv",path=["home"],timer,held;
+const main=["home","films","series","live","search","settings"];
+function go(to,keys){
+  if(to==="<"){if(path.length<2)return;path.pop()}else if(main.includes(to))path=to==="home"?[to]:["home",to];else path.push(to);
+  show(keys)}
+function show(keys){
+  const k=path.at(-1),v=D[kind][k],old=[...dev.querySelectorAll("img")],img=new Image;
+  dev.className=kind;dev.style.setProperty("--w",v.s[0]);dev.style.setProperty("--h",v.s[1]);
+  dev.querySelectorAll("button").forEach(b=>b.remove());
+  img.alt="Stream, "+k;img.style.opacity=0;img.src=kind+"-"+k+".webp";dev.append(img);
+  img.decode().catch(()=>{}).then(()=>{img.style.opacity=1;setTimeout(()=>old.forEach(o=>o.remove()),260)});
+  for(const s of v.b){const b=document.createElement("button"),[x,y,w,h]=s.at;b.ariaLabel=s.n;b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+    b.onclick=()=>{if(held){held=false;return}go(s.to)};
+    if(s.hold){b.onpointerdown=()=>{held=false;timer=setTimeout(()=>{held=true;go(s.hold)},500)};b.onpointerup=b.onpointerleave=()=>clearTimeout(timer);b.oncontextmenu=e=>e.preventDefault()}
+    b.dataset.to=s.to;dev.append(b)}
+  back.disabled=path.length<2;say.textContent=HOW[kind];
+  document.querySelectorAll("[data-dev]").forEach(b=>b.ariaPressed=b.dataset.dev===kind);
+  if(keys)dev.querySelector("button")?.focus({focusVisible:true});
+}
+// A press on something that leads nowhere shows what does.
+dev.onclick=e=>{if(held){held=false;return}if(e.target.closest("button"))return;dev.classList.add("hint");say.textContent=dev.querySelector("button")?"These are the parts that work in this preview.":"Press Back to return.";setTimeout(()=>dev.classList.remove("hint"),1100)};
+addEventListener("pointerdown",()=>{held=false},true);
+back.onclick=()=>go("<");
+document.querySelectorAll("[data-dev]").forEach(b=>b.onclick=()=>{kind=b.dataset.dev;path=["home"];show()});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"||e.key==="Backspace"){e.preventDefault();return go("<",true)}
+  const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;e.preventDefault();
+  const all=[...dev.querySelectorAll("button")],now=all.includes(document.activeElement)?document.activeElement:null;
+  if(!now)return all[0]?.focus({focusVisible:true});
+  const c=b=>{const r=b.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},[x,y]=c(now);let best,least=1/0;
+  for(const b of all){if(b===now)continue;const[p,q]=c(b),along=(p-x)*m[0]+(q-y)*m[1],off=Math.abs((p-x)*m[1])+Math.abs((q-y)*m[0]);if(along<4)continue;const cost=along+off*2;if(cost<least){least=cost;best=b}}
+  best?.focus({focusVisible:true})});
+for(const k in D)for(const n in D[k])new Image().src=k+"-"+n+".webp";
+show();
+</script></body></html>

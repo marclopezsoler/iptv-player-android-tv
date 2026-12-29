@@ -3,13 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stream: downloads</title>
-<meta name="description" content="How many times each version of Stream has been downloaded.">
+<title>Stream: Downloads in total</title>
+<meta name="description" content="GitHub counts them. Once a day we save the date, the version and the number, and nothing about who downloaded it.">
 <meta name="color-scheme" content="light dark">
+<script>
+// The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
+try{const s=localStorage,all=["en", "es", "ca", "fr", "it", "de", "zh"];if(s.theme)document.documentElement.dataset.theme=s.theme;
+if("en"==="en"){const w=s.lang||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>all.includes(x));if(w&&w!=="en")location.replace("/"+w+"/stats/")}}catch{}
+</script>
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://stream.marclopez.xyz/stats/">
+<link rel="alternate" hreflang="en" href="https://stream.marclopez.xyz/stats/">
+<link rel="alternate" hreflang="es" href="https://stream.marclopez.xyz/es/stats/">
+<link rel="alternate" hreflang="ca" href="https://stream.marclopez.xyz/ca/stats/">
+<link rel="alternate" hreflang="fr" href="https://stream.marclopez.xyz/fr/stats/">
+<link rel="alternate" hreflang="it" href="https://stream.marclopez.xyz/it/stats/">
+<link rel="alternate" hreflang="de" href="https://stream.marclopez.xyz/de/stats/">
+<link rel="alternate" hreflang="zh-Hans" href="https://stream.marclopez.xyz/zh/stats/">
+<link rel="alternate" hreflang="x-default" href="https://stream.marclopez.xyz/stats/">
 <link rel="icon" href="/site/icon.png?3">
-<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch{}</script>
 <style>
 @font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box;margin:0}
@@ -22,6 +35,9 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;transi
 :focus-visible{outline:4px solid var(--fg);outline-offset:4px}
 .home{display:inline-flex;align-items:center;gap:.6rem;font-weight:650;text-decoration:none}.home img{width:2.6rem;height:2.6rem}
 h1{font-size:1.25rem;font-weight:600;margin-top:clamp(2.5rem,8vh,5rem)}
+.legal h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:650;line-height:1;letter-spacing:-.04em;margin-bottom:clamp(2rem,6vh,3.5rem)}
+.legal h2{font-size:1.25rem;letter-spacing:-.02em;margin:2rem 0 .3rem}.legal p{max-width:42em}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:clamp(3rem,9vh,5rem)}nav a{text-decoration:none;color:var(--mute);transition:color .25s ease}nav a:hover,nav [aria-current]{color:var(--fg)}
 .sum{font-size:clamp(5rem,17vw,10rem);font-weight:650;line-height:1;letter-spacing:-.05em}
 .mute,figcaption,.note{color:var(--mute)}
 h2{font-size:1.5rem;font-weight:650;letter-spacing:-.03em;margin:clamp(3rem,9vh,5.5rem) 0 1rem}
@@ -37,26 +53,17 @@ th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6r
 <body>
 <a class="home" href="/"><img src="/site/icon.png?3" alt="">Stream</a>
 <main>
-<h1 data-t="h">Downloads in total</h1>
+<h1>Downloads in total</h1>
 <p class="sum" id="sum">–</p>
 <p class="mute" id="when"></p>
-<section id="days" hidden><h2 data-t="days">Total, day by day</h2><figure><svg id="plot" role="img" tabindex="0"></svg><div id="tip"></div></figure></section>
-<section id="versions" hidden><h2 data-t="by">By version</h2><table><tbody id="rows"></tbody></table></section>
-<div class="note"><p data-t="n1">These are downloads, not people. Updates, repeat downloads, bots and our own checks count too.</p><p><span data-t="n2">GitHub counts them. Once a day we save the date, the version and the number, and nothing about who downloaded it.</span> <a href="downloads.csv" data-t="csv">All the numbers</a></p></div>
+<section id="days" hidden><h2>Total, day by day</h2><figure><svg id="plot" role="img" tabindex="0"></svg><div id="tip"></div></figure></section>
+<section id="versions" hidden><h2>By version</h2><table><tbody id="rows"></tbody></table></section>
+<div class="note"><p>These are downloads, not people. Updates, repeat downloads, bots and our own checks count too.</p><p>GitHub counts them. Once a day we save the date, the version and the number, and nothing about who downloaded it. <a href="/stats/downloads.csv">All the numbers</a></p></div>
 </main>
 <script>
-const W={
-es:{h:"Descargas en total",days:"Total, día a día",by:"Por versión",on:"Actualizado el",n1:"Son descargas, no personas. También cuentan las actualizaciones, las descargas repetidas, los bots y nuestras propias pruebas.",n2:"Las cuenta GitHub. Una vez al día guardamos la fecha, la versión y el número, y nada sobre quién la descargó.",csv:"Todos los números",err:"No se han podido cargar los números."},
-ca:{h:"Descàrregues en total",days:"Total, dia a dia",by:"Per versió",on:"Actualitzat el",n1:"Són descàrregues, no persones. També hi compten les actualitzacions, les descàrregues repetides, els bots i les nostres pròpies proves.",n2:"Les compta GitHub. Un cop al dia desem la data, la versió i el número, i res sobre qui l'ha baixada.",csv:"Tots els números",err:"No s'han pogut carregar els números."},
-fr:{h:"Téléchargements au total",days:"Total, jour après jour",by:"Par version",on:"Mis à jour le",n1:"Ce sont des téléchargements, pas des personnes. Les mises à jour, les téléchargements répétés, les robots et nos propres vérifications comptent aussi.",n2:"C'est GitHub qui les compte. Une fois par jour, nous enregistrons la date, la version et le nombre, et rien sur la personne qui télécharge.",csv:"Tous les chiffres",err:"Impossible de charger les chiffres."},
-it:{h:"Download in totale",days:"Totale, giorno per giorno",by:"Per versione",on:"Aggiornato il",n1:"Sono download, non persone. Contano anche gli aggiornamenti, i download ripetuti, i bot e le nostre verifiche.",n2:"Li conta GitHub. Una volta al giorno salviamo la data, la versione e il numero, e nulla su chi l'ha scaricata.",csv:"Tutti i numeri",err:"Impossibile caricare i numeri."},
-de:{h:"Downloads insgesamt",days:"Gesamtzahl, Tag für Tag",by:"Nach Version",on:"Aktualisiert am",n1:"Das sind Downloads, keine Personen. Updates, wiederholte Downloads, Bots und unsere eigenen Prüfungen zählen mit.",n2:"GitHub zählt sie. Einmal am Tag speichern wir Datum, Version und Anzahl, und nichts darüber, wer heruntergeladen hat.",csv:"Alle Zahlen",err:"Die Zahlen konnten nicht geladen werden."},
-zh:{h:"总下载量",days:"每日总量",by:"按版本",on:"更新于",n1:"这是下载次数，不是人数。更新、重复下载、机器人和我们自己的检查也计算在内。",n2:"由 GitHub 统计。我们每天保存一次日期、版本和次数，不保存任何下载者的信息。",csv:"全部数据",err:"无法加载数据。"}};
-const $=x=>document.getElementById(x);let saved;try{saved=localStorage.lang}catch{}
-const lang=[saved,...(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase())].find(x=>x==="en"||W[x])||"en",w={on:"Updated on",err:"The numbers could not be loaded.",...W[lang]};
-document.documentElement.lang=lang==="zh"?"zh-Hans":lang;document.querySelectorAll("[data-t]").forEach(e=>{if(w[e.dataset.t])e.textContent=w[e.dataset.t]});if(lang!=="en"){document.title="Stream: "+w.h;document.querySelector(".home").href=`/${lang}/`}
+const $=x=>document.getElementById(x),lang=document.documentElement.lang,w={"on": "Updated on", "err": "The numbers could not be loaded."};
 const num=n=>n.toLocaleString(lang),day=(d,o={day:"numeric",month:"short"})=>new Date(d+"T12:00Z").toLocaleDateString(lang,{...o,timeZone:"UTC"});
-fetch("downloads.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+fetch("/stats/downloads.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
   // The highest number seen counts, so a version taken off GitHub stays in the total.
   const best=new Map,days=new Map;
   for(const l of t.trim().split("\n").slice(1)){const[d,v,n]=l.split(",");best.set(v,Math.max(best.get(v)||0,+n));days.set(d,[...best.values()].reduce((a,b)=>a+b,0))}
@@ -86,5 +93,7 @@ fetch("downloads.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
   new ResizeObserver(draw).observe(svg);
 }).catch(()=>{if($("sum").textContent==="–")$("when").textContent=w.err});
 </script>
+<nav><a href="/stats/" lang="en" hreflang="en" data-lang="en" aria-current=page>English</a> <a href="/es/stats/" lang="es" hreflang="es" data-lang="es">Español</a> <a href="/ca/stats/" lang="ca" hreflang="ca" data-lang="ca">Català</a> <a href="/fr/stats/" lang="fr" hreflang="fr" data-lang="fr">Français</a> <a href="/it/stats/" lang="it" hreflang="it" data-lang="it">Italiano</a> <a href="/de/stats/" lang="de" hreflang="de" data-lang="de">Deutsch</a> <a href="/zh/stats/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.onclick=()=>{try{localStorage.lang=a.dataset.lang}catch{}})</script>
 </body>
 </html>
