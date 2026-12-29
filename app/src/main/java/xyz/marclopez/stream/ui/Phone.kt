@@ -239,9 +239,9 @@ fun PhoneHome(m: ScreenMemory, rows: List<Pair<Int, List<DockItem>>>, channels: 
             }
         }
         items(rows, key = { it.first }) { (id, list) ->
-            val wide = id == R.string.continue_watching || id == R.string.favourite_channels
+            val wide = id == R.string.continue_watching || id == R.string.favourite_channels || id == R.string.your_channels
             val name = rowName(id, list)
-            CardRow(m, "$id", name, list, { it.key }, all = { nav.push(wholeOf(id, list, name)) }) { d, k -> HomeCard(m, k, d, wide, { scope.start(d, app, nav, channels, null) }) }
+            CardRow(m, "$id", name, list, { it.key }, all = { nav.push(wholeOf(id, list, name)) }) { d, k -> HomeCard(m, k, d, wide, { scope.start(d, app, nav, (id to list).channels(channels), null) }) }
         }
     }
 }

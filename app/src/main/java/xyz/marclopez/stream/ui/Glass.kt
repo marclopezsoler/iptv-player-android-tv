@@ -1,13 +1,5 @@
 package xyz.marclopez.stream.ui
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.unit.IntSize
 import android.graphics.*
 import android.os.Build
 import android.os.Handler
@@ -18,30 +10,41 @@ import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
-import kotlinx.coroutines.*
 import kotlin.coroutines.resume
+import kotlinx.coroutines.*
 
 private const val WIDTH = 240
 private const val HEIGHT = 135
@@ -218,7 +221,7 @@ fun Backdrop() {
     var at by remember { mutableStateOf(Offset.Zero) }
     // It covers the whole screen, also behind a phone's status bar.
     Canvas(Modifier.fillMaxSize().onGloballyPositioned { at = it.positionInRoot() }) {
-        drawImage(picture, dstOffset = androidx.compose.ui.unit.IntOffset(-at.x.toInt(), -at.y.toInt()), dstSize = screen, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(androidx.compose.ui.graphics.Color(0xA608080A), androidx.compose.ui.graphics.BlendMode.SrcAtop))
+        drawImage(picture, dstOffset = androidx.compose.ui.unit.IntOffset(-at.x.toInt(), -at.y.toInt()), dstSize = screen, colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(androidx.compose.ui.graphics.Color(0xDB0B0B0E), androidx.compose.ui.graphics.BlendMode.SrcAtop))
     }
 }
 
@@ -229,6 +232,17 @@ private fun plain(): Bitmap {
     Canvas(out).apply { drawColor(0xFF1B1B20.toInt()); light(this, 200f, 10f, 130f, 0xFF8A8A96.toInt()); light(this, 30f, 130f, 120f, 0xFF55555F.toInt()) }
     return out
 }
+
+/** True inside a glass panel, where buttons are plain: no glass on glass. */
+val LocalOnGlass = staticCompositionLocalOf { false }
+
+@Composable
+fun OnGlass(content: @Composable BoxScope.() -> Unit) = CompositionLocalProvider(LocalOnGlass provides true) { Box(Modifier.fillMaxSize(), content = content) }
+
+/** For what is part of the page and does not float above it. */
+fun Modifier.quiet(radius: Dp, colour: Long = 0x12FFFFFF): Modifier = composed { if (Look.style != Style.GLASS) glass(radius) else clip(corner(radius)).background(androidx.compose.ui.graphics.Color(colour)) }
+
+fun Modifier.buttonGlass(): Modifier = composed { if (LocalOnGlass.current && Look.style == Style.GLASS) this else glass() }
 
 /** [tone] is how much of the light behind comes through. Before Android 13, or with nothing behind it, a plain dark panel. */
 fun Modifier.glass(radius: Dp = 26.dp, tone: Float = .5f): Modifier = composed {

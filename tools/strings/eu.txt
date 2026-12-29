@@ -36,7 +36,7 @@ guide|Gida
 next|Hurrengoa
 no_guide|Ez dago programazio-informaziorik
 catch_up|Aurreko saioak
-channel_hint|Eduki OK sakatuta gogokoa gehitzeko edo kentzeko
+channel_hint|Eduki OK sakatuta aukera gehiagorako
 welcome|Ongi etorri Stream-era
 choose_login|Nola hasi nahi duzu?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Garbitu historia
 clear_history_ask|«Jarraitu ikusten» ataleko guztia eta ikusitako marka guztiak ezabatu nahi dituzu?
 clear|Garbitu
 about|Honi buruz
-about_text|Stream %s. Iragarkirik eta jarraipenik gabe. Gehitzen dituzun iturrietara eta haiek adierazitako helbideetara soilik konektatzen da.
+about_text|Stream %s. Iragarkirik eta jarraipenik gabe.
 audio|Audioa
 subtitles|Azpitituluak
 audio_and_subtitles|Audioa eta azpitituluak
@@ -177,3 +177,58 @@ all_kinds|Dena
 space|Zuriunea
 voice|Bilatu ahotsez
 clear_all|Ezabatu guztiak
+hide_channel|Ezkutatu kanala
+channel_hidden|Ezkutatuta. Ezarpenetan berriro erakuts dezakezu
+hidden_channels|Ezkutatutako kanalak
+start_last|Hasi azken kanalarekin
+speed|Abiadura
+play_on_tv|Erreproduzitu telebistan
+play_from_phone|Erreproduzitu mugikorretik
+phone_help|Telebistan, ireki Stream eta joan hona: %1$s > %2$s. Biek Wi-Fi berean egon behar dute
+tv_help|Mugikorrean, erreproduzitu zerbait eta sakatu «%s». Biek Wi-Fi berean egon behar dute
+same_number|Zenbaki bera al da bi pantailetan?
+matches|Bai, bera da
+playing_on|%s gailuan erreproduzitzen
+tv_lacks|Telebistak ez du bere profilean aurkitu
+tv_silent|Telebistak ez du erantzun
+check_updates|Bilatu eguneraketak
+check_note|Hau sakatzean bakarrik galdetzen dio GitHubi
+up_to_date|Azken bertsioa duzu
+update_to|Eguneratu %s bertsiora
+update_note|GitHubetik deskargatzen da eta instalatu aurretik galdetzen du
+update_failed|Ezin izan da eguneratu. Saiatu berriro geroago
+your_channels|Zure kanalak
+my_lists|Nire zerrendak
+add_to_list|Gehitu zerrenda batera
+new_list|Zerrenda berria
+delete_list|«%s» zerrenda ezabatu?
+clear_also|Gehien ikusten dituzun kanalak eta gogoratutako audioa eta azpitituluak ere ezabatzen ditu.
+good_to_know|Jakitea komeni da
+new_in|%s bertsioko berrikuntzak
+got_it|Ulertuta
+learn_more|Informazio gehiago
+how_to_use|Nola erabili Stream
+tip_hold_ok|Eduki OK sakatuta kanal batean
+tip_hold|Eduki kanal bat sakatuta
+tip_hold_desc|Gehitu gogokoetara edo zerrenda batera, edo ezkutatu.
+tip_last|Eduki OK sakatuta ikusten ari zarela
+tip_last_desc|Itzuli azken kanalera.
+tip_own|Egin zurea
+tip_own_desc|Estiloa eta antolaera Ezarpenetan daude.
+tip_slide|Irristatu hatza irudian
+tip_slide_desc|Ezkerraldea distirarako, eskuinaldea bolumenerako.
+tip_send_desc|Bidali ikusten ari zarena zure telebistako Stream-era.
+news_lists_desc|Taldekatu filmak, serieak eta kanalak. Zerrenda bakoitza Hasierako errenkada bat da.
+news_tracks_desc|Aukeratu behin film, serie edo kanal baterako, eta Stream-ek gogoratuko du.
+news_phone_desc|Bidali mugikorrean ikusten duzuna telebista honetara. Lotu Ezarpenetan.
+help_multi_desc|Lau kanal gehienez aldi berean, zure hornitzaileak eta gailu honek ahal badute.
+help_hear_desc|Aukeratu kanal bat entzuteko. Aukeratu berriro pantaila osoan ikusteko.
+help_guide_desc|Aukeratu saio bat eta Stream-ek 5 minutu lehenago abisatuko dizu, irekita badago.
+help_pause|Pausatu zuzeneko telebista
+help_pause_desc|Pausatu edo egin atzera minutu batzuk. Zenbat, leku librearen araberakoa da.
+help_yours_desc|Gehien ikusten dituzun kanalak, Hasierako errenkada batean.
+help_fav_desc|Sakatu bihotza film edo serie batean. Hasieran lehenak agertzen dira.
+help_cats_desc|Ezkutatu edo aldatu ordena. Helduentzakoak ezkutatuta hasten dira.
+help_free|Iragarkirik eta jarraipenik gabe
+help_free_desc|Stream-ek ez du zerbitzari propiorik. Zure sarbidea zifratuta gordetzen da gailu honetan.
+only_player|Stream erreproduzigailu bat baino ez da. Gehitu ikusteko eskubidea duzuna bakarrik.

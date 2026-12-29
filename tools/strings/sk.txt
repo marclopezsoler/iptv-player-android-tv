@@ -36,7 +36,7 @@ guide|Program
 next|Nasleduje
 no_guide|Program nie je k dispozícii
 catch_up|Odvysielané relácie
-channel_hint|Podržaním OK pridáte alebo odstránite obľúbený kanál
+channel_hint|Podržaním OK zobrazíte ďalšie možnosti
 welcome|Víta vás Stream
 choose_login|Ako chcete začať?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Vymazať históriu sledovania
 clear_history_ask|Vymazať všetko v časti „Pokračovať v sledovaní“ a všetky označenia pozretých?
 clear|Vymazať
 about|O aplikácii
-about_text|Stream %s. Bez reklám a sledovania používateľov. Pripája sa len k zdrojom, ktoré pridáte, a k adresám, ktoré sú v nich uvedené.
+about_text|Stream %s. Bez reklám a sledovania používateľov.
 audio|Zvuk
 subtitles|Titulky
 audio_and_subtitles|Zvuk a titulky
@@ -177,3 +177,58 @@ all_kinds|Všetko
 space|Medzera
 voice|Hľadať hlasom
 clear_all|Vymazať všetko
+hide_channel|Skryť kanál
+channel_hidden|Skryté. Znova ho zobrazíte v Nastaveniach
+hidden_channels|Skryté kanály
+start_last|Spustiť s posledným kanálom
+speed|Rýchlosť
+play_on_tv|Prehrať na televízore
+play_from_phone|Prehrávanie z telefónu
+phone_help|Na televízore otvorte Stream a prejdite na %1$s > %2$s. Obe zariadenia musia byť v rovnakej sieti Wi-Fi
+tv_help|V telefóne niečo spustite a stlačte „%s“. Obe zariadenia musia byť v rovnakej sieti Wi-Fi
+same_number|Je na oboch obrazovkách rovnaké číslo?
+matches|Áno, je rovnaké
+playing_on|Prehráva sa na %s
+tv_lacks|Televízor to vo svojom profile nenašiel
+tv_silent|Televízor neodpovedal
+check_updates|Skontrolovať aktualizácie
+check_note|Pýta sa GitHubu, len keď toto stlačíte
+up_to_date|Máte najnovšiu verziu
+update_to|Aktualizovať na %s
+update_note|Stiahne sa z GitHubu a pred inštaláciou sa opýta
+update_failed|Aktualizácia zlyhala. Skúste to neskôr
+your_channels|Vaše kanály
+my_lists|Moje zoznamy
+add_to_list|Pridať do zoznamu
+new_list|Nový zoznam
+delete_list|Vymazať zoznam „%s“?
+clear_also|Vymaže aj najsledovanejšie kanály a zapamätaný zvuk a titulky.
+good_to_know|Dobré vedieť
+new_in|Novinky v %s
+got_it|Rozumiem
+learn_more|Ďalšie informácie
+how_to_use|Ako používať Stream
+tip_hold_ok|Podržte OK na kanáli
+tip_hold|Podržte prst na kanáli
+tip_hold_desc|Pridajte ho k obľúbeným alebo do zoznamu, alebo ho skryte.
+tip_last|Podržte OK pri sledovaní
+tip_last_desc|Vrátite sa na predchádzajúci kanál.
+tip_own|Podľa vás
+tip_own_desc|Štýl a rozloženie nájdete v Nastaveniach.
+tip_slide|Potiahnite prstom po obraze
+tip_slide_desc|Ľavá strana mení jas, pravá hlasitosť.
+tip_send_desc|Pošlite to, čo sledujete, do aplikácie Stream v televízore.
+news_lists_desc|Zoskupte filmy, seriály a kanály. Každý zoznam je rad na obrazovke Domov.
+news_tracks_desc|Vyberte ich raz pre film, seriál alebo kanál a Stream si ich zapamätá.
+news_phone_desc|Pošlite to, čo sledujete v telefóne, do tohto televízora. Spárujte ho v Nastaveniach.
+help_multi_desc|Až štyri kanály naraz, ak to zvládne váš poskytovateľ a toto zariadenie.
+help_hear_desc|Vyberte kanál, ktorý chcete počuť. Ďalším výberom ho zobrazíte na celú obrazovku.
+help_guide_desc|Vyberte reláciu a Stream vás upozorní 5 minút vopred, ak bude otvorený.
+help_pause|Pozastavte živé vysielanie
+help_pause_desc|Pozastavte ho alebo sa vráťte o niekoľko minút. Ako ďaleko, závisí od voľného miesta.
+help_yours_desc|Kanály, ktoré sledujete najviac, v rade na obrazovke Domov.
+help_fav_desc|Stlačte srdce pri filme alebo seriáli. Na obrazovke Domov budú prvé.
+help_cats_desc|Skryte ich alebo zmeňte poradie. Tie pre dospelých sú na začiatku skryté.
+help_free|Žiadne reklamy ani sledovanie
+help_free_desc|Stream nemá vlastný server. Vaše prihlásenie je uložené zašifrované v tomto zariadení.
+only_player|Stream je len prehrávač. Pridávajte len to, na čo máte právo sa pozerať.

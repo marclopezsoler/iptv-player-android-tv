@@ -36,7 +36,7 @@ guide|TV programa
 next|Toliau
 no_guide|Programos informacijos nėra
 catch_up|Ankstesnės laidos
-channel_hint|Palaikykite nuspaudę OK, kad pridėtumėte prie mėgstamų arba pašalintumėte
+channel_hint|Palaikykite nuspaudę OK, kad matytumėte daugiau parinkčių
 welcome|Sveiki, čia Stream
 choose_login|Kaip norite pradėti?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Išvalyti žiūrėjimo istoriją
 clear_history_ask|Išvalyti viską, kas yra skiltyje „Žiūrėti toliau“, ir visas peržiūros žymas?
 clear|Išvalyti
 about|Apie
-about_text|Stream %s. Be reklamų ir sekimo. Programėlė jungiasi tik prie jūsų pridėtų šaltinių ir juose nurodytų adresų.
+about_text|Stream %s. Be reklamų ir sekimo.
 audio|Garsas
 subtitles|Subtitrai
 audio_and_subtitles|Garsas ir subtitrai
@@ -177,3 +177,58 @@ all_kinds|Viskas
 space|Tarpas
 voice|Paieška balsu
 clear_all|Išvalyti viską
+hide_channel|Slėpti kanalą
+channel_hidden|Paslėpta. Vėl parodyti galite nustatymuose
+hidden_channels|Paslėpti kanalai
+start_last|Pradėti nuo paskutinio kanalo
+speed|Greitis
+play_on_tv|Leisti televizoriuje
+play_from_phone|Leisti iš telefono
+phone_help|Televizoriuje atidarykite „Stream“ ir eikite į %1$s > %2$s. Abu turi būti tame pačiame „Wi-Fi“ tinkle
+tv_help|Telefone ką nors paleiskite ir paspauskite „%s“. Abu turi būti tame pačiame „Wi-Fi“ tinkle
+same_number|Ar abiejuose ekranuose tas pats skaičius?
+matches|Taip, tas pats
+playing_on|Leidžiama įrenginyje %s
+tv_lacks|Televizorius to nerado savo profilyje
+tv_silent|Televizorius neatsakė
+check_updates|Ieškoti naujinių
+check_note|Klausia „GitHub“ tik tada, kai čia paspaudžiate
+up_to_date|Turite naujausią versiją
+update_to|Atnaujinti į %s
+update_note|Atsisiunčiama iš „GitHub“ ir klausiama prieš diegiant
+update_failed|Atnaujinti nepavyko. Bandykite vėliau
+your_channels|Jūsų kanalai
+my_lists|Mano sąrašai
+add_to_list|Pridėti į sąrašą
+new_list|Naujas sąrašas
+delete_list|Ištrinti sąrašą „%s“?
+clear_also|Taip pat išvalo dažniausiai žiūrimus kanalus ir įsimintą garsą bei subtitrus.
+good_to_know|Naudinga žinoti
+new_in|Naujienos: %s
+got_it|Supratau
+learn_more|Sužinoti daugiau
+how_to_use|Kaip naudotis „Stream“
+tip_hold_ok|Palaikykite OK ant kanalo
+tip_hold|Palaikykite pirštą ant kanalo
+tip_hold_desc|Pridėkite jį prie mėgstamų ar į sąrašą arba paslėpkite.
+tip_last|Palaikykite OK žiūrėdami
+tip_last_desc|Grįšite į ankstesnį kanalą.
+tip_own|Prisitaikykite sau
+tip_own_desc|Stilius ir išdėstymas yra Nustatymuose.
+tip_slide|Braukite per vaizdą
+tip_slide_desc|Kairė pusė – ryškumui, dešinė – garsui.
+tip_send_desc|Siųskite tai, ką žiūrite, į „Stream“ televizoriuje.
+news_lists_desc|Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.
+news_tracks_desc|Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.
+news_phone_desc|Siųskite tai, ką žiūrite telefone, į šį televizorių. Susiekite Nustatymuose.
+help_multi_desc|Iki keturių kanalų vienu metu, jei leidžia teikėjas ir šis įrenginys.
+help_hear_desc|Pasirinkite kanalą, kurį norite girdėti. Pasirinkite dar kartą, kad matytumėte per visą ekraną.
+help_guide_desc|Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes, jei bus atverta.
+help_pause|Pristabdykite tiesioginę TV
+help_pause_desc|Pristabdykite arba grįžkite kelias minutes atgal. Kiek, priklauso nuo laisvos vietos.
+help_yours_desc|Dažniausiai žiūrimi kanalai eilutėje Pradžioje.
+help_fav_desc|Paspauskite širdelę prie filmo ar serialo. Pradžioje jie bus pirmi.
+help_cats_desc|Paslėpkite arba pakeiskite tvarką. Skirtos suaugusiesiems iš pradžių paslėptos.
+help_free|Jokių reklamų ir sekimo
+help_free_desc|„Stream“ neturi savo serverio. Prisijungimo duomenys saugomi užšifruoti šiame įrenginyje.
+only_player|„Stream“ yra tik leistuvė. Pridėkite tik tai, ką turite teisę žiūrėti.

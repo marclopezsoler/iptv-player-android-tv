@@ -36,7 +36,7 @@ guide|Telekava
 next|Järgmisena
 no_guide|Telekava info puudub
 catch_up|Varasemad saated
-channel_hint|Lemmiku lisamiseks või eemaldamiseks hoia all OK-nuppu
+channel_hint|Lisavalikute jaoks hoia all OK-nuppu
 welcome|Tere tulemast Streami
 choose_login|Kuidas soovid alustada?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Kustuta vaatamisajalugu
 clear_history_ask|Kas kustutada kõik jaotisest „Jätka vaatamist“ ja kõik vaatamismärked?
 clear|Kustuta
 about|Teave
-about_text|Stream %s. Ei reklaame ega jälgimist. Rakendus loob ühenduse ainult sinu lisatud allikatega ja neis loetletud aadressidega.
+about_text|Stream %s. Ei reklaame ega jälgimist.
 audio|Heli
 subtitles|Subtiitrid
 audio_and_subtitles|Heli ja subtiitrid
@@ -177,3 +177,58 @@ all_kinds|Kõik
 space|Tühik
 voice|Häälotsing
 clear_all|Kustuta kõik
+hide_channel|Peida kanal
+channel_hidden|Peidetud. Saad selle seadetes uuesti nähtavaks teha
+hidden_channels|Peidetud kanalid
+start_last|Alusta viimase kanaliga
+speed|Kiirus
+play_on_tv|Esita teleris
+play_from_phone|Esita telefonist
+phone_help|Ava teleris Stream ja vali %1$s > %2$s. Mõlemad peavad olema samas Wi-Fi-võrgus
+tv_help|Esita telefonis midagi ja vajuta „%s“. Mõlemad peavad olema samas Wi-Fi-võrgus
+same_number|Kas mõlemal ekraanil on sama number?
+matches|Jah, sama
+playing_on|Esitatakse seadmes %s
+tv_lacks|Teler ei leidnud seda oma profiilist
+tv_silent|Teler ei vastanud
+check_updates|Otsi värskendusi
+check_note|Küsib GitHubilt ainult siis, kui siia vajutad
+up_to_date|Sul on uusim versioon
+update_to|Värskenda versioonile %s
+update_note|Laaditakse alla GitHubist ja küsib enne paigaldamist
+update_failed|Värskendamine ebaõnnestus. Proovi hiljem uuesti
+your_channels|Sinu kanalid
+my_lists|Minu loendid
+add_to_list|Lisa loendisse
+new_list|Uus loend
+delete_list|Kas kustutada loend „%s“?
+clear_also|Kustutab ka enim vaadatud kanalid ning meeldejäetud heli ja subtiitrid.
+good_to_know|Hea teada
+new_in|Uut versioonis %s
+got_it|Selge
+learn_more|Loe lähemalt
+how_to_use|Kuidas Streami kasutada
+tip_hold_ok|Hoia kanalil OK-nuppu all
+tip_hold|Hoia kanalit all
+tip_hold_desc|Lisa see lemmikutesse või loendisse või peida.
+tip_last|Hoia vaatamise ajal OK-nuppu all
+tip_last_desc|Hüppa tagasi eelmisele kanalile.
+tip_own|Tee enda omaks
+tip_own_desc|Stiil ja paigutus on Seadetes.
+tip_slide|Libista sõrmega pildil
+tip_slide_desc|Vasak pool heleduse, parem helitugevuse jaoks.
+tip_send_desc|Saada vaadatav teleri Streami.
+news_lists_desc|Koonda filme, sarju ja kanaleid. Iga loend on rida Avalehel.
+news_tracks_desc|Vali filmi, sarja või kanali jaoks üks kord ja Stream jätab meelde.
+news_phone_desc|Saada telefonis vaadatav sellesse telerisse. Seo see Seadetes.
+help_multi_desc|Kuni neli kanalit korraga, kui teenusepakkuja ja see seade võimaldavad.
+help_hear_desc|Vali kanal, mida kuulda. Vali uuesti, et näha täisekraanil.
+help_guide_desc|Vali saade ja Stream tuletab seda 5 minutit varem meelde, kui see on avatud.
+help_pause|Peata otseülekanne
+help_pause_desc|Peata või mine mõni minut tagasi. Kui kaugele, sõltub vabast ruumist.
+help_yours_desc|Enim vaadatud kanalid reas Avalehel.
+help_fav_desc|Vajuta filmi või sarja juures südant. Avalehel on need esimesed.
+help_cats_desc|Peida või muuda järjekorda. Täiskasvanute omad on alguses peidus.
+help_free|Reklaami ja jälgimiseta
+help_free_desc|Streamil pole oma serverit. Sinu sisselogimisandmed on selles seadmes krüpteeritult.
+only_player|Stream on ainult pleier. Lisa ainult seda, mida sul on õigus vaadata.

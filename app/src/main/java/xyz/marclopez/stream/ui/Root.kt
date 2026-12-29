@@ -1,5 +1,8 @@
 package xyz.marclopez.stream.ui
 
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.Lifecycle
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -56,7 +59,7 @@ import kotlinx.coroutines.withContext
 import android.provider.OpenableColumns
 
 @Composable
-fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, onExit: () -> Unit) {
+fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, opened: MutableState<Boolean>, onExit: () -> Unit) {
     val nav = remember { Navigator() }
     val profiles by app.repo.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
@@ -92,6 +95,32 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             nav.reset(Route.Main); nav.push(route)
         }
     }
+    // Opened from its icon, not for something in particular.
+    LaunchedEffect(Unit) {
+        snapshotFlow { opened.value }.collect { now ->
+            if (!now) return@collect
+            opened.value = false
+            if (!app.prefs.startLast || app.prefs.closed || nav.top.route != Route.Main) return@collect
+            val p = app.repo.profiles().first().firstOrNull() ?: return@collect
+            val item = app.repo.dao.recentChannels(p.id).first().firstNotNullOfOrNull { app.repo.dao.item(p.id, Kind.LIVE, it.key) } ?: return@collect
+            val list = app.repo.dao.channels(p.id, item.categoryId)
+            if (nav.top.route == Route.Main) nav.push(Route.Channel(item, list))
+        }
+    }
+    // Only a TV can be played on, only while this is on screen, and only once a phone is trusted or being added.
+    val owner = LocalLifecycleOwner.current
+    val open = !Hand.touch && (app.nearby.trusted.isNotEmpty() || app.nearby.pairing)
+    LaunchedEffect(open, owner) {
+        if (open) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            app.nearby.serve { what ->
+                val p = if (app.prefs.closed) null else app.repo.profiles().first().firstOrNull()
+                val route = p?.let { app.find(it, what) }
+                // The phone lets go of its stream first: many accounts allow only one.
+                if (route != null) app.scope.launch(Dispatchers.Main) { delay(1200); app.resting = false; nav.reset(Route.Main); nav.push(route) }
+                route != null
+            }
+        }
+    }
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 
     val profile = list.firstOrNull()
@@ -102,7 +131,9 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app, LocalIncoming provides incoming) {
             val alerts = rememberAlerts(app, nav, profile)
-            Box(Modifier.fillMaxSize().background(Ink.ground).onPreviewKeyEvent(alerts::key).then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
+            val hints = rememberHints(app.prefs, nav, newcomer = list.isEmpty(), ready = profile != null && !app.prefs.closed)
+            val rtl = rtl()
+            CompositionLocalProvider(LocalHints provides hints) { Box(Modifier.fillMaxSize().background(Ink.ground).onFocusChanged { hints.held = it.hasFocus }.onPreviewKeyEvent { alerts.key(it) || hints.key(it, rtl) }.then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
                 val entry = nav.top
                 Posture(entry.route.video)
                 BackHandler { if (nav.stack.size > 1) nav.pop() else onExit() }
@@ -119,10 +150,12 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, onExit) }
                     } }
-                } }
+                }
+                HintCard(hints)
+                }
                 notice?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
                 AlertCards(alerts)
-            }
+            } }
         }
     }
 }
@@ -137,7 +170,7 @@ private fun fileName(app: StreamApp, uri: Uri): String? {
 
 @Composable
 fun Toast(text: String, modifier: Modifier) = Text(
-    text, modifier.padding(horizontal = 16.dp).padding(bottom = if (Hand.phone) 96.dp else 40.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
+    text, modifier.padding(horizontal = 16.dp).padding(bottom = if (Hand.phone) 96.dp else 78.dp).clip(CircleShape).background(Ink.glass).border(1.dp, Ink.edge, CircleShape).padding(horizontal = 22.dp, vertical = 11.dp), style = Type.label,
 )
 
 @Composable
@@ -150,6 +183,12 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.All -> AllScreen(m, r.kind, r.category, r.year)
         is Route.Some -> SomeScreen(m, r)
         is Route.Categories -> CategoriesScreen(m, r.kind)
+        Route.Hidden -> HiddenScreen(m)
+        Route.Phones -> PhonesScreen(m)
+        Route.Help -> HelpScreen(m)
+        is Route.Lists -> ListsScreen(m, r.item)
+        is Route.Naming -> NamingScreen(m, r)
+        is Route.Menu -> MenuScreen(m, r)
         is Route.Guide -> LeftToRight { GuideScreen(m, r.category) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
         Route.Now -> NowScreen(m)
@@ -158,6 +197,27 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
         is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How -> Unit
+    }
+}
+
+@Composable
+private fun MenuScreen(m: ScreenMemory, r: Route.Menu) {
+    val nav = LocalNav.current
+    Box(Modifier.fillMaxSize().padding(horizontal = Side), Alignment.Center) {
+        Column(Modifier.widthIn(max = 400.dp).fillMaxWidth().glass(28.dp).padding(18.dp), Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Logo(r.channel, Modifier.size(70.dp, 48.dp).clip(corner(10.dp)))
+                Text(r.channel.title, Modifier.padding(start = 16.dp), style = Type.row, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            }
+            r.actions.forEachIndexed { n, a ->
+                Focusable(m, "a$n", { nav.pop(); a.run() }, scale = 1f, shape = corner(14.dp), ring = false, initial = n == 0, lift = false) { focused ->
+                    Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Sign(a.icon, null, 22.dp, if (focused) Ink.onHi else Ink.text)
+                        Text(a.name, Modifier.padding(start = 14.dp), style = Type.label, color = if (focused) Ink.onHi else Ink.text)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -179,7 +239,7 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
             Box(Modifier.size(48.dp).clip(CircleShape).background(if (r.danger) Ink.live.copy(alpha = .22f) else Color(0x26FFFFFF)), Alignment.Center) {
                 Sign(if (r.danger) Ph.Trash else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
             }
-            Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = (-.4).sp, fontWeight = plain))
+            Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = Type.title.letterSpacing * .4f, fontWeight = plain))
             if (rest.isNotEmpty()) Text(marked(rest), Modifier.padding(top = 8.dp), style = Type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color(0xCCFFFFFF))
             if (r.danger) Text(stringResource(R.string.no_undo), Modifier.padding(top = 10.dp), style = Type.label, color = Color(0xFFFF6961))
             Row(Modifier.padding(top = 24.dp), Arrangement.spacedBy(12.dp)) {

@@ -267,3 +267,31 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
         }
     }
 }
+
+/** Channels hidden one by one. Pressing one shows it again; it stays in this list until the screen is left, in case it was a mistake. */
+@Composable
+fun HiddenScreen(m: ScreenMemory) {
+    val repo = LocalApp.current.repo
+    val p = LocalProfile.current
+    val scope = rememberCoroutineScope()
+    val list by loaded(m, "hidden") { repo.dao.hiddenChannels(p.id).first() }
+    val shown = remember { mutableStateListOf<String>() }
+    Beside({ Text(stringResource(R.string.hidden_channels), if (Hand.phone) Modifier.padding(top = 14.dp) else Modifier.width(300.dp).padding(top = 60.dp, end = 30.dp), style = Type.title) }) { rest ->
+        Pivoted(.4f) {
+            LazyColumn(rest, m.list("list"), contentPadding = PaddingValues(vertical = if (Hand.phone) 12.dp else 40.dp, horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                itemsIndexed(list.orEmpty(), key = { _, c -> c.key }) { n, c ->
+                    val on = c.key in shown
+                    Focusable(m, c.key, {
+                        if (on) shown -= c.key else shown += c.key
+                        scope.launch { if (on) repo.dao.hideChannel(xyz.marclopez.stream.catalog.HiddenChannel(p.id, c.key)) else repo.dao.showChannel(p.id, c.key) }
+                    }, initial = n == 0, scale = 1.02f, lift = false) { focused ->
+                        Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                            Text(c.title, Modifier.weight(1f), style = Type.label, color = if (on) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (!on) Sign(Ph.Hidden, stringResource(R.string.hidden), 18.dp, Ink.soft)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

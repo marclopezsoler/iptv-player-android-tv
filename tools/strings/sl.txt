@@ -36,7 +36,7 @@ guide|Spored
 next|Sledi
 no_guide|Ni podatkov o sporedu
 catch_up|Pretekle oddaje
-channel_hint|Pridržite OK, da kanal dodate med priljubljene ali ga odstranite
+channel_hint|Pridržite OK za več možnosti
 welcome|Dobrodošli v aplikaciji Stream
 choose_login|Kako želite začeti?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Izbriši zgodovino
 clear_history_ask|Želite izbrisati vse v razdelku »Nadaljuj z ogledom« in vse oznake ogledanega?
 clear|Izbriši
 about|O aplikaciji
-about_text|Stream %s. Brez oglasov in sledenja. Povezuje se samo z viri, ki jih dodate, in z naslovi, ki so v njih navedeni.
+about_text|Stream %s. Brez oglasov in sledenja.
 audio|Zvok
 subtitles|Podnapisi
 audio_and_subtitles|Zvok in podnapisi
@@ -177,3 +177,58 @@ all_kinds|Vse
 space|Presledek
 voice|Glasovno iskanje
 clear_all|Počisti vse
+hide_channel|Skrij kanal
+channel_hidden|Skrito. Znova ga lahko prikažete v Nastavitvah
+hidden_channels|Skriti kanali
+start_last|Začni z zadnjim kanalom
+speed|Hitrost
+play_on_tv|Predvajaj na televizorju
+play_from_phone|Predvajanje s telefona
+phone_help|Na televizorju odprite Stream in pojdite na %1$s > %2$s. Oba morata biti v istem omrežju Wi-Fi
+tv_help|V telefonu nekaj predvajajte in pritisnite »%s«. Oba morata biti v istem omrežju Wi-Fi
+same_number|Je na obeh zaslonih ista številka?
+matches|Da, ista je
+playing_on|Predvaja se na %s
+tv_lacks|Televizor tega ni našel v svojem profilu
+tv_silent|Televizor ni odgovoril
+check_updates|Preveri posodobitve
+check_note|GitHub vpraša samo, ko to pritisnete
+up_to_date|Imate najnovejšo različico
+update_to|Posodobi na %s
+update_note|Prenese se z GitHuba in pred namestitvijo vpraša
+update_failed|Posodobitev ni uspela. Poskusite pozneje
+your_channels|Vaši kanali
+my_lists|Moji seznami
+add_to_list|Dodaj na seznam
+new_list|Nov seznam
+delete_list|Izbrisati seznam »%s«?
+clear_also|Počisti tudi najbolj gledane kanale ter zapomnjen zvok in podnapise.
+good_to_know|Dobro je vedeti
+new_in|Novo v %s
+got_it|Razumem
+learn_more|Več o tem
+how_to_use|Kako uporabljati Stream
+tip_hold_ok|Pridržite OK na kanalu
+tip_hold|Pridržite prst na kanalu
+tip_hold_desc|Dodajte ga med priljubljene ali na seznam ali ga skrijte.
+tip_last|Pridržite OK med gledanjem
+tip_last_desc|Vrnete se na prejšnji kanal.
+tip_own|Po vašem okusu
+tip_own_desc|Slog in razporeditev sta v Nastavitvah.
+tip_slide|Povlecite po sliki
+tip_slide_desc|Leva stran za svetlost, desna za glasnost.
+tip_send_desc|Pošljite to, kar gledate, v Stream na televizorju.
+news_lists_desc|Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.
+news_tracks_desc|Izberite enkrat za film, serijo ali kanal in Stream si zapomni.
+news_phone_desc|Pošljite to, kar gledate na telefonu, na ta televizor. Seznanite ga v Nastavitvah.
+help_multi_desc|Do štirje kanali hkrati, če to zmoreta vaš ponudnik in ta naprava.
+help_hear_desc|Izberite kanal, ki ga želite slišati. Izberite ga znova za celoten zaslon.
+help_guide_desc|Izberite oddajo in Stream vas opomni 5 minut prej, če je odprt.
+help_pause|Začasno ustavite TV v živo
+help_pause_desc|Ustavite ali se vrnite za nekaj minut. Koliko, je odvisno od prostora.
+help_yours_desc|Kanali, ki jih največ gledate, v vrsti na zaslonu Domov.
+help_fav_desc|Pritisnite srce pri filmu ali seriji. Na zaslonu Domov so prvi.
+help_cats_desc|Skrijte jih ali spremenite vrstni red. Tiste za odrasle so na začetku skrite.
+help_free|Brez oglasov in sledenja
+help_free_desc|Stream nima lastnega strežnika. Vaša prijava je v tej napravi shranjena šifrirano.
+only_player|Stream je samo predvajalnik. Dodajte samo tisto, kar imate pravico gledati.

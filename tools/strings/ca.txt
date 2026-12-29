@@ -36,7 +36,7 @@ guide|Guia
 next|Després
 no_guide|Sense informació de guia
 catch_up|Programes anteriors
-channel_hint|Mantén premut OK per afegir o treure un preferit
+channel_hint|Mantén premut OK per a més opcions
 welcome|Benvingut a Stream
 choose_login|Com vols començar?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Esborra l'historial
 clear_history_ask|Vols esborrar tot el que hi ha a «Continua mirant» i totes les marques de vist?
 clear|Esborra
 about|Quant a
-about_text|Stream %s. Sense anuncis ni seguiment. Només es connecta a les fonts que afegeixes i a les adreces que aquestes indiquen.
+about_text|Stream %s. Sense anuncis ni seguiment.
 audio|Àudio
 subtitles|Subtítols
 audio_and_subtitles|Àudio i subtítols
@@ -177,3 +177,58 @@ all_kinds|Tot
 space|Espai
 voice|Cerca per veu
 clear_all|Esborra-les totes
+hide_channel|Amaga el canal
+channel_hidden|Amagat. El pots tornar a mostrar a Configuració
+hidden_channels|Canals amagats
+start_last|Comença amb l'últim canal
+speed|Velocitat
+play_on_tv|Reprodueix a la tele
+play_from_phone|Reprodueix des del mòbil
+phone_help|A la tele, obre Stream i ves a %1$s > %2$s. Tots dos han d'estar a la mateixa Wi-Fi
+tv_help|Al mòbil, reprodueix alguna cosa i prem «%s». Tots dos han d'estar a la mateixa Wi-Fi
+same_number|És el mateix número a les dues pantalles?
+matches|Sí, és el mateix
+playing_on|Reproduint a %s
+tv_lacks|La tele no ho ha trobat al seu perfil
+tv_silent|La tele no ha respost
+check_updates|Comprova si hi ha actualitzacions
+check_note|Pregunta a GitHub només quan ho prems
+up_to_date|Tens l'última versió
+update_to|Actualitza a la %s
+update_note|Es baixa de GitHub i et demana permís abans d'instal·lar
+update_failed|No s'ha pogut actualitzar. Torna-ho a provar més tard
+your_channels|Els teus canals
+my_lists|Les meves llistes
+add_to_list|Afegeix a una llista
+new_list|Llista nova
+delete_list|Vols suprimir la llista «%s»?
+clear_also|També esborra els canals que més mires i l'àudio i els subtítols recordats.
+good_to_know|És bo saber-ho
+new_in|Novetats de %s
+got_it|Entesos
+learn_more|Més informació
+how_to_use|Com fer servir Stream
+tip_hold_ok|Mantén OK sobre un canal
+tip_hold|Mantén premut un canal
+tip_hold_desc|Afegeix-lo a preferits o a una llista, o amaga'l.
+tip_last|Mantén OK mentre mires la tele
+tip_last_desc|Torna a l'últim canal.
+tip_own|Fes-te'l teu
+tip_own_desc|L'estil i la vista són a Configuració.
+tip_slide|Llisca sobre la imatge
+tip_slide_desc|Costat esquerre per a la brillantor, dret per al volum.
+tip_send_desc|Envia el que mires a Stream a la teva tele.
+news_lists_desc|Agrupa pel·lícules, sèries i canals. Cada llista és una fila a Inici.
+news_tracks_desc|Tria'ls un cop per a una pel·lícula, sèrie o canal i Stream ho recorda.
+news_phone_desc|Envia el que mires al mòbil a aquesta tele. Vincula'l a Configuració.
+help_multi_desc|Fins a quatre canals alhora, si el teu proveïdor i aquest dispositiu poden.
+help_hear_desc|Tria un canal per sentir-lo. Torna'l a triar per veure'l a pantalla completa.
+help_guide_desc|Tria un programa i Stream t'avisa 5 minuts abans, si està obert.
+help_pause|Posa en pausa la tele en directe
+help_pause_desc|Posa en pausa o torna enrere uns minuts. Quant depèn de l'espai lliure.
+help_yours_desc|Els canals que més mires, en una fila a Inici.
+help_fav_desc|Prem el cor en una pel·lícula o sèrie. Surten primer a Inici.
+help_cats_desc|Amaga-les o canvia'n l'ordre. Les d'adults comencen amagades.
+help_free|Sense anuncis ni seguiment
+help_free_desc|Stream no té servidor propi. El teu accés es desa xifrat en aquest dispositiu.
+only_player|Stream només és un reproductor. Afegeix només el que tinguis dret a veure.

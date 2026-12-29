@@ -13,7 +13,13 @@ import xyz.marclopez.stream.catalog.Genre
 import xyz.marclopez.stream.catalog.genreOf
 import xyz.marclopez.stream.player.Rewind
 import xyz.marclopez.stream.player.rewindBudget
+import xyz.marclopez.stream.ui.Hint
+import xyz.marclopez.stream.ui.Hints
+import xyz.marclopez.stream.ui.NEWS
+import xyz.marclopez.stream.ui.Navigator
+import xyz.marclopez.stream.ui.Route
 import xyz.marclopez.stream.ui.beside
+import xyz.marclopez.stream.ui.hintDue
 import xyz.marclopez.stream.ui.nextSleep
 import xyz.marclopez.stream.ui.place
 import java.nio.file.Files
@@ -114,4 +120,26 @@ class WatchingTest {
     }
 
     @Test fun sleepTimerGoesRound() { assertEquals(listOf(15, 30, 45, 60, 90, 120, 0), generateSequence(nextSleep(0)) { nextSleep(it) }.take(7).toList()); assertEquals(30, nextSleep(22)) }
+
+    @Test fun someoneNewGetsTipsAndSomeoneUpdatingGetsTheNews() {
+        assertEquals(Hint.TIPS, hintDue("due", ""))
+        assertEquals(Hint.NEWS, hintDue("done", ""))
+        assertEquals(Hint.NEWS, hintDue("done", "1.0"))
+        assertNull(hintDue("done", NEWS))
+        assertNull(hintDue("", ""))
+    }
+
+    @Test fun aCardIsShownOnceAndOnlyOnTheHomeScreen() {
+        val prefs = Prefs(org.robolectric.RuntimeEnvironment.getApplication()).apply { tips = "due" }
+        val nav = Navigator().apply { reset(Route.Main) }
+        val hints = Hints(prefs, nav)
+        assertNull(hints.now)
+        hints.show(Hint.TIPS); assertEquals(Hint.TIPS, hints.now)
+        nav.push(Route.How); assertNull(hints.now) // something else came on top
+        nav.pop(); assertEquals(Hint.TIPS, hints.now)
+        hints.second()
+        assertEquals(Route.Help, nav.top.route); assertNull(hints.now)
+        nav.pop(); assertNull(hints.now)
+        assertNull(hintDue(prefs.tips, prefs.news)) // nor the news, to somebody who has just arrived
+    }
 }

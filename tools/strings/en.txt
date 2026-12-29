@@ -36,7 +36,7 @@ guide|Guide
 next|Next
 no_guide|No guide information
 catch_up|Past programmes
-channel_hint|Hold OK to add or remove a favourite
+channel_hint|Hold OK for more options
 welcome|Welcome to Stream
 choose_login|How do you want to start?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Clear viewing history
 clear_history_ask|Clear everything under “Continue watching” and all watched marks?
 clear|Clear
 about|About
-about_text|Stream %s. No ads and no tracking. It connects only to the sources you add and to the addresses they list.
+about_text|Stream %s. No ads and no tracking.
 audio|Audio
 subtitles|Subtitles
 audio_and_subtitles|Audio and subtitles
@@ -177,3 +177,58 @@ all_kinds|All
 space|Space
 voice|Search by voice
 clear_all|Clear all
+hide_channel|Hide channel
+channel_hidden|Hidden. You can show it again in Settings
+hidden_channels|Hidden channels
+start_last|Start with the last channel
+speed|Speed
+play_on_tv|Play on TV
+play_from_phone|Play from phone
+phone_help|On the TV, open Stream and go to %1$s > %2$s. Both must be on the same Wi-Fi
+tv_help|On your phone, play something and press “%s”. Both must be on the same Wi-Fi
+same_number|Is it the same number on both screens?
+matches|Yes, it is the same
+playing_on|Playing on %s
+tv_lacks|The TV did not find it in its profile
+tv_silent|The TV did not answer
+check_updates|Check for updates
+check_note|Asks GitHub, only when you press this
+up_to_date|You have the latest version
+update_to|Update to %s
+update_note|Downloads it from GitHub and asks before installing
+update_failed|Could not update. Try again later
+your_channels|Your channels
+my_lists|My lists
+add_to_list|Add to a list
+new_list|New list
+delete_list|Delete the list “%s”?
+clear_also|This also clears your most watched channels and the audio and subtitles remembered for each title.
+good_to_know|Good to know
+new_in|New in %s
+got_it|Got it
+learn_more|Learn more
+how_to_use|How to use Stream
+tip_hold_ok|Hold OK on a channel
+tip_hold|Hold a channel
+tip_hold_desc|Add it to favourites or a list, or hide it.
+tip_last|Hold OK while watching
+tip_last_desc|Jump back to the last channel.
+tip_own|Make it yours
+tip_own_desc|Style and layout are in Settings.
+tip_slide|Slide on the picture
+tip_slide_desc|Left side for brightness, right side for volume.
+tip_send_desc|Send what you're watching to Stream on your TV.
+news_lists_desc|Group films, series and channels. Each list is a row on Home.
+news_tracks_desc|Pick them once for a film, series or channel, and Stream remembers.
+news_phone_desc|Send what's on your phone to this TV. Pair it in Settings.
+help_multi_desc|Up to four channels at once, if your provider and this device can.
+help_hear_desc|Choose a channel to hear it. Choose it again for full screen.
+help_guide_desc|Choose a programme and Stream reminds you 5 minutes before, if it is open.
+help_pause|Pause live TV
+help_pause_desc|Pause or go back a few minutes. How far depends on the free space.
+help_yours_desc|The channels you watch most, in a row on Home.
+help_fav_desc|Press the heart on a film or series. They come first on Home.
+help_cats_desc|Hide or reorder them. Adult ones start hidden.
+help_free|No ads and no tracking
+help_free_desc|Stream has no server of its own. Your login is stored encrypted on this device.
+only_player|Stream is only a player. Add only what you have the right to watch.

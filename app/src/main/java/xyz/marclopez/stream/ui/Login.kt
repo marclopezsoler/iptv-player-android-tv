@@ -89,6 +89,7 @@ private fun Choose(onPick: (Login) -> Unit) {
             Way(m, "f", Ph.File, R.string.m3u_file, if (Hand.touch) null else R.string.m3u_file_desc) { onPick(Login.FILE) }
             Way(m, "how", Ph.Qr, R.string.how, null, onClick = rememberHow())
             Way(m, "language", Ph.Language, null, null, onClick = rememberLanguageChoice())
+            Text(stringResource(R.string.only_player), Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp), style = Type.small, color = Ink.soft)
     }, Modifier.padding(start = Side, end = if (Hand.phone) Side else 40.dp), Arrangement.Center)
 }
 
@@ -171,7 +172,7 @@ private fun Way(m: ScreenMemory, key: String, icon: ImageVector, title: Int?, te
     Line(m, key, icon, if (title == null) ownName(LocalConfiguration.current.locales[0].toLanguageTag()) else stringResource(title), text?.let { stringResource(it) }, initial, onClick)
 
 @Composable
-private fun Line(m: ScreenMemory, key: String, icon: ImageVector, title: String, text: String?, initial: Boolean = false, onClick: () -> Unit) =
+internal fun Line(m: ScreenMemory, key: String, icon: ImageVector, title: String, text: String?, initial: Boolean = false, onClick: () -> Unit) =
     Focusable(m, key, onClick, initial = initial, scale = 1.02f, shape = corner(14.dp), ring = false) { focused ->
         val fg = if (focused) Ink.onHi else Ink.text
         Row(Modifier.fillMaxWidth().background(if (focused) Ink.hi else Color.Transparent).padding(horizontal = 14.dp, vertical = 9.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {

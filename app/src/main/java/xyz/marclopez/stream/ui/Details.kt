@@ -90,7 +90,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     val word = stringResource(if (at > 0) R.string.resume else R.string.play)
                     Pill(m, "play", if (e == null) word else word + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (!series) nav.push(Route.Film(item, at)) else if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, enabled = !series || e != null)
                     if (!series && at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                 }
                 if (!known) Column(Modifier.padding(top = 20.dp), Arrangement.spacedBy(9.dp)) { for (w in listOf(310, 290, 200)) Placeholders(w.dp, 13.dp, 1) }
@@ -153,14 +153,14 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     Pill(m, "play", stringResource(if (at > 0) R.string.resume else R.string.play), { nav.push(Route.Film(item, at)) }, icon = Ph.Play, initial = true)
                     if (at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }
                     if (left > 60_000) Text(stringResource(R.string.ends_at, clock(now + left)), Modifier.padding(start = 6.dp), style = Type.label)
                 } else {
                     val e = upNext
                     val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
                     Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, initial = true, enabled = e != null)
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }
                 }
             }
             problem?.let {

@@ -2,6 +2,11 @@
 
 package xyz.marclopez.stream.player
 
+import xyz.marclopez.stream.catalog.Chosen
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.common.VideoSize
+import androidx.media3.common.Format
 import xyz.marclopez.stream.source.playable
 import androidx.media3.datasource.ResolvingDataSource
 import android.app.Activity
@@ -38,7 +43,16 @@ import kotlin.math.roundToInt
 /** Closer than this counts as live. */
 const val AT_LIVE = 9_000L
 
-data class Track(val group: Tracks.Group, val index: Int, val name: String?, val selected: Boolean)
+/** [id] names the track by what it is, so that the same one is found again in the next episode. */
+data class Track(val group: Tracks.Group, val index: Int, val name: String?, val selected: Boolean, val id: String)
+
+/** The track that was [wanted] among [have]: the very same, or else the first in its language. */
+fun sameTrack(wanted: String, have: List<String>): Int? {
+    val exact = have.indexOf(wanted)
+    if (exact >= 0) return exact
+    val language = wanted.substringBefore('|').ifEmpty { return null }
+    return have.indexOfFirst { it.substringBefore('|') == language }.takeIf { it >= 0 }
+}
 
 /** Chooses the display mode whose rate is a whole multiple of the video's. */
 fun bestRate(rates: List<Float>, fps: Float): Float? = rates
@@ -67,6 +81,22 @@ private class QuietRenderers(context: android.content.Context) : DefaultRenderer
         DefaultAudioSink.Builder().setAudioCapabilities(AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES).build()
 }
 
+/** Hands Dolby and DTS to the TV as they are, unless [decode]: sound the TV decodes itself cannot be sped up. */
+private class TvRenderers(context: android.content.Context, private val decode: () -> Boolean) : DefaultRenderersFactory(context) {
+    @Suppress("DEPRECATION")
+    override fun buildAudioSink(context: android.content.Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink? {
+        val sink = super.buildAudioSink(context, enableFloatOutput, enableAudioOutputPlaybackParams) ?: return null
+        return object : ForwardingAudioSink(sink) {
+            private fun fits(f: Format) = f.sampleMimeType == MimeTypes.AUDIO_RAW || !decode()
+            override fun supportsFormat(format: Format) = fits(format) && super.supportsFormat(format)
+            override fun getFormatSupport(format: Format) = if (fits(format)) super.getFormatSupport(format) else AudioSink.SINK_FORMAT_UNSUPPORTED
+        }
+    }
+}
+
+private val CODED = setOf(MimeTypes.AUDIO_AC3, MimeTypes.AUDIO_E_AC3, MimeTypes.AUDIO_E_AC3_JOC, MimeTypes.AUDIO_DTS, MimeTypes.AUDIO_DTS_HD, MimeTypes.AUDIO_TRUEHD)
+val SPEEDS = listOf(.75f, 1f, 1.25f, 1.5f, 2f)
+
 /** [small] is for one of several pictures at a time: less memory, and sound only when asked for. */
 class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs, private val small: Boolean = false) : Player.Listener {
     var playing by mutableStateOf(false); private set
@@ -79,6 +109,11 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     /** A radio station: there will never be a picture. */
     var soundOnly by mutableStateOf(false); private set
     var generation by mutableIntStateOf(0); private set
+    var speed by mutableFloatStateOf(1f); private set
+    /** Size of the picture, 0 until known. */
+    var size by mutableStateOf(0 to 0); private set
+    @Volatile private var decoding = false
+
     /** Called when the provider refused a stream; the caller finds out why. */
     var onRefused: () -> Unit = {}
     var onWorked: (String) -> Unit = {}
@@ -111,7 +146,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
 
     val player: ExoPlayer = ExoPlayer.Builder(
         activity,
-        (if (small) QuietRenderers(activity) else DefaultRenderersFactory(activity)).setEnableDecoderFallback(true).setExtensionRendererMode(
+        (if (small) QuietRenderers(activity) else TvRenderers(activity) { decoding }).setEnableDecoderFallback(true).setExtensionRendererMode(
             if (prefs.alwaysDecode) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON,
         ),
     )
@@ -152,6 +187,15 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         player.playWhenReady = true
         problem = null; ended = false; silent = false; soundOnly = false; buffering = true; opening = true
         main.postDelayed(::load, 150)
+    }
+
+    /** For what is not live. It stays for the next episode. */
+    fun pace(to: Float) {
+        speed = to
+        player.setPlaybackSpeed(to)
+        if (to == 1f || decoding || player.audioFormat?.sampleMimeType !in CODED) return
+        decoding = true
+        player.stop(); player.prepare() // chooses the decoders again, at the same place
     }
 
     /** Lets go of the stream but stays ready for the next. */
@@ -229,12 +273,15 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         if (state == Player.STATE_ENDED) { if (live) again(Problem.UNAVAILABLE) else ended = true } else ended = false
     }
 
+    override fun onVideoSizeChanged(v: VideoSize) { if (v.width > 0) size = (v.width * v.pixelWidthHeightRatio).toInt() to v.height }
+
     override fun onRenderedFirstFrame() { opening = false }
 
     override fun onTracksChanged(tracks: Tracks) {
         soundOnly = tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.containsType(C.TRACK_TYPE_VIDEO)
         silent = tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.isTypeSupported(C.TRACK_TYPE_AUDIO)
         if (tracks.containsType(C.TRACK_TYPE_VIDEO) && !tracks.isTypeSupported(C.TRACK_TYPE_VIDEO)) { player.pause(); problem = Problem.UNSUPPORTED }
+        settle()
     }
 
     override fun onPlayerError(error: PlaybackException) {
@@ -264,7 +311,30 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
             val language = f.language?.takeIf { it != "und" }?.let { java.util.Locale.forLanguageTag(it).displayLanguage.replaceFirstChar(Char::uppercase) }
             val codec = when (f.sampleMimeType) { MimeTypes.AUDIO_AC3 -> "Dolby"; MimeTypes.AUDIO_E_AC3, MimeTypes.AUDIO_E_AC3_JOC -> "Dolby+"; MimeTypes.AUDIO_DTS, MimeTypes.AUDIO_DTS_HD -> "DTS"; else -> null }
             val channels = if (type == C.TRACK_TYPE_AUDIO && f.channelCount >= 6) "5.1" else null
-            Track(g, i, listOfNotNull(language, f.label?.takeIf { it != language }, codec, channels).joinToString(" · ").ifEmpty { null }, g.isTrackSelected(i))
+            Track(g, i, id = f.language?.takeIf { it != "und" }.orEmpty() + "|" + f.label.orEmpty(), selected = g.isTrackSelected(i), name = listOfNotNull(language, f.label?.takeIf { it != language }, codec, channels).joinToString(" · ").ifEmpty { null })
+        }
+    }.let { l -> if (l.count { it.id == "|" } > 1) l.mapIndexed { n, t -> if (t.id == "|") t.copy(id = "|#$n") else t } else l }
+
+    private var wanted: Chosen? = null
+
+    /** What was chosen for this title before. Anything picked for the previous one no longer counts. */
+    fun prefer(c: Chosen?) {
+        wanted = c
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().clearOverrides()
+            .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, false).setTrackTypeDisabled(C.TRACK_TYPE_TEXT, small || c?.subs == "").build()
+        settle()
+    }
+
+    /** The choice just made, for when the stream starts again. */
+    fun keep(c: Chosen) { wanted = c }
+
+    private fun settle() {
+        val c = wanted ?: return
+        for ((type, id) in listOf(C.TRACK_TYPE_AUDIO to c.audio, C.TRACK_TYPE_TEXT to c.subs)) {
+            if (id.isNullOrEmpty()) continue
+            val have = tracks(type)
+            val t = sameTrack(id, have.map { it.id })?.let { have[it] } ?: continue
+            if (!t.selected && t.group.mediaTrackGroup !in player.trackSelectionParameters.overrides) select(type, t)
         }
     }
 

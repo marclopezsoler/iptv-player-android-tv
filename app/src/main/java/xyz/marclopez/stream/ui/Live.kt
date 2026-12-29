@@ -64,6 +64,8 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val refresh by repo.refresh.collectAsState()
     val all by remember(p.id) { repo.dao.categories(p.id, Kind.LIVE) }.kept(m, "categories")
     val favourites by remember(p.id) { repo.dao.favourites(p.id, Kind.LIVE) }.kept(m, "favourites")
+    val hidden by remember(p.id) { repo.dao.hiddenChannels(p.id) }.kept(m, "hidden")
+    val gone = remember(hidden) { hidden.orEmpty().mapTo(HashSet()) { it.key } }
     val list = all?.filter { !it.hidden } ?: return Loader()
     val fav = favourites ?: return Loader()
     if (list.isEmpty() && Kind.LIVE in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
@@ -71,10 +73,10 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
 
     var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (Hand.phone) EVERY else if (fav.isNotEmpty()) FAVOURITES else list.first().remoteId) }
     suspend fun read(id: String) = if (id == EVERY) repo.dao.everything(p.id, Kind.LIVE) else repo.dao.channels(p.id, id)
-    val stored by loaded(m, "channels/$chosen", refresh.version) {
+    val stored by loaded(m, "channels/$chosen", refresh.version, gone) {
         if (chosen == FAVOURITES) emptyList() else { delay(120); read(chosen) }
     }
-    val channels = if (chosen == FAVOURITES) fav else stored.orEmpty()
+    val channels = if (chosen == FAVOURITES) fav else remember(stored, gone) { stored.orEmpty().filter { it.key !in gone } }
     // Playlist guides come as one large file, read again only when a category without guide data is opened.
     if (p.login != Login.XTREAM && chosen != FAVOURITES) LaunchedEffect(chosen) {
         delay(1500)
@@ -100,6 +102,22 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         preview.handOver(c.key)
         nav.push(Route.Channel(c, channels))
     }
+    val collect = stringResource(R.string.add_to_list)
+    val hide = stringResource(R.string.hide_channel); val hiddenNow = stringResource(R.string.channel_hidden)
+    val like = stringResource(R.string.add_favourite); val unlike = stringResource(R.string.remove_favourite)
+    /** What holding a channel offers. */
+    fun more(c: Item) = nav.push(Route.Menu(c, listOf(
+        Act(if (c.key in favKeys) unlike else like, if (c.key in favKeys) Ph.HeartOn else Ph.Heart) { app.scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } },
+        Act(collect, Ph.List) { nav.push(Route.Lists(c)) },
+        Act(hide, Ph.Hidden) {
+            // The channel beside it takes the focus.
+            val at = channels.indexOfFirst { x -> x.key == c.key }
+            val beside = channels.getOrNull(at + 1) ?: channels.getOrNull(at - 1)
+            m.last = beside?.key; m.values["channel"] = beside?.key; m.values["at/$chosen"] = beside?.key
+            app.scope.launch { repo.dao.hideChannel(HiddenChannel(p.id, c.key)) }
+            app.notice.value = hiddenNow
+        },
+    )))
     Box(Modifier.fillMaxSize()) {
         val calm = settled(now)
         val frame = remember(calm) { calm?.let { app.homeArt.frameOf(shelfId(p.id, Kind.LIVE, it.key)) } }
@@ -107,6 +125,8 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         if (!Hand.phone) Stage(frame, calm?.poster, left = true, preview = preview)
         val name: @Composable (String) -> String = { when (it) { EVERY -> stringResource(R.string.all_kinds); NOW -> stringResource(R.string.now_on_tv); MULTI -> stringResource(R.string.multiview); GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } }
         fun look(it: String) { spot = it; m.values["spot"] = it; if (it !in ELSEWHERE) { chosen = it; m.values["chosen"] = it } }
+        // The last favourite is gone, and its list with it.
+        LaunchedEffect(fav.isEmpty()) { if (fav.isEmpty() && chosen == FAVOURITES) { look(if (Hand.phone) EVERY else list.first().remoteId); if (!Hand.touch) enter.eventually { true } } }
         fun into(it: String) {
             when (it) {
                 NOW -> nav.push(Route.Now)
@@ -126,13 +146,13 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
             if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, onLook = ::look, onEnter = ::into)
             if (Hand.phone && stored == null) Loader(Modifier.weight(1f).fillMaxHeight()) else Pivoted(.35f) {
                 LazyColumn(
-                    (if (Hand.phone) Modifier.weight(1f).fadeTop(m.list("live/$chosen")) else Modifier.padding(start = 12.dp, top = 22.dp + TopSpace, bottom = MenuSpace + 10.dp).width(322.dp).glass(22.dp)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
+                    (if (Hand.phone) Modifier.weight(1f).fadeTop(m.list("live/$chosen")) else Modifier.padding(start = 12.dp, top = 22.dp + TopSpace, bottom = MenuSpace + 10.dp).width(322.dp).quiet(22.dp, 0xB808090C)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
                         .focusProperties { onExit = away; onEnter = { if (m.pending == null) runCatching { enter.requestFocus() } } }.focusGroup(),
                     m.list("live/$chosen"), contentPadding = if (Hand.phone) PaddingValues(start = Side, end = Side, top = 4.dp, bottom = PhoneBar) else PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     itemsIndexed(channels, key = { _, c -> c.key }) { n, c ->
                         ChannelRow(
-                            m, c.key, c, c.key in favKeys, { open(c, preview) }, { scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } },
+                            m, c.key, c, c.key in favKeys, { open(c, preview) }, { more(c) },
                             initial = p.login == Login.FREE && n == 0, modifier = if (c === now) Modifier.focusRequester(enter) else Modifier,
                         ) { focusedKey = c.key; m.values["channel"] = c.key; m.values["at/$chosen"] = c.key }
                     }

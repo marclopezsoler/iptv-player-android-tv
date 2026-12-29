@@ -134,7 +134,7 @@ private fun Letters(m: ScreenMemory, text: String, onChange: (String) -> Unit, t
         for (n in 1..20) { withFrameNanos { }; if (runCatching { first.requestFocus() }.getOrDefault(false)) break }
         typeNow.value = false
     }
-    Column(modifier.glass(22.dp).padding(12.dp).focusGroup(), Arrangement.spacedBy(5.dp)) {
+    Column(modifier.quiet(22.dp).padding(12.dp).focusGroup(), Arrangement.spacedBy(5.dp)) {
         SearchLine(m, text, onChange, Modifier.padding(bottom = 5.dp), hint = stringResource(R.string.search))
         for (line in KEYS.chunked(6)) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(5.dp)) {
             for (k in line) Letter(m, "k/$k", { onChange(text + k) }, if (k == "a") Modifier.weight(1f).focusRequester(first) else Modifier.weight(1f)) { Words(k.uppercase(), style = Type.label, color = it) }
@@ -222,7 +222,7 @@ private fun Best(m: ScreenMemory, item: Item, modifier: Modifier, liked: Boolean
     val nav = LocalNav.current
     val scope = rememberCoroutineScope()
     val profile = LocalProfile.current
-    Row(modifier.fillMaxWidth().glass(20.dp).padding(14.dp), Arrangement.spacedBy(if (Hand.phone) 14.dp else 18.dp), Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().quiet(20.dp).padding(14.dp), Arrangement.spacedBy(if (Hand.phone) 14.dp else 18.dp), Alignment.CenterVertically) {
         if (item.kind == Kind.LIVE) Logo(item, Modifier.size(118.dp, 74.dp).clip(corner(10.dp)))
         else Picture(item.poster, item.title, Modifier.width(if (Hand.phone) 88.dp else 96.dp).aspectRatio(2f / 3).clip(corner(10.dp)))
         Column(Modifier.weight(1f)) {

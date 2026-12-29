@@ -2,6 +2,10 @@
 
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import xyz.marclopez.stream.player.SPEEDS
+import java.text.NumberFormat
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -59,7 +63,7 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT }
+private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT, SHARE }
 
 private fun time(ms: Long): String {
     val s = maxOf(0, ms) / 1000
@@ -94,6 +98,9 @@ fun PlayerScreen(initial: Route) {
     var level by remember { mutableStateOf<Level?>(null) }
     LaunchedEffect(level) { if (level != null) { delay(900); level = null } }
 
+    val pip = floating(engine.playing && !engine.opening && !engine.soundOnly && engine.problem == null, engine.size.first, engine.size.second)
+    LaunchedEffect(pip) { if (pip) { panel = Panel.NONE; level = null } }
+
     fun save() {
         if (player.duration <= 0 || player.currentPosition <= 0) return
         val at = if (engine.ended) player.duration else player.currentPosition
@@ -106,7 +113,17 @@ fun PlayerScreen(initial: Route) {
     }
     val saveNow by rememberUpdatedState(::save)
 
+    /** What a choice of sound or subtitles is remembered for: a series as a whole, and everything else by itself. */
+    fun title(): Pair<Kind, String>? = when (val r = route) {
+        is Route.Film -> Kind.MOVIE to r.item.key
+        is Route.Show -> Kind.SERIES to r.series.key
+        is Route.Channel -> Kind.LIVE to r.channel.key
+        is Route.Past -> Kind.LIVE to r.channel.key
+        else -> null
+    }
     LaunchedEffect(route) {
+        if (route is Route.Channel && playable != null) delay(350)
+        engine.prefer(title()?.let { (kind, key) -> repo.dao.chosen(p.id, kind, key) })
         when (val r = route) {
             is Route.Film -> repo.playMovie(p, r.item).let { playable = it; engine.open(it.urls, false, r.startMs) }
             is Route.Show -> {
@@ -116,7 +133,6 @@ fun PlayerScreen(initial: Route) {
                 next = all.getOrNull(all.indexOfFirst { it.key == r.episode.key } + 1)?.takeIf { it.key != r.episode.key }
             }
             is Route.Channel -> {
-                delay(if (playable == null) 0 else 350)
                 val stream = repo.playChannel(p, r.channel)
                 playable = stream
                 if (state[0]) { state[0] = false; engine.preview = false } else engine.open(stream.urls, true, 0)
@@ -144,7 +160,7 @@ fun PlayerScreen(initial: Route) {
     // Half a minute on one channel is watching; less is only passing through.
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.id, it.channel.key) } } }
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(3000); app.watched(it) } } }
-    LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null) panel = Panel.NEXT else if (!live) nav.pop() } }
+    LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null) { if (pip) next?.let { n -> (route as? Route.Show)?.let { route = Route.Show(it.series, n, 0) } } else panel = Panel.NEXT } else if (!live) { if (pip) activity.finish(); nav.pop() } } }
     DisposableEffect(Unit) {
         engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(p.id, f) } }
         engine.onRefused = { app.scope.launch { val why = repo.whyRefused(p); activity.runOnUiThread { if (engine.problem != null) engine.problem = why } } }
@@ -152,7 +168,11 @@ fun PlayerScreen(initial: Route) {
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
-        val o = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) nav.pop() }
+        val o = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) {
+            // The small window was closed, or the phone locked: the stream ends, and the window must not stay with the menu in it.
+            if (activity.isInPictureInPictureMode) activity.finish()
+            nav.pop()
+        } }
         owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) }
     }
 
@@ -291,10 +311,10 @@ fun PlayerScreen(initial: Route) {
         }
         // Each opening gets its own number, so a panel reopened while it is still leaving starts afresh, focus included.
         val count = remember { intArrayOf(0) }
-        val state = remember(panel, problem == null) { Open(if (problem == null) panel else Panel.NONE, ++count[0]) }
+        val state = remember(panel, problem == null, pip) { Open(if (problem == null && !pip) panel else Panel.NONE, ++count[0]) }
         AnimatedContent(state, if (Hand.touch) Modifier.fillMaxSize().displayCutoutPadding() else Modifier.fillMaxSize(), transitionSpec = { (enterFor(targetState.panel) togetherWith exitFor(initialState.panel)).using(null) }, label = "panel") { open ->
         val m = remember { ScreenMemory() }
-        Box(Modifier.fillMaxSize()) { when (open.panel) {
+        OnGlass { when (open.panel) {
             Panel.NONE -> Unit
             Panel.CONTROLS, Panel.SEEK -> if (live) (route as? Route.Channel)?.channel?.let { c ->
                 Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(if (Hand.phone) 12.dp else 20.dp)) {
@@ -313,6 +333,7 @@ fun PlayerScreen(initial: Route) {
                             if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Key(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Ph.List)
                             Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                         }
+                        if (Hand.touch) Key(m, "share", stringResource(R.string.play_on_tv), { panel = Panel.SHARE }, icon = Ph.Cast)
                         SleepPill(m)
                     }
                 }
@@ -321,23 +342,38 @@ fun PlayerScreen(initial: Route) {
                 val total = maxOf(0, player.duration)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text(shown.title, Modifier.weight(1f), style = if (Hand.phone) Type.row else Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(meta(subtitle(route, shown), if (total > at) stringResource(R.string.ends_at, clock(minuteClock() + total - at)) else null), style = Type.label, maxLines = 1)
+                    Text(meta(subtitle(route, shown), if (total > at) stringResource(R.string.ends_at, clock(minuteClock() + ((total - at) / engine.speed).toLong())) else null), style = Type.label, maxLines = 1)
                 }
                 Spacer(Modifier.height(if (Hand.phone) 2.dp else 12.dp))
                 SeekBar(if (total > 0) at.toFloat() / total else 0f) { if (total > 0) { pendingSeek = (it * total).toLong().coerceIn(0, maxOf(0, total - 2000)); touched++ } }
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween) { Text(time(at), style = Type.small); Text("-" + time(total - at), style = Type.small, color = Ink.soft) }
-                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = if (Hand.phone) 4.dp else 10.dp).then(if (Hand.touch) Modifier.horizontalScroll(rememberScrollState()) else Modifier), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = if (Hand.phone) 4.dp else 10.dp).horizontalScroll(rememberScrollState()).padding(if (Hand.phone) 2.dp else 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val running = player.playWhenReady && engine.generation >= 0 && (engine.playing || engine.buffering)
                     Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
                     Key(m, "back10", "10 s", { nudge(-1, 0) }, icon = Ph.Rewind)
                     Key(m, "on10", "10 s", { nudge(1, 0) }, icon = Ph.Skip)
                     Key(m, "restart", stringResource(R.string.start_over), { player.seekTo(0); position = 0 }, icon = Ph.Again)
                     Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
+                    val speedName = stringResource(R.string.speed)
+                    val pace = NumberFormat.getInstance().format(engine.speed) + "×"
+                    Pill(m, "speed", pace, { engine.pace(SPEEDS[(SPEEDS.indexOf(engine.speed) + 1) % SPEEDS.size]); touched++ }, Modifier.semantics { contentDescription = "$speedName $pace" }, icon = Ph.Speed)
+                    if (Hand.touch && route.handed(0) != null) Key(m, "share", stringResource(R.string.play_on_tv), { panel = Panel.SHARE }, icon = Ph.Cast)
                     SleepPill(m)
                     if (next != null) Key(m, "next", stringResource(R.string.next_episode), { saveNow(); playNext() }, icon = Ph.Next)
                 }
             }
-            Panel.TRACKS -> TracksPanel(m, engine, Modifier.align(Alignment.CenterEnd)) { panel = Panel.NONE }
+            Panel.TRACKS -> TracksPanel(m, engine, Modifier.align(Alignment.CenterEnd)) { type, t ->
+                engine.select(type, t)
+                panel = Panel.NONE
+                title()?.let { (kind, key) -> app.scope.launch {
+                    val c = if (type == C.TRACK_TYPE_AUDIO) repo.choose(p.id, kind, key, audio = t?.id) else repo.choose(p.id, kind, key, subs = t?.id.orEmpty())
+                    activity.runOnUiThread { if (title() == kind to key) engine.keep(c) }
+                } }
+            }
+            Panel.SHARE -> {
+                val playing = stringResource(R.string.playing_on)
+                SharePanel(m, Modifier.align(Alignment.CenterEnd), { route.handed(player.currentPosition) }) { tv -> app.notice.value = playing.format(tv); nav.pop() }
+            }
             Panel.CHANNELS -> (route as? Route.Channel)?.let { r ->
                 Box(Modifier.fillMaxHeight().padding(start = 26.dp, top = 26.dp, bottom = 26.dp).width(370.dp).glass(tone = .42f).padding(horizontal = 4.dp)) {
                     val state = m.list("channels")
@@ -367,12 +403,12 @@ fun PlayerScreen(initial: Route) {
             }
         } }
         }
-        if (Hand.touch && problem == null && (panel == Panel.CONTROLS || panel == Panel.INFO || engine.opening)) Row(Modifier.displayCutoutPadding().padding(16.dp), Arrangement.spacedBy(10.dp)) {
+        if (Hand.touch && !pip && problem == null && (panel == Panel.CONTROLS || panel == Panel.INFO || engine.opening)) Row(Modifier.displayCutoutPadding().padding(16.dp), Arrangement.spacedBy(10.dp)) {
             val om = remember { ScreenMemory() }
             RoundButton(om, "leave", Ph.Back, stringResource(R.string.back)) { leave() }
             if (!engine.opening) RoundButton(om, "lock", Ph.Unlock, stringResource(R.string.lock)) { panel = Panel.NONE; locked = true; asked++ }
         }
-        if (locked) {
+        if (locked && !pip) {
             // Swallows every touch, so that nothing below it reacts.
             Box(Modifier.fillMaxSize().taps({ asked++ }) { asked++ })
             AnimatedVisibility(asked > 0, Modifier.displayCutoutPadding().padding(16.dp), enter = fadeIn(), exit = fadeOut()) {
@@ -457,13 +493,13 @@ private data class Open(val panel: Panel, val number: Int)
 /** Panels come from the edge they sit on and leave the same way, a little faster. */
 private fun enterFor(p: Panel): EnterTransition = when (p) {
     Panel.CHANNELS -> slideInHorizontally(tween(260, easing = Settle)) { -it / 5 }
-    Panel.TRACKS -> slideInHorizontally(tween(260, easing = Settle)) { it / 5 }
+    Panel.TRACKS, Panel.SHARE -> slideInHorizontally(tween(260, easing = Settle)) { it / 5 }
     else -> slideInVertically(tween(260, easing = Settle)) { it / 12 }
 } + fadeIn(tween(180))
 
 private fun exitFor(p: Panel): ExitTransition = when (p) {
     Panel.CHANNELS -> slideOutHorizontally(tween(180)) { -it / 5 }
-    Panel.TRACKS -> slideOutHorizontally(tween(180)) { it / 5 }
+    Panel.TRACKS, Panel.SHARE -> slideOutHorizontally(tween(180)) { it / 5 }
     else -> slideOutVertically(tween(180)) { it / 12 }
 } + fadeOut(tween(160))
 
@@ -489,17 +525,17 @@ private fun Opening(route: Route, playable: Playable?, titled: Boolean) {
 }
 
 @Composable
-private fun TracksPanel(m: ScreenMemory, engine: Engine, modifier: Modifier, onDone: () -> Unit) {
+private fun TracksPanel(m: ScreenMemory, engine: Engine, modifier: Modifier, onPick: (Int, Track?) -> Unit) {
     var changes by remember { mutableIntStateOf(0) }
     val audio = remember(changes, engine.buffering) { engine.tracks(C.TRACK_TYPE_AUDIO) }
     val subs = remember(changes, engine.buffering) { engine.tracks(C.TRACK_TYPE_TEXT) }
     Column(modifier.padding(26.dp).fillMaxHeight().width(320.dp).glass(tone = .42f)) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             item { Text(stringResource(R.string.audio), Modifier.padding(bottom = 6.dp), style = Type.row) }
-            itemsIndexed(audio) { n, t -> TrackRow(m, "a$n", t.name ?: stringResource(R.string.track, n + 1), t.selected, t.selected || (n == 0 && audio.none { it.selected })) { engine.select(C.TRACK_TYPE_AUDIO, t); onDone() } }
+            itemsIndexed(audio) { n, t -> TrackRow(m, "a$n", t.name ?: stringResource(R.string.track, n + 1), t.selected, t.selected || (n == 0 && audio.none { it.selected })) { onPick(C.TRACK_TYPE_AUDIO, t) } }
             item { Text(stringResource(R.string.subtitles), Modifier.padding(top = 20.dp, bottom = 6.dp), style = Type.row) }
-            item { TrackRow(m, "off", stringResource(R.string.off), subs.none(Track::selected), audio.isEmpty()) { engine.select(C.TRACK_TYPE_TEXT, null); onDone() } }
-            itemsIndexed(subs) { n, t -> TrackRow(m, "s$n", t.name ?: stringResource(R.string.track, n + 1), t.selected, false) { engine.select(C.TRACK_TYPE_TEXT, t); onDone() } }
+            item { TrackRow(m, "off", stringResource(R.string.off), subs.none(Track::selected), audio.isEmpty()) { onPick(C.TRACK_TYPE_TEXT, null) } }
+            itemsIndexed(subs) { n, t -> TrackRow(m, "s$n", t.name ?: stringResource(R.string.track, n + 1), t.selected, false) { onPick(C.TRACK_TYPE_TEXT, t) } }
         }
     }
     LaunchedEffect(Unit) { delay(300); changes++ }

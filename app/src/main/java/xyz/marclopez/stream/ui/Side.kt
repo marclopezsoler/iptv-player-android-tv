@@ -29,7 +29,7 @@ suspend fun FocusRequester.eventually(wanted: () -> Boolean) {
     }
 }
 
-/** Names down the side. Moving over one shows what it holds; OK or a step towards that goes in. */
+/** Names down the side. Moving over one shows what it holds; OK, a click or a step towards that goes in. A click may come without moving there first. */
 @Composable
 fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap<String, FocusRequester>, name: @Composable (String) -> String, modifier: Modifier, bottom: Dp = MenuSpace + 10.dp, top: Dp = 22.dp, onLook: (String) -> Unit, onEnter: (String) -> Unit) {
     val state = m.list("menu")
@@ -45,14 +45,14 @@ fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap
     val towards = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
     Pivoted(.4f) {
         LazyColumn(
-            modifier.padding(start = 22.dp, top = top + TopSpace, bottom = bottom).width(MenuWidth - 22.dp).fillMaxHeight().glass(22.dp).onFocusChanged { inside = it.hasFocus }
+            modifier.padding(start = 22.dp, top = top + TopSpace, bottom = bottom).width(MenuWidth - 22.dp).fillMaxHeight().then(if (Look.style == Style.GLASS) Modifier else Modifier.glass(22.dp)).onFocusChanged { inside = it.hasFocus }
                 // Always entered at what is being shown. Coming back from a film, that film is waiting for the focus.
                 .focusProperties { this.onEnter = { if (m.pending?.startsWith("menu/") == false) cancelFocusChange() else names[here]?.requestFocus() } }.focusGroup(),
             state, contentPadding = PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             items(ids, key = { it }) { id ->
                 Focusable(
-                    m, "menu/$id", { if (Hand.touch) onLook(id); onEnter(id) },
+                    m, "menu/$id", { onLook(id); onEnter(id) },
                     Modifier.fillMaxWidth().focusRequester(names.getOrPut(id) { FocusRequester() }).onPreviewKeyEvent { e ->
                         if (e.key != towards) false else { if (e.type == KeyEventType.KeyDown) onEnter(id); true }
                     },

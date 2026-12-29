@@ -36,7 +36,7 @@ guide|Tv-guide
 next|Næste
 no_guide|Ingen programoplysninger
 catch_up|Tidligere programmer
-channel_hint|Hold OK nede for at tilføje eller fjerne en favorit
+channel_hint|Hold OK nede for flere muligheder
 welcome|Velkommen til Stream
 choose_login|Hvordan vil du starte?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Ryd visningshistorik
 clear_history_ask|Vil du rydde alt under ”Se videre” og alle markeringer af sete titler?
 clear|Ryd
 about|Om
-about_text|Stream %s. Ingen reklamer og ingen sporing. Appen opretter kun forbindelse til de kilder, du tilføjer, og de adresser, de angiver.
+about_text|Stream %s. Ingen reklamer og ingen sporing.
 audio|Lyd
 subtitles|Undertekster
 audio_and_subtitles|Lyd og undertekster
@@ -177,3 +177,58 @@ all_kinds|Alle
 space|Mellemrum
 voice|Søg med stemmen
 clear_all|Ryd alle
+hide_channel|Skjul kanal
+channel_hidden|Skjult. Du kan vise den igen i Indstillinger
+hidden_channels|Skjulte kanaler
+start_last|Start med den seneste kanal
+speed|Hastighed
+play_on_tv|Afspil på tv'et
+play_from_phone|Afspil fra telefonen
+phone_help|Åbn Stream på tv'et, og gå til %1$s > %2$s. Begge skal være på samme Wi-Fi
+tv_help|Afspil noget på telefonen, og tryk på “%s”. Begge skal være på samme Wi-Fi
+same_number|Er det samme nummer på begge skærme?
+matches|Ja, det er det samme
+playing_on|Afspiller på %s
+tv_lacks|Tv'et fandt det ikke i sin profil
+tv_silent|Tv'et svarede ikke
+check_updates|Søg efter opdateringer
+check_note|Spørger kun GitHub, når du trykker her
+up_to_date|Du har den nyeste version
+update_to|Opdater til %s
+update_note|Hentes fra GitHub og spørger før installation
+update_failed|Opdateringen mislykkedes. Prøv igen senere
+your_channels|Dine kanaler
+my_lists|Mine lister
+add_to_list|Føj til en liste
+new_list|Ny liste
+delete_list|Slet listen “%s”?
+clear_also|Rydder også dine mest sete kanaler og husket lyd og undertekster.
+good_to_know|Godt at vide
+new_in|Nyt i %s
+got_it|Forstået
+learn_more|Læs mere
+how_to_use|Sådan bruger du Stream
+tip_hold_ok|Hold OK nede på en kanal
+tip_hold|Hold en kanal nede
+tip_hold_desc|Føj den til favoritter eller en liste, eller skjul den.
+tip_last|Hold OK nede, mens du ser
+tip_last_desc|Hop tilbage til forrige kanal.
+tip_own|Gør den til din
+tip_own_desc|Stil og layout findes i Indstillinger.
+tip_slide|Stryg over billedet
+tip_slide_desc|Venstre side for lysstyrke, højre for lydstyrke.
+tip_send_desc|Send det, du ser, til Stream på dit tv.
+news_lists_desc|Saml film, serier og kanaler. Hver liste er en række på Hjem.
+news_tracks_desc|Vælg dem én gang for en film, serie eller kanal, så husker Stream det.
+news_phone_desc|Send det, du ser på telefonen, til dette tv. Par den i Indstillinger.
+help_multi_desc|Op til fire kanaler på én gang, hvis din udbyder og enheden kan.
+help_hear_desc|Vælg en kanal for at høre den. Vælg den igen for fuld skærm.
+help_guide_desc|Vælg et program, så minder Stream dig om det 5 minutter før, hvis appen er åben.
+help_pause|Sæt live-tv på pause
+help_pause_desc|Sæt på pause eller gå nogle minutter tilbage. Hvor langt afhænger af den ledige plads.
+help_yours_desc|De kanaler, du ser mest, i en række på Hjem.
+help_fav_desc|Tryk på hjertet på en film eller serie. De vises først på Hjem.
+help_cats_desc|Skjul dem eller skift rækkefølge. Dem for voksne er skjult fra start.
+help_free|Ingen reklamer og ingen sporing
+help_free_desc|Stream har ingen egen server. Dit login gemmes krypteret på denne enhed.
+only_player|Stream er kun en afspiller. Tilføj kun det, du har ret til at se.

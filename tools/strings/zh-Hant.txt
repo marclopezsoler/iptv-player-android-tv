@@ -36,7 +36,7 @@ guide|節目表
 next|下一個
 no_guide|沒有節目資訊
 catch_up|節目回看
-channel_hint|長按 OK 即可加入或移除最愛
+channel_hint|長按 OK 查看更多選項
 welcome|歡迎使用 Stream
 choose_login|您想如何開始？
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|清除觀看記錄
 clear_history_ask|要清除「繼續觀看」中的所有內容和全部已觀看標記嗎？
 clear|清除
 about|關於
-about_text|Stream %s。沒有廣告，也不會追蹤。只會連線到您新增的來源及其中列出的位址。
+about_text|Stream %s。沒有廣告，也不會追蹤。
 audio|音訊
 subtitles|字幕
 audio_and_subtitles|音訊和字幕
@@ -177,3 +177,58 @@ all_kinds|全部
 space|空格
 voice|語音搜尋
 clear_all|全部清除
+hide_channel|隱藏頻道
+channel_hidden|已隱藏。你可以在設定中重新顯示
+hidden_channels|已隱藏的頻道
+start_last|啟動時播放上次的頻道
+speed|速度
+play_on_tv|在電視上播放
+play_from_phone|從手機播放
+phone_help|在電視上開啟 Stream，前往 %1$s > %2$s。兩部裝置必須使用同一個 Wi-Fi
+tv_help|在手機上播放任何內容，然後按「%s」。兩部裝置必須使用同一個 Wi-Fi
+same_number|兩個螢幕上的號碼相同嗎？
+matches|是，相同
+playing_on|正在 %s 上播放
+tv_lacks|電視在其設定檔中找不到此內容
+tv_silent|電視沒有回應
+check_updates|檢查更新
+check_note|只有在你按下時才會詢問 GitHub
+up_to_date|你使用的是最新版本
+update_to|更新至 %s
+update_note|從 GitHub 下載，安裝前會先詢問
+update_failed|無法更新，請稍後再試
+your_channels|你的頻道
+my_lists|我的清單
+add_to_list|加入清單
+new_list|新清單
+delete_list|要刪除清單「%s」嗎？
+clear_also|也會清除你最常看的頻道，以及記住的音訊和字幕。
+good_to_know|實用提示
+new_in|%s 新功能
+got_it|知道了
+learn_more|瞭解更多
+how_to_use|如何使用 Stream
+tip_hold_ok|在頻道上長按 OK
+tip_hold|長按頻道
+tip_hold_desc|將它加入我的最愛或清單，或是隱藏。
+tip_last|觀看時長按 OK
+tip_last_desc|返回上一個頻道。
+tip_own|隨你喜好
+tip_own_desc|風格和版面配置可在設定中變更。
+tip_slide|在畫面上滑動
+tip_slide_desc|左側調整亮度，右側調整音量。
+tip_send_desc|將正在觀看的內容傳送到電視上的 Stream。
+news_lists_desc|將電影、影集和頻道分類。每個清單在首頁顯示為一列。
+news_tracks_desc|為電影、影集或頻道選擇一次，Stream 就會記住。
+news_phone_desc|將手機上觀看的內容傳送到這台電視。可在設定中配對。
+help_multi_desc|如果服務商和這部裝置支援，最多可同時觀看四個頻道。
+help_hear_desc|選擇頻道即可聽到聲音。再次選擇可全螢幕顯示。
+help_guide_desc|選擇節目後，若 Stream 已開啟，會提前 5 分鐘提醒你。
+help_pause|暫停直播
+help_pause_desc|可暫停或倒退幾分鐘。長度取決於可用空間。
+help_yours_desc|你最常看的頻道，在首頁顯示為一列。
+help_fav_desc|在電影或影集上按愛心。它們會排在首頁最前面。
+help_cats_desc|可隱藏或調整順序。成人分類預設為隱藏。
+help_free|沒有廣告，沒有追蹤
+help_free_desc|Stream 沒有自己的伺服器。你的登入資訊加密儲存在這部裝置上。
+only_player|Stream 只是播放器。請只加入你有權觀看的內容。

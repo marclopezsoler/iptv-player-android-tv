@@ -93,7 +93,7 @@ Needs Android 9 or later. Developed and tested on a Chromecast with Google TV (H
 Pick one:
 
 - **Type an address on the TV:** install Downloader from Google Play, open it and type `stream.marclopez.xyz/tv`.
-- **Get updates too:** add `https://github.com/marclopezsoler/iptv-player-android-tv` in [Obtainium](https://github.com/ImranR98/Obtainium), an open source app that installs from the source and tells you about new versions.
+- **Updates:** from version 2.4, Settings has "Check for updates". To be told about new versions without asking, add `https://github.com/marclopezsoler/iptv-player-android-tv` in [Obtainium](https://github.com/ImranR98/Obtainium), an open source app that installs from the source and tells you about new versions.
 - **Use the file:** download `stream.apk` from [Releases](../../releases/latest) and open it with a file manager on the TV, or from a computer: `adb install stream.apk`
 
 Downloader and Obtainium are made by others, with their own privacy rules. Downloader opens on its maker's website, which has ads and trackers: choose "Reject All" there.
@@ -127,6 +127,8 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |
+| GitHub | Only when you press "Check for updates", and when you then choose to update | Your IP address and the version you download |
+| Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your login or an address |
 
 Your internet provider can see which servers the TV connects to and, wherever a source uses plain `http`, everything that is sent, login included. No player can hide your IP address from the server it plays from. Requests carry no name, no identifier and no cookies: servers only see the name of the network library, which many apps share.
 
@@ -145,6 +147,8 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - Trailers are on YouTube. Stream never contacts it: pressing "Trailer" hands the video's code to the YouTube app, and from there YouTube knows what you watch, as always.
 - Suggestions on film pages are worked out on the device.
 - Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
+- "Play on TV" goes straight from your phone to your TV, with nobody in between. The first time, you compare six digits on both screens; after that everything sent is encrypted. The TV can be found by other devices in your network, by its name, only while its pairing screen is open, or while Stream is open once you have paired a phone. You can remove a phone in Settings.
+- Updates are never looked for on their own. The file has to be signed with the same key as the app you have, and Android asks you before installing it.
 - Reminders are kept on the TV only, and so are your last eight searches per profile, which "Clear viewing history" also deletes.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
@@ -169,6 +173,17 @@ Needs JDK 17 or later and the Android SDK.
 For a signed release build, create `signing/stream.jks` with a key named `stream`, and `signing/signing.properties` with `password=…`. Both are ignored by git.
 
 `tools/fake_provider.py <folder>` runs a made-up provider for testing (needs Python and ffmpeg; user and password are both `test`).
+
+## Legal
+
+- Stream is a player. It comes with no channels, films or series, hosts none, and sells or hands out no accounts.
+- Only add services and lists you have the right to watch. That depends on the service and on the law where you live.
+- The [free channels](#free-channels) come from public lists kept by others. We do not control them and have not checked the rights of every channel.
+- If a channel of yours should not be there, ask the list it comes from, which removes it at the source. You can also [open an issue](https://github.com/marclopezsoler/iptv-player-android-tv/issues), and we will look into leaving it out of Stream. Issues are public.
+- Names and logos belong to their owners. Stream is not affiliated with any broadcaster, IPTV provider or Google.
+- Stream comes without warranty, as far as the law allows. See the [licence](LICENSE).
+
+The legal note in seven languages: [stream.marclopez.xyz/legal](https://stream.marclopez.xyz/legal/).
 
 ## Licence
 

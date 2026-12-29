@@ -36,7 +36,7 @@ guide|Gabay
 next|Susunod
 no_guide|Walang impormasyon sa gabay
 catch_up|Mga nakaraang palabas
-channel_hint|Pindutin nang matagal ang OK para magdagdag o mag-alis ng paborito
+channel_hint|Pindutin nang matagal ang OK para sa higit pang opsyon
 welcome|Welcome sa Stream
 choose_login|Paano mo gustong magsimula?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|I-clear ang history ng panonood
 clear_history_ask|I-clear ang lahat ng nasa “Ituloy ang panonood” at lahat ng markang napanood na?
 clear|I-clear
 about|Tungkol dito
-about_text|Stream %s. Walang ad at walang pag-track. Kumokonekta lang ito sa mga source na idinaragdag mo at sa mga address na nakalista sa mga iyon.
+about_text|Stream %s. Walang ad at walang pag-track.
 audio|Audio
 subtitles|Mga Subtitle
 audio_and_subtitles|Audio at mga subtitle
@@ -177,3 +177,58 @@ all_kinds|Lahat
 space|Espasyo
 voice|Maghanap gamit ang boses
 clear_all|I-clear lahat
+hide_channel|Itago ang channel
+channel_hidden|Nakatago na. Maipapakita mo itong muli sa Mga Setting
+hidden_channels|Mga nakatagong channel
+start_last|Magsimula sa huling channel
+speed|Bilis
+play_on_tv|I-play sa TV
+play_from_phone|I-play mula sa telepono
+phone_help|Sa TV, buksan ang Stream at pumunta sa %1$s > %2$s. Dapat nasa iisang Wi-Fi ang dalawa
+tv_help|Sa telepono, mag-play ng kahit ano at pindutin ang “%s”. Dapat nasa iisang Wi-Fi ang dalawa
+same_number|Pareho ba ang numero sa dalawang screen?
+matches|Oo, pareho
+playing_on|Nagpe-play sa %s
+tv_lacks|Hindi ito nahanap ng TV sa profile nito
+tv_silent|Hindi sumagot ang TV
+check_updates|Tingnan kung may update
+check_note|Nagtatanong lang sa GitHub kapag pinindot mo ito
+up_to_date|Nasa iyo ang pinakabagong bersyon
+update_to|Mag-update sa %s
+update_note|Dina-download mula sa GitHub at nagtatanong bago mag-install
+update_failed|Hindi na-update. Subukan muli mamaya
+your_channels|Mga channel mo
+my_lists|Mga listahan ko
+add_to_list|Idagdag sa listahan
+new_list|Bagong listahan
+delete_list|Burahin ang listahang “%s”?
+clear_also|Binubura rin ang mga pinakapinapanood mong channel at ang natandaang audio at subtitle.
+good_to_know|Mabuting malaman
+new_in|Bago sa %s
+got_it|Nakuha ko
+learn_more|Matuto pa
+how_to_use|Paano gamitin ang Stream
+tip_hold_ok|Pindutin nang matagal ang OK sa isang channel
+tip_hold|Pindutin nang matagal ang isang channel
+tip_hold_desc|Idagdag ito sa mga paborito o sa isang listahan, o itago ito.
+tip_last|Pindutin nang matagal ang OK habang nanonood
+tip_last_desc|Babalik ka sa nakaraang channel.
+tip_own|Ayon sa gusto mo
+tip_own_desc|Nasa Mga Setting ang istilo at layout.
+tip_slide|I-slide ang daliri sa larawan
+tip_slide_desc|Kaliwa para sa liwanag, kanan para sa volume.
+tip_send_desc|Ipadala ang pinapanood mo sa Stream sa iyong TV.
+news_lists_desc|Pagsamahin ang mga pelikula, serye at channel. Bawat listahan ay isang hanay sa Home.
+news_tracks_desc|Pumili nang isang beses para sa pelikula, serye o channel, at tatandaan ito ng Stream.
+news_phone_desc|Ipadala sa TV na ito ang pinapanood mo sa telepono. Ipares ito sa Mga Setting.
+help_multi_desc|Hanggang apat na channel nang sabay, kung kaya ng provider mo at ng device na ito.
+help_hear_desc|Pumili ng channel para marinig ito. Piliin ulit para sa buong screen.
+help_guide_desc|Pumili ng programa at ipapaalala ito ng Stream 5 minuto bago magsimula, kung bukas ito.
+help_pause|I-pause ang live TV
+help_pause_desc|Mag-pause o bumalik nang ilang minuto. Depende sa libreng espasyo kung gaano katagal.
+help_yours_desc|Ang mga channel na pinakamadalas mong panoorin, sa isang hanay sa Home.
+help_fav_desc|Pindutin ang puso sa pelikula o serye. Mauuna ang mga ito sa Home.
+help_cats_desc|Itago ang mga ito o baguhin ang ayos. Nakatago sa simula ang mga pang-adulto.
+help_free|Walang ad at walang tracking
+help_free_desc|Walang sariling server ang Stream. Naka-encrypt na naka-save ang login mo sa device na ito.
+only_player|Player lang ang Stream. Idagdag lang ang may karapatan kang panoorin.

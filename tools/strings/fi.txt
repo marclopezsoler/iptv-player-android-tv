@@ -36,7 +36,7 @@ guide|TV-opas
 next|Seuraavaksi
 no_guide|Ei ohjelmatietoja
 catch_up|Menneet ohjelmat
-channel_hint|Lisää tai poista suosikki pitämällä OK painettuna
+channel_hint|Näytä lisää vaihtoehtoja pitämällä OK painettuna
 welcome|Tervetuloa Streamiin
 choose_login|Miten haluat aloittaa?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Tyhjennä katseluhistoria
 clear_history_ask|Tyhjennetäänkö ”Jatka katselua” -lista ja kaikki katselumerkinnät?
 clear|Tyhjennä
 about|Tietoja
-about_text|Stream %s. Ei mainoksia eikä seurantaa. Sovellus yhdistää vain lisäämiisi lähteisiin ja niissä oleviin osoitteisiin.
+about_text|Stream %s. Ei mainoksia eikä seurantaa.
 audio|Ääni
 subtitles|Tekstitys
 audio_and_subtitles|Ääni ja tekstitys
@@ -177,3 +177,58 @@ all_kinds|Kaikki
 space|Välilyönti
 voice|Puhehaku
 clear_all|Tyhjennä kaikki
+hide_channel|Piilota kanava
+channel_hidden|Piilotettu. Voit palauttaa sen näkyviin asetuksissa
+hidden_channels|Piilotetut kanavat
+start_last|Aloita viimeisimmästä kanavasta
+speed|Nopeus
+play_on_tv|Toista televisiossa
+play_from_phone|Toista puhelimesta
+phone_help|Avaa televisiossa Stream ja valitse %1$s > %2$s. Molempien on oltava samassa Wi-Fi-verkossa
+tv_help|Toista puhelimessa jotain ja paina ”%s”. Molempien on oltava samassa Wi-Fi-verkossa
+same_number|Onko numero sama molemmilla näytöillä?
+matches|Kyllä, se on sama
+playing_on|Toistetaan laitteella %s
+tv_lacks|Televisio ei löytänyt sitä profiilistaan
+tv_silent|Televisio ei vastannut
+check_updates|Tarkista päivitykset
+check_note|Kysyy GitHubilta vain, kun painat tätä
+up_to_date|Sinulla on uusin versio
+update_to|Päivitä versioon %s
+update_note|Ladataan GitHubista ja kysyy ennen asennusta
+update_failed|Päivitys epäonnistui. Yritä myöhemmin uudelleen
+your_channels|Omat kanavasi
+my_lists|Omat listat
+add_to_list|Lisää listaan
+new_list|Uusi lista
+delete_list|Poistetaanko lista ”%s”?
+clear_also|Tyhjentää myös katsotuimmat kanavasi sekä muistetut ääni- ja tekstitysvalinnat.
+good_to_know|Hyvä tietää
+new_in|Uutta versiossa %s
+got_it|Selvä
+learn_more|Lue lisää
+how_to_use|Näin käytät Streamia
+tip_hold_ok|Pidä OK painettuna kanavan kohdalla
+tip_hold|Paina kanavaa pitkään
+tip_hold_desc|Lisää se suosikkeihin tai listaan tai piilota se.
+tip_last|Pidä OK painettuna katsoessasi
+tip_last_desc|Palaa edelliselle kanavalle.
+tip_own|Tee siitä omasi
+tip_own_desc|Tyyli ja asettelu löytyvät Asetuksista.
+tip_slide|Pyyhkäise kuvaa
+tip_slide_desc|Vasen puoli säätää kirkkautta, oikea äänenvoimakkuutta.
+tip_send_desc|Lähetä katsomasi television Streamiin.
+news_lists_desc|Ryhmittele elokuvia, sarjoja ja kanavia. Jokainen lista on rivi Etusivulla.
+news_tracks_desc|Valitse ne kerran elokuvalle, sarjalle tai kanavalle, niin Stream muistaa ne.
+news_phone_desc|Lähetä puhelimessa katsomasi tähän televisioon. Yhdistä se Asetuksissa.
+help_multi_desc|Jopa neljä kanavaa yhtä aikaa, jos palveluntarjoajasi ja tämä laite pystyvät siihen.
+help_hear_desc|Valitse kanava, jonka äänen haluat kuulla. Valitse uudelleen koko näytölle.
+help_guide_desc|Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen, jos se on auki.
+help_pause|Pysäytä suora lähetys
+help_pause_desc|Pysäytä tai palaa muutama minuutti taaksepäin. Pituus riippuu vapaasta tilasta.
+help_yours_desc|Eniten katsomasi kanavat rivinä Etusivulla.
+help_fav_desc|Paina sydäntä elokuvan tai sarjan kohdalla. Ne näkyvät Etusivulla ensimmäisinä.
+help_cats_desc|Piilota niitä tai muuta järjestystä. Aikuisten kategoriat ovat aluksi piilossa.
+help_free|Ei mainoksia eikä seurantaa
+help_free_desc|Streamilla ei ole omaa palvelinta. Kirjautumistietosi tallennetaan salattuina tälle laitteelle.
+only_player|Stream on vain soitin. Lisää vain sellaista, mitä sinulla on oikeus katsoa.

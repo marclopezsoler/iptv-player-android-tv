@@ -51,6 +51,10 @@ sealed interface Refusal {
     data object Busy : Refusal
 }
 
+private const val SITTING = 30 * 60_000L
+
+fun listName(typed: String): String? = typed.replace(Regex("\\s+"), " ").trim().take(40).trim().ifEmpty { null }
+
 /** A programme to be told about shortly before it starts. */
 @kotlinx.serialization.Serializable
 data class Reminder(val profile: Long, val channel: String, val name: String, val title: String, val start: Long)
@@ -469,7 +473,29 @@ class Repository(
         }
     }
 
-    suspend fun sawChannel(p: Long, key: String) = dao.saveProgress(Progress(p, Kind.LIVE, key, key, 0, 0, false, clock()))
+    suspend fun sawChannel(p: Long, key: String) {
+        val now = clock()
+        val before = dao.watched(p, key)
+        // Pausing or coming back shortly after is still the same sitting.
+        if (before == null || now - before.lastAt > SITTING) dao.saveWatched(Watched(p, key, (before?.times ?: 0) + 1, now))
+        dao.saveProgress(Progress(p, Kind.LIVE, key, key, 0, 0, false, now))
+    }
+
+    /** Remembers one choice and leaves the other as it was. */
+    suspend fun choose(p: Long, kind: Kind, key: String, audio: String? = null, subs: String? = null): Chosen {
+        val old = dao.chosen(p, kind, key) ?: Chosen(p, kind, key)
+        return old.copy(audio = audio ?: old.audio, subs = subs ?: old.subs).also { dao.saveChosen(it) }
+    }
+
+    /** The list called [name], new unless there is one already. Null when there is no name. */
+    suspend fun listNamed(p: Long, name: String): Long? {
+        val n = listName(name) ?: return null
+        return dao.lists(p).first().find { it.name.equals(n, true) }?.id ?: dao.addList(MyList(profileId = p, name = n, createdAt = clock()))
+    }
+
+    suspend fun toggleListed(id: Long, kind: Kind, key: String) {
+        if (dao.removeListed(id, kind, key) == 0) dao.addListed(Listed(id, kind, key, clock()))
+    }
 
     /** For the TV's home screen, where anyone in the room can see it: nothing adult and nothing from a hidden category. */
     suspend fun shelf(watching: List<Progress>, channels: List<Progress>): List<ShelfEntry> {

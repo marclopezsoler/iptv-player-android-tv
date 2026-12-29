@@ -60,7 +60,7 @@ fun ChoiceScreen(m: ScreenMemory, title: String, note: String?, options: List<Op
             ) {
                 itemsIndexed(options, key = { _, o -> "o/${o.key}" }) { n, o ->
                     if (picture != null) Focusable(m, "o/${o.key}", { onPick(o.key) }, scale = 1.03f, shape = corner(20.dp), initial = n == at, lift = false) {
-                        Column(Modifier.fillMaxWidth().glass(20.dp).padding(8.dp)) {
+                        Column(Modifier.fillMaxWidth().quiet(20.dp).padding(8.dp)) {
                             Box(Modifier.fillMaxWidth().aspectRatio(16f / 9).clip(corner(13.dp))) { picture(o.key) }
                             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(o.label, Modifier.weight(1f), style = Type.label)
@@ -68,7 +68,7 @@ fun ChoiceScreen(m: ScreenMemory, title: String, note: String?, options: List<Op
                             }
                         }
                     } else Focusable(m, "o/${o.key}", { onPick(o.key) }, scale = 1.04f, initial = n == at, lift = false) { focused ->
-                        Row(Modifier.fillMaxWidth().glass(10.dp).wash(if (focused) Color(0x38FFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxWidth().quiet(10.dp).wash(if (focused) Color(0x38FFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(o.label, Modifier.weight(1f), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             if (o.key == selected) Text("✓", style = Type.label)
                         }
@@ -146,7 +146,7 @@ fun CountryScreen(m: ScreenMemory, title: String, note: String, options: List<Op
                 fun at(y: Float, height: Int) = letters[(y / height * letters.size).toInt().coerceIn(letters.indices)]
                 val towards = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
                 Column(
-                    Modifier.padding(start = if (Hand.phone) 8.dp else Side - 6.dp, bottom = if (Hand.phone) 14.dp else 24.dp).width(if (Hand.phone) 26.dp else 34.dp).fillMaxHeight().glass(17.dp).padding(vertical = 8.dp)
+                    Modifier.padding(start = if (Hand.phone) 8.dp else Side - 6.dp, bottom = if (Hand.phone) 14.dp else 24.dp).width(if (Hand.phone) 26.dp else 34.dp).fillMaxHeight().quiet(17.dp).padding(vertical = 8.dp)
                         .focusProperties { onEnter = { signs[here]?.requestFocus() } }.focusGroup()
                         .then(if (Hand.touch) Modifier.pointerInput(letters) { detectTapGestures(onPress = { look(at(it.y, size.height)) }) }.pointerInput(letters) { detectVerticalDragGestures { c, _ -> c.consume(); look(at(c.position.y, size.height)) } } else Modifier),
                 ) {

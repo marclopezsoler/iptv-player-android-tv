@@ -65,10 +65,21 @@ class SafetyTest {
     @Test fun onlyTheFreeListsAreBuiltIn() {
         val found = File("src/main/java").walk().filter { it.extension == "kt" }
             .flatMap { Regex("https?://([a-z0-9-]+(?:\\.[a-z0-9-]+)+)").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
-        assertEquals(setOf("www.tdtchannels.com", "raw.githubusercontent.com", "all.api.radio-browser.info"), found)
+        assertEquals(setOf("www.tdtchannels.com", "raw.githubusercontent.com", "all.api.radio-browser.info", "github.com"), found)
+        // GitHub is only for updates, and only after a press.
+        assertEquals(listOf("Updates.kt"), File("src/main/java").walk().filter { it.extension == "kt" && "https://github.com" in it.readText() }.map { it.name }.toList())
+        assertEquals(listOf("Settings.kt"), File("src/main/java").walk().filter { it.extension == "kt" && Regex("updates\\.(check|fetch)\\(").containsMatchIn(it.readText()) }.map { it.name }.toList())
         assertTrue(File("src/main/java").walk().filter { it.extension == "kt" && "ExoPlayer.Builder(" in it.readText() }.all { "setUsePlatformDiagnostics(false)" in it.readText() })
         val libraries = File("build.gradle.kts").readText()
         for (no in listOf("firebase", "gms", "analytics", "crashlytics", "sentry", "ads", "webkit")) assertFalse(no, Regex("libs\\.[a-z.]*$no").containsMatchIn(libraries))
+    }
+
+    @Test fun updatesComeOnlyFromOurOwnPageAndOnlyForward() {
+        val home = "https://github.com/marclopezsoler/iptv-player-android-tv/releases"
+        assertEquals("2.10", Updates.version("$home/tag/v2.10"))
+        for (no in listOf(null, home, "$home/tag/v2.3/../x", "$home/tag/v2.3?x", "http://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v3.0", "https://evil.example/$home/tag/v3.0", "$home/tag/v3.0-beta")) assertNull(no, Updates.version(no))
+        for ((a, b) in listOf("2.10" to "2.9", "2.1.1" to "2.1", "3.0" to "2.9.9")) { assertTrue(Updates.newer(a, b)); assertFalse(Updates.newer(b, a)) }
+        assertFalse(Updates.newer("2.3", "2.3")); assertFalse(Updates.newer("2.3.0", "2.3"))
     }
 
     @Test fun picturesFromElsewhereCanBeRefused() {
@@ -111,5 +122,14 @@ class SafetyTest {
         assertNotNull(xyz.marclopez.stream.catalog.HomeArt.find(files, good))
         for (bad in listOf(null, "", "../secret.jpg", "..%2Fsecret.jpg", "frame-$good", "$good/../../secret.jpg", "f".repeat(32) + ".jpg"))
             assertNull(xyz.marclopez.stream.catalog.HomeArt.find(files, bad))
+    }
+
+    @Test fun newsOfAnUpdateArePlainShortAndInTheRightLanguage() {
+        val file = "en|My lists|Group films.\r\nes|Mis listas|Agrupa.\npt|Listas|A\npt-BR|Listas BR|B\nzh|列表|C\nzh-Hant|清單|D\nbroken\nen|a|b|c\nen|Second|"
+        assertEquals(listOf("My lists" to "Group films.", "Second" to ""), Updates.news(file, "en-GB"))
+        for ((tag, title) in listOf("es-ES" to "Mis listas", "pt-PT" to "Listas", "pt-BR" to "Listas BR", "zh-CN" to "列表", "zh-TW" to "清單", "zh-Hant-HK" to "清單", "fr" to "My lists", "e" to "My lists")) assertEquals(tag, title, Updates.news(file, tag).first().first)
+        assertEquals(listOf("ab" to "x".repeat(200)), Updates.news("en|a\u202Eb|" + "x".repeat(900), "en"))
+        assertEquals(4, Updates.news("en|t|x\n".repeat(50), "en").size)
+        assertTrue(Updates.news("<html>Not Found</html>", "en").isEmpty())
     }
 }

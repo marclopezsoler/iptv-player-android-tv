@@ -36,7 +36,7 @@ guide|Programm
 next|Danach
 no_guide|Keine Programminformationen
 catch_up|Vergangene Sendungen
-channel_hint|OK gedrückt halten, um Favoriten hinzuzufügen oder zu entfernen
+channel_hint|OK gedrückt halten für weitere Optionen
 welcome|Willkommen bei Stream
 choose_login|Wie möchtest du anfangen?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Verlauf löschen
 clear_history_ask|Alles unter „Weiterschauen“ und alle Gesehen-Markierungen löschen?
 clear|Löschen
 about|Info
-about_text|Stream %s. Keine Werbung, kein Tracking. Die App verbindet sich nur mit den Quellen, die du hinzufügst, und den dort genannten Adressen.
+about_text|Stream %s. Keine Werbung, kein Tracking.
 audio|Ton
 subtitles|Untertitel
 audio_and_subtitles|Ton und Untertitel
@@ -177,3 +177,58 @@ all_kinds|Alle
 space|Leerzeichen
 voice|Sprachsuche
 clear_all|Alle löschen
+hide_channel|Sender ausblenden
+channel_hidden|Ausgeblendet. In den Einstellungen kannst du ihn wieder einblenden
+hidden_channels|Ausgeblendete Sender
+start_last|Mit dem letzten Sender starten
+speed|Geschwindigkeit
+play_on_tv|Auf dem TV abspielen
+play_from_phone|Vom Handy abspielen
+phone_help|Öffne Stream auf dem TV und gehe zu %1$s > %2$s. Beide müssen im selben WLAN sein
+tv_help|Spiele auf dem Handy etwas ab und tippe auf „%s“. Beide müssen im selben WLAN sein
+same_number|Steht auf beiden Bildschirmen dieselbe Zahl?
+matches|Ja, dieselbe
+playing_on|Läuft auf %s
+tv_lacks|Der TV hat es in seinem Profil nicht gefunden
+tv_silent|Der TV hat nicht geantwortet
+check_updates|Nach Updates suchen
+check_note|Fragt GitHub nur, wenn du hier drückst
+up_to_date|Du hast die neueste Version
+update_to|Auf %s aktualisieren
+update_note|Wird von GitHub geladen und fragt vor der Installation
+update_failed|Update nicht möglich. Versuche es später erneut
+your_channels|Deine Sender
+my_lists|Meine Listen
+add_to_list|Zu einer Liste hinzufügen
+new_list|Neue Liste
+delete_list|Liste „%s“ löschen?
+clear_also|Löscht auch deine meistgesehenen Sender und die gemerkten Ton- und Untertitelspuren.
+good_to_know|Gut zu wissen
+new_in|Neu in %s
+got_it|Alles klar
+learn_more|Mehr erfahren
+how_to_use|So funktioniert Stream
+tip_hold_ok|OK auf einem Sender gedrückt halten
+tip_hold|Einen Sender gedrückt halten
+tip_hold_desc|Zu Favoriten oder einer Liste hinzufügen oder ausblenden.
+tip_last|OK beim Ansehen gedrückt halten
+tip_last_desc|Zurück zum letzten Sender springen.
+tip_own|Ganz nach deinem Geschmack
+tip_own_desc|Stil und Ansicht findest du in den Einstellungen.
+tip_slide|Über das Bild wischen
+tip_slide_desc|Links für die Helligkeit, rechts für die Lautstärke.
+tip_send_desc|Schick, was du gerade ansiehst, an Stream auf deinem Fernseher.
+news_lists_desc|Filme, Serien und Sender gruppieren. Jede Liste ist eine Reihe auf der Startseite.
+news_tracks_desc|Einmal für einen Film, eine Serie oder einen Sender wählen, Stream merkt es sich.
+news_phone_desc|Schick, was auf deinem Handy läuft, an diesen Fernseher. Koppeln in den Einstellungen.
+help_multi_desc|Bis zu vier Sender gleichzeitig, wenn dein Anbieter und dieses Gerät es können.
+help_hear_desc|Sender auswählen, um ihn zu hören. Noch einmal für Vollbild.
+help_guide_desc|Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher, wenn es geöffnet ist.
+help_pause|Live-TV anhalten
+help_pause_desc|Anhalten oder ein paar Minuten zurückgehen. Wie weit, hängt vom freien Speicher ab.
+help_yours_desc|Die Sender, die du am meisten siehst, in einer Reihe auf der Startseite.
+help_fav_desc|Drück das Herz bei einem Film oder einer Serie. Sie stehen auf der Startseite ganz vorn.
+help_cats_desc|Ausblenden oder umsortieren. Inhalte für Erwachsene sind anfangs ausgeblendet.
+help_free|Keine Werbung, kein Tracking
+help_free_desc|Stream hat keinen eigenen Server. Dein Zugang wird verschlüsselt auf diesem Gerät gespeichert.
+only_player|Stream ist nur ein Player. Füge nur hinzu, was du auch ansehen darfst.

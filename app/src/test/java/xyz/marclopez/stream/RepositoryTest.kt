@@ -446,6 +446,72 @@ class RepositoryTest {
         assertEquals("pwsecret", repo.credentials(back).password)
     }
 
+    @Test fun `a hidden channel is gone everywhere, survives a refresh and comes back`() = runBlocking {
+        answer("get_live_categories", """[{"category_id":"5","category_name":"News"}]""")
+        answer("get_live_streams", """[{"stream_id":50,"name":"News 24","category_id":"5"},{"stream_id":51,"name":"Other","category_id":"5"}]""")
+        val p = xtream()
+        val dao = db.dao(); val c = dao.everything(p.id, Kind.LIVE).first()
+        repo.toggleFavourite(p.id, Kind.LIVE, c.key); repo.sawChannel(p.id, c.key)
+        suspend fun seen() = listOf(
+            dao.everything(p.id, Kind.LIVE).any { it.key == c.key }, dao.channels(p.id, c.categoryId).any { it.key == c.key },
+            dao.favourites(p.id, Kind.LIVE).first().any { it.key == c.key }, dao.recentChannels(p.id).first().any { it.key == c.key },
+        )
+        assertEquals(List(4) { true }, seen())
+        dao.hideChannel(xyz.marclopez.stream.catalog.HiddenChannel(p.id, c.key))
+        assertEquals(List(4) { false }, seen())
+        repo.refresh(p.id, force = true)
+        assertEquals(List(4) { false }, seen()); assertEquals(listOf(c.key), dao.hiddenChannels(p.id).first().map { it.key })
+        dao.showChannel(p.id, c.key)
+        assertEquals(List(4) { true }, seen())
+    }
+
+    @Test fun `own lists keep films, series and channels through a refresh and go with their profile`() = runBlocking {
+        answer("get_live_categories", """[{"category_id":"5","category_name":"News"}]""")
+        answer("get_live_streams", """[{"stream_id":50,"name":"News 24","category_id":"5"},{"stream_id":51,"name":"Other","category_id":"5"}]""")
+        val p = xtream(); val dao = db.dao()
+        val (a, b) = dao.everything(p.id, Kind.LIVE)
+        val id = repo.listNamed(p.id, "  Watch   with kids ")!!
+        assertEquals("Watch with kids", dao.lists(p.id).first().single().name)
+        assertEquals("the same name is the same list", id, repo.listNamed(p.id, "watch with KIDS"))
+        assertNull(repo.listNamed(p.id, "   "))
+        repo.toggleListed(id, Kind.LIVE, a.key); repo.toggleListed(id, Kind.LIVE, b.key); repo.toggleListed(id, Kind.LIVE, b.key)
+        repo.refresh(p.id, force = true)
+        assertEquals(listOf(a.key), dao.listed(p.id).first().filter { it.listId == id }.map { it.item.key })
+        assertEquals(listOf(id), dao.listsWith(p.id, Kind.LIVE, a.key).first())
+        dao.hideChannel(xyz.marclopez.stream.catalog.HiddenChannel(p.id, a.key))
+        assertEquals(0, dao.listed(p.id).first().size)
+        dao.showChannel(p.id, a.key)
+        dao.renameList(id, "Weekend"); assertEquals("Weekend", dao.lists(p.id).first().single().name)
+        dao.deleteProfile(p.id)
+        assertEquals(0, dao.lists(p.id).first().size); assertEquals(0, dao.removeListed(id, Kind.LIVE, a.key))
+    }
+
+    @Test fun `channels become a habit after three sittings, and clearing the history forgets them`() = runBlocking {
+        answer("get_live_categories", """[{"category_id":"5","category_name":"News"},{"category_id":"6","category_name":"XXX"}]""")
+        answer("get_live_streams", """[{"stream_id":50,"name":"News 24","category_id":"5"},{"stream_id":51,"name":"Other","category_id":"5"},{"stream_id":52,"name":"Late","category_id":"6"}]""")
+        val p = xtream(); val dao = db.dao()
+        suspend fun sit(key: String, times: Int) = repeat(times) {
+            dao.watched(p.id, key)?.let { w -> dao.saveWatched(w.copy(lastAt = w.lastAt - 31 * 60_000L)) }
+            repo.sawChannel(p.id, key)
+        }
+        repeat(9) { repo.sawChannel(p.id, "51") }
+        assertEquals("one sitting counts once", 1, dao.watched(p.id, "51")!!.times)
+        sit("51", 2); sit("50", 5); sit("52", 6)
+        assertEquals("most watched first, nothing adult", listOf("50", "51"), dao.mostWatched(p.id).first().map { it.key })
+        repo.choose(p.id, Kind.LIVE, "50", audio = "en|")
+        assertEquals("", repo.choose(p.id, Kind.LIVE, "50", subs = "").subs); assertEquals("en|", dao.chosen(p.id, Kind.LIVE, "50")!!.audio)
+        dao.forgetHistory(p.id)
+        assertEquals(0, dao.mostWatched(p.id).first().size); assertNull(dao.chosen(p.id, Kind.LIVE, "50")); assertEquals(0, dao.recentChannels(p.id).first().size)
+    }
+
+    @Test fun `the same track is found again in the next episode`() {
+        val have = listOf("es|", "en|", "en|Commentary", "|#3")
+        assertEquals(2, xyz.marclopez.stream.player.sameTrack("en|Commentary", have))
+        assertEquals("another name, same language", 1, xyz.marclopez.stream.player.sameTrack("en|Stereo", have))
+        assertEquals(3, xyz.marclopez.stream.player.sameTrack("|#3", have))
+        assertNull(xyz.marclopez.stream.player.sameTrack("fr|", have)); assertNull(xyz.marclopez.stream.player.sameTrack("|#9", have))
+    }
+
     @Test fun `version 1 data loses its addresses and keeps favourites`() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val file = context.getDatabasePath("stream.db").apply { parentFile!!.mkdirs(); delete() }

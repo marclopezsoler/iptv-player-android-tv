@@ -36,7 +36,7 @@ guide|Jadwal
 next|Berikutnya
 no_guide|Tidak ada info jadwal acara
 catch_up|Tayangan sebelumnya
-channel_hint|Tahan OK untuk menambahkan atau menghapus favorit
+channel_hint|Tahan OK untuk opsi lainnya
 welcome|Selamat datang di Stream
 choose_login|Bagaimana Anda ingin memulai?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Hapus histori tontonan
 clear_history_ask|Hapus semua yang ada di “Lanjutkan menonton” dan semua tanda sudah ditonton?
 clear|Hapus
 about|Tentang
-about_text|Stream %s. Tanpa iklan dan tanpa pelacakan. Hanya terhubung ke sumber yang Anda tambahkan dan alamat yang tercantum di dalamnya.
+about_text|Stream %s. Tanpa iklan dan tanpa pelacakan.
 audio|Audio
 subtitles|Subtitel
 audio_and_subtitles|Audio dan subtitel
@@ -177,3 +177,58 @@ all_kinds|Semua
 space|Spasi
 voice|Telusuri dengan suara
 clear_all|Hapus semua
+hide_channel|Sembunyikan saluran
+channel_hidden|Disembunyikan. Anda dapat menampilkannya lagi di Setelan
+hidden_channels|Saluran tersembunyi
+start_last|Mulai dengan saluran terakhir
+speed|Kecepatan
+play_on_tv|Putar di TV
+play_from_phone|Putar dari ponsel
+phone_help|Di TV, buka Stream lalu masuk ke %1$s > %2$s. Keduanya harus di Wi-Fi yang sama
+tv_help|Di ponsel, putar sesuatu lalu tekan “%s”. Keduanya harus di Wi-Fi yang sama
+same_number|Apakah nomornya sama di kedua layar?
+matches|Ya, sama
+playing_on|Diputar di %s
+tv_lacks|TV tidak menemukannya di profilnya
+tv_silent|TV tidak merespons
+check_updates|Periksa pembaruan
+check_note|Bertanya ke GitHub hanya saat Anda menekan ini
+up_to_date|Anda memakai versi terbaru
+update_to|Perbarui ke %s
+update_note|Diunduh dari GitHub dan meminta izin sebelum memasang
+update_failed|Gagal memperbarui. Coba lagi nanti
+your_channels|Channel Anda
+my_lists|Daftar saya
+add_to_list|Tambahkan ke daftar
+new_list|Daftar baru
+delete_list|Hapus daftar “%s”?
+clear_also|Juga menghapus channel yang paling sering ditonton serta audio dan subtitle yang diingat.
+good_to_know|Perlu diketahui
+new_in|Yang baru di %s
+got_it|Mengerti
+learn_more|Pelajari lebih lanjut
+how_to_use|Cara memakai Stream
+tip_hold_ok|Tahan OK pada saluran
+tip_hold|Tekan lama sebuah saluran
+tip_hold_desc|Tambahkan ke favorit atau daftar, atau sembunyikan.
+tip_last|Tahan OK saat menonton
+tip_last_desc|Kembali ke saluran sebelumnya.
+tip_own|Sesuai selera Anda
+tip_own_desc|Gaya dan tata letak ada di Setelan.
+tip_slide|Geser jari di atas gambar
+tip_slide_desc|Sisi kiri untuk kecerahan, kanan untuk volume.
+tip_send_desc|Kirim yang sedang ditonton ke Stream di TV Anda.
+news_lists_desc|Kelompokkan film, serial, dan saluran. Setiap daftar menjadi satu baris di Beranda.
+news_tracks_desc|Pilih sekali untuk film, serial, atau saluran, Stream akan mengingatnya.
+news_phone_desc|Kirim yang ditonton di ponsel ke TV ini. Pasangkan di Setelan.
+help_multi_desc|Hingga empat saluran sekaligus, jika penyedia dan perangkat ini mampu.
+help_hear_desc|Pilih saluran untuk mendengarnya. Pilih lagi untuk layar penuh.
+help_guide_desc|Pilih acara dan Stream mengingatkan 5 menit sebelumnya, jika sedang terbuka.
+help_pause|Jeda TV langsung
+help_pause_desc|Jeda atau mundur beberapa menit. Seberapa jauh tergantung ruang kosong.
+help_yours_desc|Saluran yang paling sering Anda tonton, satu baris di Beranda.
+help_fav_desc|Tekan hati pada film atau serial. Semuanya tampil pertama di Beranda.
+help_cats_desc|Sembunyikan atau ubah urutannya. Kategori dewasa tersembunyi sejak awal.
+help_free|Tanpa iklan dan pelacakan
+help_free_desc|Stream tidak punya server sendiri. Data masuk Anda disimpan terenkripsi di perangkat ini.
+only_player|Stream hanyalah pemutar. Tambahkan hanya yang berhak Anda tonton.

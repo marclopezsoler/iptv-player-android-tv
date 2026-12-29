@@ -36,7 +36,7 @@ guide|Ratiba
 next|Inayofuata
 no_guide|Hakuna maelezo ya ratiba
 catch_up|Vipindi vilivyopita
-channel_hint|Shikilia OK ili uongeze au uondoe kipendwa
+channel_hint|Shikilia OK kwa chaguo zaidi
 welcome|Karibu kwenye Stream
 choose_login|Ungependa kuanza vipi?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Futa historia ya kutazama
 clear_history_ask|Ungependa kufuta kila kitu kwenye “Endelea kutazama” na alama zote za vilivyotazamwa?
 clear|Futa
 about|Kuhusu
-about_text|Stream %s. Hakuna matangazo wala ufuatiliaji. Huunganisha tu kwenye vyanzo unavyoongeza na anwani zilizoorodheshwa humo.
+about_text|Stream %s. Hakuna matangazo wala ufuatiliaji.
 audio|Sauti
 subtitles|Manukuu
 audio_and_subtitles|Sauti na manukuu
@@ -177,3 +177,58 @@ all_kinds|Zote
 space|Nafasi
 voice|Tafuta kwa sauti
 clear_all|Futa zote
+hide_channel|Ficha kituo
+channel_hidden|Kimefichwa. Unaweza kukionyesha tena kwenye Mipangilio
+hidden_channels|Vituo vilivyofichwa
+start_last|Anza na kituo cha mwisho
+speed|Kasi
+play_on_tv|Cheza kwenye TV
+play_from_phone|Cheza kutoka kwenye simu
+phone_help|Kwenye TV, fungua Stream na uende %1$s > %2$s. Vyote viwili lazima viwe kwenye Wi-Fi moja
+tv_help|Kwenye simu, cheza kitu na ubonyeze “%s”. Vyote viwili lazima viwe kwenye Wi-Fi moja
+same_number|Je, nambari ni ileile kwenye skrini zote mbili?
+matches|Ndiyo, ni ileile
+playing_on|Inacheza kwenye %s
+tv_lacks|TV haikuipata kwenye wasifu wake
+tv_silent|TV haikujibu
+check_updates|Angalia masasisho
+check_note|Huuliza GitHub tu unapobonyeza hapa
+up_to_date|Una toleo jipya zaidi
+update_to|Sasisha hadi %s
+update_note|Hupakuliwa kutoka GitHub na huuliza kabla ya kusakinisha
+update_failed|Imeshindwa kusasisha. Jaribu tena baadaye
+your_channels|Chaneli zako
+my_lists|Orodha zangu
+add_to_list|Weka kwenye orodha
+new_list|Orodha mpya
+delete_list|Futa orodha “%s”?
+clear_also|Pia hufuta chaneli unazotazama zaidi pamoja na sauti na manukuu yaliyokumbukwa.
+good_to_know|Vizuri kujua
+new_in|Mapya katika %s
+got_it|Nimeelewa
+learn_more|Pata maelezo zaidi
+how_to_use|Jinsi ya kutumia Stream
+tip_hold_ok|Shikilia OK kwenye kituo
+tip_hold|Shikilia kituo
+tip_hold_desc|Kiongeze kwenye vipendwa au orodha, au kifiche.
+tip_last|Shikilia OK unapotazama
+tip_last_desc|Unarudi kwenye kituo kilichopita.
+tip_own|Ifanye iwe yako
+tip_own_desc|Mtindo na mpangilio viko kwenye Mipangilio.
+tip_slide|Telezesha kidole kwenye picha
+tip_slide_desc|Upande wa kushoto ni mwangaza, kulia ni sauti.
+tip_send_desc|Tuma unachotazama kwa Stream kwenye TV yako.
+news_lists_desc|Panga filamu, mfululizo na vituo pamoja. Kila orodha ni safu kwenye Mwanzo.
+news_tracks_desc|Chagua mara moja kwa filamu, mfululizo au kituo, na Stream itakumbuka.
+news_phone_desc|Tuma unachotazama kwenye simu kwa TV hii. Iunganishe kwenye Mipangilio.
+help_multi_desc|Hadi vituo vinne kwa wakati mmoja, ikiwa mtoa huduma wako na kifaa hiki vinaweza.
+help_hear_desc|Chagua kituo ili ukisikie. Kichague tena kwa skrini nzima.
+help_guide_desc|Chagua kipindi na Stream itakukumbusha dakika 5 kabla, ikiwa imefunguliwa.
+help_pause|Sitisha TV ya moja kwa moja
+help_pause_desc|Sitisha au rudi nyuma dakika chache. Kiasi gani hutegemea nafasi iliyopo.
+help_yours_desc|Vituo unavyotazama zaidi, katika safu kwenye Mwanzo.
+help_fav_desc|Bonyeza moyo kwenye filamu au mfululizo. Huonekana kwanza kwenye Mwanzo.
+help_cats_desc|Vifiche au ubadilishe mpangilio. Vya watu wazima hufichwa mwanzoni.
+help_free|Hakuna matangazo wala ufuatiliaji
+help_free_desc|Stream haina seva yake. Maelezo yako ya kuingia huhifadhiwa kwa usimbaji kwenye kifaa hiki.
+only_player|Stream ni kichezaji tu. Ongeza tu kile ulicho na haki ya kutazama.

@@ -20,6 +20,14 @@ sealed interface Route {
     /** A row in full, for rows that are not a category. [resume] goes on where each was left. */
     data class Some(val title: String, val items: List<Item>, val resume: Boolean = false) : Route
     data class Categories(val kind: Kind) : Route
+    /** Channels hidden one by one, to show again. */
+    data object Hidden : Route
+    /** The viewer's own lists: to put [item] in, or to look after them. */
+    data class Lists(val item: Item? = null) : Route
+    /** Names a new list, which [item] then goes into, or changes [list]. */
+    data class Naming(val list: xyz.marclopez.stream.catalog.MyList? = null, val item: Item? = null) : Route
+    /** Phones that may play on this TV. */
+    data object Phones : Route
     data class Guide(val category: String?) : Route
     data object Now : Route
     /** Several channels at once, beginning with [start]. */
@@ -28,14 +36,20 @@ sealed interface Route {
     data object Settings : Route
     data object Profiles : Route
     data object How : Route
+    /** Tips and features, topic by topic. */
+    data object Help : Route
     data class Film(val item: Item, val startMs: Long) : Route
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route
     data class Past(val channel: Item, val programme: Programme) : Route
     data class Choose(val title: String, val options: List<Option>, val selected: String, val picture: (@Composable (String) -> Unit)? = null, val onPick: (String) -> Unit) : Route
+    /** What can be done with a [channel]: a few actions on a card. */
+    data class Menu(val channel: Item, val actions: List<Act>) : Route
     /** A question. [key] is the part of it that matters most; [danger] marks what cannot be taken back. */
     data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val action: () -> Unit) : Route
 }
+
+class Act(val name: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val run: () -> Unit)
 
 val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi
 

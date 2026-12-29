@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.ui
 
+import xyz.marclopez.stream.Updates
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.draw.drawBehind
@@ -25,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
@@ -46,6 +48,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     val prefs = app.prefs
     val dao = app.repo.dao
     val refresh by app.repo.refresh.collectAsState()
+    val hidden by remember(p.id) { dao.hiddenChannels(p.id) }.collectAsState(emptyList())
+    val lists by remember(p.id) { dao.lists(p.id) }.collectAsState(emptyList())
     var open by remember { mutableStateOf(m.values["open"] as Long?) }
     val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
@@ -92,6 +96,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
                 Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
             }
+            Setting(m, "lists", stringResource(R.string.my_lists), null, if (lists.isEmpty()) "" else "${lists.size}") { nav.push(Route.Lists()) }
+            if (hidden.isNotEmpty()) Setting(m, "hidden", stringResource(R.string.hidden_channels), null, "${hidden.size}") { nav.push(Route.Hidden) }
         },
         Section("playback", R.string.playback) {
             val audio = stringResource(R.string.audio_language); val original = stringResource(R.string.original)
@@ -101,16 +107,35 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 }
             if (!Hand.touch) Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), on = prefs.matchRate) { prefs.matchRate = !prefs.matchRate }
             if (!Hand.phone) Setting(m, "preview", stringResource(R.string.live_preview), null, on = prefs.livePreview) { prefs.livePreview = !prefs.livePreview }
+            if (!Hand.touch) Setting(m, "phones", stringResource(R.string.play_from_phone), null, LocalApp.current.nearby.trusted.size.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Phones) }
+            Setting(m, "startLast", stringResource(R.string.start_last), null, on = prefs.startLast) { prefs.startLast = !prefs.startLast }
             Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), on = prefs.alwaysDecode) { prefs.alwaysDecode = !prefs.alwaysDecode }
         },
         Section("privacy", R.string.privacy) {
             if (!Hand.touch) Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), on = prefs.homeShelf) { prefs.homeShelf = !prefs.homeShelf }
             Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), on = prefs.outsideArt) { prefs.outsideArt = !prefs.outsideArt }
-            val clear = stringResource(R.string.clear_history); val ask = stringResource(R.string.clear_history_ask); val yes = stringResource(R.string.clear)
-            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.id); app.scope.launch { dao.dropProgress(p.id) } }) }
+            val clear = stringResource(R.string.clear_history); val ask = stringResource(R.string.clear_history_ask) + " " + stringResource(R.string.clear_also); val yes = stringResource(R.string.clear)
+            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.id); app.scope.launch { dao.forgetHistory(p.id) } }) }
         },
         Section("about", R.string.about) {
-            Setting(m, "how", stringResource(R.string.how), SITE, "", onClick = rememberHow())
+            val hints = LocalHints.current
+            Setting(m, "help", stringResource(R.string.how_to_use), null, "") { nav.push(Route.Help) }
+            Setting(m, "news", stringResource(R.string.new_in, NEWS), null, "") { hints.show(Hint.NEWS) }
+            Setting(m, "how", SITE, null, "", onClick = rememberHow())
+            val updates = LocalApp.current.updates
+            val at = updates.state
+            val app = LocalApp.current
+            val language = LocalConfiguration.current.locales[0].toLanguageTag()
+            // The card opens by itself only as the answer to a press, and only if this is still on screen.
+            var asked by remember { mutableStateOf(false) }
+            fun offer(f: Updates.State.Found) = hints.offer(f) { app.scope.launch { updates.fetch(f) } }
+            LaunchedEffect(at) { if (asked && at !is Updates.State.Asking) { asked = false; (at as? Updates.State.Found)?.let(::offer) } }
+            Setting(m, "update", when (at) { is Updates.State.Found -> stringResource(R.string.update_to, at.version); is Updates.State.Fetching -> stringResource(R.string.update_to, at.version); Updates.State.Latest -> stringResource(R.string.up_to_date); else -> stringResource(R.string.check_updates) },
+                stringResource(when (at) { is Updates.State.Found, is Updates.State.Fetching -> R.string.update_note; Updates.State.Failed -> R.string.update_failed; else -> R.string.check_note }),
+                when (at) { is Updates.State.Fetching -> "${at.percent} %"; Updates.State.Asking -> "…"; else -> "" }) {
+                // Goes on if this screen is left.
+                when (at) { is Updates.State.Found -> offer(at); is Updates.State.Fetching, Updates.State.Asking -> Unit; else -> app.scope.launch { updates.check(language) }.also { asked = true } }
+            }
             Setting(m, "about", stringResource(R.string.about_text, version ?: "") + FILM_CREDIT, null, "") {}
         },
     )
@@ -132,7 +157,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 items(sections, key = { it.id }) { x ->
                     Column(Modifier.onFocusChanged { if (it.hasFocus && here != x.id) { wanted = null; look(x.id) } }) {
                         Text(stringResource(x.title), Modifier.padding(start = 8.dp, bottom = 9.dp), style = Type.row)
-                        Column(Modifier.fillMaxWidth().glass(20.dp).padding(6.dp).focusRequester(doors.getOrPut(x.id) { FocusRequester() }).focusGroup(), content = x.body)
+                        Column(Modifier.fillMaxWidth().quiet(20.dp).padding(6.dp).focusRequester(doors.getOrPut(x.id) { FocusRequester() }).focusGroup(), content = x.body)
                     }
                 }
             }

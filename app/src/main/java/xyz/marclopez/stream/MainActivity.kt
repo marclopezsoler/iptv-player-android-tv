@@ -25,6 +25,9 @@ class MainActivity : ComponentActivity() {
     /** A card chosen on the TV's home screen, waiting to be played. */
     private val chosen = mutableStateOf<ShelfLink?>(null)
 
+    /** The app was opened from its icon. */
+    private val opened = mutableStateOf(false)
+
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         chosenLanguage(base)?.let(::applyOverrideConfiguration)
@@ -37,22 +40,30 @@ class MainActivity : ComponentActivity() {
         Locale.setDefault(resources.configuration.locales[0]) // for dates and names of countries
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (!Hand.touch) WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
-        if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent) }
-        setContent { Root(application as StreamApp, incoming, chosen, onExit = ::finish) }
+        if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent); opened.value = plain(intent) }
+        setContent { Root(application as StreamApp, incoming, chosen, opened, onExit = ::finish) }
         window.setBackgroundDrawable(null) // every screen paints all of itself
     }
 
     /** A folding phone becomes a tablet when it opens. */
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        Hand.read(this)
+        if (!isInPictureInPictureMode) Hand.read(this) // a small window does not make a tablet a phone
+    }
+
+    override fun onPictureInPictureModeChanged(on: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(on, newConfig)
+        if (!on) Hand.read(this)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         fileFrom(intent)?.let { incoming.value = it }
         ShelfLink.from(intent)?.let { chosen.value = it }
+        if (plain(intent)) opened.value = true
     }
+
+    private fun plain(i: Intent?) = i?.action == Intent.ACTION_MAIN && ShelfLink.from(i) == null
 
     private fun fileFrom(i: Intent?): Uri? = when (i?.action) {
         Intent.ACTION_VIEW -> i.data

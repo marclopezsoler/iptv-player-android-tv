@@ -74,9 +74,14 @@ object Type {
     private val made = HashMap<String, TextStyle>()
 
     /** Letters missing from the font come from the TV's own. */
-    private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0): TextStyle = made.getOrPut("$size/$w/$line") {
-        TextStyle(fontFamily = Inter, fontSize = size.sp, fontWeight = FontWeight(w), lineHeight = maxOf(line.toFloat(), size * 1.1f).sp, color = Ink.text, letterSpacing = spacing.sp, fontSynthesis = FontSynthesis.None)
+    private fun s(size: Int, w: Int, line: Int = (size * 1.3).toInt(), spacing: Double = 0.0): TextStyle {
+        // Where letters join, tightening them pulls words apart.
+        val joined = java.util.Locale.getDefault().language in JOINED
+        return made.getOrPut("$size/$w/$line/$joined") {
+        TextStyle(fontFamily = Inter, fontSize = size.sp, fontWeight = FontWeight(w), lineHeight = maxOf(line.toFloat(), size * 1.1f).sp, color = Ink.text, letterSpacing = if (joined) 0.sp else spacing.sp, fontSynthesis = FontSynthesis.None)
+        }
     }
+    private val JOINED = setOf("ar", "fa", "ur")
     /** Heavy, and thin in the minimal style. */
     fun display(size: Int) = s(size, if (Look.style == Style.MINIMAL) 300 else 700, (size * 1.1).toInt(), -.045 * size)
     val title get() = if (Look.style != Style.MINIMAL) s(28, 700, 33, -1.0) else s(27, 500, 33, -0.5)
@@ -169,7 +174,7 @@ fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, m
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->
         val fg = if (danger && focused) Color.White else if (danger) Color(0xFFFF6961) else if (focused) Ink.onHi else if (enabled) Ink.text else Ink.soft
         Row(
-            Modifier.glass().wash(if (danger && focused) Color(0xFFE5342B) else if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (small) 13.dp else if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch && !small) 13.dp else 9.dp),
+            Modifier.buttonGlass().wash(if (danger && focused) Color(0xFFE5342B) else if (focused) Ink.hi else if (selected) Color(0x55FFFFFF) else Color(0x00FFFFFF)).animateContentSize(spring(1f, 420f)).padding(horizontal = if (small) 13.dp else if (Hand.touch) 16.dp else 18.dp, vertical = if (Hand.touch && !small) 13.dp else 9.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             if (icon != null) Sign(icon, null, 18.dp, fg)
@@ -298,7 +303,7 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
     Column(modifier) {
         if (label.isNotEmpty()) Text(label, Modifier.padding(start = 4.dp, bottom = 5.dp), style = Type.small, color = Ink.soft)
         Focusable(memory, key, { editing = true }, Modifier.focusProperties { canFocus = !editing }, initial = initial, scale = 1.02f, shape = shape, lift = false) { focused ->
-            Box(Modifier.fillMaxWidth().glass(12.dp).wash(if (focused || editing) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(start = 16.dp, end = end, top = 12.dp, bottom = 12.dp)) {
+            Box(Modifier.fillMaxWidth().quiet(12.dp, 0x1FFFFFFF).wash(if (focused || editing) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(start = 16.dp, end = end, top = 12.dp, bottom = 12.dp)) {
                 if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = Type.row.copy(fontWeight = FontWeight(400)), color = Color(0x73FFFFFF), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 BasicTextField(
                     value, onChange,

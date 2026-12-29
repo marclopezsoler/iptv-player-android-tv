@@ -36,7 +36,7 @@ guide|Yayın akışı
 next|Sıradaki
 no_guide|Yayın akışı bilgisi yok
 catch_up|Geçmiş programlar
-channel_hint|Favorilere eklemek veya çıkarmak için OK tuşunu basılı tutun
+channel_hint|Diğer seçenekler için OK tuşunu basılı tutun
 welcome|Stream'e hoş geldiniz
 choose_login|Nasıl başlamak istersiniz?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Geçmişi temizle
 clear_history_ask|“İzlemeye devam et” bölümündeki her şey ve tüm izlendi işaretleri temizlensin mi?
 clear|Temizle
 about|Hakkında
-about_text|Stream %s. Reklam yok, takip yok. Yalnızca eklediğiniz kaynaklara ve bu kaynaklarda yer alan adreslere bağlanır.
+about_text|Stream %s. Reklam yok, takip yok.
 audio|Ses
 subtitles|Altyazı
 audio_and_subtitles|Ses ve altyazı
@@ -177,3 +177,58 @@ all_kinds|Tümü
 space|Boşluk
 voice|Sesle ara
 clear_all|Tümünü temizle
+hide_channel|Kanalı gizle
+channel_hidden|Gizlendi. Ayarlar'dan yeniden gösterebilirsiniz
+hidden_channels|Gizli kanallar
+start_last|Son kanalla başla
+speed|Hız
+play_on_tv|TV'de oynat
+play_from_phone|Telefondan oynat
+phone_help|TV'de Stream'i açıp %1$s > %2$s bölümüne gidin. İkisi de aynı Wi-Fi ağında olmalı
+tv_help|Telefonunuzda bir şey oynatıp “%s” düğmesine basın. İkisi de aynı Wi-Fi ağında olmalı
+same_number|İki ekranda da aynı numara mı var?
+matches|Evet, aynı
+playing_on|%s üzerinde oynatılıyor
+tv_lacks|TV bunu profilinde bulamadı
+tv_silent|TV yanıt vermedi
+check_updates|Güncellemeleri denetle
+check_note|GitHub'a yalnızca buna bastığınızda sorar
+up_to_date|En son sürümü kullanıyorsunuz
+update_to|%s sürümüne güncelle
+update_note|GitHub'dan indirilir ve yüklemeden önce sorar
+update_failed|Güncellenemedi. Daha sonra yeniden deneyin
+your_channels|Kanallarınız
+my_lists|Listelerim
+add_to_list|Listeye ekle
+new_list|Yeni liste
+delete_list|“%s” listesi silinsin mi?
+clear_also|En çok izlediğiniz kanalları ve hatırlanan ses ile altyazı seçimlerini de temizler.
+good_to_know|Bilmekte fayda var
+new_in|%s sürümündeki yenilikler
+got_it|Anladım
+learn_more|Daha fazla bilgi
+how_to_use|Stream nasıl kullanılır
+tip_hold_ok|Bir kanalda OK tuşunu basılı tutun
+tip_hold|Bir kanala basılı tutun
+tip_hold_desc|Favorilere veya bir listeye ekleyin ya da gizleyin.
+tip_last|İzlerken OK tuşunu basılı tutun
+tip_last_desc|Önceki kanala dönersiniz.
+tip_own|Kendinize göre ayarlayın
+tip_own_desc|Stil ve düzen Ayarlar'da.
+tip_slide|Görüntünün üzerinde kaydırın
+tip_slide_desc|Sol taraf parlaklık, sağ taraf ses için.
+tip_send_desc|İzlediğinizi televizyonunuzdaki Stream'e gönderin.
+news_lists_desc|Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa'da bir sıradır.
+news_tracks_desc|Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.
+news_phone_desc|Telefonunuzda izlediğinizi bu televizyona gönderin. Ayarlar'dan eşleştirin.
+help_multi_desc|Sağlayıcınız ve bu cihaz izin verirse aynı anda dört kanala kadar.
+help_hear_desc|Sesini duymak için bir kanal seçin. Tam ekran için yeniden seçin.
+help_guide_desc|Bir program seçin, Stream açıksa 5 dakika önce hatırlatır.
+help_pause|Canlı yayını duraklatın
+help_pause_desc|Duraklatın veya birkaç dakika geri gidin. Ne kadar olacağı boş alana bağlıdır.
+help_yours_desc|En çok izlediğiniz kanallar, Ana Sayfa'da bir sırada.
+help_fav_desc|Bir film veya dizide kalbe basın. Ana Sayfa'da ilk sırada görünürler.
+help_cats_desc|Gizleyin veya sırasını değiştirin. Yetişkinlere yönelik olanlar başta gizlidir.
+help_free|Reklam yok, takip yok
+help_free_desc|Stream'in kendi sunucusu yok. Giriş bilgileriniz bu cihazda şifreli saklanır.
+only_player|Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız olanları ekleyin.

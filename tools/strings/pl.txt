@@ -36,7 +36,7 @@ guide|Program TV
 next|Następnie
 no_guide|Brak informacji o programie
 catch_up|Wcześniejsze programy
-channel_hint|Przytrzymaj OK, aby dodać do ulubionych lub usunąć
+channel_hint|Przytrzymaj OK, aby zobaczyć więcej opcji
 welcome|Witaj w Stream
 choose_login|Jak chcesz zacząć?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Wyczyść historię oglądania
 clear_history_ask|Wyczyścić wszystko z sekcji „Oglądaj dalej” i wszystkie oznaczenia obejrzanych?
 clear|Wyczyść
 about|Informacje
-about_text|Stream %s. Bez reklam i śledzenia. Aplikacja łączy się tylko z dodanymi przez Ciebie źródłami i z podanymi w nich adresami.
+about_text|Stream %s. Bez reklam i śledzenia.
 audio|Dźwięk
 subtitles|Napisy
 audio_and_subtitles|Dźwięk i napisy
@@ -177,3 +177,58 @@ all_kinds|Wszystko
 space|Spacja
 voice|Wyszukiwanie głosowe
 clear_all|Wyczyść wszystko
+hide_channel|Ukryj kanał
+channel_hidden|Ukryto. Możesz go znów pokazać w Ustawieniach
+hidden_channels|Ukryte kanały
+start_last|Zaczynaj od ostatniego kanału
+speed|Prędkość
+play_on_tv|Odtwórz na telewizorze
+play_from_phone|Odtwarzanie z telefonu
+phone_help|Na telewizorze otwórz Stream i przejdź do %1$s > %2$s. Oba urządzenia muszą być w tej samej sieci Wi-Fi
+tv_help|Na telefonie włącz coś i naciśnij „%s”. Oba urządzenia muszą być w tej samej sieci Wi-Fi
+same_number|Czy na obu ekranach jest ten sam numer?
+matches|Tak, ten sam
+playing_on|Odtwarzanie na %s
+tv_lacks|Telewizor nie znalazł tego w swoim profilu
+tv_silent|Telewizor nie odpowiedział
+check_updates|Sprawdź aktualizacje
+check_note|Pyta GitHub tylko po naciśnięciu
+up_to_date|Masz najnowszą wersję
+update_to|Zaktualizuj do %s
+update_note|Pobiera z GitHuba i pyta przed instalacją
+update_failed|Nie udało się zaktualizować. Spróbuj później
+your_channels|Twoje kanały
+my_lists|Moje listy
+add_to_list|Dodaj do listy
+new_list|Nowa lista
+delete_list|Usunąć listę „%s”?
+clear_also|Czyści też najczęściej oglądane kanały oraz zapamiętany dźwięk i napisy.
+good_to_know|Warto wiedzieć
+new_in|Nowości w %s
+got_it|Rozumiem
+learn_more|Dowiedz się więcej
+how_to_use|Jak korzystać ze Stream
+tip_hold_ok|Przytrzymaj OK na kanale
+tip_hold|Przytrzymaj kanał
+tip_hold_desc|Dodaj go do ulubionych lub listy albo ukryj.
+tip_last|Przytrzymaj OK podczas oglądania
+tip_last_desc|Wróć do poprzedniego kanału.
+tip_own|Po swojemu
+tip_own_desc|Styl i układ znajdziesz w Ustawieniach.
+tip_slide|Przesuń palcem po obrazie
+tip_slide_desc|Lewa strona to jasność, prawa to głośność.
+tip_send_desc|Wyślij to, co oglądasz, do Stream na telewizorze.
+news_lists_desc|Grupuj filmy, seriale i kanały. Każda lista to rząd na stronie głównej.
+news_tracks_desc|Wybierz raz dla filmu, serialu lub kanału, a Stream zapamięta.
+news_phone_desc|Wyślij to, co oglądasz na telefonie, na ten telewizor. Sparuj go w Ustawieniach.
+help_multi_desc|Do czterech kanałów naraz, jeśli pozwala na to dostawca i to urządzenie.
+help_hear_desc|Wybierz kanał, aby go słyszeć. Wybierz ponownie, aby włączyć pełny ekran.
+help_guide_desc|Wybierz program, a Stream przypomni o nim 5 minut wcześniej, jeśli będzie otwarty.
+help_pause|Wstrzymaj telewizję na żywo
+help_pause_desc|Wstrzymaj lub cofnij o kilka minut. Ile, zależy od wolnego miejsca.
+help_yours_desc|Kanały, które oglądasz najczęściej, w rzędzie na stronie głównej.
+help_fav_desc|Naciśnij serce przy filmie lub serialu. Na stronie głównej będą na początku.
+help_cats_desc|Ukryj je lub zmień kolejność. Te dla dorosłych są na początku ukryte.
+help_free|Bez reklam i bez śledzenia
+help_free_desc|Stream nie ma własnego serwera. Twoje dane logowania są zapisane na tym urządzeniu w postaci zaszyfrowanej.
+only_player|Stream to tylko odtwarzacz. Dodawaj tylko to, do czego oglądania masz prawo.

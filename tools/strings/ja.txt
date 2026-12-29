@@ -36,7 +36,7 @@ guide|番組表
 next|次へ
 no_guide|番組情報がありません
 catch_up|見逃し配信
-channel_hint|OKを長押しでお気に入りに追加/削除
+channel_hint|OKを長押しでその他のオプション
 welcome|Streamへようこそ
 choose_login|どの方法で始めますか？
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|視聴履歴を消去
 clear_history_ask|「続きを見る」の内容と視聴済みマークをすべて消去しますか？
 clear|消去
 about|このアプリについて
-about_text|Stream %s。広告もトラッキングもありません。追加したソースと、そこに記載されたアドレスにのみ接続します。
+about_text|Stream %s。広告もトラッキングもありません。
 audio|音声
 subtitles|字幕
 audio_and_subtitles|音声と字幕
@@ -177,3 +177,58 @@ all_kinds|すべて
 space|空白
 voice|音声で検索
 clear_all|すべて消去
+hide_channel|チャンネルを非表示
+channel_hidden|非表示にしました。設定から再表示できます
+hidden_channels|非表示のチャンネル
+start_last|最後のチャンネルで開始
+speed|速度
+play_on_tv|テレビで再生
+play_from_phone|スマホから再生
+phone_help|テレビでStreamを開き、%1$s > %2$s に進んでください。両方を同じWi-Fiに接続してください
+tv_help|スマホで何かを再生し、「%s」を押してください。両方を同じWi-Fiに接続してください
+same_number|両方の画面に同じ番号が表示されていますか？
+matches|はい、同じです
+playing_on|%sで再生中
+tv_lacks|テレビのプロフィールに見つかりませんでした
+tv_silent|テレビが応答しませんでした
+check_updates|アップデートを確認
+check_note|押したときだけGitHubに問い合わせます
+up_to_date|最新バージョンです
+update_to|%sにアップデート
+update_note|GitHubからダウンロードし、インストール前に確認します
+update_failed|アップデートできませんでした。後でもう一度お試しください
+your_channels|よく見るチャンネル
+my_lists|マイリスト
+add_to_list|リストに追加
+new_list|新しいリスト
+delete_list|リスト「%s」を削除しますか？
+clear_also|よく見るチャンネルと、記憶した音声・字幕の設定も消去されます。
+good_to_know|知っておくと便利
+new_in|%s の新機能
+got_it|OK
+learn_more|詳しく見る
+how_to_use|Streamの使い方
+tip_hold_ok|チャンネルでOKを長押し
+tip_hold|チャンネルを長押し
+tip_hold_desc|お気に入りやリストに追加したり、非表示にしたりできます。
+tip_last|視聴中にOKを長押し
+tip_last_desc|前のチャンネルに戻ります。
+tip_own|自分好みに
+tip_own_desc|スタイルとレイアウトは「設定」で変えられます。
+tip_slide|映像の上をスライド
+tip_slide_desc|左側で明るさ、右側で音量を調整します。
+tip_send_desc|見ているものをテレビのStreamに送ります。
+news_lists_desc|映画、シリーズ、チャンネルをまとめられます。リストはそれぞれホームの1列になります。
+news_tracks_desc|映画、シリーズ、チャンネルごとに一度選ぶと、Streamが覚えます。
+news_phone_desc|スマートフォンで見ているものをこのテレビに送れます。ペア設定は「設定」で行います。
+help_multi_desc|プロバイダーとこの端末が対応していれば、最大4チャンネルを同時に表示できます。
+help_hear_desc|チャンネルを選ぶと音が出ます。もう一度選ぶと全画面になります。
+help_guide_desc|番組を選ぶと、Streamが開いていれば5分前にお知らせします。
+help_pause|ライブ放送を一時停止
+help_pause_desc|一時停止や数分の巻き戻しができます。長さは空き容量によります。
+help_yours_desc|よく見るチャンネルがホームに1列で並びます。
+help_fav_desc|映画やシリーズでハートを押すと、ホームの先頭に表示されます。
+help_cats_desc|非表示や並べ替えができます。成人向けは最初から非表示です。
+help_free|広告なし、追跡なし
+help_free_desc|Streamには独自のサーバーがありません。ログイン情報は暗号化してこの端末に保存されます。
+only_player|Streamは再生専用のアプリです。視聴する権利のあるものだけを追加してください。

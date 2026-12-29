@@ -1,0 +1,98 @@
+package xyz.marclopez.stream.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import xyz.marclopez.stream.R
+import xyz.marclopez.stream.catalog.Item
+import xyz.marclopez.stream.catalog.listName
+
+/** A card near the top, clear of the keyboard. */
+@Composable
+private fun Card(title: String, about: String?, content: @Composable ColumnScope.() -> Unit) = Box(Modifier.fillMaxSize().padding(horizontal = Side)) {
+    Column(Modifier.align(Alignment.TopCenter).padding(top = if (Hand.phone) 14.dp else 76.dp, bottom = 24.dp).widthIn(max = 420.dp).fillMaxWidth().glass(28.dp).padding(18.dp)) {
+        Text(title, Modifier.padding(horizontal = 6.dp), style = Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (about != null) Text(about, Modifier.padding(start = 6.dp, end = 6.dp, top = 3.dp), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Spacer(Modifier.height(12.dp))
+        content()
+    }
+}
+
+@Composable
+private fun Entry(m: ScreenMemory, key: String, icon: ImageVector, name: String, value: String?, on: Boolean?, initial: Boolean, onClick: () -> Unit) =
+    Focusable(m, key, onClick, scale = 1f, shape = corner(14.dp), ring = false, initial = initial, lift = false) { focused ->
+        val ink = if (focused) Ink.onHi else Ink.text
+        Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+            Sign(icon, null, 22.dp, ink)
+            Text(name, Modifier.padding(horizontal = 14.dp).weight(1f), style = Type.label, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (value != null) Text(value, style = Type.label, color = ink)
+            if (on == true) Sign(Ph.Check, stringResource(R.string.on), 20.dp, ink)
+        }
+    }
+
+/** The viewer's own lists: with an [item], to put it in or take it out; without one, to rename or delete them. */
+@Composable
+fun ListsScreen(m: ScreenMemory, item: Item?) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val p = LocalProfile.current
+    val dao = app.repo.dao
+    val lists by remember { dao.lists(p.id) }.kept(m, "lists")
+    val all by remember { dao.listed(p.id) }.kept(m, "all")
+    val within by remember { if (item == null) kotlinx.coroutines.flow.flowOf(emptyList()) else dao.listsWith(p.id, item.kind, item.key) }.kept(m, "within")
+    val have = lists ?: return
+    val inside = within ?: return
+    Card(stringResource(if (item == null) R.string.my_lists else R.string.add_to_list), item?.title) {
+        LazyColumn(Modifier.weight(1f, fill = false), m.list("lists"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(have, key = { it.id }) { l ->
+                Entry(m, "l${l.id}", Ph.List, l.name, if (item == null) "${all.orEmpty().count { it.listId == l.id }}" else null, l.id in inside, l === have.first()) {
+                    if (item == null) nav.push(Route.Naming(l)) else app.scope.launch { app.repo.toggleListed(l.id, item.kind, item.key) }
+                }
+            }
+            item(key = "new") { Entry(m, "new", Ph.Add, stringResource(R.string.new_list), null, null, have.isEmpty()) { nav.push(Route.Naming(item = item)) } }
+        }
+    }
+}
+
+@Composable
+fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val p = LocalProfile.current
+    val scope = rememberCoroutineScope()
+    var name by remember { mutableStateOf(m.values["name"] as String? ?: r.list?.name.orEmpty()) }
+    val typeNow = remember { mutableStateOf(r.list == null && m.values.put("asked", true) == null) }
+    fun save() {
+        val n = listName(name) ?: return
+        scope.launch {
+            if (r.list != null) app.repo.dao.renameList(r.list.id, n)
+            else {
+                val id = app.repo.listNamed(p.id, n) ?: return@launch
+                // A list of that name may already hold it, and must not lose it here.
+                r.item?.let { i -> if (id !in app.repo.dao.listsWith(p.id, i.kind, i.key).first()) app.repo.toggleListed(id, i.kind, i.key) }
+            }
+            nav.pop()
+        }
+    }
+    Card(r.list?.name ?: stringResource(R.string.new_list), r.item?.title) {
+        Field(m, "name", "", name, { name = it.take(40); m.values["name"] = name }, initial = true, typeNow = typeNow, hint = stringResource(R.string.new_list))
+        Row(Modifier.padding(top = 16.dp), Arrangement.spacedBy(10.dp)) {
+            Pill(m, "save", stringResource(R.string.save), ::save, enabled = listName(name) != null)
+            if (r.list != null) {
+                val ask = stringResource(R.string.delete_list, r.list.name); val yes = stringResource(R.string.delete)
+                Pill(m, "delete", yes, { nav.push(Route.Ask(ask, yes, key = r.list.name, danger = true) { nav.pop(); app.scope.launch { app.repo.dao.deleteList(r.list.id) } }) }, danger = true)
+            }
+        }
+    }
+}

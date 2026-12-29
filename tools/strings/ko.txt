@@ -36,7 +36,7 @@ guide|편성표
 next|다음
 no_guide|편성 정보 없음
 catch_up|지난 방송
-channel_hint|OK를 길게 눌러 즐겨찾기에 추가하거나 삭제하세요
+channel_hint|OK를 길게 누르면 더 많은 옵션이 표시됩니다
 welcome|Stream에 오신 것을 환영합니다
 choose_login|어떻게 시작하시겠어요?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|시청 기록 지우기
 clear_history_ask|‘이어보기’의 모든 항목과 시청 완료 표시를 모두 지울까요?
 clear|지우기
 about|정보
-about_text|Stream %s. 광고도 추적도 없습니다. 직접 추가한 소스와 그 소스에 포함된 주소에만 연결합니다.
+about_text|Stream %s. 광고도 추적도 없습니다.
 audio|오디오
 subtitles|자막
 audio_and_subtitles|오디오 및 자막
@@ -177,3 +177,58 @@ all_kinds|전체
 space|띄어쓰기
 voice|음성으로 검색
 clear_all|모두 지우기
+hide_channel|채널 숨기기
+channel_hidden|숨겼습니다. 설정에서 다시 표시할 수 있습니다
+hidden_channels|숨긴 채널
+start_last|마지막 채널로 시작
+speed|속도
+play_on_tv|TV에서 재생
+play_from_phone|휴대전화에서 재생
+phone_help|TV에서 Stream을 열고 %1$s > %2$s(으)로 이동하세요. 두 기기가 같은 Wi-Fi에 있어야 합니다
+tv_help|휴대전화에서 재생을 시작하고 ‘%s’을(를) 누르세요. 두 기기가 같은 Wi-Fi에 있어야 합니다
+same_number|두 화면의 번호가 같나요?
+matches|네, 같습니다
+playing_on|%s에서 재생 중
+tv_lacks|TV의 프로필에서 찾지 못했습니다
+tv_silent|TV가 응답하지 않았습니다
+check_updates|업데이트 확인
+check_note|누를 때만 GitHub에 문의합니다
+up_to_date|최신 버전입니다
+update_to|%s 버전으로 업데이트
+update_note|GitHub에서 다운로드하고 설치 전에 확인합니다
+update_failed|업데이트하지 못했습니다. 나중에 다시 시도하세요
+your_channels|내 채널
+my_lists|내 목록
+add_to_list|목록에 추가
+new_list|새 목록
+delete_list|“%s” 목록을 삭제할까요?
+clear_also|가장 많이 본 채널과 기억된 오디오 및 자막 설정도 지워집니다.
+good_to_know|알아두면 좋아요
+new_in|%s의 새로운 기능
+got_it|확인
+learn_more|자세히 알아보기
+how_to_use|Stream 사용 방법
+tip_hold_ok|채널에서 OK 길게 누르기
+tip_hold|채널 길게 누르기
+tip_hold_desc|즐겨찾기나 목록에 추가하거나 숨길 수 있습니다.
+tip_last|시청 중 OK 길게 누르기
+tip_last_desc|이전 채널로 돌아갑니다.
+tip_own|내 취향대로
+tip_own_desc|스타일과 레이아웃은 설정에 있습니다.
+tip_slide|화면 위에서 밀기
+tip_slide_desc|왼쪽은 밝기, 오른쪽은 음량입니다.
+tip_send_desc|보고 있는 콘텐츠를 TV의 Stream으로 보냅니다.
+news_lists_desc|영화, 시리즈, 채널을 묶어 보세요. 목록마다 홈에 한 줄로 표시됩니다.
+news_tracks_desc|영화, 시리즈, 채널마다 한 번만 고르면 Stream이 기억합니다.
+news_phone_desc|휴대전화에서 보는 콘텐츠를 이 TV로 보냅니다. 설정에서 연결하세요.
+help_multi_desc|서비스 업체와 이 기기가 지원하면 최대 네 채널을 동시에 볼 수 있습니다.
+help_hear_desc|채널을 선택하면 소리가 나옵니다. 다시 선택하면 전체 화면이 됩니다.
+help_guide_desc|프로그램을 선택하면 Stream이 열려 있을 때 5분 전에 알려 줍니다.
+help_pause|라이브 TV 일시정지
+help_pause_desc|일시정지하거나 몇 분 뒤로 갈 수 있습니다. 길이는 남은 저장 공간에 따라 다릅니다.
+help_yours_desc|가장 많이 보는 채널이 홈에 한 줄로 표시됩니다.
+help_fav_desc|영화나 시리즈에서 하트를 누르면 홈에 가장 먼저 표시됩니다.
+help_cats_desc|숨기거나 순서를 바꿀 수 있습니다. 성인용은 처음부터 숨겨져 있습니다.
+help_free|광고 없음, 추적 없음
+help_free_desc|Stream에는 자체 서버가 없습니다. 로그인 정보는 이 기기에 암호화되어 저장됩니다.
+only_player|Stream은 재생 앱일 뿐입니다. 시청할 권리가 있는 것만 추가하세요.

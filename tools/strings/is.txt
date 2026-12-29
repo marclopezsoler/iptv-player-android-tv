@@ -36,7 +36,7 @@ guide|Dagskrá
 next|Næst
 no_guide|Engar dagskrárupplýsingar
 catch_up|Liðnir dagskrárliðir
-channel_hint|Haltu OK inni til að bæta í uppáhald eða fjarlægja
+channel_hint|Haltu OK inni fyrir fleiri valkosti
 welcome|Velkomin í Stream
 choose_login|Hvernig viltu byrja?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Hreinsa áhorfsferil
 clear_history_ask|Hreinsa allt undir „Halda áfram að horfa“ og allar merkingar um áhorf?
 clear|Hreinsa
 about|Um forritið
-about_text|Stream %s. Engar auglýsingar og engin rakning. Forritið tengist aðeins veitum sem þú bætir við og slóðum sem þær vísa á.
+about_text|Stream %s. Engar auglýsingar og engin rakning.
 audio|Hljóð
 subtitles|Skjátextar
 audio_and_subtitles|Hljóð og skjátextar
@@ -177,3 +177,58 @@ all_kinds|Allt
 space|Bil
 voice|Raddleit
 clear_all|Hreinsa allt
+hide_channel|Fela rás
+channel_hidden|Falin. Þú getur birt hana aftur í stillingum
+hidden_channels|Faldar rásir
+start_last|Byrja á síðustu rás
+speed|Hraði
+play_on_tv|Spila í sjónvarpinu
+play_from_phone|Spila úr símanum
+phone_help|Opnaðu Stream í sjónvarpinu og farðu í %1$s > %2$s. Bæði tækin þurfa að vera á sama Wi-Fi
+tv_help|Spilaðu eitthvað í símanum og ýttu á „%s“. Bæði tækin þurfa að vera á sama Wi-Fi
+same_number|Er sama númer á báðum skjám?
+matches|Já, það er eins
+playing_on|Spilast í %s
+tv_lacks|Sjónvarpið fann þetta ekki í prófílnum sínum
+tv_silent|Sjónvarpið svaraði ekki
+check_updates|Leita að uppfærslum
+check_note|Spyr GitHub aðeins þegar þú ýtir hér
+up_to_date|Þú ert með nýjustu útgáfuna
+update_to|Uppfæra í %s
+update_note|Sótt af GitHub og spyr fyrir uppsetningu
+update_failed|Ekki tókst að uppfæra. Reyndu aftur síðar
+your_channels|Rásirnar þínar
+my_lists|Listarnir mínir
+add_to_list|Bæta á lista
+new_list|Nýr listi
+delete_list|Eyða listanum „%s“?
+clear_also|Hreinsar líka mest áhorfðu rásirnar og hljóð og texta sem munað var eftir.
+good_to_know|Gott að vita
+new_in|Nýtt í %s
+got_it|Skilið
+learn_more|Nánar
+how_to_use|Svona notarðu Stream
+tip_hold_ok|Haltu OK inni á rás
+tip_hold|Haltu fingri á rás
+tip_hold_desc|Bættu henni við uppáhald eða lista, eða feldu hana.
+tip_last|Haltu OK inni á meðan þú horfir
+tip_last_desc|Farðu aftur á fyrri rás.
+tip_own|Gerðu það að þínu
+tip_own_desc|Stíll og uppröðun eru í Stillingum.
+tip_slide|Strjúktu yfir myndina
+tip_slide_desc|Vinstri hlið fyrir birtu, hægri fyrir hljóðstyrk.
+tip_send_desc|Sendu það sem þú horfir á í Stream í sjónvarpinu.
+news_lists_desc|Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.
+news_tracks_desc|Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.
+news_phone_desc|Sendu það sem er í símanum í þetta sjónvarp. Paraðu hann í Stillingum.
+help_multi_desc|Allt að fjórar rásir í einu, ef þjónustan þín og þetta tæki ráða við það.
+help_hear_desc|Veldu rás til að heyra í henni. Veldu hana aftur til að fylla skjáinn.
+help_guide_desc|Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður, ef það er opið.
+help_pause|Settu beina útsendingu á bið
+help_pause_desc|Settu á bið eða farðu nokkrar mínútur aftur. Hve langt fer eftir lausu plássi.
+help_yours_desc|Rásirnar sem þú horfir mest á, í röð á Heim.
+help_fav_desc|Ýttu á hjartað við mynd eða þáttaröð. Þær birtast fyrst á Heim.
+help_cats_desc|Feldu þá eða breyttu röðinni. Fullorðinsflokkar eru faldir í byrjun.
+help_free|Engar auglýsingar og engin rakning
+help_free_desc|Stream er ekki með eigin netþjón. Innskráningin þín er geymd dulkóðuð í þessu tæki.
+only_player|Stream er aðeins spilari. Bættu aðeins við því sem þú hefur rétt til að horfa á.

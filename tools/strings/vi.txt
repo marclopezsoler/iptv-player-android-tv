@@ -36,7 +36,7 @@ guide|Lịch phát sóng
 next|Tiếp theo
 no_guide|Không có thông tin lịch phát sóng
 catch_up|Xem lại
-channel_hint|Nhấn giữ OK để thêm hoặc xóa mục yêu thích
+channel_hint|Nhấn giữ OK để xem thêm tùy chọn
 welcome|Chào mừng bạn đến với Stream
 choose_login|Bạn muốn bắt đầu bằng cách nào?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Xóa nhật ký xem
 clear_history_ask|Xóa mọi nội dung trong “Xem tiếp” và tất cả dấu đã xem?
 clear|Xóa
 about|Giới thiệu
-about_text|Stream %s. Không quảng cáo, không theo dõi. Ứng dụng chỉ kết nối với các nguồn bạn thêm và những địa chỉ có trong đó.
+about_text|Stream %s. Không quảng cáo, không theo dõi.
 audio|Âm thanh
 subtitles|Phụ đề
 audio_and_subtitles|Âm thanh và phụ đề
@@ -177,3 +177,58 @@ all_kinds|Tất cả
 space|Dấu cách
 voice|Tìm kiếm bằng giọng nói
 clear_all|Xóa tất cả
+hide_channel|Ẩn kênh
+channel_hidden|Đã ẩn. Bạn có thể hiện lại trong Cài đặt
+hidden_channels|Kênh đã ẩn
+start_last|Bắt đầu với kênh gần nhất
+speed|Tốc độ
+play_on_tv|Phát trên TV
+play_from_phone|Phát từ điện thoại
+phone_help|Trên TV, mở Stream rồi vào %1$s > %2$s. Cả hai phải dùng cùng một mạng Wi-Fi
+tv_help|Trên điện thoại, phát nội dung nào đó rồi nhấn “%s”. Cả hai phải dùng cùng một mạng Wi-Fi
+same_number|Số trên hai màn hình có giống nhau không?
+matches|Có, giống nhau
+playing_on|Đang phát trên %s
+tv_lacks|TV không tìm thấy nội dung này trong hồ sơ của nó
+tv_silent|TV không phản hồi
+check_updates|Kiểm tra bản cập nhật
+check_note|Chỉ hỏi GitHub khi bạn nhấn vào đây
+up_to_date|Bạn đang dùng phiên bản mới nhất
+update_to|Cập nhật lên %s
+update_note|Tải xuống từ GitHub và hỏi trước khi cài đặt
+update_failed|Không thể cập nhật. Hãy thử lại sau
+your_channels|Kênh của bạn
+my_lists|Danh sách của tôi
+add_to_list|Thêm vào danh sách
+new_list|Danh sách mới
+delete_list|Xóa danh sách “%s”?
+clear_also|Đồng thời xóa các kênh bạn xem nhiều nhất cùng âm thanh và phụ đề đã ghi nhớ.
+good_to_know|Nên biết
+new_in|Có gì mới trong %s
+got_it|Đã hiểu
+learn_more|Tìm hiểu thêm
+how_to_use|Cách dùng Stream
+tip_hold_ok|Nhấn giữ OK trên một kênh
+tip_hold|Nhấn giữ một kênh
+tip_hold_desc|Thêm vào mục yêu thích hoặc danh sách, hoặc ẩn kênh.
+tip_last|Nhấn giữ OK khi đang xem
+tip_last_desc|Quay lại kênh trước.
+tip_own|Theo ý bạn
+tip_own_desc|Phong cách và bố cục nằm trong Cài đặt.
+tip_slide|Vuốt trên hình
+tip_slide_desc|Bên trái chỉnh độ sáng, bên phải chỉnh âm lượng.
+tip_send_desc|Gửi nội dung đang xem đến Stream trên TV của bạn.
+news_lists_desc|Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.
+news_tracks_desc|Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.
+news_phone_desc|Gửi nội dung đang xem trên điện thoại đến TV này. Ghép đôi trong Cài đặt.
+help_multi_desc|Tối đa bốn kênh cùng lúc, nếu nhà cung cấp và thiết bị này cho phép.
+help_hear_desc|Chọn một kênh để nghe tiếng. Chọn lại để xem toàn màn hình.
+help_guide_desc|Chọn một chương trình, Stream sẽ nhắc trước 5 phút nếu đang mở.
+help_pause|Tạm dừng truyền hình trực tiếp
+help_pause_desc|Tạm dừng hoặc lùi lại vài phút. Được bao lâu tùy vào dung lượng trống.
+help_yours_desc|Các kênh bạn xem nhiều nhất, trên một hàng ở Trang chủ.
+help_fav_desc|Nhấn trái tim ở phim hoặc phim bộ. Chúng hiện đầu tiên ở Trang chủ.
+help_cats_desc|Ẩn hoặc đổi thứ tự. Danh mục người lớn được ẩn từ đầu.
+help_free|Không quảng cáo, không theo dõi
+help_free_desc|Stream không có máy chủ riêng. Thông tin đăng nhập được lưu dạng mã hóa trên thiết bị này.
+only_player|Stream chỉ là trình phát. Chỉ thêm những gì bạn có quyền xem.

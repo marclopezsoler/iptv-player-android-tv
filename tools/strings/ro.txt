@@ -36,7 +36,7 @@ guide|Ghid TV
 next|Urmează
 no_guide|Nu există informații despre program
 catch_up|Emisiuni anterioare
-channel_hint|Ține apăsat OK pentru a adăuga sau a elimina un favorit
+channel_hint|Ține apăsat OK pentru mai multe opțiuni
 welcome|Bun venit la Stream
 choose_login|Cum vrei să începi?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Șterge istoricul vizionărilor
 clear_history_ask|Ștergi tot din „Continuă vizionarea” și toate marcajele de vizionare?
 clear|Șterge
 about|Despre
-about_text|Stream %s. Fără reclame și fără urmărire. Se conectează doar la sursele adăugate de tine și la adresele indicate de ele.
+about_text|Stream %s. Fără reclame și fără urmărire.
 audio|Audio
 subtitles|Subtitrări
 audio_and_subtitles|Audio și subtitrări
@@ -177,3 +177,58 @@ all_kinds|Toate
 space|Spațiu
 voice|Căutare vocală
 clear_all|Șterge tot
+hide_channel|Ascunde canalul
+channel_hidden|Ascuns. Îl poți afișa din nou din Setări
+hidden_channels|Canale ascunse
+start_last|Pornește cu ultimul canal
+speed|Viteză
+play_on_tv|Redă pe televizor
+play_from_phone|Redare de pe telefon
+phone_help|Pe televizor, deschide Stream și mergi la %1$s > %2$s. Ambele trebuie să fie în aceeași rețea Wi-Fi
+tv_help|Pe telefon, redă ceva și apasă „%s”. Ambele trebuie să fie în aceeași rețea Wi-Fi
+same_number|Este același număr pe ambele ecrane?
+matches|Da, este același
+playing_on|Se redă pe %s
+tv_lacks|Televizorul nu l-a găsit în profilul său
+tv_silent|Televizorul nu a răspuns
+check_updates|Caută actualizări
+check_note|Întreabă GitHub doar când apeși aici
+up_to_date|Ai cea mai nouă versiune
+update_to|Actualizează la %s
+update_note|Se descarcă de pe GitHub și cere acordul înainte de instalare
+update_failed|Actualizarea nu a reușit. Încearcă mai târziu
+your_channels|Canalele tale
+my_lists|Listele mele
+add_to_list|Adaugă într-o listă
+new_list|Listă nouă
+delete_list|Ștergi lista „%s”?
+clear_also|Șterge și canalele cele mai urmărite, precum și sunetul și subtitrările reținute.
+good_to_know|Bine de știut
+new_in|Noutăți în %s
+got_it|Am înțeles
+learn_more|Află mai multe
+how_to_use|Cum folosești Stream
+tip_hold_ok|Ține apăsat OK pe un canal
+tip_hold|Ține apăsat un canal
+tip_hold_desc|Adaugă-l la favorite sau într-o listă, ori ascunde-l.
+tip_last|Ține apăsat OK în timp ce te uiți
+tip_last_desc|Revii la canalul anterior.
+tip_own|Fă-l al tău
+tip_own_desc|Stilul și dispunerea sunt în Setări.
+tip_slide|Glisează pe imagine
+tip_slide_desc|Partea stângă pentru luminozitate, dreapta pentru volum.
+tip_send_desc|Trimite ce urmărești către Stream pe televizor.
+news_lists_desc|Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.
+news_tracks_desc|Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.
+news_phone_desc|Trimite ce urmărești pe telefon către acest televizor. Asociază-l în Setări.
+help_multi_desc|Până la patru canale odată, dacă furnizorul tău și acest dispozitiv permit.
+help_hear_desc|Alege un canal ca să-l auzi. Alege-l din nou pentru ecran complet.
+help_guide_desc|Alege o emisiune și Stream te anunță cu 5 minute înainte, dacă este deschis.
+help_pause|Pune pauză la TV în direct
+help_pause_desc|Pune pauză sau dă înapoi câteva minute. Cât de mult depinde de spațiul liber.
+help_yours_desc|Canalele la care te uiți cel mai mult, pe un rând în Acasă.
+help_fav_desc|Apasă inima la un film sau serial. Apar primele în Acasă.
+help_cats_desc|Ascunde-le sau schimbă-le ordinea. Cele pentru adulți sunt ascunse la început.
+help_free|Fără reclame și fără urmărire
+help_free_desc|Stream nu are server propriu. Datele tale de conectare sunt păstrate criptat pe acest dispozitiv.
+only_player|Stream este doar un player. Adaugă numai ce ai dreptul să vizionezi.

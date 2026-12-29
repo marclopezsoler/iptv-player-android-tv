@@ -36,7 +36,7 @@ guide|Tablå
 next|Härnäst
 no_guide|Ingen programinformation
 catch_up|Tidigare program
-channel_hint|Håll in OK för att lägga till eller ta bort en favorit
+channel_hint|Håll in OK för fler alternativ
 welcome|Välkommen till Stream
 choose_login|Hur vill du börja?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Rensa visningshistorik
 clear_history_ask|Vill du rensa allt under ”Fortsätt titta” och alla markeringar för sett innehåll?
 clear|Rensa
 about|Om
-about_text|Stream %s. Ingen reklam och ingen spårning. Appen ansluter bara till källorna du lägger till och till adresserna i dem.
+about_text|Stream %s. Ingen reklam och ingen spårning.
 audio|Ljud
 subtitles|Undertexter
 audio_and_subtitles|Ljud och undertexter
@@ -177,3 +177,58 @@ all_kinds|Alla
 space|Mellanslag
 voice|Röstsökning
 clear_all|Rensa alla
+hide_channel|Dölj kanal
+channel_hidden|Dold. Du kan visa den igen i Inställningar
+hidden_channels|Dolda kanaler
+start_last|Starta med den senaste kanalen
+speed|Hastighet
+play_on_tv|Spela på tv:n
+play_from_phone|Spela från telefonen
+phone_help|Öppna Stream på tv:n och gå till %1$s > %2$s. Båda måste vara på samma wifi
+tv_help|Spela något på telefonen och tryck på ”%s”. Båda måste vara på samma wifi
+same_number|Är det samma nummer på båda skärmarna?
+matches|Ja, det är samma
+playing_on|Spelas på %s
+tv_lacks|Tv:n hittade det inte i sin profil
+tv_silent|Tv:n svarade inte
+check_updates|Sök efter uppdateringar
+check_note|Frågar GitHub bara när du trycker här
+up_to_date|Du har den senaste versionen
+update_to|Uppdatera till %s
+update_note|Hämtas från GitHub och frågar före installation
+update_failed|Det gick inte att uppdatera. Försök igen senare
+your_channels|Dina kanaler
+my_lists|Mina listor
+add_to_list|Lägg till i en lista
+new_list|Ny lista
+delete_list|Ta bort listan ”%s”?
+clear_also|Rensar även dina mest sedda kanaler samt sparade ljud- och undertextval.
+good_to_know|Bra att veta
+new_in|Nytt i %s
+got_it|Uppfattat
+learn_more|Läs mer
+how_to_use|Så använder du Stream
+tip_hold_ok|Håll in OK på en kanal
+tip_hold|Håll in en kanal
+tip_hold_desc|Lägg till den i favoriter eller en lista, eller dölj den.
+tip_last|Håll in OK medan du tittar
+tip_last_desc|Hoppa tillbaka till föregående kanal.
+tip_own|Gör den till din
+tip_own_desc|Stil och layout finns i Inställningar.
+tip_slide|Dra över bilden
+tip_slide_desc|Vänster sida för ljusstyrka, höger för volym.
+tip_send_desc|Skicka det du tittar på till Stream på din tv.
+news_lists_desc|Samla filmer, serier och kanaler. Varje lista är en rad på Hem.
+news_tracks_desc|Välj dem en gång för en film, serie eller kanal så minns Stream det.
+news_phone_desc|Skicka det du ser på mobilen till den här tv:n. Parkoppla i Inställningar.
+help_multi_desc|Upp till fyra kanaler samtidigt, om din leverantör och enheten klarar det.
+help_hear_desc|Välj en kanal för att höra den. Välj den igen för helskärm.
+help_guide_desc|Välj ett program så påminner Stream dig 5 minuter innan, om appen är öppen.
+help_pause|Pausa direktsänd tv
+help_pause_desc|Pausa eller gå tillbaka några minuter. Hur långt beror på ledigt utrymme.
+help_yours_desc|Kanalerna du tittar mest på, i en rad på Hem.
+help_fav_desc|Tryck på hjärtat på en film eller serie. De visas först på Hem.
+help_cats_desc|Dölj dem eller ändra ordningen. Vuxenkategorier är dolda från början.
+help_free|Ingen reklam och ingen spårning
+help_free_desc|Stream har ingen egen server. Din inloggning sparas krypterad på den här enheten.
+only_player|Stream är bara en spelare. Lägg bara till det du har rätt att titta på.

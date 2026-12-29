@@ -160,12 +160,36 @@ data class Progress(
     val fraction get() = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
 }
 
+/** A channel the viewer does not want to see. Kept apart from [Item], which is written anew at every refresh. */
+@Entity(primaryKeys = ["profileId", "key"])
+data class HiddenChannel(val profileId: Long, val key: String)
+
+/** How often a channel was watched. */
+@Entity(primaryKeys = ["profileId", "key"])
+data class Watched(val profileId: Long, val key: String, val times: Int, val lastAt: Long)
+
+/** The sound and subtitles chosen for a film, a whole series or a channel. Null where nothing was chosen, empty for no subtitles. */
+@Entity(primaryKeys = ["profileId", "kind", "key"])
+data class Chosen(val profileId: Long, val kind: Kind, val key: String, val audio: String? = null, val subs: String? = null)
+
+/** A list the viewer made. */
+@Entity(indices = [Index("profileId")])
+data class MyList(@PrimaryKey(autoGenerate = true) val id: Long = 0, val profileId: Long, val name: String, val createdAt: Long)
+
+@Entity(primaryKeys = ["listId", "kind", "key"])
+data class Listed(val listId: Long, val kind: Kind, val key: String, val addedAt: Long)
+
+class ListedItem(@androidx.room.Embedded val item: Item, val listId: Long)
+
 @Entity(primaryKeys = ["profileId", "channel", "start"], indices = [Index("stop")])
 data class Programme(val profileId: Long, val channel: String, val start: Long, val stop: Long, val title: String, val desc: String?)
 
+/** Leaves out single channels that were hidden. */
+private const val SHOWN = "AND NOT EXISTS (SELECT 1 FROM HiddenChannel h WHERE h.profileId = i.profileId AND h.`key` = i.`key` AND i.kind = 'LIVE') "
+
 private const val VISIBLE =
     "FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-        "WHERE i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) "
+        "WHERE i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $SHOWN"
 
 @Dao
 interface CatalogDao {
@@ -200,7 +224,7 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropProgress(p); dropProgrammes(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropProgress(p); dropProgrammes(p); dropProfile(p)
     }
 
     // Refresh
@@ -240,13 +264,14 @@ interface CatalogDao {
     @Query("SELECT i.year $VISIBLE AND i.year <= :now GROUP BY i.year HAVING COUNT(*) >= :least ORDER BY i.year DESC LIMIT 1") suspend fun newestYear(p: Long, kind: Kind, now: Int, least: Int): Int?
     @Query("SELECT i.* $VISIBLE ORDER BY c.position, i.position") suspend fun everything(p: Long, kind: Kind): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND categoryId = :c ORDER BY added DESC LIMIT :limit") suspend fun row(p: Long, kind: Kind, c: String, limit: Int): List<Item>
-    @Query("SELECT * FROM Item WHERE profileId = :p AND kind = 'LIVE' AND categoryId = :c ORDER BY position") suspend fun channels(p: Long, c: String): List<Item>
+    @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.categoryId = :c $SHOWN ORDER BY i.position") suspend fun channels(p: Long, c: String): List<Item>
     @RawQuery suspend fun page(q: SupportSQLiteQuery): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND key = :key") suspend fun item(p: Long, kind: Kind, key: String): Item?
+    @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND rawTitle = :title ORDER BY position LIMIT 1") suspend fun titled(p: Long, kind: Kind, title: String): Item?
     @Query(
         "SELECT i.* FROM ItemFts f CROSS JOIN Item i ON i.id = f.rowid " +
             "CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-            "WHERE ItemFts MATCH :match AND i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) " +
+            "WHERE ItemFts MATCH :match AND i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $SHOWN" +
             "ORDER BY CASE WHEN i.searchText = :plain THEN 0 WHEN i.searchText LIKE :plain || '%' THEN 1 ELSE 2 END, i.year DESC, i.added DESC LIMIT :limit",
     )
     suspend fun search(p: Long, kind: Kind, match: String, plain: String, limit: Int): List<Item>
@@ -270,7 +295,7 @@ interface CatalogDao {
     // Library
     @Query(
         "SELECT i.* FROM Favourite f JOIN Item i ON i.profileId = f.profileId AND i.kind = f.kind AND i.key = f.key " +
-            "WHERE f.profileId = :p AND f.kind = :kind ORDER BY f.addedAt DESC",
+            "WHERE f.profileId = :p AND f.kind = :kind $SHOWN ORDER BY f.addedAt DESC",
     )
     fun favourites(p: Long, kind: Kind): Flow<List<Item>>
     @Query("SELECT EXISTS(SELECT 1 FROM Favourite WHERE profileId = :p AND kind = :kind AND key = :key)") fun isFavourite(p: Long, kind: Kind, key: String): Flow<Boolean>
@@ -288,7 +313,48 @@ interface CatalogDao {
             "ORDER BY updatedAt DESC LIMIT 20",
     )
     fun continuing(p: Long): Flow<List<Progress>>
-    @Query("SELECT * FROM Progress WHERE profileId = :p AND kind = 'LIVE' ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
+    @Query("SELECT * FROM Progress WHERE profileId = :p AND kind = 'LIVE' AND `key` NOT IN (SELECT `key` FROM HiddenChannel WHERE profileId = :p) ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun hideChannel(h: HiddenChannel)
+    @Query("DELETE FROM HiddenChannel WHERE profileId = :p AND `key` = :key") suspend fun showChannel(p: Long, key: String)
+    @Query("SELECT i.* FROM HiddenChannel h JOIN Item i ON i.profileId = h.profileId AND i.kind = 'LIVE' AND i.`key` = h.`key` WHERE h.profileId = :p ORDER BY i.title") fun hiddenChannels(p: Long): Flow<List<Item>>
+    @Query("DELETE FROM HiddenChannel WHERE profileId = :p") suspend fun dropHidden(p: Long)
+
+    @Query("SELECT * FROM Watched WHERE profileId = :p AND `key` = :key") suspend fun watched(p: Long, key: String): Watched?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveWatched(w: Watched)
+    @Query("DELETE FROM Watched WHERE profileId = :p") suspend fun dropWatched(p: Long)
+    /** The channels watched most, once there is a habit to speak of. */
+    @Query(
+        "SELECT i.* FROM Watched w JOIN Item i ON i.profileId = w.profileId AND i.kind = 'LIVE' AND i.`key` = w.`key` " +
+            "JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
+            "WHERE w.profileId = :p AND w.times >= 3 AND c.hidden = 0 AND c.adult = 0 AND i.adult = 0 $SHOWN ORDER BY w.times DESC, w.lastAt DESC LIMIT 12",
+    )
+    fun mostWatched(p: Long): Flow<List<Item>>
+
+    @Query("SELECT * FROM Chosen WHERE profileId = :p AND kind = :kind AND `key` = :key") suspend fun chosen(p: Long, kind: Kind, key: String): Chosen?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveChosen(c: Chosen)
+    @Query("DELETE FROM Chosen WHERE profileId = :p") suspend fun dropChosen(p: Long)
+
+    /** Everything that tells what was watched. */
+    @Transaction suspend fun forgetHistory(p: Long) { dropProgress(p); dropWatched(p); dropChosen(p) }
+
+    // The viewer's own lists
+    @Query("SELECT * FROM MyList WHERE profileId = :p ORDER BY createdAt, id") fun lists(p: Long): Flow<List<MyList>>
+    @Insert suspend fun addList(l: MyList): Long
+    @Query("UPDATE MyList SET name = :name WHERE id = :id") suspend fun renameList(id: Long, name: String)
+    @Query("DELETE FROM MyList WHERE id = :id") suspend fun dropList(id: Long)
+    @Query("DELETE FROM Listed WHERE listId = :id") suspend fun emptyList(id: Long)
+    @Transaction suspend fun deleteList(id: Long) { emptyList(id); dropList(id) }
+    @Query("DELETE FROM Listed WHERE listId IN (SELECT id FROM MyList WHERE profileId = :p)") suspend fun dropEntries(p: Long)
+    @Query("DELETE FROM MyList WHERE profileId = :p") suspend fun dropLists(p: Long)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun addListed(l: Listed)
+    @Query("DELETE FROM Listed WHERE listId = :id AND kind = :kind AND `key` = :key") suspend fun removeListed(id: Long, kind: Kind, key: String): Int
+    @Query("SELECT l.listId FROM Listed l JOIN MyList m ON m.id = l.listId WHERE m.profileId = :p AND l.kind = :kind AND l.`key` = :key") fun listsWith(p: Long, kind: Kind, key: String): Flow<List<Long>>
+    @Query(
+        "SELECT i.*, l.listId FROM Listed l JOIN MyList m ON m.id = l.listId JOIN Item i ON i.profileId = m.profileId AND i.kind = l.kind AND i.`key` = l.`key` " +
+            "WHERE m.profileId = :p $SHOWN ORDER BY l.addedAt DESC",
+    )
+    fun listed(p: Long): Flow<List<ListedItem>>
 
     // Guide
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertProgrammes(l: List<Programme>)
@@ -307,16 +373,31 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class],
-    version = 4,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class],
+    version = 6,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
 
     companion object {
         fun open(context: Context, secrets: Secrets) = Room.databaseBuilder(context, Db::class.java, "stream.db")
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
+}
+
+val addLists = object : Migration(5, 6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Watched` (`profileId` INTEGER NOT NULL, `key` TEXT NOT NULL, `times` INTEGER NOT NULL, `lastAt` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `key`))")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Chosen` (`profileId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `key` TEXT NOT NULL, `audio` TEXT, `subs` TEXT, PRIMARY KEY(`profileId`, `kind`, `key`))")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `MyList` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `profileId` INTEGER NOT NULL, `name` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_MyList_profileId` ON `MyList` (`profileId`)")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Listed` (`listId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `key` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`listId`, `kind`, `key`))")
+    }
+}
+
+val addHidden = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) =
+        db.execSQL("CREATE TABLE IF NOT EXISTS `HiddenChannel` (`profileId` INTEGER NOT NULL, `key` TEXT NOT NULL, PRIMARY KEY(`profileId`, `key`))")
 }
 
 /** Films are asked about once more, since only new answers name a trailer. */

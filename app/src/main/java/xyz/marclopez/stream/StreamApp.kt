@@ -43,6 +43,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     private val db by lazy { Db.open(this, secrets) }
     val repo by lazy { Repository(db.dao(), http, secrets, filesDir) }
     val prefs by lazy { Prefs(this) }
+    val updates by lazy { Updates(this, http) }
+    val nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) }
     val homeArt by lazy { HomeArt(this) }
 
     /** Servers the viewer added. Pictures from anywhere else can be turned off. */
@@ -140,6 +142,9 @@ class Prefs(context: Context) {
     var outsideArt: Boolean get() = _art; set(v) { _art = v; store.edit().putBoolean("outsideArt", v).apply() }
     private var _preview by mutableStateOf(store.getBoolean("livePreview", true))
     var livePreview: Boolean get() = _preview; set(v) { _preview = v; store.edit().putBoolean("livePreview", v).apply() }
+    private var _startLast by mutableStateOf(store.getBoolean("startLast", false))
+    /** Opening the app goes straight to the channel watched last. */
+    var startLast: Boolean get() = _startLast; set(v) { _startLast = v; store.edit().putBoolean("startLast", v).apply() }
     var view: View get() = Look.view; set(v) { Look.view = v; store.edit().putString("view", v.name).apply() }
     var style: Style get() = Look.style; set(v) { Look.style = v; store.edit().putString("style", v.name).apply() }
     init {
@@ -164,6 +169,12 @@ class Prefs(context: Context) {
     private var _closed by mutableStateOf(store.getBoolean("closed", false))
     /** The viewer closed the session: nothing connects until they choose a profile again, also after a restart. */
     var closed: Boolean get() = _closed; set(v) { _closed = v; store.edit().putBoolean("closed", v).apply() }
+    private var _tips by mutableStateOf(store.getString("tips", "")!!)
+    /** Whether the first tips are still to be shown: "due" or "done", or empty before anybody asked. */
+    var tips: String get() = _tips; set(v) { _tips = v; store.edit().putString("tips", v).apply() }
+    private var _news by mutableStateOf(store.getString("news", "")!!)
+    /** The last version whose news were shown. */
+    var news: String get() = _news; set(v) { _news = v; store.edit().putString("news", v).apply() }
     private var _language by mutableStateOf(store.getString("language", "")!!)
     /** Language of the interface, or empty for the TV's own. */
     var language: String get() = _language; set(v) { _language = v; store.edit().putString("language", v).commit() }

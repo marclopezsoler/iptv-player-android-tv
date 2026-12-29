@@ -36,7 +36,7 @@ guide|Tv-gids
 next|Straks
 no_guide|Geen programma-informatie
 catch_up|Eerdere programma's
-channel_hint|Houd OK ingedrukt om een favoriet toe te voegen of te verwijderen
+channel_hint|Houd OK ingedrukt voor meer opties
 welcome|Welkom bij Stream
 choose_login|Hoe wil je beginnen?
 xtream|Xtream Codes
@@ -105,7 +105,7 @@ clear_history|Kijkgeschiedenis wissen
 clear_history_ask|Alles onder ‘Verder kijken’ en alle markeringen voor bekeken titels wissen?
 clear|Wissen
 about|Over
-about_text|Stream %s. Geen advertenties en geen tracking. De app maakt alleen verbinding met de bronnen die je toevoegt en de adressen die daarin staan.
+about_text|Stream %s. Geen advertenties en geen tracking.
 audio|Audio
 subtitles|Ondertiteling
 audio_and_subtitles|Audio en ondertiteling
@@ -177,3 +177,58 @@ all_kinds|Alles
 space|Spatie
 voice|Zoeken met je stem
 clear_all|Alles wissen
+hide_channel|Zender verbergen
+channel_hidden|Verborgen. Je kunt hem weer tonen via Instellingen
+hidden_channels|Verborgen zenders
+start_last|Beginnen met de laatste zender
+speed|Snelheid
+play_on_tv|Afspelen op tv
+play_from_phone|Afspelen vanaf telefoon
+phone_help|Open Stream op de tv en ga naar %1$s > %2$s. Beide moeten op dezelfde wifi zitten
+tv_help|Speel iets af op je telefoon en druk op ‘%s’. Beide moeten op dezelfde wifi zitten
+same_number|Staat op beide schermen hetzelfde nummer?
+matches|Ja, hetzelfde
+playing_on|Speelt af op %s
+tv_lacks|De tv heeft het niet gevonden in zijn profiel
+tv_silent|De tv heeft niet geantwoord
+check_updates|Controleren op updates
+check_note|Vraagt het alleen aan GitHub als je hierop drukt
+up_to_date|Je hebt de nieuwste versie
+update_to|Bijwerken naar %s
+update_note|Wordt gedownload van GitHub en vraagt het voor de installatie
+update_failed|Bijwerken is niet gelukt. Probeer het later opnieuw
+your_channels|Jouw zenders
+my_lists|Mijn lijsten
+add_to_list|Toevoegen aan een lijst
+new_list|Nieuwe lijst
+delete_list|Lijst “%s” verwijderen?
+clear_also|Wist ook je meest bekeken zenders en de onthouden audio en ondertiteling.
+good_to_know|Goed om te weten
+new_in|Nieuw in %s
+got_it|Begrepen
+learn_more|Meer informatie
+how_to_use|Zo gebruik je Stream
+tip_hold_ok|Houd OK ingedrukt op een zender
+tip_hold|Houd een zender ingedrukt
+tip_hold_desc|Voeg hem toe aan favorieten of een lijst, of verberg hem.
+tip_last|Houd OK ingedrukt tijdens het kijken
+tip_last_desc|Spring terug naar de vorige zender.
+tip_own|Maak het van jou
+tip_own_desc|Stijl en indeling vind je in Instellingen.
+tip_slide|Veeg over het beeld
+tip_slide_desc|Links voor helderheid, rechts voor volume.
+tip_send_desc|Stuur wat je kijkt naar Stream op je tv.
+news_lists_desc|Groepeer films, series en zenders. Elke lijst is een rij op Home.
+news_tracks_desc|Kies ze één keer voor een film, serie of zender en Stream onthoudt het.
+news_phone_desc|Stuur wat je op je telefoon kijkt naar deze tv. Koppel hem in Instellingen.
+help_multi_desc|Tot vier zenders tegelijk, als je aanbieder en dit apparaat dat kunnen.
+help_hear_desc|Kies een zender om hem te horen. Kies hem nog eens voor volledig scherm.
+help_guide_desc|Kies een programma en Stream waarschuwt je 5 minuten van tevoren, als het open is.
+help_pause|Pauzeer live-tv
+help_pause_desc|Pauzeer of ga een paar minuten terug. Hoe ver hangt af van de vrije ruimte.
+help_yours_desc|De zenders die je het meest kijkt, in een rij op Home.
+help_fav_desc|Druk op het hart bij een film of serie. Ze staan vooraan op Home.
+help_cats_desc|Verberg ze of wijzig de volgorde. Die voor volwassenen zijn eerst verborgen.
+help_free|Geen reclame en geen tracking
+help_free_desc|Stream heeft geen eigen server. Je login wordt versleuteld op dit apparaat bewaard.
+only_player|Stream is alleen een speler. Voeg alleen toe wat je mag bekijken.
