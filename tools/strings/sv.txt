@@ -219,9 +219,6 @@ tip_own_desc|Stil och layout finns i Inställningar.
 tip_slide|Dra över bilden
 tip_slide_desc|Vänster sida för ljusstyrka, höger för volym.
 tip_send_desc|Skicka det du tittar på till Stream på din tv.
-news_lists_desc|Samla filmer, serier och kanaler. Varje lista är en rad på Hem.
-news_tracks_desc|Välj dem en gång för en film, serie eller kanal så minns Stream det.
-news_phone_desc|Skicka det du ser på mobilen till den här tv:n. Parkoppla i Inställningar.
 help_multi_desc|Upp till fyra kanaler samtidigt, om din leverantör och enheten klarar det.
 help_hear_desc|Välj en kanal för att höra den. Välj den igen för helskärm.
 help_guide_desc|Välj ett program så påminner Stream dig 5 minuter innan, om appen är öppen.
@@ -233,3 +230,14 @@ help_cats_desc|Dölj dem eller ändra ordningen. Vuxenkategorier är dolda från
 help_free|Ingen reklam och ingen spårning
 help_free_desc|Stream har ingen egen server. Din inloggning sparas krypterad på den här enheten.
 only_player|Stream är bara en spelare. Lägg bara till det du har rätt att titta på.
+sync|Synka mellan enheter
+sync_desc|Favoriter, listor och var du slutade, via ditt eget wifi
+sync_help|Öppna den här skärmen på båda enheterna, på samma wifi. Profiler med samma inloggning synkas, utom M3U-listor. Tv:n svarar även när Stream är stängt.
+sync_never|Inte synkat än
+sync_last|Senast synkat: %s
+news_sync_desc|Börja på en skärm och fortsätt på en annan, via ditt eget wifi. Slå på det i Inställningar.
+news_favourites_desc|Nu först i Filmer, Serier och Live, var och en med sina egna.
+news_next_desc|Erbjuds under den sista halvminuten.
+news_close_desc|Bakåt på första skärmen kan stänga Stream utan att logga ut.
+news_lists_desc|Samla filmer, serier och kanaler. Varje lista är en rad på Hem.
+news_tracks_desc|Välj dem en gång för en film, serie eller kanal så minns Stream det.

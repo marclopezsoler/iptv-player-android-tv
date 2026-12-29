@@ -220,9 +220,6 @@
     <string name="tip_slide">Glissez sur l\'image</string>
     <string name="tip_slide_desc">Côté gauche pour la luminosité, droit pour le volume.</string>
     <string name="tip_send_desc">Envoyez ce que vous regardez vers Stream sur votre télé.</string>
-    <string name="news_lists_desc">Regroupez films, séries et chaînes. Chaque liste est une rangée de l\'accueil.</string>
-    <string name="news_tracks_desc">Choisissez-les une fois pour un film, une série ou une chaîne, Stream s\'en souvient.</string>
-    <string name="news_phone_desc">Envoyez ce que vous regardez sur le téléphone vers cette télé. Associez-le dans les Réglages.</string>
     <string name="help_multi_desc">Jusqu\'à quatre chaînes à la fois, si votre fournisseur et cet appareil le permettent.</string>
     <string name="help_hear_desc">Choisissez une chaîne pour l\'entendre. Choisissez-la encore pour le plein écran.</string>
     <string name="help_guide_desc">Choisissez un programme et Stream vous prévient 5 minutes avant, s\'il est ouvert.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Ni publicité ni pistage</string>
     <string name="help_free_desc">Stream n\'a pas de serveur à lui. Votre accès est enregistré chiffré sur cet appareil.</string>
     <string name="only_player">Stream n\'est qu\'un lecteur. N\'ajoutez que ce que vous avez le droit de regarder.</string>
+    <string name="sync">Synchroniser les appareils</string>
+    <string name="sync_desc">Favoris, listes et reprise de lecture, par votre propre Wi-Fi</string>
+    <string name="sync_help">Ouvrez cet écran sur les deux appareils, sur le même Wi-Fi. Les profils ayant les mêmes identifiants sont synchronisés, sauf les listes M3U. Le téléviseur répond aussi quand Stream est fermé.</string>
+    <string name="sync_never">Pas encore synchronisé</string>
+    <string name="sync_last">Dernière synchronisation : %s</string>
+    <string name="news_sync_desc">Commencez sur un écran et continuez sur un autre, par votre propre Wi-Fi. À activer dans les réglages.</string>
+    <string name="news_favourites_desc">Désormais en premier dans Films, Séries et Direct, chacun avec les siens.</string>
+    <string name="news_next_desc">Proposé pendant la dernière demi-minute.</string>
+    <string name="news_close_desc">Retour sur le premier écran permet de quitter Stream sans se déconnecter.</string>
+    <string name="news_lists_desc">Regroupez films, séries et chaînes. Chaque liste est une rangée de l\'accueil.</string>
+    <string name="news_tracks_desc">Choisissez-les une fois pour un film, une série ou une chaîne, Stream s\'en souvient.</string>
 </resources>

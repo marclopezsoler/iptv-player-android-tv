@@ -219,9 +219,6 @@ tip_own_desc|L'estil i la vista són a Configuració.
 tip_slide|Llisca sobre la imatge
 tip_slide_desc|Costat esquerre per a la brillantor, dret per al volum.
 tip_send_desc|Envia el que mires a Stream a la teva tele.
-news_lists_desc|Agrupa pel·lícules, sèries i canals. Cada llista és una fila a Inici.
-news_tracks_desc|Tria'ls un cop per a una pel·lícula, sèrie o canal i Stream ho recorda.
-news_phone_desc|Envia el que mires al mòbil a aquesta tele. Vincula'l a Configuració.
 help_multi_desc|Fins a quatre canals alhora, si el teu proveïdor i aquest dispositiu poden.
 help_hear_desc|Tria un canal per sentir-lo. Torna'l a triar per veure'l a pantalla completa.
 help_guide_desc|Tria un programa i Stream t'avisa 5 minuts abans, si està obert.
@@ -233,3 +230,14 @@ help_cats_desc|Amaga-les o canvia'n l'ordre. Les d'adults comencen amagades.
 help_free|Sense anuncis ni seguiment
 help_free_desc|Stream no té servidor propi. El teu accés es desa xifrat en aquest dispositiu.
 only_player|Stream només és un reproductor. Afegeix només el que tinguis dret a veure.
+sync|Sincronitza entre dispositius
+sync_desc|Preferits, llistes i on ho has deixat, per la teva Wi-Fi
+sync_help|Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen els perfils amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.
+sync_never|Encara no s'ha sincronitzat
+sync_last|Última sincronització: %s
+news_sync_desc|Comença en una pantalla i continua en una altra, per la teva Wi-Fi. Activa-ho a Configuració.
+news_favourites_desc|Ara surten primer a Pel·lícules, Sèries i En directe, cada secció amb els seus.
+news_next_desc|Es proposa durant l'últim mig minut.
+news_close_desc|Enrere a la primera pantalla permet sortir de Stream sense tancar la sessió.
+news_lists_desc|Agrupa pel·lícules, sèries i canals. Cada llista és una fila a Inici.
+news_tracks_desc|Tria'ls un cop per a una pel·lícula, sèrie o canal i Stream ho recorda.

@@ -219,9 +219,6 @@ tip_own_desc|风格和布局可在设置中更改。
 tip_slide|在画面上滑动
 tip_slide_desc|左侧调节亮度，右侧调节音量。
 tip_send_desc|将正在观看的内容发送到电视上的 Stream。
-news_lists_desc|将电影、剧集和频道归类。每个列表在首页显示为一行。
-news_tracks_desc|为电影、剧集或频道选择一次，Stream 就会记住。
-news_phone_desc|将手机上观看的内容发送到这台电视。可在设置中配对。
 help_multi_desc|如果服务商和此设备支持，最多可同时观看四个频道。
 help_hear_desc|选择频道即可收听其声音。再次选择可全屏显示。
 help_guide_desc|选择节目后，若 Stream 处于打开状态，会提前 5 分钟提醒你。
@@ -233,3 +230,14 @@ help_cats_desc|可隐藏或调整顺序。成人分类默认隐藏。
 help_free|无广告，无跟踪
 help_free_desc|Stream 没有自己的服务器。你的登录信息加密保存在此设备上。
 only_player|Stream 只是播放器。请只添加您有权观看的内容。
+sync|在设备之间同步
+sync_desc|通过你自己的 Wi-Fi 同步收藏、列表和观看进度
+sync_help|在同一 Wi-Fi 下的两台设备上打开此页面。登录信息相同的配置会同步，M3U 播放列表除外。关闭 Stream 后电视仍会响应。
+sync_never|尚未同步
+sync_last|上次同步：%s
+news_sync_desc|在一个屏幕开始，在另一个屏幕继续，通过你自己的 Wi-Fi。可在设置中开启。
+news_favourites_desc|现在排在电影、剧集和直播的最前面，各有各的收藏。
+news_next_desc|在最后半分钟提示。
+news_close_desc|在第一个页面按返回，可离开 Stream 而不退出登录。
+news_lists_desc|将电影、剧集和频道归类。每个列表在首页显示为一行。
+news_tracks_desc|为电影、剧集或频道选择一次，Stream 就会记住。

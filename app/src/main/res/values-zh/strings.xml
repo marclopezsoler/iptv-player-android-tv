@@ -220,9 +220,6 @@
     <string name="tip_slide">在画面上滑动</string>
     <string name="tip_slide_desc">左侧调节亮度，右侧调节音量。</string>
     <string name="tip_send_desc">将正在观看的内容发送到电视上的 Stream。</string>
-    <string name="news_lists_desc">将电影、剧集和频道归类。每个列表在首页显示为一行。</string>
-    <string name="news_tracks_desc">为电影、剧集或频道选择一次，Stream 就会记住。</string>
-    <string name="news_phone_desc">将手机上观看的内容发送到这台电视。可在设置中配对。</string>
     <string name="help_multi_desc">如果服务商和此设备支持，最多可同时观看四个频道。</string>
     <string name="help_hear_desc">选择频道即可收听其声音。再次选择可全屏显示。</string>
     <string name="help_guide_desc">选择节目后，若 Stream 处于打开状态，会提前 5 分钟提醒你。</string>
@@ -234,4 +231,15 @@
     <string name="help_free">无广告，无跟踪</string>
     <string name="help_free_desc">Stream 没有自己的服务器。你的登录信息加密保存在此设备上。</string>
     <string name="only_player">Stream 只是播放器。请只添加您有权观看的内容。</string>
+    <string name="sync">在设备之间同步</string>
+    <string name="sync_desc">通过你自己的 Wi-Fi 同步收藏、列表和观看进度</string>
+    <string name="sync_help">在同一 Wi-Fi 下的两台设备上打开此页面。登录信息相同的配置会同步，M3U 播放列表除外。关闭 Stream 后电视仍会响应。</string>
+    <string name="sync_never">尚未同步</string>
+    <string name="sync_last">上次同步：%s</string>
+    <string name="news_sync_desc">在一个屏幕开始，在另一个屏幕继续，通过你自己的 Wi-Fi。可在设置中开启。</string>
+    <string name="news_favourites_desc">现在排在电影、剧集和直播的最前面，各有各的收藏。</string>
+    <string name="news_next_desc">在最后半分钟提示。</string>
+    <string name="news_close_desc">在第一个页面按返回，可离开 Stream 而不退出登录。</string>
+    <string name="news_lists_desc">将电影、剧集和频道归类。每个列表在首页显示为一行。</string>
+    <string name="news_tracks_desc">为电影、剧集或频道选择一次，Stream 就会记住。</string>
 </resources>

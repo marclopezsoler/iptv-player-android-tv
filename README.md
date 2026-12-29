@@ -57,6 +57,9 @@ The lists are fetched only if you choose this, straight from those sites, and no
 
 ## Features
 
+- **Sync between devices**: start a film on one screen and continue on another. Favourites, lists, history and where you stopped are kept alike over your own Wi-Fi, with no server and no account. Off by default; [how to turn it on](#sync-between-devices)
+- **Favourites on every screen**: Films, Series and Live each start with their own
+- **Play on TV**: send what you are watching on the phone to Stream on the TV
 - **Multiview**: up to four channels at once, from your provider, the free lists or both. OK moves the sound, OK again fills the screen, Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
 - **Now on TV**: everything on right now, sorted into football, sport, films, news, kids and music. The sorting is a guess from the titles and channel names in the guide
 - **Pause and rewind live TV**: a few minutes, depending on the free space on the TV
@@ -75,7 +78,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - A side menu lists every category of films, series and channels
 - Three layouts (dock, rows, tiles) and three styles (Stream, liquid glass, minimal), under Settings > Appearance
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
-- Built-in player: resume, next episode (offered over the last half minute), audio and subtitle choice
+- Built-in player: resume, audio and subtitle choice, and the next episode offered over the last half minute, with a countdown
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
 - Can show what you were watching on the TV's home screen, ready to resume (off by default)
@@ -115,6 +118,25 @@ Open Stream and choose one of four ways in. Add more later in Settings; each one
 
 Stream does not sell or hand out accounts.
 
+## Sync between devices
+
+1. Log in with the same provider account on each device.
+2. On two of them, on the same Wi-Fi, open Settings > Sync between devices. Choose the other device on one, compare the six digits and confirm on both. Do this once for each pair of devices.
+
+What you watch, like or add to a list is then sent straight to the other device:
+
+| From | To | When |
+|---|---|---|
+| Phone or TV | TV | When you stop watching. The TV answers even with Stream closed, as long as it has power and Wi-Fi |
+| TV | Phone | When you open Stream on the phone, or on its next round |
+| Away from home | Your TV | Soon after the phone is back on your Wi-Fi, or at once if you open Stream |
+
+- With Stream closed, a phone makes a round about every 15 minutes while on Wi-Fi. Android decides the exact moment and may delay it to save battery.
+- TVs in different homes are kept alike by a phone that is paired with both.
+- Everybody who uses the same login shares one history. If two devices changed the same thing, the latest change wins.
+- Not synced: M3U playlists, your login, settings and searches. "Close session" pauses it on that device.
+- Guest and hotel networks often keep devices from seeing each other, and then it cannot work.
+
 ## Privacy and security
 
 ### Who the app talks to
@@ -129,6 +151,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |
 | GitHub | Only when you press "Check for updates", and when you then choose to update | Your IP address and the version you download |
 | Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your login or an address |
+| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your login or an address |
 
 Your internet provider can see which servers the TV connects to and, wherever a source uses plain `http`, everything that is sent, login included. No player can hide your IP address from the server it plays from. Requests carry no name, no identifier and no cookies: servers only see the name of the network library, which many apps share.
 
@@ -148,6 +171,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - Suggestions on film pages are worked out on the device.
 - Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
 - "Play on TV" goes straight from your phone to your TV, with nobody in between. The first time, you compare six digits on both screens; after that everything sent is encrypted. The TV can be found by other devices in your network, by its name, only while its pairing screen is open, or while Stream is open once you have paired a phone. You can remove a phone in Settings.
+- "Sync between devices" is off until you pair two devices for it, with the same six digits and the same encryption, and there is no server in between. Only profiles with the same provider and user name are synced, so everybody who uses that login shares one history. M3U playlists are not synced. While it is on, a TV keeps a small part of Stream running after you close the app, to answer your other devices, and a phone looks for your TVs about every 15 minutes, only while it is on Wi-Fi. "Close session" stops it from answering.
 - Updates are never looked for on their own. The file has to be signed with the same key as the app you have, and Android asks you before installing it.
 - Reminders are kept on the TV only, and so are your last eight searches per profile, which "Clear viewing history" also deletes.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.

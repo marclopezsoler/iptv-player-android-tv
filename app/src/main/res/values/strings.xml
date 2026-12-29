@@ -221,9 +221,6 @@
     <string name="tip_slide">Slide on the picture</string>
     <string name="tip_slide_desc">Left side for brightness, right side for volume.</string>
     <string name="tip_send_desc">Send what you\'re watching to Stream on your TV.</string>
-    <string name="news_lists_desc">Group films, series and channels. Each list is a row on Home.</string>
-    <string name="news_tracks_desc">Pick them once for a film, series or channel, and Stream remembers.</string>
-    <string name="news_phone_desc">Send what\'s on your phone to this TV. Pair it in Settings.</string>
     <string name="help_multi_desc">Up to four channels at once, if your provider and this device can.</string>
     <string name="help_hear_desc">Choose a channel to hear it. Choose it again for full screen.</string>
     <string name="help_guide_desc">Choose a programme and Stream reminds you 5 minutes before, if it is open.</string>
@@ -235,4 +232,15 @@
     <string name="help_free">No ads and no tracking</string>
     <string name="help_free_desc">Stream has no server of its own. Your login is stored encrypted on this device.</string>
     <string name="only_player">Stream is only a player. Add only what you have the right to watch.</string>
+    <string name="sync">Sync between devices</string>
+    <string name="sync_desc">Favourites, lists and where you stopped, over your own Wi-Fi</string>
+    <string name="sync_help">Open this screen on both devices, on the same Wi-Fi. Profiles with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.</string>
+    <string name="sync_never">Not synced yet</string>
+    <string name="sync_last">Last synced: %s</string>
+    <string name="news_sync_desc">Start on one screen and continue on another, over your own Wi-Fi. Turn it on in Settings.</string>
+    <string name="news_favourites_desc">Now first in Films, Series and Live, each with its own.</string>
+    <string name="news_next_desc">Offered during the last half minute.</string>
+    <string name="news_close_desc">Back on the first screen can leave Stream without logging out.</string>
+    <string name="news_lists_desc">Group films, series and channels. Each list is a row on Home.</string>
+    <string name="news_tracks_desc">Pick them once for a film, series or channel, and Stream remembers.</string>
 </resources>

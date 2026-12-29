@@ -220,9 +220,6 @@
     <string name="tip_slide">Über das Bild wischen</string>
     <string name="tip_slide_desc">Links für die Helligkeit, rechts für die Lautstärke.</string>
     <string name="tip_send_desc">Schick, was du gerade ansiehst, an Stream auf deinem Fernseher.</string>
-    <string name="news_lists_desc">Filme, Serien und Sender gruppieren. Jede Liste ist eine Reihe auf der Startseite.</string>
-    <string name="news_tracks_desc">Einmal für einen Film, eine Serie oder einen Sender wählen, Stream merkt es sich.</string>
-    <string name="news_phone_desc">Schick, was auf deinem Handy läuft, an diesen Fernseher. Koppeln in den Einstellungen.</string>
     <string name="help_multi_desc">Bis zu vier Sender gleichzeitig, wenn dein Anbieter und dieses Gerät es können.</string>
     <string name="help_hear_desc">Sender auswählen, um ihn zu hören. Noch einmal für Vollbild.</string>
     <string name="help_guide_desc">Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher, wenn es geöffnet ist.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Keine Werbung, kein Tracking</string>
     <string name="help_free_desc">Stream hat keinen eigenen Server. Dein Zugang wird verschlüsselt auf diesem Gerät gespeichert.</string>
     <string name="only_player">Stream ist nur ein Player. Füge nur hinzu, was du auch ansehen darfst.</string>
+    <string name="sync">Zwischen Geräten abgleichen</string>
+    <string name="sync_desc">Favoriten, Listen und wo du aufgehört hast, über dein eigenes WLAN</string>
+    <string name="sync_help">Öffne diese Seite auf beiden Geräten im selben WLAN. Profile mit denselben Zugangsdaten werden abgeglichen, außer M3U-Listen. Ein Fernseher antwortet auch, wenn Stream geschlossen ist.</string>
+    <string name="sync_never">Noch nicht abgeglichen</string>
+    <string name="sync_last">Zuletzt abgeglichen: %s</string>
+    <string name="news_sync_desc">Auf einem Bildschirm anfangen, auf einem anderen weiterschauen, über dein eigenes WLAN. In den Einstellungen einschalten.</string>
+    <string name="news_favourites_desc">Jetzt ganz vorn bei Filmen, Serien und Live, jeweils mit den eigenen.</string>
+    <string name="news_next_desc">Wird in der letzten halben Minute angeboten.</string>
+    <string name="news_close_desc">Zurück auf der ersten Seite kann Stream verlassen, ohne dich abzumelden.</string>
+    <string name="news_lists_desc">Filme, Serien und Sender gruppieren. Jede Liste ist eine Reihe auf der Startseite.</string>
+    <string name="news_tracks_desc">Einmal für einen Film, eine Serie oder einen Sender wählen, Stream merkt es sich.</string>
 </resources>

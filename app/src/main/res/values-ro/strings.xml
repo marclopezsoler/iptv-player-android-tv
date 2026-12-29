@@ -220,9 +220,6 @@
     <string name="tip_slide">Glisează pe imagine</string>
     <string name="tip_slide_desc">Partea stângă pentru luminozitate, dreapta pentru volum.</string>
     <string name="tip_send_desc">Trimite ce urmărești către Stream pe televizor.</string>
-    <string name="news_lists_desc">Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.</string>
-    <string name="news_tracks_desc">Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.</string>
-    <string name="news_phone_desc">Trimite ce urmărești pe telefon către acest televizor. Asociază-l în Setări.</string>
     <string name="help_multi_desc">Până la patru canale odată, dacă furnizorul tău și acest dispozitiv permit.</string>
     <string name="help_hear_desc">Alege un canal ca să-l auzi. Alege-l din nou pentru ecran complet.</string>
     <string name="help_guide_desc">Alege o emisiune și Stream te anunță cu 5 minute înainte, dacă este deschis.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Fără reclame și fără urmărire</string>
     <string name="help_free_desc">Stream nu are server propriu. Datele tale de conectare sunt păstrate criptat pe acest dispozitiv.</string>
     <string name="only_player">Stream este doar un player. Adaugă numai ce ai dreptul să vizionezi.</string>
+    <string name="sync">Sincronizare între dispozitive</string>
+    <string name="sync_desc">Favorite, liste și unde ai rămas, prin propriul Wi-Fi</string>
+    <string name="sync_help">Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează profilurile cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.</string>
+    <string name="sync_never">Încă nesincronizat</string>
+    <string name="sync_last">Ultima sincronizare: %s</string>
+    <string name="news_sync_desc">Începe pe un ecran și continuă pe altul, prin propriul Wi-Fi. Se activează din Setări.</string>
+    <string name="news_favourites_desc">Acum apar primele în Filme, Seriale și Live, fiecare secțiune cu ale ei.</string>
+    <string name="news_next_desc">Este oferit în ultima jumătate de minut.</string>
+    <string name="news_close_desc">Înapoi pe primul ecran permite ieșirea din Stream fără deconectare.</string>
+    <string name="news_lists_desc">Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.</string>
+    <string name="news_tracks_desc">Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.</string>
 </resources>

@@ -220,9 +220,6 @@
     <string name="tip_slide">Povlecite po sliki</string>
     <string name="tip_slide_desc">Leva stran za svetlost, desna za glasnost.</string>
     <string name="tip_send_desc">Pošljite to, kar gledate, v Stream na televizorju.</string>
-    <string name="news_lists_desc">Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.</string>
-    <string name="news_tracks_desc">Izberite enkrat za film, serijo ali kanal in Stream si zapomni.</string>
-    <string name="news_phone_desc">Pošljite to, kar gledate na telefonu, na ta televizor. Seznanite ga v Nastavitvah.</string>
     <string name="help_multi_desc">Do štirje kanali hkrati, če to zmoreta vaš ponudnik in ta naprava.</string>
     <string name="help_hear_desc">Izberite kanal, ki ga želite slišati. Izberite ga znova za celoten zaslon.</string>
     <string name="help_guide_desc">Izberite oddajo in Stream vas opomni 5 minut prej, če je odprt.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Brez oglasov in sledenja</string>
     <string name="help_free_desc">Stream nima lastnega strežnika. Vaša prijava je v tej napravi shranjena šifrirano.</string>
     <string name="only_player">Stream je samo predvajalnik. Dodajte samo tisto, kar imate pravico gledati.</string>
+    <string name="sync">Sinhronizacija med napravami</string>
+    <string name="sync_desc">Priljubljene, seznami in kje ste ostali, prek vašega omrežja Wi-Fi</string>
+    <string name="sync_help">Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se profili z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.</string>
+    <string name="sync_never">Še ni sinhronizirano</string>
+    <string name="sync_last">Zadnja sinhronizacija: %s</string>
+    <string name="news_sync_desc">Začnite na enem zaslonu in nadaljujte na drugem prek svojega omrežja Wi-Fi. Vklopite v Nastavitvah.</string>
+    <string name="news_favourites_desc">Zdaj so prve v Filmih, Serijah in V živo, v vsakem razdelku svoje.</string>
+    <string name="news_next_desc">Ponujena v zadnje pol minute.</string>
+    <string name="news_close_desc">Nazaj na prvem zaslonu omogoča izhod iz Streama brez odjave.</string>
+    <string name="news_lists_desc">Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.</string>
+    <string name="news_tracks_desc">Izberite enkrat za film, serijo ali kanal in Stream si zapomni.</string>
 </resources>

@@ -71,7 +71,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     if (list.isEmpty() && Kind.LIVE in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
     if (list.isEmpty()) return Message(refresh.problems[Kind.LIVE]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
 
-    var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (Hand.phone) EVERY else if (fav.isNotEmpty()) FAVOURITES else list.first().remoteId) }
+    var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (fav.isNotEmpty()) FAVOURITES else if (Hand.phone) EVERY else list.first().remoteId) }
     suspend fun read(id: String) = if (id == EVERY) repo.dao.everything(p.id, Kind.LIVE) else repo.dao.channels(p.id, id)
     val stored by loaded(m, "channels/$chosen", refresh.version, gone) {
         if (chosen == FAVOURITES) emptyList() else { delay(120); read(chosen) }
@@ -114,7 +114,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
             val at = channels.indexOfFirst { x -> x.key == c.key }
             val beside = channels.getOrNull(at + 1) ?: channels.getOrNull(at - 1)
             m.last = beside?.key; m.values["channel"] = beside?.key; m.values["at/$chosen"] = beside?.key
-            app.scope.launch { repo.dao.hideChannel(HiddenChannel(p.id, c.key)) }
+            app.scope.launch { repo.hideChannel(p.id, c.key, true) }
             app.notice.value = hiddenNow
         },
     )))

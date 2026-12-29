@@ -219,9 +219,6 @@ tip_own_desc|El estilo y la vista están en Ajustes.
 tip_slide|Desliza sobre la imagen
 tip_slide_desc|Lado izquierdo para el brillo, derecho para el volumen.
 tip_send_desc|Envía lo que estás viendo a Stream en tu tele.
-news_lists_desc|Agrupa películas, series y canales. Cada lista es una fila en Inicio.
-news_tracks_desc|Elígelos una vez para una película, serie o canal y Stream lo recuerda.
-news_phone_desc|Envía lo que ves en el móvil a esta tele. Vincúlalo en Ajustes.
 help_multi_desc|Hasta cuatro canales a la vez, si tu proveedor y este dispositivo pueden.
 help_hear_desc|Elige un canal para oírlo. Elígelo otra vez para verlo a pantalla completa.
 help_guide_desc|Elige un programa y Stream te avisa 5 minutos antes, si está abierto.
@@ -233,3 +230,14 @@ help_cats_desc|Ocúltalas o cambia su orden. Las de adultos empiezan ocultas.
 help_free|Sin anuncios ni rastreo
 help_free_desc|Stream no tiene servidor propio. Tu acceso se guarda cifrado en este dispositivo.
 only_player|Stream es solo un reproductor. Añade solo lo que tengas derecho a ver.
+sync|Sincronizar entre dispositivos
+sync_desc|Favoritos, listas y dónde lo dejaste, por tu propia wifi
+sync_help|Abre esta pantalla en los dos dispositivos, en la misma wifi. Se sincronizan los perfiles con el mismo acceso, excepto las listas M3U. El televisor también responde con Stream cerrado.
+sync_never|Aún sin sincronizar
+sync_last|Última sincronización: %s
+news_sync_desc|Empieza en una pantalla y sigue en otra, por tu propia wifi. Actívalo en Ajustes.
+news_favourites_desc|Ahora salen primero en Películas, Series y En directo, cada sección con los suyos.
+news_next_desc|Se ofrece durante el último medio minuto.
+news_close_desc|Atrás en la primera pantalla permite salir de Stream sin cerrar la sesión.
+news_lists_desc|Agrupa películas, series y canales. Cada lista es una fila en Inicio.
+news_tracks_desc|Elígelos una vez para una película, serie o canal y Stream lo recuerda.

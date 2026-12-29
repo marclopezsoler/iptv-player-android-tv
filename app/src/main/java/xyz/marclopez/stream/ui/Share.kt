@@ -38,6 +38,7 @@ import xyz.marclopez.stream.share.Handed
 import xyz.marclopez.stream.share.Tv
 import xyz.marclopez.stream.source.Kind
 import xyz.marclopez.stream.source.SourceException
+import kotlinx.coroutines.launch
 
 /** What to tell a TV about this, or null for what it could not find by itself. */
 fun Route.handed(at: Long): Handed? = when (this) {
@@ -90,6 +91,38 @@ fun PhonesScreen(m: ScreenMemory) {
                 nearby.trusted.forEachIndexed { n, p ->
                     Line(m, p.id, Ph.Mobile, p.name, null, n == 0) { nav.push(Route.Ask(p.name, gone, title = p.name, danger = true) { nearby.forget(p) }) }
                 }
+            }
+        }
+    }
+}
+
+/** The viewer's other devices, on a phone and on a TV alike. Two devices with this open can be paired for it. */
+@Composable
+fun SyncScreen(m: ScreenMemory) {
+    val app = LocalApp.current
+    val nearby = app.nearby
+    var tvs by remember { mutableStateOf<List<Tv>>(emptyList()) }
+    var chosen by remember { mutableStateOf<Tv?>(null) }
+    DisposableEffect(Unit) { nearby.syncing = true; nearby.pairing = !Hand.touch; onDispose { nearby.syncing = false; nearby.pairing = false; nearby.asking?.answer?.complete(false) } }
+    LaunchedEffect(Unit) { nearby.look { tvs = it } }
+    LaunchedEffect(chosen) { chosen?.let { tv -> if (nearby.pair(tv)) nearby.sync(tv, app.repo.book); chosen = null } }
+    val asking = nearby.asking
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Side, vertical = if (Hand.phone) 24.dp else 60.dp)) {
+        if (asking != null) Column(Modifier.widthIn(max = 560.dp).glass(28.dp).padding(30.dp)) { SameNumber(remember(asking) { ScreenMemory() }, asking) }
+        else {
+            Text(stringResource(R.string.sync), style = Type.display(if (Hand.phone) 32 else 46))
+            Text(stringResource(R.string.sync_help), Modifier.padding(top = 10.dp, bottom = 26.dp).widthIn(max = 640.dp), style = if (Hand.phone) Type.body else Type.row, color = Ink.soft)
+            Column(Modifier.widthIn(max = 560.dp), Arrangement.spacedBy(6.dp)) {
+                for (p in nearby.trusted) {
+                    val last = if (p.last > 0) stringResource(R.string.sync_last, java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(p.last))) else stringResource(R.string.sync_never)
+                    Setting(m, p.id, p.name, last.takeIf { p.sync }, on = p.sync) {
+                        nearby.sync(p, !p.sync)
+                        if (!p.sync) tvs.find { it.id == p.id }?.let { tv -> app.scope.launch { nearby.sync(tv, app.repo.book) } }
+                    }
+                }
+                val known = nearby.trusted.map { it.id }
+                for (tv in tvs) if (tv.id !in known) Setting(m, tv.id, tv.name, null, if (chosen == tv) "…" else "", Ph.Tv) { if (chosen == null) chosen = tv }
+                if (chosen == null) CircularProgressIndicator(Modifier.padding(14.dp).size(18.dp), Color.White, 2.dp)
             }
         }
     }

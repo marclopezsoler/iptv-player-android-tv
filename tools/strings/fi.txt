@@ -219,9 +219,6 @@ tip_own_desc|Tyyli ja asettelu löytyvät Asetuksista.
 tip_slide|Pyyhkäise kuvaa
 tip_slide_desc|Vasen puoli säätää kirkkautta, oikea äänenvoimakkuutta.
 tip_send_desc|Lähetä katsomasi television Streamiin.
-news_lists_desc|Ryhmittele elokuvia, sarjoja ja kanavia. Jokainen lista on rivi Etusivulla.
-news_tracks_desc|Valitse ne kerran elokuvalle, sarjalle tai kanavalle, niin Stream muistaa ne.
-news_phone_desc|Lähetä puhelimessa katsomasi tähän televisioon. Yhdistä se Asetuksissa.
 help_multi_desc|Jopa neljä kanavaa yhtä aikaa, jos palveluntarjoajasi ja tämä laite pystyvät siihen.
 help_hear_desc|Valitse kanava, jonka äänen haluat kuulla. Valitse uudelleen koko näytölle.
 help_guide_desc|Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen, jos se on auki.
@@ -233,3 +230,14 @@ help_cats_desc|Piilota niitä tai muuta järjestystä. Aikuisten kategoriat ovat
 help_free|Ei mainoksia eikä seurantaa
 help_free_desc|Streamilla ei ole omaa palvelinta. Kirjautumistietosi tallennetaan salattuina tälle laitteelle.
 only_player|Stream on vain soitin. Lisää vain sellaista, mitä sinulla on oikeus katsoa.
+sync|Synkronoi laitteiden välillä
+sync_desc|Suosikit, listat ja katselukohta oman Wi-Fi-verkkosi kautta
+sync_help|Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat profiilit synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.
+sync_never|Ei vielä synkronoitu
+sync_last|Viimeksi synkronoitu: %s
+news_sync_desc|Aloita yhdellä näytöllä ja jatka toisella oman Wi-Fi-verkkosi kautta. Ota käyttöön asetuksissa.
+news_favourites_desc|Nyt ensimmäisinä Elokuvissa, Sarjoissa ja Livessä, kussakin omansa.
+news_next_desc|Tarjotaan viimeisen puolen minuutin aikana.
+news_close_desc|Takaisin-painike ensimmäisessä näkymässä voi sulkea Streamin kirjautumatta ulos.
+news_lists_desc|Ryhmittele elokuvia, sarjoja ja kanavia. Jokainen lista on rivi Etusivulla.
+news_tracks_desc|Valitse ne kerran elokuvalle, sarjalle tai kanavalle, niin Stream muistaa ne.

@@ -22,7 +22,7 @@ def write(path, text):
     path = os.path.join(DOCS, path); os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w", encoding="utf-8").write(text)
 
 for l, t in T.items():
-    assert t.keys() == T["en"].keys() and len(t["rows"]) == 6 and len(t["say"]) == 3 and len(t["feats"]) == 8 and len(t["more"]) == 4, l
+    assert t.keys() == T["en"].keys() and len(t["rows"]) == 7 and len(t["say"]) == 3 and len(t["feats"]) == 9 and len(t["more"]) == 4, l
     a = app(l); v = {k: x for k, x in t.items() if isinstance(x, str)}
     v["w2a"] = t["w2a"].format(o=link("https://obtainium.imranr.dev", "Obtainium")); v["w3a"] = t["w3a"].format(d=link(FILE, t["w3d"]))
     v["by"] = t["by"].format(m=link("https://marclopez.xyz", "Marc López"))
@@ -33,8 +33,8 @@ for l, t in T.items():
     v["say0"] = t["say"][0]
     v.update(n1=a["free"], n2=a["xtream"], n3=a["m3u_link"], n4=a["m3u_file"])
     v["table"] = "\n".join(f'      <tr><th scope="row">{x}</th><td>{y}</td></tr>' for x, y in t["rows"])
-    more = t["more"] + t["feats"]
-    v["features"] = tabs([(img, x, y) for img, (x, y) in zip(("search", "trailer", "last", "sleep", "fav", "resume", "audio", "past", "dolby", "rate", "profiles", "cats"), more, strict=True)]); v["feat0"] = more[0][1]
+    more = t["feats"][:1] + t["more"] + t["feats"][1:]
+    v["features"] = tabs([(img, x, y) for img, (x, y) in zip(("sync", "search", "trailer", "last", "sleep", "fav", "resume", "audio", "past", "dolby", "rate", "profiles", "cats"), more, strict=True)]); v["feat0"] = more[0][1]
     v["alternates"] = "\n".join(f'<link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{url(x)}">' for x in T) + f'\n<link rel="alternate" hreflang="x-default" href="{url("en")}">'
     v["languages"] = " ".join(f'<a href="{"/" if x == "en" else f"/{x}/"}" lang="{x}" hreflang="{x}" data-lang="{x}"{" aria-current=page" if x == l else ""}>{NAMES[x]}</a>' for x in T)
     v["ld"] = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stream", "description": t["desc"], "url": url(l), "inLanguage": l, "keywords": t["keys"], "alternateName": "Stream IPTV player", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 9+, Android TV 9+, Google TV",

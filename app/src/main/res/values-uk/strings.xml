@@ -220,9 +220,6 @@
     <string name="tip_slide">Проведіть пальцем по картинці</string>
     <string name="tip_slide_desc">Ліворуч — яскравість, праворуч — гучність.</string>
     <string name="tip_send_desc">Надішліть те, що дивитеся, у Stream на телевізорі.</string>
-    <string name="news_lists_desc">Групуйте фільми, серіали та канали. Кожен список — ряд на Головній.</string>
-    <string name="news_tracks_desc">Виберіть один раз для фільму, серіалу чи каналу, і Stream запам\'ятає.</string>
-    <string name="news_phone_desc">Надішліть те, що дивитеся на телефоні, на цей телевізор. Підключіть його в Налаштуваннях.</string>
     <string name="help_multi_desc">До чотирьох каналів одночасно, якщо дозволяють провайдер і цей пристрій.</string>
     <string name="help_hear_desc">Виберіть канал, щоб чути його. Виберіть ще раз для повного екрана.</string>
     <string name="help_guide_desc">Виберіть передачу, і Stream нагадає за 5 хвилин, якщо він відкритий.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Без реклами та стеження</string>
     <string name="help_free_desc">Stream не має власного сервера. Дані для входу зберігаються на цьому пристрої зашифрованими.</string>
     <string name="only_player">Stream — це лише програвач. Додавайте тільки те, що маєте право дивитися.</string>
+    <string name="sync">Синхронізація між пристроями</string>
+    <string name="sync_desc">Обране, списки та місце зупинки через вашу мережу Wi-Fi</string>
+    <string name="sync_help">Відкрийте цей екран на обох пристроях в одній мережі Wi-Fi. Синхронізуються профілі з однаковими даними для входу, крім списків M3U. Телевізор відповідає, навіть коли Stream закрито.</string>
+    <string name="sync_never">Ще не синхронізовано</string>
+    <string name="sync_last">Остання синхронізація: %s</string>
+    <string name="news_sync_desc">Почніть на одному екрані й продовжте на іншому через свою мережу Wi-Fi. Вмикається в налаштуваннях.</string>
+    <string name="news_favourites_desc">Тепер першими у «Фільмах», «Серіалах» та «Наживо», у кожному розділі своє.</string>
+    <string name="news_next_desc">Пропонується в останні пів хвилини.</string>
+    <string name="news_close_desc">«Назад» на першому екрані дає змогу вийти зі Stream, не виходячи з акаунта.</string>
+    <string name="news_lists_desc">Групуйте фільми, серіали та канали. Кожен список — ряд на Головній.</string>
+    <string name="news_tracks_desc">Виберіть один раз для фільму, серіалу чи каналу, і Stream запам\'ятає.</string>
 </resources>

@@ -17,10 +17,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import xyz.marclopez.stream.catalog.Secrets
 import java.io.IOException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ServerSocket
@@ -43,11 +46,15 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     private var _trusted by mutableStateOf(try { Json.decodeFromString<List<Paired>>(secrets.show(store.getString("trusted", "")!!).ifEmpty { "[]" }) } catch (_: IllegalArgumentException) { emptyList() })
     val trusted: List<Paired> get() = _trusted
     private fun keep(l: List<Paired>) { _trusted = l; store.edit().putString("trusted", secrets.hide(Json.encodeToString(l))).apply() }
-    private fun trust(p: Paired) = keep((listOf(p) + trusted.filterNot { it.id == p.id }).take(20))
-    fun forget(p: Paired) = keep(trusted.filterNot { it.id == p.id })
+    @Synchronized private fun trust(p: Paired) = keep((listOf(p.copy(sync = syncing)) + trusted.filterNot { it.id == p.id }).take(20))
+    @Synchronized fun forget(p: Paired) = keep(trusted.filterNot { it.id == p.id })
+    @Synchronized private fun change(id: String, how: (Paired) -> Paired) { if (trusted.any { it.id == id }) keep(trusted.map { if (it.id == id) how(it) else it }) }
+    fun sync(p: Paired, on: Boolean) = change(p.id) { it.copy(sync = on) }
 
     /** The screen for adding a phone is open. */
     var pairing by mutableStateOf(false)
+    /** The screen for syncing is open: a device added now is one to sync with. */
+    var syncing by mutableStateOf(false)
     var asking by mutableStateOf<Asking?>(null); private set
 
     private suspend fun ask(name: String, number: String): Boolean {
@@ -57,8 +64,9 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     }
 
     /** On a TV, until cancelled: can be found by phones, and plays what a trusted one sends. */
-    suspend fun serve(play: suspend (Handed) -> Boolean) = withContext(Dispatchers.IO) {
-        val server = try { ServerSocket(0) } catch (_: IOException) { return@withContext }
+    suspend fun serve(book: () -> Book?, play: suspend (Handed) -> Boolean?) = withContext(Dispatchers.IO) {
+        // The same place every time if it is free, so that others find it without searching.
+        val server = try { ServerSocket(PORT) } catch (_: IOException) { try { ServerSocket(0) } catch (_: IOException) { return@withContext } }
         val sign = object : NsdManager.RegistrationListener {
             override fun onServiceRegistered(i: NsdServiceInfo) = Unit
             override fun onRegistrationFailed(i: NsdServiceInfo, e: Int) = Unit
@@ -77,7 +85,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
                     launch {
                         try {
                             s.soTimeout = 5000
-                            Link.within(s, 90_000) { Link.receive(s, me, { id -> trusted.find { it.id == id } }, if (pairing && asking == null) ::ask else null, ::trust, play) }
+                            Link.within(s, 90_000) { Link.receive(s, me, { id -> trusted.find { it.id == id } }, if (pairing && asking == null) ::ask else null, ::trust, book(), { p -> change(p.id) { it.copy(last = System.currentTimeMillis()) } }, play) }
                         } catch (e: Exception) { if (e is CancellationException) throw e } finally { s.close(); seats.release() }
                     }
                 }
@@ -101,6 +109,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
         try {
             // One at a time: older versions of Android cannot look up two at once.
             for ((i, here) in news) {
+                if (i.serviceName == me.id) continue // a TV hears itself too
                 if (here) details(i)?.let { tvs[i.serviceName] = it } else tvs.remove(i.serviceName)
                 found(tvs.values.toList())
             }
@@ -131,6 +140,36 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
         return reach(tv, 40_000) { Link.send(it, me, p, what) } ?: Answer.SILENT
     }
 
+    private val one = Mutex()
+    /** Compares notes with [tv]. Null when the two do not sync. Remembers where it was, for the next time. */
+    suspend fun sync(tv: Tv, book: Book): Synced? = one.withLock {
+        val p = trusted.find { it.id == tv.id && it.sync } ?: return null
+        val how = reach(tv, 60_000) { Link.sync(it, me, p, book) } ?: Synced.SILENT
+        if (how != Synced.SILENT) change(p.id) { it.copy(host = tv.host.hostAddress.orEmpty(), port = tv.port, last = if (how == Synced.DONE) System.currentTimeMillis() else it.last) }
+        how
+    }
+    /** The same with every device whose place is known from before, without searching for it. Tells which answered. */
+    suspend fun syncKnown(book: Book): Set<String> {
+        val met = HashSet<String>()
+        for (p in trusted) if (p.sync && p.host.isNotEmpty()) {
+            val at = try { InetAddress.getByName(p.host) } catch (_: IOException) { continue }
+            if (Link.near(at) && sync(Tv(p.id, p.name, at, p.port), book).let { it != null && it != Synced.SILENT }) met += p.id
+        }
+        return met
+    }
+    /** And then up to [ms] looking for those that were not where they used to be. */
+    suspend fun syncAll(book: Book, ms: Long) {
+        val met = syncKnown(book)
+        val missing = trusted.filter { it.sync && it.id !in met }.mapTo(HashSet()) { it.id }
+        if (missing.isEmpty()) return
+        val found = Channel<Tv>(Channel.UNLIMITED)
+        withTimeoutOrNull(ms) {
+            val search = launch { look { tvs -> tvs.forEach { found.trySend(it) } } }
+            for (tv in found) if (tv.id in missing && sync(tv, book).let { it != null && it != Synced.SILENT }) { missing -= tv.id; if (missing.isEmpty()) break }
+            search.cancel()
+        }
+    }
+
     /** Whether the two trust each other now. */
     suspend fun pair(tv: Tv): Boolean {
         val p = reach(tv, 75_000) { Link.pair(it, me, true, ::ask) } ?: return false
@@ -139,5 +178,5 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
         trust(p); return true
     }
 
-    private companion object { const val TYPE = "_streamshare._tcp" }
+    private companion object { const val TYPE = "_streamshare._tcp"; const val PORT = 48100 }
 }

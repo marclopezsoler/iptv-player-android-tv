@@ -37,7 +37,7 @@ import xyz.marclopez.stream.Updates
 enum class Hint { TIPS, NEWS, UPDATE }
 
 /** The version whose news the card tells. Change it only together with [news]. */
-const val NEWS = "2.4"
+const val NEWS = "2.5"
 
 /** What to show, if anything. [tips] is "due" for somebody new, "done" afterwards; [news] is the last version told about. */
 fun hintDue(tips: String, news: String): Hint? = when {
@@ -111,13 +111,17 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 @Composable private fun hold() = tip(Ph.Heart, if (Hand.touch) R.string.tip_hold else R.string.tip_hold_ok, R.string.tip_hold_desc)
 @Composable private fun last() = tip(Ph.Swap, R.string.tip_last, R.string.tip_last_desc)
 @Composable private fun slide() = tip(Ph.Sun, R.string.tip_slide, R.string.tip_slide_desc)
-@Composable private fun send() = if (Hand.touch) tip(Ph.Cast, R.string.play_on_tv, R.string.tip_send_desc) else tip(Ph.Cast, R.string.play_from_phone, R.string.news_phone_desc)
+@Composable private fun send() = tip(Ph.Cast, R.string.play_on_tv, R.string.tip_send_desc)
 @Composable private fun lists() = tip(Ph.List, R.string.my_lists, R.string.news_lists_desc)
 @Composable private fun tracks() = tip(Ph.Subtitles, R.string.audio_and_subtitles, R.string.news_tracks_desc)
+@Composable private fun next() = tip(Ph.Next, R.string.next_episode, R.string.news_next_desc)
 @Composable private fun own() = tip(Ph.Gear, R.string.tip_own, R.string.tip_own_desc)
 
 @Composable private fun tips() = if (Hand.touch) listOf(hold(), slide(), send()) else listOf(hold(), last(), own())
-@Composable private fun news() = listOf(lists(), tracks(), send())
+@Composable private fun news() = listOf(
+    tip(Ph.Swap, R.string.sync, R.string.news_sync_desc), tip(Ph.Heart, R.string.favourites, R.string.news_favourites_desc),
+    next(), tip(Ph.Leave, R.string.close_app, R.string.news_close_desc),
+)
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {
@@ -178,9 +182,10 @@ private fun topics(): List<Topic> {
         Topic("live", stringResource(R.string.live), listOf(hold(), if (Hand.touch) slide() else last(), tip(Ph.Pause, R.string.help_pause, R.string.help_pause_desc), tip(Ph.Guide, R.string.guide, R.string.help_guide_desc))),
         Topic("multi", multi, listOf(tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Sound, R.string.audio, R.string.help_hear_desc))),
         Topic("lists", stringResource(R.string.my_lists) + " · " + stringResource(R.string.favourites), listOf(lists(), tip(Ph.HeartOn, R.string.favourites, R.string.help_fav_desc), tip(Ph.Tv, R.string.your_channels, R.string.help_yours_desc))),
-        Topic("films", stringResource(R.string.films) + " · " + stringResource(R.string.series), listOf(tracks(), Tip(Ph.Skip, stringResource(R.string.speed), "0.75× – 2×"))),
+        Topic("films", stringResource(R.string.films) + " · " + stringResource(R.string.series), listOf(tracks(), next(), Tip(Ph.Skip, stringResource(R.string.speed), "0.75× – 2×"))),
         Topic("send", stringResource(if (Hand.touch) R.string.play_on_tv else R.string.play_from_phone), listOf(Tip(Ph.Cast, stringResource(if (Hand.touch) R.string.play_on_tv else R.string.play_from_phone),
             if (Hand.touch) stringResource(R.string.phone_help, stringResource(R.string.settings), stringResource(R.string.play_from_phone)) else stringResource(R.string.tv_help, stringResource(R.string.play_on_tv))))),
+        Topic("sync", stringResource(R.string.sync), listOf(tip(Ph.Swap, R.string.sync, R.string.sync_help))),
         Topic("look", stringResource(R.string.appearance), listOf(own(), tip(Ph.Tune, R.string.edit_categories, R.string.help_cats_desc))),
         Topic("privacy", stringResource(R.string.privacy), listOf(tip(Ph.Lock, R.string.help_free, R.string.help_free_desc), tip(Ph.History, R.string.clear_history, R.string.clear_also), tip(Ph.Again, R.string.check_updates, R.string.check_note))),
     )

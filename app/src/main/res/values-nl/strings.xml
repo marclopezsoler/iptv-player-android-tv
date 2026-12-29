@@ -220,9 +220,6 @@
     <string name="tip_slide">Veeg over het beeld</string>
     <string name="tip_slide_desc">Links voor helderheid, rechts voor volume.</string>
     <string name="tip_send_desc">Stuur wat je kijkt naar Stream op je tv.</string>
-    <string name="news_lists_desc">Groepeer films, series en zenders. Elke lijst is een rij op Home.</string>
-    <string name="news_tracks_desc">Kies ze één keer voor een film, serie of zender en Stream onthoudt het.</string>
-    <string name="news_phone_desc">Stuur wat je op je telefoon kijkt naar deze tv. Koppel hem in Instellingen.</string>
     <string name="help_multi_desc">Tot vier zenders tegelijk, als je aanbieder en dit apparaat dat kunnen.</string>
     <string name="help_hear_desc">Kies een zender om hem te horen. Kies hem nog eens voor volledig scherm.</string>
     <string name="help_guide_desc">Kies een programma en Stream waarschuwt je 5 minuten van tevoren, als het open is.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Geen reclame en geen tracking</string>
     <string name="help_free_desc">Stream heeft geen eigen server. Je login wordt versleuteld op dit apparaat bewaard.</string>
     <string name="only_player">Stream is alleen een speler. Voeg alleen toe wat je mag bekijken.</string>
+    <string name="sync">Synchroniseren tussen apparaten</string>
+    <string name="sync_desc">Favorieten, lijsten en waar je gebleven was, via je eigen wifi</string>
+    <string name="sync_help">Open dit scherm op beide apparaten, op dezelfde wifi. Profielen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.</string>
+    <string name="sync_never">Nog niet gesynchroniseerd</string>
+    <string name="sync_last">Laatst gesynchroniseerd: %s</string>
+    <string name="news_sync_desc">Begin op het ene scherm en ga verder op het andere, via je eigen wifi. Zet het aan in Instellingen.</string>
+    <string name="news_favourites_desc">Nu vooraan bij Films, Series en Live, elk met de eigen favorieten.</string>
+    <string name="news_next_desc">Wordt in de laatste halve minuut aangeboden.</string>
+    <string name="news_close_desc">Met Terug op het eerste scherm kun je Stream verlaten zonder uit te loggen.</string>
+    <string name="news_lists_desc">Groepeer films, series en zenders. Elke lijst is een rij op Home.</string>
+    <string name="news_tracks_desc">Kies ze één keer voor een film, serie of zender en Stream onthoudt het.</string>
 </resources>

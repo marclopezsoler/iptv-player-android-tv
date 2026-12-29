@@ -173,7 +173,7 @@ fun PlayerScreen(initial: Route) {
     DisposableEffect(Unit) {
         engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(p.id, f) } }
         engine.onRefused = { app.scope.launch { val why = repo.whyRefused(p); activity.runOnUiThread { if (engine.problem != null) engine.problem = why } } }
-        onDispose { engine.onRefused = {}; saveNow(); if (!state[1]) engine.release() }
+        onDispose { engine.onRefused = {}; saveNow(); app.syncSoon(); if (!state[1]) engine.release() }
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {

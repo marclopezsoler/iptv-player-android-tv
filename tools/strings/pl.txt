@@ -219,9 +219,6 @@ tip_own_desc|Styl i układ znajdziesz w Ustawieniach.
 tip_slide|Przesuń palcem po obrazie
 tip_slide_desc|Lewa strona to jasność, prawa to głośność.
 tip_send_desc|Wyślij to, co oglądasz, do Stream na telewizorze.
-news_lists_desc|Grupuj filmy, seriale i kanały. Każda lista to rząd na stronie głównej.
-news_tracks_desc|Wybierz raz dla filmu, serialu lub kanału, a Stream zapamięta.
-news_phone_desc|Wyślij to, co oglądasz na telefonie, na ten telewizor. Sparuj go w Ustawieniach.
 help_multi_desc|Do czterech kanałów naraz, jeśli pozwala na to dostawca i to urządzenie.
 help_hear_desc|Wybierz kanał, aby go słyszeć. Wybierz ponownie, aby włączyć pełny ekran.
 help_guide_desc|Wybierz program, a Stream przypomni o nim 5 minut wcześniej, jeśli będzie otwarty.
@@ -233,3 +230,14 @@ help_cats_desc|Ukryj je lub zmień kolejność. Te dla dorosłych są na począt
 help_free|Bez reklam i bez śledzenia
 help_free_desc|Stream nie ma własnego serwera. Twoje dane logowania są zapisane na tym urządzeniu w postaci zaszyfrowanej.
 only_player|Stream to tylko odtwarzacz. Dodawaj tylko to, do czego oglądania masz prawo.
+sync|Synchronizacja między urządzeniami
+sync_desc|Ulubione, listy i miejsce zatrzymania, przez własne Wi-Fi
+sync_help|Otwórz ten ekran na obu urządzeniach w tej samej sieci Wi-Fi. Synchronizowane są profile z tym samym logowaniem, oprócz list M3U. Telewizor odpowiada także, gdy Stream jest zamknięty.
+sync_never|Jeszcze nie zsynchronizowano
+sync_last|Ostatnia synchronizacja: %s
+news_sync_desc|Zacznij na jednym ekranie i kontynuuj na innym przez własne Wi-Fi. Włącz w Ustawieniach.
+news_favourites_desc|Teraz na początku w Filmach, Serialach i Na żywo, w każdej sekcji jej własne.
+news_next_desc|Proponowany przez ostatnie pół minuty.
+news_close_desc|Wstecz na pierwszym ekranie pozwala wyjść ze Stream bez wylogowania.
+news_lists_desc|Grupuj filmy, seriale i kanały. Każda lista to rząd na stronie głównej.
+news_tracks_desc|Wybierz raz dla filmu, serialu lub kanału, a Stream zapamięta.

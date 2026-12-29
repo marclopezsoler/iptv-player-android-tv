@@ -219,9 +219,6 @@ tip_own_desc|Mtindo na mpangilio viko kwenye Mipangilio.
 tip_slide|Telezesha kidole kwenye picha
 tip_slide_desc|Upande wa kushoto ni mwangaza, kulia ni sauti.
 tip_send_desc|Tuma unachotazama kwa Stream kwenye TV yako.
-news_lists_desc|Panga filamu, mfululizo na vituo pamoja. Kila orodha ni safu kwenye Mwanzo.
-news_tracks_desc|Chagua mara moja kwa filamu, mfululizo au kituo, na Stream itakumbuka.
-news_phone_desc|Tuma unachotazama kwenye simu kwa TV hii. Iunganishe kwenye Mipangilio.
 help_multi_desc|Hadi vituo vinne kwa wakati mmoja, ikiwa mtoa huduma wako na kifaa hiki vinaweza.
 help_hear_desc|Chagua kituo ili ukisikie. Kichague tena kwa skrini nzima.
 help_guide_desc|Chagua kipindi na Stream itakukumbusha dakika 5 kabla, ikiwa imefunguliwa.
@@ -233,3 +230,14 @@ help_cats_desc|Vifiche au ubadilishe mpangilio. Vya watu wazima hufichwa mwanzon
 help_free|Hakuna matangazo wala ufuatiliaji
 help_free_desc|Stream haina seva yake. Maelezo yako ya kuingia huhifadhiwa kwa usimbaji kwenye kifaa hiki.
 only_player|Stream ni kichezaji tu. Ongeza tu kile ulicho na haki ya kutazama.
+sync|Sawazisha kati ya vifaa
+sync_desc|Vipendwa, orodha na ulipoishia, kupitia Wi-Fi yako mwenyewe
+sync_help|Fungua skrini hii kwenye vifaa vyote viwili, kwenye Wi-Fi moja. Wasifu wenye taarifa sawa za kuingia husawazishwa, isipokuwa orodha za M3U. TV hujibu hata Stream ikiwa imefungwa.
+sync_never|Bado haijasawazishwa
+sync_last|Ilisawazishwa mwisho: %s
+news_sync_desc|Anza kwenye skrini moja na uendelee kwenye nyingine, kupitia Wi-Fi yako mwenyewe. Washa katika Mipangilio.
+news_favourites_desc|Sasa ni vya kwanza katika Filamu, Mfululizo na Moja kwa moja, kila sehemu na vyake.
+news_next_desc|Hutolewa katika nusu dakika ya mwisho.
+news_close_desc|Kitufe cha Rudi kwenye skrini ya kwanza kinaweza kufunga Stream bila kutoka kwenye akaunti.
+news_lists_desc|Panga filamu, mfululizo na vituo pamoja. Kila orodha ni safu kwenye Mwanzo.
+news_tracks_desc|Chagua mara moja kwa filamu, mfululizo au kituo, na Stream itakumbuka.

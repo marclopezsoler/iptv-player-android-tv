@@ -220,9 +220,6 @@
     <string name="tip_slide">Превуците прстом по слици</string>
     <string name="tip_slide_desc">Лева страна за осветљеност, десна за јачину звука.</string>
     <string name="tip_send_desc">Пошаљите оно што гледате у Stream на телевизору.</string>
-    <string name="news_lists_desc">Групишите филмове, серије и канале. Свака листа је ред на Почетној.</string>
-    <string name="news_tracks_desc">Изаберите једном за филм, серију или канал и Stream ће запамтити.</string>
-    <string name="news_phone_desc">Пошаљите оно што гледате на телефону на овај телевизор. Упарите га у Подешавањима.</string>
     <string name="help_multi_desc">До четири канала истовремено, ако то могу ваш провајдер и овај уређај.</string>
     <string name="help_hear_desc">Изаберите канал да бисте га чули. Изаберите га поново за цео екран.</string>
     <string name="help_guide_desc">Изаберите емисију и Stream ће вас подсетити 5 минута раније, ако је отворен.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Без реклама и без праћења</string>
     <string name="help_free_desc">Stream нема сопствени сервер. Ваша пријава се чува шифровано на овом уређају.</string>
     <string name="only_player">Stream је само плејер. Додајте само оно што имате право да гледате.</string>
+    <string name="sync">Синхронизација између уређаја</string>
+    <string name="sync_desc">Омиљено, листе и где сте стали, преко вашег Wi-Fi-ја</string>
+    <string name="sync_help">Отворите овај екран на оба уређаја, на истом Wi-Fi-ју. Синхронизују се профили са истом пријавом, осим M3U листа. Телевизор одговара и када је Stream затворен.</string>
+    <string name="sync_never">Још није синхронизовано</string>
+    <string name="sync_last">Последња синхронизација: %s</string>
+    <string name="news_sync_desc">Почните на једном екрану и наставите на другом, преко свог Wi-Fi-ја. Укључује се у Подешавањима.</string>
+    <string name="news_favourites_desc">Сада су прве у Филмовима, Серијама и Уживо, свака секција са својима.</string>
+    <string name="news_next_desc">Нуди се током последњих пола минута.</string>
+    <string name="news_close_desc">Назад на првом екрану омогућава излазак из Stream-а без одјаве.</string>
+    <string name="news_lists_desc">Групишите филмове, серије и канале. Свака листа је ред на Почетној.</string>
+    <string name="news_tracks_desc">Изаберите једном за филм, серију или канал и Stream ће запамтити.</string>
 </resources>

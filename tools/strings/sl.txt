@@ -219,9 +219,6 @@ tip_own_desc|Slog in razporeditev sta v Nastavitvah.
 tip_slide|Povlecite po sliki
 tip_slide_desc|Leva stran za svetlost, desna za glasnost.
 tip_send_desc|Pošljite to, kar gledate, v Stream na televizorju.
-news_lists_desc|Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.
-news_tracks_desc|Izberite enkrat za film, serijo ali kanal in Stream si zapomni.
-news_phone_desc|Pošljite to, kar gledate na telefonu, na ta televizor. Seznanite ga v Nastavitvah.
 help_multi_desc|Do štirje kanali hkrati, če to zmoreta vaš ponudnik in ta naprava.
 help_hear_desc|Izberite kanal, ki ga želite slišati. Izberite ga znova za celoten zaslon.
 help_guide_desc|Izberite oddajo in Stream vas opomni 5 minut prej, če je odprt.
@@ -233,3 +230,14 @@ help_cats_desc|Skrijte jih ali spremenite vrstni red. Tiste za odrasle so na za�
 help_free|Brez oglasov in sledenja
 help_free_desc|Stream nima lastnega strežnika. Vaša prijava je v tej napravi shranjena šifrirano.
 only_player|Stream je samo predvajalnik. Dodajte samo tisto, kar imate pravico gledati.
+sync|Sinhronizacija med napravami
+sync_desc|Priljubljene, seznami in kje ste ostali, prek vašega omrežja Wi-Fi
+sync_help|Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se profili z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.
+sync_never|Še ni sinhronizirano
+sync_last|Zadnja sinhronizacija: %s
+news_sync_desc|Začnite na enem zaslonu in nadaljujte na drugem prek svojega omrežja Wi-Fi. Vklopite v Nastavitvah.
+news_favourites_desc|Zdaj so prve v Filmih, Serijah in V živo, v vsakem razdelku svoje.
+news_next_desc|Ponujena v zadnje pol minute.
+news_close_desc|Nazaj na prvem zaslonu omogoča izhod iz Streama brez odjave.
+news_lists_desc|Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.
+news_tracks_desc|Izberite enkrat za film, serijo ali kanal in Stream si zapomni.

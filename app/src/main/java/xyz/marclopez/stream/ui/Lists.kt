@@ -76,7 +76,7 @@ fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
     fun save() {
         val n = listName(name) ?: return
         scope.launch {
-            if (r.list != null) app.repo.dao.renameList(r.list.id, n)
+            if (r.list != null) app.repo.renameList(r.list.id, n)
             else {
                 val id = app.repo.listNamed(p.id, n) ?: return@launch
                 // A list of that name may already hold it, and must not lose it here.
@@ -91,7 +91,7 @@ fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
             Pill(m, "save", stringResource(R.string.save), ::save, enabled = listName(name) != null)
             if (r.list != null) {
                 val ask = stringResource(R.string.delete_list, r.list.name); val yes = stringResource(R.string.delete)
-                Pill(m, "delete", yes, { nav.push(Route.Ask(ask, yes, key = r.list.name, danger = true) { nav.pop(); app.scope.launch { app.repo.dao.deleteList(r.list.id) } }) }, danger = true)
+                Pill(m, "delete", yes, { nav.push(Route.Ask(ask, yes, key = r.list.name, danger = true) { nav.pop(); app.scope.launch { app.repo.deleteList(r.list.id) } }) }, danger = true)
             }
         }
     }

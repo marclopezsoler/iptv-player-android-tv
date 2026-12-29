@@ -1,6 +1,6 @@
 """Writes dist/news.txt, to be attached to a release beside stream.apk: what the version brings, in every language of the app.
 "Check for updates" shows it before anything is downloaded. Lines are language|title|text, made from the app's own texts.
-Run: python3 tools/news.py my_lists/news_lists_desc audio_and_subtitles/news_tracks_desc play_on_tv/tip_send_desc"""
+Run: python3 tools/news.py sync/news_sync_desc favourites/news_favourites_desc next_episode/news_next_desc close_app/news_close_desc"""
 import pathlib, sys
 root = pathlib.Path(__file__).parent.parent; out = []
 for f in sorted((root / "tools/strings").glob("*.txt")):

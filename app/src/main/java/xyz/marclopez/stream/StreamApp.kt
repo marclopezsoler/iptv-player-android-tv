@@ -47,6 +47,24 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) }
     val homeArt by lazy { HomeArt(this) }
 
+    /** What to do with a title a phone sends, while there is a screen to show it on. */
+    var stage: (suspend (xyz.marclopez.stream.share.Handed) -> Boolean)? = null
+    private val listeners = HashSet<Any>()
+    private var ears: Job? = null
+    /** Answers other devices as long as at least one [who] asks for it. */
+    @Synchronized fun listen(who: Any, on: Boolean) {
+        if (on) listeners += who else listeners -= who
+        if (listeners.isEmpty()) { ears?.cancel(); ears = null }
+        else if (ears?.isActive != true) ears = scope.launch { nearby.serve({ repo.book.takeIf { !prefs.closed } }) { stage?.invoke(it) } }
+    }
+
+    private var telling: Job? = null
+    /** Tells the viewer's other devices, shortly after the last of several changes. */
+    @Synchronized fun syncSoon() {
+        telling?.cancel()
+        telling = scope.launch { delay(1500); if (!prefs.closed) withContext(NonCancellable) { nearby.syncKnown(repo.book) } }
+    }
+
     /** Servers the viewer added. Pictures from anywhere else can be turned off. */
     private val ownHosts by lazy { repo.profiles().map { l -> l.mapNotNullTo(HashSet<String?>()) { it.base.toHttpUrlOrNull()?.host } as Set<String?> }.stateIn(scope, SharingStarted.Eagerly, null) }
 
@@ -88,6 +106,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
+        scope.launch { repo.onChange = ::syncSoon }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first

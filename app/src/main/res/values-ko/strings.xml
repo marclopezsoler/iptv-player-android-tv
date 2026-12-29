@@ -220,9 +220,6 @@
     <string name="tip_slide">화면 위에서 밀기</string>
     <string name="tip_slide_desc">왼쪽은 밝기, 오른쪽은 음량입니다.</string>
     <string name="tip_send_desc">보고 있는 콘텐츠를 TV의 Stream으로 보냅니다.</string>
-    <string name="news_lists_desc">영화, 시리즈, 채널을 묶어 보세요. 목록마다 홈에 한 줄로 표시됩니다.</string>
-    <string name="news_tracks_desc">영화, 시리즈, 채널마다 한 번만 고르면 Stream이 기억합니다.</string>
-    <string name="news_phone_desc">휴대전화에서 보는 콘텐츠를 이 TV로 보냅니다. 설정에서 연결하세요.</string>
     <string name="help_multi_desc">서비스 업체와 이 기기가 지원하면 최대 네 채널을 동시에 볼 수 있습니다.</string>
     <string name="help_hear_desc">채널을 선택하면 소리가 나옵니다. 다시 선택하면 전체 화면이 됩니다.</string>
     <string name="help_guide_desc">프로그램을 선택하면 Stream이 열려 있을 때 5분 전에 알려 줍니다.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">광고 없음, 추적 없음</string>
     <string name="help_free_desc">Stream에는 자체 서버가 없습니다. 로그인 정보는 이 기기에 암호화되어 저장됩니다.</string>
     <string name="only_player">Stream은 재생 앱일 뿐입니다. 시청할 권리가 있는 것만 추가하세요.</string>
+    <string name="sync">기기 간 동기화</string>
+    <string name="sync_desc">즐겨찾기, 목록, 이어보기 위치를 내 Wi-Fi로 동기화</string>
+    <string name="sync_help">같은 Wi-Fi에 연결된 두 기기에서 이 화면을 여세요. 로그인이 같은 프로필이 동기화되며 M3U 재생목록은 제외됩니다. TV는 Stream이 닫혀 있어도 응답합니다.</string>
+    <string name="sync_never">아직 동기화되지 않음</string>
+    <string name="sync_last">마지막 동기화: %s</string>
+    <string name="news_sync_desc">한 화면에서 보던 것을 다른 화면에서 이어 보세요. 내 Wi-Fi를 사용합니다. 설정에서 켜세요.</string>
+    <string name="news_favourites_desc">이제 영화, 시리즈, 라이브 맨 앞에 각각의 즐겨찾기가 표시됩니다.</string>
+    <string name="news_next_desc">마지막 30초 동안 표시됩니다.</string>
+    <string name="news_close_desc">첫 화면에서 뒤로를 누르면 로그아웃하지 않고 Stream을 닫을 수 있습니다.</string>
+    <string name="news_lists_desc">영화, 시리즈, 채널을 묶어 보세요. 목록마다 홈에 한 줄로 표시됩니다.</string>
+    <string name="news_tracks_desc">영화, 시리즈, 채널마다 한 번만 고르면 Stream이 기억합니다.</string>
 </resources>

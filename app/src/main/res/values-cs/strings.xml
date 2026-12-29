@@ -220,9 +220,6 @@
     <string name="tip_slide">Přejeďte po obrazu</string>
     <string name="tip_slide_desc">Levá strana mění jas, pravá hlasitost.</string>
     <string name="tip_send_desc">Pošlete to, co sledujete, do aplikace Stream v televizi.</string>
-    <string name="news_lists_desc">Seskupte filmy, seriály a kanály. Každý seznam je řada na obrazovce Domů.</string>
-    <string name="news_tracks_desc">Vyberte je jednou pro film, seriál nebo kanál a Stream si je zapamatuje.</string>
-    <string name="news_phone_desc">Pošlete to, co sledujete v telefonu, do této televize. Spárujte ho v Nastavení.</string>
     <string name="help_multi_desc">Až čtyři kanály najednou, pokud to zvládne váš poskytovatel a toto zařízení.</string>
     <string name="help_hear_desc">Vyberte kanál, který chcete slyšet. Dalším výběrem ho zobrazíte na celou obrazovku.</string>
     <string name="help_guide_desc">Vyberte pořad a Stream vás upozorní 5 minut předem, pokud bude otevřený.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Žádné reklamy ani sledování</string>
     <string name="help_free_desc">Stream nemá vlastní server. Vaše přihlášení je uložené zašifrovaně v tomto zařízení.</string>
     <string name="only_player">Stream je jen přehrávač. Přidávejte jen to, na co máte právo se dívat.</string>
+    <string name="sync">Synchronizace mezi zařízeními</string>
+    <string name="sync_desc">Oblíbené, seznamy a kde jste skončili, přes vaši Wi-Fi</string>
+    <string name="sync_help">Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se profily se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.</string>
+    <string name="sync_never">Zatím nesynchronizováno</string>
+    <string name="sync_last">Poslední synchronizace: %s</string>
+    <string name="news_sync_desc">Začněte na jedné obrazovce a pokračujte na jiné přes vlastní Wi-Fi. Zapíná se v Nastavení.</string>
+    <string name="news_favourites_desc">Nově jako první ve Filmech, Seriálech i Živě, v každé sekci její vlastní.</string>
+    <string name="news_next_desc">Nabídne se během poslední půlminuty.</string>
+    <string name="news_close_desc">Zpět na první obrazovce umožní opustit Stream bez odhlášení.</string>
+    <string name="news_lists_desc">Seskupte filmy, seriály a kanály. Každý seznam je řada na obrazovce Domů.</string>
+    <string name="news_tracks_desc">Vyberte je jednou pro film, seriál nebo kanál a Stream si je zapamatuje.</string>
 </resources>

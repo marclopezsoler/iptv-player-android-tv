@@ -220,9 +220,6 @@
     <string name="tip_slide">Geser jari di atas gambar</string>
     <string name="tip_slide_desc">Sisi kiri untuk kecerahan, kanan untuk volume.</string>
     <string name="tip_send_desc">Kirim yang sedang ditonton ke Stream di TV Anda.</string>
-    <string name="news_lists_desc">Kelompokkan film, serial, dan saluran. Setiap daftar menjadi satu baris di Beranda.</string>
-    <string name="news_tracks_desc">Pilih sekali untuk film, serial, atau saluran, Stream akan mengingatnya.</string>
-    <string name="news_phone_desc">Kirim yang ditonton di ponsel ke TV ini. Pasangkan di Setelan.</string>
     <string name="help_multi_desc">Hingga empat saluran sekaligus, jika penyedia dan perangkat ini mampu.</string>
     <string name="help_hear_desc">Pilih saluran untuk mendengarnya. Pilih lagi untuk layar penuh.</string>
     <string name="help_guide_desc">Pilih acara dan Stream mengingatkan 5 menit sebelumnya, jika sedang terbuka.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Tanpa iklan dan pelacakan</string>
     <string name="help_free_desc">Stream tidak punya server sendiri. Data masuk Anda disimpan terenkripsi di perangkat ini.</string>
     <string name="only_player">Stream hanyalah pemutar. Tambahkan hanya yang berhak Anda tonton.</string>
+    <string name="sync">Sinkronkan antarperangkat</string>
+    <string name="sync_desc">Favorit, daftar, dan posisi terakhir, lewat Wi-Fi Anda sendiri</string>
+    <string name="sync_help">Buka layar ini di kedua perangkat, di Wi-Fi yang sama. Profil dengan login yang sama disinkronkan, kecuali playlist M3U. TV tetap merespons saat Stream ditutup.</string>
+    <string name="sync_never">Belum disinkronkan</string>
+    <string name="sync_last">Terakhir disinkronkan: %s</string>
+    <string name="news_sync_desc">Mulai di satu layar dan lanjutkan di layar lain, lewat Wi-Fi Anda sendiri. Aktifkan di Pengaturan.</string>
+    <string name="news_favourites_desc">Kini tampil pertama di Film, Serial, dan Live, masing-masing dengan miliknya.</string>
+    <string name="news_next_desc">Ditawarkan pada setengah menit terakhir.</string>
+    <string name="news_close_desc">Tombol Kembali di layar pertama bisa menutup Stream tanpa keluar dari akun.</string>
+    <string name="news_lists_desc">Kelompokkan film, serial, dan saluran. Setiap daftar menjadi satu baris di Beranda.</string>
+    <string name="news_tracks_desc">Pilih sekali untuk film, serial, atau saluran, Stream akan mengingatnya.</string>
 </resources>

@@ -219,9 +219,6 @@ tip_own_desc|Stilius ir išdėstymas yra Nustatymuose.
 tip_slide|Braukite per vaizdą
 tip_slide_desc|Kairė pusė – ryškumui, dešinė – garsui.
 tip_send_desc|Siųskite tai, ką žiūrite, į „Stream“ televizoriuje.
-news_lists_desc|Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.
-news_tracks_desc|Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.
-news_phone_desc|Siųskite tai, ką žiūrite telefone, į šį televizorių. Susiekite Nustatymuose.
 help_multi_desc|Iki keturių kanalų vienu metu, jei leidžia teikėjas ir šis įrenginys.
 help_hear_desc|Pasirinkite kanalą, kurį norite girdėti. Pasirinkite dar kartą, kad matytumėte per visą ekraną.
 help_guide_desc|Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes, jei bus atverta.
@@ -233,3 +230,14 @@ help_cats_desc|Paslėpkite arba pakeiskite tvarką. Skirtos suaugusiesiems iš p
 help_free|Jokių reklamų ir sekimo
 help_free_desc|„Stream“ neturi savo serverio. Prisijungimo duomenys saugomi užšifruoti šiame įrenginyje.
 only_player|„Stream“ yra tik leistuvė. Pridėkite tik tai, ką turite teisę žiūrėti.
+sync|Sinchronizuoti įrenginius
+sync_desc|Mėgstami, sąrašai ir kur sustojote, per jūsų „Wi-Fi“
+sync_help|Atidarykite šį ekraną abiejuose įrenginiuose, tame pačiame „Wi-Fi“ tinkle. Sinchronizuojami profiliai su tais pačiais prisijungimo duomenimis, išskyrus M3U sąrašus. Televizorius atsako ir tada, kai „Stream“ uždaryta.
+sync_never|Dar nesinchronizuota
+sync_last|Paskutinį kartą sinchronizuota: %s
+news_sync_desc|Pradėkite viename ekrane ir tęskite kitame per savo „Wi-Fi“. Įjungiama Nustatymuose.
+news_favourites_desc|Dabar pirmi skiltyse Filmai, Serialai ir Tiesiogiai, kiekvienoje savi.
+news_next_desc|Siūloma per paskutinę pusę minutės.
+news_close_desc|„Atgal“ pirmame ekrane leidžia išeiti iš „Stream“ neatsijungus.
+news_lists_desc|Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.
+news_tracks_desc|Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.

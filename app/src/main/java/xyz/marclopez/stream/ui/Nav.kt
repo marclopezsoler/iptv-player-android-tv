@@ -28,6 +28,8 @@ sealed interface Route {
     data class Naming(val list: xyz.marclopez.stream.catalog.MyList? = null, val item: Item? = null) : Route
     /** Phones that may play on this TV. */
     data object Phones : Route
+    /** The viewer's other devices. */
+    data object Sync : Route
     data class Guide(val category: String?) : Route
     data object Now : Route
     /** Several channels at once, beginning with [start]. */

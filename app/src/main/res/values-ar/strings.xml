@@ -220,9 +220,6 @@
     <string name="tip_slide">اسحب إصبعك على الصورة</string>
     <string name="tip_slide_desc">الجانب الأيسر للسطوع، والأيمن لمستوى الصوت.</string>
     <string name="tip_send_desc">أرسل ما تشاهده إلى Stream على تلفازك.</string>
-    <string name="news_lists_desc">اجمع الأفلام والمسلسلات والقنوات. كل قائمة صف في الرئيسية.</string>
-    <string name="news_tracks_desc">اخترها مرة واحدة لفيلم أو مسلسل أو قناة، وسيتذكرها Stream.</string>
-    <string name="news_phone_desc">أرسل ما تشاهده على هاتفك إلى هذا التلفاز. اقرنه من الإعدادات.</string>
     <string name="help_multi_desc">حتى أربع قنوات في وقت واحد، إذا سمح بذلك مزودك وهذا الجهاز.</string>
     <string name="help_hear_desc">اختر قناة لتسمعها. اخترها مرة أخرى لملء الشاشة.</string>
     <string name="help_guide_desc">اختر برنامجًا وسيذكّرك Stream قبله بخمس دقائق، إذا كان مفتوحًا.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">بلا إعلانات ولا تتبع</string>
     <string name="help_free_desc">ليس لدى Stream خادم خاص به. تُحفظ بيانات دخولك مشفرة على هذا الجهاز.</string>
     <string name="only_player">‏Stream مجرد مشغّل. أضف فقط ما يحق لك مشاهدته.</string>
+    <string name="sync">المزامنة بين الأجهزة</string>
+    <string name="sync_desc">المفضلة والقوائم وموضع التوقف، عبر شبكة Wi-Fi لديك</string>
+    <string name="sync_help">افتح هذه الشاشة على الجهازين وعلى شبكة Wi-Fi نفسها. تتم مزامنة الملفات الشخصية ذات بيانات الدخول نفسها، باستثناء قوائم M3U. يبقى التلفاز مستجيبًا حتى عند إغلاق Stream.</string>
+    <string name="sync_never">لم تتم المزامنة بعد</string>
+    <string name="sync_last">آخر مزامنة: %s</string>
+    <string name="news_sync_desc">ابدأ على شاشة وأكمل على أخرى عبر شبكة Wi-Fi لديك. فعّلها من الإعدادات.</string>
+    <string name="news_favourites_desc">أصبحت أولًا في الأفلام والمسلسلات والبث المباشر، لكل قسم مفضلته.</string>
+    <string name="news_next_desc">تُعرض خلال نصف الدقيقة الأخير.</string>
+    <string name="news_close_desc">زر الرجوع في الشاشة الأولى يتيح الخروج من Stream دون تسجيل الخروج.</string>
+    <string name="news_lists_desc">اجمع الأفلام والمسلسلات والقنوات. كل قائمة صف في الرئيسية.</string>
+    <string name="news_tracks_desc">اخترها مرة واحدة لفيلم أو مسلسل أو قناة، وسيتذكرها Stream.</string>
 </resources>

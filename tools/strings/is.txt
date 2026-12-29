@@ -219,9 +219,6 @@ tip_own_desc|Stíll og uppröðun eru í Stillingum.
 tip_slide|Strjúktu yfir myndina
 tip_slide_desc|Vinstri hlið fyrir birtu, hægri fyrir hljóðstyrk.
 tip_send_desc|Sendu það sem þú horfir á í Stream í sjónvarpinu.
-news_lists_desc|Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.
-news_tracks_desc|Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.
-news_phone_desc|Sendu það sem er í símanum í þetta sjónvarp. Paraðu hann í Stillingum.
 help_multi_desc|Allt að fjórar rásir í einu, ef þjónustan þín og þetta tæki ráða við það.
 help_hear_desc|Veldu rás til að heyra í henni. Veldu hana aftur til að fylla skjáinn.
 help_guide_desc|Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður, ef það er opið.
@@ -233,3 +230,14 @@ help_cats_desc|Feldu þá eða breyttu röðinni. Fullorðinsflokkar eru faldir 
 help_free|Engar auglýsingar og engin rakning
 help_free_desc|Stream er ekki með eigin netþjón. Innskráningin þín er geymd dulkóðuð í þessu tæki.
 only_player|Stream er aðeins spilari. Bættu aðeins við því sem þú hefur rétt til að horfa á.
+sync|Samstilla milli tækja
+sync_desc|Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi
+sync_help|Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Prófílar með sömu innskráningu eru samstilltir, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.
+sync_never|Ekki samstillt enn
+sync_last|Síðast samstillt: %s
+news_sync_desc|Byrjaðu á einum skjá og haltu áfram á öðrum um þitt eigið Wi-Fi. Kveiktu á því í Stillingum.
+news_favourites_desc|Nú fremst í Kvikmyndum, Þáttaröðum og Beinni, hvert með sitt.
+news_next_desc|Boðið síðustu hálfu mínútuna.
+news_close_desc|Til baka á fyrsta skjánum getur lokað Stream án þess að skrá þig út.
+news_lists_desc|Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.
+news_tracks_desc|Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.

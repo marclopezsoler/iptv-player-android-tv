@@ -220,9 +220,6 @@
     <string name="tip_slide">Dra över bilden</string>
     <string name="tip_slide_desc">Vänster sida för ljusstyrka, höger för volym.</string>
     <string name="tip_send_desc">Skicka det du tittar på till Stream på din tv.</string>
-    <string name="news_lists_desc">Samla filmer, serier och kanaler. Varje lista är en rad på Hem.</string>
-    <string name="news_tracks_desc">Välj dem en gång för en film, serie eller kanal så minns Stream det.</string>
-    <string name="news_phone_desc">Skicka det du ser på mobilen till den här tv:n. Parkoppla i Inställningar.</string>
     <string name="help_multi_desc">Upp till fyra kanaler samtidigt, om din leverantör och enheten klarar det.</string>
     <string name="help_hear_desc">Välj en kanal för att höra den. Välj den igen för helskärm.</string>
     <string name="help_guide_desc">Välj ett program så påminner Stream dig 5 minuter innan, om appen är öppen.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Ingen reklam och ingen spårning</string>
     <string name="help_free_desc">Stream har ingen egen server. Din inloggning sparas krypterad på den här enheten.</string>
     <string name="only_player">Stream är bara en spelare. Lägg bara till det du har rätt att titta på.</string>
+    <string name="sync">Synka mellan enheter</string>
+    <string name="sync_desc">Favoriter, listor och var du slutade, via ditt eget wifi</string>
+    <string name="sync_help">Öppna den här skärmen på båda enheterna, på samma wifi. Profiler med samma inloggning synkas, utom M3U-listor. Tv:n svarar även när Stream är stängt.</string>
+    <string name="sync_never">Inte synkat än</string>
+    <string name="sync_last">Senast synkat: %s</string>
+    <string name="news_sync_desc">Börja på en skärm och fortsätt på en annan, via ditt eget wifi. Slå på det i Inställningar.</string>
+    <string name="news_favourites_desc">Nu först i Filmer, Serier och Live, var och en med sina egna.</string>
+    <string name="news_next_desc">Erbjuds under den sista halvminuten.</string>
+    <string name="news_close_desc">Bakåt på första skärmen kan stänga Stream utan att logga ut.</string>
+    <string name="news_lists_desc">Samla filmer, serier och kanaler. Varje lista är en rad på Hem.</string>
+    <string name="news_tracks_desc">Välj dem en gång för en film, serie eller kanal så minns Stream det.</string>
 </resources>

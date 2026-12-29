@@ -219,9 +219,6 @@ tip_own_desc|Estiloa eta antolaera Ezarpenetan daude.
 tip_slide|Irristatu hatza irudian
 tip_slide_desc|Ezkerraldea distirarako, eskuinaldea bolumenerako.
 tip_send_desc|Bidali ikusten ari zarena zure telebistako Stream-era.
-news_lists_desc|Taldekatu filmak, serieak eta kanalak. Zerrenda bakoitza Hasierako errenkada bat da.
-news_tracks_desc|Aukeratu behin film, serie edo kanal baterako, eta Stream-ek gogoratuko du.
-news_phone_desc|Bidali mugikorrean ikusten duzuna telebista honetara. Lotu Ezarpenetan.
 help_multi_desc|Lau kanal gehienez aldi berean, zure hornitzaileak eta gailu honek ahal badute.
 help_hear_desc|Aukeratu kanal bat entzuteko. Aukeratu berriro pantaila osoan ikusteko.
 help_guide_desc|Aukeratu saio bat eta Stream-ek 5 minutu lehenago abisatuko dizu, irekita badago.
@@ -233,3 +230,14 @@ help_cats_desc|Ezkutatu edo aldatu ordena. Helduentzakoak ezkutatuta hasten dira
 help_free|Iragarkirik eta jarraipenik gabe
 help_free_desc|Stream-ek ez du zerbitzari propiorik. Zure sarbidea zifratuta gordetzen da gailu honetan.
 only_player|Stream erreproduzigailu bat baino ez da. Gehitu ikusteko eskubidea duzuna bakarrik.
+sync|Sinkronizatu gailuen artean
+sync_desc|Gogokoak, zerrendak eta non utzi duzun, zure Wi-Fi sarearen bidez
+sync_help|Ireki pantaila hau bi gailuetan, Wi-Fi berean. Sarbide bera duten profilak sinkronizatzen dira, M3U zerrendak izan ezik. Telebistak Stream itxita dagoela ere erantzuten du.
+sync_never|Oraindik sinkronizatu gabe
+sync_last|Azken sinkronizazioa: %s
+news_sync_desc|Hasi pantaila batean eta jarraitu beste batean, zure Wi-Fi sarearen bidez. Aktibatu Ezarpenetan.
+news_favourites_desc|Orain lehenak dira Filmak, Telesailak eta Zuzenean ataletan, bakoitzak bereak.
+news_next_desc|Azken minutu erdian eskaintzen da.
+news_close_desc|Lehen pantailan Atzera sakatuta, Stream utzi dezakezu saioa itxi gabe.
+news_lists_desc|Taldekatu filmak, serieak eta kanalak. Zerrenda bakoitza Hasierako errenkada bat da.
+news_tracks_desc|Aukeratu behin film, serie edo kanal baterako, eta Stream-ek gogoratuko du.

@@ -220,9 +220,6 @@
     <string name="tip_slide">החלקה על התמונה</string>
     <string name="tip_slide_desc">צד שמאל לבהירות, צד ימין לעוצמת הקול.</string>
     <string name="tip_send_desc">שליחת מה שצופים בו אל Stream בטלוויזיה.</string>
-    <string name="news_lists_desc">קיבוץ סרטים, סדרות וערוצים. כל רשימה היא שורה במסך הבית.</string>
-    <string name="news_tracks_desc">בוחרים פעם אחת לסרט, לסדרה או לערוץ, ו-Stream זוכר.</string>
-    <string name="news_phone_desc">שליחת מה שצופים בו בטלפון אל הטלוויזיה הזאת. מצמידים בהגדרות.</string>
     <string name="help_multi_desc">עד ארבעה ערוצים בו-זמנית, אם הספק והמכשיר הזה מאפשרים.</string>
     <string name="help_hear_desc">בוחרים ערוץ כדי לשמוע אותו. בחירה נוספת מציגה אותו במסך מלא.</string>
     <string name="help_guide_desc">בוחרים תוכנית, ו-Stream מזכיר 5 דקות לפני, אם הוא פתוח.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">בלי פרסומות ובלי מעקב</string>
     <string name="help_free_desc">ל-Stream אין שרת משלו. פרטי הכניסה נשמרים מוצפנים במכשיר הזה.</string>
     <string name="only_player">‏Stream הוא רק נגן. יש להוסיף רק תוכן שמותר לך לצפות בו.</string>
+    <string name="sync">סנכרון בין מכשירים</string>
+    <string name="sync_desc">מועדפים, רשימות והמקום שבו עצרת, דרך ה-Wi-Fi שלך</string>
+    <string name="sync_help">יש לפתוח את המסך הזה בשני המכשירים, באותה רשת Wi-Fi. פרופילים עם אותם פרטי כניסה מסונכרנים, מלבד רשימות M3U. הטלוויזיה עונה גם כש-Stream סגור.</string>
+    <string name="sync_never">עדיין לא סונכרן</string>
+    <string name="sync_last">סנכרון אחרון: %s</string>
+    <string name="news_sync_desc">מתחילים במסך אחד וממשיכים באחר, דרך ה-Wi-Fi שלך. מפעילים בהגדרות.</string>
+    <string name="news_favourites_desc">עכשיו ראשונים בסרטים, בסדרות ובשידור חי, לכל אחד משלו.</string>
+    <string name="news_next_desc">מוצע בחצי הדקה האחרונה.</string>
+    <string name="news_close_desc">״חזרה״ במסך הראשון מאפשרת לצאת מ-Stream בלי להתנתק.</string>
+    <string name="news_lists_desc">קיבוץ סרטים, סדרות וערוצים. כל רשימה היא שורה במסך הבית.</string>
+    <string name="news_tracks_desc">בוחרים פעם אחת לסרט, לסדרה או לערוץ, ו-Stream זוכר.</string>
 </resources>

@@ -1,0 +1,120 @@
+package xyz.marclopez.stream.catalog
+
+import androidx.room.Entity
+import kotlinx.serialization.Serializable
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import xyz.marclopez.stream.source.Kind
+import java.security.MessageDigest
+
+/** When something was last changed, for what does not say so itself, and what was removed: without it, a removal would come back from the next device. */
+@Entity(primaryKeys = ["profileId", "what", "key"])
+data class Change(val profileId: Long, val what: String, val key: String, val at: Long, val gone: Boolean)
+
+/** One thing two devices may disagree about. The later [at] wins. It names titles by the provider's own numbers, never by address. */
+@Serializable
+data class Note(
+    val what: String, val key: String, val at: Long, val gone: Boolean = false,
+    val text: String? = null, val more: String? = null, val from: Long = 0, val length: Long = 0,
+    val seen: Boolean = false, val season: Int = 0, val number: Int = 0,
+)
+
+object What {
+    const val FAVOURITE = "fav"; const val PROGRESS = "seen"; const val HIDDEN = "hide"; const val CHOSEN = "pick"
+    const val LIST = "list"; const val LISTED = "in"
+    /** The history was cleared: nothing watched before that counts. */
+    const val CLEARED = "past"
+}
+
+fun keyOf(kind: Kind, key: String) = "${kind.name}|$key"
+private fun kindOf(s: String): Pair<Kind, String>? = Kind.entries.find { it.name == s.substringBefore('|') }?.takeIf { '|' in s }?.let { it to s.substringAfter('|') }
+
+/**
+ * What two devices must share for their profiles to be the same one, or null if they never can be.
+ * Playlists are left out: every device gives their entries names only it can make.
+ */
+fun Profile.identity(secrets: Secrets): String? = when (login) {
+    Login.XTREAM -> base.toHttpUrlOrNull()?.host?.let { "xtream|$it|" + secrets.open(secret).username }
+    Login.FREE -> "free|$base"
+    else -> null
+}
+
+/** The same for two devices that hold the same notes. */
+fun digest(notes: List<Note>): String = MessageDigest.getInstance("SHA-256").run {
+    notes.map { it.toString() }.sorted().forEach { update(it.toByteArray()); update(10) }
+    digest().joinToString("") { "%02x".format(it) }
+}
+
+internal suspend fun CatalogDao.collectNotes(p: Long): List<Note> = buildList {
+    val changes = changes(p).associateBy { it.what to it.key }
+    fun at(what: String, key: String, otherwise: Long) = changes[what to key]?.takeIf { !it.gone }?.at ?: otherwise
+    for (f in favouriteRows(p)) keyOf(f.kind, f.key).let { add(Note(What.FAVOURITE, it, at(What.FAVOURITE, it, f.addedAt))) }
+    for (x in progressRows(p)) add(Note(What.PROGRESS, keyOf(x.kind, x.key), x.updatedAt, text = x.group, from = x.positionMs, length = x.durationMs, seen = x.watched, season = x.season, number = x.number))
+    for (h in hiddenRows(p)) add(Note(What.HIDDEN, h.key, at(What.HIDDEN, h.key, 0)))
+    for (c in chosenRows(p)) keyOf(c.kind, c.key).let { add(Note(What.CHOSEN, it, at(What.CHOSEN, it, 0), text = c.audio, more = c.subs)) }
+    val lists = listRows(p)
+    for (l in lists) add(Note(What.LIST, l.uid, at(What.LIST, l.uid, l.createdAt), text = l.name, from = l.createdAt))
+    val uids = lists.associate { it.id to it.uid }
+    for (l in listedRows(p)) uids[l.listId]?.let { u -> "$u|${keyOf(l.kind, l.key)}" }?.let { add(Note(What.LISTED, it, at(What.LISTED, it, l.addedAt))) }
+    for (c in changes.values) if (c.gone) add(Note(c.what, c.key, c.at, gone = true))
+}
+
+/** Takes over whatever is newer in [notes]. Returns whether anything here changed. */
+internal suspend fun CatalogDao.takeOver(p: Long, notes: List<Note>, now: Long): Boolean {
+    var changed = false
+    // A device whose clock runs ahead must not win for ever.
+    val theirs = notes.map { if (it.at > now) it.copy(at = now) else it }
+    var mine = collectNotes(p).associateBy { it.what to it.key }
+    // At the very same moment a removal wins, so that both sides settle on the same.
+    fun newer(n: Note) = mine[n.what to n.key].let { it == null || n.at > it.at || (n.at == it.at && n.gone && !it.gone) }
+
+    // Lists first. Two devices may each have made one of the same name: those become one, under the smaller of the two ids.
+    val alias = HashMap<String, String>()
+    for (n in theirs) if (n.what == What.LIST && !n.gone && newer(n)) {
+        val name = listName(n.text.orEmpty()) ?: continue
+        val rows = listRows(p)
+        val known = rows.find { it.uid == n.key }
+        val twin = if (known == null) rows.find { it.name.equals(name, true) } else null
+        if (known != null) renameList(known.id, name)
+        else if (twin == null) addList(MyList(profileId = p, name = name, createdAt = n.from, uid = n.key))
+        else {
+            val at = maxOf(n.at, mine[What.LIST to twin.uid]?.at ?: 0)
+            if (twin.uid < n.key) { alias[n.key] = twin.uid; mark(Change(p, What.LIST, n.key, at, true)); changed = true; continue }
+            relabel(p, twin, n.key, name, n.from)
+            mark(Change(p, What.LIST, twin.uid, at, true))
+        }
+        mark(Change(p, What.LIST, n.key, n.at, false)); changed = true
+    }
+    if (changed) mine = collectNotes(p).associateBy { it.what to it.key }
+
+    for (n in theirs) if (n.what == What.CLEARED && newer(n)) { clearBefore(p, n.at); changed = true }
+    val cleared = change(p, What.CLEARED, "")?.at ?: -1
+    val lists = listRows(p).associate { it.uid to it.id }
+
+    for (n in theirs) {
+        when (n.what) {
+            What.FAVOURITE -> { val (kind, key) = kindOf(n.key) ?: continue; if (!newer(n)) continue; if (n.gone) removeFavourite(p, kind, key) else addFavourite(Favourite(p, kind, key, n.at)) }
+            What.HIDDEN -> { if (!newer(n)) continue; if (n.gone) showChannel(p, n.key) else hideChannel(HiddenChannel(p, n.key)) }
+            What.PROGRESS -> {
+                val (kind, key) = kindOf(n.key) ?: continue
+                if (n.gone || n.at <= cleared || !newer(n)) continue
+                saveProgress(Progress(p, kind, key, n.text ?: key, maxOf(0, n.from), maxOf(0, n.length), n.seen, n.at, n.season, n.number))
+                changed = true; continue
+            }
+            What.CHOSEN -> { val (kind, key) = kindOf(n.key) ?: continue; if (n.gone || n.at <= cleared || !newer(n)) continue; saveChosen(Chosen(p, kind, key, n.text, n.more)) }
+            What.LISTED -> {
+                val uid = n.key.substringBefore('|').let { alias[it] ?: it }
+                val (kind, key) = kindOf(n.key.substringAfter('|')) ?: continue
+                val list = lists[uid] ?: continue
+                val here = n.copy(key = "$uid|${keyOf(kind, key)}")
+                if (!newer(here)) continue
+                if (n.gone) removeListed(list, kind, key) else addListed(Listed(list, kind, key, n.at))
+                mark(Change(p, n.what, here.key, n.at, n.gone)); changed = true; continue
+            }
+            // Last of all a list is removed, once its entries had the chance to move to its twin.
+            What.LIST -> { if (!n.gone || !newer(n)) continue; lists[n.key]?.let { deleteList(it) }; forgetEntries(p, n.key + "|") }
+            else -> continue
+        }
+        mark(Change(p, n.what, n.key, n.at, n.gone)); changed = true
+    }
+    return changed
+}

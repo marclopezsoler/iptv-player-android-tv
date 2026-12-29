@@ -219,9 +219,6 @@ tip_own_desc|Stils un izkārtojums ir Iestatījumos.
 tip_slide|Velciet pa attēlu
 tip_slide_desc|Kreisā puse spilgtumam, labā skaļumam.
 tip_send_desc|Nosūtiet skatīto uz Stream televizorā.
-news_lists_desc|Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.
-news_tracks_desc|Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.
-news_phone_desc|Nosūtiet telefonā skatīto uz šo televizoru. Savienojiet pārī Iestatījumos.
 help_multi_desc|Līdz četriem kanāliem vienlaikus, ja to ļauj pakalpojuma sniedzējs un šī ierīce.
 help_hear_desc|Izvēlieties kanālu, ko dzirdēt. Izvēlieties vēlreiz, lai skatītu pilnekrānā.
 help_guide_desc|Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš, ja būs atvērta.
@@ -233,3 +230,14 @@ help_cats_desc|Paslēpiet vai mainiet secību. Pieaugušajiem paredzētās sāku
 help_free|Bez reklāmām un izsekošanas
 help_free_desc|Stream nav sava servera. Jūsu pieteikšanās dati tiek glabāti šifrēti šajā ierīcē.
 only_player|Stream ir tikai atskaņotājs. Pievienojiet tikai to, ko jums ir tiesības skatīties.
+sync|Sinhronizēt ierīces
+sync_desc|Izlase, saraksti un vieta, kur apstājāties, jūsu Wi-Fi tīklā
+sync_help|Atveriet šo ekrānu abās ierīcēs, tajā pašā Wi-Fi tīklā. Tiek sinhronizēti profili ar vienādiem pieteikšanās datiem, izņemot M3U sarakstus. Televizors atbild arī tad, kad Stream ir aizvērts.
+sync_never|Vēl nav sinhronizēts
+sync_last|Pēdējā sinhronizācija: %s
+news_sync_desc|Sāciet vienā ekrānā un turpiniet citā, izmantojot savu Wi-Fi. Ieslēdziet Iestatījumos.
+news_favourites_desc|Tagad pirmie sadaļās Filmas, Seriāli un Tiešraide, katrā savi.
+news_next_desc|Tiek piedāvāta pēdējās pusminūtes laikā.
+news_close_desc|“Atpakaļ” pirmajā ekrānā ļauj iziet no Stream, neizrakstoties.
+news_lists_desc|Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.
+news_tracks_desc|Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.

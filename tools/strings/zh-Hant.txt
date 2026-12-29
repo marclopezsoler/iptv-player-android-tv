@@ -219,9 +219,6 @@ tip_own_desc|風格和版面配置可在設定中變更。
 tip_slide|在畫面上滑動
 tip_slide_desc|左側調整亮度，右側調整音量。
 tip_send_desc|將正在觀看的內容傳送到電視上的 Stream。
-news_lists_desc|將電影、影集和頻道分類。每個清單在首頁顯示為一列。
-news_tracks_desc|為電影、影集或頻道選擇一次，Stream 就會記住。
-news_phone_desc|將手機上觀看的內容傳送到這台電視。可在設定中配對。
 help_multi_desc|如果服務商和這部裝置支援，最多可同時觀看四個頻道。
 help_hear_desc|選擇頻道即可聽到聲音。再次選擇可全螢幕顯示。
 help_guide_desc|選擇節目後，若 Stream 已開啟，會提前 5 分鐘提醒你。
@@ -233,3 +230,14 @@ help_cats_desc|可隱藏或調整順序。成人分類預設為隱藏。
 help_free|沒有廣告，沒有追蹤
 help_free_desc|Stream 沒有自己的伺服器。你的登入資訊加密儲存在這部裝置上。
 only_player|Stream 只是播放器。請只加入你有權觀看的內容。
+sync|在裝置之間同步
+sync_desc|透過你自己的 Wi-Fi 同步收藏、清單和觀看進度
+sync_help|在同一 Wi-Fi 下的兩台裝置上開啟此畫面。登入資料相同的設定檔會同步，M3U 播放清單除外。關閉 Stream 後電視仍會回應。
+sync_never|尚未同步
+sync_last|上次同步：%s
+news_sync_desc|在一個螢幕開始，在另一個螢幕繼續，透過你自己的 Wi-Fi。可在設定中開啟。
+news_favourites_desc|現在排在電影、影集和直播的最前面，各有各的收藏。
+news_next_desc|在最後半分鐘提示。
+news_close_desc|在第一個畫面按返回，可離開 Stream 而不登出。
+news_lists_desc|將電影、影集和頻道分類。每個清單在首頁顯示為一列。
+news_tracks_desc|為電影、影集或頻道選擇一次，Stream 就會記住。

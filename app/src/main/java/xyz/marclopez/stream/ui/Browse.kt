@@ -46,7 +46,11 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val p = LocalProfile.current
     val refresh by repo.refresh.collectAsState()
     val all by remember(p.id) { repo.dao.categories(p.id, kind) }.kept(m, "categories")
-    val list = all?.filter { !it.hidden } ?: return Loader()
+    val stored = all?.filter { !it.hidden } ?: return Loader()
+    val liked = remember(p.id) { repo.dao.favourites(p.id, kind) }.kept(m, "liked").value ?: return Loader()
+    // What is liked comes first, as if it were a category.
+    val likedName = stringResource(R.string.favourites)
+    val list = remember(stored, liked.isEmpty(), likedName) { if (liked.isEmpty() || stored.isEmpty()) stored else listOf(Category(p.id, kind, FAVOURITES, likedName, -1)) + stored }
     if (list.isEmpty() && kind in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
     if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
     val state = m.list("rows")
@@ -54,13 +58,14 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     var focused by remember { mutableStateOf(m.values["focused"] as Item?) }
     Stage(null, settled(focused)?.poster)
     // The category being looked at, whether from the menu or from its row.
-    var here by remember { mutableStateOf(m.values["here"] as String? ?: list.first().remoteId) }
-    fun look(id: String) { here = id; m.values["here"] = id }
+    var looked by remember { mutableStateOf(m.values["here"] as String? ?: list.first().remoteId) }
+    val here = if (list.any { it.remoteId == looked }) looked else list.first().remoteId
+    fun look(id: String) { looked = id; m.values["here"] = id }
     // The films of the next rows are read before those rows are built, so they are never built twice.
     LaunchedEffect(list, refresh.version) {
         snapshotFlow { state.firstVisibleItemIndex }.collectLatest { at ->
             for (c in list.subList(maxOf(0, at - 2).coerceAtMost(list.size), minOf(list.size, at + 6)))
-                m.values.getOrPut("row/${c.remoteId}") { repo.dao.row(p.id, kind, c.remoteId, 24) }
+                if (c.remoteId != FAVOURITES) m.values.getOrPut("row/${c.remoteId}") { repo.dao.row(p.id, kind, c.remoteId, 24) }
         }
     }
     val names = remember { HashMap<String, FocusRequester>() }
@@ -87,6 +92,14 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
         }
     }
     val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) toTabs() }
+    // The favourite last used is one no longer: the focus goes to the others, or to the menu.
+    if (!Hand.touch) LaunchedEffect(liked) {
+        val was = m.last?.takeIf { it.startsWith("$FAVOURITES/") } ?: return@LaunchedEffect
+        if (was == "$FAVOURITES/more" || liked.any { was == "$FAVOURITES/${it.key}" }) return@LaunchedEffect
+        m.pending = null; m.last = null
+        if (liked.isNotEmpty()) rows.getOrPut(FAVOURITES) { FocusRequester() }.eventually { true }
+        else { look(list.first().remoteId); state.scrollToItem(0); names.getOrPut(list.first().remoteId) { FocusRequester() }.eventually { true } }
+    }
 
     if (Hand.phone) LaunchedEffect(list) { snapshotFlow { if (state.isScrollInProgress) state.firstVisibleItemIndex else -1 }.collect { at -> list.getOrNull(at)?.let { look(it.remoteId) } } }
     // On a phone: every category in rows, or one of them whole.
@@ -104,7 +117,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
                 LazyColumn(if (Hand.phone) Modifier.fillMaxSize().fadeTop(state) else Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = if (Hand.phone) 0.dp else 26.dp + TopSpace, bottom = if (Hand.phone) PhoneBar else 90.dp)) {
                     items(list, key = { it.remoteId }) { c ->
                         val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
-                        val items = row
+                        val items = if (c.remoteId == FAVOURITES) liked.take(24) else row
                         // Keeps its height while loading so rows below do not jump.
                         if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label(), RowStart); Placeholders(118.dp, 177.dp, 5, Modifier.padding(start = RowStart, top = 12.dp)) }
                         else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, start = RowStart, enter = rows.getOrPut(c.remoteId) { FocusRequester() }, all = { nav.push(Route.All(kind, c)) }, more = if (items.size < 24) null else ({
@@ -169,7 +182,25 @@ fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: St
     val grid = m.grid("${id}grid/$at")
     val wanted by remember(at) { derivedStateOf { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) + 40 } }
     var fetched by remember(at) { mutableStateOf(items.isNotEmpty()) }
+    // Favourites are few and already read, so they are sorted and searched here.
+    val mine = category?.remoteId == FAVOURITES
+    if (mine) {
+        val liked by remember(p.id) { repo.dao.favourites(p.id, kind) }.kept(m, "${id}liked")
+        LaunchedEffect(at, liked) {
+            val all = liked ?: return@LaunchedEffect
+            val found = all.filter { i -> asked.isBlank() || asked.trim().split(' ').all { i.title.contains(it, true) || i.searchText.contains(it, true) } }
+            val sorted = when (sort) {
+                Sort.ADDED -> found
+                Sort.TITLE -> found.sortedBy { it.searchText }
+                Sort.YEAR -> found.sortedByDescending { it.year ?: 0 }
+                Sort.RATING -> found.sortedByDescending { it.rating ?: 0.0 }
+            }
+            if (items.toList() != sorted) { items.clear(); items += sorted }
+            fetched = true
+        }
+    }
     LaunchedEffect(at, wanted > items.size) {
+        if (mine) return@LaunchedEffect
         while (items.size < wanted) {
             val next = repo.page(p.id, kind, category?.remoteId, sort, items.size, PAGE, year, asked)
             items += next
@@ -283,7 +314,7 @@ fun HiddenScreen(m: ScreenMemory) {
                     val on = c.key in shown
                     Focusable(m, c.key, {
                         if (on) shown -= c.key else shown += c.key
-                        scope.launch { if (on) repo.dao.hideChannel(xyz.marclopez.stream.catalog.HiddenChannel(p.id, c.key)) else repo.dao.showChannel(p.id, c.key) }
+                        scope.launch { repo.hideChannel(p.id, c.key, on) }
                     }, initial = n == 0, scale = 1.02f, lift = false) { focused ->
                         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(horizontal = 18.dp, vertical = 11.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                             Text(c.title, Modifier.weight(1f), style = Type.label, color = if (on) Ink.text else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)

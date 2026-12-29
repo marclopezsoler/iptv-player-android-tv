@@ -500,7 +500,7 @@ class RepositoryTest {
         assertEquals("most watched first, nothing adult", listOf("50", "51"), dao.mostWatched(p.id).first().map { it.key })
         repo.choose(p.id, Kind.LIVE, "50", audio = "en|")
         assertEquals("", repo.choose(p.id, Kind.LIVE, "50", subs = "").subs); assertEquals("en|", dao.chosen(p.id, Kind.LIVE, "50")!!.audio)
-        dao.forgetHistory(p.id)
+        repo.forgetHistory(p.id)
         assertEquals(0, dao.mostWatched(p.id).first().size); assertNull(dao.chosen(p.id, Kind.LIVE, "50")); assertEquals(0, dao.recentChannels(p.id).first().size)
     }
 

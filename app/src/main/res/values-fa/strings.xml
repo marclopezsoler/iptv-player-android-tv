@@ -220,9 +220,6 @@
     <string name="tip_slide">انگشت را روی تصویر بکشید</string>
     <string name="tip_slide_desc">سمت چپ برای روشنایی، سمت راست برای صدا.</string>
     <string name="tip_send_desc">آنچه را تماشا می‌کنید به Stream روی تلویزیون بفرستید.</string>
-    <string name="news_lists_desc">فیلم‌ها، سریال‌ها و کانال‌ها را دسته‌بندی کنید. هر فهرست یک ردیف در خانه است.</string>
-    <string name="news_tracks_desc">یک بار برای فیلم، سریال یا کانال انتخاب کنید و Stream به خاطر می‌سپارد.</string>
-    <string name="news_phone_desc">آنچه را در تلفن تماشا می‌کنید به این تلویزیون بفرستید. در تنظیمات جفتش کنید.</string>
     <string name="help_multi_desc">تا چهار کانال هم‌زمان، اگر ارائه‌دهنده و این دستگاه امکانش را داشته باشند.</string>
     <string name="help_hear_desc">کانالی را انتخاب کنید تا صدایش را بشنوید. برای تمام‌صفحه دوباره انتخابش کنید.</string>
     <string name="help_guide_desc">برنامه‌ای را انتخاب کنید تا Stream، اگر باز باشد، ۵ دقیقه پیش از آن یادآوری کند.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">بدون تبلیغ و بدون ردیابی</string>
     <string name="help_free_desc">Stream سروری از خود ندارد. اطلاعات ورود شما رمزگذاری‌شده روی همین دستگاه می‌ماند.</string>
     <string name="only_player">‏Stream فقط یک پخش‌کننده است. فقط چیزی را اضافه کنید که حق تماشای آن را دارید.</string>
+    <string name="sync">همگام‌سازی بین دستگاه‌ها</string>
+    <string name="sync_desc">موارد دلخواه، فهرست‌ها و جایی که ماندید، از طریق Wi-Fi خودتان</string>
+    <string name="sync_help">این صفحه را در هر دو دستگاه و روی یک Wi-Fi باز کنید. نمایه‌های دارای ورود یکسان همگام می‌شوند، به‌جز فهرست‌های M3U. تلویزیون حتی وقتی Stream بسته است پاسخ می‌دهد.</string>
+    <string name="sync_never">هنوز همگام نشده</string>
+    <string name="sync_last">آخرین همگام‌سازی: %s</string>
+    <string name="news_sync_desc">روی یک صفحه شروع کنید و روی دیگری ادامه دهید، از طریق Wi-Fi خودتان. در تنظیمات روشن کنید.</string>
+    <string name="news_favourites_desc">اکنون در فیلم‌ها، سریال‌ها و پخش زنده اول می‌آیند، هر بخش با موارد خودش.</string>
+    <string name="news_next_desc">در نیم دقیقهٔ آخر پیشنهاد می‌شود.</string>
+    <string name="news_close_desc">دکمهٔ بازگشت در صفحهٔ اول می‌تواند بدون خروج از حساب از Stream خارج شود.</string>
+    <string name="news_lists_desc">فیلم‌ها، سریال‌ها و کانال‌ها را دسته‌بندی کنید. هر فهرست یک ردیف در خانه است.</string>
+    <string name="news_tracks_desc">یک بار برای فیلم، سریال یا کانال انتخاب کنید و Stream به خاطر می‌سپارد.</string>
 </resources>

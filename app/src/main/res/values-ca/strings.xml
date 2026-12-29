@@ -220,9 +220,6 @@
     <string name="tip_slide">Llisca sobre la imatge</string>
     <string name="tip_slide_desc">Costat esquerre per a la brillantor, dret per al volum.</string>
     <string name="tip_send_desc">Envia el que mires a Stream a la teva tele.</string>
-    <string name="news_lists_desc">Agrupa pel·lícules, sèries i canals. Cada llista és una fila a Inici.</string>
-    <string name="news_tracks_desc">Tria\'ls un cop per a una pel·lícula, sèrie o canal i Stream ho recorda.</string>
-    <string name="news_phone_desc">Envia el que mires al mòbil a aquesta tele. Vincula\'l a Configuració.</string>
     <string name="help_multi_desc">Fins a quatre canals alhora, si el teu proveïdor i aquest dispositiu poden.</string>
     <string name="help_hear_desc">Tria un canal per sentir-lo. Torna\'l a triar per veure\'l a pantalla completa.</string>
     <string name="help_guide_desc">Tria un programa i Stream t\'avisa 5 minuts abans, si està obert.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Sense anuncis ni seguiment</string>
     <string name="help_free_desc">Stream no té servidor propi. El teu accés es desa xifrat en aquest dispositiu.</string>
     <string name="only_player">Stream només és un reproductor. Afegeix només el que tinguis dret a veure.</string>
+    <string name="sync">Sincronitza entre dispositius</string>
+    <string name="sync_desc">Preferits, llistes i on ho has deixat, per la teva Wi-Fi</string>
+    <string name="sync_help">Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen els perfils amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.</string>
+    <string name="sync_never">Encara no s\'ha sincronitzat</string>
+    <string name="sync_last">Última sincronització: %s</string>
+    <string name="news_sync_desc">Comença en una pantalla i continua en una altra, per la teva Wi-Fi. Activa-ho a Configuració.</string>
+    <string name="news_favourites_desc">Ara surten primer a Pel·lícules, Sèries i En directe, cada secció amb els seus.</string>
+    <string name="news_next_desc">Es proposa durant l\'últim mig minut.</string>
+    <string name="news_close_desc">Enrere a la primera pantalla permet sortir de Stream sense tancar la sessió.</string>
+    <string name="news_lists_desc">Agrupa pel·lícules, sèries i canals. Cada llista és una fila a Inici.</string>
+    <string name="news_tracks_desc">Tria\'ls un cop per a una pel·lícula, sèrie o canal i Stream ho recorda.</string>
 </resources>

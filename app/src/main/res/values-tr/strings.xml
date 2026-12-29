@@ -220,9 +220,6 @@
     <string name="tip_slide">Görüntünün üzerinde kaydırın</string>
     <string name="tip_slide_desc">Sol taraf parlaklık, sağ taraf ses için.</string>
     <string name="tip_send_desc">İzlediğinizi televizyonunuzdaki Stream\'e gönderin.</string>
-    <string name="news_lists_desc">Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa\'da bir sıradır.</string>
-    <string name="news_tracks_desc">Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.</string>
-    <string name="news_phone_desc">Telefonunuzda izlediğinizi bu televizyona gönderin. Ayarlar\'dan eşleştirin.</string>
     <string name="help_multi_desc">Sağlayıcınız ve bu cihaz izin verirse aynı anda dört kanala kadar.</string>
     <string name="help_hear_desc">Sesini duymak için bir kanal seçin. Tam ekran için yeniden seçin.</string>
     <string name="help_guide_desc">Bir program seçin, Stream açıksa 5 dakika önce hatırlatır.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Reklam yok, takip yok</string>
     <string name="help_free_desc">Stream\'in kendi sunucusu yok. Giriş bilgileriniz bu cihazda şifreli saklanır.</string>
     <string name="only_player">Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız olanları ekleyin.</string>
+    <string name="sync">Cihazlar arasında eşitle</string>
+    <string name="sync_desc">Favoriler, listeler ve kaldığın yer, kendi Wi-Fi ağın üzerinden</string>
+    <string name="sync_help">Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip profiller eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.</string>
+    <string name="sync_never">Henüz eşitlenmedi</string>
+    <string name="sync_last">Son eşitleme: %s</string>
+    <string name="news_sync_desc">Bir ekranda başla, diğerinde devam et, kendi Wi-Fi ağın üzerinden. Ayarlar\'dan açılır.</string>
+    <string name="news_favourites_desc">Artık Filmler, Diziler ve Canlı bölümlerinde en başta, her birinde kendi favorileri.</string>
+    <string name="news_next_desc">Son yarım dakikada önerilir.</string>
+    <string name="news_close_desc">İlk ekranda Geri tuşu, oturumu kapatmadan Stream\'den çıkmanı sağlar.</string>
+    <string name="news_lists_desc">Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa\'da bir sıradır.</string>
+    <string name="news_tracks_desc">Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.</string>
 </resources>

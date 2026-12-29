@@ -220,9 +220,6 @@
     <string name="tip_slide">Braukite per vaizdą</string>
     <string name="tip_slide_desc">Kairė pusė – ryškumui, dešinė – garsui.</string>
     <string name="tip_send_desc">Siųskite tai, ką žiūrite, į „Stream“ televizoriuje.</string>
-    <string name="news_lists_desc">Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.</string>
-    <string name="news_tracks_desc">Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.</string>
-    <string name="news_phone_desc">Siųskite tai, ką žiūrite telefone, į šį televizorių. Susiekite Nustatymuose.</string>
     <string name="help_multi_desc">Iki keturių kanalų vienu metu, jei leidžia teikėjas ir šis įrenginys.</string>
     <string name="help_hear_desc">Pasirinkite kanalą, kurį norite girdėti. Pasirinkite dar kartą, kad matytumėte per visą ekraną.</string>
     <string name="help_guide_desc">Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes, jei bus atverta.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Jokių reklamų ir sekimo</string>
     <string name="help_free_desc">„Stream“ neturi savo serverio. Prisijungimo duomenys saugomi užšifruoti šiame įrenginyje.</string>
     <string name="only_player">„Stream“ yra tik leistuvė. Pridėkite tik tai, ką turite teisę žiūrėti.</string>
+    <string name="sync">Sinchronizuoti įrenginius</string>
+    <string name="sync_desc">Mėgstami, sąrašai ir kur sustojote, per jūsų „Wi-Fi“</string>
+    <string name="sync_help">Atidarykite šį ekraną abiejuose įrenginiuose, tame pačiame „Wi-Fi“ tinkle. Sinchronizuojami profiliai su tais pačiais prisijungimo duomenimis, išskyrus M3U sąrašus. Televizorius atsako ir tada, kai „Stream“ uždaryta.</string>
+    <string name="sync_never">Dar nesinchronizuota</string>
+    <string name="sync_last">Paskutinį kartą sinchronizuota: %s</string>
+    <string name="news_sync_desc">Pradėkite viename ekrane ir tęskite kitame per savo „Wi-Fi“. Įjungiama Nustatymuose.</string>
+    <string name="news_favourites_desc">Dabar pirmi skiltyse Filmai, Serialai ir Tiesiogiai, kiekvienoje savi.</string>
+    <string name="news_next_desc">Siūloma per paskutinę pusę minutės.</string>
+    <string name="news_close_desc">„Atgal“ pirmame ekrane leidžia išeiti iš „Stream“ neatsijungus.</string>
+    <string name="news_lists_desc">Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.</string>
+    <string name="news_tracks_desc">Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.</string>
 </resources>

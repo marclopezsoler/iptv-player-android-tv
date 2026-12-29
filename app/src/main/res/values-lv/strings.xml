@@ -220,9 +220,6 @@
     <string name="tip_slide">Velciet pa attēlu</string>
     <string name="tip_slide_desc">Kreisā puse spilgtumam, labā skaļumam.</string>
     <string name="tip_send_desc">Nosūtiet skatīto uz Stream televizorā.</string>
-    <string name="news_lists_desc">Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.</string>
-    <string name="news_tracks_desc">Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.</string>
-    <string name="news_phone_desc">Nosūtiet telefonā skatīto uz šo televizoru. Savienojiet pārī Iestatījumos.</string>
     <string name="help_multi_desc">Līdz četriem kanāliem vienlaikus, ja to ļauj pakalpojuma sniedzējs un šī ierīce.</string>
     <string name="help_hear_desc">Izvēlieties kanālu, ko dzirdēt. Izvēlieties vēlreiz, lai skatītu pilnekrānā.</string>
     <string name="help_guide_desc">Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš, ja būs atvērta.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Bez reklāmām un izsekošanas</string>
     <string name="help_free_desc">Stream nav sava servera. Jūsu pieteikšanās dati tiek glabāti šifrēti šajā ierīcē.</string>
     <string name="only_player">Stream ir tikai atskaņotājs. Pievienojiet tikai to, ko jums ir tiesības skatīties.</string>
+    <string name="sync">Sinhronizēt ierīces</string>
+    <string name="sync_desc">Izlase, saraksti un vieta, kur apstājāties, jūsu Wi-Fi tīklā</string>
+    <string name="sync_help">Atveriet šo ekrānu abās ierīcēs, tajā pašā Wi-Fi tīklā. Tiek sinhronizēti profili ar vienādiem pieteikšanās datiem, izņemot M3U sarakstus. Televizors atbild arī tad, kad Stream ir aizvērts.</string>
+    <string name="sync_never">Vēl nav sinhronizēts</string>
+    <string name="sync_last">Pēdējā sinhronizācija: %s</string>
+    <string name="news_sync_desc">Sāciet vienā ekrānā un turpiniet citā, izmantojot savu Wi-Fi. Ieslēdziet Iestatījumos.</string>
+    <string name="news_favourites_desc">Tagad pirmie sadaļās Filmas, Seriāli un Tiešraide, katrā savi.</string>
+    <string name="news_next_desc">Tiek piedāvāta pēdējās pusminūtes laikā.</string>
+    <string name="news_close_desc">“Atpakaļ” pirmajā ekrānā ļauj iziet no Stream, neizrakstoties.</string>
+    <string name="news_lists_desc">Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.</string>
+    <string name="news_tracks_desc">Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.</string>
 </resources>

@@ -219,9 +219,6 @@ tip_own_desc|Nasa Mga Setting ang istilo at layout.
 tip_slide|I-slide ang daliri sa larawan
 tip_slide_desc|Kaliwa para sa liwanag, kanan para sa volume.
 tip_send_desc|Ipadala ang pinapanood mo sa Stream sa iyong TV.
-news_lists_desc|Pagsamahin ang mga pelikula, serye at channel. Bawat listahan ay isang hanay sa Home.
-news_tracks_desc|Pumili nang isang beses para sa pelikula, serye o channel, at tatandaan ito ng Stream.
-news_phone_desc|Ipadala sa TV na ito ang pinapanood mo sa telepono. Ipares ito sa Mga Setting.
 help_multi_desc|Hanggang apat na channel nang sabay, kung kaya ng provider mo at ng device na ito.
 help_hear_desc|Pumili ng channel para marinig ito. Piliin ulit para sa buong screen.
 help_guide_desc|Pumili ng programa at ipapaalala ito ng Stream 5 minuto bago magsimula, kung bukas ito.
@@ -233,3 +230,14 @@ help_cats_desc|Itago ang mga ito o baguhin ang ayos. Nakatago sa simula ang mga 
 help_free|Walang ad at walang tracking
 help_free_desc|Walang sariling server ang Stream. Naka-encrypt na naka-save ang login mo sa device na ito.
 only_player|Player lang ang Stream. Idagdag lang ang may karapatan kang panoorin.
+sync|I-sync ang mga device
+sync_desc|Mga paborito, listahan at kung saan ka huminto, sa sarili mong Wi-Fi
+sync_help|Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga profile na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.
+sync_never|Hindi pa na-sync
+sync_last|Huling na-sync: %s
+news_sync_desc|Magsimula sa isang screen at ituloy sa iba, sa sarili mong Wi-Fi. I-on ito sa Settings.
+news_favourites_desc|Una na ngayon sa Mga Pelikula, Mga Serye at Live, may kani-kaniya ang bawat isa.
+news_next_desc|Iniaalok sa huling kalahating minuto.
+news_close_desc|Ang Back sa unang screen ay puwedeng umalis sa Stream nang hindi nagla-log out.
+news_lists_desc|Pagsamahin ang mga pelikula, serye at channel. Bawat listahan ay isang hanay sa Home.
+news_tracks_desc|Pumili nang isang beses para sa pelikula, serye o channel, at tatandaan ito ng Stream.

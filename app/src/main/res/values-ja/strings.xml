@@ -220,9 +220,6 @@
     <string name="tip_slide">映像の上をスライド</string>
     <string name="tip_slide_desc">左側で明るさ、右側で音量を調整します。</string>
     <string name="tip_send_desc">見ているものをテレビのStreamに送ります。</string>
-    <string name="news_lists_desc">映画、シリーズ、チャンネルをまとめられます。リストはそれぞれホームの1列になります。</string>
-    <string name="news_tracks_desc">映画、シリーズ、チャンネルごとに一度選ぶと、Streamが覚えます。</string>
-    <string name="news_phone_desc">スマートフォンで見ているものをこのテレビに送れます。ペア設定は「設定」で行います。</string>
     <string name="help_multi_desc">プロバイダーとこの端末が対応していれば、最大4チャンネルを同時に表示できます。</string>
     <string name="help_hear_desc">チャンネルを選ぶと音が出ます。もう一度選ぶと全画面になります。</string>
     <string name="help_guide_desc">番組を選ぶと、Streamが開いていれば5分前にお知らせします。</string>
@@ -234,4 +231,15 @@
     <string name="help_free">広告なし、追跡なし</string>
     <string name="help_free_desc">Streamには独自のサーバーがありません。ログイン情報は暗号化してこの端末に保存されます。</string>
     <string name="only_player">Streamは再生専用のアプリです。視聴する権利のあるものだけを追加してください。</string>
+    <string name="sync">デバイス間で同期</string>
+    <string name="sync_desc">お気に入り、リスト、続きの位置を自宅の Wi-Fi で同期</string>
+    <string name="sync_help">同じ Wi-Fi につないだ両方のデバイスでこの画面を開いてください。同じログインのプロフィールが同期されます（M3U プレイリストを除く）。テレビは Stream を閉じていても応答します。</string>
+    <string name="sync_never">まだ同期していません</string>
+    <string name="sync_last">前回の同期: %s</string>
+    <string name="news_sync_desc">ある画面で見始めて、別の画面で続きから。自宅の Wi-Fi を使います。設定でオンにできます。</string>
+    <string name="news_favourites_desc">映画、シリーズ、ライブの先頭に、それぞれのお気に入りが表示されます。</string>
+    <string name="news_next_desc">最後の 30 秒に表示されます。</string>
+    <string name="news_close_desc">最初の画面で「戻る」を押すと、ログアウトせずに Stream を終了できます。</string>
+    <string name="news_lists_desc">映画、シリーズ、チャンネルをまとめられます。リストはそれぞれホームの1列になります。</string>
+    <string name="news_tracks_desc">映画、シリーズ、チャンネルごとに一度選ぶと、Streamが覚えます。</string>
 </resources>

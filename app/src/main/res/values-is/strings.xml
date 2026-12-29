@@ -220,9 +220,6 @@
     <string name="tip_slide">Strjúktu yfir myndina</string>
     <string name="tip_slide_desc">Vinstri hlið fyrir birtu, hægri fyrir hljóðstyrk.</string>
     <string name="tip_send_desc">Sendu það sem þú horfir á í Stream í sjónvarpinu.</string>
-    <string name="news_lists_desc">Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.</string>
-    <string name="news_tracks_desc">Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.</string>
-    <string name="news_phone_desc">Sendu það sem er í símanum í þetta sjónvarp. Paraðu hann í Stillingum.</string>
     <string name="help_multi_desc">Allt að fjórar rásir í einu, ef þjónustan þín og þetta tæki ráða við það.</string>
     <string name="help_hear_desc">Veldu rás til að heyra í henni. Veldu hana aftur til að fylla skjáinn.</string>
     <string name="help_guide_desc">Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður, ef það er opið.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Engar auglýsingar og engin rakning</string>
     <string name="help_free_desc">Stream er ekki með eigin netþjón. Innskráningin þín er geymd dulkóðuð í þessu tæki.</string>
     <string name="only_player">Stream er aðeins spilari. Bættu aðeins við því sem þú hefur rétt til að horfa á.</string>
+    <string name="sync">Samstilla milli tækja</string>
+    <string name="sync_desc">Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi</string>
+    <string name="sync_help">Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Prófílar með sömu innskráningu eru samstilltir, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.</string>
+    <string name="sync_never">Ekki samstillt enn</string>
+    <string name="sync_last">Síðast samstillt: %s</string>
+    <string name="news_sync_desc">Byrjaðu á einum skjá og haltu áfram á öðrum um þitt eigið Wi-Fi. Kveiktu á því í Stillingum.</string>
+    <string name="news_favourites_desc">Nú fremst í Kvikmyndum, Þáttaröðum og Beinni, hvert með sitt.</string>
+    <string name="news_next_desc">Boðið síðustu hálfu mínútuna.</string>
+    <string name="news_close_desc">Til baka á fyrsta skjánum getur lokað Stream án þess að skrá þig út.</string>
+    <string name="news_lists_desc">Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.</string>
+    <string name="news_tracks_desc">Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.</string>
 </resources>

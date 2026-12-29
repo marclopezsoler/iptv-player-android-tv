@@ -220,9 +220,6 @@
     <string name="tip_slide">เลื่อนนิ้วบนภาพ</string>
     <string name="tip_slide_desc">ด้านซ้ายปรับความสว่าง ด้านขวาปรับเสียง</string>
     <string name="tip_send_desc">ส่งสิ่งที่กำลังดูไปยัง Stream บนทีวีของคุณ</string>
-    <string name="news_lists_desc">จัดกลุ่มภาพยนตร์ ซีรีส์ และช่อง แต่ละรายการจะเป็นหนึ่งแถวในหน้าแรก</string>
-    <string name="news_tracks_desc">เลือกครั้งเดียวสำหรับภาพยนตร์ ซีรีส์ หรือช่อง แล้ว Stream จะจำไว้</string>
-    <string name="news_phone_desc">ส่งสิ่งที่ดูบนโทรศัพท์มายังทีวีเครื่องนี้ จับคู่ได้ในการตั้งค่า</string>
     <string name="help_multi_desc">พร้อมกันได้สูงสุดสี่ช่อง หากผู้ให้บริการและอุปกรณ์นี้รองรับ</string>
     <string name="help_hear_desc">เลือกช่องเพื่อฟังเสียง เลือกอีกครั้งเพื่อดูเต็มจอ</string>
     <string name="help_guide_desc">เลือกรายการ แล้ว Stream จะเตือนล่วงหน้า 5 นาที หากเปิดแอปอยู่</string>
@@ -234,4 +231,15 @@
     <string name="help_free">ไม่มีโฆษณาและไม่มีการติดตาม</string>
     <string name="help_free_desc">Stream ไม่มีเซิร์ฟเวอร์ของตัวเอง ข้อมูลเข้าสู่ระบบของคุณเก็บแบบเข้ารหัสในอุปกรณ์นี้</string>
     <string name="only_player">Stream เป็นเพียงโปรแกรมเล่น เพิ่มเฉพาะสิ่งที่คุณมีสิทธิ์รับชมเท่านั้น</string>
+    <string name="sync">ซิงค์ระหว่างอุปกรณ์</string>
+    <string name="sync_desc">รายการโปรด รายการของคุณ และจุดที่ดูค้างไว้ ผ่าน Wi-Fi ของคุณเอง</string>
+    <string name="sync_help">เปิดหน้าจอนี้บนอุปกรณ์ทั้งสองที่ใช้ Wi-Fi เดียวกัน โปรไฟล์ที่ใช้ข้อมูลเข้าสู่ระบบเดียวกันจะซิงค์กัน ยกเว้นเพลย์ลิสต์ M3U ทีวีจะตอบกลับแม้ปิด Stream อยู่</string>
+    <string name="sync_never">ยังไม่ได้ซิงค์</string>
+    <string name="sync_last">ซิงค์ล่าสุด: %s</string>
+    <string name="news_sync_desc">เริ่มดูบนจอหนึ่งแล้วดูต่ออีกจอหนึ่ง ผ่าน Wi-Fi ของคุณเอง เปิดได้ในการตั้งค่า</string>
+    <string name="news_favourites_desc">ตอนนี้อยู่ลำดับแรกในภาพยนตร์ ซีรีส์ และสด แต่ละส่วนมีของตัวเอง</string>
+    <string name="news_next_desc">แสดงในช่วงครึ่งนาทีสุดท้าย</string>
+    <string name="news_close_desc">ปุ่มย้อนกลับที่หน้าจอแรกปิด Stream ได้โดยไม่ต้องออกจากระบบ</string>
+    <string name="news_lists_desc">จัดกลุ่มภาพยนตร์ ซีรีส์ และช่อง แต่ละรายการจะเป็นหนึ่งแถวในหน้าแรก</string>
+    <string name="news_tracks_desc">เลือกครั้งเดียวสำหรับภาพยนตร์ ซีรีส์ หรือช่อง แล้ว Stream จะจำไว้</string>
 </resources>

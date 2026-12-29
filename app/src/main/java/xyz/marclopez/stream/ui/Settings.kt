@@ -108,6 +108,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             if (!Hand.touch) Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), on = prefs.matchRate) { prefs.matchRate = !prefs.matchRate }
             if (!Hand.phone) Setting(m, "preview", stringResource(R.string.live_preview), null, on = prefs.livePreview) { prefs.livePreview = !prefs.livePreview }
             if (!Hand.touch) Setting(m, "phones", stringResource(R.string.play_from_phone), null, LocalApp.current.nearby.trusted.size.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Phones) }
+            Setting(m, "sync", stringResource(R.string.sync), stringResource(R.string.sync_desc), LocalApp.current.nearby.trusted.count { it.sync }.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Sync) }
             Setting(m, "startLast", stringResource(R.string.start_last), null, on = prefs.startLast) { prefs.startLast = !prefs.startLast }
             Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), on = prefs.alwaysDecode) { prefs.alwaysDecode = !prefs.alwaysDecode }
         },
@@ -115,7 +116,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             if (!Hand.touch) Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), on = prefs.homeShelf) { prefs.homeShelf = !prefs.homeShelf }
             Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), on = prefs.outsideArt) { prefs.outsideArt = !prefs.outsideArt }
             val clear = stringResource(R.string.clear_history); val ask = stringResource(R.string.clear_history_ask) + " " + stringResource(R.string.clear_also); val yes = stringResource(R.string.clear)
-            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.id); app.scope.launch { dao.forgetHistory(p.id) } }) }
+            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.id); app.scope.launch { app.repo.forgetHistory(p.id) } }) }
         },
         Section("about", R.string.about) {
             val hints = LocalHints.current
@@ -186,7 +187,7 @@ val Login.label get() = when (this) { Login.FREE -> R.string.free; Login.XTREAM 
 val Login.icon get() = when (this) { Login.FREE -> Ph.World; Login.XTREAM -> Ph.Server; Login.LINK -> Ph.Link; Login.FILE -> Ph.File }
 
 @Composable
-private fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String = "", icon: ImageVector? = null, on: Boolean? = null, onClick: () -> Unit) =
+internal fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String = "", icon: ImageVector? = null, on: Boolean? = null, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
         val soft = if (focused) Color(0xB30B0B0D) else Color(0xB3FFFFFF)
         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {

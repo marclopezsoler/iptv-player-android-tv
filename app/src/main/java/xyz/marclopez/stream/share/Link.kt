@@ -8,6 +8,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import xyz.marclopez.stream.catalog.Note
+import xyz.marclopez.stream.catalog.digest
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.DataInputStream
@@ -35,9 +37,22 @@ data class Handed(val kind: String, val key: String, val title: String, val seas
 
 /** A device this one trusts. [id] is what the other calls itself, [key] a secret only the two know. */
 @Serializable
-class Paired(val id: String, val key: String, val name: String)
+data class Paired(val id: String, val key: String, val name: String, val sync: Boolean = false, val last: Long = 0, val host: String = "", val port: Int = 0)
 
 enum class Answer { PLAYING, MISSING, STRANGER, SILENT }
+
+/** How it went: [NOTHING] when the two have no profile in common, [REFUSED] when the other side has not turned it on. */
+enum class Synced { DONE, NOTHING, REFUSED, SILENT }
+
+/** What this device can compare with another. */
+interface Book {
+    suspend fun profiles(): Set<String>
+    suspend fun read(profile: String): List<Note>
+    suspend fun merge(profile: String, notes: List<Note>)
+}
+
+@Serializable
+private class Page(val common: Int, val notes: Map<String, List<Note>>)
 
 /**
  * Pairing: both make a key pair for the occasion and agree on a secret. The TV commits to its random part before it sees the
@@ -47,7 +62,11 @@ enum class Answer { PLAYING, MISSING, STRANGER, SILENT }
 object Link {
     private const val PAIR = "stream pair 1"
     private const val SEND = "stream send 1"
+    private const val SYNC = "stream sync 1"
     private const val LARGEST = 8192
+    /** Packed, and unpacked: years of watching fit, and a broken or hostile device cannot fill the memory. */
+    private const val PAGE = 4 shl 20
+    private const val OPEN_PAGE = 24 shl 20
     private val random = SecureRandom()
 
     class Me(val id: String, val name: String)
@@ -131,11 +150,65 @@ object Link {
         val k = session(tv, part, theirs)
         o.put(seal(k, "to tv", Json.encodeToString(what).toByteArray()))
         s.soTimeout = 25_000 // the TV may have to ask its provider for the episodes
-        return if (open(k, "to phone", i.take()).contentEquals(byteArrayOf(1))) Answer.PLAYING else Answer.MISSING
+        // 2: it only listens for syncing, and Stream is not on its screen.
+        return when (open(k, "to phone", i.take()).singleOrNull()?.toInt()) { 1 -> Answer.PLAYING; 2 -> Answer.SILENT; else -> Answer.MISSING }
+    }
+
+    private fun DataOutputStream.page(k: SecretKeySpec, way: String, text: String) {
+        val packed = java.io.ByteArrayOutputStream().also { b -> java.util.zip.GZIPOutputStream(b).use { it.write(text.toByteArray()) } }.toByteArray()
+        val b = seal(k, way, packed)
+        if (b.size > PAGE) throw IOException("too long")
+        writeInt(b.size); write(b); flush()
+    }
+    private fun DataInputStream.page(k: SecretKeySpec, way: String): String {
+        val n = readInt()
+        if (n !in 28..PAGE) throw IOException("too long")
+        val packed = open(k, way, ByteArray(n).also(::readFully))
+        val out = java.io.ByteArrayOutputStream(); val part = ByteArray(8192)
+        java.util.zip.GZIPInputStream(packed.inputStream()).use { z -> while (true) { val r = z.read(part); if (r < 0) break; out.write(part, 0, r); if (out.size() > OPEN_PAGE) throw IOException("too long") } }
+        return out.toString("UTF-8")
+    }
+    /** Profiles go by a name only these two devices can work out. */
+    private suspend fun names(p: Paired, book: Book) = book.profiles().associateBy { hex(mac(bytes(p.key), "profile".toByteArray(), it.toByteArray())) }
+
+    /**
+     * From the device that was just opened, or has something new. First only fingerprints are compared, so when nothing changed
+     * nothing else is sent. Each message is sealed for its own place in the conversation and cannot be repeated in another.
+     */
+    suspend fun sync(s: Socket, me: Me, other: Paired, book: Book): Synced {
+        val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
+        val part = nonce()
+        o.put(SYNC.toByteArray()); o.put(me.id.toByteArray()); o.put(part)
+        val theirs = i.take()
+        if (theirs.isEmpty()) return Synced.REFUSED
+        val k = session(other, part, theirs)
+        s.soTimeout = 25_000
+        val names = names(other, book)
+        val mine = names.mapValues { book.read(it.value) }
+        o.page(k, "sync 1", Json.encodeToString(mine.mapValues { digest(it.value) }))
+        val page = Json.decodeFromString<Page>(i.page(k, "sync 2"))
+        o.page(k, "sync 3", Json.encodeToString(Page(page.common, mine.filterKeys { it in page.notes })))
+        for ((name, notes) in page.notes) names[name]?.let { book.merge(it, notes) }
+        if (!open(k, "sync 4", i.take()).contentEquals(byteArrayOf(1))) throw IOException("not done")
+        return if (page.common == 0) Synced.NOTHING else Synced.DONE
+    }
+
+    /** Whether the two had a profile in common. */
+    private suspend fun answerSync(i: DataInputStream, o: DataOutputStream, s: Socket, other: Paired, part: ByteArray, book: Book): Boolean {
+        val fresh = nonce(); o.put(fresh)
+        val k = session(other, part, fresh)
+        s.soTimeout = 25_000
+        val theirs = Json.decodeFromString<Map<String, String>>(i.page(k, "sync 1"))
+        val names = names(other, book).filterKeys { it in theirs }
+        val differ = names.mapValues { book.read(it.value) }.filter { (n, notes) -> digest(notes) != theirs[n] }
+        o.page(k, "sync 2", Json.encodeToString(Page(names.size, differ)))
+        for ((name, notes) in Json.decodeFromString<Page>(i.page(k, "sync 3")).notes) if (name in differ) book.merge(names.getValue(name), notes)
+        o.put(seal(k, "sync 4", byteArrayOf(1)))
+        return names.isNotEmpty()
     }
 
     /** On the TV: one visitor. [pairing] is null unless the viewer opened the screen for it. */
-    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, play: suspend (Handed) -> Boolean) {
+    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, play: suspend (Handed) -> Boolean?) {
         val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
         when (String(i.take())) {
             PAIR -> if (pairing != null) pair(s, me, false, pairing)?.let(paired)
@@ -145,7 +218,13 @@ object Link {
                 val mine = nonce(); o.put(mine)
                 val k = session(phone, part, mine)
                 val what = Json.decodeFromString<Handed>(String(open(k, "to tv", i.take())))
-                o.put(seal(k, "to phone", byteArrayOf(if (play(what)) 1 else 0)))
+                o.put(seal(k, "to phone", byteArrayOf(when (play(what)) { true -> 1; false -> 0; null -> 2 })))
+            }
+            // Both sides have to have turned it on.
+            SYNC -> {
+                val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()
+                if (other == null || book == null) { o.put(ByteArray(0)); return }
+                if (answerSync(i, o, s, other, part, book)) synced(other)
             }
         }
     }

@@ -220,9 +220,6 @@
     <string name="tip_slide">تصویر پر انگلی پھیریں</string>
     <string name="tip_slide_desc">بائیں طرف چمک کے لیے، دائیں طرف آواز کے لیے۔</string>
     <string name="tip_send_desc">جو دیکھ رہے ہیں اسے اپنے ٹی وی پر Stream کو بھیجیں۔</string>
-    <string name="news_lists_desc">فلمیں، سیریز اور چینلز اکٹھے کریں۔ ہر فہرست ہوم پر ایک قطار ہے۔</string>
-    <string name="news_tracks_desc">فلم، سیریز یا چینل کے لیے ایک بار منتخب کریں، Stream یاد رکھے گا۔</string>
-    <string name="news_phone_desc">جو فون پر دیکھ رہے ہیں اسے اس ٹی وی پر بھیجیں۔ ترتیبات میں جوڑیں۔</string>
     <string name="help_multi_desc">ایک ساتھ چار چینلز تک، اگر آپ کا فراہم کنندہ اور یہ ڈیوائس اجازت دیں۔</string>
     <string name="help_hear_desc">آواز سننے کے لیے چینل منتخب کریں۔ پوری اسکرین کے لیے دوبارہ منتخب کریں۔</string>
     <string name="help_guide_desc">کوئی پروگرام منتخب کریں، Stream کھلا ہو تو 5 منٹ پہلے یاد دلائے گا۔</string>
@@ -234,4 +231,15 @@
     <string name="help_free">نہ اشتہارات، نہ ٹریکنگ</string>
     <string name="help_free_desc">Stream کا اپنا کوئی سرور نہیں۔ آپ کی لاگ اِن معلومات اسی ڈیوائس پر خفیہ شکل میں محفوظ رہتی ہیں۔</string>
     <string name="only_player">‏Stream صرف ایک پلیئر ہے۔ صرف وہی شامل کریں جسے دیکھنے کا آپ کو حق ہے۔</string>
+    <string name="sync">آلات کے درمیان مطابقت پذیری</string>
+    <string name="sync_desc">پسندیدہ، فہرستیں اور جہاں آپ رکے تھے، آپ کے اپنے Wi-Fi پر</string>
+    <string name="sync_help">ایک ہی Wi-Fi پر دونوں آلات میں یہ اسکرین کھولیں۔ ایک جیسے لاگ اِن والے پروفائل ہم آہنگ ہوتے ہیں، سوائے M3U فہرستوں کے۔ Stream بند ہونے پر بھی ٹی وی جواب دیتا ہے۔</string>
+    <string name="sync_never">ابھی تک ہم آہنگ نہیں ہوا</string>
+    <string name="sync_last">آخری مطابقت پذیری: %s</string>
+    <string name="news_sync_desc">ایک اسکرین پر شروع کریں اور دوسری پر جاری رکھیں، اپنے Wi-Fi پر۔ ترتیبات میں آن کریں۔</string>
+    <string name="news_favourites_desc">اب فلموں، سیریز اور لائیو میں سب سے پہلے، ہر ایک میں اس کے اپنے۔</string>
+    <string name="news_next_desc">آخری آدھے منٹ میں پیش کی جاتی ہے۔</string>
+    <string name="news_close_desc">پہلی اسکرین پر بیک دبا کر لاگ آؤٹ کیے بغیر Stream سے نکل سکتے ہیں۔</string>
+    <string name="news_lists_desc">فلمیں، سیریز اور چینلز اکٹھے کریں۔ ہر فہرست ہوم پر ایک قطار ہے۔</string>
+    <string name="news_tracks_desc">فلم، سیریز یا چینل کے لیے ایک بار منتخب کریں، Stream یاد رکھے گا۔</string>
 </resources>

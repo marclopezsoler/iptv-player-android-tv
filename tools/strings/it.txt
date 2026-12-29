@@ -219,9 +219,6 @@ tip_own_desc|Stile e disposizione sono nelle Impostazioni.
 tip_slide|Scorri sull'immagine
 tip_slide_desc|Lato sinistro per la luminosità, destro per il volume.
 tip_send_desc|Invia quello che guardi a Stream sulla tua TV.
-news_lists_desc|Raggruppa film, serie e canali. Ogni lista è una riga nella Home.
-news_tracks_desc|Sceglili una volta per un film, una serie o un canale e Stream se lo ricorda.
-news_phone_desc|Invia quello che guardi sul telefono a questa TV. Associalo nelle Impostazioni.
 help_multi_desc|Fino a quattro canali insieme, se il tuo fornitore e questo dispositivo lo permettono.
 help_hear_desc|Scegli un canale per sentirlo. Sceglilo di nuovo per lo schermo intero.
 help_guide_desc|Scegli un programma e Stream ti avvisa 5 minuti prima, se è aperto.
@@ -233,3 +230,14 @@ help_cats_desc|Nascondile o cambia l'ordine. Quelle per adulti partono nascoste.
 help_free|Niente pubblicità né tracciamento
 help_free_desc|Stream non ha un server proprio. Il tuo accesso è salvato cifrato su questo dispositivo.
 only_player|Stream è solo un lettore. Aggiungi solo ciò che hai il diritto di guardare.
+sync|Sincronizza tra dispositivi
+sync_desc|Preferiti, liste e dove hai interrotto, tramite il tuo Wi-Fi
+sync_help|Apri questa schermata su entrambi i dispositivi, sulla stessa rete Wi-Fi. Si sincronizzano i profili con le stesse credenziali, tranne le liste M3U. La TV risponde anche con Stream chiuso.
+sync_never|Non ancora sincronizzato
+sync_last|Ultima sincronizzazione: %s
+news_sync_desc|Inizia su uno schermo e continua su un altro, tramite il tuo Wi-Fi. Si attiva nelle impostazioni.
+news_favourites_desc|Ora sono i primi in Film, Serie e Dal vivo, ogni sezione con i suoi.
+news_next_desc|Proposto durante l'ultimo mezzo minuto.
+news_close_desc|Indietro nella prima schermata permette di uscire da Stream senza disconnettersi.
+news_lists_desc|Raggruppa film, serie e canali. Ogni lista è una riga nella Home.
+news_tracks_desc|Sceglili una volta per un film, una serie o un canale e Stream se lo ricorda.

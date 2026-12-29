@@ -14,6 +14,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onPlaced
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -112,13 +114,25 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val open = !Hand.touch && (app.nearby.trusted.isNotEmpty() || app.nearby.pairing)
     LaunchedEffect(open, owner) {
         if (open) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            app.nearby.serve { what ->
+            app.stage = { what ->
                 val p = if (app.prefs.closed) null else app.repo.profiles().first().firstOrNull()
                 val route = p?.let { app.find(it, what) }
                 // The phone lets go of its stream first: many accounts allow only one.
                 if (route != null) app.scope.launch(Dispatchers.Main) { delay(1200); app.resting = false; nav.reset(Route.Main); nav.push(route) }
                 route != null
             }
+            app.listen(nav, true)
+            try { awaitCancellation() } finally { app.listen(nav, false); app.stage = null }
+        }
+    }
+    // Once on opening: what happened on the viewer's other devices meanwhile.
+    val syncs = app.nearby.trusted.any { it.sync }
+    LaunchedEffect(syncs) { xyz.marclopez.stream.share.Ears.settle(app) }
+    LaunchedEffect(syncs && !app.prefs.closed, owner) {
+        if (syncs && !app.prefs.closed) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            app.nearby.syncKnown(app.repo.book)
+            val done = HashSet<String>()
+            withTimeoutOrNull(30_000) { app.nearby.look { tvs -> for (tv in tvs) if (done.add(tv.id)) app.scope.launch { app.nearby.sync(tv, app.repo.book) } } }
         }
     }
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
@@ -188,6 +202,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Categories -> CategoriesScreen(m, r.kind)
         Route.Hidden -> HiddenScreen(m)
         Route.Phones -> PhonesScreen(m)
+        Route.Sync -> SyncScreen(m)
         Route.Help -> HelpScreen(m)
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)

@@ -219,9 +219,6 @@ tip_own_desc|Stijl en indeling vind je in Instellingen.
 tip_slide|Veeg over het beeld
 tip_slide_desc|Links voor helderheid, rechts voor volume.
 tip_send_desc|Stuur wat je kijkt naar Stream op je tv.
-news_lists_desc|Groepeer films, series en zenders. Elke lijst is een rij op Home.
-news_tracks_desc|Kies ze één keer voor een film, serie of zender en Stream onthoudt het.
-news_phone_desc|Stuur wat je op je telefoon kijkt naar deze tv. Koppel hem in Instellingen.
 help_multi_desc|Tot vier zenders tegelijk, als je aanbieder en dit apparaat dat kunnen.
 help_hear_desc|Kies een zender om hem te horen. Kies hem nog eens voor volledig scherm.
 help_guide_desc|Kies een programma en Stream waarschuwt je 5 minuten van tevoren, als het open is.
@@ -233,3 +230,14 @@ help_cats_desc|Verberg ze of wijzig de volgorde. Die voor volwassenen zijn eerst
 help_free|Geen reclame en geen tracking
 help_free_desc|Stream heeft geen eigen server. Je login wordt versleuteld op dit apparaat bewaard.
 only_player|Stream is alleen een speler. Voeg alleen toe wat je mag bekijken.
+sync|Synchroniseren tussen apparaten
+sync_desc|Favorieten, lijsten en waar je gebleven was, via je eigen wifi
+sync_help|Open dit scherm op beide apparaten, op dezelfde wifi. Profielen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.
+sync_never|Nog niet gesynchroniseerd
+sync_last|Laatst gesynchroniseerd: %s
+news_sync_desc|Begin op het ene scherm en ga verder op het andere, via je eigen wifi. Zet het aan in Instellingen.
+news_favourites_desc|Nu vooraan bij Films, Series en Live, elk met de eigen favorieten.
+news_next_desc|Wordt in de laatste halve minuut aangeboden.
+news_close_desc|Met Terug op het eerste scherm kun je Stream verlaten zonder uit te loggen.
+news_lists_desc|Groepeer films, series en zenders. Elke lijst is een rij op Home.
+news_tracks_desc|Kies ze één keer voor een film, serie of zender en Stream onthoudt het.

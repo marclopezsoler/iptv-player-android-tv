@@ -172,9 +172,9 @@ data class Watched(val profileId: Long, val key: String, val times: Int, val las
 @Entity(primaryKeys = ["profileId", "kind", "key"])
 data class Chosen(val profileId: Long, val kind: Kind, val key: String, val audio: String? = null, val subs: String? = null)
 
-/** A list the viewer made. */
+/** A list the viewer made. [uid] is what it is called between devices. */
 @Entity(indices = [Index("profileId")])
-data class MyList(@PrimaryKey(autoGenerate = true) val id: Long = 0, val profileId: Long, val name: String, val createdAt: Long)
+data class MyList(@PrimaryKey(autoGenerate = true) val id: Long = 0, val profileId: Long, val name: String, val createdAt: Long, val uid: String = java.util.UUID.randomUUID().toString().replace("-", "").take(16))
 
 @Entity(primaryKeys = ["listId", "kind", "key"])
 data class Listed(val listId: Long, val kind: Kind, val key: String, val addedAt: Long)
@@ -224,7 +224,7 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropProgress(p); dropProgrammes(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropProfile(p)
     }
 
     // Refresh
@@ -336,7 +336,30 @@ interface CatalogDao {
     @Query("DELETE FROM Chosen WHERE profileId = :p") suspend fun dropChosen(p: Long)
 
     /** Everything that tells what was watched. */
-    @Transaction suspend fun forgetHistory(p: Long) { dropProgress(p); dropWatched(p); dropChosen(p) }
+    @Transaction suspend fun forgetHistory(p: Long, now: Long) { dropWatched(p); clearBefore(p, now) }
+    @Query("DELETE FROM Progress WHERE profileId = :p AND updatedAt <= :at") suspend fun dropProgressBefore(p: Long, at: Long)
+    @Query("DELETE FROM Chosen WHERE profileId = :p AND NOT EXISTS (SELECT 1 FROM `Change` c WHERE c.profileId = :p AND c.what = 'pick' AND c.`key` = kind || '|' || Chosen.`key` AND c.at > :at)") suspend fun dropChosenBefore(p: Long, at: Long)
+    @Query("DELETE FROM `Change` WHERE profileId = :p AND what = 'pick' AND at <= :at") suspend fun dropChosenChanges(p: Long, at: Long)
+    @Transaction suspend fun clearBefore(p: Long, at: Long) { dropProgressBefore(p, at); dropChosenBefore(p, at); dropChosenChanges(p, at); mark(Change(p, What.CLEARED, "", at, true)) }
+
+    // Between devices
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun mark(c: Change)
+    @Query("SELECT * FROM `Change` WHERE profileId = :p") suspend fun changes(p: Long): List<Change>
+    @Query("SELECT * FROM `Change` WHERE profileId = :p AND what = :what AND `key` = :key") suspend fun change(p: Long, what: String, key: String): Change?
+    @Query("DELETE FROM `Change` WHERE profileId = :p") suspend fun dropChanges(p: Long)
+    @Query("DELETE FROM `Change` WHERE profileId = :p AND what = 'in' AND substr(`key`, 1, length(:start)) = :start") suspend fun forgetEntries(p: Long, start: String)
+    @Query("UPDATE OR REPLACE `Change` SET `key` = :to || substr(`key`, length(:from) + 1) WHERE profileId = :p AND what = 'in' AND substr(`key`, 1, length(:from) + 1) = :from || '|'") suspend fun moveEntries(p: Long, from: String, to: String)
+    @Query("UPDATE MyList SET uid = :uid, name = :name, createdAt = :created WHERE id = :id") suspend fun becomes(id: Long, uid: String, name: String, created: Long)
+    @Transaction suspend fun relabel(p: Long, list: MyList, to: String, name: String, created: Long) { becomes(list.id, to, name, created); moveEntries(p, list.uid, to) }
+    @Query("SELECT * FROM Favourite WHERE profileId = :p") suspend fun favouriteRows(p: Long): List<Favourite>
+    @Query("SELECT * FROM Progress WHERE profileId = :p") suspend fun progressRows(p: Long): List<Progress>
+    @Query("SELECT * FROM HiddenChannel WHERE profileId = :p") suspend fun hiddenRows(p: Long): List<HiddenChannel>
+    @Query("SELECT * FROM Chosen WHERE profileId = :p") suspend fun chosenRows(p: Long): List<Chosen>
+    @Query("SELECT * FROM MyList WHERE profileId = :p ORDER BY createdAt, id") suspend fun listRows(p: Long): List<MyList>
+    @Query("SELECT l.* FROM Listed l JOIN MyList m ON m.id = l.listId WHERE m.profileId = :p") suspend fun listedRows(p: Long): List<Listed>
+    @Query("SELECT * FROM MyList WHERE id = :id") suspend fun listRow(id: Long): MyList?
+    @Transaction suspend fun notes(p: Long): List<Note> = collectNotes(p)
+    @Transaction suspend fun merge(p: Long, notes: List<Note>, now: Long): Boolean = takeOver(p, notes, now)
 
     // The viewer's own lists
     @Query("SELECT * FROM MyList WHERE profileId = :p ORDER BY createdAt, id") fun lists(p: Long): Flow<List<MyList>>
@@ -373,15 +396,23 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class],
-    version = 6,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class],
+    version = 7,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
 
     companion object {
         fun open(context: Context, secrets: Secrets) = Room.databaseBuilder(context, Db::class.java, "stream.db")
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+    }
+}
+
+val addChanges = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Change` (`profileId` INTEGER NOT NULL, `what` TEXT NOT NULL, `key` TEXT NOT NULL, `at` INTEGER NOT NULL, `gone` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `what`, `key`))")
+        db.execSQL("ALTER TABLE MyList ADD COLUMN uid TEXT NOT NULL DEFAULT ''")
+        db.execSQL("UPDATE MyList SET uid = lower(hex(randomblob(8)))")
     }
 }
 

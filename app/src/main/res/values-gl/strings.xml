@@ -220,9 +220,6 @@
     <string name="tip_slide">Esvara sobre a imaxe</string>
     <string name="tip_slide_desc">Lado esquerdo para o brillo, dereito para o volume.</string>
     <string name="tip_send_desc">Envía o que estás a ver a Stream na túa tele.</string>
-    <string name="news_lists_desc">Agrupa películas, series e canles. Cada lista é unha fila en Inicio.</string>
-    <string name="news_tracks_desc">Escólleos unha vez para unha película, serie ou canle e Stream lémbrao.</string>
-    <string name="news_phone_desc">Envía o que ves no móbil a esta tele. Vincúlao en Axustes.</string>
     <string name="help_multi_desc">Ata catro canles á vez, se o teu provedor e este dispositivo poden.</string>
     <string name="help_hear_desc">Escolle unha canle para oíla. Escóllea outra vez para vela a pantalla completa.</string>
     <string name="help_guide_desc">Escolle un programa e Stream avísate 5 minutos antes, se está aberto.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Sen anuncios nin rastrexo</string>
     <string name="help_free_desc">Stream non ten servidor propio. O teu acceso gárdase cifrado neste dispositivo.</string>
     <string name="only_player">Stream é só un reprodutor. Engade só o que teñas dereito a ver.</string>
+    <string name="sync">Sincronizar entre dispositivos</string>
+    <string name="sync_desc">Favoritos, listas e onde o deixaches, pola túa propia wifi</string>
+    <string name="sync_help">Abre esta pantalla nos dous dispositivos, na mesma wifi. Sincronízanse os perfís co mesmo acceso, agás as listas M3U. O televisor tamén responde con Stream pechado.</string>
+    <string name="sync_never">Aínda sen sincronizar</string>
+    <string name="sync_last">Última sincronización: %s</string>
+    <string name="news_sync_desc">Comeza nunha pantalla e segue noutra, pola túa propia wifi. Actívao en Axustes.</string>
+    <string name="news_favourites_desc">Agora saen primeiro en Películas, Series e En directo, cada sección cos seus.</string>
+    <string name="news_next_desc">Ofrécese durante o último medio minuto.</string>
+    <string name="news_close_desc">Atrás na primeira pantalla permite saír de Stream sen pechar a sesión.</string>
+    <string name="news_lists_desc">Agrupa películas, series e canles. Cada lista é unha fila en Inicio.</string>
+    <string name="news_tracks_desc">Escólleos unha vez para unha película, serie ou canle e Stream lémbrao.</string>
 </resources>

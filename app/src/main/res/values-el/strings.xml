@@ -220,9 +220,6 @@
     <string name="tip_slide">Σύρετε πάνω στην εικόνα</string>
     <string name="tip_slide_desc">Αριστερά για τη φωτεινότητα, δεξιά για την ένταση.</string>
     <string name="tip_send_desc">Στείλτε ό,τι βλέπετε στο Stream της τηλεόρασής σας.</string>
-    <string name="news_lists_desc">Ομαδοποιήστε ταινίες, σειρές και κανάλια. Κάθε λίστα είναι μια σειρά στην Αρχική.</string>
-    <string name="news_tracks_desc">Επιλέξτε μία φορά για μια ταινία, σειρά ή κανάλι και το Stream το θυμάται.</string>
-    <string name="news_phone_desc">Στείλτε ό,τι βλέπετε στο κινητό σε αυτή την τηλεόραση. Κάντε σύζευξη στις Ρυθμίσεις.</string>
     <string name="help_multi_desc">Έως τέσσερα κανάλια μαζί, αν το επιτρέπουν ο πάροχος και αυτή η συσκευή.</string>
     <string name="help_hear_desc">Επιλέξτε ένα κανάλι για να το ακούτε. Επιλέξτε το ξανά για πλήρη οθόνη.</string>
     <string name="help_guide_desc">Επιλέξτε μια εκπομπή και το Stream σας ειδοποιεί 5 λεπτά πριν, αν είναι ανοιχτό.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Χωρίς διαφημίσεις και παρακολούθηση</string>
     <string name="help_free_desc">Το Stream δεν έχει δικό του διακομιστή. Η σύνδεσή σας αποθηκεύεται κρυπτογραφημένη σε αυτή τη συσκευή.</string>
     <string name="only_player">Το Stream είναι μόνο πρόγραμμα αναπαραγωγής. Προσθέστε μόνο ό,τι έχετε δικαίωμα να δείτε.</string>
+    <string name="sync">Συγχρονισμός συσκευών</string>
+    <string name="sync_desc">Αγαπημένα, λίστες και πού σταματήσατε, μέσω του δικού σας Wi-Fi</string>
+    <string name="sync_help">Ανοίξτε αυτή την οθόνη και στις δύο συσκευές, στο ίδιο Wi-Fi. Συγχρονίζονται τα προφίλ με την ίδια σύνδεση, εκτός από λίστες M3U. Η τηλεόραση απαντά και όταν το Stream είναι κλειστό.</string>
+    <string name="sync_never">Δεν έχει συγχρονιστεί ακόμη</string>
+    <string name="sync_last">Τελευταίος συγχρονισμός: %s</string>
+    <string name="news_sync_desc">Ξεκινήστε σε μια οθόνη και συνεχίστε σε άλλη, μέσω του δικού σας Wi-Fi. Ενεργοποιείται στις Ρυθμίσεις.</string>
+    <string name="news_favourites_desc">Τώρα πρώτα σε Ταινίες, Σειρές και Ζωντανά, το καθένα με τα δικά του.</string>
+    <string name="news_next_desc">Προτείνεται στο τελευταίο μισό λεπτό.</string>
+    <string name="news_close_desc">Το Πίσω στην πρώτη οθόνη σας αφήνει να βγείτε από το Stream χωρίς αποσύνδεση.</string>
+    <string name="news_lists_desc">Ομαδοποιήστε ταινίες, σειρές και κανάλια. Κάθε λίστα είναι μια σειρά στην Αρχική.</string>
+    <string name="news_tracks_desc">Επιλέξτε μία φορά για μια ταινία, σειρά ή κανάλι και το Stream το θυμάται.</string>
 </resources>

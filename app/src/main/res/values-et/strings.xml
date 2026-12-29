@@ -220,9 +220,6 @@
     <string name="tip_slide">Libista sõrmega pildil</string>
     <string name="tip_slide_desc">Vasak pool heleduse, parem helitugevuse jaoks.</string>
     <string name="tip_send_desc">Saada vaadatav teleri Streami.</string>
-    <string name="news_lists_desc">Koonda filme, sarju ja kanaleid. Iga loend on rida Avalehel.</string>
-    <string name="news_tracks_desc">Vali filmi, sarja või kanali jaoks üks kord ja Stream jätab meelde.</string>
-    <string name="news_phone_desc">Saada telefonis vaadatav sellesse telerisse. Seo see Seadetes.</string>
     <string name="help_multi_desc">Kuni neli kanalit korraga, kui teenusepakkuja ja see seade võimaldavad.</string>
     <string name="help_hear_desc">Vali kanal, mida kuulda. Vali uuesti, et näha täisekraanil.</string>
     <string name="help_guide_desc">Vali saade ja Stream tuletab seda 5 minutit varem meelde, kui see on avatud.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Reklaami ja jälgimiseta</string>
     <string name="help_free_desc">Streamil pole oma serverit. Sinu sisselogimisandmed on selles seadmes krüpteeritult.</string>
     <string name="only_player">Stream on ainult pleier. Lisa ainult seda, mida sul on õigus vaadata.</string>
+    <string name="sync">Sünkrooni seadmete vahel</string>
+    <string name="sync_desc">Lemmikud, loendid ja pooleli jäänud koht sinu enda Wi-Fi kaudu</string>
+    <string name="sync_help">Ava see kuva mõlemas seadmes samas Wi-Fi-võrgus. Sünkroonitakse sama sisselogimisega profiilid, välja arvatud M3U-loendid. Teler vastab ka siis, kui Stream on suletud.</string>
+    <string name="sync_never">Pole veel sünkroonitud</string>
+    <string name="sync_last">Viimati sünkroonitud: %s</string>
+    <string name="news_sync_desc">Alusta ühel ekraanil ja jätka teisel oma Wi-Fi kaudu. Lülita sisse Seadetes.</string>
+    <string name="news_favourites_desc">Nüüd esimesena Filmide, Sarjade ja Otse all, igaühes omad.</string>
+    <string name="news_next_desc">Pakutakse viimase poole minuti jooksul.</string>
+    <string name="news_close_desc">Tagasi esimesel kuval laseb Streamist lahkuda ilma välja logimata.</string>
+    <string name="news_lists_desc">Koonda filme, sarju ja kanaleid. Iga loend on rida Avalehel.</string>
+    <string name="news_tracks_desc">Vali filmi, sarja või kanali jaoks üks kord ja Stream jätab meelde.</string>
 </resources>

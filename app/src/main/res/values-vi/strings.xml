@@ -220,9 +220,6 @@
     <string name="tip_slide">Vuốt trên hình</string>
     <string name="tip_slide_desc">Bên trái chỉnh độ sáng, bên phải chỉnh âm lượng.</string>
     <string name="tip_send_desc">Gửi nội dung đang xem đến Stream trên TV của bạn.</string>
-    <string name="news_lists_desc">Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.</string>
-    <string name="news_tracks_desc">Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.</string>
-    <string name="news_phone_desc">Gửi nội dung đang xem trên điện thoại đến TV này. Ghép đôi trong Cài đặt.</string>
     <string name="help_multi_desc">Tối đa bốn kênh cùng lúc, nếu nhà cung cấp và thiết bị này cho phép.</string>
     <string name="help_hear_desc">Chọn một kênh để nghe tiếng. Chọn lại để xem toàn màn hình.</string>
     <string name="help_guide_desc">Chọn một chương trình, Stream sẽ nhắc trước 5 phút nếu đang mở.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Không quảng cáo, không theo dõi</string>
     <string name="help_free_desc">Stream không có máy chủ riêng. Thông tin đăng nhập được lưu dạng mã hóa trên thiết bị này.</string>
     <string name="only_player">Stream chỉ là trình phát. Chỉ thêm những gì bạn có quyền xem.</string>
+    <string name="sync">Đồng bộ giữa các thiết bị</string>
+    <string name="sync_desc">Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn</string>
+    <string name="sync_help">Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các hồ sơ có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.</string>
+    <string name="sync_never">Chưa đồng bộ</string>
+    <string name="sync_last">Đồng bộ lần cuối: %s</string>
+    <string name="news_sync_desc">Bắt đầu trên một màn hình và xem tiếp trên màn hình khác, qua Wi-Fi của chính bạn. Bật trong Cài đặt.</string>
+    <string name="news_favourites_desc">Nay đứng đầu trong Phim, Phim bộ và Trực tiếp, mỗi mục có danh sách riêng.</string>
+    <string name="news_next_desc">Được gợi ý trong nửa phút cuối.</string>
+    <string name="news_close_desc">Nút Quay lại ở màn hình đầu có thể thoát Stream mà không đăng xuất.</string>
+    <string name="news_lists_desc">Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.</string>
+    <string name="news_tracks_desc">Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.</string>
 </resources>

@@ -219,9 +219,6 @@ tip_own_desc|Stil ve düzen Ayarlar'da.
 tip_slide|Görüntünün üzerinde kaydırın
 tip_slide_desc|Sol taraf parlaklık, sağ taraf ses için.
 tip_send_desc|İzlediğinizi televizyonunuzdaki Stream'e gönderin.
-news_lists_desc|Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa'da bir sıradır.
-news_tracks_desc|Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.
-news_phone_desc|Telefonunuzda izlediğinizi bu televizyona gönderin. Ayarlar'dan eşleştirin.
 help_multi_desc|Sağlayıcınız ve bu cihaz izin verirse aynı anda dört kanala kadar.
 help_hear_desc|Sesini duymak için bir kanal seçin. Tam ekran için yeniden seçin.
 help_guide_desc|Bir program seçin, Stream açıksa 5 dakika önce hatırlatır.
@@ -233,3 +230,14 @@ help_cats_desc|Gizleyin veya sırasını değiştirin. Yetişkinlere yönelik ol
 help_free|Reklam yok, takip yok
 help_free_desc|Stream'in kendi sunucusu yok. Giriş bilgileriniz bu cihazda şifreli saklanır.
 only_player|Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız olanları ekleyin.
+sync|Cihazlar arasında eşitle
+sync_desc|Favoriler, listeler ve kaldığın yer, kendi Wi-Fi ağın üzerinden
+sync_help|Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip profiller eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.
+sync_never|Henüz eşitlenmedi
+sync_last|Son eşitleme: %s
+news_sync_desc|Bir ekranda başla, diğerinde devam et, kendi Wi-Fi ağın üzerinden. Ayarlar'dan açılır.
+news_favourites_desc|Artık Filmler, Diziler ve Canlı bölümlerinde en başta, her birinde kendi favorileri.
+news_next_desc|Son yarım dakikada önerilir.
+news_close_desc|İlk ekranda Geri tuşu, oturumu kapatmadan Stream'den çıkmanı sağlar.
+news_lists_desc|Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa'da bir sıradır.
+news_tracks_desc|Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.

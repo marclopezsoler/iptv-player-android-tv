@@ -453,7 +453,10 @@ class Repository(
     // ---- Library
 
     suspend fun toggleFavourite(p: Long, kind: Kind, key: String) {
-        if (dao.removeFavourite(p, kind, key) == 0) dao.addFavourite(Favourite(p, kind, key, clock()))
+        val now = clock()
+        val gone = dao.removeFavourite(p, kind, key) > 0
+        if (!gone) dao.addFavourite(Favourite(p, kind, key, now))
+        dao.mark(Change(p, What.FAVOURITE, keyOf(kind, key), now, gone)); onChange()
     }
 
     /** Applies the 2% and 95% rules. Finishing an episode queues [next] so the series stays in "Continue watching". */
@@ -484,7 +487,7 @@ class Repository(
     /** Remembers one choice and leaves the other as it was. */
     suspend fun choose(p: Long, kind: Kind, key: String, audio: String? = null, subs: String? = null): Chosen {
         val old = dao.chosen(p, kind, key) ?: Chosen(p, kind, key)
-        return old.copy(audio = audio ?: old.audio, subs = subs ?: old.subs).also { dao.saveChosen(it) }
+        return old.copy(audio = audio ?: old.audio, subs = subs ?: old.subs).also { dao.saveChosen(it); dao.mark(Change(p, What.CHOSEN, keyOf(kind, key), clock(), false)) }
     }
 
     /** The list called [name], new unless there is one already. Null when there is no name. */
@@ -494,7 +497,41 @@ class Repository(
     }
 
     suspend fun toggleListed(id: Long, kind: Kind, key: String) {
-        if (dao.removeListed(id, kind, key) == 0) dao.addListed(Listed(id, kind, key, clock()))
+        val list = dao.listRow(id) ?: return
+        val now = clock()
+        val gone = dao.removeListed(id, kind, key) > 0
+        if (!gone) dao.addListed(Listed(id, kind, key, now))
+        dao.mark(Change(list.profileId, What.LISTED, "${list.uid}|${keyOf(kind, key)}", now, gone)); onChange()
+    }
+
+    suspend fun renameList(id: Long, name: String) {
+        val list = dao.listRow(id) ?: return
+        dao.renameList(id, name); dao.mark(Change(list.profileId, What.LIST, list.uid, clock(), false)); onChange()
+    }
+
+    suspend fun deleteList(id: Long) {
+        val list = dao.listRow(id) ?: return
+        dao.deleteList(id); dao.forgetEntries(list.profileId, list.uid + "|"); dao.mark(Change(list.profileId, What.LIST, list.uid, clock(), true)); onChange()
+    }
+
+    suspend fun hideChannel(p: Long, key: String, hidden: Boolean) {
+        if (hidden) dao.hideChannel(HiddenChannel(p, key)) else dao.showChannel(p, key)
+        dao.mark(Change(p, What.HIDDEN, key, clock(), !hidden)); onChange()
+    }
+
+    suspend fun forgetHistory(p: Long) { dao.forgetHistory(p, clock()); onChange() }
+
+    // ---- Between devices
+
+    /** Something the viewer's other devices should hear about. */
+    var onChange: () -> Unit = {}
+
+    /** What other devices may compare with: the profiles by what identifies them, never shown to anyone who is not paired. */
+    val book = object : xyz.marclopez.stream.share.Book {
+        private suspend fun mine(): Map<String, Long> = this@Repository.profiles().first().asReversed().mapNotNull { p -> p.identity(secrets)?.let { it to p.id } }.toMap()
+        override suspend fun profiles() = mine().keys
+        override suspend fun read(profile: String) = mine()[profile]?.let { dao.notes(it) }.orEmpty()
+        override suspend fun merge(profile: String, notes: List<Note>) { mine()[profile]?.let { dao.merge(it, notes, clock()) } }
     }
 
     /** For the TV's home screen, where anyone in the room can see it: nothing adult and nothing from a hidden category. */

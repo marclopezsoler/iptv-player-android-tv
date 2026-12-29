@@ -219,9 +219,6 @@ tip_own_desc|Stilul și dispunerea sunt în Setări.
 tip_slide|Glisează pe imagine
 tip_slide_desc|Partea stângă pentru luminozitate, dreapta pentru volum.
 tip_send_desc|Trimite ce urmărești către Stream pe televizor.
-news_lists_desc|Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.
-news_tracks_desc|Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.
-news_phone_desc|Trimite ce urmărești pe telefon către acest televizor. Asociază-l în Setări.
 help_multi_desc|Până la patru canale odată, dacă furnizorul tău și acest dispozitiv permit.
 help_hear_desc|Alege un canal ca să-l auzi. Alege-l din nou pentru ecran complet.
 help_guide_desc|Alege o emisiune și Stream te anunță cu 5 minute înainte, dacă este deschis.
@@ -233,3 +230,14 @@ help_cats_desc|Ascunde-le sau schimbă-le ordinea. Cele pentru adulți sunt ascu
 help_free|Fără reclame și fără urmărire
 help_free_desc|Stream nu are server propriu. Datele tale de conectare sunt păstrate criptat pe acest dispozitiv.
 only_player|Stream este doar un player. Adaugă numai ce ai dreptul să vizionezi.
+sync|Sincronizare între dispozitive
+sync_desc|Favorite, liste și unde ai rămas, prin propriul Wi-Fi
+sync_help|Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează profilurile cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.
+sync_never|Încă nesincronizat
+sync_last|Ultima sincronizare: %s
+news_sync_desc|Începe pe un ecran și continuă pe altul, prin propriul Wi-Fi. Se activează din Setări.
+news_favourites_desc|Acum apar primele în Filme, Seriale și Live, fiecare secțiune cu ale ei.
+news_next_desc|Este oferit în ultima jumătate de minut.
+news_close_desc|Înapoi pe primul ecran permite ieșirea din Stream fără deconectare.
+news_lists_desc|Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.
+news_tracks_desc|Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.

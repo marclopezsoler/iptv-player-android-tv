@@ -219,9 +219,6 @@ tip_own_desc|Phong cách và bố cục nằm trong Cài đặt.
 tip_slide|Vuốt trên hình
 tip_slide_desc|Bên trái chỉnh độ sáng, bên phải chỉnh âm lượng.
 tip_send_desc|Gửi nội dung đang xem đến Stream trên TV của bạn.
-news_lists_desc|Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.
-news_tracks_desc|Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.
-news_phone_desc|Gửi nội dung đang xem trên điện thoại đến TV này. Ghép đôi trong Cài đặt.
 help_multi_desc|Tối đa bốn kênh cùng lúc, nếu nhà cung cấp và thiết bị này cho phép.
 help_hear_desc|Chọn một kênh để nghe tiếng. Chọn lại để xem toàn màn hình.
 help_guide_desc|Chọn một chương trình, Stream sẽ nhắc trước 5 phút nếu đang mở.
@@ -233,3 +230,14 @@ help_cats_desc|Ẩn hoặc đổi thứ tự. Danh mục người lớn được
 help_free|Không quảng cáo, không theo dõi
 help_free_desc|Stream không có máy chủ riêng. Thông tin đăng nhập được lưu dạng mã hóa trên thiết bị này.
 only_player|Stream chỉ là trình phát. Chỉ thêm những gì bạn có quyền xem.
+sync|Đồng bộ giữa các thiết bị
+sync_desc|Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn
+sync_help|Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các hồ sơ có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.
+sync_never|Chưa đồng bộ
+sync_last|Đồng bộ lần cuối: %s
+news_sync_desc|Bắt đầu trên một màn hình và xem tiếp trên màn hình khác, qua Wi-Fi của chính bạn. Bật trong Cài đặt.
+news_favourites_desc|Nay đứng đầu trong Phim, Phim bộ và Trực tiếp, mỗi mục có danh sách riêng.
+news_next_desc|Được gợi ý trong nửa phút cuối.
+news_close_desc|Nút Quay lại ở màn hình đầu có thể thoát Stream mà không đăng xuất.
+news_lists_desc|Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.
+news_tracks_desc|Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.

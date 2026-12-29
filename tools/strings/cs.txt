@@ -219,9 +219,6 @@ tip_own_desc|Styl a rozložení najdete v Nastavení.
 tip_slide|Přejeďte po obrazu
 tip_slide_desc|Levá strana mění jas, pravá hlasitost.
 tip_send_desc|Pošlete to, co sledujete, do aplikace Stream v televizi.
-news_lists_desc|Seskupte filmy, seriály a kanály. Každý seznam je řada na obrazovce Domů.
-news_tracks_desc|Vyberte je jednou pro film, seriál nebo kanál a Stream si je zapamatuje.
-news_phone_desc|Pošlete to, co sledujete v telefonu, do této televize. Spárujte ho v Nastavení.
 help_multi_desc|Až čtyři kanály najednou, pokud to zvládne váš poskytovatel a toto zařízení.
 help_hear_desc|Vyberte kanál, který chcete slyšet. Dalším výběrem ho zobrazíte na celou obrazovku.
 help_guide_desc|Vyberte pořad a Stream vás upozorní 5 minut předem, pokud bude otevřený.
@@ -233,3 +230,14 @@ help_cats_desc|Skryjte je nebo změňte pořadí. Ty pro dospělé jsou na zač�
 help_free|Žádné reklamy ani sledování
 help_free_desc|Stream nemá vlastní server. Vaše přihlášení je uložené zašifrovaně v tomto zařízení.
 only_player|Stream je jen přehrávač. Přidávejte jen to, na co máte právo se dívat.
+sync|Synchronizace mezi zařízeními
+sync_desc|Oblíbené, seznamy a kde jste skončili, přes vaši Wi-Fi
+sync_help|Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se profily se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.
+sync_never|Zatím nesynchronizováno
+sync_last|Poslední synchronizace: %s
+news_sync_desc|Začněte na jedné obrazovce a pokračujte na jiné přes vlastní Wi-Fi. Zapíná se v Nastavení.
+news_favourites_desc|Nově jako první ve Filmech, Seriálech i Živě, v každé sekci její vlastní.
+news_next_desc|Nabídne se během poslední půlminuty.
+news_close_desc|Zpět na první obrazovce umožní opustit Stream bez odhlášení.
+news_lists_desc|Seskupte filmy, seriály a kanály. Každý seznam je řada na obrazovce Domů.
+news_tracks_desc|Vyberte je jednou pro film, seriál nebo kanál a Stream si je zapamatuje.

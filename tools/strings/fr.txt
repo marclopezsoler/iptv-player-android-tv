@@ -219,9 +219,6 @@ tip_own_desc|Le style et la disposition sont dans les Réglages.
 tip_slide|Glissez sur l'image
 tip_slide_desc|Côté gauche pour la luminosité, droit pour le volume.
 tip_send_desc|Envoyez ce que vous regardez vers Stream sur votre télé.
-news_lists_desc|Regroupez films, séries et chaînes. Chaque liste est une rangée de l'accueil.
-news_tracks_desc|Choisissez-les une fois pour un film, une série ou une chaîne, Stream s'en souvient.
-news_phone_desc|Envoyez ce que vous regardez sur le téléphone vers cette télé. Associez-le dans les Réglages.
 help_multi_desc|Jusqu'à quatre chaînes à la fois, si votre fournisseur et cet appareil le permettent.
 help_hear_desc|Choisissez une chaîne pour l'entendre. Choisissez-la encore pour le plein écran.
 help_guide_desc|Choisissez un programme et Stream vous prévient 5 minutes avant, s'il est ouvert.
@@ -233,3 +230,14 @@ help_cats_desc|Masquez-les ou changez leur ordre. Celles pour adultes sont masqu
 help_free|Ni publicité ni pistage
 help_free_desc|Stream n'a pas de serveur à lui. Votre accès est enregistré chiffré sur cet appareil.
 only_player|Stream n'est qu'un lecteur. N'ajoutez que ce que vous avez le droit de regarder.
+sync|Synchroniser les appareils
+sync_desc|Favoris, listes et reprise de lecture, par votre propre Wi-Fi
+sync_help|Ouvrez cet écran sur les deux appareils, sur le même Wi-Fi. Les profils ayant les mêmes identifiants sont synchronisés, sauf les listes M3U. Le téléviseur répond aussi quand Stream est fermé.
+sync_never|Pas encore synchronisé
+sync_last|Dernière synchronisation : %s
+news_sync_desc|Commencez sur un écran et continuez sur un autre, par votre propre Wi-Fi. À activer dans les réglages.
+news_favourites_desc|Désormais en premier dans Films, Séries et Direct, chacun avec les siens.
+news_next_desc|Proposé pendant la dernière demi-minute.
+news_close_desc|Retour sur le premier écran permet de quitter Stream sans se déconnecter.
+news_lists_desc|Regroupez films, séries et chaînes. Chaque liste est une rangée de l'accueil.
+news_tracks_desc|Choisissez-les une fois pour un film, une série ou une chaîne, Stream s'en souvient.

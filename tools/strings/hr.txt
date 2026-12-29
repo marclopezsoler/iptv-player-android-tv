@@ -219,9 +219,6 @@ tip_own_desc|Stil i raspored nalaze se u Postavkama.
 tip_slide|Povucite prstom po slici
 tip_slide_desc|Lijeva strana za svjetlinu, desna za glasnoću.
 tip_send_desc|Pošaljite ono što gledate u Stream na televizoru.
-news_lists_desc|Grupirajte filmove, serije i kanale. Svaki popis je red na Početnoj.
-news_tracks_desc|Odaberite jednom za film, seriju ili kanal i Stream će zapamtiti.
-news_phone_desc|Pošaljite ono što gledate na telefonu na ovaj televizor. Uparite ga u Postavkama.
 help_multi_desc|Do četiri kanala odjednom, ako to mogu vaš pružatelj i ovaj uređaj.
 help_hear_desc|Odaberite kanal da biste ga čuli. Odaberite ga ponovno za cijeli zaslon.
 help_guide_desc|Odaberite emisiju i Stream će vas podsjetiti 5 minuta prije, ako je otvoren.
@@ -233,3 +230,14 @@ help_cats_desc|Sakrijte ih ili promijenite redoslijed. One za odrasle u početku
 help_free|Bez oglasa i bez praćenja
 help_free_desc|Stream nema vlastiti poslužitelj. Vaša prijava sprema se šifrirano na ovom uređaju.
 only_player|Stream je samo reproduktor. Dodajte samo ono što imate pravo gledati.
+sync|Sinkronizacija između uređaja
+sync_desc|Favoriti, popisi i gdje ste stali, preko vašeg Wi-Fija
+sync_help|Otvorite ovaj zaslon na oba uređaja, na istom Wi-Fiju. Sinkroniziraju se profili s istom prijavom, osim M3U popisa. Televizor odgovara i kad je Stream zatvoren.
+sync_never|Još nije sinkronizirano
+sync_last|Zadnja sinkronizacija: %s
+news_sync_desc|Počnite na jednom zaslonu i nastavite na drugom, preko vlastitog Wi-Fija. Uključuje se u Postavkama.
+news_favourites_desc|Sada su prvi u Filmovima, Serijama i Uživo, svaki odjeljak sa svojima.
+news_next_desc|Nudi se tijekom zadnjih pola minute.
+news_close_desc|Natrag na prvom zaslonu omogućuje izlazak iz Streama bez odjave.
+news_lists_desc|Grupirajte filmove, serije i kanale. Svaki popis je red na Početnoj.
+news_tracks_desc|Odaberite jednom za film, seriju ili kanal i Stream će zapamtiti.

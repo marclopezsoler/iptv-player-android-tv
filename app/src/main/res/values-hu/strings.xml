@@ -220,9 +220,6 @@
     <string name="tip_slide">Húzd az ujjad a képen</string>
     <string name="tip_slide_desc">Bal oldalon a fényerő, jobb oldalon a hangerő.</string>
     <string name="tip_send_desc">Küldd át, amit nézel, a tévén futó Streamre.</string>
-    <string name="news_lists_desc">Csoportosíts filmeket, sorozatokat és csatornákat. Minden lista egy sor a Főoldalon.</string>
-    <string name="news_tracks_desc">Válaszd ki egyszer egy filmhez, sorozathoz vagy csatornához, és a Stream megjegyzi.</string>
-    <string name="news_phone_desc">Küldd át erre a tévére, amit a telefonodon nézel. Párosítsd a Beállításokban.</string>
     <string name="help_multi_desc">Akár négy csatorna egyszerre, ha a szolgáltatód és ez az eszköz bírja.</string>
     <string name="help_hear_desc">Válassz egy csatornát, hogy halld. Válaszd újra a teljes képernyőhöz.</string>
     <string name="help_guide_desc">Válassz egy műsort, és a Stream 5 perccel előtte szól, ha nyitva van.</string>
@@ -234,4 +231,15 @@
     <string name="help_free">Nincs reklám, nincs követés</string>
     <string name="help_free_desc">A Streamnek nincs saját szervere. A belépési adataid titkosítva, ezen az eszközön vannak.</string>
     <string name="only_player">A Stream csak egy lejátszó. Csak olyat adj hozzá, amit jogosan nézhetsz.</string>
+    <string name="sync">Szinkronizálás eszközök között</string>
+    <string name="sync_desc">Kedvencek, listák és hogy hol tartasz, a saját Wi-Fi-hálózatodon</string>
+    <string name="sync_help">Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű profilok szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.</string>
+    <string name="sync_never">Még nincs szinkronizálva</string>
+    <string name="sync_last">Utolsó szinkronizálás: %s</string>
+    <string name="news_sync_desc">Kezdd el az egyik képernyőn, és folytasd a másikon, a saját Wi-Fi-hálózatodon. A Beállításokban kapcsolható be.</string>
+    <string name="news_favourites_desc">Mostantól elöl vannak a Filmek, Sorozatok és Élő részben, mindenhol a sajátjai.</string>
+    <string name="news_next_desc">Az utolsó fél percben jelenik meg.</string>
+    <string name="news_close_desc">A Vissza gomb az első képernyőn kijelentkezés nélkül is bezárhatja a Streamet.</string>
+    <string name="news_lists_desc">Csoportosíts filmeket, sorozatokat és csatornákat. Minden lista egy sor a Főoldalon.</string>
+    <string name="news_tracks_desc">Válaszd ki egyszer egy filmhez, sorozathoz vagy csatornához, és a Stream megjegyzi.</string>
 </resources>
