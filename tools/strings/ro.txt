@@ -139,6 +139,7 @@ outside_art|Încarcă imagini de pe alte site-uri
 outside_art_desc|Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.
 close_session|Închide sesiunea
 close_session_desc|Stream se deconectează. Datele tale de conectare rămân pe acest televizor.
+close_app|Închide aplicația
 now_on_tv|Acum la TV
 multiview|Mai multe canale
 last_channel|Canalul anterior

@@ -139,6 +139,7 @@ outside_art|Muatkan gambar dari laman lain
 outside_art_desc|Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.
 close_session|Tutup sesi
 close_session_desc|Stream memutuskan sambungan. Butiran log masuk anda kekal pada TV ini.
+close_app|Tutup aplikasi
 now_on_tv|Kini di TV
 multiview|Berbilang paparan
 last_channel|Saluran sebelumnya

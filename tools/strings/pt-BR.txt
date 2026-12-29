@@ -139,6 +139,7 @@ outside_art|Carregar imagens de outros sites
 outside_art_desc|Pôsteres e logotipos costumam vir de outros sites, que veem seu endereço IP. Desativado: só imagens do servidor do seu provedor.
 close_session|Encerrar sessão
 close_session_desc|O Stream se desconecta. Seus dados de acesso ficam nesta TV.
+close_app|Fechar o app
 now_on_tv|Agora na TV
 multiview|Multitela
 last_channel|Último canal

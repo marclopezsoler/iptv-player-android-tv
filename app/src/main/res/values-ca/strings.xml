@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Els cartells i logotips sovint venen d\'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.</string>
     <string name="close_session">Tanca la sessió</string>
     <string name="close_session_desc">Stream es desconnecta. Les dades d\'accés es queden en aquest televisor.</string>
+    <string name="close_app">Tanca l\'app</string>
     <string name="now_on_tv">Ara a la tele</string>
     <string name="multiview">Multipantalla</string>
     <string name="last_channel">Últim canal</string>

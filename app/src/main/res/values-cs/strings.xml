@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.</string>
     <string name="close_session">Ukončit relaci</string>
     <string name="close_session_desc">Stream se odpojí. Přihlašovací údaje zůstanou v této televizi.</string>
+    <string name="close_app">Zavřít aplikaci</string>
     <string name="now_on_tv">Právě v TV</string>
     <string name="multiview">Více kanálů</string>
     <string name="last_channel">Předchozí kanál</string>

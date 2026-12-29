@@ -140,6 +140,7 @@
     <string name="outside_art_desc">போஸ்டர்களும் சின்னங்களும் பெரும்பாலும் பிற தளங்களிலிருந்து வருகின்றன; அவை உங்கள் IP முகவரியைப் பார்க்கும். முடக்கினால்: உங்கள் வழங்குநரின் சேவையகப் படங்கள் மட்டும்.</string>
     <string name="close_session">அமர்வை மூடு</string>
     <string name="close_session_desc">Stream இணைப்பைத் துண்டிக்கும். உங்கள் உள்நுழைவு விவரங்கள் இந்த டிவியிலேயே இருக்கும்.</string>
+    <string name="close_app">செயலியை மூடு</string>
     <string name="now_on_tv">இப்போது டிவியில்</string>
     <string name="multiview">பல சேனல்கள்</string>
     <string name="last_channel">முந்தைய சேனல்</string>

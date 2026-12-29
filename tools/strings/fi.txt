@@ -139,6 +139,7 @@ outside_art|Lataa kuvia muilta sivustoilta
 outside_art_desc|Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.
 close_session|Sulje istunto
 close_session_desc|Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.
+close_app|Sulje sovellus
 now_on_tv|Nyt TV:ssä
 multiview|Monta kanavaa
 last_channel|Edellinen kanava

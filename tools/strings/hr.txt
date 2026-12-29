@@ -139,6 +139,7 @@ outside_art|Učitaj slike s drugih stranica
 outside_art_desc|Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.
 close_session|Zatvori sesiju
 close_session_desc|Stream prekida vezu. Podaci za prijavu ostaju na ovom televizoru.
+close_app|Zatvori aplikaciju
 now_on_tv|Sada na TV-u
 multiview|Više kanala
 last_channel|Prethodni kanal

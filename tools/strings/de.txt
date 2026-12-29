@@ -139,6 +139,7 @@ outside_art|Bilder von anderen Websites laden
 outside_art_desc|Poster und Logos kommen oft von anderen Websites, die dann deine IP-Adresse sehen. Aus: nur Bilder vom Server deines Anbieters.
 close_session|Sitzung schließen
 close_session_desc|Stream trennt die Verbindung. Deine Zugangsdaten bleiben auf diesem Fernseher.
+close_app|App schließen
 now_on_tv|Jetzt im TV
 multiview|Mehrere Sender
 last_channel|Letzter Sender

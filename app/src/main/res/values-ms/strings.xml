@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.</string>
     <string name="close_session">Tutup sesi</string>
     <string name="close_session_desc">Stream memutuskan sambungan. Butiran log masuk anda kekal pada TV ini.</string>
+    <string name="close_app">Tutup aplikasi</string>
     <string name="now_on_tv">Kini di TV</string>
     <string name="multiview">Berbilang paparan</string>
     <string name="last_channel">Saluran sebelumnya</string>

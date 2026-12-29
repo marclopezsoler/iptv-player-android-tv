@@ -139,6 +139,7 @@ outside_art|加载其他网站的图片
 outside_art_desc|海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。
 close_session|关闭会话
 close_session_desc|Stream 会断开连接。你的登录信息会保留在这台电视上。
+close_app|关闭应用
 now_on_tv|正在播出
 multiview|多画面
 last_channel|上一个频道

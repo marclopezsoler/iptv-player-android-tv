@@ -139,6 +139,7 @@ outside_art|Load pictures from other sites
 outside_art_desc|Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider's server.
 close_session|Close session
 close_session_desc|Stream disconnects. Your login stays on this TV.
+close_app|Close app
 now_on_tv|Now on TV
 multiview|Multiview
 last_channel|Last channel

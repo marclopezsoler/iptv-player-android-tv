@@ -139,6 +139,7 @@ outside_art|Įkelti vaizdus iš kitų svetainių
 outside_art_desc|Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.
 close_session|Uždaryti seansą
 close_session_desc|„Stream“ atsijungia. Prisijungimo duomenys lieka šiame televizoriuje.
+close_app|Uždaryti programą
 now_on_tv|Dabar per TV
 multiview|Keli kanalai
 last_channel|Ankstesnis kanalas

@@ -140,6 +140,7 @@
     <string name="outside_art_desc">โปสเตอร์และโลโก้มักมาจากเว็บไซต์อื่น ซึ่งจะเห็นที่อยู่ IP ของคุณ ปิด: เฉพาะรูปภาพจากเซิร์ฟเวอร์ของผู้ให้บริการของคุณ</string>
     <string name="close_session">ปิดเซสชัน</string>
     <string name="close_session_desc">Stream จะตัดการเชื่อมต่อ ข้อมูลเข้าสู่ระบบของคุณยังอยู่ในทีวีเครื่องนี้</string>
+    <string name="close_app">ปิดแอป</string>
     <string name="now_on_tv">กำลังออกอากาศ</string>
     <string name="multiview">หลายช่องพร้อมกัน</string>
     <string name="last_channel">ช่องก่อนหน้า</string>

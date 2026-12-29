@@ -140,6 +140,7 @@
     <string name="outside_art_desc">海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。</string>
     <string name="close_session">关闭会话</string>
     <string name="close_session_desc">Stream 会断开连接。你的登录信息会保留在这台电视上。</string>
+    <string name="close_app">关闭应用</string>
     <string name="now_on_tv">正在播出</string>
     <string name="multiview">多画面</string>
     <string name="last_channel">上一个频道</string>

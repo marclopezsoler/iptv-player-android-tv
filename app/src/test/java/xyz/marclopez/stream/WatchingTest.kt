@@ -20,6 +20,7 @@ import xyz.marclopez.stream.ui.Navigator
 import xyz.marclopez.stream.ui.Route
 import xyz.marclopez.stream.ui.beside
 import xyz.marclopez.stream.ui.hintDue
+import xyz.marclopez.stream.ui.nextIn
 import xyz.marclopez.stream.ui.nextSleep
 import xyz.marclopez.stream.ui.place
 import java.nio.file.Files
@@ -117,6 +118,15 @@ class WatchingTest {
         }
         assertEquals(1, beside(2, 0, 1, 0)); assertNull(beside(2, 0, 0, 1)); assertEquals(0, beside(3, 2, -1, 0)); assertEquals(2, beside(3, 1, 0, 1)); assertEquals(3, beside(4, 1, 0, 1)); assertNull(beside(4, 3, 1, 0))
         assertNotNull(beside(3, 0, 1, 0))
+    }
+
+    @Test fun theNextEpisodeIsOfferedOnlyAtTheEnd() {
+        val length = 22 * 60_000L
+        assertNull(nextIn(0, length, 1f)); assertNull(nextIn(length - 31_000, length, 1f)); assertNull(nextIn(0, 0, 1f)); assertNull(nextIn(0, -1, 1f))
+        assertEquals(30, nextIn(length - 30_000, length, 1f)); assertEquals(1, nextIn(length - 200, length, 1f)); assertEquals(0, nextIn(length + 50, length, 1f))
+        assertEquals(15, nextIn(length - 30_000, length, 2f))
+        // Skipping ahead from the offer always leaves the episode watched, which takes more than 95 %.
+        for (l in listOf(60_000L, 5 * 60_000L, length, 3 * 3_600_000L)) { val first = (0..l step 100).first { nextIn(it, l, 1f) != null }; assertTrue(first.toDouble() / l > .95) }
     }
 
     @Test fun sleepTimerGoesRound() { assertEquals(listOf(15, 30, 45, 60, 90, 120, 0), generateSequence(nextSleep(0)) { nextSleep(it) }.take(7).toList()); assertEquals(30, nextSleep(22)) }

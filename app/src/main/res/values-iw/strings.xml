@@ -140,6 +140,7 @@
     <string name="outside_art_desc">כרזות וסמלילים מגיעים לעיתים קרובות מאתרים אחרים, שרואים את כתובת ה-IP שלך. כבוי: רק תמונות מהשרת של הספק שלך.</string>
     <string name="close_session">סגירת החיבור</string>
     <string name="close_session_desc">Stream מתנתק. פרטי הכניסה שלך נשארים בטלוויזיה הזו.</string>
+    <string name="close_app">סגירת האפליקציה</string>
     <string name="now_on_tv">עכשיו בטלוויזיה</string>
     <string name="multiview">ריבוי ערוצים</string>
     <string name="last_channel">הערוץ הקודם</string>

@@ -140,6 +140,7 @@
     <string name="outside_art_desc">পোস্টার ও লোগো প্রায়ই অন্য ওয়েবসাইট থেকে আসে, যারা আপনার IP ঠিকানা দেখতে পায়। বন্ধ থাকলে: শুধু আপনার প্রদানকারীর সার্ভারের ছবি।</string>
     <string name="close_session">সেশন বন্ধ করুন</string>
     <string name="close_session_desc">Stream সংযোগ বিচ্ছিন্ন করে। আপনার লগইন এই টিভিতে থেকে যায়।</string>
+    <string name="close_app">অ্যাপ বন্ধ করুন</string>
     <string name="now_on_tv">এখন টিভিতে</string>
     <string name="multiview">মাল্টিভিউ</string>
     <string name="last_channel">আগের চ্যানেল</string>

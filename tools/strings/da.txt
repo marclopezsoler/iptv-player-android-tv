@@ -139,6 +139,7 @@ outside_art|Hent billeder fra andre websteder
 outside_art_desc|Plakater og logoer kommer ofte fra andre websteder, som kan se din IP-adresse. Fra: kun billeder fra din udbyders server.
 close_session|Afslut session
 close_session_desc|Stream afbryder forbindelsen. Dit login bliver på dette tv.
+close_app|Luk appen
 now_on_tv|I tv nu
 multiview|Flere kanaler
 last_channel|Forrige kanal

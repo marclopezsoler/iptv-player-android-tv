@@ -139,6 +139,7 @@ outside_art|Last inn bilder fra andre nettsteder
 outside_art_desc|Plakater og logoer kommer ofte fra andre nettsteder, som da ser IP-adressen din. Av: bare bilder fra leverandørens server.
 close_session|Avslutt økten
 close_session_desc|Stream kobler fra. Innloggingen din blir værende på denne TV-en.
+close_app|Lukk appen
 now_on_tv|På TV nå
 multiview|Flere kanaler
 last_channel|Forrige kanal

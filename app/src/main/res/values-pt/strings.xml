@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.</string>
     <string name="close_session">Fechar sessão</string>
     <string name="close_session_desc">O Stream desliga-se. Os seus dados de acesso ficam neste televisor.</string>
+    <string name="close_app">Fechar a aplicação</string>
     <string name="now_on_tv">Agora na TV</string>
     <string name="multiview">Multiecrã</string>
     <string name="last_channel">Último canal</string>

@@ -149,7 +149,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
                         else if (entry.route is Route.How) HowScreen()
-                        else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route)
+                        else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route, onExit)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, leave) }
                     } }
@@ -225,7 +225,7 @@ private fun MenuScreen(m: ScreenMemory, r: Route.Menu) {
 }
 
 @Composable
-private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
+private fun AskScreen(m: ScreenMemory, r: Route.Ask, onExit: () -> Unit) {
     val nav = LocalNav.current
     // The question is the heading; what follows from it goes below in smaller letters.
     val end = if (r.title != null) -1 else r.text.indexOfFirst { it in "?？؟\n" }
@@ -245,8 +245,9 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask) {
             Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = Type.title.letterSpacing * .4f, fontWeight = plain))
             if (rest.isNotEmpty()) Text(marked(rest), Modifier.padding(top = 8.dp), style = Type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color(0xCCFFFFFF))
             if (r.danger) Text(stringResource(R.string.no_undo), Modifier.padding(top = 10.dp), style = Type.label, color = Color(0xFFFF6961))
-            Row(Modifier.padding(top = 24.dp), Arrangement.spacedBy(12.dp)) {
+            androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 24.dp), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(12.dp)) {
                 Pill(m, "no", stringResource(R.string.cancel), { nav.pop() }, initial = true)
+                if (r.leaving) Pill(m, "exit", stringResource(R.string.close_app), onExit)
                 Pill(m, "yes", r.yes, { nav.pop(); r.action() }, danger = r.danger)
             }
         }

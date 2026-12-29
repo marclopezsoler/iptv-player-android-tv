@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Les affiches et logos viennent souvent d\'autres sites, qui voient alors votre adresse IP. Désactivé : seulement les images du serveur de votre fournisseur.</string>
     <string name="close_session">Fermer la session</string>
     <string name="close_session_desc">Stream se déconnecte. Vos identifiants restent sur ce téléviseur.</string>
+    <string name="close_app">Fermer l\'app</string>
     <string name="now_on_tv">En ce moment</string>
     <string name="multiview">Multi-écran</string>
     <string name="last_channel">Dernière chaîne</string>

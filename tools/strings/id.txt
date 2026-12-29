@@ -139,6 +139,7 @@ outside_art|Muat gambar dari situs lain
 outside_art_desc|Poster dan logo sering berasal dari situs lain, yang dapat melihat alamat IP Anda. Nonaktif: hanya gambar dari server penyedia Anda.
 close_session|Tutup sesi
 close_session_desc|Stream memutus koneksi. Data login Anda tetap ada di TV ini.
+close_app|Tutup aplikasi
 now_on_tv|Sedang tayang
 multiview|Multitampilan
 last_channel|Saluran sebelumnya

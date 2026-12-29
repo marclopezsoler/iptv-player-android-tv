@@ -63,7 +63,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Reminders**: press OK on a future programme in the guide. The reminder appears 5 minutes before, if Stream is open
 - **Last channel**: hold OK to jump between two channels
 - **Sleep timer**: stops playback and closes the connection
-- **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time. It is in Settings, and Back on the first screen offers it too; Back once more leaves the app with the session open.
+- **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time. It is in Settings, and Back on the first screen offers it too, next to **Close app**, which leaves with the session open.
 - Free TV and radio by country, no account needed
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
 - Full-screen artwork, with your favourites, "Continue watching", recent additions and this year's films and series (or the closest year there is). Liquid glass is the default style and needs Android 13 or later; older devices get plain panels
@@ -75,7 +75,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - A side menu lists every category of films, series and channels
 - Three layouts (dock, rows, tiles) and three styles (Stream, liquid glass, minimal), under Settings > Appearance
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
-- Built-in player: resume, next episode, audio and subtitle choice
+- Built-in player: resume, next episode (offered over the last half minute), audio and subtitle choice
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
 - Can show what you were watching on the TV's home screen, ready to resume (off by default)

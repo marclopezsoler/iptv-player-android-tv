@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Pôsteres e logotipos costumam vir de outros sites, que veem seu endereço IP. Desativado: só imagens do servidor do seu provedor.</string>
     <string name="close_session">Encerrar sessão</string>
     <string name="close_session_desc">O Stream se desconecta. Seus dados de acesso ficam nesta TV.</string>
+    <string name="close_app">Fechar o app</string>
     <string name="now_on_tv">Agora na TV</string>
     <string name="multiview">Multitela</string>
     <string name="last_channel">Último canal</string>

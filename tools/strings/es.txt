@@ -139,6 +139,7 @@ outside_art|Cargar imágenes de otras webs
 outside_art_desc|Los carteles y logotipos suelen venir de otras webs, que ven tu dirección IP. Desactivado: solo imágenes del servidor de tu proveedor.
 close_session|Cerrar sesión
 close_session_desc|Stream se desconecta. Tus datos de acceso se quedan en este televisor.
+close_app|Cerrar la app
 now_on_tv|Ahora en la tele
 multiview|Multipantalla
 last_channel|Último canal

@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.</string>
     <string name="close_session">Sulje istunto</string>
     <string name="close_session_desc">Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.</string>
+    <string name="close_app">Sulje sovellus</string>
     <string name="now_on_tv">Nyt TV:ssä</string>
     <string name="multiview">Monta kanavaa</string>
     <string name="last_channel">Edellinen kanava</string>

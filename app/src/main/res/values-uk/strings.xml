@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Постери й логотипи часто надходять з інших сайтів, і ті бачать вашу IP-адресу. Вимкнено: лише зображення із сервера вашого провайдера.</string>
     <string name="close_session">Закрити сеанс</string>
     <string name="close_session_desc">Stream від\'єднується. Дані для входу залишаються на цьому телевізорі.</string>
+    <string name="close_app">Закрити застосунок</string>
     <string name="now_on_tv">Зараз на ТБ</string>
     <string name="multiview">Кілька каналів</string>
     <string name="last_channel">Попередній канал</string>

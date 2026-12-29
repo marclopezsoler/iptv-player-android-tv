@@ -62,8 +62,15 @@ import xyz.marclopez.stream.source.Kind
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.ceil
 
 private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT, SHARE }
+
+/** Seconds until the next episode, once this one is in its last half minute, or null before that. Short ones wait until they count as watched. */
+fun nextIn(position: Long, length: Long, speed: Float): Int? {
+    val left = length - position
+    return if (length <= 0 || left > minOf(30_000L, length / 21)) null else ceil(maxOf(0, left) / speed / 1000.0).toInt()
+}
 
 private fun time(ms: Long): String {
     val s = maxOf(0, ms) / 1000
@@ -86,6 +93,8 @@ fun PlayerScreen(initial: Route) {
     var playable by remember { mutableStateOf<Playable?>(null) }
     var next by remember { mutableStateOf<Episode?>(null) }
     var panel by remember { mutableStateOf(Panel.NONE) }
+    /** The viewer does not want the episode after this one. */
+    var enough by remember(route) { mutableStateOf(false) }
     var touched by remember { mutableIntStateOf(0) }
     val live = route is Route.Channel
     val behind = remember { Behind() }
@@ -160,7 +169,7 @@ fun PlayerScreen(initial: Route) {
     // Half a minute on one channel is watching; less is only passing through.
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.id, it.channel.key) } } }
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(3000); app.watched(it) } } }
-    LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null) { if (pip) next?.let { n -> (route as? Route.Show)?.let { route = Route.Show(it.series, n, 0) } } else panel = Panel.NEXT } else if (!live) { if (pip) activity.finish(); nav.pop() } } }
+    LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null && !enough) { if (pip || panel == Panel.NEXT) next?.let { n -> (route as? Route.Show)?.let { route = Route.Show(it.series, n, 0); panel = Panel.NONE } } else panel = Panel.NEXT } else if (!live) { if (pip) activity.finish(); nav.pop() } } }
     DisposableEffect(Unit) {
         engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(p.id, f) } }
         engine.onRefused = { app.scope.launch { val why = repo.whyRefused(p); activity.runOnUiThread { if (engine.problem != null) engine.problem = why } } }
@@ -208,6 +217,16 @@ fun PlayerScreen(initial: Route) {
     }
     fun playNext() { val r = route as? Route.Show ?: return; next?.let { route = Route.Show(r.series, it, 0); panel = Panel.NONE } }
 
+    // The next episode is offered over the end of this one, and goes away again after a jump back.
+    val offering = next != null && !enough && !pip && !locked && engine.problem == null && !engine.opening
+    LaunchedEffect(offering, panel) {
+        while (offering && !engine.ended && (panel == Panel.NONE || panel == Panel.NEXT)) {
+            val near = nextIn(player.currentPosition, player.duration, engine.speed) != null
+            if (near && panel == Panel.NONE && player.playWhenReady) panel = Panel.NEXT else if (!near && panel == Panel.NEXT) panel = Panel.NONE
+            delay(400)
+        }
+    }
+
     fun leave() {
         val channel = (route as? Route.Channel)?.channel
         if (channel != null && app.prefs.livePreview && engine.problem == null && !engine.opening && nav.stack.getOrNull(nav.stack.size - 2)?.route == Route.Main) {
@@ -217,7 +236,7 @@ fun PlayerScreen(initial: Route) {
         }
         nav.pop()
     }
-    fun back() { if (locked) asked++ else if (panel == Panel.NONE || panel == Panel.NEXT || engine.problem != null) leave() else panel = Panel.NONE }
+    fun back() { if (locked) asked++ else if (panel == Panel.NEXT && !engine.ended) { enough = true; panel = Panel.NONE } else if (panel == Panel.NONE || panel == Panel.NEXT || engine.problem != null) leave() else panel = Panel.NONE }
     BackHandler { back() }
 
     if (panel != Panel.NONE && !engine.soundOnly && android.os.Build.VERSION.SDK_INT >= 33) screen?.let { LaunchedEffect(it) { behind.follow(it) } }
@@ -283,7 +302,7 @@ fun PlayerScreen(initial: Route) {
         if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).swipes(activity) { if (!locked) level = it }.taps({
             if (locked) { asked++; return@taps }
             touched++
-            if (panel == Panel.NONE || panel == Panel.SEEK || panel == Panel.INFO) { position = player.currentPosition; panel = Panel.CONTROLS } else if (panel != Panel.NEXT) panel = Panel.NONE
+            if (panel == Panel.NONE || panel == Panel.SEEK || panel == Panel.INFO || (panel == Panel.NEXT && !engine.ended)) { position = player.currentPosition; panel = Panel.CONTROLS } else if (panel != Panel.NEXT) panel = Panel.NONE
         }) { side -> if (locked) asked++ else if (panel != Panel.NEXT) { if (seekable) nudge(side, 0) else { engine.shift(side * 10_000L); panel = Panel.CONTROLS; touched++ } } })
         if (engine.soundOnly && !engine.opening) (route as? Route.Channel)?.let { r ->
             Appear(r.channel.key, modifier = Modifier.fillMaxSize()) { Radio(r.channel, engine.playing) }
@@ -391,13 +410,18 @@ fun PlayerScreen(initial: Route) {
             }
             Panel.NEXT -> next?.let { e ->
                 var left by remember { mutableIntStateOf(10) }
-                LaunchedEffect(Unit) { while (left > 0) { delay(1000); left-- }; playNext() }
+                // Over the running end it counts what is left of it, and the end itself starts the next one. After the end it counts by itself.
+                val over = remember { engine.ended }
+                LaunchedEffect(Unit) {
+                    if (over) { while (left > 0) { delay(1000); left-- }; playNext() }
+                    else while (true) { left = nextIn(player.currentPosition, player.duration, engine.speed) ?: left; delay(200) }
+                }
                 Column(Modifier.align(Alignment.BottomEnd).padding(horizontal = Side, vertical = 26.dp).width(330.dp).glass(tone = .42f).padding(20.dp)) {
                     Text(stringResource(R.string.next_in, left), style = Type.label, color = Ink.soft)
                     Text(stringResource(R.string.season_episode, e.season, e.number) + "  " + TitleCleaner.episode(e.title), Modifier.padding(vertical = 8.dp), style = Type.row, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Pill(m, "go", stringResource(R.string.play), { playNext() }, icon = Ph.Play, initial = true)
-                        Pill(m, "stop", stringResource(R.string.cancel), { nav.pop() })
+                        Pill(m, "go", stringResource(R.string.play), { saveNow(); playNext() }, icon = Ph.Play, initial = true)
+                        Pill(m, "stop", stringResource(R.string.cancel), { if (engine.ended) nav.pop() else { enough = true; panel = Panel.NONE } })
                     }
                 }
             }

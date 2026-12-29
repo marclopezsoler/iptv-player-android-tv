@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Kartelak eta logotipoak beste webgune batzuetatik etorri ohi dira, eta haiek zure IP helbidea ikusten dute. Desaktibatuta: zure hornitzailearen zerbitzariko irudiak soilik.</string>
     <string name="close_session">Itxi saioa</string>
     <string name="close_session_desc">Stream deskonektatu egiten da. Zure sarbide-datuak telebista honetan geratzen dira.</string>
+    <string name="close_app">Itxi aplikazioa</string>
     <string name="now_on_tv">Orain telebistan</string>
     <string name="multiview">Pantaila anitza</string>
     <string name="last_channel">Azken kanala</string>

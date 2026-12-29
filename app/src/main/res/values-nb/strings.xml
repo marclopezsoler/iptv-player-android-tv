@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Plakater og logoer kommer ofte fra andre nettsteder, som da ser IP-adressen din. Av: bare bilder fra leverandørens server.</string>
     <string name="close_session">Avslutt økten</string>
     <string name="close_session_desc">Stream kobler fra. Innloggingen din blir værende på denne TV-en.</string>
+    <string name="close_app">Lukk appen</string>
     <string name="now_on_tv">På TV nå</string>
     <string name="multiview">Flere kanaler</string>
     <string name="last_channel">Forrige kanal</string>

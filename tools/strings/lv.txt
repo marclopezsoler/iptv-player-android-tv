@@ -139,6 +139,7 @@ outside_art|Ielādēt attēlus no citām vietnēm
 outside_art_desc|Plakāti un logotipi bieži nāk no citām vietnēm, kuras redz jūsu IP adresi. Izslēgts: tikai attēli no jūsu pakalpojuma sniedzēja servera.
 close_session|Aizvērt sesiju
 close_session_desc|Stream atvienojas. Pieteikšanās dati paliek šajā televizorā.
+close_app|Aizvērt lietotni
 now_on_tv|Šobrīd TV
 multiview|Vairāki kanāli
 last_channel|Iepriekšējais kanāls

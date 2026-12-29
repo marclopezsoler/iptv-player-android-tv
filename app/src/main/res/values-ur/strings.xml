@@ -140,6 +140,7 @@
     <string name="outside_art_desc">پوسٹر اور لوگو اکثر دوسری ویب سائٹس سے آتے ہیں، جو آپ کا IP پتہ دیکھ سکتی ہیں۔ بند: صرف آپ کے فراہم کنندہ کے سرور کی تصاویر۔</string>
     <string name="close_session">سیشن بند کریں</string>
     <string name="close_session_desc">Stream منقطع ہو جاتا ہے۔ آپ کا لاگ اِن اس ٹی وی پر رہتا ہے۔</string>
+    <string name="close_app">ایپ بند کریں</string>
     <string name="now_on_tv">ابھی ٹی وی پر</string>
     <string name="multiview">ملٹی ویو</string>
     <string name="last_channel">پچھلا چینل</string>

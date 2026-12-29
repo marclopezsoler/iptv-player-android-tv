@@ -139,6 +139,7 @@ outside_art|Sækja myndir af öðrum vefjum
 outside_art_desc|Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.
 close_session|Loka lotu
 close_session_desc|Stream aftengist. Innskráningin þín verður áfram í þessu sjónvarpi.
+close_app|Loka forritinu
 now_on_tv|Núna í sjónvarpinu
 multiview|Margar rásir
 last_channel|Fyrri rás

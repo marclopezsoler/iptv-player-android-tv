@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.</string>
     <string name="close_session">Zatvori sesiju</string>
     <string name="close_session_desc">Stream prekida vezu. Podaci za prijavu ostaju na ovom televizoru.</string>
+    <string name="close_app">Zatvori aplikaciju</string>
     <string name="now_on_tv">Sada na TV-u</string>
     <string name="multiview">Više kanala</string>
     <string name="last_channel">Prethodni kanal</string>

@@ -140,6 +140,7 @@
     <string name="outside_art_desc">غالبًا ما تأتي الملصقات والشعارات من مواقع أخرى، فترى هذه المواقع عنوان IP الخاص بك. عند الإيقاف: صور من خادم مزوّدك فقط.</string>
     <string name="close_session">إغلاق الجلسة</string>
     <string name="close_session_desc">يقطع Stream الاتصال، وتبقى بيانات الدخول محفوظة على هذا التلفاز.</string>
+    <string name="close_app">إغلاق التطبيق</string>
     <string name="now_on_tv">يُعرض الآن</string>
     <string name="multiview">عرض متعدد</string>
     <string name="last_channel">القناة السابقة</string>

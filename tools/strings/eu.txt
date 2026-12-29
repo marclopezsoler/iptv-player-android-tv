@@ -139,6 +139,7 @@ outside_art|Kargatu irudiak beste webgune batzuetatik
 outside_art_desc|Kartelak eta logotipoak beste webgune batzuetatik etorri ohi dira, eta haiek zure IP helbidea ikusten dute. Desaktibatuta: zure hornitzailearen zerbitzariko irudiak soilik.
 close_session|Itxi saioa
 close_session_desc|Stream deskonektatu egiten da. Zure sarbide-datuak telebista honetan geratzen dira.
+close_app|Itxi aplikazioa
 now_on_tv|Orain telebistan
 multiview|Pantaila anitza
 last_channel|Azken kanala

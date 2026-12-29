@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.</string>
     <string name="close_session">Isara ang session</string>
     <string name="close_session_desc">Madidiskonekta ang Stream. Mananatili ang login mo sa TV na ito.</string>
+    <string name="close_app">Isara ang app</string>
     <string name="now_on_tv">Palabas ngayon</string>
     <string name="multiview">Multiview</string>
     <string name="last_channel">Nakaraang channel</string>

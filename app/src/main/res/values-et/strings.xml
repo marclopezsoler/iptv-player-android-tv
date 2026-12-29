@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Plakatid ja logod tulevad sageli teistelt saitidelt, mis näevad sinu IP-aadressi. Väljas: ainult pildid sinu teenusepakkuja serverist.</string>
     <string name="close_session">Sulge seanss</string>
     <string name="close_session_desc">Stream katkestab ühenduse. Sinu sisselogimisandmed jäävad sellesse telerisse.</string>
+    <string name="close_app">Sulge rakendus</string>
     <string name="now_on_tv">Praegu teles</string>
     <string name="multiview">Mitu kanalit</string>
     <string name="last_channel">Eelmine kanal</string>

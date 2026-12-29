@@ -141,6 +141,7 @@
     <string name="outside_art_desc">Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider\'s server.</string>
     <string name="close_session">Close session</string>
     <string name="close_session_desc">Stream disconnects. Your login stays on this TV.</string>
+    <string name="close_app">Close app</string>
     <string name="now_on_tv">Now on TV</string>
     <string name="multiview">Multiview</string>
     <string name="last_channel">Last channel</string>

@@ -140,6 +140,7 @@
     <string name="outside_art_desc">Постеры и логотипы часто приходят с других сайтов, и те видят ваш IP-адрес. Выключено: только изображения с сервера вашего провайдера.</string>
     <string name="close_session">Закрыть сеанс</string>
     <string name="close_session_desc">Stream отключается. Данные для входа остаются на этом телевизоре.</string>
+    <string name="close_app">Закрыть приложение</string>
     <string name="now_on_tv">Сейчас на ТВ</string>
     <string name="multiview">Мультиэкран</string>
     <string name="last_channel">Предыдущий канал</string>

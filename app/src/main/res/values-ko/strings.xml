@@ -140,6 +140,7 @@
     <string name="outside_art_desc">포스터와 로고는 다른 웹사이트에서 오는 경우가 많으며, 해당 사이트가 IP 주소를 볼 수 있습니다. 끔: 제공업체 서버의 이미지만 표시합니다.</string>
     <string name="close_session">세션 닫기</string>
     <string name="close_session_desc">Stream의 연결이 끊어집니다. 로그인 정보는 이 TV에 남아 있습니다.</string>
+    <string name="close_app">앱 닫기</string>
     <string name="now_on_tv">지금 방송 중</string>
     <string name="multiview">멀티뷰</string>
     <string name="last_channel">이전 채널</string>
