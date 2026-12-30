@@ -377,7 +377,7 @@ class Repository(
         if (hidden) locks.getOrPut(row.profileId) { Mutex() }.withLock { dao.removePlace(row.profileId, id); dao.savePlace(row.copy(hidden = true, scannedAt = 0)) } else dao.savePlace(row.copy(hidden = false))
         _trouble.update { it - id }; changed()
     }
-    suspend fun changePlace(id: String, change: (Place) -> Place) { dao.place(id)?.let { dao.savePlace(it.copy(sealed = change(it.open(secrets)).seal(secrets))) } }
+    suspend fun changePlace(id: String, change: (Place) -> Place) { dao.place(id)?.let { dao.savePlace(it.copy(sealed = change(it.open(secrets)).seal(secrets))); if (it.shared) onChange() } }
 
     /** Forgets the place and everything about its films. The files themselves are never touched. */
     suspend fun removePlace(id: String) {
@@ -385,6 +385,7 @@ class Repository(
         // Not while it is being read, or it would come back.
         locks.getOrPut(row.profileId) { Mutex() }.withLock { dao.removePlace(row.profileId, id) }
         _trouble.update { it - id }; changed()
+        if (row.shared) onChange()
     }
 
     /** One list out of reach is no reason to go without the other, unless that would take away channels already here. */

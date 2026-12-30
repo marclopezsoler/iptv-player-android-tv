@@ -246,6 +246,14 @@ class LendTest {
         assertTrue(runCatching { inventory(drive) }.isFailure)
     }
 
+    @Test fun whatIsSharedIsToldAtOnce(): Unit = runBlocking {
+        val phone = Device("phone"); val id = phone.folder(); var told = 0; phone.repo.onChange = { told++ }
+        phone.repo.changePlace(id) { it.copy(name = "New name") }; assertEquals("a change", 1, told)
+        phone.repo.removePlace(id); assertEquals("a removal", 2, told)
+        val own = phone.repo.addPlace(PlaceType.FOLDER, Place("Mine"), "My files"); phone.repo.changePlace(own) { it.copy(name = "x") }; phone.repo.removePlace(own)
+        assertEquals("nobody's business", 2, told)
+    }
+
     /** A device that takes the call and then says nothing. */
     private suspend fun <T> silent(block: suspend (PeerStore) -> T): T {
         val ss = ServerSocket(0, 5, InetAddress.getLoopbackAddress())
