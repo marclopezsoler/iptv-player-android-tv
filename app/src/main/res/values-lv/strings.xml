@@ -331,4 +331,5 @@
     <string name="exact_ask">Lai atgādinājumi pienāktu laikā, atļaujiet Stream iestatīt signālus. Citādi tie var kavēties.</string>
     <string name="coming_up">Drīzumā</string>
     <string name="coming_up_desc">Meklējiet spēli vai raidījumu un uzziniet, kurā kanālā to rāda, tagad vai tuvāko trīs dienu laikā.</string>
+    <string name="reminders_desc">Tālrunis paziņo 5 minūtes iepriekš, pat ja Stream ir aizvērts. Ja sinhronizācija ir ieslēgta, arī par televizorā iestatītajiem atgādinājumiem.</string>
 </resources>

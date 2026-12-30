@@ -330,3 +330,4 @@ dismiss|Descarta
 exact_ask|Perquè els recordatoris arribin a temps, permet que Stream posi alarmes. Si no, poden arribar tard.
 coming_up|Properament
 coming_up_desc|Cerca un partit o un programa i mira a quin canal el fan, ara o en els pròxims tres dies.
+reminders_desc|El mòbil t'avisa 5 minuts abans, fins i tot amb Stream tancat. Amb la sincronització activada, també dels que poses a la tele.

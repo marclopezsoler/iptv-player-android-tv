@@ -331,4 +331,5 @@
     <string name="exact_ask">Aby przypomnienia przychodziły na czas, zezwól aplikacji Stream na ustawianie alarmów. Inaczej mogą się spóźniać.</string>
     <string name="coming_up">Wkrótce</string>
     <string name="coming_up_desc">Wyszukaj mecz lub program i sprawdź, na którym kanale jest, teraz lub w ciągu najbliższych trzech dni.</string>
+    <string name="reminders_desc">Telefon powiadomi 5 minut wcześniej, nawet gdy Stream jest zamknięty. Przy włączonej synchronizacji także o przypomnieniach z telewizora.</string>
 </resources>

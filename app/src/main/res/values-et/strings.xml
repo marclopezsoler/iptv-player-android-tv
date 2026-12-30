@@ -331,4 +331,5 @@
     <string name="exact_ask">Et meeldetuletused tuleksid õigel ajal, luba Streamil äratusi seada. Muidu võivad need hilineda.</string>
     <string name="coming_up">Tulekul</string>
     <string name="coming_up_desc">Otsi mängu või saadet ja vaata, mis kanalil see on, praegu või järgmise kolme päeva jooksul.</string>
+    <string name="reminders_desc">Telefon annab 5 minutit varem märku ka siis, kui Stream on suletud. Kui sünkroonimine on sees, siis ka teleris seatud meeldetuletustest.</string>
 </resources>

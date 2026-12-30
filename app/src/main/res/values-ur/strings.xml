@@ -331,4 +331,5 @@
     <string name="exact_ask">یاد دہانیاں وقت پر ملنے کے لیے Stream کو الارم لگانے کی اجازت دیں۔ ورنہ ان میں دیر ہو سکتی ہے۔</string>
     <string name="coming_up">جلد آرہا ہے</string>
     <string name="coming_up_desc">کوئی میچ یا پروگرام تلاش کریں اور دیکھیں کہ وہ ابھی یا اگلے تین دنوں میں کس چینل پر ہے۔</string>
+    <string name="reminders_desc">Stream بند ہو تب بھی فون 5 منٹ پہلے بتاتا ہے۔ سنک آن ہو تو ٹی وی پر لگائی گئی یاد دہانیاں بھی۔</string>
 </resources>

@@ -37,7 +37,7 @@ import xyz.marclopez.stream.Updates
 enum class Hint { TIPS, NEWS, UPDATE }
 
 /** The version whose news the card tells. Change it only together with [news]. */
-const val NEWS = "2.7"
+const val NEWS = "2.9"
 
 /** What to show, if anything. [tips] is "due" for somebody new, "done" afterwards; [news] is the last version told about. */
 fun hintDue(tips: String, news: String): Hint? = when {
@@ -118,7 +118,7 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 @Composable private fun own() = tip(Ph.Gear, R.string.tip_own, R.string.tip_own_desc)
 
 @Composable private fun tips() = if (Hand.touch) listOf(hold(), slide(), send()) else listOf(hold(), last(), own())
-@Composable private fun news() = listOf(tip(Ph.Folder, R.string.my_files, R.string.my_files_desc), tip(Ph.Next, R.string.next_button, R.string.next_button_note))
+@Composable private fun news() = listOf(tip(Ph.BellOn, R.string.reminders, R.string.reminders_desc), tip(Ph.Search, R.string.coming_up, R.string.coming_up_desc))
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {

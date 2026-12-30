@@ -331,4 +331,5 @@
     <string name="exact_ask">Para os lembretes chegarem a horas, permita que o Stream defina alarmes. Caso contrário, podem atrasar-se.</string>
     <string name="coming_up">Em breve</string>
     <string name="coming_up_desc">Pesquise um jogo ou um programa e veja em que canal dá, agora ou nos próximos três dias.</string>
+    <string name="reminders_desc">O telemóvel avisa-o 5 minutos antes, mesmo com o Stream fechado. Com a sincronização ligada, também dos lembretes definidos na TV.</string>
 </resources>

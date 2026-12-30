@@ -126,7 +126,7 @@ Stream does not sell or hand out accounts.
 1. Log in with the same provider account on each device.
 2. On two of them, on the same Wi-Fi, open Settings > Sync between devices. Choose the other device on one, compare the six digits and confirm on both. Do this once for each pair of devices.
 
-What you watch, like or add to a list is then sent straight to the other device:
+What you watch, like, add to a list or set a reminder for is then sent straight to the other device:
 
 | From | To | When |
 |---|---|---|
@@ -248,7 +248,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | GitHub | Only when you press "Check for updates", and when you then choose to update | Your IP address and the version you download |
 | A computer or NAS at home | Only if you add one of its folders: on refresh, while you play from it, and for its pictures | The device's address inside your network, the login you typed for it, and the files it opens |
 | Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your provider's login or an address |
-| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
+| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
 
 To list computers in your home, the "Folder on another computer" screen asks your network who shares folders, while it is open. Stream only connects to such a computer at an address inside a home network.
 
@@ -273,7 +273,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - "Play on TV" goes straight from your phone to your TV, with nobody in between. The first time, you compare six digits on both screens; after that everything sent is encrypted. The TV can be found by other devices in your network, by its name, only while its pairing screen is open, or while Stream is open once you have paired a phone. You can remove a phone in Settings.
 - "Sync between devices" is off until you pair two devices for it, with the same six digits and the same encryption, and there is no server in between. Only profiles with the same provider and user name are synced, so everybody who uses that login shares one history. M3U playlists are not synced. While it is on, a TV keeps a small part of Stream running after you close the app, to answer your other devices, and a phone looks for your TVs about every 15 minutes, only while it is on Wi-Fi. "Close session" stops it from answering.
 - Updates are never looked for on their own. The file has to be signed with the same key as the app you have, and Android asks you before installing it.
-- Reminders are kept on the TV only, and so are your last eight searches per profile, which "Clear viewing history" also deletes.
+- Reminders are kept on the device, and go to your other devices only if you turn on syncing. A notification for something behind the PIN names neither programme nor channel. Your last eight searches per profile stay on the device, and "Clear viewing history" also deletes them.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
 - Playlists can only point to network addresses, never to files on the TV or to your own folders. Downloads have size limits, and a playlist sent by another app is added only after you confirm.

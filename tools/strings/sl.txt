@@ -330,3 +330,4 @@ dismiss|Opusti
 exact_ask|Da bodo opomniki prišli pravočasno, dovolite Streamu nastavljanje alarmov. Sicer lahko zamujajo.
 coming_up|Kmalu
 coming_up_desc|Poiščite tekmo ali oddajo in poglejte, na katerem kanalu je, zdaj ali v naslednjih treh dneh.
+reminders_desc|Telefon vas obvesti 5 minut prej, tudi ko je Stream zaprt. Z vklopljeno sinhronizacijo tudi o opomnikih s televizorja.

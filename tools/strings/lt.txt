@@ -330,3 +330,4 @@ dismiss|Atmesti
 exact_ask|Kad priminimai ateitų laiku, leiskite „Stream“ nustatyti signalus. Kitaip jie gali vėluoti.
 coming_up|Netrukus
 coming_up_desc|Ieškokite rungtynių ar laidos ir sužinokite, kuris kanalas ją rodo dabar arba per artimiausias tris dienas.
+reminders_desc|Telefonas praneša prieš 5 minutes, net kai „Stream“ uždaryta. Įjungus sinchronizavimą – ir apie televizoriuje nustatytus priminimus.

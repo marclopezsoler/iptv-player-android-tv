@@ -330,3 +330,4 @@ dismiss|Ondoa
 exact_ask|Ili vikumbusho vifike kwa wakati, ruhusu Stream iweke kengele. Bila hivyo vinaweza kuchelewa.
 coming_up|Vinavyokuja
 coming_up_desc|Tafuta mechi au kipindi uone kinaonyeshwa kwenye chaneli gani, sasa au katika siku tatu zijazo.
+reminders_desc|Simu hukuarifu dakika 5 kabla, hata Stream ikiwa imefungwa. Usawazishaji ukiwashwa, pia vikumbusho vilivyowekwa kwenye TV.

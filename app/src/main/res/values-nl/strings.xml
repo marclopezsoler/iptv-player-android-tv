@@ -331,4 +331,5 @@
     <string name="exact_ask">Sta Stream toe wekkers te zetten, zodat herinneringen op tijd komen. Anders kunnen ze te laat zijn.</string>
     <string name="coming_up">Binnenkort</string>
     <string name="coming_up_desc">Zoek een wedstrijd of programma en zie op welke zender het is, nu of in de komende drie dagen.</string>
+    <string name="reminders_desc">Je telefoon waarschuwt je 5 minuten van tevoren, ook als Stream gesloten is. Met synchronisatie aan ook voor herinneringen van de tv.</string>
 </resources>

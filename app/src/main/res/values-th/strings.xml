@@ -331,4 +331,5 @@
     <string name="exact_ask">เพื่อให้การเตือนมาตรงเวลา โปรดอนุญาตให้ Stream ตั้งปลุก มิฉะนั้นอาจมาช้า</string>
     <string name="coming_up">เร็วๆ นี้</string>
     <string name="coming_up_desc">ค้นหาการแข่งขันหรือรายการ แล้วดูว่าออกอากาศช่องไหน ตอนนี้หรือในอีกสามวันข้างหน้า</string>
+    <string name="reminders_desc">โทรศัพท์จะแจ้งล่วงหน้า 5 นาที แม้ปิด Stream อยู่ เมื่อเปิดการซิงค์ จะรวมการเตือนที่ตั้งบนทีวีด้วย</string>
 </resources>

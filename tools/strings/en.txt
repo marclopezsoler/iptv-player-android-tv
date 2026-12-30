@@ -330,3 +330,4 @@ dismiss|Dismiss
 exact_ask|For reminders to come on time, allow Stream to set alarms. Without that they may be late.
 coming_up|Coming up
 coming_up_desc|Search for a match or a programme and see which channel shows it, now or in the next three days.
+reminders_desc|Your phone tells you 5 minutes before, even with Stream closed. With syncing on, that includes reminders set on the TV.

@@ -331,4 +331,5 @@
     <string name="exact_ask">Leyfðu Stream að stilla vekjara svo að áminningar komi á réttum tíma. Annars geta þær tafist.</string>
     <string name="coming_up">Á næstunni</string>
     <string name="coming_up_desc">Leitaðu að leik eða þætti og sjáðu á hvaða rás hann er, núna eða næstu þrjá daga.</string>
+    <string name="reminders_desc">Síminn lætur vita 5 mínútum áður, líka þegar Stream er lokað. Sé kveikt á samstillingu gildir það líka um áminningar úr sjónvarpinu.</string>
 </resources>

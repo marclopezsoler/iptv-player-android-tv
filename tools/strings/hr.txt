@@ -330,3 +330,4 @@ dismiss|Odbaci
 exact_ask|Da bi podsjetnici stizali na vrijeme, dopustite Streamu postavljanje alarma. Inače mogu kasniti.
 coming_up|Uskoro
 coming_up_desc|Potražite utakmicu ili emisiju i pogledajte na kojem je kanalu, sada ili u sljedeća tri dana.
+reminders_desc|Telefon vas obavještava 5 minuta prije, čak i kad je Stream zatvoren. Uz uključenu sinkronizaciju i za podsjetnike s televizora.

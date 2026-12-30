@@ -331,4 +331,5 @@
     <string name="exact_ask">Låt Stream ställa alarm så att påminnelser kommer i tid. Annars kan de bli sena.</string>
     <string name="coming_up">Kommer snart</string>
     <string name="coming_up_desc">Sök efter en match eller ett program och se vilken kanal som visar det, nu eller de närmaste tre dagarna.</string>
+    <string name="reminders_desc">Telefonen säger till 5 minuter innan, även när Stream är stängt. Med synkronisering på gäller det också påminnelser från tv:n.</string>
 </resources>

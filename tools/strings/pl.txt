@@ -330,3 +330,4 @@ dismiss|Odrzuć
 exact_ask|Aby przypomnienia przychodziły na czas, zezwól aplikacji Stream na ustawianie alarmów. Inaczej mogą się spóźniać.
 coming_up|Wkrótce
 coming_up_desc|Wyszukaj mecz lub program i sprawdź, na którym kanale jest, teraz lub w ciągu najbliższych trzech dni.
+reminders_desc|Telefon powiadomi 5 minut wcześniej, nawet gdy Stream jest zamknięty. Przy włączonej synchronizacji także o przypomnieniach z telewizora.

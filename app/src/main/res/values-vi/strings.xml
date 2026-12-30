@@ -331,4 +331,5 @@
     <string name="exact_ask">Để lời nhắc đến đúng giờ, hãy cho phép Stream đặt báo thức. Nếu không, lời nhắc có thể đến muộn.</string>
     <string name="coming_up">Sắp chiếu</string>
     <string name="coming_up_desc">Tìm một trận đấu hoặc chương trình và xem kênh nào phát, ngay bây giờ hoặc trong ba ngày tới.</string>
+    <string name="reminders_desc">Điện thoại báo trước 5 phút, kể cả khi Stream đã đóng. Khi bật đồng bộ, cả những lời nhắc đặt trên TV.</string>
 </resources>

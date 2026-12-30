@@ -331,4 +331,5 @@
     <string name="exact_ask">Gogorarazpenak garaiz iristeko, utzi Stream-i alarmak jartzen. Bestela, berandu irits daitezke.</string>
     <string name="coming_up">Laster</string>
     <string name="coming_up_desc">Bilatu partida edo saio bat eta ikusi zein kanaletan ematen duten, orain edo hurrengo hiru egunetan.</string>
+    <string name="reminders_desc">Mugikorrak 5 minutu lehenago abisatzen dizu, Stream itxita badago ere. Sinkronizazioa aktibatuta, telebistan jarritakoez ere bai.</string>
 </resources>

@@ -331,4 +331,5 @@
     <string name="exact_ask">כדי שהתזכורות יגיעו בזמן, יש לאפשר ל-Stream להגדיר התראות מתוזמנות. אחרת הן עלולות לאחר.</string>
     <string name="coming_up">בקרוב</string>
     <string name="coming_up_desc">חפשו משחק או תוכנית וראו באיזה ערוץ היא משודרת, עכשיו או בשלושת הימים הקרובים.</string>
+    <string name="reminders_desc">הטלפון מודיע 5 דקות לפני, גם כש-Stream סגור. כשהסנכרון פועל, גם על תזכורות שהוגדרו בטלוויזיה.</string>
 </resources>

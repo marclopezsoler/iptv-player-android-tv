@@ -331,4 +331,5 @@
     <string name="exact_ask">रिमाइंडर समय पर आएँ, इसके लिए Stream को अलार्म लगाने की अनुमति दें। वरना वे देर से आ सकते हैं।</string>
     <string name="coming_up">आगे आने वाले</string>
     <string name="coming_up_desc">कोई मैच या कार्यक्रम खोजें और देखें कि वह अभी या अगले तीन दिनों में किस चैनल पर है।</string>
+    <string name="reminders_desc">Stream बंद होने पर भी फ़ोन 5 मिनट पहले बताता है। सिंक चालू हो तो टीवी पर लगाए रिमाइंडर भी।</string>
 </resources>

@@ -331,4 +331,5 @@
     <string name="exact_ask">Giv Stream lov til at indstille alarmer, så påmindelser kommer til tiden. Ellers kan de blive forsinket.</string>
     <string name="coming_up">Kommer snart</string>
     <string name="coming_up_desc">Søg efter en kamp eller et program, og se hvilken kanal der viser det, nu eller de næste tre dage.</string>
+    <string name="reminders_desc">Telefonen giver besked 5 minutter før, også når Stream er lukket. Med synkronisering slået til gælder det også påmindelser fra tv\'et.</string>
 </resources>

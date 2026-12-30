@@ -331,4 +331,5 @@
     <string name="exact_ask">Para que los recordatorios lleguen a tiempo, permite que Stream ponga alarmas. Si no, pueden llegar tarde.</string>
     <string name="coming_up">Próximamente</string>
     <string name="coming_up_desc">Busca un partido o un programa y mira en qué canal lo dan, ahora o en los próximos tres días.</string>
+    <string name="reminders_desc">El móvil te avisa 5 minutos antes, incluso con Stream cerrado. Con la sincronización activada, también de los que pones en la tele.</string>
 </resources>

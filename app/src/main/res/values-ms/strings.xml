@@ -331,4 +331,5 @@
     <string name="exact_ask">Supaya peringatan tiba tepat pada masanya, benarkan Stream menetapkan penggera. Jika tidak, ia mungkin lewat.</string>
     <string name="coming_up">Akan datang</string>
     <string name="coming_up_desc">Cari perlawanan atau rancangan dan lihat saluran yang menyiarkannya, sekarang atau dalam tiga hari akan datang.</string>
+    <string name="reminders_desc">Telefon memberitahu anda 5 minit sebelumnya, walaupun Stream ditutup. Dengan penyegerakan dihidupkan, termasuk peringatan yang ditetapkan di TV.</string>
 </resources>

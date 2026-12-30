@@ -331,4 +331,5 @@
     <string name="exact_ask">Aby pripomienky prichádzali včas, povoľte aplikácii Stream nastavovať budíky. Inak sa môžu oneskoriť.</string>
     <string name="coming_up">Už čoskoro</string>
     <string name="coming_up_desc">Vyhľadajte zápas alebo reláciu a zistite, na ktorom kanáli beží, teraz alebo v najbližších troch dňoch.</string>
+    <string name="reminders_desc">Telefón vás upozorní 5 minút vopred, aj keď je Stream zatvorený. So zapnutou synchronizáciou aj na pripomienky z televízora.</string>
 </resources>
