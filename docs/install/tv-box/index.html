@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream: Stream on TV boxes</title>
+<meta name="description" content="How to install Stream on TV boxes, step by step and without a computer.">
+<meta name="color-scheme" content="light dark">
+<script>
+// The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
+try{const s=localStorage,all=["en", "es", "ca", "fr", "it", "de", "zh"];if(s.theme)document.documentElement.dataset.theme=s.theme;
+if("en"==="en"){const w=s.lang||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>all.includes(x));if(w&&w!=="en")location.replace("/"+w+"/install/tv-box/")}}catch{}
+</script>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://stream.marclopez.xyz/install/tv-box/">
+<link rel="alternate" hreflang="en" href="https://stream.marclopez.xyz/install/tv-box/">
+<link rel="alternate" hreflang="es" href="https://stream.marclopez.xyz/es/install/tv-box/">
+<link rel="alternate" hreflang="ca" href="https://stream.marclopez.xyz/ca/install/tv-box/">
+<link rel="alternate" hreflang="fr" href="https://stream.marclopez.xyz/fr/install/tv-box/">
+<link rel="alternate" hreflang="it" href="https://stream.marclopez.xyz/it/install/tv-box/">
+<link rel="alternate" hreflang="de" href="https://stream.marclopez.xyz/de/install/tv-box/">
+<link rel="alternate" hreflang="zh-Hans" href="https://stream.marclopez.xyz/zh/install/tv-box/">
+<link rel="alternate" hreflang="x-default" href="https://stream.marclopez.xyz/install/tv-box/">
+<link rel="icon" href="/site/icon.png?3">
+<style>
+@font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light;--bg:#e9e9ec;--fg:#0d0d10;--mute:#5f5f68;--line:#cfcfd5;--box:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--line:#35353b;--box:#2a2a2f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--line:#35353b;--box:#2a2a2f}
+html{background:var(--bg)}
+body{font:450 1.0625rem/1.55 Inter,system-ui,sans-serif;color:var(--fg);max-width:58rem;margin:auto;padding:clamp(1.25rem,4vw,3rem)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;transition:text-decoration-color .25s ease}a:hover{text-decoration-color:transparent}
+:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+.home{display:inline-flex;align-items:center;gap:.6rem;font-weight:650;text-decoration:none}.home img{width:2.6rem;height:2.6rem}
+h1{font-size:1.25rem;font-weight:600;margin-top:clamp(2.5rem,8vh,5rem)}
+.legal h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:650;line-height:1;letter-spacing:-.04em;margin-bottom:clamp(2rem,6vh,3.5rem)}
+.legal h2{font-size:1.25rem;letter-spacing:-.02em;margin:2rem 0 .3rem}.legal p{max-width:42em}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:clamp(3rem,9vh,5rem)}nav a{text-decoration:none;color:var(--mute);transition:color .25s ease}nav a:hover,nav [aria-current]{color:var(--fg)}
+.sum{font-size:clamp(5rem,17vw,10rem);font-weight:650;line-height:1;letter-spacing:-.05em}
+.mute,figcaption,.note{color:var(--mute)}
+h2{font-size:1.5rem;font-weight:650;letter-spacing:-.03em;margin:clamp(3rem,9vh,5.5rem) 0 1rem}
+figure{position:relative}svg{display:block;width:100%;height:15rem;overflow:visible;touch-action:pan-y}
+svg text{fill:var(--mute);font:500 13px Inter,sans-serif;font-variant-numeric:tabular-nums}
+#tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--box);padding:.35em .7em;border-radius:.5em;font-size:.9rem;white-space:nowrap;opacity:0;transition:opacity .25s ease}#tip b{font-weight:650}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.42rem 0;font-weight:500;text-align:left}
+th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6rem}i{display:block;height:18px;min-width:2px;border-radius:0 4px 4px 0;background:var(--fg);transition:opacity .25s ease}tr:hover i{opacity:.7}
+.note{margin-top:clamp(3rem,9vh,5rem);max-width:42em}.note p+p{margin-top:.7rem}
+.guide h2{font-size:1.75rem;margin:3.5rem 0 1rem}.guide ol{padding-left:1.4em;display:grid;gap:1.1rem;max-width:44em}.guide li{padding-left:.3em}.guide li::marker{font-weight:650}.guide p+p{margin-top:.8rem}
+.jump{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-weight:600}
+code,pre{font:500 .92em/1.6 ui-monospace,Menlo,monospace;background:var(--box);border-radius:.4rem}code{padding:.12em .35em;overflow-wrap:anywhere}pre{padding:.8em 1em;margin-top:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.guide img{display:block;width:100%;height:auto;border-radius:.9rem;margin-top:1rem}
+.win{margin-top:1rem;max-width:27rem;background:var(--box);border:1px solid var(--line);border-radius:.7rem;padding:1rem 1.2rem 1.1rem;font-size:.95rem}.win p{font-weight:650;margin-bottom:.5rem}.win th{width:auto}.win td,.win th{padding:.4rem .6rem}.win .on{background:var(--bg)}.win .on td{font-weight:650}.win span{display:table;margin:.9rem 0 0 auto;background:var(--fg);color:var(--bg);font-weight:600;padding:.35em 1.1em;border-radius:.4rem}
+.btn{display:inline-block;margin-top:.7rem;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none;padding:.65em 1.2em;border-radius:.6rem}.btn:hover{opacity:.85}
+.guide dl{max-width:44em}.guide dt{font-weight:650}.guide dd{margin:.15rem 0 1.1rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<a class="home" href="/"><img src="/site/icon.png?3" alt="">Stream</a>
+<main class='legal guide'>
+<h1>Stream on TV boxes</h1>
+<p>It takes about five minutes, and you do not need a computer.</p>
+<p>We have not tried Stream on this kind of device yet. If something does not work, please <a href="https://github.com/marclopezsoler/iptv-player-android-tv/issues">tell us</a>.</p>
+<h2>Check your device</h2>
+<p>Such as the Nvidia Shield, the Xiaomi TV Box or the onn boxes. You need Google Play and <b>Android 9 or later</b>: look in <b>Settings > Device Preferences > About</b>.</p>
+<h2>Install</h2>
+<ol>
+<li>Install <b>Downloader</b> from Google Play on the TV.</li>
+<li>Open it. Its start page has ads and trackers: choose “Reject All”.</li>
+<li>Type this address:<pre>stream.marclopez.xyz/tv</pre></li>
+<li>It fetches Stream and offers to install it. The first time, Android asks you to allow that. If a settings screen opens, turn on Downloader, press Back and choose Install again.</li>
+</ol>
+<h2>Updates</h2>
+<p>In Stream, open <b>Settings > Check for updates</b>. What you have set up stays.</p>
+<h2>If it does not work</h2>
+<dl><dt>Android does not ask for permission<dd>Turn it on yourself in <b>Settings > Device Preferences > Security &amp; restrictions > Unknown sources</b>, for Downloader.<dt>The address does not open<dd>Type it exactly, with <b>/tv</b> at the end.<dt>You see a warning about unknown apps<dd>It appears for every app from outside the store. Stream's code is public, and the checksum of each version is on the home page.<dt>It says the app was not installed<dd>The system may be too old, or there may be too little free space.</dl>
+<h2>Other devices</h2>
+<p class=jump><a href="/install/fire-tv/">Fire TV Stick</a> <a href="/install/google-tv/">Chromecast and Google TV</a> <a href="/install/android-tv/">TVs with Android TV</a> <a href="/install/phone/">Android phone or tablet</a></p>
+</main>
+<nav><a href="/install/tv-box/" lang="en" hreflang="en" data-lang="en" aria-current=page>English</a> <a href="/es/install/tv-box/" lang="es" hreflang="es" data-lang="es">Español</a> <a href="/ca/install/tv-box/" lang="ca" hreflang="ca" data-lang="ca">Català</a> <a href="/fr/install/tv-box/" lang="fr" hreflang="fr" data-lang="fr">Français</a> <a href="/it/install/tv-box/" lang="it" hreflang="it" data-lang="it">Italiano</a> <a href="/de/install/tv-box/" lang="de" hreflang="de" data-lang="de">Deutsch</a> <a href="/zh/install/tv-box/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.onclick=()=>{try{localStorage.lang=a.dataset.lang}catch{}})</script>
+</body>
+</html>

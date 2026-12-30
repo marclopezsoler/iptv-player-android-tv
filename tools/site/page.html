@@ -152,6 +152,7 @@ h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
+.devs{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin-bottom:clamp(1rem,3vh,2rem)}.in .devs{max-width:none}
 
 /* Ten names beside one picture, so they are smaller. */
 .many .names button{font-size:clamp(1.15rem,min(2vw,3.4vh),1.9rem);min-height:min(44px,5.4vh)}
@@ -282,6 +283,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
 
   <section class="in" id="install">
     <h2>{{inst}}</h2>
+    <p class="lead devs"><b>{{how}}:</b> {{devices}}</p>
     <div class="kind" role="tablist" aria-label="{{inst}}">
       <button role="tab" id="kind-tv" aria-controls="way-tv" aria-selected="true">Android&nbsp;TV</button>
       <button role="tab" id="kind-phone" aria-controls="way-phone" aria-selected="false" tabindex="-1">{{phone}}</button>
