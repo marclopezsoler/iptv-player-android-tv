@@ -351,3 +351,8 @@ calendar_desc|Lumalabas ang mga ito sa kalendaryong pipiliin mo sa teleponong it
 calendar_none|Walang kalendaryo sa device na ito na mapagdaragdagan.
 calendar_denied|Payagan ang access sa kalendaryo sa mga setting ng Android.
 calendar_tv|Sa Stream sa telepono, pumili ng kalendaryo sa Mga Setting. Kapag naka-on ang pag-sync, lumalabas din doon ang mga paalalang itinakda sa TV.
+remind_where|Saan ka paaalalahanan
+remind_phone|Abiso sa teleponong ito
+remind_desc|Pindutin ang kampana at pumili ng abiso, isang kalendaryo o ilan.
+calendar_local|Sa teleponong ito lang
+calendar_note|I-on ang mga kalendaryong gusto mong gamitin. Kapag nagtakda ka ng paalala sa teleponong ito, pipiliin mo kung saan ito mapupunta. Ang mga itinakda sa TV ay napupunta sa lahat ng ito.

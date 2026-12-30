@@ -351,3 +351,8 @@ calendar_desc|이 휴대전화에서 선택한 캘린더에 표시되고 10분 �
 calendar_none|이 기기에 추가할 수 있는 캘린더가 없습니다.
 calendar_denied|Android 설정에서 캘린더 접근을 허용하세요.
 calendar_tv|휴대전화의 Stream 설정에서 캘린더를 선택하세요. 동기화를 켜면 TV에서 설정한 알림도 표시됩니다.
+remind_where|알림 받을 곳
+remind_phone|이 휴대전화의 알림
+remind_desc|종을 누르고 알림, 캘린더 하나 또는 여러 개를 선택하세요.
+calendar_local|이 휴대전화에만
+calendar_note|사용할 캘린더를 켜세요. 이 휴대전화에서 알림을 설정할 때 어디에 넣을지 선택합니다. TV에서 설정한 알림은 켜 둔 모든 캘린더에 들어갑니다.

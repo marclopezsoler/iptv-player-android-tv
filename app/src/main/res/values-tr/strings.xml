@@ -352,4 +352,9 @@
     <string name="calendar_none">Bu cihazda eklenebilecekleri bir takvim yok.</string>
     <string name="calendar_denied">Android ayarlarından takvime erişim izni verin.</string>
     <string name="calendar_tv">Telefondaki Stream\'de Ayarlar\'dan bir takvim seçin. Eşitleme açıksa TV\'de kurulan hatırlatıcılar da orada görünür.</string>
+    <string name="remind_where">Nerede hatırlatılsın</string>
+    <string name="remind_phone">Bu telefonda bildirim</string>
+    <string name="remind_desc">Zile basın ve bildirim, bir takvim ya da birkaçını seçin.</string>
+    <string name="calendar_local">Yalnızca bu telefonda</string>
+    <string name="calendar_note">Kullanmak istediğiniz takvimleri açın. Bu telefonda hatırlatıcı kurarken nereye gideceğini seçersiniz. TV\'de kurulanlar bunların hepsine gider.</string>
 </resources>

@@ -351,3 +351,8 @@ calendar_desc|提醒会显示在你在此手机上选择的日历中，并提前
 calendar_none|此设备上没有可添加提醒的日历。
 calendar_denied|请在 Android 设置中允许访问日历。
 calendar_tv|在手机上的 Stream 设置中选择一个日历。开启同步后，在电视上设置的提醒也会显示在其中。
+remind_where|在哪里提醒你
+remind_phone|此手机上的通知
+remind_desc|按铃铛，选择通知、一个或多个日历。
+calendar_local|仅在此手机上
+calendar_note|打开要使用的日历。在此手机上设置提醒时，你可以选择放到哪里。在电视上设置的提醒会加入所有这些日历。

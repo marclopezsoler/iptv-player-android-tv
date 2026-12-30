@@ -30,6 +30,10 @@ sealed interface Route {
     data object Hidden : Route
     /** The viewer's own lists: to put [item] in, or to look after them. */
     data class Lists(val item: Item? = null) : Route
+    /** Where this phone tells about [reminder]. */
+    data class Remind(val reminder: Reminder) : Route
+    /** Which calendars of the phone reminders can go to. */
+    data object Calendars : Route
     /** Names a new list, which [item] then goes into, or changes [list]. */
     data class Naming(val list: xyz.marclopez.stream.catalog.MyList? = null, val item: Item? = null) : Route
     /** Phones that may play on this TV. */

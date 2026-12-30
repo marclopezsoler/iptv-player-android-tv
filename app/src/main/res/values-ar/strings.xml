@@ -352,4 +352,9 @@
     <string name="calendar_none">لا يوجد على هذا الجهاز تقويم لإضافتها إليه.</string>
     <string name="calendar_denied">اسمح بالوصول إلى التقويم في إعدادات Android.</string>
     <string name="calendar_tv">في Stream على هاتفك، اختر تقويمًا من الإعدادات. ومع تفعيل المزامنة، تظهر فيه أيضًا التذكيرات المضبوطة على التلفاز.</string>
+    <string name="remind_where">أين نذكّرك</string>
+    <string name="remind_phone">إشعار على هذا الهاتف</string>
+    <string name="remind_desc">اضغط على الجرس واختر إشعارًا أو تقويمًا واحدًا أو أكثر.</string>
+    <string name="calendar_local">على هذا الهاتف فقط</string>
+    <string name="calendar_note">فعّل التقاويم التي تريد استخدامها. عند ضبط تذكير على هذا الهاتف تختار أين يذهب. أما المضبوطة على التلفاز فتذهب إليها كلها.</string>
 </resources>

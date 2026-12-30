@@ -74,7 +74,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
         m.values["cursor"] = cursor; m.values["left"] = left
     }
     val selected = at(row, cursor)
-    val reminded = stringResource(R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    val ring = rememberRemind()
     val reminders by app.reminders.collectAsState()
     val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
     val channel = list[row]
@@ -88,7 +88,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
     val pressed = remember { booleanArrayOf(false) }
     fun press() { when {
         selected == null || (selected.start <= now && selected.stop > now) -> nav.push(Route.Channel(channel, list))
-        selected.start > now -> app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, channel.key, channel.title, selected.title, selected.start))) reminded else forgotten }
+        selected.start > now -> ring(channel, selected)
         selected.stop <= now && channel.archiveDays > 0 && p.login == Login.XTREAM -> nav.push(Route.Past(channel, selected))
     } }
     Column(

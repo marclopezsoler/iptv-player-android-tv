@@ -352,4 +352,9 @@
     <string name="calendar_none">En este dispositivo no hay ningún calendario donde añadirlos.</string>
     <string name="calendar_denied">Permite el acceso al calendario en los ajustes de Android.</string>
     <string name="calendar_tv">En Stream en el móvil, elige un calendario en Ajustes. Con la sincronización activada, también aparecen los que pones en la tele.</string>
+    <string name="remind_where">Dónde avisarte</string>
+    <string name="remind_phone">Notificación en este móvil</string>
+    <string name="remind_desc">Pulsa la campana y elige una notificación, un calendario o varios.</string>
+    <string name="calendar_local">Solo en este móvil</string>
+    <string name="calendar_note">Activa los calendarios que quieras usar. Al poner un recordatorio en este móvil, eliges dónde va. Los que pones en la tele van a todos estos.</string>
 </resources>

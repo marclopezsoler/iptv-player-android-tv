@@ -352,4 +352,9 @@
     <string name="calendar_none">На това устройство няма календар, в който да се добавят.</string>
     <string name="calendar_denied">Разрешете достъпа до календара в настройките на Android.</string>
     <string name="calendar_tv">В Stream на телефона изберете календар в настройките. При включена синхронизация там се появяват и напомнянията от телевизора.</string>
+    <string name="remind_where">Къде да ви напомня</string>
+    <string name="remind_phone">Известие на този телефон</string>
+    <string name="remind_desc">Натиснете звънеца и изберете известие, календар или няколко.</string>
+    <string name="calendar_local">Само на този телефон</string>
+    <string name="calendar_note">Включете календарите, които искате да ползвате. Когато зададете напомняне на този телефон, избирате къде да отиде. Тези от телевизора отиват във всички тях.</string>
 </resources>

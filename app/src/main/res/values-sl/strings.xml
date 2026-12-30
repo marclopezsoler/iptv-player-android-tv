@@ -352,4 +352,9 @@
     <string name="calendar_none">V tej napravi ni koledarja, v katerega bi jih dodali.</string>
     <string name="calendar_denied">Dovolite dostop do koledarja v nastavitvah Androida.</string>
     <string name="calendar_tv">V Streamu v telefonu v nastavitvah izberite koledar. Ob vklopljeni sinhronizaciji se tam prikažejo tudi opomniki s televizorja.</string>
+    <string name="remind_where">Kje naj vas opomni</string>
+    <string name="remind_phone">Obvestilo v tem telefonu</string>
+    <string name="remind_desc">Pritisnite zvonec in izberite obvestilo, koledar ali več njih.</string>
+    <string name="calendar_local">Samo v tem telefonu</string>
+    <string name="calendar_note">Vklopite koledarje, ki jih želite uporabljati. Ko nastavite opomnik v tem telefonu, izberete, kam gre. Tisti s televizorja gredo v vse te.</string>
 </resources>

@@ -352,4 +352,9 @@
     <string name="calendar_none">この端末には追加できるカレンダーがありません。</string>
     <string name="calendar_denied">Androidの設定でカレンダーへのアクセスを許可してください。</string>
     <string name="calendar_tv">スマートフォンのStreamの設定でカレンダーを選びます。同期をオンにすると、テレビで設定したリマインダーも表示されます。</string>
+    <string name="remind_where">どこで知らせるか</string>
+    <string name="remind_phone">このスマートフォンの通知</string>
+    <string name="remind_desc">ベルを押して、通知、カレンダー、または複数を選べます。</string>
+    <string name="calendar_local">このスマートフォンのみ</string>
+    <string name="calendar_note">使いたいカレンダーをオンにします。このスマートフォンでリマインダーを設定するときは、入れる場所を選べます。テレビで設定したものは、ここでオンにしたすべてに入ります。</string>
 </resources>

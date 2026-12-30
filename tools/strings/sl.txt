@@ -351,3 +351,8 @@ calendar_desc|Prikažejo se v koledarju, ki ga izberete v tem telefonu, z obvest
 calendar_none|V tej napravi ni koledarja, v katerega bi jih dodali.
 calendar_denied|Dovolite dostop do koledarja v nastavitvah Androida.
 calendar_tv|V Streamu v telefonu v nastavitvah izberite koledar. Ob vklopljeni sinhronizaciji se tam prikažejo tudi opomniki s televizorja.
+remind_where|Kje naj vas opomni
+remind_phone|Obvestilo v tem telefonu
+remind_desc|Pritisnite zvonec in izberite obvestilo, koledar ali več njih.
+calendar_local|Samo v tem telefonu
+calendar_note|Vklopite koledarje, ki jih želite uporabljati. Ko nastavite opomnik v tem telefonu, izberete, kam gre. Tisti s televizorja gredo v vse te.

@@ -352,4 +352,9 @@
     <string name="calendar_none">Tiada kalendar pada peranti ini untuk menambahkannya.</string>
     <string name="calendar_denied">Benarkan akses kepada kalendar dalam tetapan Android.</string>
     <string name="calendar_tv">Dalam Stream pada telefon, pilih kalendar dalam Tetapan. Jika penyegerakan dihidupkan, peringatan dari TV juga muncul di sana.</string>
+    <string name="remind_where">Di mana anda diingatkan</string>
+    <string name="remind_phone">Pemberitahuan pada telefon ini</string>
+    <string name="remind_desc">Tekan loceng dan pilih pemberitahuan, satu kalendar atau beberapa.</string>
+    <string name="calendar_local">Hanya pada telefon ini</string>
+    <string name="calendar_note">Hidupkan kalendar yang anda mahu gunakan. Apabila menetapkan peringatan pada telefon ini, anda memilih ke mana ia pergi. Yang ditetapkan pada TV masuk ke semua kalendar ini.</string>
 </resources>

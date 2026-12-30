@@ -352,4 +352,9 @@
     <string name="calendar_none">En aquest dispositiu no hi ha cap calendari on afegir-los.</string>
     <string name="calendar_denied">Permet l\'accés al calendari a la configuració d\'Android.</string>
     <string name="calendar_tv">A Stream al mòbil, tria un calendari a Configuració. Amb la sincronització activada, també hi apareixen els que poses a la tele.</string>
+    <string name="remind_where">On avisar-te</string>
+    <string name="remind_phone">Notificació en aquest mòbil</string>
+    <string name="remind_desc">Prem la campana i tria una notificació, un calendari o més d\'un.</string>
+    <string name="calendar_local">Només en aquest mòbil</string>
+    <string name="calendar_note">Activa els calendaris que vulguis fer servir. Quan poses un recordatori en aquest mòbil, tries on va. Els que poses a la tele van a tots aquests.</string>
 </resources>

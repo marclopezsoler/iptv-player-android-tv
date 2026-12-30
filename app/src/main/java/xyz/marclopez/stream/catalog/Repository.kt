@@ -653,7 +653,7 @@ class Repository(
         val now = clock(); var moved = false
         for (r in dao.reminderRows(p)) {
             val key = channelKey(dao.item(p, Kind.LIVE, r.channel) ?: continue)
-            movedTo(r, fresh.filter { it.channel == key }, now)?.let { dao.moveReminder(r, it, now); moved = true }
+            movedTo(r, fresh.filter { it.channel == key }, now)?.let { onMove(r, it); dao.moveReminder(r, it, now); moved = true }
         }
         if (moved) onChange()
     }
@@ -664,6 +664,8 @@ class Repository(
 
     /** Something the viewer's other devices should hear about. */
     var onChange: () -> Unit = {}
+    /** A reminder is about to go to another time. */
+    var onMove: (Reminder, Long) -> Unit = { _, _ -> }
 
     /** What other devices may compare with: the profiles by what identifies them, never shown to anyone who is not paired. */
     val book = object : xyz.marclopez.stream.share.Book {

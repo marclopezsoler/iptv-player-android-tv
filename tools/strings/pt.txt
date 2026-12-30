@@ -351,3 +351,8 @@ calendar_desc|Aparecem no calendário que escolher neste telemóvel, com um avis
 calendar_none|Neste dispositivo não há um calendário onde os adicionar.
 calendar_denied|Permita o acesso ao calendário nas definições do Android.
 calendar_tv|No Stream do telemóvel, escolha um calendário nas definições. Com a sincronização ligada, os lembretes criados na TV também aparecem lá.
+remind_where|Onde avisar
+remind_phone|Notificação neste telemóvel
+remind_desc|Prima o sino e escolha uma notificação, um calendário ou vários.
+calendar_local|Só neste telemóvel
+calendar_note|Ative os calendários que quer usar. Ao criar um lembrete neste telemóvel, escolhe para onde vai. Os criados na TV vão para todos estes.

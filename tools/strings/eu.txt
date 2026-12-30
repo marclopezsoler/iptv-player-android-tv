@@ -351,3 +351,8 @@ calendar_desc|Mugikor honetan aukeratzen duzun egutegian agertzen dira, 10 minut
 calendar_none|Gailu honetan ez dago haiek gehitzeko egutegirik.
 calendar_denied|Baimendu egutegirako sarbidea Android-en ezarpenetan.
 calendar_tv|Mugikorreko Stream-en, aukeratu egutegi bat Ezarpenetan. Sinkronizazioa aktibatuta, telebistan jarritakoak ere hor agertzen dira.
+remind_where|Non abisatu
+remind_phone|Jakinarazpena mugikor honetan
+remind_desc|Sakatu kanpaia eta aukeratu jakinarazpena, egutegi bat edo batzuk.
+calendar_local|Mugikor honetan bakarrik
+calendar_note|Aktibatu erabili nahi dituzun egutegiak. Mugikor honetan gogorarazpen bat jartzean, nora doan aukeratzen duzu. Telebistan jarritakoak hauetara guztietara doaz.

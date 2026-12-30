@@ -352,4 +352,9 @@
     <string name="calendar_none">در این دستگاه تقویمی برای افزودن آن‌ها نیست.</string>
     <string name="calendar_denied">در تنظیمات Android اجازهٔ دسترسی به تقویم را بدهید.</string>
     <string name="calendar_tv">در Stream گوشی، از تنظیمات یک تقویم انتخاب کنید. با روشن بودن همگام‌سازی، یادآورهای تلویزیون هم آنجا نمایش داده می‌شوند.</string>
+    <string name="remind_where">کجا یادآوری شود</string>
+    <string name="remind_phone">اعلان در این گوشی</string>
+    <string name="remind_desc">زنگ را بزنید و اعلان، یک تقویم یا چند تقویم را انتخاب کنید.</string>
+    <string name="calendar_local">فقط در این گوشی</string>
+    <string name="calendar_note">تقویم‌هایی را که می‌خواهید روشن کنید. هنگام تنظیم یادآور در این گوشی، انتخاب می‌کنید کجا برود. یادآورهای تلویزیون به همهٔ این‌ها می‌روند.</string>
 </resources>

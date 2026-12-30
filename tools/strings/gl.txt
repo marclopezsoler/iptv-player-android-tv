@@ -351,3 +351,8 @@ calendar_desc|Aparecen no calendario que elixas neste móbil, cun aviso 10 minut
 calendar_none|Neste dispositivo non hai ningún calendario onde engadilos.
 calendar_denied|Permite o acceso ao calendario nos axustes de Android.
 calendar_tv|En Stream no móbil, elixe un calendario en Axustes. Coa sincronización activada, tamén aparecen os que pos na tele.
+remind_where|Onde avisarte
+remind_phone|Notificación neste móbil
+remind_desc|Preme a campá e elixe unha notificación, un calendario ou varios.
+calendar_local|Só neste móbil
+calendar_note|Activa os calendarios que queiras usar. Ao pór un recordatorio neste móbil, elixes onde vai. Os que pos na tele van a todos estes.

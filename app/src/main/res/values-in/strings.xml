@@ -352,4 +352,9 @@
     <string name="calendar_none">Tidak ada kalender di perangkat ini untuk menambahkannya.</string>
     <string name="calendar_denied">Izinkan akses ke kalender di setelan Android.</string>
     <string name="calendar_tv">Di Stream pada ponsel, pilih kalender di Setelan. Jika sinkronisasi aktif, pengingat dari TV juga muncul di sana.</string>
+    <string name="remind_where">Di mana Anda diingatkan</string>
+    <string name="remind_phone">Notifikasi di ponsel ini</string>
+    <string name="remind_desc">Tekan lonceng, lalu pilih notifikasi, satu kalender, atau beberapa.</string>
+    <string name="calendar_local">Hanya di ponsel ini</string>
+    <string name="calendar_note">Aktifkan kalender yang ingin digunakan. Saat menyetel pengingat di ponsel ini, Anda memilih ke mana pengingat itu masuk. Yang disetel di TV masuk ke semua kalender ini.</string>
 </resources>

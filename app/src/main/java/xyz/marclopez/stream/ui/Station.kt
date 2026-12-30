@@ -47,7 +47,6 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
     val category by loaded(m, "category") { repo.dao.categoriesOnce(p.id, Kind.LIVE).find { it.remoteId == c.categoryId } }
     val reminders by app.reminders.collectAsState()
     val set = remember(reminders) { reminders.filter { it.profile == p.id && it.channel == c.key }.mapTo(HashSet()) { it.start } }
-    val reminded = stringResource(if (Hand.touch) R.string.reminder_told else R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
     val hiddenNow = stringResource(R.string.channel_hidden)
     val preview = rememberPreview(c.takeIf { !Hand.phone })
 
@@ -55,7 +54,8 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
         val list = r.list.ifEmpty { repo.dao.channels(p.id, c.categoryId) }.takeIf { l -> l.any { it.key == c.key } } ?: listOf(c)
         preview.handOver(c.key); nav.push(Route.Channel(c, list))
     }
-    fun remind(x: Programme) = app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, c.key, c.title, x.title, x.start))) reminded else forgotten }
+    val ring = rememberRemind()
+    fun remind(x: Programme) = ring(c, x)
     fun hide() { nav.pop(); r.onHide(); app.scope.launch { repo.hideChannel(p.id, c.key, true) }; app.notice.value = hiddenNow }
 
     val about: @Composable ColumnScope.() -> Unit = {

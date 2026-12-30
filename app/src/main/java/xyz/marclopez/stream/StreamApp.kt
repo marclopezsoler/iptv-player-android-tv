@@ -47,7 +47,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         PlaceType.PEER -> xyz.marclopez.stream.share.PeerStore(id, place.peer, nearby)
     } }) }
     val prefs by lazy { Prefs(this) }
-    val diary by lazy { Diary(this, prefs) { repo } }
+    val diary by lazy { Diary(this, prefs, scope) { repo } }
     private val stills by lazy { Stills(cacheDir.resolve("stills"), scope, repo::store) }
     /** Forgets a place, and with it Android's permission to read it, unless another place needs that too. */
     fun removePlace(row: PlaceRow) { scope.launch {
@@ -149,13 +149,13 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
-        scope.launch { repo.onChange = ::syncSoon }
+        scope.launch { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
         scope.launch { gate }
         // Nothing of this device is shared any more: no reason to stay awake, and the switch for it is gone.
         scope.launch { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
         scope.launch {
             repo.adopt(prefs.oldReminders); prefs.dropOldReminders()
-            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.closed to seen }) { _, _, _ -> }.collect { announce(this@StreamApp) } // also on leaving: the alarm may have come while the card had no time to
+            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { listOf(prefs.closed, seen, prefs.chosen) }) { _, _, _ -> }.collect { announce(this@StreamApp) } // also on leaving: the alarm may have come while the card had no time to
         }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
@@ -237,15 +237,22 @@ class Prefs(context: Context) {
         _told = _told.filterTo(HashSet()) { (it.split('|').getOrNull(1)?.toLongOrNull() ?: 0) > old } + r.told
         store.edit().putStringSet("told", _told).apply()
     }
-    private var _calendar by mutableStateOf(store.getLong("calendar", -1).takeIf { it >= 0 })
-    /** The calendar of this phone that reminders are written in. Null until asked for: others may see it. */
-    var calendar: Long? get() = _calendar; set(v) { _calendar = v; store.edit().putLong("calendar", v ?: -1).apply() }
-    private var _calendarName by mutableStateOf(store.getString("calendarName", "")!!)
-    var calendarName: String get() = _calendarName; set(v) { _calendarName = v; store.edit().putString("calendarName", v).apply() }
-    /** Events written for reminders, by [told]. */
+    private inline fun <reified T> read(name: String): T? = try { store.getString(name, null)?.let { Json.decodeFromString<T>(it) } } catch (_: IllegalArgumentException) { null }
+    private var _calendars by mutableStateOf(read<List<Calendar>>("calendars") ?: listOfNotNull(store.getLong("calendar", -1).takeIf { it >= 0 }?.let { Calendar(it, store.getString("calendarName", "")!!) }))
+    /** The calendars of this phone that reminders can be written in. None until asked for: others may see them. Version 2.10 had only one. */
+    var calendars: List<Calendar> get() = _calendars; set(v) { _calendars = v; store.edit().putString("calendars", Json.encodeToString(v)).apply() }
+    /** Events written for reminders, by [line]. */
     var jotted: Map<String, Jotted>
-        get() = try { Json.decodeFromString(store.getString("jotted", "{}")!!) } catch (_: IllegalArgumentException) { emptyMap() }
-        set(v) = store.edit().putString("jotted", Json.encodeToString(v)).apply()
+        get() = read<Map<String, Jotted>>("events") ?: read<Map<String, Jotted>>("jotted").orEmpty().mapKeys { (k, j) -> line(k, j.calendar) }
+        set(v) = store.edit().putString("events", Json.encodeToString(v)).apply()
+    private var _chosen by mutableStateOf(read<Map<String, Set<String>>>("chosen").orEmpty())
+    /** Where this phone tells about reminders, by [told], if the viewer said so. */
+    val chosen: Map<String, Set<String>> get() = _chosen
+    @Synchronized fun choose(told: String, places: Set<String>?) {
+        val old = System.currentTimeMillis() - 24 * 3_600_000L
+        _chosen = _chosen.filterKeys { it != told && (it.split('|').getOrNull(1)?.toLongOrNull() ?: 0) > old } + (places?.let { mapOf(told to it) }.orEmpty())
+        store.edit().putString("chosen", Json.encodeToString(_chosen)).apply()
+    }
     private var _bellAsked by mutableStateOf(store.getBoolean("bellAsked", false))
     /** Whether the viewer was asked to let reminders through. */
     var bellAsked: Boolean get() = _bellAsked; set(v) { _bellAsked = v; store.edit().putBoolean("bellAsked", v).apply() }

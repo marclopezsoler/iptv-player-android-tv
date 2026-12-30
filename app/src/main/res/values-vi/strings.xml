@@ -352,4 +352,9 @@
     <string name="calendar_none">Thiết bị này không có lịch nào để thêm vào.</string>
     <string name="calendar_denied">Hãy cho phép truy cập lịch trong phần cài đặt Android.</string>
     <string name="calendar_tv">Trong Stream trên điện thoại, chọn một lịch ở phần Cài đặt. Khi bật đồng bộ, lời nhắc đặt trên TV cũng xuất hiện ở đó.</string>
+    <string name="remind_where">Nhắc bạn ở đâu</string>
+    <string name="remind_phone">Thông báo trên điện thoại này</string>
+    <string name="remind_desc">Nhấn chuông rồi chọn thông báo, một lịch hoặc nhiều lịch.</string>
+    <string name="calendar_local">Chỉ trên điện thoại này</string>
+    <string name="calendar_note">Bật những lịch bạn muốn dùng. Khi đặt lời nhắc trên điện thoại này, bạn chọn nơi lưu. Lời nhắc đặt trên TV sẽ vào tất cả các lịch này.</string>
 </resources>

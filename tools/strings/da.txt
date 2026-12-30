@@ -351,3 +351,8 @@ calendar_desc|De vises i den kalender, du vælger på denne telefon, med en besk
 calendar_none|Der er ingen kalender på enheden at føje dem til.
 calendar_denied|Giv adgang til kalenderen i Androids indstillinger.
 calendar_tv|Vælg en kalender under Indstillinger i Stream på telefonen. Med synkronisering slået til vises påmindelser fra tv'et også der.
+remind_where|Hvor du vil påmindes
+remind_phone|Besked på denne telefon
+remind_desc|Tryk på klokken, og vælg en besked, en kalender eller flere.
+calendar_local|Kun på denne telefon
+calendar_note|Slå de kalendere til, du vil bruge. Når du laver en påmindelse på denne telefon, vælger du, hvor den skal hen. Dem fra tv'et kommer i alle disse.

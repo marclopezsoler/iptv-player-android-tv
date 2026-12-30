@@ -352,4 +352,9 @@
     <string name="calendar_none">Pe acest dispozitiv nu există un calendar în care să fie adăugate.</string>
     <string name="calendar_denied">Permite accesul la calendar în setările Android.</string>
     <string name="calendar_tv">În Stream pe telefon, alege un calendar în setări. Cu sincronizarea activată, apar acolo și mementourile setate pe televizor.</string>
+    <string name="remind_where">Unde să te anunțe</string>
+    <string name="remind_phone">Notificare pe acest telefon</string>
+    <string name="remind_desc">Apasă pe clopoțel și alege o notificare, un calendar sau mai multe.</string>
+    <string name="calendar_local">Doar pe acest telefon</string>
+    <string name="calendar_note">Activează calendarele pe care vrei să le folosești. Când setezi un memento pe acest telefon, alegi unde ajunge. Cele de pe televizor ajung în toate acestea.</string>
 </resources>

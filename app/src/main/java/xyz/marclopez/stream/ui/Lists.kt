@@ -15,27 +15,33 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.PHONE
+import xyz.marclopez.stream.told
 import xyz.marclopez.stream.catalog.Item
+import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.catalog.listName
 
 /** A card near the top, clear of the keyboard. */
 @Composable
-private fun Card(title: String, about: String?, content: @Composable ColumnScope.() -> Unit) = Box(Modifier.fillMaxSize().padding(horizontal = Side)) {
+private fun Card(title: String, about: String?, lines: Int = 1, content: @Composable ColumnScope.() -> Unit) = Box(Modifier.fillMaxSize().padding(horizontal = Side)) {
     Column(Modifier.align(Alignment.TopCenter).padding(top = if (Hand.phone) 14.dp else 76.dp, bottom = 24.dp).widthIn(max = 420.dp).fillMaxWidth().glass(28.dp).padding(18.dp)) {
         Text(title, Modifier.padding(horizontal = 6.dp), style = Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (about != null) Text(about, Modifier.padding(start = 6.dp, end = 6.dp, top = 3.dp), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (about != null) Text(about, Modifier.padding(start = 6.dp, end = 6.dp, top = 3.dp), style = Type.label, color = Ink.soft, maxLines = lines, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(12.dp))
         content()
     }
 }
 
 @Composable
-private fun Entry(m: ScreenMemory, key: String, icon: ImageVector, name: String, value: String?, on: Boolean?, initial: Boolean, onClick: () -> Unit) =
+private fun Entry(m: ScreenMemory, key: String, icon: ImageVector, name: String, value: String?, on: Boolean?, initial: Boolean, note: String? = null, onClick: () -> Unit) =
     Focusable(m, key, onClick, scale = 1f, shape = corner(14.dp), ring = false, initial = initial, lift = false) { focused ->
         val ink = if (focused) Ink.onHi else Ink.text
         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
             Sign(icon, null, 22.dp, ink)
-            Text(name, Modifier.padding(horizontal = 14.dp).weight(1f), style = Type.label, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Column(Modifier.padding(horizontal = 14.dp).weight(1f)) {
+                Text(name, style = Type.label, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (note != null) Text(note, Modifier.padding(top = 2.dp), style = Type.small, color = if (focused) Color(0xB30B0B0D) else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
             if (value != null) Text(value, style = Type.label, color = ink)
             if (on == true) Sign(Ph.Check, stringResource(R.string.on), 20.dp, ink)
         }
@@ -61,6 +67,42 @@ fun ListsScreen(m: ScreenMemory, item: Item?) {
                 }
             }
             item(key = "new") { Entry(m, "new", Ph.Add, stringResource(R.string.new_list), null, null, have.isEmpty()) { nav.push(Route.Naming(item = item)) } }
+        }
+    }
+}
+
+/** Where this phone tells about a reminder. Each place is turned on or off by itself; without any, the reminder is gone. */
+@Composable
+fun RemindScreen(m: ScreenMemory, r: Reminder) {
+    val app = LocalApp.current
+    val rows by app.reminders.collectAsState()
+    val set = rows.any { it.told == r.told }
+    val at = if (set) app.diary.places(r) else emptySet()
+    fun press(place: String) { app.scope.launch { app.diary.toggle(r, place) } }
+    Card(stringResource(R.string.remind_where), meta(r.title.ifEmpty { r.name }, clock(r.start))) {
+        LazyColumn(Modifier.weight(1f, fill = false), m.list("places"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            item(key = PHONE) { Entry(m, PHONE, Ph.Bell, stringResource(R.string.remind_phone), null, PHONE in at, true) { press(PHONE) } }
+            items(app.diary.on, key = { it.id }) { x -> Entry(m, "c${x.id}", Ph.Guide, x.name, null, "${x.id}" in at, false, app.diary.about(x)) { press("${x.id}") } }
+        }
+    }
+}
+
+/** The calendars of the phone, each with the service and the account it belongs to. */
+@Composable
+fun CalendarsScreen(m: ScreenMemory) {
+    val app = LocalApp.current; val prefs = app.prefs
+    val all by loaded(m, "calendars") { app.diary.calendars() }
+    val have = all ?: return
+    Card(stringResource(R.string.calendar_title), stringResource(R.string.calendar_note), 6) {
+        LazyColumn(Modifier.weight(1f, fill = false), m.list("calendars"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(have, key = { it.id }) { x ->
+                val on = prefs.calendars.any { it.id == x.id }
+                Entry(m, "c${x.id}", Ph.Guide, x.name, null, on, x === have.first(), app.diary.about(x)) {
+                    // Those of an account that is gone are let go of here.
+                    prefs.calendars = have.filter { h -> if (h.id == x.id) !on else prefs.calendars.any { it.id == h.id } }
+                    app.scope.launch { app.diary.keep() }
+                }
+            }
         }
     }
 }

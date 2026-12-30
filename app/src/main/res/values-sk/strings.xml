@@ -352,4 +352,9 @@
     <string name="calendar_none">V tomto zariadení nie je kalendár, do ktorého by sa dali pridať.</string>
     <string name="calendar_denied">Povoľte prístup ku kalendáru v nastaveniach Androidu.</string>
     <string name="calendar_tv">V Streame v telefóne vyberte v Nastaveniach kalendár. So zapnutou synchronizáciou sa tam zobrazia aj pripomienky z televízora.</string>
+    <string name="remind_where">Kde pripomenúť</string>
+    <string name="remind_phone">Upozornenie v tomto telefóne</string>
+    <string name="remind_desc">Stlačte zvonček a vyberte upozornenie, kalendár alebo viacero.</string>
+    <string name="calendar_local">Iba v tomto telefóne</string>
+    <string name="calendar_note">Zapnite kalendáre, ktoré chcete používať. Pri nastavení pripomienky v tomto telefóne vyberiete, kam pôjde. Tie z televízora idú do všetkých týchto.</string>
 </resources>

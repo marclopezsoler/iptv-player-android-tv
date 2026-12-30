@@ -352,4 +352,9 @@
     <string name="calendar_none">Na tym urządzeniu nie ma kalendarza, do którego można je dodać.</string>
     <string name="calendar_denied">Zezwól na dostęp do kalendarza w ustawieniach Androida.</string>
     <string name="calendar_tv">W Stream na telefonie wybierz kalendarz w Ustawieniach. Przy włączonej synchronizacji pojawią się tam też przypomnienia z telewizora.</string>
+    <string name="remind_where">Gdzie przypominać</string>
+    <string name="remind_phone">Powiadomienie na tym telefonie</string>
+    <string name="remind_desc">Naciśnij dzwonek i wybierz powiadomienie, kalendarz lub kilka.</string>
+    <string name="calendar_local">Tylko na tym telefonie</string>
+    <string name="calendar_note">Włącz kalendarze, których chcesz używać. Ustawiając przypomnienie na tym telefonie, wybierasz, gdzie trafi. Te z telewizora trafiają do wszystkich tych kalendarzy.</string>
 </resources>

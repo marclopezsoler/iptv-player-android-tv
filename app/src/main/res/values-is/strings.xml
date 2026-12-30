@@ -352,4 +352,9 @@
     <string name="calendar_none">Ekkert dagatal er í þessu tæki til að bæta þeim við.</string>
     <string name="calendar_denied">Leyfðu aðgang að dagatalinu í stillingum Android.</string>
     <string name="calendar_tv">Veldu dagatal í stillingum Stream í símanum. Þegar kveikt er á samstillingu birtast áminningar úr sjónvarpinu þar líka.</string>
+    <string name="remind_where">Hvar á að minna þig á</string>
+    <string name="remind_phone">Tilkynning í þessum síma</string>
+    <string name="remind_desc">Ýttu á bjölluna og veldu tilkynningu, dagatal eða fleiri.</string>
+    <string name="calendar_local">Aðeins í þessum síma</string>
+    <string name="calendar_note">Kveiktu á dagatölunum sem þú vilt nota. Þegar þú býrð til áminningu í þessum síma velurðu hvert hún fer. Þær úr sjónvarpinu fara í öll þessi.</string>
 </resources>

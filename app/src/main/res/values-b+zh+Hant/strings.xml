@@ -352,4 +352,9 @@
     <string name="calendar_none">這部裝置上沒有可加入提醒的日曆。</string>
     <string name="calendar_denied">請在 Android 設定中允許存取日曆。</string>
     <string name="calendar_tv">在手機上的 Stream 設定中選擇日曆。開啟同步後，在電視上設定的提醒也會顯示在其中。</string>
+    <string name="remind_where">在哪裡提醒你</string>
+    <string name="remind_phone">這支手機上的通知</string>
+    <string name="remind_desc">按鈴鐺，選擇通知、一個或多個日曆。</string>
+    <string name="calendar_local">僅在這支手機上</string>
+    <string name="calendar_note">開啟要使用的日曆。在這支手機上設定提醒時，你可以選擇放到哪裡。在電視上設定的提醒會加入所有這些日曆。</string>
 </resources>

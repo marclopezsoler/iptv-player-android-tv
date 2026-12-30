@@ -351,3 +351,8 @@ calendar_desc|Eles aparecem na agenda que você escolher neste celular, com um a
 calendar_none|Não há uma agenda neste dispositivo para adicioná-los.
 calendar_denied|Permita o acesso à agenda nas configurações do Android.
 calendar_tv|No Stream do celular, escolha uma agenda nas configurações. Com a sincronização ativada, os lembretes criados na TV também aparecem lá.
+remind_where|Onde avisar você
+remind_phone|Notificação neste celular
+remind_desc|Toque no sino e escolha uma notificação, uma agenda ou várias.
+calendar_local|Só neste celular
+calendar_note|Ative as agendas que quer usar. Ao criar um lembrete neste celular, você escolhe para onde ele vai. Os criados na TV vão para todas estas.

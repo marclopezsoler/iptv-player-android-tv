@@ -351,3 +351,8 @@ calendar_desc|De visas i kalendern du väljer på den här telefonen, med en avi
 calendar_none|Det finns ingen kalender på enheten att lägga till dem i.
 calendar_denied|Tillåt åtkomst till kalendern i Androids inställningar.
 calendar_tv|Välj en kalender under Inställningar i Stream på telefonen. Med synkronisering på visas även påminnelser från tv:n där.
+remind_where|Var du vill bli påmind
+remind_phone|Avisering på den här telefonen
+remind_desc|Tryck på klockan och välj en avisering, en kalender eller flera.
+calendar_local|Bara på den här telefonen
+calendar_note|Slå på kalendrarna du vill använda. När du skapar en påminnelse på den här telefonen väljer du var den hamnar. De från tv:n hamnar i alla dessa.

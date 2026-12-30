@@ -352,4 +352,9 @@
     <string name="calendar_none">אין במכשיר הזה יומן שאפשר להוסיף אותן אליו.</string>
     <string name="calendar_denied">יש לאשר גישה ליומן בהגדרות Android.</string>
     <string name="calendar_tv">ב-Stream בטלפון, בוחרים יומן בהגדרות. כשהסנכרון פועל, גם תזכורות שהוגדרו בטלוויזיה מופיעות שם.</string>
+    <string name="remind_where">איפה להזכיר</string>
+    <string name="remind_phone">התראה בטלפון הזה</string>
+    <string name="remind_desc">לוחצים על הפעמון ובוחרים התראה, יומן אחד או כמה.</string>
+    <string name="calendar_local">רק בטלפון הזה</string>
+    <string name="calendar_note">מפעילים את היומנים שרוצים להשתמש בהם. כשמגדירים תזכורת בטלפון הזה, בוחרים לאן היא תגיע. תזכורות מהטלוויזיה מגיעות לכולם.</string>
 </resources>

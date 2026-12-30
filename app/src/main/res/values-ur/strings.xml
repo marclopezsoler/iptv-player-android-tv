@@ -352,4 +352,9 @@
     <string name="calendar_none">اس آلے پر کوئی کیلنڈر نہیں جس میں انہیں شامل کیا جا سکے۔</string>
     <string name="calendar_denied">Android کی ترتیبات میں کیلنڈر تک رسائی کی اجازت دیں۔</string>
     <string name="calendar_tv">فون پر Stream کی ترتیبات میں کیلنڈر منتخب کریں۔ ہم آہنگی آن ہو تو TV پر لگائی گئی یاد دہانیاں بھی وہاں نظر آتی ہیں۔</string>
+    <string name="remind_where">کہاں یاد دلایا جائے</string>
+    <string name="remind_phone">اس فون پر اطلاع</string>
+    <string name="remind_desc">گھنٹی دبائیں اور اطلاع، ایک کیلنڈر یا کئی منتخب کریں۔</string>
+    <string name="calendar_local">صرف اس فون پر</string>
+    <string name="calendar_note">جو کیلنڈر استعمال کرنے ہیں انہیں آن کریں۔ اس فون پر یاد دہانی لگاتے وقت آپ چنتے ہیں کہ وہ کہاں جائے۔ TV پر لگائی گئی ان سب میں جاتی ہیں۔</string>
 </resources>

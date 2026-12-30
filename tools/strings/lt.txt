@@ -351,3 +351,8 @@ calendar_desc|Jie rodomi šiame telefone pasirinktame kalendoriuje su pranešimu
 calendar_none|Šiame įrenginyje nėra kalendoriaus, į kurį būtų galima juos pridėti.
 calendar_denied|Leiskite prieigą prie kalendoriaus „Android“ nustatymuose.
 calendar_tv|Telefone, „Stream“ nustatymuose, pasirinkite kalendorių. Įjungus sinchronizavimą, ten rodomi ir televizoriuje nustatyti priminimai.
+remind_where|Kur priminti
+remind_phone|Pranešimas šiame telefone
+remind_desc|Paspauskite varpelį ir pasirinkite pranešimą, kalendorių arba kelis.
+calendar_local|Tik šiame telefone
+calendar_note|Įjunkite kalendorius, kuriuos norite naudoti. Nustatydami priminimą šiame telefone, pasirenkate, kur jis pateks. Nustatyti televizoriuje patenka į visus šiuos.

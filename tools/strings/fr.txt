@@ -351,3 +351,8 @@ calendar_desc|Ils apparaissent dans l'agenda choisi sur ce téléphone, avec une
 calendar_none|Aucun agenda sur cet appareil où les ajouter.
 calendar_denied|Autorisez l'accès à l'agenda dans les paramètres d'Android.
 calendar_tv|Dans Stream sur votre téléphone, choisissez un agenda dans les paramètres. Avec la synchronisation, les rappels créés sur la télé y apparaissent aussi.
+remind_where|Où vous prévenir
+remind_phone|Notification sur ce téléphone
+remind_desc|Appuyez sur la cloche et choisissez une notification, un agenda ou plusieurs.
+calendar_local|Uniquement sur ce téléphone
+calendar_note|Activez les agendas à utiliser. Quand vous créez un rappel sur ce téléphone, vous choisissez où il va. Ceux créés sur la télé vont dans tous ces agendas.

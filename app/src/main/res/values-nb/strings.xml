@@ -352,4 +352,9 @@
     <string name="calendar_none">Det finnes ingen kalender på enheten å legge dem til i.</string>
     <string name="calendar_denied">Gi tilgang til kalenderen i Android-innstillingene.</string>
     <string name="calendar_tv">Velg en kalender under Innstillinger i Stream på telefonen. Med synkronisering på vises også påminnelser fra TV-en der.</string>
+    <string name="remind_where">Hvor du vil påminnes</string>
+    <string name="remind_phone">Varsel på denne telefonen</string>
+    <string name="remind_desc">Trykk på klokken og velg et varsel, en kalender eller flere.</string>
+    <string name="calendar_local">Bare på denne telefonen</string>
+    <string name="calendar_note">Slå på kalenderne du vil bruke. Når du lager en påminnelse på denne telefonen, velger du hvor den skal. De fra TV-en kommer i alle disse.</string>
 </resources>

@@ -23,13 +23,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import xyz.marclopez.stream.due
 import xyz.marclopez.stream.nextBell
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.StreamApp
+import xyz.marclopez.stream.catalog.Item
 import xyz.marclopez.stream.catalog.Profile
+import xyz.marclopez.stream.catalog.Programme
 import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.source.Kind
 import java.util.Locale
@@ -97,7 +101,8 @@ class Alerts(private val app: StreamApp, private val nav: Navigator, private val
 fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
     val scope = rememberCoroutineScope()
     val alerts = remember { Alerts(app, nav, scope) }
-    val list by app.reminders.collectAsState()
+    val rows by app.reminders.collectAsState()
+    val list = if (Hand.touch) rows.filter(app.diary::rings) else rows
     LaunchedEffect(list, profile?.id, app.prefs.closed, app.prefs.told, app.seen) {
         // On a phone nobody would see the card then. The phone's own message may do it meanwhile.
         if (app.prefs.closed || Hand.touch && !app.seen) return@LaunchedEffect
@@ -125,6 +130,20 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
     return alerts
 }
 
+/** Sets a reminder or takes it back. On a phone with calendars turned on it asks where to instead, unless the channel must not get into one. */
+@Composable
+fun rememberRemind(): (Item, Programme) -> Unit {
+    val app = LocalApp.current; val nav = LocalNav.current
+    val reminded = stringResource(if (Hand.touch) R.string.reminder_told else R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    return { c, x ->
+        val r = Reminder(c.profileId, c.key, c.title, x.title, x.start)
+        app.scope.launch {
+            if (Hand.touch && app.diary.on.isNotEmpty() && app.repo.mayShow(c)) withContext(Dispatchers.Main) { nav.push(Route.Remind(r)) }
+            else app.notice.value = if (app.repo.remind(r)) reminded else forgotten
+        }
+    }
+}
+
 /** Asks once, as soon as there is a reminder, to be allowed to tell about it. Not over a film. */
 @Composable
 fun BellPermission(app: StreamApp, nav: Navigator, profile: Profile?) {
@@ -137,7 +156,7 @@ fun BellPermission(app: StreamApp, nav: Navigator, profile: Profile?) {
         })
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) exact() }
-    val wanted = !app.prefs.bellAsked && !app.prefs.closed && app.seen && !nav.top.route.video && list.any { it.profile == profile?.id && it.start > System.currentTimeMillis() }
+    val wanted = !app.prefs.bellAsked && !app.prefs.closed && app.seen && !nav.top.route.video && nav.top.route !is Route.Remind && list.any { app.diary.rings(it) && it.profile == profile?.id && it.start > System.currentTimeMillis() }
     LaunchedEffect(wanted) {
         if (!wanted) return@LaunchedEffect
         app.prefs.bellAsked = true

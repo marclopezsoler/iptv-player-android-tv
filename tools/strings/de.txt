@@ -351,3 +351,8 @@ calendar_desc|Sie erscheinen in dem Kalender, den du auf diesem Handy wählst, m
 calendar_none|Auf diesem Gerät gibt es keinen Kalender dafür.
 calendar_denied|Erlaube den Zugriff auf den Kalender in den Android-Einstellungen.
 calendar_tv|Wähle in Stream auf dem Handy in den Einstellungen einen Kalender. Mit eingeschalteter Synchronisierung erscheinen dort auch Erinnerungen vom Fernseher.
+remind_where|Wo erinnern
+remind_phone|Benachrichtigung auf diesem Handy
+remind_desc|Tippe auf die Glocke und wähle eine Benachrichtigung, einen oder mehrere Kalender.
+calendar_local|Nur auf diesem Handy
+calendar_note|Schalte die Kalender ein, die du nutzen willst. Bei einer Erinnerung auf diesem Handy wählst du, wohin sie kommt. Erinnerungen vom Fernseher kommen in alle diese Kalender.

@@ -351,3 +351,8 @@ calendar_desc|Pojavljuju se u kalendaru koji odabereš na ovom telefonu, uz obav
 calendar_none|Na ovom uređaju nema kalendara u koji bi se dodali.
 calendar_denied|Dopusti pristup kalendaru u postavkama Androida.
 calendar_tv|U Streamu na telefonu odaberi kalendar u postavkama. Uz uključenu sinkronizaciju ondje se pojavljuju i podsjetnici s televizora.
+remind_where|Gdje te podsjetiti
+remind_phone|Obavijest na ovom telefonu
+remind_desc|Pritisni zvono i odaberi obavijest, kalendar ili više njih.
+calendar_local|Samo na ovom telefonu
+calendar_note|Uključi kalendare koje želiš koristiti. Kad postaviš podsjetnik na ovom telefonu, biraš kamo ide. Oni s televizora idu u sve ove.

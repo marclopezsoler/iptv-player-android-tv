@@ -351,3 +351,8 @@ calendar_desc|Ne näkyvät tässä puhelimessa valitsemassasi kalenterissa, ja i
 calendar_none|Tässä laitteessa ei ole kalenteria, johon ne voisi lisätä.
 calendar_denied|Salli kalenterin käyttö Androidin asetuksissa.
 calendar_tv|Valitse kalenteri puhelimen Streamin asetuksissa. Kun synkronointi on päällä, myös televisiossa asetetut muistutukset näkyvät siellä.
+remind_where|Missä muistutetaan
+remind_phone|Ilmoitus tässä puhelimessa
+remind_desc|Paina kelloa ja valitse ilmoitus, kalenteri tai useita.
+calendar_local|Vain tässä puhelimessa
+calendar_note|Ota käyttöön haluamasi kalenterit. Kun asetat muistutuksen tässä puhelimessa, valitset minne se menee. Televisiossa asetetut menevät kaikkiin näihin.

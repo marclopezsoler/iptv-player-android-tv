@@ -224,6 +224,8 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         Route.Help -> HelpScreen(m)
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)
+        is Route.Remind -> RemindScreen(m, r.reminder)
+        Route.Calendars -> CalendarsScreen(m)
         is Route.Station -> StationScreen(m, r)
         is Route.Guide -> LeftToRight { GuideScreen(m, r) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)

@@ -351,3 +351,8 @@ calendar_desc|Bu telefonda seçtiğiniz takvimde görünürler ve 10 dakika önc
 calendar_none|Bu cihazda eklenebilecekleri bir takvim yok.
 calendar_denied|Android ayarlarından takvime erişim izni verin.
 calendar_tv|Telefondaki Stream'de Ayarlar'dan bir takvim seçin. Eşitleme açıksa TV'de kurulan hatırlatıcılar da orada görünür.
+remind_where|Nerede hatırlatılsın
+remind_phone|Bu telefonda bildirim
+remind_desc|Zile basın ve bildirim, bir takvim ya da birkaçını seçin.
+calendar_local|Yalnızca bu telefonda
+calendar_note|Kullanmak istediğiniz takvimleri açın. Bu telefonda hatırlatıcı kurarken nereye gideceğini seçersiniz. TV'de kurulanlar bunların hepsine gider.

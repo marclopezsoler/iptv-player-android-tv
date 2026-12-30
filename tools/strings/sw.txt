@@ -351,3 +351,8 @@ calendar_desc|Huonekana kwenye kalenda unayochagua katika simu hii, na taarifa d
 calendar_none|Hakuna kalenda kwenye kifaa hiki ya kuviongeza.
 calendar_denied|Ruhusu ufikiaji wa kalenda katika mipangilio ya Android.
 calendar_tv|Katika Stream kwenye simu, chagua kalenda katika Mipangilio. Usawazishaji ukiwashwa, vikumbusho vilivyowekwa kwenye TV pia huonekana hapo.
+remind_where|Ukumbushwe wapi
+remind_phone|Arifa kwenye simu hii
+remind_desc|Bonyeza kengele uchague arifa, kalenda moja au kadhaa.
+calendar_local|Kwenye simu hii tu
+calendar_note|Washa kalenda unazotaka kutumia. Ukiweka kikumbusho kwenye simu hii, unachagua kiende wapi. Vilivyowekwa kwenye TV huenda kwenye zote hizi.

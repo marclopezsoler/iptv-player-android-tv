@@ -351,3 +351,8 @@ calendar_desc|Apar în calendarul ales pe acest telefon, cu o notificare cu 10 m
 calendar_none|Pe acest dispozitiv nu există un calendar în care să fie adăugate.
 calendar_denied|Permite accesul la calendar în setările Android.
 calendar_tv|În Stream pe telefon, alege un calendar în setări. Cu sincronizarea activată, apar acolo și mementourile setate pe televizor.
+remind_where|Unde să te anunțe
+remind_phone|Notificare pe acest telefon
+remind_desc|Apasă pe clopoțel și alege o notificare, un calendar sau mai multe.
+calendar_local|Doar pe acest telefon
+calendar_note|Activează calendarele pe care vrei să le folosești. Când setezi un memento pe acest telefon, alegi unde ajunge. Cele de pe televizor ajung în toate acestea.

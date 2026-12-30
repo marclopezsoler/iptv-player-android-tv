@@ -352,4 +352,9 @@
     <string name="calendar_none">Selles seadmes pole kalendrit, kuhu neid lisada.</string>
     <string name="calendar_denied">Luba juurdepääs kalendrile Androidi seadetes.</string>
     <string name="calendar_tv">Vali telefonis Streami seadetes kalender. Kui sünkroonimine on sees, ilmuvad sinna ka teleris seatud meeldetuletused.</string>
+    <string name="remind_where">Kus meelde tuletada</string>
+    <string name="remind_phone">Teavitus selles telefonis</string>
+    <string name="remind_desc">Vajuta kella ja vali teavitus, kalender või mitu.</string>
+    <string name="calendar_local">Ainult selles telefonis</string>
+    <string name="calendar_note">Lülita sisse kalendrid, mida soovid kasutada. Selles telefonis meeldetuletust seades valid, kuhu see läheb. Teleris seatud lähevad kõigisse neisse.</string>
 </resources>

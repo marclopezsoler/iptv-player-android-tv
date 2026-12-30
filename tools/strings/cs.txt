@@ -351,3 +351,8 @@ calendar_desc|Objeví se v kalendáři, který na tomto telefonu vyberete, s upo
 calendar_none|V tomto zařízení není kalendář, do kterého by se dala přidat.
 calendar_denied|Povolte přístup ke kalendáři v nastavení Androidu.
 calendar_tv|Ve Streamu v telefonu vyberte v Nastavení kalendář. Se zapnutou synchronizací se tam objeví i připomenutí z televize.
+remind_where|Kde připomenout
+remind_phone|Oznámení v tomto telefonu
+remind_desc|Stiskněte zvonek a vyberte oznámení, kalendář nebo několik.
+calendar_local|Jen v tomto telefonu
+calendar_note|Zapněte kalendáře, které chcete používat. Při nastavení připomenutí v tomto telefonu vyberete, kam půjde. Ta z televize jdou do všech těchto.

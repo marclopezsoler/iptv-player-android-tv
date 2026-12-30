@@ -275,7 +275,7 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
         if (at >= 0 && m.values.put("came", true) == null) m.list("guide").scrollToItem(at)
     }
     val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
-    val reminded = stringResource(R.string.reminder_told); val forgotten = stringResource(R.string.reminder_off)
+    val reminded = stringResource(R.string.reminder_told); val ring = rememberRemind()
     LazyColumn(Modifier.fillMaxSize(), m.list("guide"), contentPadding = PaddingValues(top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item(key = "title") { Text(meta(stringResource(R.string.guide), named?.name), Modifier.padding(horizontal = Side), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         items(list, key = { it.key }) { c ->
@@ -307,7 +307,7 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
                         Column(
                             Modifier.width(if (on) 214.dp else 176.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
                                 if (on) nav.push(Route.Channel(c, list))
-                                else app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, c.key, c.title, x.title, x.start))) reminded else forgotten }
+                                else ring(c, x)
                             }.padding(horizontal = 12.dp, vertical = 10.dp),
                         ) {
                             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {

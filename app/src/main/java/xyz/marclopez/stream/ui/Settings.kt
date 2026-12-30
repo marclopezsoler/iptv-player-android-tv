@@ -198,21 +198,13 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
 /** Android asks for the permission only when the viewer turns this on. */
 @Composable
 private fun CalendarSetting(m: ScreenMemory) {
-    val app = LocalApp.current; val nav = LocalNav.current; val prefs = app.prefs
+    val app = LocalApp.current; val nav = LocalNav.current
     val scope = rememberCoroutineScope()
     val title = stringResource(R.string.calendar_title); val off = stringResource(R.string.off); val text = stringResource(R.string.calendar_desc)
     val none = stringResource(R.string.calendar_none); val denied = stringResource(R.string.calendar_denied)
-    fun choose() { scope.launch {
-        val all = app.diary.calendars()
-        if (all.isEmpty()) { app.notice.value = none; return@launch }
-        val options = listOf(Option("", off)) + all.map { Option("${it.id}", if (it.name == it.account || it.account.isEmpty()) it.name else "${it.name} · ${it.account}") }
-        nav.push(Route.Choose(title, options, prefs.calendar?.toString().orEmpty()) { key ->
-            prefs.calendarName = all.find { "${it.id}" == key }?.name.orEmpty(); prefs.calendar = key.toLongOrNull()
-            app.scope.launch { app.diary.keep() }
-        })
-    } }
+    fun choose() { scope.launch { if (app.diary.calendars().isEmpty()) app.notice.value = none else nav.push(Route.Calendars) } }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (app.diary.allowed()) choose() else app.notice.value = denied }
-    Setting(m, "calendar", title, text, if (prefs.calendar != null && app.diary.allowed()) prefs.calendarName else off) { if (app.diary.allowed()) choose() else ask.launch(xyz.marclopez.stream.Diary.ASKS) }
+    Setting(m, "calendar", title, text, app.diary.on.joinToString(", ") { it.name }.ifEmpty { off }) { if (app.diary.allowed()) choose() else ask.launch(xyz.marclopez.stream.Diary.ASKS) }
 }
 
 /** What kind of source a profile is. */

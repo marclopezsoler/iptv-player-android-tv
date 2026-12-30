@@ -352,4 +352,9 @@
     <string name="calendar_none">อุปกรณ์นี้ไม่มีปฏิทินให้เพิ่ม</string>
     <string name="calendar_denied">อนุญาตให้เข้าถึงปฏิทินในการตั้งค่าของ Android</string>
     <string name="calendar_tv">ใน Stream บนโทรศัพท์ เลือกปฏิทินในการตั้งค่า เมื่อเปิดการซิงค์ การเตือนที่ตั้งบนทีวีจะแสดงที่นั่นด้วย</string>
+    <string name="remind_where">จะเตือนคุณที่ไหน</string>
+    <string name="remind_phone">การแจ้งเตือนบนโทรศัพท์เครื่องนี้</string>
+    <string name="remind_desc">กดกระดิ่งแล้วเลือกการแจ้งเตือน ปฏิทินเดียว หรือหลายปฏิทิน</string>
+    <string name="calendar_local">เฉพาะบนโทรศัพท์เครื่องนี้</string>
+    <string name="calendar_note">เปิดปฏิทินที่ต้องการใช้ เมื่อตั้งการเตือนบนโทรศัพท์เครื่องนี้ คุณเลือกได้ว่าจะให้ไปที่ไหน การเตือนที่ตั้งบนทีวีจะไปยังปฏิทินเหล่านี้ทั้งหมด</string>
 </resources>

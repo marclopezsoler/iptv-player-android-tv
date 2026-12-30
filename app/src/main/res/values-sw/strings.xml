@@ -352,4 +352,9 @@
     <string name="calendar_none">Hakuna kalenda kwenye kifaa hiki ya kuviongeza.</string>
     <string name="calendar_denied">Ruhusu ufikiaji wa kalenda katika mipangilio ya Android.</string>
     <string name="calendar_tv">Katika Stream kwenye simu, chagua kalenda katika Mipangilio. Usawazishaji ukiwashwa, vikumbusho vilivyowekwa kwenye TV pia huonekana hapo.</string>
+    <string name="remind_where">Ukumbushwe wapi</string>
+    <string name="remind_phone">Arifa kwenye simu hii</string>
+    <string name="remind_desc">Bonyeza kengele uchague arifa, kalenda moja au kadhaa.</string>
+    <string name="calendar_local">Kwenye simu hii tu</string>
+    <string name="calendar_note">Washa kalenda unazotaka kutumia. Ukiweka kikumbusho kwenye simu hii, unachagua kiende wapi. Vilivyowekwa kwenye TV huenda kwenye zote hizi.</string>
 </resources>

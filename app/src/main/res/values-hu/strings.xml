@@ -352,4 +352,9 @@
     <string name="calendar_none">Ezen az eszközön nincs naptár, amelyhez hozzá lehetne adni őket.</string>
     <string name="calendar_denied">Engedélyezd a naptár elérését az Android beállításaiban.</string>
     <string name="calendar_tv">A telefonos Stream beállításaiban válassz naptárat. Bekapcsolt szinkronizálással a tévén beállított emlékeztetők is ott jelennek meg.</string>
+    <string name="remind_where">Hol emlékeztessen</string>
+    <string name="remind_phone">Értesítés ezen a telefonon</string>
+    <string name="remind_desc">Nyomd meg a csengőt, és válassz értesítést, egy vagy több naptárat.</string>
+    <string name="calendar_local">Csak ezen a telefonon</string>
+    <string name="calendar_note">Kapcsold be a használni kívánt naptárakat. Ha ezen a telefonon állítasz be emlékeztetőt, kiválasztod, hová kerüljön. A tévén beállítottak mindegyikbe bekerülnek.</string>
 </resources>

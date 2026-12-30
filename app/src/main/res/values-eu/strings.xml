@@ -352,4 +352,9 @@
     <string name="calendar_none">Gailu honetan ez dago haiek gehitzeko egutegirik.</string>
     <string name="calendar_denied">Baimendu egutegirako sarbidea Android-en ezarpenetan.</string>
     <string name="calendar_tv">Mugikorreko Stream-en, aukeratu egutegi bat Ezarpenetan. Sinkronizazioa aktibatuta, telebistan jarritakoak ere hor agertzen dira.</string>
+    <string name="remind_where">Non abisatu</string>
+    <string name="remind_phone">Jakinarazpena mugikor honetan</string>
+    <string name="remind_desc">Sakatu kanpaia eta aukeratu jakinarazpena, egutegi bat edo batzuk.</string>
+    <string name="calendar_local">Mugikor honetan bakarrik</string>
+    <string name="calendar_note">Aktibatu erabili nahi dituzun egutegiak. Mugikor honetan gogorarazpen bat jartzean, nora doan aukeratzen duzu. Telebistan jarritakoak hauetara guztietara doaz.</string>
 </resources>

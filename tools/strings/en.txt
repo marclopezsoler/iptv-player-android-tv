@@ -351,3 +351,8 @@ calendar_desc|They appear in the calendar you choose on this phone, with a notic
 calendar_none|There is no calendar on this device to add them to.
 calendar_denied|Allow access to the calendar in Android's settings.
 calendar_tv|In Stream on your phone, choose a calendar in Settings. With syncing on, reminders set on the TV appear there too.
+remind_where|Where to remind you
+remind_phone|Notification on this phone
+remind_desc|Press the bell and choose a notification, a calendar or several of them.
+calendar_local|Only on this phone
+calendar_note|Turn on the calendars you want to use. When you set a reminder on this phone, you choose where it goes. Those set on the TV go to all of these.

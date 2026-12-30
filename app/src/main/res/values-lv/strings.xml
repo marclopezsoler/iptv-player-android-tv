@@ -352,4 +352,9 @@
     <string name="calendar_none">Šajā ierīcē nav kalendāra, kuram tos pievienot.</string>
     <string name="calendar_denied">Atļaujiet piekļuvi kalendāram Android iestatījumos.</string>
     <string name="calendar_tv">Tālruņa Stream iestatījumos izvēlieties kalendāru. Ja sinhronizācija ir ieslēgta, tur parādās arī televizorā iestatītie atgādinājumi.</string>
+    <string name="remind_where">Kur atgādināt</string>
+    <string name="remind_phone">Paziņojums šajā tālrunī</string>
+    <string name="remind_desc">Nospiediet zvaniņu un izvēlieties paziņojumu, kalendāru vai vairākus.</string>
+    <string name="calendar_local">Tikai šajā tālrunī</string>
+    <string name="calendar_note">Ieslēdziet kalendārus, kurus vēlaties izmantot. Iestatot atgādinājumu šajā tālrunī, izvēlaties, kur tas nonāk. Televizorā iestatītie nonāk visos šajos.</string>
 </resources>

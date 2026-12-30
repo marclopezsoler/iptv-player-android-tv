@@ -351,3 +351,8 @@ calendar_desc|A telefonon kiválasztott naptárban jelennek meg, 10 perccel kor�
 calendar_none|Ezen az eszközön nincs naptár, amelyhez hozzá lehetne adni őket.
 calendar_denied|Engedélyezd a naptár elérését az Android beállításaiban.
 calendar_tv|A telefonos Stream beállításaiban válassz naptárat. Bekapcsolt szinkronizálással a tévén beállított emlékeztetők is ott jelennek meg.
+remind_where|Hol emlékeztessen
+remind_phone|Értesítés ezen a telefonon
+remind_desc|Nyomd meg a csengőt, és válassz értesítést, egy vagy több naptárat.
+calendar_local|Csak ezen a telefonon
+calendar_note|Kapcsold be a használni kívánt naptárakat. Ha ezen a telefonon állítasz be emlékeztetőt, kiválasztod, hová kerüljön. A tévén beállítottak mindegyikbe bekerülnek.

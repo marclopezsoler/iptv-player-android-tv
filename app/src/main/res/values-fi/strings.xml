@@ -352,4 +352,9 @@
     <string name="calendar_none">Tässä laitteessa ei ole kalenteria, johon ne voisi lisätä.</string>
     <string name="calendar_denied">Salli kalenterin käyttö Androidin asetuksissa.</string>
     <string name="calendar_tv">Valitse kalenteri puhelimen Streamin asetuksissa. Kun synkronointi on päällä, myös televisiossa asetetut muistutukset näkyvät siellä.</string>
+    <string name="remind_where">Missä muistutetaan</string>
+    <string name="remind_phone">Ilmoitus tässä puhelimessa</string>
+    <string name="remind_desc">Paina kelloa ja valitse ilmoitus, kalenteri tai useita.</string>
+    <string name="calendar_local">Vain tässä puhelimessa</string>
+    <string name="calendar_note">Ota käyttöön haluamasi kalenterit. Kun asetat muistutuksen tässä puhelimessa, valitset minne se menee. Televisiossa asetetut menevät kaikkiin näihin.</string>
 </resources>

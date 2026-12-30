@@ -351,3 +351,8 @@ calendar_desc|Pojawiają się w kalendarzu wybranym na tym telefonie, z powiadom
 calendar_none|Na tym urządzeniu nie ma kalendarza, do którego można je dodać.
 calendar_denied|Zezwól na dostęp do kalendarza w ustawieniach Androida.
 calendar_tv|W Stream na telefonie wybierz kalendarz w Ustawieniach. Przy włączonej synchronizacji pojawią się tam też przypomnienia z telewizora.
+remind_where|Gdzie przypominać
+remind_phone|Powiadomienie na tym telefonie
+remind_desc|Naciśnij dzwonek i wybierz powiadomienie, kalendarz lub kilka.
+calendar_local|Tylko na tym telefonie
+calendar_note|Włącz kalendarze, których chcesz używać. Ustawiając przypomnienie na tym telefonie, wybierasz, gdzie trafi. Te z telewizora trafiają do wszystkich tych kalendarzy.

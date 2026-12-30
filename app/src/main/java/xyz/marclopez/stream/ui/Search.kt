@@ -78,12 +78,12 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
     fun open(i: Item) = leave(i, if (i.kind == Kind.LIVE) Route.Channel(i, results.channels.takeIf { i in it } ?: listOf(i)) else Route.Details(i))
     val reminders by app.reminders.collectAsState()
     val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
-    val reminded = stringResource(if (Hand.touch) R.string.reminder_told else R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    val ring = rememberRemind()
     /** What is on opens; what is still to come sets a reminder or takes it back, as in the guide. */
     fun open(x: OnAir) {
         if (x.programme.start <= System.currentTimeMillis()) return leave(x.channel, Route.Channel(x.channel, listOf(x.channel)))
         app.searched(p.id, text, x.channel)
-        app.scope.launch { app.notice.value = if (app.repo.remind(Reminder(p.id, x.channel.key, x.channel.title, x.programme.title, x.programme.start))) reminded else forgotten }
+        ring(x.channel, x.programme)
     }
     val start = if (pad) 24.dp else Side
 

@@ -351,3 +351,8 @@ calendar_desc|Need ilmuvad selles telefonis valitud kalendrisse, teavitus tuleb 
 calendar_none|Selles seadmes pole kalendrit, kuhu neid lisada.
 calendar_denied|Luba juurdepääs kalendrile Androidi seadetes.
 calendar_tv|Vali telefonis Streami seadetes kalender. Kui sünkroonimine on sees, ilmuvad sinna ka teleris seatud meeldetuletused.
+remind_where|Kus meelde tuletada
+remind_phone|Teavitus selles telefonis
+remind_desc|Vajuta kella ja vali teavitus, kalender või mitu.
+calendar_local|Ainult selles telefonis
+calendar_note|Lülita sisse kalendrid, mida soovid kasutada. Selles telefonis meeldetuletust seades valid, kuhu see läheb. Teleris seatud lähevad kõigisse neisse.

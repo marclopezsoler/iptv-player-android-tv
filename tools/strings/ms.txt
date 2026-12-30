@@ -351,3 +351,8 @@ calendar_desc|Peringatan muncul dalam kalendar yang anda pilih pada telefon ini,
 calendar_none|Tiada kalendar pada peranti ini untuk menambahkannya.
 calendar_denied|Benarkan akses kepada kalendar dalam tetapan Android.
 calendar_tv|Dalam Stream pada telefon, pilih kalendar dalam Tetapan. Jika penyegerakan dihidupkan, peringatan dari TV juga muncul di sana.
+remind_where|Di mana anda diingatkan
+remind_phone|Pemberitahuan pada telefon ini
+remind_desc|Tekan loceng dan pilih pemberitahuan, satu kalendar atau beberapa.
+calendar_local|Hanya pada telefon ini
+calendar_note|Hidupkan kalendar yang anda mahu gunakan. Apabila menetapkan peringatan pada telefon ini, anda memilih ke mana ia pergi. Yang ditetapkan pada TV masuk ke semua kalendar ini.

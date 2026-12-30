@@ -351,3 +351,8 @@ calendar_desc|Compaiono nel calendario che scegli su questo telefono, con un avv
 calendar_none|Su questo dispositivo non c'è un calendario a cui aggiungerli.
 calendar_denied|Consenti l'accesso al calendario nelle impostazioni di Android.
 calendar_tv|In Stream sul telefono, scegli un calendario nelle impostazioni. Con la sincronizzazione attiva compaiono anche i promemoria impostati sulla TV.
+remind_where|Dove avvisarti
+remind_phone|Notifica su questo telefono
+remind_desc|Premi la campanella e scegli una notifica, un calendario o più di uno.
+calendar_local|Solo su questo telefono
+calendar_note|Attiva i calendari che vuoi usare. Quando imposti un promemoria su questo telefono, scegli dove va. Quelli impostati sulla TV vanno in tutti questi.

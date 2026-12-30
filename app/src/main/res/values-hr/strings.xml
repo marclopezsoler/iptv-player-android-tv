@@ -352,4 +352,9 @@
     <string name="calendar_none">Na ovom uređaju nema kalendara u koji bi se dodali.</string>
     <string name="calendar_denied">Dopusti pristup kalendaru u postavkama Androida.</string>
     <string name="calendar_tv">U Streamu na telefonu odaberi kalendar u postavkama. Uz uključenu sinkronizaciju ondje se pojavljuju i podsjetnici s televizora.</string>
+    <string name="remind_where">Gdje te podsjetiti</string>
+    <string name="remind_phone">Obavijest na ovom telefonu</string>
+    <string name="remind_desc">Pritisni zvono i odaberi obavijest, kalendar ili više njih.</string>
+    <string name="calendar_local">Samo na ovom telefonu</string>
+    <string name="calendar_note">Uključi kalendare koje želiš koristiti. Kad postaviš podsjetnik na ovom telefonu, biraš kamo ide. Oni s televizora idu u sve ove.</string>
 </resources>

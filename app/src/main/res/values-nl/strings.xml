@@ -352,4 +352,9 @@
     <string name="calendar_none">Er is op dit apparaat geen agenda om ze aan toe te voegen.</string>
     <string name="calendar_denied">Geef toegang tot de agenda in de instellingen van Android.</string>
     <string name="calendar_tv">Kies in Stream op je telefoon een agenda bij Instellingen. Met synchronisatie aan verschijnen herinneringen van de tv daar ook.</string>
+    <string name="remind_where">Waar herinneren</string>
+    <string name="remind_phone">Melding op deze telefoon</string>
+    <string name="remind_desc">Druk op de bel en kies een melding, een agenda of meerdere.</string>
+    <string name="calendar_local">Alleen op deze telefoon</string>
+    <string name="calendar_note">Zet de agenda\'s aan die je wilt gebruiken. Bij een herinnering op deze telefoon kies je waar die komt. Herinneringen van de tv komen in al deze agenda\'s.</string>
 </resources>

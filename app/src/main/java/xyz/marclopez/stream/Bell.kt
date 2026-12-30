@@ -68,7 +68,7 @@ class Bell : BroadcastReceiver() {
             val alarm = PendingIntent.getBroadcast(app, 0, Intent(app, Bell::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val p = app.repo.profiles().first().firstOrNull()?.id
             if (p == null || app.prefs.closed) return@withLock alarms.cancel(alarm)
-            val list = app.repo.dao.reminderRows(p)
+            val list = app.repo.dao.reminderRows(p).filter(app.diary::rings)
             val now = System.currentTimeMillis()
             // On the screen the card inside Stream does it.
             if (!app.seen && heard(app)) for (r in due(list, p, app.prefs.told, now)) { show(app, r, now); app.prefs.tell(r) }

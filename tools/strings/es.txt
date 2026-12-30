@@ -351,3 +351,8 @@ calendar_desc|Aparecen en el calendario que elijas en este móvil, con un aviso 
 calendar_none|En este dispositivo no hay ningún calendario donde añadirlos.
 calendar_denied|Permite el acceso al calendario en los ajustes de Android.
 calendar_tv|En Stream en el móvil, elige un calendario en Ajustes. Con la sincronización activada, también aparecen los que pones en la tele.
+remind_where|Dónde avisarte
+remind_phone|Notificación en este móvil
+remind_desc|Pulsa la campana y elige una notificación, un calendario o varios.
+calendar_local|Solo en este móvil
+calendar_note|Activa los calendarios que quieras usar. Al poner un recordatorio en este móvil, eliges dónde va. Los que pones en la tele van a todos estos.
