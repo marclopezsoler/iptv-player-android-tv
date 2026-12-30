@@ -266,7 +266,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <button role="tab" aria-selected="true" data-img="multi" data-say="Up to four channels at once, if your provider and your TV can. OK moves the sound, OK again fills the screen.">Multiview</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="now" data-say="Everything on right now, sorted into football, films, news and more. From the guide, where there is one.">Now on TV</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="pause" data-say="Pause live TV or go back a few minutes. How far depends on the free space on your TV.">Pause live TV</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="remind" data-say="OK on a programme in the guide, and Stream tells you 5 minutes before it starts, if it is open.">Reminders</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="remind" data-say="Choose a programme in the guide, and Stream tells you 5 minutes before it starts. Your phone does so even with Stream closed, also for reminders set on the TV if you turn on syncing.">Reminders</button>
     </div>
     <div>
       <div class="screen" role="tabpanel"><img class="on" src="/site/multi.webp" width="1920" height="1080" loading="lazy" alt="Up to four channels at once, if your provider and your TV can. OK moves the sound, OK again fills the screen."></div>
@@ -280,7 +280,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <button role="tab" aria-selected="true" data-img="sync" data-say="Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.">Sync between devices</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="lock" data-say="Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.">PIN lock</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="files" data-say="Play your own films from a computer or NAS at home, from the phone or TV itself, or from a USB drive. They get artwork, search, subtitles and resume like everything else. Share them between your devices over your own Wi-Fi if you want. Stream only reads: it can't change or delete a file.">My files</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="The best match comes first, ready to play. It also looks through what's on right now, where there is a guide.">Search</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="The best match comes first, ready to play. Type a team and see which channel has the match, now or in the next three days, where there is a guide. One press sets a reminder.">Search</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.">Trailers and similar titles</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="Hold OK and jump between two channels. Good for two matches.">Last channel</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="Stops playing after the time you choose, and lets go of the connection.">Sleep timer</button>
@@ -312,7 +312,7 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <tr><th scope="row">Poster websites</th><td>Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.</td></tr>
       <tr><th scope="row">Your TV's home screen</th><td>Nothing, until you turn it on in Settings.</td></tr>
       <tr><th scope="row">Your computer at home</th><td>Only if you add a folder of it: the login you typed for it and the films you open. It stays inside your network.</td></tr>
-      <tr><th scope="row">Your other devices</th><td>Favourites, lists and what you watched, if you turn on syncing. Never your provider's login. Your own films only if you share them.</td></tr>
+      <tr><th scope="row">Your other devices</th><td>Favourites, lists, reminders and what you watched, if you turn on syncing. Never your provider's login. Your own films only if you share them.</td></tr>
     </table>
     <p class="more">On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">Check it in the code</a></p>
   </section>
@@ -351,8 +351,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>Other ways</h3>
         <div><h4>Get updates too</h4><p>Add this address in <a href="https://obtainium.imranr.dev">Obtainium</a>, an open source app that installs from the source and tells you about new versions:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Use the file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.7/stream.apk">Download stream.apk</a>, copy it to the TV on a USB stick and open it with a file manager. Or from a computer:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Version 2.7, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.7">Release notes</a>. SHA-256: <code>b40b345b57079fc09f82d239a8445be6a7ebce7d4fabd367c4f8199c197afaad</code></p></div>
+        <div><h4>Use the file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.9/stream.apk">Download stream.apk</a>, copy it to the TV on a USB stick and open it with a file manager. Or from a computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Version 2.9, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.9">Release notes</a>. SHA-256: <code>e6c95752b5ca3ad9909bc525d8042a2e6525dd8fd5e3969ecc0b12ae0c180749</code></p></div>
       </div>
     </div>
     <p class="note">Downloader and Obtainium are made by others. Needs Android 9 or later; tested on a Chromecast with Google TV. The app speaks 49 languages, translated by an AI.</p>

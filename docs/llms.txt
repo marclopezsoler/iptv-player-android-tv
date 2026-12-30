@@ -12,8 +12,8 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Multiview: Up to four channels at once, if your provider and your TV can. OK moves the sound, OK again fills the screen.
 - Now on TV: Everything on right now, sorted into football, films, news and more. From the guide, where there is one.
 - Pause live TV: Pause live TV or go back a few minutes. How far depends on the free space on your TV.
-- Reminders: OK on a programme in the guide, and Stream tells you 5 minutes before it starts, if it is open.
-- Search: The best match comes first, ready to play. It also looks through what's on right now, where there is a guide.
+- Reminders: Choose a programme in the guide, and Stream tells you 5 minutes before it starts. Your phone does so even with Stream closed, also for reminders set on the TV if you turn on syncing.
+- Search: The best match comes first, ready to play. Type a team and see which channel has the match, now or in the next three days, where there is a guide. One press sets a reminder.
 - Trailers and similar titles: Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.
 - Last channel: Hold OK and jump between two channels. Good for two matches.
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
@@ -43,7 +43,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Poster websites: Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.
 - Your TV's home screen: Nothing, until you turn it on in Settings.
 - Your computer at home: Only if you add a folder of it: the login you typed for it and the films you open. It stays inside your network.
-- Your other devices: Favourites, lists and what you watched, if you turn on syncing. Never your provider's login. Your own films only if you share them.
+- Your other devices: Favourites, lists, reminders and what you watched, if you turn on syncing. Never your provider's login. Your own films only if you share them.
 
 On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded.
 
@@ -52,7 +52,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.7, 2026-12-30, SHA-256 b40b345b57079fc09f82d239a8445be6a7ebce7d4fabd367c4f8199c197afaad)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.9, 2026-12-30, SHA-256 e6c95752b5ca3ad9909bc525d8042a2e6525dd8fd5e3969ecc0b12ae0c180749)
 
 ## How to connect
 
