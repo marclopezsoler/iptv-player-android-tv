@@ -65,12 +65,16 @@ object Hand {
     var phone by mutableStateOf(false); private set
 
     fun read(context: Context) {
+        touch = fingers(context)
+        phone = touch && context.resources.configuration.smallestScreenWidthDp < 600
+    }
+    /** The same without a screen. Many TV boxes do not say that they are one, so the remote counts too. */
+    fun fingers(context: Context): Boolean {
         val c = context.resources.configuration
         fun has(feature: String) = context.packageManager.hasSystemFeature(feature)
         val tv = (context.getSystemService(Context.UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
             has("android.software.leanback") || has("amazon.hardware.fire_tv") || c.navigation == Configuration.NAVIGATION_DPAD
-        touch = !tv && c.touchscreen == Configuration.TOUCHSCREEN_FINGER
-        phone = touch && c.smallestScreenWidthDp < 600
+        return !tv && c.touchscreen == Configuration.TOUCHSCREEN_FINGER
     }
 }
 

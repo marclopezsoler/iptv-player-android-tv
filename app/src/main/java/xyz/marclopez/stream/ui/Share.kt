@@ -121,7 +121,8 @@ fun SyncScreen(m: ScreenMemory) {
                     }
                 }
                 val known = nearby.trusted.map { it.id }
-                for (tv in tvs) if (tv.id !in known) Setting(m, tv.id, tv.name, null, if (chosen == tv) "…" else "", if (tv.phone) Ph.Mobile else Ph.Tv) { if (chosen == null) chosen = tv }
+                // A phone is never the one asked: adding it starts on the phone.
+                for (tv in tvs) if (tv.id !in known && !tv.phone) Setting(m, tv.id, tv.name, null, if (chosen == tv) "…" else "", Ph.Tv) { if (chosen == null) chosen = tv }
                 if (chosen == null) CircularProgressIndicator(Modifier.padding(14.dp).size(18.dp), Color.White, 2.dp)
             }
         }

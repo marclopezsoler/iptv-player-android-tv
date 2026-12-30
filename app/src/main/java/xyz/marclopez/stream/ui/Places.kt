@@ -249,17 +249,19 @@ fun PlacesScreen(m: ScreenMemory, profile: Long) {
     val trouble by app.repo.trouble.collectAsState()
     val refresh by app.repo.refresh.collectAsState()
     val places by produceState<List<Pair<PlaceRow, Place>>?>(null, rows) { value = withContext(Dispatchers.IO) { rows.map { it to app.repo.place(it) } } }
-    var open by remember { mutableStateOf<String?>(null) }
+    // Still open after coming back from a question.
+    var open by remember { mutableStateOf(m.values["open"] as String?) }
+    LaunchedEffect(open) { m.values["open"] = open }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
     val friends = app.nearby.trusted.filter { it.sync }.joinToString(", ") { it.name }
     val shareTitle = stringResource(R.string.share_ask); val warning = stringResource(R.string.share_warning, friends); val shareYes = stringResource(R.string.share_yes)
     val loginTitle = stringResource(R.string.share_login); val loginNote = stringResource(R.string.share_login_note); val loginNo = stringResource(R.string.share_login_no); val loginYes = stringResource(R.string.share_login_yes)
     // Without it Android hides the notification, but sharing works all the same.
-    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) xyz.marclopez.stream.share.Ears.settle(app) }
     Page(stringResource(R.string.places)) {
         for ((row, place) in places.orEmpty()) {
             val bad = trouble[row.id]
-            val note = if (bad != null) if (row.type == PlaceType.SMB && bad == Problem.UNSUPPORTED) stringResource(R.string.place_old) else problemText(bad, Login.FILES)
+            val note = if (bad != null) if (row.type == PlaceType.SMB && bad == Problem.UNSUPPORTED) stringResource(R.string.place_old) else if (row.type == PlaceType.PEER) stringResource(R.string.place_away) else problemText(bad, Login.FILES)
                 else meta(app.nearby.trusted.find { it.id == place.peer }?.let { stringResource(R.string.share_from, it.name) }, place.host.ifEmpty { null }, if (row.scannedAt > 0) stringResource(R.string.place_seen, moment.format(Date(row.scannedAt))) else null, if (row.type == PlaceType.SMB && !place.encrypted) stringResource(R.string.place_open) else null, if (row.hidden) stringResource(R.string.share_hidden) else if (row.shared) stringResource(R.string.share_on) else null)
             Setting(m, row.id, place.name, note, icon = when (row.type) { PlaceType.SMB -> Ph.Server; PlaceType.FILM -> Ph.Film; PlaceType.PEER -> Ph.Mobile; PlaceType.FOLDER -> Ph.Folder }) { open = if (open == row.id) null else row.id }
             if (open == row.id) Buttons(Modifier.padding(start = 14.dp, top = 6.dp, bottom = 10.dp)) { first ->

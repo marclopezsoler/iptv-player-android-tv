@@ -265,7 +265,8 @@ interface CatalogDao {
     @Query("SELECT * FROM Place") suspend fun allPlaces(): List<PlaceRow>
     @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1)") fun sharesAny(): Flow<Boolean>
     @Query("SELECT * FROM Place WHERE id = :id") suspend fun place(id: String): PlaceRow?
-    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun savePlace(x: PlaceRow)
+    /** Changed where it is: replacing it would move it to the end. */
+    @Upsert suspend fun savePlace(x: PlaceRow)
     @Query("UPDATE Place SET scannedAt = :t WHERE id = :id") suspend fun scanned(id: String, t: Long)
     @Query("DELETE FROM Place WHERE profileId = :p") suspend fun dropPlaces(p: Long)
     @Query("DELETE FROM Place WHERE id = :id") suspend fun dropPlace(id: String)

@@ -63,7 +63,7 @@ class Ears : Service() {
         private const val CHANNEL = "sync"
         private const val FILES = "files"
         private const val STOP = "stop"
-        private fun tv(app: StreamApp) = app.packageManager.hasSystemFeature("android.software.leanback")
+        private fun tv(app: StreamApp) = !xyz.marclopez.stream.ui.Hand.fingers(app)
         /** Starts or ends it, as the viewer's choice asks. A phone makes its rounds, and listens in the background only to share files. */
         fun settle(app: StreamApp) {
             val i = Intent(app, Ears::class.java)

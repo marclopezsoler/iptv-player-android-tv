@@ -322,4 +322,5 @@
     <string name="share_hide">Hide here</string>
     <string name="share_show">Show again</string>
     <string name="share_hidden">Hidden</string>
+    <string name="place_away">Can’t reach it. Open Stream on that device; both must be on the same Wi-Fi.</string>
 </resources>

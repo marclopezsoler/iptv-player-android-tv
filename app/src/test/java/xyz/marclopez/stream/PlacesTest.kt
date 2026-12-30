@@ -60,6 +60,12 @@ class PlacesTest {
         assertEquals(setOf("Action", "Disk a", "Shows"), repo.corners(p()).map { it.category.name }.toSet())
     }
 
+    @Test fun changingAPlaceLeavesItWhereItWas() = runBlocking {
+        val a = add("a"); val b = add("b")
+        repo.changePlace(a) { it.copy(name = "New") }; repo.sharePlace(a, true, false)
+        assertEquals(listOf(a, b), db.dao().places(p().id).map { it.id })
+    }
+
     @Test fun itLooksAgainAfterAnHour() = runBlocking {
         add("a"); look(); disks["a"] = listOf("New.mkv")
         now += 30 * 60_000; repo.refresh(p().id); assertEquals(listOf("Film A", "Film B"), films())

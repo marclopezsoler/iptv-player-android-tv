@@ -89,7 +89,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     @Synchronized fun listen(who: Any, on: Boolean) {
         if (on) listeners += who else listeners -= who
         if (listeners.isEmpty()) { ears?.cancel(); ears = null }
-        else if (ears?.isActive != true) ears = scope.launch { nearby.serve(!packageManager.hasSystemFeature("android.software.leanback"), { repo.book.takeIf { !prefs.closed } }) { stage?.invoke(it) } }
+        else if (ears?.isActive != true) ears = scope.launch { nearby.serve(xyz.marclopez.stream.ui.Hand.fingers(this@StreamApp), { repo.book.takeIf { !prefs.closed } }) { stage?.invoke(it) } }
     }
 
     private var telling: Job? = null
