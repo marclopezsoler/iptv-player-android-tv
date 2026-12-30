@@ -5,6 +5,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import xyz.marclopez.stream.files.*
 import xyz.marclopez.stream.source.*
+import xyz.marclopez.stream.ui.filmTitle
 
 /** Folders made up from a list of paths. */
 class MapStore(paths: List<String>, private val size: Long = 700L shl 20, private val broken: Map<String, Problem> = emptyMap()) : Store {
@@ -108,5 +109,34 @@ class FilesTest {
         for ((path, p) in listOf("" to Problem.REJECTED, "Private" to Problem.UNREACHABLE)) try {
             shelve("Private/A.mkv", "B.mkv", broken = mapOf(path to p)); fail()
         } catch (e: SourceException) { assertEquals(p, e.problem) }
+    }
+
+    /** A drive pulled out half way: folders vanish, and then the top one too. That must not look like an empty drive. */
+    @Test fun aDrivePulledOutIsAFailure() {
+        val gone = object : Store {
+            var out = false
+            override suspend fun list(path: String): List<Entry> {
+                if (out) throw SourceException(Problem.UNAVAILABLE)
+                if (path.isNotEmpty()) { out = true; throw SourceException(Problem.UNAVAILABLE) }
+                return listOf(Entry("a", true, 0, 0), Entry("b.mkv", false, 700L shl 20, 0))
+            }
+            override suspend fun open(path: String): Reader = throw SourceException(Problem.UNAVAILABLE)
+            override fun close() = Unit
+        }
+        assertEquals(Problem.UNAVAILABLE, assertThrows(SourceException::class.java) { runBlocking { Shelver("p1", "x", Shelf()).shelve(gone) } }.problem)
+    }
+
+    @Test fun filmsAreToldFromPlaylists() {
+        assertTrue(isFilm("video/x-matroska", "a.mkv"))
+        assertTrue(isFilm("application/octet-stream", "Film (2019).MKV"))
+        assertTrue(isFilm("video/mp4", null))
+        assertFalse(isFilm("application/octet-stream", "list.m3u"))
+        assertFalse(isFilm("video/mpegurl", "list.m3u8"))
+        assertFalse(isFilm("video/x-mpegurl", null))
+        assertFalse(isFilm("text/plain", "list.txt"))
+        assertFalse(isFilm(null, null))
+        assertEquals("Film (2019)", filmTitle("Film (2019).mkv"))
+        assertEquals("notes.old", filmTitle("notes.old"))
+        assertEquals("", filmTitle(null))
     }
 }

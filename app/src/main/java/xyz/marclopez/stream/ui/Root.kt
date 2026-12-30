@@ -59,6 +59,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import android.provider.OpenableColumns
+import xyz.marclopez.stream.files.*
 
 @Composable
 fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, opened: MutableState<Boolean>, onExit: () -> Unit) {
@@ -76,6 +77,8 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
         snapshotFlow { incoming.value }.filterNotNull().collect { uri ->
             incoming.value = null
             val editing = (nav.top.route as? Route.Login)?.editing?.takeIf { it.login == Login.FILE }
+            val (film, full) = withContext(Dispatchers.IO) { val n = displayName(app.contentResolver, uri); isFilm(app.contentResolver.getType(uri), n) to n }
+            if (film) { nav.push(Route.File(uri.toString(), filmTitle(full))); return@collect }
             val name = withContext(Dispatchers.IO) { fileName(app, uri) }
             // Any app can send a file, so nothing is added without a yes.
             nav.push(Route.Ask(listOfNotNull(filesName, name).joinToString("\n"), addName, key = name) { app.scope.launch(Dispatchers.Main) { try {
@@ -169,6 +172,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
                         else if (entry.route is Route.How) HowScreen()
+                        else if (entry.route is Route.ServerHelp) ServerHelpScreen()
+                        else if (entry.route is Route.AddPlace) AddPlaceScreen(entry.memory, entry.route.editing)
+                        // Also before there is any profile.
+                        else if (entry.route is Route.File) CompositionLocalProvider(LocalProfile provides (profile ?: NOBODY)) { LeftToRight { PlayerScreen(entry.route) } }
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route, onExit)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, r.note, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Guarded(entry.route) { Screen(entry, list, leave) } }
@@ -222,7 +229,8 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Pin -> PinScreen(r.make, { nav.pop() }) { nav.pop(); r.then() }
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
-        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How -> Unit
+        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How, Route.ServerHelp, is Route.AddPlace, is Route.File -> Unit
+        is Route.Places -> PlacesScreen(m, r.profile)
     }
 }
 

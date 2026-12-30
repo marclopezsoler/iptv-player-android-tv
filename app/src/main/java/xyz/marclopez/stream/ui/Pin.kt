@@ -58,7 +58,7 @@ fun Route.holds(profile: Long): List<Held> {
 }
 
 /** Screens that change what is locked, or name it. */
-val Route.keeper get() = this is Route.Categories || this == Route.Locked
+val Route.keeper get() = this is Route.Categories || this == Route.Locked || this is Route.Places
 
 suspend fun CatalogDao.asks(r: Route, profile: Long): Boolean =
     gate()?.shut == true && (r.keeper || r.holds(profile).any { if (it.category) isCategoryShut(it.profile, it.kind, it.key) else isShut(it.profile, it.kind, it.key) })
@@ -82,6 +82,11 @@ fun StreamApp.withPin(nav: Navigator, then: () -> Unit) {
         val gate = repo.dao.gate()
         if (gate == null || gate.shut) nav.push(Route.Pin(gate == null, then)) else then()
     }
+}
+
+/** Does [then], after the PIN if there is one and it has not been entered. */
+fun StreamApp.ifOpen(nav: Navigator, then: () -> Unit) {
+    scope.launch(Dispatchers.Main) { if (repo.dao.gate()?.shut == true) nav.push(Route.Pin(false, then)) else then() }
 }
 
 fun StreamApp.setLock(c: Category, on: Boolean) { scope.launch { repo.dao.lock(Lock(c.profileId, c.kind, true, c.remoteId, on)); repo.changed() } }

@@ -54,7 +54,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val likedName = stringResource(R.string.favourites)
     val list = remember(stored, liked.isEmpty(), likedName) { if (liked.isEmpty() || stored.isEmpty()) stored else listOf(Category(p.id, kind, FAVOURITES, likedName, -1)) + stored }
     if (list.isEmpty() && kind in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
-    if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
+    if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it, LocalProfile.current.login) } ?: stringResource(R.string.empty_section))
     val state = m.list("rows")
     ReportTop(state, onTop)
     var focused by remember { mutableStateOf(m.values["focused"] as Item?) }

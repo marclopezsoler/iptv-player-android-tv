@@ -339,7 +339,7 @@ class Repository(
         var good = 0
         for (row in rows) try {
             val place = row.open(secrets)
-            withContext(Dispatchers.IO) { store(row).use { Shelver(row.id, place.name, stage).shelve(it) } }
+            withContext(Dispatchers.IO) { store(row).use { Shelver(row.id, place.shelf.ifEmpty { place.name }, stage).shelve(it) } }
             dao.scanned(row.id, clock()); _trouble.update { it - row.id }; good++
         } catch (e: SourceException) {
             stage.keep(row.id)

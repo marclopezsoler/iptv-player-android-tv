@@ -72,6 +72,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
             .filter { it.second.isNotEmpty() }
     }
     if (Look.view == View.TILES && !Hand.phone) return HomeTiles(m, rows.find { it.first == R.string.continue_watching }?.second.orEmpty(), favChannels.orEmpty(), go)
+    if (rows.isEmpty() && p.login == Login.FILES && refresh.busy.isEmpty()) return NoFiles(m, p)
     if (rows.isEmpty()) {
         val problem = refresh.problems.values.firstOrNull()
         if (problem != null && refresh.busy.isEmpty()) Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {

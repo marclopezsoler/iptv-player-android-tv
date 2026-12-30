@@ -81,7 +81,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                     val first = remember { androidx.compose.ui.focus.FocusRequester() }
                     Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
-                        Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
+                        Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(if (x.login == Login.FILES) Route.Places(x.id) else Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
                         val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)
                         Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.name, danger = true) { app.prefs.forgetSearches(x.id); app.scope.launch { app.repo.delete(x) } }) }, danger = true)
                     }
@@ -99,6 +99,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
                 Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
             }
+            if (p.login == Login.FILES) Setting(m, "places", stringResource(R.string.places), null) { nav.push(Route.Places(p.id)) }
             Setting(m, "lists", stringResource(R.string.my_lists), null, if (lists.isEmpty()) "" else "${lists.size}") { nav.push(Route.Lists()) }
             if (hidden.isNotEmpty()) Setting(m, "hidden", stringResource(R.string.hidden_channels), null, "${hidden.size}") { nav.push(Route.Hidden) }
         },

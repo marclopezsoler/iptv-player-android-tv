@@ -332,6 +332,15 @@ fun Field(memory: ScreenMemory, key: String, label: String, value: String, onCha
 fun Message(text: String, modifier: Modifier = Modifier) =
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(text, Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft) }
 
+/** The viewer's own files have no provider to blame. */
+@Composable
+fun problemText(p: Problem, login: xyz.marclopez.stream.catalog.Login) = if (login != xyz.marclopez.stream.catalog.Login.FILES) problemText(p) else when (p) {
+    Problem.UNREACHABLE -> stringResource(R.string.place_unreachable)
+    Problem.REJECTED -> stringResource(R.string.place_rejected)
+    Problem.UNAVAILABLE -> stringResource(R.string.place_gone)
+    else -> problemText(p)
+}
+
 @Composable
 fun problemText(p: Problem) = stringResource(
     when (p) {

@@ -48,6 +48,14 @@ sealed interface Route {
     class Pin(val make: Boolean, val then: () -> Unit) : Route
     data object Profiles : Route
     data object How : Route
+    /** The steps for sharing a folder at home. */
+    data object ServerHelp : Route
+    /** Adds a place with the viewer's own files, or changes the login of [editing]. */
+    data class AddPlace(val editing: xyz.marclopez.stream.files.PlaceRow? = null) : Route
+    /** The places of a profile with the viewer's own files. */
+    data class Places(val profile: Long) : Route
+    /** A film another app opened. It is played once and not kept. */
+    data class File(val uri: String, val title: String) : Route
     /** Tips and features, topic by topic. */
     data object Help : Route
     data class Film(val item: Item, val startMs: Long) : Route
@@ -66,7 +74,7 @@ sealed interface Route {
 
 class Act(val name: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val run: () -> Unit)
 
-val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi
+val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi || this is Route.File
 
 /** Remembers scroll, loaded content and focus for a screen while others are on top of it. */
 class ScreenMemory {

@@ -1,5 +1,6 @@
 package xyz.marclopez.stream
 
+import xyz.marclopez.stream.files.*
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
 import xyz.marclopez.stream.ui.Route
@@ -41,8 +42,19 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val http: OkHttpClient by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
     private val secrets by lazy { KeystoreSecrets(this) }
     private val db by lazy { Db.open(this, secrets) }
-    val repo by lazy { Repository(db.dao(), http, secrets, filesDir) }
+    val repo by lazy { Repository(db.dao(), http, secrets, filesDir, stores = { _, type, place -> when (type) {
+        PlaceType.SMB -> SmbStore(place)
+        PlaceType.FOLDER, PlaceType.FILM -> deviceStore(this, type, place)
+        PlaceType.PEER -> throw xyz.marclopez.stream.source.SourceException(xyz.marclopez.stream.source.Problem.UNSUPPORTED)
+    } }) }
     val prefs by lazy { Prefs(this) }
+    /** Forgets a place, and with it Android's permission to read it, unless another place needs that too. */
+    fun removePlace(row: PlaceRow) { scope.launch {
+        val uri = repo.place(row).uri
+        repo.removePlace(row.id)
+        val left = repo.dao.places(row.profileId).map { repo.place(it).uri }
+        if (uri.startsWith("content:") && uri !in left) runCatching { contentResolver.releasePersistableUriPermission(android.net.Uri.parse(uri), android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+    } }
     val locks by lazy { Locks(repo.dao, secrets, android.os.SystemClock::elapsedRealtime) }
     class GateState(val shut: Boolean)
     /** Null until it has been read. */

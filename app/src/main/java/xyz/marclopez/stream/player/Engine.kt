@@ -187,7 +187,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         main.removeCallbacksAndMessages(null)
         this.urls = urls; this.live = live; this.startAt = startAt
         attempt = 0; retries = 0; started = false; generation++
-        mine = if (live) emptySet() else urls.map { android.net.Uri.parse(it.first) }.filterTo(HashSet(), ::isFile)
+        mine = if (live) emptySet() else urls.map { android.net.Uri.parse(it.first) }.filterTo(HashSet()) { isFile(it) || it.scheme == "content" }
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems(); forget()
         player.playWhenReady = true

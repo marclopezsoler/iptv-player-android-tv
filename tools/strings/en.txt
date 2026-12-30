@@ -268,3 +268,36 @@ next_button_at|Next episode button: %s before the end
 next_button_note|How long before the end it appears, in every episode of this series.
 by_default|%s (default)
 my_files|My files
+my_files_desc|Films from a computer at home, this device or a USB drive
+places|Folders and drives
+add_place|Add a folder
+place_server|Folder on another computer
+place_server_desc|Shared on your home network by Windows, Linux, a Mac or a NAS
+place_folder|Folder on this device
+place_folder_desc|Or on a USB drive connected to it
+place_videos|Videos on this device or a USB drive
+place_film|One film
+place_film_desc|It stays in Stream until you remove it
+place_help|How do I set this up?
+place_searching|Looking for computers that share folders…
+place_address|Name or address of the computer
+place_next|Next
+place_login|Login for %s
+place_login_desc|A user of that computer who may see the folder. The login is stored encrypted on this device.
+place_guest|Without a login
+place_pick|Which folder?
+place_share|Name of the shared folder
+place_use|Use this folder
+place_empty|There are no more folders in here.
+place_unreachable|Can’t reach it. Is the computer switched on, and on the same Wi-Fi?
+place_rejected|The username or password was not accepted, or this user may not see the folder.
+place_gone|This folder or film is not there any more.
+place_old|That computer only offers SMB 1, an old kind of sharing that is not safe. Turn on a newer version there.
+place_seen|Read %s
+place_open|The connection is not encrypted
+place_login_change|Change login
+place_remove|Remove “%s” from Stream? Its favourites and progress go too. Your files are not touched.
+place_none|No films here yet. Add a folder with your own.
+place_this|This device
+server_steps|1. On the computer with your films, make a user just for Stream.\n2. Share the folder with that user, for reading only.\n3. Here, choose that computer and enter the user’s name and password.\nThe computer has to be on, and on the same network.
+server_scan|For every step with pictures, scan this or open:

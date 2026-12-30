@@ -158,6 +158,7 @@ fun PlayerScreen(initial: Route) {
                 playable = stream
                 if (state[0]) { state[0] = false; engine.preview = false } else engine.open(stream.urls, true, 0)
             }
+            is Route.File -> Playable(listOf(r.uri to null), r.title, null).let { playable = it; engine.open(it.urls, false, 0) }
             is Route.Past -> repo.playCatchUp(p, r.channel, r.programme).let { playable = it; engine.open(it.urls, false, 0) }
             else -> Unit
         }
@@ -330,7 +331,7 @@ fun PlayerScreen(initial: Route) {
             Column(Modifier.fillMaxSize().background(Color(0xB3000000)), Arrangement.Center, Alignment.CenterHorizontally) {
                 shown?.let { Text(it.title, style = Type.title) }
                 Spacer(Modifier.height(10.dp))
-                Text(problemText(problem), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
+                Text(problemText(problem, p.login), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
                 Spacer(Modifier.height(22.dp))
                 val em = remember(problem) { ScreenMemory() }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

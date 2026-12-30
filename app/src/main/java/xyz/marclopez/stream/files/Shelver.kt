@@ -11,16 +11,22 @@ class Shelver(private val place: String, private val name: String, private val s
     private val series = HashSet<String>()
     private var videos = 0
     private var folders = 0
+    private var skipped = false
 
     /** Returns how many videos there are. */
-    suspend fun shelve(store: Store): Int { folder(store, emptyList()); return videos }
+    suspend fun shelve(store: Store): Int {
+        folder(store, emptyList())
+        // Folders that vanish one after another may be a drive that was pulled out: then this fails too, and nothing is lost.
+        if (skipped) store.list("")
+        return videos
+    }
 
     private suspend fun folder(store: Store, path: List<String>) {
         currentCoroutineContext().ensureActive()
         if (++folders > MOST) return
         val entries = try { store.list(path.joinToString("/")) } catch (e: SourceException) {
             // One folder that may not be opened is no reason to go without the others.
-            if (path.isNotEmpty() && (e.problem == Problem.REJECTED || e.problem == Problem.UNAVAILABLE)) return
+            if (path.isNotEmpty() && (e.problem == Problem.REJECTED || e.problem == Problem.UNAVAILABLE)) { skipped = true; return }
             throw e
         }.filterNot { it.name.startsWith(".") || it.name.lowercase() in system }.sortedBy { it.name.lowercase() }
         val films = entries.filter { !it.folder && isVideo(it) }
@@ -77,7 +83,7 @@ class Shelver(private val place: String, private val name: String, private val s
         const val MOST = 20_000
         private const val SAMPLE = 100L shl 20
         private val edges = charArrayOf(' ', '-', '_', '.', '|', ':')
-        private val video = setOf("mp4", "mkv", "avi", "mov", "m4v", "wmv", "flv", "mpg", "mpeg", "webm", "ts", "m2ts", "mts", "3gp", "ogv", "divx")
+        internal val video = setOf("mp4", "mkv", "avi", "mov", "m4v", "wmv", "flv", "mpg", "mpeg", "webm", "ts", "m2ts", "mts", "3gp", "ogv", "divx")
         /** What computers and servers keep for themselves. */
         private val system = setOf("\$recycle.bin", "system volume information", "@eadir", "#recycle", "lost+found")
         private val sample = Regex("(?i)(?<![\\p{L}\\d])sample(?![\\p{L}\\d])")
