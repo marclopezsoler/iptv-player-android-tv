@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -90,7 +91,9 @@ class Bell : BroadcastReceiver() {
             val dismiss = PendingIntent.getBroadcast(app, id, Intent(app, Bell::class.java).setAction(DISMISS).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val m = app.getSystemService(NotificationManager::class.java)
             m.createNotificationChannel(NotificationChannel(TAG, c.getString(R.string.reminders), NotificationManager.IMPORTANCE_HIGH))
-            m.notify(TAG, id, NotificationCompat.Builder(app, TAG).setSmallIcon(R.drawable.bell)
+            m.notify(TAG, id, NotificationCompat.Builder(app, TAG).setSmallIcon(R.drawable.ball_sign)
+                // From Android 16 the system puts the app's icon there by itself.
+                .apply { if (Build.VERSION.SDK_INT < 36) setLargeIcon(Icon.createWithResource(app, R.mipmap.launcher)) }
                 .setContentTitle(if (veiled) c.getString(R.string.reminder_private) else r.title.ifEmpty { r.name })
                 .setContentText(meta(time, r.name.takeIf { !veiled && r.title.isNotEmpty() }))
                 .setCategory(NotificationCompat.CATEGORY_REMINDER).setPriority(NotificationCompat.PRIORITY_HIGH)

@@ -150,7 +150,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         scope.launch { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
         scope.launch {
             repo.adopt(prefs.oldReminders); prefs.dropOldReminders()
-            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.closed }) { _, _, _ -> }.collect { Bell.ring(this@StreamApp) }
+            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.closed to seen }) { _, _, _ -> }.collect { Bell.ring(this@StreamApp) } // also on leaving: the alarm may have come while the card had no time to
         }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
