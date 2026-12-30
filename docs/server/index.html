@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream: Your films in Stream</title>
+<meta name="description" content="How to share a folder of films from Windows, Linux, a Mac or a NAS, and play it in Stream on your TV or phone.">
+<meta name="color-scheme" content="light dark">
+<script>
+// The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
+try{const s=localStorage,all=["en", "es", "ca", "fr", "it", "de", "zh"];if(s.theme)document.documentElement.dataset.theme=s.theme;
+if("en"==="en"){const w=s.lang||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>all.includes(x));if(w&&w!=="en")location.replace("/"+w+"/server/")}}catch{}
+</script>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://stream.marclopez.xyz/server/">
+<link rel="alternate" hreflang="en" href="https://stream.marclopez.xyz/server/">
+<link rel="alternate" hreflang="es" href="https://stream.marclopez.xyz/es/server/">
+<link rel="alternate" hreflang="ca" href="https://stream.marclopez.xyz/ca/server/">
+<link rel="alternate" hreflang="fr" href="https://stream.marclopez.xyz/fr/server/">
+<link rel="alternate" hreflang="it" href="https://stream.marclopez.xyz/it/server/">
+<link rel="alternate" hreflang="de" href="https://stream.marclopez.xyz/de/server/">
+<link rel="alternate" hreflang="zh-Hans" href="https://stream.marclopez.xyz/zh/server/">
+<link rel="alternate" hreflang="x-default" href="https://stream.marclopez.xyz/server/">
+<link rel="icon" href="/site/icon.png?3">
+<style>
+@font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light;--bg:#e9e9ec;--fg:#0d0d10;--mute:#5f5f68;--line:#cfcfd5;--box:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--line:#35353b;--box:#2a2a2f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--line:#35353b;--box:#2a2a2f}
+html{background:var(--bg)}
+body{font:450 1.0625rem/1.55 Inter,system-ui,sans-serif;color:var(--fg);max-width:58rem;margin:auto;padding:clamp(1.25rem,4vw,3rem)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;transition:text-decoration-color .25s ease}a:hover{text-decoration-color:transparent}
+:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+.home{display:inline-flex;align-items:center;gap:.6rem;font-weight:650;text-decoration:none}.home img{width:2.6rem;height:2.6rem}
+h1{font-size:1.25rem;font-weight:600;margin-top:clamp(2.5rem,8vh,5rem)}
+.legal h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:650;line-height:1;letter-spacing:-.04em;margin-bottom:clamp(2rem,6vh,3.5rem)}
+.legal h2{font-size:1.25rem;letter-spacing:-.02em;margin:2rem 0 .3rem}.legal p{max-width:42em}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:clamp(3rem,9vh,5rem)}nav a{text-decoration:none;color:var(--mute);transition:color .25s ease}nav a:hover,nav [aria-current]{color:var(--fg)}
+.sum{font-size:clamp(5rem,17vw,10rem);font-weight:650;line-height:1;letter-spacing:-.05em}
+.mute,figcaption,.note{color:var(--mute)}
+h2{font-size:1.5rem;font-weight:650;letter-spacing:-.03em;margin:clamp(3rem,9vh,5.5rem) 0 1rem}
+figure{position:relative}svg{display:block;width:100%;height:15rem;overflow:visible;touch-action:pan-y}
+svg text{fill:var(--mute);font:500 13px Inter,sans-serif;font-variant-numeric:tabular-nums}
+#tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--box);padding:.35em .7em;border-radius:.5em;font-size:.9rem;white-space:nowrap;opacity:0;transition:opacity .25s ease}#tip b{font-weight:650}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.42rem 0;font-weight:500;text-align:left}
+th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6rem}i{display:block;height:18px;min-width:2px;border-radius:0 4px 4px 0;background:var(--fg);transition:opacity .25s ease}tr:hover i{opacity:.7}
+.note{margin-top:clamp(3rem,9vh,5rem);max-width:42em}.note p+p{margin-top:.7rem}
+.guide h2{font-size:1.75rem;margin:3.5rem 0 1rem}.guide ol{padding-left:1.4em;display:grid;gap:1.1rem;max-width:44em}.guide li{padding-left:.3em}.guide li::marker{font-weight:650}.guide p+p{margin-top:.8rem}
+.jump{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-weight:600}
+code,pre{font:500 .92em/1.6 ui-monospace,Menlo,monospace;background:var(--box);border-radius:.4rem}code{padding:.12em .35em;overflow-wrap:anywhere}pre{padding:.8em 1em;margin-top:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.guide img{display:block;width:100%;height:auto;border-radius:.9rem;margin-top:1rem}
+.win{margin-top:1rem;max-width:27rem;background:var(--box);border:1px solid var(--line);border-radius:.7rem;padding:1rem 1.2rem 1.1rem;font-size:.95rem}.win p{font-weight:650;margin-bottom:.5rem}.win th{width:auto}.win td,.win th{padding:.4rem .6rem}.win .on{background:var(--bg)}.win .on td{font-weight:650}.win span{display:table;margin:.9rem 0 0 auto;background:var(--fg);color:var(--bg);font-weight:600;padding:.35em 1.1em;border-radius:.4rem}
+.guide dl{max-width:44em}.guide dt{font-weight:650}.guide dd{margin:.15rem 0 1.1rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<a class="home" href="/"><img src="/site/icon.png?3" alt="">Stream</a>
+<main class='legal guide'>
+<h1>Your films in Stream</h1>
+<p>Your films stay on your computer. You share their folder on your home network, and Stream plays them on the TV or the phone. It takes about five minutes, once.</p>
+<p class=jump><a href=#win>Windows 10 and 11</a> <a href=#lin>Linux</a> <a href=#mac>Mac or NAS</a> <a href=#app>In Stream</a> <a href=#bad>It does not work</a></p>
+<h2 id=win>Windows 10 and 11</h2>
+<ol>
+<li>Right-click the Start button and open <b>Terminal (Admin)</b>, or PowerShell as administrator. This makes a user just for Stream, and asks for a password. Nothing appears while you type it:
+<pre>net user stream * /add</pre>
+</li>
+<li>Right-click the folder with your films: <b>Properties &gt; Sharing &gt; Share…</b> Type <code>stream</code>, press <b>Add</b>, leave <b>Read</b> beside it and press <b>Share</b>.
+<div class=win aria-hidden=true><p>Network access</p><table><tr><th>Name<th>Permission level<tr><td>anna (You)<td>Owner<tr class=on><td>stream<td>Read ▾</table><span>Share</span></div>
+</li>
+<li>Open <b>Settings &gt; Network &amp; internet</b>, then your network's properties, and choose <b>Private network</b>. On a public one, Windows hides the folder.
+</li>
+<li>Write down the computer's name, in <b>Settings &gt; System &gt; About</b>. Now go to the TV.</li>
+</ol>
+<h2 id=lin>Linux</h2>
+<ol>
+<li>On Ubuntu or Debian. This installs Samba and makes a user just for Stream. The last line asks for a password:
+<pre>sudo apt install -y samba</pre>
+<pre>sudo useradd -M -s /usr/sbin/nologin stream</pre>
+<pre>sudo smbpasswd -a stream</pre>
+</li>
+<li>Open Samba's settings:
+<pre>sudo nano /etc/samba/smb.conf</pre>
+</li>
+<li>Add this at the end, with your own folder, and your own user name instead of <code>anna</code>. Save with Ctrl+O, Enter, Ctrl+X:
+<pre>[Films]
+path = /home/anna/Films
+read only = yes
+valid users = stream
+force user = anna</pre>
+</li>
+<li>Start it again:
+<pre>sudo systemctl restart smbd</pre>
+</li>
+<li>Only if you use the ufw firewall. If your addresses do not begin with 192.168, change that part:
+<pre>sudo ufw allow from 192.168.0.0/16 to any port 445 proto tcp</pre>
+</li>
+<li>The first number is the computer's address. Write it down and go to the TV:
+<pre>hostname -I</pre></li>
+</ol>
+<h2 id=mac>Mac or NAS</h2>
+<p><b>Mac:</b> in System Settings &gt; Users &amp; Groups, add a user of the kind “Sharing Only”. In General &gt; Sharing, turn on File Sharing, press the ⓘ beside it, add your folder and give that user “Read Only”. Under Options, turn the user on for Windows file sharing.</p>
+<p><b>NAS:</b> in its settings page, make a new user, give it read-only access to the shared folder, and check that SMB is on, version 2 or later.</p>
+<h2 id=app>In Stream</h2>
+<ol>
+<li>Choose <b>Add profile &gt; My files</b>, then <b>Folder on another computer</b>.
+<img src="/site/server1.webp" width=1280 height=720 loading=lazy alt="">
+</li>
+<li>Pick your computer. If it is not in the list, which is common with Windows, type its name or address.
+</li>
+<li>Type the user <code>stream</code> and its password.
+</li>
+<li>Choose the shared folder, open the folder you want, and press <b>Use this folder</b>. Your films appear in a moment.
+<img src="/site/server2.webp" width=1280 height=720 loading=lazy alt=""></li>
+</ol>
+<h2 id=bad>It does not work</h2>
+<dl><dt>The computer cannot be reached<dd>Is it on, and not asleep? In its power settings, stop it from sleeping while it is plugged in. Is the TV on the same network, and not on the guest Wi-Fi? Try the address instead of the name: <code>ipconfig</code> in Windows, <code>hostname -I</code> in Linux.<dt>Still nothing on Windows<dd>The network has to be private. If you have another antivirus or firewall, allow file sharing in it for your home network.<dt>The login is not accepted<dd>Use the user <code>stream</code>, not your own, and mind capital letters. A PIN for Windows is not a password. To set a new one: <code>net user stream *</code> in Windows, <code>sudo smbpasswd stream</code> in Linux.<dt>“SMB 1” appears<dd>The computer only offers an old way of sharing that is not safe. Turn on SMB 2 or 3 in its settings.<dt>It stops or stutters<dd>Large films need good Wi-Fi. A cable to the computer or the TV helps most.</dl>
+<h2>Keep it at home</h2>
+<p>Never open port 445 to the internet in your router. Stream does not need it. It only reads: it cannot change or delete your files, and the user you made can only read that folder.</p>
+</main>
+<nav><a href="/server/" lang="en" hreflang="en" data-lang="en" aria-current=page>English</a> <a href="/es/server/" lang="es" hreflang="es" data-lang="es">Español</a> <a href="/ca/server/" lang="ca" hreflang="ca" data-lang="ca">Català</a> <a href="/fr/server/" lang="fr" hreflang="fr" data-lang="fr">Français</a> <a href="/it/server/" lang="it" hreflang="it" data-lang="it">Italiano</a> <a href="/de/server/" lang="de" hreflang="de" data-lang="de">Deutsch</a> <a href="/zh/server/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.onclick=()=>{try{localStorage.lang=a.dataset.lang}catch{}})</script>
+</body>
+</html>

@@ -157,7 +157,6 @@ td{font-size:clamp(.9rem,2vh,1.075rem);line-height:1.4;color:var(--mute)}
 h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
 .ways .type{font:600 1.125rem/1.4 ui-monospace,Menlo,monospace;background:var(--box);padding:.7em .9em;border-radius:.6rem;overflow-wrap:anywhere;user-select:all}
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.ways.four{grid-template-columns:repeat(4,1fr);column-gap:clamp(1.2rem,2.5vw,2.5rem)}}
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
 
@@ -280,12 +279,13 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
     <div class="names" role="tablist" aria-label="功能一览">
       <button role="tab" aria-selected="true" data-img="sync" data-say="在一个屏幕上开始看电影，在另一个屏幕上继续。收藏、列表和观看进度通过你自己的 Wi-Fi 在设备之间直接传送，全程加密，没有服务器。默认关闭，由你开启。不适用于 M3U 播放列表。">设备间同步</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="lock" data-say="由你决定哪些内容需要 PIN 码：整个分类，或单部电影、剧集、单个频道。单独锁定的内容会从所有列表和搜索中消失，输入 PIN 码后才会出现。一个 PIN 码打开全部，离开应用后重新锁定。默认关闭，由你开启。请记好 PIN 码：忘记后无法找回。">PIN 码锁</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="files" data-say="播放你自己的影片：来自家中的电脑或 NAS、手机或电视本身，或 U 盘。和其他内容一样有图片、搜索、字幕和续播。如果愿意，可通过你自己的 Wi-Fi 在设备之间共享。Stream 只读取，无法更改或删除文件。">我的文件</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="最匹配的结果排在最前，可直接播放。有节目指南时，还会搜索正在播出的节目。">搜索</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="影片页面会推荐相似影片；如果服务商提供预告片，会在 YouTube 中打开。">预告片和相似影片</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="长按 OK 在两个频道间切换，适合同时看两场比赛。">上一个频道</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="到时间自动停止播放，并释放连接。">睡眠定时器</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="全部收藏在主页排成一行，并排在电影、剧集和直播的最前面，各有各的收藏。">收藏</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="电影和剧集从上次停下的地方继续，下一集会在最后半分钟提示。">续播</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="电影和剧集从上次停下的地方继续，下一集会在接近结尾时提示，时间由你选择。">续播</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="观看时切换语言，并可调整字幕大小。">音轨和字幕</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="回看已播出的节目，需服务商支持。">往期节目</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="由应用解码，即使电视本身不支持。">杜比和 DTS 音效</button>
@@ -311,7 +311,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <tr><th scope="row">免费频道列表</th><td>你的 IP 地址和所选国家。仅在你使用时。</td></tr>
       <tr><th scope="row">海报网站</th><td>你的 IP 地址和图片。西班牙免费频道的台标大多来自 Facebook 和 X。可以关闭。</td></tr>
       <tr><th scope="row">电视主屏幕</th><td>什么也看不到，除非你在设置中开启。</td></tr>
-      <tr><th scope="row">你的其他设备</th><td>收藏、列表和观看记录，仅在你开启同步时。绝不包括登录信息。</td></tr>
+      <tr><th scope="row">你家中的电脑</th><td>仅在你添加它的文件夹时：你为它输入的登录信息，以及你打开的影片。不会离开你的网络。</td></tr>
+      <tr><th scope="row">你的其他设备</th><td>收藏、列表和观看记录，仅在你开启同步时。绝不包括服务商的登录信息。你自己的影片仅在你共享时。</td></tr>
     </table>
     <p class="more">在你的电视上，登录信息以加密方式保存，密钥由电视自己生成并保管。我们没有这个密钥，因此无法读取、重置或交给他人。下载由 GitHub 提供，它会看到你的 IP 地址；我们只能看到每个版本的下载次数。 <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">在代码中核实</a></p>
   </section>
@@ -350,20 +351,21 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>其他方式</h3>
         <div><h4>同时获取更新</h4><p>在 <a href="https://obtainium.imranr.dev">Obtainium</a> 中添加此地址。这是一款开源应用，可直接从源头安装并提醒新版本：</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>使用文件</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.6/stream.apk">下载 stream.apk</a>，用 U 盘复制到电视，再用文件管理器打开。或在电脑上运行：</p><p class="type">adb install stream.apk</p>
-          <p class="sum">版本 2.6, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.6">更新说明</a>. SHA-256: <code>00056fd460543d7a6d4cf79f99b2521d2345e1a0424e40b15b9e5a7386487c18</code></p></div>
+        <div><h4>使用文件</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.7/stream.apk">下载 stream.apk</a>，用 U 盘复制到电视，再用文件管理器打开。或在电脑上运行：</p><p class="type">adb install stream.apk</p>
+          <p class="sum">版本 2.7, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.7">更新说明</a>. SHA-256: <code>b40b345b57079fc09f82d239a8445be6a7ebce7d4fabd367c4f8199c197afaad</code></p></div>
       </div>
     </div>
     <p class="note">Downloader 和 Obtainium 由第三方开发。需要 Android 9 或更高版本；已在带 Google TV 的 Chromecast 上测试。应用支持 49 种语言，由 AI 翻译。</p>
   </section>
 
   <section class="in" id="connect">
-    <div><h2>如何连接</h2><p class="lead">打开 Stream，从四种方式中选一种。之后可在设置中继续添加，每一种都是单独的配置文件。</p></div>
-    <div class="ways four">
+    <div><h2>如何连接</h2><p class="lead">打开 Stream，从五种方式中选一种。之后可在设置中继续添加，每一种都是单独的配置文件。</p></div>
+    <div class="ways">
       <div><h3>免费频道</h3><p>无需账号，也无需填写信息。选择国家，即可载入当地电视和广播。</p></div>
       <div><h3>Xtream Codes</h3><p>适用于付费服务。服务商会给你三项信息：服务器地址、用户名和密码。请照原样输入：</p><p class="type">tv.example.com:8080</p></div>
       <div><h3>M3U 链接</h3><p>服务商只给了你一个长网址。请完整输入。如果其中包含用户名和密码，Stream 会建议改用 Xtream Codes，可载入更多内容。</p><p class="type">example.com/list.m3u</p></div>
       <div><h3>M3U 文件</h3><p>把 .m3u 文件放到电视上，用文件管理器打开并选择 Stream。添加前会先询问你。</p></div>
+      <div><h3>我的文件</h3><p>你自己的影片，来自家中的电脑或 NAS、本设备或 U 盘。 <a href="/zh/server/">分步说明</a></p></div>
     </div>
     <p class="note"><b>用手机输入更方便：</b>Google TV 应用的遥控器带有键盘。<b>不写 http:// 或 https://</b>，Stream 会先尝试加密连接。<b>连不上？</b>Stream 会告诉你原因。请检查大小写、冒号后的数字，以及你的套餐是否允许多台设备同时使用。Stream 不出售也不提供账号。</p>
   </section>
@@ -437,7 +439,7 @@ function rise(h){
   const last=h.lastChild&&h.lastChild.firstChild;if(last)last.addEventListener('animationend',()=>{h.innerHTML=whole;h.classList.remove('rising')},{once:true});else{h.innerHTML=whole;h.classList.remove('rising')}
 }
 if(window.IntersectionObserver&&window.Intl&&Intl.Segmenter&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
-  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,.four>div,.note,.lead,.say,.acts .btn,footer');
+  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,#connect .ways>div,.note,.lead,.say,.acts .btn,footer');
   const seen=new IntersectionObserver(all=>{
     let k=0;for(const {target:e,isIntersecting:here,boundingClientRect:b} of all){
       if(!here){if(b.height&&b.bottom<0){seen.unobserve(e);e.classList.remove('wait')}continue}

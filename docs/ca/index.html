@@ -157,7 +157,6 @@ td{font-size:clamp(.9rem,2vh,1.075rem);line-height:1.4;color:var(--mute)}
 h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
 .ways .type{font:600 1.125rem/1.4 ui-monospace,Menlo,monospace;background:var(--box);padding:.7em .9em;border-radius:.6rem;overflow-wrap:anywhere;user-select:all}
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.ways.four{grid-template-columns:repeat(4,1fr);column-gap:clamp(1.2rem,2.5vw,2.5rem)}}
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
 
@@ -280,12 +279,13 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
     <div class="names" role="tablist" aria-label="Què inclou">
       <button role="tab" aria-selected="true" data-img="sync" data-say="Comença una pel·lícula en una pantalla i continua en una altra. Els preferits, les llistes i on ho has deixat van directament entre els teus dispositius per la teva Wi-Fi, xifrats i sense servidor. Apagat fins que ho activis. No serveix per a llistes M3U.">Sincronitza dispositius</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="lock" data-say="Tria què demana un PIN: una categoria sencera, o una sola pel·lícula, sèrie o canal. Els títols solts desapareixen de totes les llistes i del cercador fins que l'escrius. Un PIN ho obre tot, i en sortir de l'app es torna a bloquejar. Apagat fins que l'activis. Desa bé el PIN: no es pot recuperar.">Bloqueig amb PIN</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="files" data-say="Mira les teves pel·lícules des d'un ordinador o NAS de casa, des del mateix mòbil o tele, o des d'un USB. Tenen imatges, cerca, subtítols i continuen on les vas deixar, com tota la resta. Si vols, comparteix-les entre els teus dispositius pel teu propi Wi-Fi. Stream només llegeix: no pot canviar ni esborrar cap fitxer.">Els meus fitxers</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="El que més s'hi assembla surt primer, a punt per veure. També cerca en el que fan ara, si hi ha guia.">Cercar</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="La pàgina de cada pel·lícula suggereix títols semblants i obre el tràiler a YouTube, si el teu proveïdor l'inclou.">Tràilers i similars</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="Mantén OK i salta entre dos canals. Ideal per a dos partits.">Últim canal</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="Atura la reproducció quan tu diguis i allibera la connexió.">Temporitzador</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="Tots en una fila a l'inici, i els primers a Pel·lícules, Sèries i En directe, cada secció amb els seus.">Preferits</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Les pel·lícules i els episodis es reprenen, i el següent es proposa durant l'últim mig minut.">Continua on ho vas deixar</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Les pel·lícules i els episodis es reprenen, i el següent es proposa a prop del final, quan tu triïs.">Continua on ho vas deixar</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="Canvia d'idioma mentre mires i tria la mida dels subtítols.">Àudio i subtítols</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="Mira el que ja s'ha emès, si el teu proveïdor ho ofereix.">Programes passats</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="El descodifica l'app, encara que la teva tele no pugui.">So Dolby i DTS</button>
@@ -311,7 +311,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <tr><th scope="row">Les llistes de canals gratuïts</th><td>La teva adreça IP i el país que has triat. Només si les fas servir.</td></tr>
       <tr><th scope="row">Els webs de cartells</th><td>La teva adreça IP i la imatge. En els canals gratis d'Espanya són sobretot Facebook i X. Els pots desactivar.</td></tr>
       <tr><th scope="row">La pantalla d'inici de la tele</th><td>Res, fins que ho activis a Configuració.</td></tr>
-      <tr><th scope="row">Els teus altres dispositius</th><td>Preferits, llistes i el que has vist, si actives la sincronització. Mai les teves dades d'accés.</td></tr>
+      <tr><th scope="row">El teu ordinador de casa</th><td>Només si n'afegeixes una carpeta: les dades d'accés que hi vas escriure i les pel·lícules que obres. No surt de la teva xarxa.</td></tr>
+      <tr><th scope="row">Els teus altres dispositius</th><td>Preferits, llistes i el que has vist, si actives la sincronització. Mai les dades d'accés del teu proveïdor. Les teves pel·lícules, només si les comparteixes.</td></tr>
     </table>
     <p class="more">A la teva tele, les dades d'accés es guarden xifrades, amb una clau que crea i guarda la mateixa tele. No la tenim, així que no la podem llegir, recuperar ni entregar. GitHub allotja la descàrrega i veu la teva adreça IP; nosaltres només veiem quantes vegades s'ha baixat cada versió. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">Comprova-ho al codi</a></p>
   </section>
@@ -350,20 +351,21 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>Altres maneres</h3>
         <div><h4>Amb actualitzacions</h4><p>Afegeix aquesta adreça a <a href="https://obtainium.imranr.dev">Obtainium</a>, una app de codi obert que instal·la des de l'origen i t'avisa de versions noves:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Fes servir el fitxer</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.6/stream.apk">Baixa stream.apk</a>, copia'l a la tele amb un USB i obre'l amb un gestor de fitxers. O des d'un ordinador:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Versió 2.6, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.6">Novetats</a>. SHA-256: <code>00056fd460543d7a6d4cf79f99b2521d2345e1a0424e40b15b9e5a7386487c18</code></p></div>
+        <div><h4>Fes servir el fitxer</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.7/stream.apk">Baixa stream.apk</a>, copia'l a la tele amb un USB i obre'l amb un gestor de fitxers. O des d'un ordinador:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Versió 2.7, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.7">Novetats</a>. SHA-256: <code>b40b345b57079fc09f82d239a8445be6a7ebce7d4fabd367c4f8199c197afaad</code></p></div>
       </div>
     </div>
     <p class="note">Downloader i Obtainium són de tercers. Necessita Android 9 o posterior; provat en un Chromecast amb Google TV. L'app parla 49 idiomes, traduïts per una IA.</p>
   </section>
 
   <section class="in" id="connect">
-    <div><h2>Com connectar-te</h2><p class="lead">Obre Stream i tria una de les quatre maneres d'entrar. En pots afegir més a Configuració: cadascuna és un perfil a part.</p></div>
-    <div class="ways four">
+    <div><h2>Com connectar-te</h2><p class="lead">Obre Stream i tria una de les cinc maneres d'entrar. En pots afegir més a Configuració: cadascuna és un perfil a part.</p></div>
+    <div class="ways">
       <div><h3>Canals gratuïts</h3><p>Sense compte ni dades. Tria un país i se'n carreguen la TV i les ràdios.</p></div>
       <div><h3>Xtream Codes</h3><p>Per a un servei de pagament. El teu proveïdor et dona tres coses: adreça del servidor, usuari i contrasenya. Escriu-les tal com són:</p><p class="type">tv.example.com:8080</p></div>
       <div><h3>Enllaç M3U</h3><p>El teu proveïdor t'ha donat una sola adreça llarga. Escriu-la sencera. Si porta usuari i contrasenya, Stream et proposa entrar amb Xtream Codes, que carrega més coses.</p><p class="type">example.com/list.m3u</p></div>
       <div><h3>Fitxer M3U</h3><p>Posa el fitxer .m3u a la tele, obre'l amb un gestor de fitxers i tria Stream. Et pregunta abans d'afegir-lo.</p></div>
+      <div><h3>Els meus fitxers</h3><p>Les teves pel·lícules, des d'un ordinador o NAS de casa, aquest dispositiu o un USB. <a href="/ca/server/">Pas a pas</a></p></div>
     </div>
     <p class="note"><b>Escriure és més fàcil des del mòbil:</b> el comandament de l'app Google TV té teclat. <b>No posis http:// ni https://</b> i Stream prova primer la connexió xifrada. <b>No connecta?</b> Stream et diu per què. Revisa les majúscules, el número després dels dos punts i si el teu pla permet més d'un dispositiu alhora. Stream no ven ni dona comptes.</p>
   </section>
@@ -437,7 +439,7 @@ function rise(h){
   const last=h.lastChild&&h.lastChild.firstChild;if(last)last.addEventListener('animationend',()=>{h.innerHTML=whole;h.classList.remove('rising')},{once:true});else{h.innerHTML=whole;h.classList.remove('rising')}
 }
 if(window.IntersectionObserver&&window.Intl&&Intl.Segmenter&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
-  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,.four>div,.note,.lead,.say,.acts .btn,footer');
+  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,#connect .ways>div,.note,.lead,.say,.acts .btn,footer');
   const seen=new IntersectionObserver(all=>{
     let k=0;for(const {target:e,isIntersecting:here,boundingClientRect:b} of all){
       if(!here){if(b.height&&b.bottom<0){seen.unobserve(e);e.classList.remove('wait')}continue}

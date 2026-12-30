@@ -157,7 +157,6 @@ td{font-size:clamp(.9rem,2vh,1.075rem);line-height:1.4;color:var(--mute)}
 h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
 .ways .type{font:600 1.125rem/1.4 ui-monospace,Menlo,monospace;background:var(--box);padding:.7em .9em;border-radius:.6rem;overflow-wrap:anywhere;user-select:all}
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.ways.four{grid-template-columns:repeat(4,1fr);column-gap:clamp(1.2rem,2.5vw,2.5rem)}}
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
 
@@ -280,12 +279,13 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
     <div class="names" role="tablist" aria-label="Cosa offre">
       <button role="tab" aria-selected="true" data-img="sync" data-say="Inizia un film su uno schermo e continua su un altro. Preferiti, liste e punto di ripresa passano direttamente tra i tuoi dispositivi tramite il tuo Wi-Fi, cifrati e senza server. Spento finché non lo attivi. Non per le liste M3U.">Sincronizza i dispositivi</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="lock" data-say="Scegli cosa richiede un PIN: un'intera categoria, o un singolo film, una serie o un canale. I singoli titoli spariscono da ogni lista e dalla ricerca finché non lo inserisci. Un PIN apre tutto, e uscendo dall'app si blocca di nuovo. Spento finché non lo attivi. Conserva bene il PIN: non si può recuperare.">Blocco con PIN</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="files" data-say="Guarda i tuoi film da un computer o NAS di casa, dal telefono o dalla TV, o da una chiavetta USB. Hanno immagini, ricerca, sottotitoli e ripresa come tutto il resto. Se vuoi, condividili tra i tuoi dispositivi sul tuo Wi-Fi. Stream legge soltanto: non può modificare o eliminare un file.">I miei file</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="search" data-say="Il risultato migliore per primo, pronto da guardare. Cerca anche in ciò che va in onda ora, se c'è una guida.">Ricerca</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="trailer" data-say="La pagina di un film suggerisce titoli simili e apre il trailer su YouTube, se il tuo fornitore lo indica.">Trailer e titoli simili</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="last" data-say="Tieni premuto OK e passa da un canale all'altro. Ideale per due partite.">Ultimo canale</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="Ferma la riproduzione quando vuoi tu e libera la connessione.">Timer di spegnimento</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="Tutti in una riga nella Home, e i primi in Film, Serie e Dal vivo, ogni sezione con i suoi.">Preferiti</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Film ed episodi ripartono da dove eri rimasto, e il prossimo episodio è proposto durante l'ultimo mezzo minuto.">Riprendi</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Film ed episodi ripartono da dove eri rimasto, e il prossimo episodio è proposto verso la fine, quando scegli tu.">Riprendi</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="Cambia lingua mentre guardi e scegli la dimensione dei sottotitoli.">Audio e sottotitoli</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="Guarda ciò che è già andato in onda, se il tuo fornitore lo offre.">Programmi passati</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="Decodificato nell'app, anche se la tua TV non può farlo.">Audio Dolby e DTS</button>
@@ -311,7 +311,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <tr><th scope="row">Le liste di canali gratuiti</th><td>Il tuo indirizzo IP e il Paese scelto. Solo se le usi.</td></tr>
       <tr><th scope="row">I siti delle locandine</th><td>Il tuo indirizzo IP e l'immagine. Per i canali gratuiti della Spagna sono soprattutto Facebook e X. Puoi disattivarli.</td></tr>
       <tr><th scope="row">La schermata Home della TV</th><td>Niente, finché non lo attivi nelle impostazioni.</td></tr>
-      <tr><th scope="row">I tuoi altri dispositivi</th><td>Preferiti, liste e ciò che hai guardato, se attivi la sincronizzazione. Mai le tue credenziali.</td></tr>
+      <tr><th scope="row">Il tuo computer di casa</th><td>Solo se aggiungi una sua cartella: le credenziali che hai scritto per lui e i film che apri. Non esce dalla tua rete.</td></tr>
+      <tr><th scope="row">I tuoi altri dispositivi</th><td>Preferiti, liste e ciò che hai guardato, se attivi la sincronizzazione. Mai le credenziali del tuo fornitore. I tuoi film, solo se li condividi.</td></tr>
     </table>
     <p class="more">Sulla TV, le tue credenziali sono salvate cifrate, con una chiave che la TV crea e conserva. Noi non l'abbiamo, quindi non possiamo leggerla, reimpostarla o consegnarla. GitHub ospita il download e vede il tuo indirizzo IP; noi vediamo solo quante volte è stata scaricata ogni versione. <a href="https://github.com/marclopezsoler/iptv-player-android-tv#privacy-and-security">Verificalo nel codice</a></p>
   </section>
@@ -350,20 +351,21 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>Altri modi</h3>
         <div><h4>Con gli aggiornamenti</h4><p>Aggiungi questo indirizzo in <a href="https://obtainium.imranr.dev">Obtainium</a>, un'app open source che installa dalla fonte e ti avvisa delle nuove versioni:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Usa il file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.6/stream.apk">Scarica stream.apk</a>, copialo sulla TV con una chiavetta USB e aprilo con un gestore di file. Oppure da un computer:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Versione 2.6, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.6">Novità</a>. SHA-256: <code>00056fd460543d7a6d4cf79f99b2521d2345e1a0424e40b15b9e5a7386487c18</code></p></div>
+        <div><h4>Usa il file</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v2.7/stream.apk">Scarica stream.apk</a>, copialo sulla TV con una chiavetta USB e aprilo con un gestore di file. Oppure da un computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Versione 2.7, <time datetime="2026-12-30">2026-12-30</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v2.7">Novità</a>. SHA-256: <code>b40b345b57079fc09f82d239a8445be6a7ebce7d4fabd367c4f8199c197afaad</code></p></div>
       </div>
     </div>
     <p class="note">Downloader e Obtainium sono di terzi. Richiede Android 9 o successivo; provato su un Chromecast con Google TV. L'app parla 49 lingue, tradotte da un'IA.</p>
   </section>
 
   <section class="in" id="connect">
-    <div><h2>Come collegarti</h2><p class="lead">Apri Stream e scegli uno dei quattro modi per entrare. Puoi aggiungerne altri in Impostazioni: ognuno è un profilo a parte.</p></div>
-    <div class="ways four">
+    <div><h2>Come collegarti</h2><p class="lead">Apri Stream e scegli uno dei cinque modi per entrare. Puoi aggiungerne altri in Impostazioni: ognuno è un profilo a parte.</p></div>
+    <div class="ways">
       <div><h3>Canali gratuiti</h3><p>Nessun account, nessun dato. Scegli un Paese e si caricano TV e radio.</p></div>
       <div><h3>Xtream Codes</h3><p>Per un servizio a pagamento. Il fornitore ti dà tre cose: indirizzo del server, nome utente e password. Scrivile così come sono:</p><p class="type">tv.example.com:8080</p></div>
       <div><h3>Link M3U</h3><p>Il fornitore ti ha dato un solo indirizzo lungo. Scrivilo per intero. Se contiene nome utente e password, Stream propone Xtream Codes, che carica più contenuti.</p><p class="type">example.com/list.m3u</p></div>
       <div><h3>File M3U</h3><p>Metti il file .m3u sulla TV, aprilo con un gestore di file e scegli Stream. Chiede conferma prima di aggiungerlo.</p></div>
+      <div><h3>I miei file</h3><p>I tuoi film, da un computer o NAS di casa, da questo dispositivo o da una chiavetta USB. <a href="/it/server/">Passo dopo passo</a></p></div>
     </div>
     <p class="note"><b>Dal telefono si scrive meglio:</b> il telecomando dell'app Google TV ha la tastiera. <b>Senza http:// né https://</b>, Stream prova prima la connessione cifrata. <b>Non si collega?</b> Stream ti dice perché. Controlla le maiuscole, il numero dopo i due punti e se il tuo piano consente più dispositivi insieme. Stream non vende né fornisce account.</p>
   </section>
@@ -437,7 +439,7 @@ function rise(h){
   const last=h.lastChild&&h.lastChild.firstChild;if(last)last.addEventListener('animationend',()=>{h.innerHTML=whole;h.classList.remove('rising')},{once:true});else{h.innerHTML=whole;h.classList.remove('rising')}
 }
 if(window.IntersectionObserver&&window.Intl&&Intl.Segmenter&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
-  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,.four>div,.note,.lead,.say,.acts .btn,footer');
+  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,#connect .ways>div,.note,.lead,.say,.acts .btn,footer');
   const seen=new IntersectionObserver(all=>{
     let k=0;for(const {target:e,isIntersecting:here,boundingClientRect:b} of all){
       if(!here){if(b.height&&b.bottom<0){seen.unobserve(e);e.classList.remove('wait')}continue}

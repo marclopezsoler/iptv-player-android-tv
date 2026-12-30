@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream: Vos films dans Stream</title>
+<meta name="description" content="Comment partager un dossier de films depuis Windows, Linux, un Mac ou un NAS et le lire dans Stream sur la télé ou le téléphone.">
+<meta name="color-scheme" content="light dark">
+<script>
+// The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
+try{const s=localStorage,all=["en", "es", "ca", "fr", "it", "de", "zh"];if(s.theme)document.documentElement.dataset.theme=s.theme;
+if("fr"==="en"){const w=s.lang||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>all.includes(x));if(w&&w!=="en")location.replace("/"+w+"/server/")}}catch{}
+</script>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://stream.marclopez.xyz/fr/server/">
+<link rel="alternate" hreflang="en" href="https://stream.marclopez.xyz/server/">
+<link rel="alternate" hreflang="es" href="https://stream.marclopez.xyz/es/server/">
+<link rel="alternate" hreflang="ca" href="https://stream.marclopez.xyz/ca/server/">
+<link rel="alternate" hreflang="fr" href="https://stream.marclopez.xyz/fr/server/">
+<link rel="alternate" hreflang="it" href="https://stream.marclopez.xyz/it/server/">
+<link rel="alternate" hreflang="de" href="https://stream.marclopez.xyz/de/server/">
+<link rel="alternate" hreflang="zh-Hans" href="https://stream.marclopez.xyz/zh/server/">
+<link rel="alternate" hreflang="x-default" href="https://stream.marclopez.xyz/server/">
+<link rel="icon" href="/site/icon.png?3">
+<style>
+@font-face{font-family:Inter;src:url(/site/inter.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light;--bg:#e9e9ec;--fg:#0d0d10;--mute:#5f5f68;--line:#cfcfd5;--box:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--line:#35353b;--box:#2a2a2f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18181b;--fg:#f4f4f5;--mute:#9a9aa3;--line:#35353b;--box:#2a2a2f}
+html{background:var(--bg)}
+body{font:450 1.0625rem/1.55 Inter,system-ui,sans-serif;color:var(--fg);max-width:58rem;margin:auto;padding:clamp(1.25rem,4vw,3rem)}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em;transition:text-decoration-color .25s ease}a:hover{text-decoration-color:transparent}
+:focus-visible{outline:4px solid var(--fg);outline-offset:4px}
+.home{display:inline-flex;align-items:center;gap:.6rem;font-weight:650;text-decoration:none}.home img{width:2.6rem;height:2.6rem}
+h1{font-size:1.25rem;font-weight:600;margin-top:clamp(2.5rem,8vh,5rem)}
+.legal h1{font-size:clamp(2.4rem,7vw,4.5rem);font-weight:650;line-height:1;letter-spacing:-.04em;margin-bottom:clamp(2rem,6vh,3.5rem)}
+.legal h2{font-size:1.25rem;letter-spacing:-.02em;margin:2rem 0 .3rem}.legal p{max-width:42em}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:clamp(3rem,9vh,5rem)}nav a{text-decoration:none;color:var(--mute);transition:color .25s ease}nav a:hover,nav [aria-current]{color:var(--fg)}
+.sum{font-size:clamp(5rem,17vw,10rem);font-weight:650;line-height:1;letter-spacing:-.05em}
+.mute,figcaption,.note{color:var(--mute)}
+h2{font-size:1.5rem;font-weight:650;letter-spacing:-.03em;margin:clamp(3rem,9vh,5.5rem) 0 1rem}
+figure{position:relative}svg{display:block;width:100%;height:15rem;overflow:visible;touch-action:pan-y}
+svg text{fill:var(--mute);font:500 13px Inter,sans-serif;font-variant-numeric:tabular-nums}
+#tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--box);padding:.35em .7em;border-radius:.5em;font-size:.9rem;white-space:nowrap;opacity:0;transition:opacity .25s ease}#tip b{font-weight:650}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.42rem 0;font-weight:500;text-align:left}
+th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6rem}i{display:block;height:18px;min-width:2px;border-radius:0 4px 4px 0;background:var(--fg);transition:opacity .25s ease}tr:hover i{opacity:.7}
+.note{margin-top:clamp(3rem,9vh,5rem);max-width:42em}.note p+p{margin-top:.7rem}
+.guide h2{font-size:1.75rem;margin:3.5rem 0 1rem}.guide ol{padding-left:1.4em;display:grid;gap:1.1rem;max-width:44em}.guide li{padding-left:.3em}.guide li::marker{font-weight:650}.guide p+p{margin-top:.8rem}
+.jump{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-weight:600}
+code,pre{font:500 .92em/1.6 ui-monospace,Menlo,monospace;background:var(--box);border-radius:.4rem}code{padding:.12em .35em;overflow-wrap:anywhere}pre{padding:.8em 1em;margin-top:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.guide img{display:block;width:100%;height:auto;border-radius:.9rem;margin-top:1rem}
+.win{margin-top:1rem;max-width:27rem;background:var(--box);border:1px solid var(--line);border-radius:.7rem;padding:1rem 1.2rem 1.1rem;font-size:.95rem}.win p{font-weight:650;margin-bottom:.5rem}.win th{width:auto}.win td,.win th{padding:.4rem .6rem}.win .on{background:var(--bg)}.win .on td{font-weight:650}.win span{display:table;margin:.9rem 0 0 auto;background:var(--fg);color:var(--bg);font-weight:600;padding:.35em 1.1em;border-radius:.4rem}
+.guide dl{max-width:44em}.guide dt{font-weight:650}.guide dd{margin:.15rem 0 1.1rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<a class="home" href="/fr/"><img src="/site/icon.png?3" alt="">Stream</a>
+<main class='legal guide'>
+<h1>Vos films dans Stream</h1>
+<p>Vos films restent sur votre ordinateur. Vous partagez leur dossier sur le réseau de la maison, et Stream les lit sur la télé ou le téléphone. Comptez cinq minutes, une seule fois.</p>
+<p class=jump><a href=#win>Windows 10 et 11</a> <a href=#lin>Linux</a> <a href=#mac>Mac ou NAS</a> <a href=#app>Dans Stream</a> <a href=#bad>Ça ne marche pas</a></p>
+<h2 id=win>Windows 10 et 11</h2>
+<ol>
+<li>Clic droit sur le bouton Démarrer, puis ouvrez <b>Terminal (administrateur)</b>, ou PowerShell en tant qu'administrateur. Cette ligne crée un utilisateur réservé à Stream et demande un mot de passe. Rien ne s'affiche pendant la saisie :
+<pre>net user stream * /add</pre>
+</li>
+<li>Clic droit sur le dossier des films : <b>Propriétés &gt; Partage &gt; Partager…</b> Tapez <code>stream</code>, appuyez sur <b>Ajouter</b>, laissez <b>Lecture</b> à côté et appuyez sur <b>Partager</b>.
+<div class=win aria-hidden=true><p>Accès réseau</p><table><tr><th>Nom<th>Niveau d'autorisation<tr><td>anna (Vous)<td>Propriétaire<tr class=on><td>stream<td>Lecture ▾</table><span>Partager</span></div>
+</li>
+<li>Ouvrez <b>Paramètres &gt; Réseau et Internet</b>, puis les propriétés de votre réseau, et choisissez <b>Réseau privé</b>. Sur un réseau public, Windows cache le dossier.
+</li>
+<li>Notez le nom de l'ordinateur, dans <b>Paramètres &gt; Système &gt; Informations système</b>. Passez maintenant à la télé.</li>
+</ol>
+<h2 id=lin>Linux</h2>
+<ol>
+<li>Sur Ubuntu ou Debian. Ceci installe Samba et crée un utilisateur réservé à Stream. La dernière ligne demande un mot de passe :
+<pre>sudo apt install -y samba</pre>
+<pre>sudo useradd -M -s /usr/sbin/nologin stream</pre>
+<pre>sudo smbpasswd -a stream</pre>
+</li>
+<li>Ouvrez les réglages de Samba :
+<pre>sudo nano /etc/samba/smb.conf</pre>
+</li>
+<li>Ajoutez ceci à la fin, avec votre dossier et votre nom d'utilisateur à la place de <code>anna</code>. Enregistrez avec Ctrl+O, Entrée, Ctrl+X :
+<pre>[Films]
+path = /home/anna/Films
+read only = yes
+valid users = stream
+force user = anna</pre>
+</li>
+<li>Redémarrez-le :
+<pre>sudo systemctl restart smbd</pre>
+</li>
+<li>Seulement si vous utilisez le pare-feu ufw. Si vos adresses ne commencent pas par 192.168, changez cette partie :
+<pre>sudo ufw allow from 192.168.0.0/16 to any port 445 proto tcp</pre>
+</li>
+<li>Le premier nombre est l'adresse de l'ordinateur. Notez-la et passez à la télé :
+<pre>hostname -I</pre></li>
+</ol>
+<h2 id=mac>Mac ou NAS</h2>
+<p><b>Mac :</b> dans Réglages Système &gt; Utilisateurs et groupes, ajoutez un utilisateur de type « Partage uniquement ». Dans Général &gt; Partage, activez le partage de fichiers, appuyez sur ⓘ à côté, ajoutez votre dossier et donnez à cet utilisateur « Lecture seulement ». Dans Options, activez-le pour le partage de fichiers Windows.</p>
+<p><b>NAS :</b> dans sa page de réglages, créez un utilisateur, donnez-lui un accès en lecture seule au dossier partagé et vérifiez que SMB est activé, en version 2 ou plus.</p>
+<h2 id=app>Dans Stream</h2>
+<ol>
+<li>Choisissez <b>Ajouter un profil &gt; Mes fichiers</b>, puis <b>Dossier sur un autre ordinateur</b>.
+<img src="/site/server1.webp" width=1280 height=720 loading=lazy alt="">
+</li>
+<li>Choisissez votre ordinateur. S'il n'est pas dans la liste, ce qui est courant avec Windows, tapez son nom ou son adresse.
+</li>
+<li>Tapez l'utilisateur <code>stream</code> et son mot de passe.
+</li>
+<li>Choisissez le dossier partagé, ouvrez celui que vous voulez et appuyez sur <b>Utiliser ce dossier</b>. Vos films apparaissent aussitôt.
+<img src="/site/server2.webp" width=1280 height=720 loading=lazy alt=""></li>
+</ol>
+<h2 id=bad>Ça ne marche pas</h2>
+<dl><dt>L'ordinateur est injoignable<dd>Est-il allumé, et pas en veille ? Dans ses réglages d'alimentation, empêchez la veille quand il est branché. La télé est-elle sur le même réseau, et pas sur le Wi-Fi invité ? Essayez l'adresse à la place du nom : <code>ipconfig</code> sous Windows, <code>hostname -I</code> sous Linux.<dt>Toujours rien sous Windows<dd>Le réseau doit être privé. Si vous avez un autre antivirus ou pare-feu, autorisez-y le partage de fichiers sur le réseau de la maison.<dt>Les identifiants sont refusés<dd>Utilisez l'utilisateur <code>stream</code>, pas le vôtre, et attention aux majuscules. Le code PIN de Windows n'est pas un mot de passe. Pour en définir un nouveau : <code>net user stream *</code> sous Windows, <code>sudo smbpasswd stream</code> sous Linux.<dt>« SMB 1 » s'affiche<dd>L'ordinateur ne propose qu'un ancien mode de partage qui n'est pas sûr. Activez SMB 2 ou 3 dans ses réglages.<dt>Ça s'arrête ou ça saccade<dd>Les gros films demandent un bon Wi-Fi. Le plus efficace : relier l'ordinateur ou la télé par câble.</dl>
+<h2>Que ça reste à la maison</h2>
+<p>N'ouvrez jamais le port 445 à Internet dans votre box. Stream n'en a pas besoin. Il ne fait que lire : il ne peut ni modifier ni supprimer vos fichiers, et l'utilisateur créé ne peut que lire ce dossier.</p>
+</main>
+<nav><a href="/server/" lang="en" hreflang="en" data-lang="en">English</a> <a href="/es/server/" lang="es" hreflang="es" data-lang="es">Español</a> <a href="/ca/server/" lang="ca" hreflang="ca" data-lang="ca">Català</a> <a href="/fr/server/" lang="fr" hreflang="fr" data-lang="fr" aria-current=page>Français</a> <a href="/it/server/" lang="it" hreflang="it" data-lang="it">Italiano</a> <a href="/de/server/" lang="de" hreflang="de" data-lang="de">Deutsch</a> <a href="/zh/server/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></nav>
+<script>document.querySelectorAll('[data-lang]').forEach(a=>a.onclick=()=>{try{localStorage.lang=a.dataset.lang}catch{}})</script>
+</body>
+</html>

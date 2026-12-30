@@ -19,8 +19,9 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
 - Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
 - PIN lock: Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.
+- My files: Play your own films from a computer or NAS at home, from the phone or TV itself, or from a USB drive. They get artwork, search, subtitles and resume like everything else. Share them between your devices over your own Wi-Fi if you want. Stream only reads: it can't change or delete a file.
 - Favourites: All in one row on Home, and first in Films, Series and Live, each with its own.
-- Resume: Films and episodes start where you stopped, and the next episode is offered over the last half minute.
+- Resume: Films and episodes start where you stopped, and the next episode is offered near the end, when you choose.
 - Audio and subtitles: Switch language while you watch, and choose the size of the subtitles.
 - Past programmes: Watch what has already been on, where your provider offers it.
 - Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
@@ -41,7 +42,8 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - The free channel lists: Your IP address and the country you picked. Only if you use them.
 - Poster websites: Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.
 - Your TV's home screen: Nothing, until you turn it on in Settings.
-- Your other devices: Favourites, lists and what you watched, if you turn on syncing. Never your login.
+- Your computer at home: Only if you add a folder of it: the login you typed for it and the films you open. It stays inside your network.
+- Your other devices: Favourites, lists and what you watched, if you turn on syncing. Never your provider's login. Your own films only if you share them.
 
 On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded.
 
@@ -50,11 +52,11 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.6, 2026-12-30, SHA-256 00056fd460543d7a6d4cf79f99b2521d2345e1a0424e40b15b9e5a7386487c18)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.7, 2026-12-30, SHA-256 b40b345b57079fc09f82d239a8445be6a7ebce7d4fabd367c4f8199c197afaad)
 
 ## How to connect
 
-Open Stream and choose one of four ways in. Add more later in Settings: each one is a separate profile.
+Open Stream and choose one of five ways in. Add more later in Settings: each one is a separate profile.
 
 - Free channels: No account and no details. Choose a country and its TV and radio load.
 - Xtream Codes: For a paid service. Your provider gives you three things: server address, username and password. Type them as they are, for example tv.example.com:8080.
