@@ -4,7 +4,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -46,9 +48,10 @@ enum class Synced { DONE, NOTHING, REFUSED, SILENT }
 
 /** What this device can compare with another. */
 interface Book {
-    suspend fun profiles(): Set<String>
-    suspend fun read(profile: String): List<Note>
-    suspend fun merge(profile: String, notes: List<Note>)
+    /** Those that [peer] may have too. */
+    suspend fun profiles(peer: String): Set<String>
+    suspend fun read(profile: String, peer: String): List<Note>
+    suspend fun merge(profile: String, notes: List<Note>, peer: String)
 }
 
 @Serializable
@@ -63,6 +66,8 @@ object Link {
     private const val PAIR = "stream pair 1"
     private const val SEND = "stream send 1"
     private const val SYNC = "stream sync 1"
+    private const val PLACES = "stream places 1"
+    private const val READ = "stream read 1"
     private const val LARGEST = 8192
     /** Packed, and unpacked: years of watching fit, and a broken or hostile device cannot fill the memory. */
     private const val PAGE = 4 shl 20
@@ -133,9 +138,9 @@ object Link {
         }
     }
 
-    private fun session(p: Paired, phonePart: ByteArray, tvPart: ByteArray) = SecretKeySpec(mac(bytes(p.key), "session".toByteArray(), phonePart, tvPart), "AES")
-    private fun seal(k: SecretKeySpec, way: String, text: ByteArray): ByteArray = Cipher.getInstance("AES/GCM/NoPadding").run { init(Cipher.ENCRYPT_MODE, k); updateAAD(way.toByteArray()); iv + doFinal(text) }
-    private fun open(k: SecretKeySpec, way: String, b: ByteArray): ByteArray = Cipher.getInstance("AES/GCM/NoPadding").run {
+    internal fun session(p: Paired, phonePart: ByteArray, tvPart: ByteArray) = SecretKeySpec(mac(bytes(p.key), "session".toByteArray(), phonePart, tvPart), "AES")
+    internal fun seal(k: SecretKeySpec, way: String, text: ByteArray): ByteArray = Cipher.getInstance("AES/GCM/NoPadding").run { init(Cipher.ENCRYPT_MODE, k); updateAAD(way.toByteArray()); iv + doFinal(text) }
+    internal fun open(k: SecretKeySpec, way: String, b: ByteArray): ByteArray = Cipher.getInstance("AES/GCM/NoPadding").run {
         if (b.size < 28) throw GeneralSecurityException("too short")
         init(Cipher.DECRYPT_MODE, k, GCMParameterSpec(128, b, 0, 12)); updateAAD(way.toByteArray()); doFinal(b, 12, b.size - 12)
     }
@@ -154,13 +159,13 @@ object Link {
         return when (open(k, "to phone", i.take()).singleOrNull()?.toInt()) { 1 -> Answer.PLAYING; 2 -> Answer.SILENT; else -> Answer.MISSING }
     }
 
-    private fun DataOutputStream.page(k: SecretKeySpec, way: String, text: String) {
+    internal fun DataOutputStream.page(k: SecretKeySpec, way: String, text: String) {
         val packed = java.io.ByteArrayOutputStream().also { b -> java.util.zip.GZIPOutputStream(b).use { it.write(text.toByteArray()) } }.toByteArray()
         val b = seal(k, way, packed)
         if (b.size > PAGE) throw IOException("too long")
         writeInt(b.size); write(b); flush()
     }
-    private fun DataInputStream.page(k: SecretKeySpec, way: String): String {
+    internal fun DataInputStream.page(k: SecretKeySpec, way: String): String {
         val n = readInt()
         if (n !in 28..PAGE) throw IOException("too long")
         val packed = open(k, way, ByteArray(n).also(::readFully))
@@ -169,7 +174,7 @@ object Link {
         return out.toString("UTF-8")
     }
     /** Profiles go by a name only these two devices can work out. */
-    private suspend fun names(p: Paired, book: Book) = book.profiles().associateBy { hex(mac(bytes(p.key), "profile".toByteArray(), it.toByteArray())) }
+    private suspend fun names(p: Paired, book: Book) = book.profiles(p.id).associateBy { hex(mac(bytes(p.key), "profile".toByteArray(), it.toByteArray())) }
 
     /**
      * From the device that was just opened, or has something new. First only fingerprints are compared, so when nothing changed
@@ -184,11 +189,11 @@ object Link {
         val k = session(other, part, theirs)
         s.soTimeout = 25_000
         val names = names(other, book)
-        val mine = names.mapValues { book.read(it.value) }
+        val mine = names.mapValues { book.read(it.value, other.id) }
         o.page(k, "sync 1", Json.encodeToString(mine.mapValues { digest(it.value) }))
         val page = Json.decodeFromString<Page>(i.page(k, "sync 2"))
         o.page(k, "sync 3", Json.encodeToString(Page(page.common, mine.filterKeys { it in page.notes })))
-        for ((name, notes) in page.notes) names[name]?.let { book.merge(it, notes) }
+        for ((name, notes) in page.notes) names[name]?.let { book.merge(it, notes, other.id) }
         if (!open(k, "sync 4", i.take()).contentEquals(byteArrayOf(1))) throw IOException("not done")
         return if (page.common == 0) Synced.NOTHING else Synced.DONE
     }
@@ -200,15 +205,39 @@ object Link {
         s.soTimeout = 25_000
         val theirs = Json.decodeFromString<Map<String, String>>(i.page(k, "sync 1"))
         val names = names(other, book).filterKeys { it in theirs }
-        val differ = names.mapValues { book.read(it.value) }.filter { (n, notes) -> digest(notes) != theirs[n] }
+        val differ = names.mapValues { book.read(it.value, other.id) }.filter { (n, notes) -> digest(notes) != theirs[n] }
         o.page(k, "sync 2", Json.encodeToString(Page(names.size, differ)))
-        for ((name, notes) in Json.decodeFromString<Page>(i.page(k, "sync 3")).notes) if (name in differ) book.merge(names.getValue(name), notes)
+        for ((name, notes) in Json.decodeFromString<Page>(i.page(k, "sync 3")).notes) if (name in differ) book.merge(names.getValue(name), notes, other.id)
         o.put(seal(k, "sync 4", byteArrayOf(1)))
         return names.isNotEmpty()
     }
 
+    /** Tells [other] which places it may use, and hears which of its own this device may. Null when the other side has not turned it on. */
+    fun places(s: Socket, me: Me, other: Paired, mine: Offer): Offer? {
+        val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
+        val part = nonce()
+        o.put(PLACES.toByteArray()); o.put(me.id.toByteArray()); o.put(part)
+        val theirs = i.take()
+        if (theirs.isEmpty()) return null
+        val k = session(other, part, theirs)
+        o.page(k, "places 1", Json.encodeToString(mine))
+        return Json.decodeFromString<Offer>(i.page(k, "places 2"))
+    }
+
+    /** To read files of [other]. Null when it does not share. */
+    fun wire(s: Socket, me: Me, other: Paired): Lend.Wire? {
+        val i = DataInputStream(s.getInputStream().buffered(1 shl 16)); val o = DataOutputStream(s.getOutputStream().buffered(1 shl 16))
+        val part = nonce()
+        o.put(READ.toByteArray()); o.put(me.id.toByteArray()); o.put(part)
+        val theirs = i.take()
+        return if (theirs.isEmpty()) null else Lend.Wire(s, i, o, session(other, part, theirs))
+    }
+
+    /** What [receive] needs for sharing. [met] hears where the other can be asked; [hold] lets a proven reader stay. */
+    class Sharing(val lender: Lender, val port: Int, val met: (Paired, Int) -> Unit = { _, _ -> }, val hold: () -> Unit = {})
+
     /** On the TV: one visitor. [pairing] is null unless the viewer opened the screen for it. */
-    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, play: suspend (Handed) -> Boolean?) {
+    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, play: suspend (Handed) -> Boolean?) {
         val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
         when (String(i.take())) {
             PAIR -> if (pairing != null) pair(s, me, false, pairing)?.let(paired)
@@ -226,6 +255,23 @@ object Link {
                 if (other == null || book == null) { o.put(ByteArray(0)); return }
                 if (answerSync(i, o, s, other, part, book)) synced(other)
             }
+            PLACES -> {
+                val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()
+                if (other == null || sharing == null) { o.put(ByteArray(0)); return }
+                val fresh = nonce(); o.put(fresh)
+                val k = session(other, part, fresh)
+                s.soTimeout = 25_000
+                val theirs = Json.decodeFromString<Offer>(i.page(k, "places 1"))
+                o.page(k, "places 2", Json.encodeToString(Offer(sharing.port, sharing.lender.offer())))
+                sharing.met(other, theirs.port)
+                sharing.lender.take(other, theirs.places)
+            }
+            READ -> {
+                val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()
+                if (other == null || sharing == null) { o.put(ByteArray(0)); return }
+                val fresh = nonce(); o.put(fresh)
+                Lend.answer(i, DataOutputStream(s.getOutputStream().buffered(1 shl 16)), s, session(other, part, fresh), sharing.lender, sharing.hold)
+            }
         }
     }
 
@@ -233,8 +279,9 @@ object Link {
     fun near(a: InetAddress) = a.isSiteLocalAddress || a.isLinkLocalAddress || a.isLoopbackAddress || (a is Inet6Address && (a.address[0].toInt() and 0xfe) == 0xfc)
 
     /** Ends [block] and the connection after [ms], or as soon as the caller loses interest, even in the middle of waiting for the other side. */
-    suspend fun <T> within(s: Socket, ms: Long, block: suspend () -> T): T = coroutineScope {
-        val watch = launch(Dispatchers.Default) { try { delay(ms) } finally { runCatching { s.close() } } }
+    suspend fun <T> within(s: Socket, ms: Long, held: CompletableDeferred<Unit>? = null, block: suspend () -> T): T = coroutineScope {
+        // One that is [held] may stay until it ends by itself.
+        val watch = launch(Dispatchers.Default) { try { if (held == null) delay(ms) else if (withTimeoutOrNull(ms) { held.await() } != null) awaitCancellation() } finally { runCatching { s.close() } } }
         try { withContext(Dispatchers.IO) { block() } } finally { watch.cancel() }
     }
 }

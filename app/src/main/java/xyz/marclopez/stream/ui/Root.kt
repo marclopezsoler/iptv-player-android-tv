@@ -114,10 +114,13 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     }
     // Only a TV can be played on, only while this is on screen, and only once a phone is trusted or being added.
     val owner = LocalLifecycleOwner.current
-    val open = !Hand.touch && (app.nearby.trusted.isNotEmpty() || app.nearby.pairing)
+    LaunchedEffect(owner) { owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { app.front = true; try { awaitCancellation() } finally { app.front = false } } }
+    // A phone answers only while it shares something.
+    val shares by app.shares.collectAsState()
+    val open = if (Hand.touch) shares && app.nearby.trusted.any { it.sync } else app.nearby.trusted.isNotEmpty() || app.nearby.pairing
     LaunchedEffect(open, owner) {
         if (open) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            app.stage = { what ->
+            if (!Hand.touch) app.stage = { what ->
                 val p = if (app.prefs.closed) null else app.repo.profiles().first().firstOrNull()
                 val route = p?.let { app.find(it, what) }
                 // The phone lets go of its stream first: many accounts allow only one.
@@ -136,7 +139,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     }
     // Once on opening: what happened on the viewer's other devices meanwhile.
     val syncs = app.nearby.trusted.any { it.sync }
-    LaunchedEffect(syncs) { xyz.marclopez.stream.share.Ears.settle(app) }
+    LaunchedEffect(syncs, shares, app.prefs.shareClosed) { xyz.marclopez.stream.share.Ears.settle(app) }
     LaunchedEffect(syncs && !app.prefs.closed, owner) {
         if (syncs && !app.prefs.closed) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             app.nearby.syncKnown(app.repo.book)

@@ -42,10 +42,10 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val http: OkHttpClient by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
     private val secrets by lazy { KeystoreSecrets(this) }
     private val db by lazy { Db.open(this, secrets) }
-    val repo by lazy { Repository(db.dao(), http, secrets, filesDir, stores = { _, type, place -> when (type) {
+    val repo: Repository by lazy { Repository(db.dao(), http, secrets, filesDir, stores = { id, type, place -> when (type) {
         PlaceType.SMB -> SmbStore(place)
         PlaceType.FOLDER, PlaceType.FILM -> deviceStore(this, type, place)
-        PlaceType.PEER -> throw xyz.marclopez.stream.source.SourceException(xyz.marclopez.stream.source.Problem.UNSUPPORTED)
+        PlaceType.PEER -> xyz.marclopez.stream.share.PeerStore(id, place.peer, nearby)
     } }) }
     val prefs by lazy { Prefs(this) }
     private val stills by lazy { Stills(cacheDir.resolve("stills"), scope, repo::store) }
@@ -73,7 +73,12 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
     }
     val updates by lazy { Updates(this, http) }
-    val nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) }
+    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets).also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
+    private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { getString(R.string.my_files) }, { front || prefs.shareClosed }) { p -> scope.launch { repo.refresh(p, force = true) } } }
+    /** Stream is on the screen. */
+    @Volatile var front = false
+    /** A place is shared with the viewer's other devices. */
+    val shares by lazy { repo.dao.sharesAny().stateIn(scope, SharingStarted.Eagerly, false) }
     val homeArt by lazy { HomeArt(this) }
 
     /** What to do with a title a phone sends, while there is a screen to show it on. */
@@ -84,7 +89,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     @Synchronized fun listen(who: Any, on: Boolean) {
         if (on) listeners += who else listeners -= who
         if (listeners.isEmpty()) { ears?.cancel(); ears = null }
-        else if (ears?.isActive != true) ears = scope.launch { nearby.serve({ repo.book.takeIf { !prefs.closed } }) { stage?.invoke(it) } }
+        else if (ears?.isActive != true) ears = scope.launch { nearby.serve(!packageManager.hasSystemFeature("android.software.leanback"), { repo.book.takeIf { !prefs.closed } }) { stage?.invoke(it) } }
     }
 
     private var telling: Job? = null
@@ -103,6 +108,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         if (force) prefs.closed = false else if (prefs.closed) return
         if (refreshing?.isActive == true && !force) return
         refreshing = scope.launch {
+            if (force) stills.fresh()
             repo.refresh(profile, force)
             repo.refreshGuide(profile, force)
         }
@@ -173,6 +179,9 @@ fun mayLoad(url: String, elsewhere: Boolean, own: Set<String?>): Boolean {
 
 class Prefs(context: Context) {
     private val store = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private var _shareClosed by mutableStateOf(store.getBoolean("shareClosed", false))
+    /** Shared files of this device can be read while Stream is closed too. */
+    var shareClosed: Boolean get() = _shareClosed; set(v) { _shareClosed = v; store.edit().putBoolean("shareClosed", v).apply() }
     private var _audio by mutableStateOf(store.getString("audio", "")!!)
     /** Language code, or empty for the original track. */
     var audio: String get() = _audio; set(v) { _audio = v; store.edit().putString("audio", v).apply() }

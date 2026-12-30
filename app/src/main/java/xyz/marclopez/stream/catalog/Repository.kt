@@ -353,6 +353,7 @@ class Repository(
     suspend fun store(id: String): Store = store(dao.place(id) ?: throw SourceException(Problem.UNAVAILABLE))
     fun store(row: PlaceRow): Store = stores.open(row.id, row.type, row.open(secrets))
     fun place(row: PlaceRow): Place = row.open(secrets)
+    fun seal(place: Place) = place.seal(secrets)
 
     /** Adds it to the profile with the viewer's files, which is made and called [profile] if there is none yet. Returns the place's id. */
     suspend fun addPlace(type: PlaceType, place: Place, profile: String, id: String = newPlaceId()): String {
@@ -360,6 +361,21 @@ class Repository(
         val p = save(home ?: Profile(name = profile, login = Login.FILES, base = "", secret = secrets.seal(Credentials())))
         dao.savePlace(PlaceRow(id, p.id, type, place.seal(secrets)))
         return id
+    }
+    /** One that another device shares. It does not become the profile in use. */
+    suspend fun receivePlace(id: String, type: PlaceType, place: Place, profile: String) {
+        val home = profiles().first().find { it.login == Login.FILES }?.id ?: dao.addProfile(Profile(name = profile, login = Login.FILES, base = "", secret = secrets.seal(Credentials())).row(secrets))
+        dao.savePlace(PlaceRow(id, home, type, place.seal(secrets)))
+    }
+    suspend fun sharePlace(id: String, on: Boolean, login: Boolean) {
+        changePlace(id) { it.copy(loginToo = login) }
+        dao.place(id)?.let { dao.savePlace(it.copy(shared = on)) }
+    }
+    /** Hiding one takes its films away, but remembers it, or its owner would bring it back. */
+    suspend fun hidePlace(id: String, hidden: Boolean) {
+        val row = dao.place(id) ?: return
+        if (hidden) locks.getOrPut(row.profileId) { Mutex() }.withLock { dao.removePlace(row.profileId, id); dao.savePlace(row.copy(hidden = true, scannedAt = 0)) } else dao.savePlace(row.copy(hidden = false))
+        _trouble.update { it - id }; changed()
     }
     suspend fun changePlace(id: String, change: (Place) -> Place) { dao.place(id)?.let { dao.savePlace(it.copy(sealed = change(it.open(secrets)).seal(secrets))) } }
 
@@ -610,9 +626,14 @@ class Repository(
     /** What other devices may compare with: the profiles by what identifies them, never shown to anyone who is not paired. */
     val book = object : xyz.marclopez.stream.share.Book {
         private suspend fun mine(): Map<String, Long> = this@Repository.profiles().first().asReversed().mapNotNull { p -> p.identity(secrets)?.let { it to p.id } }.toMap()
-        override suspend fun profiles() = mine().keys
-        override suspend fun read(profile: String) = mine()[profile]?.let { dao.notes(it) }.orEmpty()
-        override suspend fun merge(profile: String, notes: List<Note>) { mine()[profile]?.let { dao.merge(it, notes, clock()) } }
+        /** Places this device shares, and those it got from [peer]: a name of a film in any other never leaves. */
+        private suspend fun common(peer: String) = dao.allPlaces().filter { r -> place(r).peer.let { if (it.isEmpty()) r.shared else it == peer } }.mapTo(HashSet()) { it.id }
+        override suspend fun profiles(peer: String) = mine().keys.let { if (FILES in it && common(peer).isEmpty()) it - FILES else it }
+        override suspend fun read(profile: String, peer: String) = mine()[profile]?.let { dao.notes(it) }.orEmpty().let { l -> if (profile == FILES) common(peer).let { c -> l.filter { it.place() in c } } else l }
+        override suspend fun merge(profile: String, notes: List<Note>, peer: String) {
+            val l = if (profile == FILES) common(peer).let { c -> notes.filter { it.place() in c && (it.what != What.PROGRESS || it.text == null || it.text.take(PLACE_ID) == it.place()) } } else notes
+            mine()[profile]?.let { dao.merge(it, l, clock()) }
+        }
     }
 
     /** For the TV's home screen, where anyone in the room can see it: nothing adult and nothing from a hidden category. */

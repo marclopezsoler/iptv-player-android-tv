@@ -301,3 +301,22 @@ place_none|No films here yet. Add a folder with your own.
 place_this|This device
 server_steps|1. On the computer with your films, make a user just for Stream.\n2. Share the folder with that user, for reading only.\n3. Here, choose that computer and enter the user’s name and password.\nThe computer has to be on, and on the same network.
 server_scan|For every step with pictures, scan this or open:
+share_places|Share with my devices
+share_nobody|First add a device to sync with
+share_with|With %s
+share_on|Shared
+share_from|From %s
+share_ask|Share this with your devices?
+share_warning|Every device you sync with can play it: %s, and any you add later. A PIN lock on this device does not count there.
+share_yes|Share
+share_login|Send the login too?
+share_login_note|Then your devices can open the folder right away. A login that was sent cannot be called back; you would have to change it on that computer.
+share_login_no|No, ask for it on each device
+share_login_yes|Yes, send it encrypted
+share_closed|Also while Stream is closed
+share_closed_desc|Your other devices can play the files of this one at any time, on your Wi-Fi only.
+share_running|Your films are shared with your devices
+share_stop|Stop
+share_hide|Hide here
+share_show|Show again
+share_hidden|Hidden

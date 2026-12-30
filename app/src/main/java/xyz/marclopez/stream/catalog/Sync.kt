@@ -40,8 +40,19 @@ private fun kindOf(s: String): Pair<Kind, String>? = Kind.entries.find { it.name
 fun Profile.identity(secrets: Secrets): String? = when (login) {
     Login.XTREAM -> base.toHttpUrlOrNull()?.host?.let { "xtream|$it|" + secrets.open(secret).username }
     Login.FREE -> "free|$base"
+    // Which places both have is looked at note by note.
+    Login.FILES -> FILES
     else -> null
 }
+
+const val FILES = "files"
+/** The place a note about one of the viewer's own files belongs to. Lists and a cleared history belong to none, and stay here. */
+fun Note.place(): String? {
+    if (what !in setOf(What.FAVOURITE, What.PROGRESS, What.CHOSEN, What.LEAD)) return null
+    val k = if (what == What.LEAD) key else key.substringAfter('|')
+    return k.take(PLACE_ID).takeIf { k.length > PLACE_ID && k[PLACE_ID] in "/:" }
+}
+const val PLACE_ID = 32
 
 /** The same for two devices that hold the same notes. */
 fun digest(notes: List<Note>): String = MessageDigest.getInstance("SHA-256").run {

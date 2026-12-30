@@ -121,7 +121,7 @@ fun SyncScreen(m: ScreenMemory) {
                     }
                 }
                 val known = nearby.trusted.map { it.id }
-                for (tv in tvs) if (tv.id !in known) Setting(m, tv.id, tv.name, null, if (chosen == tv) "…" else "", Ph.Tv) { if (chosen == null) chosen = tv }
+                for (tv in tvs) if (tv.id !in known) Setting(m, tv.id, tv.name, null, if (chosen == tv) "…" else "", if (tv.phone) Ph.Mobile else Ph.Tv) { if (chosen == null) chosen = tv }
                 if (chosen == null) CircularProgressIndicator(Modifier.padding(14.dp).size(18.dp), Color.White, 2.dp)
             }
         }
@@ -161,13 +161,13 @@ fun SharePanel(m: ScreenMemory, modifier: Modifier, what: () -> Handed?, onPlayi
                 Text(stringResource(R.string.play_on_tv), style = Type.row)
                 if (tvs.isEmpty() || chosen != null) CircularProgressIndicator(Modifier.size(18.dp), Color.White, 2.dp)
             }
-            for (tv in tvs) Focusable(m, tv.id, { if (chosen == null) chosen = tv }, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
+            for (tv in tvs) if (!tv.phone) Focusable(m, tv.id, { if (chosen == null) chosen = tv }, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
                 Row(Modifier.fillMaxWidth().wash(if (focused || chosen == tv) Color(0x38FFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 12.dp, vertical = 13.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                     Sign(Ph.Tv, null, 22.dp, Ink.text)
                     Text(tv.name, Modifier.weight(1f), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            (problem ?: help.takeIf { tvs.isEmpty() })?.let { Text(it, Modifier.padding(top = 8.dp), style = Type.body, color = if (problem != null) Ink.text else Ink.soft) }
+            (problem ?: help.takeIf { tvs.all { it.phone } })?.let { Text(it, Modifier.padding(top = 8.dp), style = Type.body, color = if (problem != null) Ink.text else Ink.soft) }
         }
     }
 }

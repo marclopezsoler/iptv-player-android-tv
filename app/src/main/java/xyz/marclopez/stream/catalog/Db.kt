@@ -262,6 +262,8 @@ interface CatalogDao {
     // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
     @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") fun placesFlow(p: Long): Flow<List<PlaceRow>>
     @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") suspend fun places(p: Long): List<PlaceRow>
+    @Query("SELECT * FROM Place") suspend fun allPlaces(): List<PlaceRow>
+    @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1)") fun sharesAny(): Flow<Boolean>
     @Query("SELECT * FROM Place WHERE id = :id") suspend fun place(id: String): PlaceRow?
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun savePlace(x: PlaceRow)
     @Query("UPDATE Place SET scannedAt = :t WHERE id = :id") suspend fun scanned(id: String, t: Long)

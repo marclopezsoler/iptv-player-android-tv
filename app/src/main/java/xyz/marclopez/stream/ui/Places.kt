@@ -251,17 +251,39 @@ fun PlacesScreen(m: ScreenMemory, profile: Long) {
     val places by produceState<List<Pair<PlaceRow, Place>>?>(null, rows) { value = withContext(Dispatchers.IO) { rows.map { it to app.repo.place(it) } } }
     var open by remember { mutableStateOf<String?>(null) }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
+    val friends = app.nearby.trusted.filter { it.sync }.joinToString(", ") { it.name }
+    val shareTitle = stringResource(R.string.share_ask); val warning = stringResource(R.string.share_warning, friends); val shareYes = stringResource(R.string.share_yes)
+    val loginTitle = stringResource(R.string.share_login); val loginNote = stringResource(R.string.share_login_note); val loginNo = stringResource(R.string.share_login_no); val loginYes = stringResource(R.string.share_login_yes)
+    // Without it Android hides the notification, but sharing works all the same.
+    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     Page(stringResource(R.string.places)) {
         for ((row, place) in places.orEmpty()) {
             val bad = trouble[row.id]
             val note = if (bad != null) if (row.type == PlaceType.SMB && bad == Problem.UNSUPPORTED) stringResource(R.string.place_old) else problemText(bad, Login.FILES)
-                else meta(place.host.ifEmpty { null }, if (row.scannedAt > 0) stringResource(R.string.place_seen, moment.format(Date(row.scannedAt))) else null, if (row.type == PlaceType.SMB && !place.encrypted) stringResource(R.string.place_open) else null)
+                else meta(app.nearby.trusted.find { it.id == place.peer }?.let { stringResource(R.string.share_from, it.name) }, place.host.ifEmpty { null }, if (row.scannedAt > 0) stringResource(R.string.place_seen, moment.format(Date(row.scannedAt))) else null, if (row.type == PlaceType.SMB && !place.encrypted) stringResource(R.string.place_open) else null, if (row.hidden) stringResource(R.string.share_hidden) else if (row.shared) stringResource(R.string.share_on) else null)
             Setting(m, row.id, place.name, note, icon = when (row.type) { PlaceType.SMB -> Ph.Server; PlaceType.FILM -> Ph.Film; PlaceType.PEER -> Ph.Mobile; PlaceType.FOLDER -> Ph.Folder }) { open = if (open == row.id) null else row.id }
             if (open == row.id) Buttons(Modifier.padding(start = 14.dp, top = 6.dp, bottom = 10.dp)) { first ->
                 if (row.type == PlaceType.SMB) Pill(m, "login${row.id}", stringResource(R.string.place_login_change), { nav.push(Route.AddPlace(row)) }, first)
+                if (place.peer.isNotEmpty()) {
+                    Pill(m, "hide${row.id}", stringResource(if (row.hidden) R.string.share_show else R.string.share_hide), { app.scope.launch { app.repo.hidePlace(row.id, !row.hidden); if (row.hidden) app.refresh(profile, force = true) } }, if (row.type == PlaceType.SMB) Modifier else first)
+                } else {
                 val sure = stringResource(R.string.place_remove, place.name); val yes = stringResource(R.string.remove_channel)
                 Pill(m, "del${row.id}", yes, { nav.push(Route.Ask(sure, yes, key = place.name, danger = true) { app.removePlace(row) }) }, if (row.type == PlaceType.SMB) Modifier else first, danger = true)
+                }
             }
+            if (open == row.id && place.peer.isEmpty()) Setting(m, "share${row.id}", stringResource(R.string.share_places), if (friends.isEmpty()) stringResource(R.string.share_nobody) else stringResource(R.string.share_with, friends), on = row.shared) {
+                fun share(on: Boolean, login: Boolean) = app.scope.launch { app.repo.sharePlace(row.id, on, login); app.syncSoon() }
+                if (row.shared) share(false, false)
+                else if (friends.isEmpty()) nav.push(Route.Sync)
+                else nav.push(Route.Ask(warning, shareYes, title = shareTitle) {
+                    if (row.type != PlaceType.SMB || place.guest) share(true, false)
+                    else nav.push(Route.Choose(loginTitle, listOf(Option("no", loginNo), Option("yes", loginYes)), "no", note = loginNote) { share(true, it == "yes") })
+                })
+            }
+        }
+        if (rows.any { it.shared && it.type != PlaceType.SMB }) Setting(m, "closed", stringResource(R.string.share_closed), stringResource(R.string.share_closed_desc), on = app.prefs.shareClosed) {
+            app.prefs.shareClosed = !app.prefs.shareClosed
+            if (app.prefs.shareClosed && Hand.touch && Build.VERSION.SDK_INT >= 33) notify.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         Setting(m, "add", stringResource(R.string.add_place), null, icon = Ph.Add) { nav.push(Route.AddPlace()) }
         if (rows.isNotEmpty()) Setting(m, "again", stringResource(R.string.refresh_now), null, if (refresh.busy.isNotEmpty()) "…" else "", Ph.Again) { app.refresh(profile, force = true) }

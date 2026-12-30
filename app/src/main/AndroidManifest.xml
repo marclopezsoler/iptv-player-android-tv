@@ -13,11 +13,15 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
-    <!-- To know whether the device has a speech app for searching by voice. -->
     <!-- Only asked for on a TV that has no window to pick a folder in, to list the videos on a drive. -->
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- Only for sharing your own files with your other devices: a film must not stop when the phone's screen turns off, and Android shows that it is on. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <queries>
+        <!-- To know whether the device has a speech app for searching by voice. -->
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
         <!-- And whether it has that window. -->
         <intent><action android:name="android.intent.action.OPEN_DOCUMENT_TREE" /></intent>

@@ -303,4 +303,23 @@
     <string name="place_this">This device</string>
     <string name="server_steps">1. On the computer with your films, make a user just for Stream.\n2. Share the folder with that user, for reading only.\n3. Here, choose that computer and enter the user’s name and password.\nThe computer has to be on, and on the same network.</string>
     <string name="server_scan">For every step with pictures, scan this or open:</string>
+    <string name="share_places">Share with my devices</string>
+    <string name="share_nobody">First add a device to sync with</string>
+    <string name="share_with">With %s</string>
+    <string name="share_on">Shared</string>
+    <string name="share_from">From %s</string>
+    <string name="share_ask">Share this with your devices?</string>
+    <string name="share_warning">Every device you sync with can play it: %s, and any you add later. A PIN lock on this device does not count there.</string>
+    <string name="share_yes">Share</string>
+    <string name="share_login">Send the login too?</string>
+    <string name="share_login_note">Then your devices can open the folder right away. A login that was sent cannot be called back; you would have to change it on that computer.</string>
+    <string name="share_login_no">No, ask for it on each device</string>
+    <string name="share_login_yes">Yes, send it encrypted</string>
+    <string name="share_closed">Also while Stream is closed</string>
+    <string name="share_closed_desc">Your other devices can play the files of this one at any time, on your Wi-Fi only.</string>
+    <string name="share_running">Your films are shared with your devices</string>
+    <string name="share_stop">Stop</string>
+    <string name="share_hide">Hide here</string>
+    <string name="share_show">Show again</string>
+    <string name="share_hidden">Hidden</string>
 </resources>

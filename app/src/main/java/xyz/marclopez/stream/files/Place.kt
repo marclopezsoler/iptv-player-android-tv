@@ -33,6 +33,8 @@ data class Place(
     val uri: String = "", val peer: String = "", val encrypted: Boolean = false,
     /** What the category for films outside any folder is called, if not like the place. */
     val shelf: String = "",
+    /** The login goes along when the place is shared. */
+    val loginToo: Boolean = false,
 ) {
     fun seal(secrets: Secrets) = secrets.hide(Json.encodeToString(serializer(), this))
     /** Never the login or the address: this may end up in a log. */
