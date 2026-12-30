@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stream: Téléchargements au total</title>
-<meta name="description" content="C'est GitHub qui les compte. Une fois par jour, nous enregistrons la date, la version et le nombre, et rien sur la personne qui télécharge.">
+<meta name="description" content="C'est GitHub qui les compte. Une fois par jour, et à chaque nouvelle version, nous enregistrons la date, la version et le nombre, et rien sur la personne qui télécharge.">
 <meta name="color-scheme" content="light dark">
 <script>
 // The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
@@ -58,7 +58,7 @@ th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6r
 <p class="mute" id="when"></p>
 <section id="days" hidden><h2>Total, jour après jour</h2><figure><svg id="plot" role="img" tabindex="0"></svg><div id="tip"></div></figure></section>
 <section id="versions" hidden><h2>Par version</h2><table><tbody id="rows"></tbody></table></section>
-<div class="note"><p>Ce sont des téléchargements, pas des personnes. Les mises à jour, les téléchargements répétés, les robots et nos propres vérifications comptent aussi.</p><p>C'est GitHub qui les compte. Une fois par jour, nous enregistrons la date, la version et le nombre, et rien sur la personne qui télécharge. <a href="/stats/downloads.csv">Tous les chiffres</a></p></div>
+<div class="note"><p>Ce sont des téléchargements, pas des personnes. Les mises à jour, les téléchargements répétés, les robots et nos propres vérifications comptent aussi.</p><p>C'est GitHub qui les compte. Une fois par jour, et à chaque nouvelle version, nous enregistrons la date, la version et le nombre, et rien sur la personne qui télécharge. <a href="/stats/downloads.csv">Tous les chiffres</a></p></div>
 </main>
 <script>
 const $=x=>document.getElementById(x),lang=document.documentElement.lang,w={"on": "Mis à jour le", "err": "Impossible de charger les chiffres."};

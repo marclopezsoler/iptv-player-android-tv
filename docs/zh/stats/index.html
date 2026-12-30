@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stream: 总下载量</title>
-<meta name="description" content="由 GitHub 统计。我们每天保存一次日期、版本和次数，不保存任何下载者的信息。">
+<meta name="description" content="由 GitHub 统计。我们每天以及每次发布新版本时保存日期、版本和次数，不保存任何下载者的信息。">
 <meta name="color-scheme" content="light dark">
 <script>
 // The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
@@ -58,7 +58,7 @@ th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6r
 <p class="mute" id="when"></p>
 <section id="days" hidden><h2>每日总量</h2><figure><svg id="plot" role="img" tabindex="0"></svg><div id="tip"></div></figure></section>
 <section id="versions" hidden><h2>按版本</h2><table><tbody id="rows"></tbody></table></section>
-<div class="note"><p>这是下载次数，不是人数。更新、重复下载、机器人和我们自己的检查也计算在内。</p><p>由 GitHub 统计。我们每天保存一次日期、版本和次数，不保存任何下载者的信息。 <a href="/stats/downloads.csv">全部数据</a></p></div>
+<div class="note"><p>这是下载次数，不是人数。更新、重复下载、机器人和我们自己的检查也计算在内。</p><p>由 GitHub 统计。我们每天以及每次发布新版本时保存日期、版本和次数，不保存任何下载者的信息。 <a href="/stats/downloads.csv">全部数据</a></p></div>
 </main>
 <script>
 const $=x=>document.getElementById(x),lang=document.documentElement.lang,w={"on": "更新于", "err": "无法加载数据。"};

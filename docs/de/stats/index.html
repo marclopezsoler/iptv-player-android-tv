@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stream: Downloads insgesamt</title>
-<meta name="description" content="GitHub zählt sie. Einmal am Tag speichern wir Datum, Version und Anzahl, und nichts darüber, wer heruntergeladen hat.">
+<meta name="description" content="GitHub zählt sie. Einmal am Tag und bei jeder neuen Version speichern wir Datum, Version und Anzahl, und nichts darüber, wer heruntergeladen hat.">
 <meta name="color-scheme" content="light dark">
 <script>
 // The page follows the device, or a choice made here before, kept in this browser and sent nowhere.
@@ -58,7 +58,7 @@ th{width:4.5rem;color:var(--mute)}td div{display:flex;align-items:center;gap:.6r
 <p class="mute" id="when"></p>
 <section id="days" hidden><h2>Gesamtzahl, Tag für Tag</h2><figure><svg id="plot" role="img" tabindex="0"></svg><div id="tip"></div></figure></section>
 <section id="versions" hidden><h2>Nach Version</h2><table><tbody id="rows"></tbody></table></section>
-<div class="note"><p>Das sind Downloads, keine Personen. Updates, wiederholte Downloads, Bots und unsere eigenen Prüfungen zählen mit.</p><p>GitHub zählt sie. Einmal am Tag speichern wir Datum, Version und Anzahl, und nichts darüber, wer heruntergeladen hat. <a href="/stats/downloads.csv">Alle Zahlen</a></p></div>
+<div class="note"><p>Das sind Downloads, keine Personen. Updates, wiederholte Downloads, Bots und unsere eigenen Prüfungen zählen mit.</p><p>GitHub zählt sie. Einmal am Tag und bei jeder neuen Version speichern wir Datum, Version und Anzahl, und nichts darüber, wer heruntergeladen hat. <a href="/stats/downloads.csv">Alle Zahlen</a></p></div>
 </main>
 <script>
 const $=x=>document.getElementById(x),lang=document.documentElement.lang,w={"on": "Aktualisiert am", "err": "Die Zahlen konnten nicht geladen werden."};
