@@ -242,4 +242,26 @@
     <string name="news_close_desc">پہلی اسکرین پر بیک دبا کر لاگ آؤٹ کیے بغیر Stream سے نکل سکتے ہیں۔</string>
     <string name="news_lists_desc">فلمیں، سیریز اور چینلز اکٹھے کریں۔ ہر فہرست ہوم پر ایک قطار ہے۔</string>
     <string name="news_tracks_desc">فلم، سیریز یا چینل کے لیے ایک بار منتخب کریں، Stream یاد رکھے گا۔</string>
+    <string name="pin_lock">پن لاک</string>
+    <string name="pin_lock_desc">اس آلے پر زمرے، فلمیں، سیریز اور چینل لاک کریں۔</string>
+    <string name="pin_new">ایک پن منتخب کریں</string>
+    <string name="pin_again">اسے دوبارہ لکھیں</string>
+    <string name="pin_enter">اپنا پن درج کریں</string>
+    <string name="pin_different">دونوں پن مختلف ہیں۔ دوبارہ شروع کریں۔</string>
+    <string name="pin_wrong">غلط پن۔ باقی کوششیں: %d</string>
+    <string name="pin_wait">بہت زیادہ غلط کوششیں۔ %s انتظار کریں</string>
+    <string name="pin_forgotten">بھولا ہوا پن واپس نہیں مل سکتا۔ آپ کو ایپ کا ڈیٹا صاف کرنا ہوگا، جس سے پروفائلز، پسندیدہ اور سرگزشت بھی حذف ہو جائیں گے۔</string>
+    <string name="pin_change">پن تبدیل کریں</string>
+    <string name="pin_off">پن لاک بند کریں</string>
+    <string name="pin_off_ask">لاک کی ہوئی ہر چیز سب کے لیے کھل جائے گی۔ چھپے ہوئے زمرے چھپے رہیں گے، اور دوبارہ پن لگانے پر لاک واپس آ جائیں گے۔</string>
+    <string name="pin_lock_it">پن سے لاک کریں</string>
+    <string name="pin_show">دکھائیں</string>
+    <string name="pin_hide">چھپائیں</string>
+    <string name="pin_categories">زمرے</string>
+    <string name="pin_titles">عنوانات</string>
+    <string name="locked">لاک ہے</string>
+    <string name="lock_now">ابھی لاک کریں</string>
+    <string name="category_locked">اس کا پورا زمرہ لاک ہے۔ اسے ترتیبات میں \"لاک ہے\" سے ان لاک کریں۔</string>
+    <string name="reminder_private">جو آپ دیکھنا چاہتے تھے وہ شروع ہونے والا ہے</string>
+    <string name="pin_edit_hint">OK چھپاتا یا لاک کرتا ہے۔ بائیں اور دائیں بٹن اوپر یا نیچے لے جاتے ہیں۔</string>
 </resources>

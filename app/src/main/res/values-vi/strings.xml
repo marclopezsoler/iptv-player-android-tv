@@ -242,4 +242,26 @@
     <string name="news_close_desc">Nút Quay lại ở màn hình đầu có thể thoát Stream mà không đăng xuất.</string>
     <string name="news_lists_desc">Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.</string>
     <string name="news_tracks_desc">Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.</string>
+    <string name="pin_lock">Khóa bằng mã PIN</string>
+    <string name="pin_lock_desc">Khóa danh mục, phim, phim bộ và kênh trên thiết bị này.</string>
+    <string name="pin_new">Chọn mã PIN</string>
+    <string name="pin_again">Nhập lại lần nữa</string>
+    <string name="pin_enter">Nhập mã PIN</string>
+    <string name="pin_different">Hai mã PIN không khớp. Hãy bắt đầu lại.</string>
+    <string name="pin_wrong">Sai mã PIN. Số lần thử còn lại: %d</string>
+    <string name="pin_wait">Nhập sai quá nhiều lần. Hãy đợi %s</string>
+    <string name="pin_forgotten">Không thể khôi phục mã PIN đã quên. Bạn sẽ phải xóa dữ liệu ứng dụng, việc này cũng xóa hồ sơ, mục yêu thích và nhật ký xem.</string>
+    <string name="pin_change">Đổi mã PIN</string>
+    <string name="pin_off">Tắt khóa bằng mã PIN</string>
+    <string name="pin_off_ask">Mọi thứ đang khóa sẽ mở cho bất kỳ ai. Danh mục đã ẩn vẫn ẩn, và các khóa sẽ trở lại nếu bạn đặt lại mã PIN.</string>
+    <string name="pin_lock_it">Khóa bằng mã PIN</string>
+    <string name="pin_show">Hiện</string>
+    <string name="pin_hide">Ẩn</string>
+    <string name="pin_categories">Danh mục</string>
+    <string name="pin_titles">Tựa đề</string>
+    <string name="locked">Đã khóa</string>
+    <string name="lock_now">Khóa ngay</string>
+    <string name="category_locked">Cả danh mục này đang bị khóa. Mở khóa trong Cài đặt, mục \"Đã khóa\".</string>
+    <string name="reminder_private">Nội dung bạn muốn xem sắp bắt đầu</string>
+    <string name="pin_edit_hint">Nhấn OK để ẩn hoặc khóa. Nhấn trái, phải để chuyển lên hoặc xuống.</string>
 </resources>

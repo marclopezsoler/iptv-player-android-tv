@@ -242,4 +242,26 @@
     <string name="news_close_desc">İlk ekranda Geri tuşu, oturumu kapatmadan Stream\'den çıkmanı sağlar.</string>
     <string name="news_lists_desc">Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa\'da bir sıradır.</string>
     <string name="news_tracks_desc">Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.</string>
+    <string name="pin_lock">PIN kilidi</string>
+    <string name="pin_lock_desc">Bu cihazda kategorileri, filmleri, dizileri ve kanalları kilitleyin.</string>
+    <string name="pin_new">Bir PIN seçin</string>
+    <string name="pin_again">Tekrar yazın</string>
+    <string name="pin_enter">PIN\'inizi girin</string>
+    <string name="pin_different">İki PIN farklı. Baştan başlayın.</string>
+    <string name="pin_wrong">Yanlış PIN. Kalan deneme: %d</string>
+    <string name="pin_wait">Çok fazla yanlış deneme. Bekleyin: %s</string>
+    <string name="pin_forgotten">Unutulan PIN kurtarılamaz. Uygulamanın verilerini temizlemeniz gerekir; bu, profilleri, favorileri ve geçmişi de siler.</string>
+    <string name="pin_change">PIN\'i değiştir</string>
+    <string name="pin_off">PIN kilidini kapat</string>
+    <string name="pin_off_ask">Kilitli olan her şey herkese açık olur. Gizli kategoriler gizli kalır; yeniden PIN belirlerseniz kilitler geri gelir.</string>
+    <string name="pin_lock_it">PIN ile kilitle</string>
+    <string name="pin_show">Göster</string>
+    <string name="pin_hide">Gizle</string>
+    <string name="pin_categories">Kategoriler</string>
+    <string name="pin_titles">Başlıklar</string>
+    <string name="locked">Kilitli</string>
+    <string name="lock_now">Şimdi kilitle</string>
+    <string name="category_locked">Kategorinin tamamı kilitli. Kilidi şuradan açın: Ayarlar, \"Kilitli\".</string>
+    <string name="reminder_private">İzlemek istediğiniz bir şey başlamak üzere</string>
+    <string name="pin_edit_hint">OK gizler veya kilitler. Sol ve sağ, yukarı veya aşağı taşır.</string>
 </resources>

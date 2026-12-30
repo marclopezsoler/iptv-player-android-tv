@@ -241,3 +241,25 @@ news_next_desc|在最后半分钟提示。
 news_close_desc|在第一个页面按返回，可离开 Stream 而不退出登录。
 news_lists_desc|将电影、剧集和频道归类。每个列表在首页显示为一行。
 news_tracks_desc|为电影、剧集或频道选择一次，Stream 就会记住。
+pin_lock|PIN 码锁
+pin_lock_desc|在此设备上锁定分类、电影、剧集和频道。
+pin_new|设置 PIN 码
+pin_again|再输入一次
+pin_enter|输入 PIN 码
+pin_different|两次输入的 PIN 码不同，请重新开始。
+pin_wrong|PIN 码错误。剩余次数：%d
+pin_wait|错误次数过多，请等待 %s
+pin_forgotten|忘记的 PIN 码无法找回。您需要清除应用数据，这也会删除个人资料、收藏和观看记录。
+pin_change|更改 PIN 码
+pin_off|关闭 PIN 码锁
+pin_off_ask|所有已锁定的内容将对任何人开放。隐藏的分类仍会隐藏；重新设置 PIN 码后，锁定会恢复。
+pin_lock_it|用 PIN 码锁定
+pin_show|显示
+pin_hide|隐藏
+pin_categories|分类
+pin_titles|影片与频道
+locked|已锁定
+lock_now|立即锁定
+category_locked|整个分类已锁定。请在“设置”的“已锁定”中解锁。
+reminder_private|您想看的内容即将开始
+pin_edit_hint|按 OK 隐藏或锁定，按左右键上移或下移。

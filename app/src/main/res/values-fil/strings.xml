@@ -242,4 +242,26 @@
     <string name="news_close_desc">Ang Back sa unang screen ay puwedeng umalis sa Stream nang hindi nagla-log out.</string>
     <string name="news_lists_desc">Pagsamahin ang mga pelikula, serye at channel. Bawat listahan ay isang hanay sa Home.</string>
     <string name="news_tracks_desc">Pumili nang isang beses para sa pelikula, serye o channel, at tatandaan ito ng Stream.</string>
+    <string name="pin_lock">PIN lock</string>
+    <string name="pin_lock_desc">I-lock ang mga kategorya, pelikula, serye at channel sa device na ito.</string>
+    <string name="pin_new">Pumili ng PIN</string>
+    <string name="pin_again">I-type itong muli</string>
+    <string name="pin_enter">Ilagay ang iyong PIN</string>
+    <string name="pin_different">Magkaiba ang dalawang PIN. Magsimula ulit.</string>
+    <string name="pin_wrong">Maling PIN. Natitirang subok: %d</string>
+    <string name="pin_wait">Masyadong maraming maling subok. Maghintay ng %s</string>
+    <string name="pin_forgotten">Hindi na mababawi ang nakalimutang PIN. Kakailanganin mong i-clear ang data ng app, na magbubura rin sa mga profile, paborito at history.</string>
+    <string name="pin_change">Palitan ang PIN</string>
+    <string name="pin_off">I-off ang PIN lock</string>
+    <string name="pin_off_ask">Mabubuksan ng kahit sino ang lahat ng naka-lock. Mananatiling nakatago ang mga nakatagong kategorya, at babalik ang mga lock kung magtatakda ka ulit ng PIN.</string>
+    <string name="pin_lock_it">I-lock gamit ang PIN</string>
+    <string name="pin_show">Ipakita</string>
+    <string name="pin_hide">Itago</string>
+    <string name="pin_categories">Mga kategorya</string>
+    <string name="pin_titles">Mga pamagat</string>
+    <string name="locked">Naka-lock</string>
+    <string name="lock_now">I-lock ngayon</string>
+    <string name="category_locked">Naka-lock ang buong kategorya nito. I-unlock ito sa Mga Setting, sa ilalim ng \"Naka-lock\".</string>
+    <string name="reminder_private">Magsisimula na ang isang bagay na gusto mong panoorin</string>
+    <string name="pin_edit_hint">OK para itago o i-lock. Kaliwa at kanan para ilipat pataas o pababa.</string>
 </resources>

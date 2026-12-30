@@ -243,8 +243,9 @@ private fun Picker(modifier: Modifier, onBack: () -> Unit, onPick: (Item) -> Uni
     val groups by produceState<List<Group>?>(null) {
         val all = repo.profiles().first()
         value = (all.filter { it.id == mine.id } + all.filter { it.id != mine.id }).flatMap { p ->
+            val shut = repo.dao.shutCategories(p.id).first().filter { it.kind == Kind.LIVE }.map { it.remoteId }
             val favourites = if (repo.dao.favourites(p.id, Kind.LIVE).first().isEmpty()) emptyList() else listOf(Group(p, null))
-            favourites + repo.dao.categoriesOnce(p.id, Kind.LIVE).filter { !it.hidden }.map { Group(p, it) }
+            favourites + repo.dao.categoriesOnce(p.id, Kind.LIVE).filter { !it.hidden && it.remoteId !in shut }.map { Group(p, it) }
         }
     }
     val chosen = group

@@ -242,4 +242,26 @@
     <string name="news_close_desc">Înapoi pe primul ecran permite ieșirea din Stream fără deconectare.</string>
     <string name="news_lists_desc">Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.</string>
     <string name="news_tracks_desc">Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.</string>
+    <string name="pin_lock">Blocare cu PIN</string>
+    <string name="pin_lock_desc">Blochează categorii, filme, seriale și canale pe acest dispozitiv.</string>
+    <string name="pin_new">Alege un PIN</string>
+    <string name="pin_again">Scrie-l din nou</string>
+    <string name="pin_enter">Introdu PIN-ul</string>
+    <string name="pin_different">Cele două PIN-uri sunt diferite. Ia-o de la capăt.</string>
+    <string name="pin_wrong">PIN greșit. Încercări rămase: %d</string>
+    <string name="pin_wait">Prea multe încercări greșite. Așteaptă %s</string>
+    <string name="pin_forgotten">Un PIN uitat nu poate fi recuperat. Ar trebui să ștergi datele aplicației, ceea ce șterge și profilurile, favoritele și istoricul.</string>
+    <string name="pin_change">Schimbă PIN-ul</string>
+    <string name="pin_off">Dezactivează blocarea cu PIN</string>
+    <string name="pin_off_ask">Tot ce este blocat va fi deschis oricui. Categoriile ascunse rămân ascunse, iar blocările revin dacă setezi din nou un PIN.</string>
+    <string name="pin_lock_it">Blochează cu PIN</string>
+    <string name="pin_show">Afișează</string>
+    <string name="pin_hide">Ascunde</string>
+    <string name="pin_categories">Categorii</string>
+    <string name="pin_titles">Titluri</string>
+    <string name="locked">Blocat</string>
+    <string name="lock_now">Blochează acum</string>
+    <string name="category_locked">Toată categoria este blocată. Deblocheaz-o în Setări, la „Blocat”.</string>
+    <string name="reminder_private">Ceva ce voiai să vezi începe în curând</string>
+    <string name="pin_edit_hint">OK ascunde sau blochează. Stânga și dreapta mută în sus sau în jos.</string>
 </resources>

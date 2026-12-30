@@ -242,4 +242,26 @@
     <string name="news_close_desc">Tagasi esimesel kuval laseb Streamist lahkuda ilma välja logimata.</string>
     <string name="news_lists_desc">Koonda filme, sarju ja kanaleid. Iga loend on rida Avalehel.</string>
     <string name="news_tracks_desc">Vali filmi, sarja või kanali jaoks üks kord ja Stream jätab meelde.</string>
+    <string name="pin_lock">PIN-lukk</string>
+    <string name="pin_lock_desc">Lukusta selles seadmes kategooriaid, filme, sarju ja kanaleid.</string>
+    <string name="pin_new">Vali PIN</string>
+    <string name="pin_again">Sisesta see uuesti</string>
+    <string name="pin_enter">Sisesta PIN</string>
+    <string name="pin_different">PIN-koodid on erinevad. Alusta uuesti.</string>
+    <string name="pin_wrong">Vale PIN. Katseid jäänud: %d</string>
+    <string name="pin_wait">Liiga palju valesid katseid. Oota %s</string>
+    <string name="pin_forgotten">Unustatud PIN-i ei saa taastada. Peaksid kustutama rakenduse andmed ning koos nendega profiilid, lemmikud ja ajaloo.</string>
+    <string name="pin_change">Muuda PIN-i</string>
+    <string name="pin_off">Lülita PIN-lukk välja</string>
+    <string name="pin_off_ask">Kõik lukustatu on siis kõigile avatud. Peidetud kategooriad jäävad peidetuks ja lukud tulevad tagasi, kui määrad uuesti PIN-i.</string>
+    <string name="pin_lock_it">Lukusta PIN-iga</string>
+    <string name="pin_show">Kuva</string>
+    <string name="pin_hide">Peida</string>
+    <string name="pin_categories">Kategooriad</string>
+    <string name="pin_titles">Pealkirjad</string>
+    <string name="locked">Lukustatud</string>
+    <string name="lock_now">Lukusta kohe</string>
+    <string name="category_locked">Kogu kategooria on lukustatud. Ava see jaotises Seaded, „Lukustatud“ all.</string>
+    <string name="reminder_private">Miski, mida tahtsid vaadata, algab kohe</string>
+    <string name="pin_edit_hint">OK peidab või lukustab. Vasak ja parem nool liigutavad üles või alla.</string>
 </resources>

@@ -57,15 +57,16 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
         m.values["text"] = text; m.values["results"] = results; asked = text
         only = ALL; m.values["only"] = ALL
     }
-    val corners by loaded(m, "corners") { app.repo.corners(p) }
+    val version by app.repo.refresh.collectAsState()
+    val corners by loaded(m, "corners", version.version) { app.repo.corners(p) }
     var recent by remember(text.isBlank()) { mutableStateOf(app.prefs.searches(p.id)) }
     val liked by remember(p.id) { combine(Kind.entries.map { app.repo.dao.favourites(p.id, it) }) { l -> l.flatMap { it }.mapTo(HashSet<String>()) { "${it.kind}/${it.key}" } } }.collectAsState(emptySet<String>())
     val scope = rememberCoroutineScope()
     val like = { i: Item -> scope.launch { app.repo.toggleFavourite(p.id, i.kind, i.key) }; Unit }
     // Every way out through a result counts as a search worth remembering.
-    fun leave(adult: Boolean, to: Route) { if (!adult) app.prefs.searched(p.id, text); nav.push(to) }
-    fun open(i: Item) = leave(i.adult, if (i.kind == Kind.LIVE) Route.Channel(i, results.channels.takeIf { i in it } ?: listOf(i)) else Route.Details(i))
-    fun open(x: OnAir) = leave(x.channel.adult, Route.Channel(x.channel, listOf(x.channel)))
+    fun leave(i: Item, to: Route) { app.searched(p.id, text, i); nav.push(to) }
+    fun open(i: Item) = leave(i, if (i.kind == Kind.LIVE) Route.Channel(i, results.channels.takeIf { i in it } ?: listOf(i)) else Route.Details(i))
+    fun open(x: OnAir) = leave(x.channel, Route.Channel(x.channel, listOf(x.channel)))
     val start = if (pad) 24.dp else Side
 
     val body: LazyListScope.() -> Unit = {
@@ -230,7 +231,7 @@ private fun Best(m: ScreenMemory, item: Item, modifier: Modifier, liked: Boolean
             Text(item.title, Modifier.padding(top = 3.dp, bottom = 12.dp), style = Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(Modifier.focusGroup(), Arrangement.spacedBy(if (Hand.phone) 7.dp else 9.dp), Alignment.CenterVertically) {
                 // A series needs an episode, which its own page offers.
-                if (item.kind != Kind.SERIES) Pill(m, "best/play", stringResource(R.string.play), { if (item.kind == Kind.LIVE) onOpen() else { app.prefs.takeIf { !item.adult }?.searched(profile.id, item.title); scope.launch { nav.push(app.repo.dao.resume(item)) } } }, Modifier.weight(1f, fill = false), icon = Ph.Play, small = Hand.phone)
+                if (item.kind != Kind.SERIES) Pill(m, "best/play", stringResource(R.string.play), { if (item.kind == Kind.LIVE) onOpen() else { app.searched(profile.id, item.title, item); scope.launch { nav.push(app.repo.dao.resume(item)) } } }, Modifier.weight(1f, fill = false), icon = Ph.Play, small = Hand.phone)
                 if (item.kind != Kind.LIVE) Pill(m, "best/details", stringResource(R.string.details), onOpen, Modifier.weight(1f, fill = false), icon = if (Hand.phone) null else Ph.Info, small = Hand.phone)
                 RoundButton(m, "best/fav", if (liked) Ph.HeartOn else Ph.Heart, stringResource(if (liked) R.string.remove_favourite else R.string.add_favourite), small = true, onClick = onLike)
             }

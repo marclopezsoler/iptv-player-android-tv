@@ -241,3 +241,25 @@ news_next_desc|마지막 30초 동안 표시됩니다.
 news_close_desc|첫 화면에서 뒤로를 누르면 로그아웃하지 않고 Stream을 닫을 수 있습니다.
 news_lists_desc|영화, 시리즈, 채널을 묶어 보세요. 목록마다 홈에 한 줄로 표시됩니다.
 news_tracks_desc|영화, 시리즈, 채널마다 한 번만 고르면 Stream이 기억합니다.
+pin_lock|PIN 잠금
+pin_lock_desc|이 기기에서 카테고리, 영화, 시리즈, 채널을 잠급니다.
+pin_new|PIN을 정하세요
+pin_again|다시 입력하세요
+pin_enter|PIN을 입력하세요
+pin_different|두 PIN이 다릅니다. 처음부터 다시 하세요.
+pin_wrong|PIN이 틀렸습니다. 남은 횟수: %d
+pin_wait|잘못된 시도가 너무 많습니다. %s 기다리세요
+pin_forgotten|잊어버린 PIN은 복구할 수 없습니다. 앱 데이터를 지워야 하며, 그러면 프로필, 즐겨찾기, 기록도 삭제됩니다.
+pin_change|PIN 변경
+pin_off|PIN 잠금 끄기
+pin_off_ask|잠긴 항목이 모두 누구에게나 열립니다. 숨긴 카테고리는 계속 숨겨지고, PIN을 다시 설정하면 잠금도 돌아옵니다.
+pin_lock_it|PIN으로 잠그기
+pin_show|표시
+pin_hide|숨기기
+pin_categories|카테고리
+pin_titles|제목
+locked|잠김
+lock_now|지금 잠그기
+category_locked|카테고리 전체가 잠겨 있습니다. 설정의 '잠김'에서 잠금을 해제하세요.
+reminder_private|보고 싶어 하신 방송이 곧 시작합니다
+pin_edit_hint|OK로 숨기거나 잠그고, 왼쪽/오른쪽으로 위아래로 옮깁니다.

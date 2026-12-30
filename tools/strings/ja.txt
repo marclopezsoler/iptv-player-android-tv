@@ -241,3 +241,25 @@ news_next_desc|最後の 30 秒に表示されます。
 news_close_desc|最初の画面で「戻る」を押すと、ログアウトせずに Stream を終了できます。
 news_lists_desc|映画、シリーズ、チャンネルをまとめられます。リストはそれぞれホームの1列になります。
 news_tracks_desc|映画、シリーズ、チャンネルごとに一度選ぶと、Streamが覚えます。
+pin_lock|PINロック
+pin_lock_desc|このデバイスのカテゴリ、映画、シリーズ、チャンネルをロックします。
+pin_new|PINを決めてください
+pin_again|もう一度入力してください
+pin_enter|PINを入力してください
+pin_different|2つのPINが一致しません。最初からやり直してください。
+pin_wrong|PINが違います。残り回数: %d
+pin_wait|間違いが多すぎます。%sお待ちください
+pin_forgotten|忘れたPINは復元できません。アプリのデータを消去する必要があり、プロフィール、お気に入り、履歴も削除されます。
+pin_change|PINを変更
+pin_off|PINロックをオフにする
+pin_off_ask|ロック中のものはすべて誰でも開けるようになります。非表示のカテゴリは非表示のままです。もう一度PINを設定するとロックも元に戻ります。
+pin_lock_it|PINでロック
+pin_show|表示
+pin_hide|非表示
+pin_categories|カテゴリ
+pin_titles|タイトル
+locked|ロック中
+lock_now|今すぐロック
+category_locked|カテゴリ全体がロックされています。設定の「ロック中」で解除できます。
+reminder_private|見たかった番組がまもなく始まります
+pin_edit_hint|OKで非表示またはロック、左右で上下に移動します。

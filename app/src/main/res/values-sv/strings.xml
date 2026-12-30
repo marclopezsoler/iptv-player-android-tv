@@ -242,4 +242,26 @@
     <string name="news_close_desc">Bakåt på första skärmen kan stänga Stream utan att logga ut.</string>
     <string name="news_lists_desc">Samla filmer, serier och kanaler. Varje lista är en rad på Hem.</string>
     <string name="news_tracks_desc">Välj dem en gång för en film, serie eller kanal så minns Stream det.</string>
+    <string name="pin_lock">PIN-lås</string>
+    <string name="pin_lock_desc">Lås kategorier, filmer, serier och kanaler på den här enheten.</string>
+    <string name="pin_new">Välj en PIN-kod</string>
+    <string name="pin_again">Skriv den igen</string>
+    <string name="pin_enter">Ange din PIN-kod</string>
+    <string name="pin_different">PIN-koderna är olika. Börja om.</string>
+    <string name="pin_wrong">Fel PIN-kod. Försök kvar: %d</string>
+    <string name="pin_wait">För många felaktiga försök. Vänta %s</string>
+    <string name="pin_forgotten">En glömd PIN-kod kan inte återställas. Du skulle behöva rensa appens data, vilket även raderar profiler, favoriter och historik.</string>
+    <string name="pin_change">Byt PIN-kod</string>
+    <string name="pin_off">Stäng av PIN-lås</string>
+    <string name="pin_off_ask">Allt som är låst blir öppet för alla. Dolda kategorier förblir dolda, och låsen kommer tillbaka om du väljer en PIN-kod igen.</string>
+    <string name="pin_lock_it">Lås med PIN-kod</string>
+    <string name="pin_show">Visa</string>
+    <string name="pin_hide">Dölj</string>
+    <string name="pin_categories">Kategorier</string>
+    <string name="pin_titles">Titlar</string>
+    <string name="locked">Låst</string>
+    <string name="lock_now">Lås nu</string>
+    <string name="category_locked">Hela kategorin är låst. Lås upp den i Inställningar, under ”Låst”.</string>
+    <string name="reminder_private">Något du ville se börjar strax</string>
+    <string name="pin_edit_hint">OK döljer eller låser. Vänster och höger flyttar uppåt eller nedåt.</string>
 </resources>

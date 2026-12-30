@@ -241,3 +241,25 @@ news_next_desc|Se ofrece durante el último medio minuto.
 news_close_desc|Atrás en la primera pantalla permite salir de Stream sin cerrar la sesión.
 news_lists_desc|Agrupa películas, series y canales. Cada lista es una fila en Inicio.
 news_tracks_desc|Elígelos una vez para una película, serie o canal y Stream lo recuerda.
+pin_lock|Bloqueo con PIN
+pin_lock_desc|Bloquea categorías, películas, series y canales en este dispositivo.
+pin_new|Elige un PIN
+pin_again|Escríbelo otra vez
+pin_enter|Escribe tu PIN
+pin_different|Los dos PIN no coinciden. Empieza de nuevo.
+pin_wrong|PIN incorrecto. Intentos restantes: %d
+pin_wait|Demasiados intentos fallidos. Espera %s
+pin_forgotten|Un PIN olvidado no se puede recuperar. Tendrías que borrar los datos de la aplicación, y eso también elimina los perfiles, los favoritos y el historial.
+pin_change|Cambiar PIN
+pin_off|Desactivar el bloqueo con PIN
+pin_off_ask|Todo lo bloqueado quedará abierto para cualquiera. Las categorías ocultas siguen ocultas, y los bloqueos vuelven si pones un PIN de nuevo.
+pin_lock_it|Bloquear con PIN
+pin_show|Mostrar
+pin_hide|Ocultar
+pin_categories|Categorías
+pin_titles|Títulos
+locked|Bloqueado
+lock_now|Bloquear ahora
+category_locked|Toda la categoría está bloqueada. Desbloquéala en Ajustes, en «Bloqueado».
+reminder_private|Algo que querías ver está a punto de empezar
+pin_edit_hint|OK para ocultar o bloquear. Izquierda y derecha la mueven arriba o abajo.

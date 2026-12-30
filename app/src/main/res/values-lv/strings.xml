@@ -242,4 +242,26 @@
     <string name="news_close_desc">“Atpakaļ” pirmajā ekrānā ļauj iziet no Stream, neizrakstoties.</string>
     <string name="news_lists_desc">Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.</string>
     <string name="news_tracks_desc">Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.</string>
+    <string name="pin_lock">PIN slēdzene</string>
+    <string name="pin_lock_desc">Bloķējiet kategorijas, filmas, seriālus un kanālus šajā ierīcē.</string>
+    <string name="pin_new">Izvēlieties PIN</string>
+    <string name="pin_again">Ievadiet to vēlreiz</string>
+    <string name="pin_enter">Ievadiet PIN</string>
+    <string name="pin_different">Abi PIN kodi atšķiras. Sāciet no jauna.</string>
+    <string name="pin_wrong">Nepareizs PIN. Atlikušie mēģinājumi: %d</string>
+    <string name="pin_wait">Pārāk daudz nepareizu mēģinājumu. Uzgaidiet %s</string>
+    <string name="pin_forgotten">Aizmirstu PIN nevar atgūt. Būtu jānotīra lietotnes dati, un tas izdzēš arī profilus, izlasi un vēsturi.</string>
+    <string name="pin_change">Mainīt PIN</string>
+    <string name="pin_off">Izslēgt PIN slēdzeni</string>
+    <string name="pin_off_ask">Viss bloķētais būs pieejams ikvienam. Paslēptās kategorijas paliks paslēptas, un bloķējumi atgriezīsies, ja atkal iestatīsiet PIN.</string>
+    <string name="pin_lock_it">Bloķēt ar PIN</string>
+    <string name="pin_show">Rādīt</string>
+    <string name="pin_hide">Paslēpt</string>
+    <string name="pin_categories">Kategorijas</string>
+    <string name="pin_titles">Nosaukumi</string>
+    <string name="locked">Bloķēts</string>
+    <string name="lock_now">Bloķēt tūlīt</string>
+    <string name="category_locked">Bloķēta visa kategorija. Atbloķējiet to šeit: Iestatījumi, “Bloķēts”.</string>
+    <string name="reminder_private">Drīz sāksies kaut kas, ko vēlējāties skatīties</string>
+    <string name="pin_edit_hint">OK paslēpj vai bloķē. Pa kreisi un pa labi pārvieto augšup vai lejup.</string>
 </resources>

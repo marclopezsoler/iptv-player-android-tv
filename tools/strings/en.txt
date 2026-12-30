@@ -241,3 +241,25 @@ news_next_desc|Offered during the last half minute.
 news_close_desc|Back on the first screen can leave Stream without logging out.
 news_lists_desc|Group films, series and channels. Each list is a row on Home.
 news_tracks_desc|Pick them once for a film, series or channel, and Stream remembers.
+pin_lock|PIN lock
+pin_lock_desc|Lock categories, films, series and channels on this device.
+pin_new|Choose a PIN
+pin_again|Type it again
+pin_enter|Enter your PIN
+pin_different|The two PINs are different. Start again.
+pin_wrong|Wrong PIN. Tries left: %d
+pin_wait|Too many wrong tries. Wait %s
+pin_forgotten|A forgotten PIN cannot be recovered. You would have to clear the app’s data, which also deletes profiles, favourites and history.
+pin_change|Change PIN
+pin_off|Turn off PIN lock
+pin_off_ask|Everything locked will be open to anyone. Hidden categories stay hidden, and the locks return if you set a PIN again.
+pin_lock_it|Lock with PIN
+pin_show|Show
+pin_hide|Hide
+pin_categories|Categories
+pin_titles|Titles
+locked|Locked
+lock_now|Lock now
+category_locked|Its whole category is locked. Unlock it in Settings, under Locked.
+reminder_private|Something you wanted to watch is about to start
+pin_edit_hint|OK to hide or lock. Left and right move it up or down.

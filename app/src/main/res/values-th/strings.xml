@@ -242,4 +242,26 @@
     <string name="news_close_desc">ปุ่มย้อนกลับที่หน้าจอแรกปิด Stream ได้โดยไม่ต้องออกจากระบบ</string>
     <string name="news_lists_desc">จัดกลุ่มภาพยนตร์ ซีรีส์ และช่อง แต่ละรายการจะเป็นหนึ่งแถวในหน้าแรก</string>
     <string name="news_tracks_desc">เลือกครั้งเดียวสำหรับภาพยนตร์ ซีรีส์ หรือช่อง แล้ว Stream จะจำไว้</string>
+    <string name="pin_lock">ล็อกด้วย PIN</string>
+    <string name="pin_lock_desc">ล็อกหมวดหมู่ ภาพยนตร์ ซีรีส์ และช่องบนอุปกรณ์นี้</string>
+    <string name="pin_new">เลือก PIN</string>
+    <string name="pin_again">พิมพ์อีกครั้ง</string>
+    <string name="pin_enter">ใส่ PIN ของคุณ</string>
+    <string name="pin_different">PIN ทั้งสองไม่ตรงกัน เริ่มใหม่อีกครั้ง</string>
+    <string name="pin_wrong">PIN ไม่ถูกต้อง ลองได้อีก: %d</string>
+    <string name="pin_wait">ใส่ผิดหลายครั้งเกินไป รอ %s</string>
+    <string name="pin_forgotten">PIN ที่ลืมแล้วกู้คืนไม่ได้ คุณจะต้องล้างข้อมูลของแอป ซึ่งจะลบโปรไฟล์ รายการโปรด และประวัติด้วย</string>
+    <string name="pin_change">เปลี่ยน PIN</string>
+    <string name="pin_off">ปิดการล็อกด้วย PIN</string>
+    <string name="pin_off_ask">ทุกอย่างที่ล็อกไว้จะเปิดให้ทุกคนดูได้ หมวดหมู่ที่ซ่อนจะยังซ่อนอยู่ และการล็อกจะกลับมาหากคุณตั้ง PIN อีกครั้ง</string>
+    <string name="pin_lock_it">ล็อกด้วย PIN</string>
+    <string name="pin_show">แสดง</string>
+    <string name="pin_hide">ซ่อน</string>
+    <string name="pin_categories">หมวดหมู่</string>
+    <string name="pin_titles">ชื่อเรื่อง</string>
+    <string name="locked">ล็อกอยู่</string>
+    <string name="lock_now">ล็อกเลย</string>
+    <string name="category_locked">ทั้งหมวดหมู่นี้ถูกล็อก ปลดล็อกได้ที่ การตั้งค่า ในส่วน \"ล็อกอยู่\"</string>
+    <string name="reminder_private">รายการที่คุณอยากดูกำลังจะเริ่ม</string>
+    <string name="pin_edit_hint">กด OK เพื่อซ่อนหรือล็อก กดซ้ายหรือขวาเพื่อเลื่อนขึ้นหรือลง</string>
 </resources>

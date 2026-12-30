@@ -242,4 +242,26 @@
     <string name="news_close_desc">Atrás na primeira pantalla permite saír de Stream sen pechar a sesión.</string>
     <string name="news_lists_desc">Agrupa películas, series e canles. Cada lista é unha fila en Inicio.</string>
     <string name="news_tracks_desc">Escólleos unha vez para unha película, serie ou canle e Stream lémbrao.</string>
+    <string name="pin_lock">Bloqueo con PIN</string>
+    <string name="pin_lock_desc">Bloquea categorías, películas, series e canles neste dispositivo.</string>
+    <string name="pin_new">Escolle un PIN</string>
+    <string name="pin_again">Escríbeo outra vez</string>
+    <string name="pin_enter">Escribe o teu PIN</string>
+    <string name="pin_different">Os dous PIN non coinciden. Comeza de novo.</string>
+    <string name="pin_wrong">PIN incorrecto. Intentos restantes: %d</string>
+    <string name="pin_wait">Demasiados intentos errados. Agarda %s</string>
+    <string name="pin_forgotten">Un PIN esquecido non se pode recuperar. Terías que borrar os datos da aplicación, e iso tamén elimina os perfís, os favoritos e o historial.</string>
+    <string name="pin_change">Cambiar o PIN</string>
+    <string name="pin_off">Desactivar o bloqueo con PIN</string>
+    <string name="pin_off_ask">Todo o bloqueado quedará aberto para calquera. As categorías ocultas seguen ocultas, e os bloqueos volven se pos un PIN de novo.</string>
+    <string name="pin_lock_it">Bloquear con PIN</string>
+    <string name="pin_show">Mostrar</string>
+    <string name="pin_hide">Ocultar</string>
+    <string name="pin_categories">Categorías</string>
+    <string name="pin_titles">Títulos</string>
+    <string name="locked">Bloqueado</string>
+    <string name="lock_now">Bloquear agora</string>
+    <string name="category_locked">Toda a categoría está bloqueada. Desbloquéaa en Axustes, en «Bloqueado».</string>
+    <string name="reminder_private">Algo que querías ver está a piques de comezar</string>
+    <string name="pin_edit_hint">OK para ocultar ou bloquear. Esquerda e dereita móvena arriba ou abaixo.</string>
 </resources>

@@ -43,6 +43,22 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     private val db by lazy { Db.open(this, secrets) }
     val repo by lazy { Repository(db.dao(), http, secrets, filesDir) }
     val prefs by lazy { Prefs(this) }
+    val locks by lazy { Locks(repo.dao, secrets, android.os.SystemClock::elapsedRealtime) }
+    class GateState(val shut: Boolean)
+    /** Null until it has been read. */
+    val gate: StateFlow<GateState?> by lazy { locks.state.map { it?.shut == true }.distinctUntilChanged().withIndex().onEach { if (it.index > 0) repo.changed() }.map { GateState(it.value) }.stateIn(scope, SharingStarted.Eagerly, null) }
+    /** Locks again what the PIN had opened, and goes back to the start: any screen may still show some of it. */
+    fun shut(nav: xyz.marclopez.stream.ui.Navigator) {
+        scope.launch {
+            if (repo.dao.gate()?.shut != false) return@launch
+            locks.shut()
+            withContext(Dispatchers.Main) { current = null; before = null; if (!prefs.closed) nav.reset(Route.Main) }
+        }
+    }
+    /** Remembers a search, unless it led to something locked. */
+    fun searched(profile: Long, text: String, item: Item) {
+        if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
+    }
     val updates by lazy { Updates(this, http) }
     val nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) }
     val homeArt by lazy { HomeArt(this) }
@@ -107,13 +123,14 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
         scope.launch { repo.onChange = ::syncSoon }
+        scope.launch { gate }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first
             combine(repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
                 .flatMapLatest { p ->
                     if (p == null) flowOf(emptyList())
-                    else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), repo.dao.categories(p, Kind.LIVE), repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
+                    else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), combine(repo.dao.categories(p, Kind.LIVE), repo.dao.lockRows(p), locks.state) { _, _, _ -> }, repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
                 }
                 .debounce(300).distinctUntilChanged()
                 .collect { withContext(Dispatchers.IO) { shelf.show(it, (chosenLanguage(this@StreamApp)?.let(::createConfigurationContext) ?: this@StreamApp).getString(R.string.live)) } }

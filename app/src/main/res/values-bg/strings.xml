@@ -242,4 +242,26 @@
     <string name="news_close_desc">„Назад“ на първия екран позволява да излезете от Stream, без да излизате от профила.</string>
     <string name="news_lists_desc">Групирайте филми, сериали и канали. Всеки списък е ред в Начало.</string>
     <string name="news_tracks_desc">Изберете веднъж за филм, сериал или канал и Stream ги запомня.</string>
+    <string name="pin_lock">Заключване с ПИН</string>
+    <string name="pin_lock_desc">Заключвайте категории, филми, сериали и канали на това устройство.</string>
+    <string name="pin_new">Изберете ПИН</string>
+    <string name="pin_again">Въведете го отново</string>
+    <string name="pin_enter">Въведете своя ПИН</string>
+    <string name="pin_different">Двата ПИН кода са различни. Започнете отначало.</string>
+    <string name="pin_wrong">Грешен ПИН. Оставащи опити: %d</string>
+    <string name="pin_wait">Твърде много грешни опити. Изчакайте %s</string>
+    <string name="pin_forgotten">Забравен ПИН не може да се възстанови. Ще трябва да изчистите данните на приложението, което изтрива и профилите, любимите и историята.</string>
+    <string name="pin_change">Промяна на ПИН</string>
+    <string name="pin_off">Изключване на заключването с ПИН</string>
+    <string name="pin_off_ask">Всичко заключено ще бъде достъпно за всеки. Скритите категории остават скрити, а заключванията се връщат, ако отново зададете ПИН.</string>
+    <string name="pin_lock_it">Заключване с ПИН</string>
+    <string name="pin_show">Показване</string>
+    <string name="pin_hide">Скриване</string>
+    <string name="pin_categories">Категории</string>
+    <string name="pin_titles">Заглавия</string>
+    <string name="locked">Заключено</string>
+    <string name="lock_now">Заключване сега</string>
+    <string name="category_locked">Цялата категория е заключена. Отключете я в Настройки, в „Заключено“.</string>
+    <string name="reminder_private">Нещо, което искахте да гледате, започва след малко</string>
+    <string name="pin_edit_hint">OK скрива или заключва. Наляво и надясно местят нагоре или надолу.</string>
 </resources>

@@ -242,4 +242,26 @@
     <string name="news_close_desc">முதல் திரையில் பின்செல் அழுத்தி, வெளியேறாமலேயே Stream-ஐ மூடலாம்.</string>
     <string name="news_lists_desc">படங்கள், தொடர்கள், சேனல்களைத் தொகுக்கவும். ஒவ்வொரு பட்டியலும் முகப்பில் ஒரு வரிசை.</string>
     <string name="news_tracks_desc">படம், தொடர் அல்லது சேனலுக்கு ஒருமுறை தேர்ந்தெடுத்தால் Stream நினைவில் வைக்கும்.</string>
+    <string name="pin_lock">பின் பூட்டு</string>
+    <string name="pin_lock_desc">இந்தச் சாதனத்தில் வகைகள், திரைப்படங்கள், தொடர்கள், சேனல்களைப் பூட்டுங்கள்.</string>
+    <string name="pin_new">ஒரு பின்னைத் தேர்ந்தெடுங்கள்</string>
+    <string name="pin_again">மீண்டும் உள்ளிடுங்கள்</string>
+    <string name="pin_enter">உங்கள் பின்னை உள்ளிடுங்கள்</string>
+    <string name="pin_different">இரண்டு பின்களும் வேறுபடுகின்றன. மீண்டும் தொடங்குங்கள்.</string>
+    <string name="pin_wrong">தவறான பின். மீதமுள்ள முயற்சிகள்: %d</string>
+    <string name="pin_wait">தவறான முயற்சிகள் அதிகம். %s காத்திருங்கள்</string>
+    <string name="pin_forgotten">மறந்த பின்னை மீட்டெடுக்க முடியாது. ஆப்ஸின் தரவை அழிக்க வேண்டியிருக்கும்; அது சுயவிவரங்கள், பிடித்தவை, வரலாற்றையும் நீக்கும்.</string>
+    <string name="pin_change">பின்னை மாற்று</string>
+    <string name="pin_off">பின் பூட்டை முடக்கு</string>
+    <string name="pin_off_ask">பூட்டிய அனைத்தும் எல்லோருக்கும் திறந்திருக்கும். மறைத்த வகைகள் மறைந்தே இருக்கும்; மீண்டும் பின் அமைத்தால் பூட்டுகள் திரும்பும்.</string>
+    <string name="pin_lock_it">பின் மூலம் பூட்டு</string>
+    <string name="pin_show">காட்டு</string>
+    <string name="pin_hide">மறை</string>
+    <string name="pin_categories">வகைகள்</string>
+    <string name="pin_titles">தலைப்புகள்</string>
+    <string name="locked">பூட்டப்பட்டது</string>
+    <string name="lock_now">இப்போது பூட்டு</string>
+    <string name="category_locked">இதன் முழு வகையும் பூட்டப்பட்டுள்ளது. அமைப்புகள் பகுதியில் \"பூட்டப்பட்டது\" என்பதில் திறக்கலாம்.</string>
+    <string name="reminder_private">நீங்கள் பார்க்க விரும்பியது விரைவில் தொடங்குகிறது</string>
+    <string name="pin_edit_hint">OK மறைக்கும் அல்லது பூட்டும். இடது, வலது பட்டன்கள் மேலே அல்லது கீழே நகர்த்தும்.</string>
 </resources>

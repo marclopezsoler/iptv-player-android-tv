@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.ui
 
+import kotlinx.coroutines.flow.combine
 import xyz.marclopez.stream.Updates
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.lazy.items
@@ -50,6 +51,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     val refresh by app.repo.refresh.collectAsState()
     val hidden by remember(p.id) { dao.hiddenChannels(p.id) }.collectAsState(emptyList())
     val lists by remember(p.id) { dao.lists(p.id) }.collectAsState(emptyList())
+    val pin by remember { app.locks.state }.collectAsState(null)
+    val locked by remember(p.id) { combine(dao.markedCategories(p.id), dao.lockedTitles(p.id)) { a, b -> a.size + b.size } }.collectAsState(0)
     var open by remember { mutableStateOf(m.values["open"] as Long?) }
     val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
@@ -113,6 +116,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), on = prefs.alwaysDecode) { prefs.alwaysDecode = !prefs.alwaysDecode }
         },
         Section("privacy", R.string.privacy) {
+            if (pin == null) Setting(m, "pin", stringResource(R.string.pin_lock), stringResource(R.string.pin_lock_desc), on = false) { app.withPin(nav) { nav.push(Route.Locked) } }
+            else Setting(m, "pin", stringResource(R.string.locked), null, "$locked", icon = Ph.Lock) { nav.push(Route.Locked) }
             if (!Hand.touch) Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), on = prefs.homeShelf) { prefs.homeShelf = !prefs.homeShelf }
             Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), on = prefs.outsideArt) { prefs.outsideArt = !prefs.outsideArt }
             val clear = stringResource(R.string.clear_history); val ask = stringResource(R.string.clear_history_ask) + " " + stringResource(R.string.clear_also); val yes = stringResource(R.string.clear)

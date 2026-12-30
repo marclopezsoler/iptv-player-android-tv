@@ -241,3 +241,25 @@ news_next_desc|Ditawarkan pada setengah menit terakhir.
 news_close_desc|Tombol Kembali di layar pertama bisa menutup Stream tanpa keluar dari akun.
 news_lists_desc|Kelompokkan film, serial, dan saluran. Setiap daftar menjadi satu baris di Beranda.
 news_tracks_desc|Pilih sekali untuk film, serial, atau saluran, Stream akan mengingatnya.
+pin_lock|Kunci PIN
+pin_lock_desc|Kunci kategori, film, serial, dan saluran di perangkat ini.
+pin_new|Pilih PIN
+pin_again|Ketik sekali lagi
+pin_enter|Masukkan PIN
+pin_different|Kedua PIN berbeda. Mulai lagi.
+pin_wrong|PIN salah. Sisa percobaan: %d
+pin_wait|Terlalu banyak percobaan salah. Tunggu %s
+pin_forgotten|PIN yang terlupa tidak dapat dipulihkan. Anda harus menghapus data aplikasi, yang juga menghapus profil, favorit, dan histori.
+pin_change|Ubah PIN
+pin_off|Nonaktifkan kunci PIN
+pin_off_ask|Semua yang terkunci akan terbuka bagi siapa saja. Kategori tersembunyi tetap tersembunyi, dan kunci akan kembali jika Anda menyetel PIN lagi.
+pin_lock_it|Kunci dengan PIN
+pin_show|Tampilkan
+pin_hide|Sembunyikan
+pin_categories|Kategori
+pin_titles|Judul
+locked|Terkunci
+lock_now|Kunci sekarang
+category_locked|Seluruh kategorinya terkunci. Buka kuncinya di Setelan, pada "Terkunci".
+reminder_private|Sesuatu yang ingin Anda tonton akan segera dimulai
+pin_edit_hint|OK untuk menyembunyikan atau mengunci. Kiri dan kanan untuk memindahkan ke atas atau bawah.

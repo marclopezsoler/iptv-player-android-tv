@@ -241,3 +241,25 @@ news_next_desc|Được gợi ý trong nửa phút cuối.
 news_close_desc|Nút Quay lại ở màn hình đầu có thể thoát Stream mà không đăng xuất.
 news_lists_desc|Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.
 news_tracks_desc|Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.
+pin_lock|Khóa bằng mã PIN
+pin_lock_desc|Khóa danh mục, phim, phim bộ và kênh trên thiết bị này.
+pin_new|Chọn mã PIN
+pin_again|Nhập lại lần nữa
+pin_enter|Nhập mã PIN
+pin_different|Hai mã PIN không khớp. Hãy bắt đầu lại.
+pin_wrong|Sai mã PIN. Số lần thử còn lại: %d
+pin_wait|Nhập sai quá nhiều lần. Hãy đợi %s
+pin_forgotten|Không thể khôi phục mã PIN đã quên. Bạn sẽ phải xóa dữ liệu ứng dụng, việc này cũng xóa hồ sơ, mục yêu thích và nhật ký xem.
+pin_change|Đổi mã PIN
+pin_off|Tắt khóa bằng mã PIN
+pin_off_ask|Mọi thứ đang khóa sẽ mở cho bất kỳ ai. Danh mục đã ẩn vẫn ẩn, và các khóa sẽ trở lại nếu bạn đặt lại mã PIN.
+pin_lock_it|Khóa bằng mã PIN
+pin_show|Hiện
+pin_hide|Ẩn
+pin_categories|Danh mục
+pin_titles|Tựa đề
+locked|Đã khóa
+lock_now|Khóa ngay
+category_locked|Cả danh mục này đang bị khóa. Mở khóa trong Cài đặt, mục "Đã khóa".
+reminder_private|Nội dung bạn muốn xem sắp bắt đầu
+pin_edit_hint|Nhấn OK để ẩn hoặc khóa. Nhấn trái, phải để chuyển lên hoặc xuống.

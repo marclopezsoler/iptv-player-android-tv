@@ -242,4 +242,26 @@
     <string name="news_close_desc">Met Terug op het eerste scherm kun je Stream verlaten zonder uit te loggen.</string>
     <string name="news_lists_desc">Groepeer films, series en zenders. Elke lijst is een rij op Home.</string>
     <string name="news_tracks_desc">Kies ze één keer voor een film, serie of zender en Stream onthoudt het.</string>
+    <string name="pin_lock">Pincodeslot</string>
+    <string name="pin_lock_desc">Vergrendel categorieën, films, series en zenders op dit apparaat.</string>
+    <string name="pin_new">Kies een pincode</string>
+    <string name="pin_again">Typ hem nog een keer</string>
+    <string name="pin_enter">Voer je pincode in</string>
+    <string name="pin_different">De twee pincodes zijn verschillend. Begin opnieuw.</string>
+    <string name="pin_wrong">Onjuiste pincode. Resterende pogingen: %d</string>
+    <string name="pin_wait">Te veel onjuiste pogingen. Wacht %s</string>
+    <string name="pin_forgotten">Een vergeten pincode kan niet worden hersteld. Je zou de app-gegevens moeten wissen, en daarmee ook profielen, favorieten en geschiedenis.</string>
+    <string name="pin_change">Pincode wijzigen</string>
+    <string name="pin_off">Pincodeslot uitschakelen</string>
+    <string name="pin_off_ask">Alles wat vergrendeld is, wordt voor iedereen toegankelijk. Verborgen categorieën blijven verborgen en de vergrendelingen komen terug als je opnieuw een pincode instelt.</string>
+    <string name="pin_lock_it">Vergrendelen met pincode</string>
+    <string name="pin_show">Tonen</string>
+    <string name="pin_hide">Verbergen</string>
+    <string name="pin_categories">Categorieën</string>
+    <string name="pin_titles">Titels</string>
+    <string name="locked">Vergrendeld</string>
+    <string name="lock_now">Nu vergrendelen</string>
+    <string name="category_locked">De hele categorie is vergrendeld. Ontgrendel die in Instellingen, onder ‘Vergrendeld’.</string>
+    <string name="reminder_private">Iets wat je wilde kijken begint zo</string>
+    <string name="pin_edit_hint">OK om te verbergen of te vergrendelen. Met links en rechts verplaats je omhoog of omlaag.</string>
 </resources>

@@ -242,4 +242,26 @@
     <string name="news_close_desc">Natrag na prvom zaslonu omogućuje izlazak iz Streama bez odjave.</string>
     <string name="news_lists_desc">Grupirajte filmove, serije i kanale. Svaki popis je red na Početnoj.</string>
     <string name="news_tracks_desc">Odaberite jednom za film, seriju ili kanal i Stream će zapamtiti.</string>
+    <string name="pin_lock">Zaključavanje PIN-om</string>
+    <string name="pin_lock_desc">Zaključajte kategorije, filmove, serije i kanale na ovom uređaju.</string>
+    <string name="pin_new">Odaberite PIN</string>
+    <string name="pin_again">Upišite ga ponovno</string>
+    <string name="pin_enter">Upišite svoj PIN</string>
+    <string name="pin_different">PIN-ovi se razlikuju. Počnite ispočetka.</string>
+    <string name="pin_wrong">Pogrešan PIN. Preostalo pokušaja: %d</string>
+    <string name="pin_wait">Previše pogrešnih pokušaja. Pričekajte %s</string>
+    <string name="pin_forgotten">Zaboravljeni PIN ne može se vratiti. Morali biste izbrisati podatke aplikacije, čime se brišu i profili, favoriti i povijest.</string>
+    <string name="pin_change">Promijeni PIN</string>
+    <string name="pin_off">Isključi zaključavanje PIN-om</string>
+    <string name="pin_off_ask">Sve zaključano bit će dostupno svima. Skrivene kategorije ostaju skrivene, a zaključavanja se vraćaju ako ponovno postavite PIN.</string>
+    <string name="pin_lock_it">Zaključaj PIN-om</string>
+    <string name="pin_show">Prikaži</string>
+    <string name="pin_hide">Sakrij</string>
+    <string name="pin_categories">Kategorije</string>
+    <string name="pin_titles">Naslovi</string>
+    <string name="locked">Zaključano</string>
+    <string name="lock_now">Zaključaj odmah</string>
+    <string name="category_locked">Cijela je kategorija zaključana. Otključajte je u odjeljku Postavke, pod „Zaključano”.</string>
+    <string name="reminder_private">Uskoro počinje nešto što ste htjeli gledati</string>
+    <string name="pin_edit_hint">OK skriva ili zaključava. Lijevo i desno pomiču prema gore ili dolje.</string>
 </resources>

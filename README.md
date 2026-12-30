@@ -82,7 +82,8 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
 - Can show what you were watching on the TV's home screen, ready to resume (off by default)
-- Hide and reorder categories; adult ones start hidden (this is not a PIN lock)
+- Hide and reorder categories; adult ones start hidden
+- **PIN lock**: lock categories, or single films, series and channels, behind four digits. Off by default; [what it covers](#pin-lock)
 - 49 languages, chosen in the app or taken from the TV, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
 
 The translations were written by an AI and have not been checked by native speakers. Corrections are welcome: edit `tools/strings/<language>.txt` and run `python3 tools/strings.py`.
@@ -136,6 +137,18 @@ What you watch, like or add to a list is then sent straight to the other device:
 - Everybody who uses the same login shares one history. If two devices changed the same thing, the latest change wins.
 - Not synced: M3U playlists, your login, settings and searches. "Close session" pauses it on that device.
 - Guest and hotel networks often keep devices from seeing each other, and then it cannot work.
+
+## PIN lock
+
+Set a PIN in Settings > Privacy > PIN lock. Categories that look adult by their name are locked at once. Lock others in Edit categories, a film or series on its own page, and a channel in its menu.
+
+- A locked category keeps its name, with a padlock. Single locked titles disappear from every list, from search and from the home screen, and come back while the lock is open.
+- One PIN opens everything until you leave the app or press "Lock now". Settings > Privacy > Locked lists all of it.
+- After five wrong tries there is a wait of 30 seconds, which doubles each time, up to 15 minutes.
+- **A forgotten PIN cannot be recovered.** The only way out is to clear the app's data in Android's settings, which also deletes profiles, favourites and history. Anyone who can open those settings can remove the lock the same way. Your provider's login is then needed again, but the free channels need none.
+- Each device has its own PIN and its own locks. Favourites are synced, so a device without a PIN can show them.
+- Adult categories are recognised by name. Lock the unclear ones yourself.
+- A single lock can be lost if your provider renames the title. Locking its category is sturdier.
 
 ## Privacy and security
 

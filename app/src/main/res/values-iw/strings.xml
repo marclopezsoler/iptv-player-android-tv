@@ -242,4 +242,26 @@
     <string name="news_close_desc">״חזרה״ במסך הראשון מאפשרת לצאת מ-Stream בלי להתנתק.</string>
     <string name="news_lists_desc">קיבוץ סרטים, סדרות וערוצים. כל רשימה היא שורה במסך הבית.</string>
     <string name="news_tracks_desc">בוחרים פעם אחת לסרט, לסדרה או לערוץ, ו-Stream זוכר.</string>
+    <string name="pin_lock">נעילה בקוד PIN</string>
+    <string name="pin_lock_desc">נעילת קטגוריות, סרטים, סדרות וערוצים במכשיר הזה.</string>
+    <string name="pin_new">בחירת קוד PIN</string>
+    <string name="pin_again">יש להקליד שוב</string>
+    <string name="pin_enter">יש להזין את קוד ה-PIN</string>
+    <string name="pin_different">שני הקודים שונים. יש להתחיל מחדש.</string>
+    <string name="pin_wrong">קוד PIN שגוי. ניסיונות שנותרו: %d</string>
+    <string name="pin_wait">יותר מדי ניסיונות שגויים. יש להמתין %s</string>
+    <string name="pin_forgotten">אי אפשר לשחזר קוד PIN שנשכח. יהיה צורך לנקות את נתוני האפליקציה, וזה מוחק גם את הפרופילים, המועדפים וההיסטוריה.</string>
+    <string name="pin_change">שינוי קוד PIN</string>
+    <string name="pin_off">כיבוי הנעילה בקוד PIN</string>
+    <string name="pin_off_ask">כל מה שנעול יהיה פתוח לכולם. קטגוריות מוסתרות יישארו מוסתרות, והנעילות יחזרו אם יוגדר שוב קוד PIN.</string>
+    <string name="pin_lock_it">נעילה בקוד PIN</string>
+    <string name="pin_show">הצגה</string>
+    <string name="pin_hide">הסתרה</string>
+    <string name="pin_categories">קטגוריות</string>
+    <string name="pin_titles">כותרים</string>
+    <string name="locked">נעול</string>
+    <string name="lock_now">נעילה עכשיו</string>
+    <string name="category_locked">הקטגוריה כולה נעולה. אפשר לבטל את הנעילה תחת הגדרות, \"נעול\".</string>
+    <string name="reminder_private">משהו שרצית לראות עומד להתחיל</string>
+    <string name="pin_edit_hint">OK מסתיר או נועל. שמאלה וימינה מזיזים למעלה או למטה.</string>
 </resources>

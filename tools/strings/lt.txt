@@ -241,3 +241,25 @@ news_next_desc|Siūloma per paskutinę pusę minutės.
 news_close_desc|„Atgal“ pirmame ekrane leidžia išeiti iš „Stream“ neatsijungus.
 news_lists_desc|Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.
 news_tracks_desc|Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.
+pin_lock|PIN užraktas
+pin_lock_desc|Užrakinkite kategorijas, filmus, serialus ir kanalus šiame įrenginyje.
+pin_new|Pasirinkite PIN kodą
+pin_again|Įveskite dar kartą
+pin_enter|Įveskite PIN kodą
+pin_different|PIN kodai skiriasi. Pradėkite iš naujo.
+pin_wrong|Neteisingas PIN kodas. Liko bandymų: %d
+pin_wait|Per daug klaidingų bandymų. Palaukite %s
+pin_forgotten|Pamiršto PIN kodo atkurti negalima. Tektų išvalyti programos duomenis, o tai ištrina ir profilius, mėgstamus bei istoriją.
+pin_change|Keisti PIN kodą
+pin_off|Išjungti PIN užraktą
+pin_off_ask|Viskas, kas užrakinta, bus prieinama visiems. Paslėptos kategorijos liks paslėptos, o užraktai grįš, jei vėl nustatysite PIN kodą.
+pin_lock_it|Užrakinti PIN kodu
+pin_show|Rodyti
+pin_hide|Slėpti
+pin_categories|Kategorijos
+pin_titles|Pavadinimai
+locked|Užrakinta
+lock_now|Užrakinti dabar
+category_locked|Užrakinta visa kategorija. Atrakinkite ją čia: Nustatymai, „Užrakinta“.
+reminder_private|Tuoj prasidės tai, ką norėjote žiūrėti
+pin_edit_hint|OK paslepia arba užrakina. Kairėn ir dešinėn perkelia aukštyn arba žemyn.

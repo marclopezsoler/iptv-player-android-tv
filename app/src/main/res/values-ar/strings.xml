@@ -242,4 +242,26 @@
     <string name="news_close_desc">زر الرجوع في الشاشة الأولى يتيح الخروج من Stream دون تسجيل الخروج.</string>
     <string name="news_lists_desc">اجمع الأفلام والمسلسلات والقنوات. كل قائمة صف في الرئيسية.</string>
     <string name="news_tracks_desc">اخترها مرة واحدة لفيلم أو مسلسل أو قناة، وسيتذكرها Stream.</string>
+    <string name="pin_lock">قفل PIN</string>
+    <string name="pin_lock_desc">اقفل الفئات والأفلام والمسلسلات والقنوات على هذا الجهاز.</string>
+    <string name="pin_new">اختر رمز PIN</string>
+    <string name="pin_again">اكتبه مرة أخرى</string>
+    <string name="pin_enter">أدخل رمز PIN</string>
+    <string name="pin_different">الرمزان غير متطابقين. ابدأ من جديد.</string>
+    <string name="pin_wrong">رمز PIN خاطئ. المحاولات المتبقية: %d</string>
+    <string name="pin_wait">محاولات خاطئة كثيرة. انتظر %s</string>
+    <string name="pin_forgotten">لا يمكن استرداد رمز PIN المنسي. سيكون عليك محو بيانات التطبيق، وهذا يحذف أيضًا الملفات الشخصية والمفضلة وسجل المشاهدة.</string>
+    <string name="pin_change">تغيير رمز PIN</string>
+    <string name="pin_off">إيقاف قفل PIN</string>
+    <string name="pin_off_ask">سيصبح كل ما هو مقفل متاحًا للجميع. تبقى الفئات المخفية مخفية، وتعود الأقفال إذا عيّنت رمز PIN من جديد.</string>
+    <string name="pin_lock_it">قفل برمز PIN</string>
+    <string name="pin_show">إظهار</string>
+    <string name="pin_hide">إخفاء</string>
+    <string name="pin_categories">الفئات</string>
+    <string name="pin_titles">العناوين</string>
+    <string name="locked">مقفل</string>
+    <string name="lock_now">اقفل الآن</string>
+    <string name="category_locked">الفئة كلها مقفلة. ألغِ قفلها في الإعدادات، ضمن «مقفل».</string>
+    <string name="reminder_private">شيء أردت مشاهدته على وشك أن يبدأ</string>
+    <string name="pin_edit_hint">زر OK للإخفاء أو القفل. زرّا اليسار واليمين للنقل إلى أعلى أو أسفل.</string>
 </resources>

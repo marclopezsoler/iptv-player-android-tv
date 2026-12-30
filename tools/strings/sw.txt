@@ -241,3 +241,25 @@ news_next_desc|Hutolewa katika nusu dakika ya mwisho.
 news_close_desc|Kitufe cha Rudi kwenye skrini ya kwanza kinaweza kufunga Stream bila kutoka kwenye akaunti.
 news_lists_desc|Panga filamu, mfululizo na vituo pamoja. Kila orodha ni safu kwenye Mwanzo.
 news_tracks_desc|Chagua mara moja kwa filamu, mfululizo au kituo, na Stream itakumbuka.
+pin_lock|Kufuli ya PIN
+pin_lock_desc|Funga aina, filamu, mifululizo na vituo kwenye kifaa hiki.
+pin_new|Chagua PIN
+pin_again|Iandike tena
+pin_enter|Weka PIN yako
+pin_different|PIN hizi mbili hazifanani. Anza tena.
+pin_wrong|PIN si sahihi. Majaribio yaliyobaki: %d
+pin_wait|Majaribio mengi yasiyo sahihi. Subiri %s
+pin_forgotten|PIN iliyosahaulika haiwezi kurejeshwa. Utalazimika kufuta data ya programu, jambo ambalo pia hufuta wasifu, vipendwa na historia.
+pin_change|Badilisha PIN
+pin_off|Zima kufuli ya PIN
+pin_off_ask|Kila kilichofungwa kitakuwa wazi kwa yeyote. Aina zilizofichwa zitabaki zimefichwa, na kufuli zitarudi ukiweka PIN tena.
+pin_lock_it|Funga kwa PIN
+pin_show|Onyesha
+pin_hide|Ficha
+pin_categories|Aina
+pin_titles|Majina
+locked|Imefungwa
+lock_now|Funga sasa
+category_locked|Aina yote imefungwa. Ifungue kwenye Mipangilio, chini ya "Imefungwa".
+reminder_private|Kitu ulichotaka kutazama kinakaribia kuanza
+pin_edit_hint|OK huficha au hufunga. Kushoto na kulia husogeza juu au chini.

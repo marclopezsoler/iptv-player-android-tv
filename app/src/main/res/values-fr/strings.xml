@@ -242,4 +242,26 @@
     <string name="news_close_desc">Retour sur le premier écran permet de quitter Stream sans se déconnecter.</string>
     <string name="news_lists_desc">Regroupez films, séries et chaînes. Chaque liste est une rangée de l\'accueil.</string>
     <string name="news_tracks_desc">Choisissez-les une fois pour un film, une série ou une chaîne, Stream s\'en souvient.</string>
+    <string name="pin_lock">Verrouillage par code PIN</string>
+    <string name="pin_lock_desc">Verrouillez des catégories, films, séries et chaînes sur cet appareil.</string>
+    <string name="pin_new">Choisissez un code PIN</string>
+    <string name="pin_again">Saisissez-le à nouveau</string>
+    <string name="pin_enter">Saisissez votre code PIN</string>
+    <string name="pin_different">Les deux codes PIN sont différents. Recommencez.</string>
+    <string name="pin_wrong">Code PIN incorrect. Essais restants : %d</string>
+    <string name="pin_wait">Trop d\'essais incorrects. Attendez %s</string>
+    <string name="pin_forgotten">Un code PIN oublié est irrécupérable. Il faudrait effacer les données de l\'application, ce qui supprime aussi les profils, les favoris et l\'historique.</string>
+    <string name="pin_change">Changer le code PIN</string>
+    <string name="pin_off">Désactiver le verrouillage par code PIN</string>
+    <string name="pin_off_ask">Tout ce qui est verrouillé sera accessible à tous. Les catégories masquées restent masquées, et les verrous reviennent si vous définissez à nouveau un code PIN.</string>
+    <string name="pin_lock_it">Verrouiller par code PIN</string>
+    <string name="pin_show">Afficher</string>
+    <string name="pin_hide">Masquer</string>
+    <string name="pin_categories">Catégories</string>
+    <string name="pin_titles">Titres</string>
+    <string name="locked">Verrouillé</string>
+    <string name="lock_now">Verrouiller maintenant</string>
+    <string name="category_locked">Toute la catégorie est verrouillée. Déverrouillez-la dans Réglages, sous « Verrouillé ».</string>
+    <string name="reminder_private">Un programme que vous vouliez voir va bientôt commencer</string>
+    <string name="pin_edit_hint">OK pour masquer ou verrouiller. Gauche et droite déplacent vers le haut ou le bas.</string>
 </resources>

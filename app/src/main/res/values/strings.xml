@@ -243,4 +243,26 @@
     <string name="news_close_desc">Back on the first screen can leave Stream without logging out.</string>
     <string name="news_lists_desc">Group films, series and channels. Each list is a row on Home.</string>
     <string name="news_tracks_desc">Pick them once for a film, series or channel, and Stream remembers.</string>
+    <string name="pin_lock">PIN lock</string>
+    <string name="pin_lock_desc">Lock categories, films, series and channels on this device.</string>
+    <string name="pin_new">Choose a PIN</string>
+    <string name="pin_again">Type it again</string>
+    <string name="pin_enter">Enter your PIN</string>
+    <string name="pin_different">The two PINs are different. Start again.</string>
+    <string name="pin_wrong">Wrong PIN. Tries left: %d</string>
+    <string name="pin_wait">Too many wrong tries. Wait %s</string>
+    <string name="pin_forgotten">A forgotten PIN cannot be recovered. You would have to clear the app’s data, which also deletes profiles, favourites and history.</string>
+    <string name="pin_change">Change PIN</string>
+    <string name="pin_off">Turn off PIN lock</string>
+    <string name="pin_off_ask">Everything locked will be open to anyone. Hidden categories stay hidden, and the locks return if you set a PIN again.</string>
+    <string name="pin_lock_it">Lock with PIN</string>
+    <string name="pin_show">Show</string>
+    <string name="pin_hide">Hide</string>
+    <string name="pin_categories">Categories</string>
+    <string name="pin_titles">Titles</string>
+    <string name="locked">Locked</string>
+    <string name="lock_now">Lock now</string>
+    <string name="category_locked">Its whole category is locked. Unlock it in Settings, under Locked.</string>
+    <string name="reminder_private">Something you wanted to watch is about to start</string>
+    <string name="pin_edit_hint">OK to hide or lock. Left and right move it up or down.</string>
 </resources>

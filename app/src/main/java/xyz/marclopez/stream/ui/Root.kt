@@ -125,6 +125,12 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             try { awaitCancellation() } finally { app.listen(nav, false); app.stage = null }
         }
     }
+    // Whoever takes the remote next has to know the PIN again. Turning a phone is not leaving.
+    val activity = androidx.activity.compose.LocalActivity.current
+    DisposableEffect(owner) {
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP && activity?.isChangingConfigurations != true) app.shut(nav) }
+        owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) }
+    }
     // Once on opening: what happened on the viewer's other devices meanwhile.
     val syncs = app.nearby.trusted.any { it.sync }
     LaunchedEffect(syncs) { xyz.marclopez.stream.share.Ears.settle(app) }
@@ -165,7 +171,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route, onExit)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, null, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
-                        else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Screen(entry, list, leave) }
+                        else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Guarded(entry.route) { Screen(entry, list, leave) } }
                     } }
                 }
                 HintCard(hints)
@@ -212,6 +218,8 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         Route.Now -> NowScreen(m)
         is Route.Multi -> LeftToRight { MultiScreen(r.start) }
         Route.Settings -> SettingsScreen(m, profiles)
+        Route.Locked -> LockedScreen(m)
+        is Route.Pin -> PinScreen(r.make, { nav.pop() }) { nav.pop(); r.then() }
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
         is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How -> Unit
@@ -255,7 +263,7 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask, onExit: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(horizontal = Side), Alignment.Center) {
         Column(Modifier.widthIn(max = 470.dp).fillMaxWidth().glass(28.dp).padding(horizontal = 30.dp, vertical = 28.dp)) {
             Box(Modifier.size(48.dp).clip(CircleShape).background(if (r.danger) Ink.live.copy(alpha = .22f) else Color(0x26FFFFFF)), Alignment.Center) {
-                Sign(if (r.danger) Ph.Trash else if (r.leaving) Ph.Leave else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
+                Sign(if (r.danger) Ph.Trash else if (r.leaving) Ph.Leave else if (r.unlocking) Ph.Unlock else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
             }
             Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = Type.title.letterSpacing * .4f, fontWeight = plain))
             if (rest.isNotEmpty()) Text(marked(rest), Modifier.padding(top = 8.dp), style = Type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color(0xCCFFFFFF))

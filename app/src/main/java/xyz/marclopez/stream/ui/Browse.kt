@@ -48,6 +48,8 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val all by remember(p.id) { repo.dao.categories(p.id, kind) }.kept(m, "categories")
     val stored = all?.filter { !it.hidden } ?: return Loader()
     val liked = remember(p.id) { repo.dao.favourites(p.id, kind) }.kept(m, "liked").value ?: return Loader()
+    val closed by remember(p.id) { repo.dao.shutCategories(p.id) }.kept(m, "shut")
+    val shut = remember(closed) { closed.orEmpty().filter { it.kind == kind }.mapTo(HashSet()) { it.remoteId } }
     // What is liked comes first, as if it were a category.
     val likedName = stringResource(R.string.favourites)
     val list = remember(stored, liked.isEmpty(), likedName) { if (liked.isEmpty() || stored.isEmpty()) stored else listOf(Category(p.id, kind, FAVOURITES, likedName, -1)) + stored }
@@ -109,6 +111,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     BackHandler(alone != null) { choose(EVERY) }
     Column(Modifier.fillMaxSize()) {
     if (Hand.phone) SectionHead(m, stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), listOf(Option(EVERY, stringResource(R.string.all_kinds))) + list.map { Option(it.remoteId, it.label()) } + Option(EDIT, stringResource(R.string.edit_categories)), alone?.remoteId ?: EVERY, { if (it == EDIT) nav.push(Route.Categories(kind)) else choose(it) }, back = alone != null)
+    if (alone != null && alone.remoteId in shut) { Box(Modifier.fillMaxSize(), Alignment.Center) { Door(m, "door") }; return@Column }
     if (alone != null) { key(alone.remoteId) { AllGrid(m, kind, alone, null, "only/${alone.remoteId}/") }; return@Column }
     Box(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
         // The rows use the whole width and pass under the menu.
@@ -119,7 +122,8 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
                         val row by loaded(m, "row/${c.remoteId}", refresh.version) { repo.dao.row(p.id, kind, c.remoteId, 24) }
                         val items = if (c.remoteId == FAVOURITES) liked.take(24) else row
                         // Keeps its height while loading so rows below do not jump.
-                        if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label(), RowStart); Placeholders(118.dp, 177.dp, 5, Modifier.padding(start = RowStart, top = 12.dp)) }
+                        if (c.remoteId in shut) Column(Modifier.padding(bottom = 22.dp)) { RowTitle(c.label(), RowStart); Door(m, "${c.remoteId}/door", Modifier.padding(start = RowStart, top = 12.dp).focusRequester(rows.getOrPut(c.remoteId) { FocusRequester() })) { look(c.remoteId) } }
+                        else if (items == null) Column(Modifier.height(266.dp)) { RowTitle(c.label(), RowStart); Placeholders(118.dp, 177.dp, 5, Modifier.padding(start = RowStart, top = 12.dp)) }
                         else if (items.isNotEmpty()) CardRow(m, c.remoteId, c.label(), items, { it.key }, start = RowStart, enter = rows.getOrPut(c.remoteId) { FocusRequester() }, all = { nav.push(Route.All(kind, c)) }, more = if (items.size < 24) null else ({
                             Focusable(m, "${c.remoteId}/more", { nav.push(Route.All(kind, c)) }, onFocus = { look(c.remoteId) }, lift = false) { it ->
                                 SeeAll(items.last().poster, it)
@@ -132,7 +136,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
                 }
             }
         }
-        if (!Hand.phone) SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
+        if (!Hand.phone) SideMenu(m, list.map { it.remoteId }, here, names, { id -> list.find { it.remoteId == id }?.label().orEmpty() }, Modifier.focusProperties { onExit = away }, locked = shut, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = ::enter)
     }
     }
 }
@@ -261,12 +265,20 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
     val scope = rememberCoroutineScope()
     val list = remember { mutableStateListOf<Category>() }
     val state = m.list("list")
-    LaunchedEffect(Unit) { list += repo.dao.categoriesOnce(p.id, kind) }
+    val version by repo.refresh.collectAsState()
+    LaunchedEffect(version.version) { val now = repo.dao.categoriesOnce(p.id, kind); list.clear(); list += now }
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val pin by remember { app.locks.state }.collectAsState(null)
+    val marks by remember { repo.dao.markedCategories(p.id) }.collectAsState(emptyList())
+    val locked = if (pin == null) emptySet() else marks.filter { it.kind == kind }.mapTo(HashSet()) { it.remoteId }
+    val words = listOf(R.string.pin_show, R.string.pin_hide, R.string.unlock, R.string.pin_lock_it).map { stringResource(it) }
+    val names = list.associate { it.remoteId to it.label() }
     Beside({
         Column(if (Hand.phone) Modifier.padding(top = 14.dp) else Modifier.width(300.dp).padding(top = 60.dp, end = 30.dp)) {
             Text(stringResource(R.string.edit_categories), style = Type.title)
             Spacer(Modifier.height(12.dp))
-            if (!Hand.touch) Text(stringResource(R.string.edit_hint), style = Type.body, color = Ink.soft)
+            if (!Hand.touch) Text(stringResource(if (pin == null) R.string.edit_hint else R.string.pin_edit_hint), style = Type.body, color = Ink.soft)
         }
     }) { rest ->
         Pivoted(.4f) {
@@ -281,7 +293,10 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
                     }
                     Focusable(m, c.remoteId, {
                         val at = list.indexOfFirst { it.remoteId == c.remoteId }
-                        if (at >= 0) { val hidden = !list[at].hidden; list[at] = list[at].copy(hidden = hidden); scope.launch { repo.dao.hide(p.id, kind, c.remoteId, hidden) } }
+                        if (pin != null) nav.push(Route.Choose(names[c.remoteId].orEmpty(), listOf(Option("hide", words[if (c.hidden) 0 else 1]), Option("lock", words[if (c.remoteId in locked) 2 else 3])), "") {
+                            if (it == "lock") app.setLock(c, c.remoteId !in locked) else app.scope.launch { repo.dao.hide(p.id, kind, c.remoteId, !c.hidden); repo.changed() }
+                        })
+                        else if (at >= 0) { val hidden = !list[at].hidden; list[at] = list[at].copy(hidden = hidden); scope.launch { repo.dao.hide(p.id, kind, c.remoteId, hidden) } }
                     }, Modifier.animateItem().onPreviewKeyEvent {
                         val by = when (it.key) { Key.DirectionLeft -> -1; Key.DirectionRight -> 1; else -> 0 }
                         if (by != 0 && it.type == KeyEventType.KeyDown) move(by)
@@ -289,7 +304,10 @@ fun CategoriesScreen(m: ScreenMemory, kind: Kind) {
                     }, initial = n == 0, scale = 1.02f, lift = false) { focused ->
                         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.lit else Ink.raised).padding(start = 18.dp, end = if (Hand.touch) 4.dp else 18.dp, top = if (Hand.touch) 4.dp else 11.dp, bottom = if (Hand.touch) 4.dp else 11.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                             Text(c.label(), if (Hand.touch) Modifier.weight(1f) else Modifier, style = Type.label, color = if (c.hidden) Ink.soft else Ink.text)
-                            if (c.hidden) Text(stringResource(R.string.hidden), style = Type.small, color = Ink.soft)
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                if (c.hidden) Text(stringResource(R.string.hidden), style = Type.small, color = Ink.soft)
+                                if (c.remoteId in locked) Sign(Ph.Lock, stringResource(R.string.locked), 16.dp, Ink.soft)
+                            }
                             if (Hand.touch) { Mover(Ph.Up) { move(-1) }; Mover(Ph.Down) { move(1) } }
                         }
                     }

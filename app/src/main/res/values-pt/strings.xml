@@ -242,4 +242,26 @@
     <string name="news_close_desc">Voltar no primeiro ecrã permite sair do Stream sem terminar a sessão.</string>
     <string name="news_lists_desc">Agrupe filmes, séries e canais. Cada lista é uma linha no Início.</string>
     <string name="news_tracks_desc">Escolha uma vez para um filme, série ou canal e o Stream lembra-se.</string>
+    <string name="pin_lock">Bloqueio por PIN</string>
+    <string name="pin_lock_desc">Bloqueie categorias, filmes, séries e canais neste dispositivo.</string>
+    <string name="pin_new">Escolha um PIN</string>
+    <string name="pin_again">Escreva-o novamente</string>
+    <string name="pin_enter">Introduza o seu PIN</string>
+    <string name="pin_different">Os dois PIN são diferentes. Comece de novo.</string>
+    <string name="pin_wrong">PIN errado. Tentativas restantes: %d</string>
+    <string name="pin_wait">Demasiadas tentativas erradas. Aguarde %s</string>
+    <string name="pin_forgotten">Um PIN esquecido não pode ser recuperado. Teria de limpar os dados da aplicação, o que também elimina os perfis, os favoritos e o histórico.</string>
+    <string name="pin_change">Alterar PIN</string>
+    <string name="pin_off">Desativar o bloqueio por PIN</string>
+    <string name="pin_off_ask">Tudo o que está bloqueado ficará aberto a qualquer pessoa. As categorias ocultas continuam ocultas e os bloqueios regressam se voltar a definir um PIN.</string>
+    <string name="pin_lock_it">Bloquear com PIN</string>
+    <string name="pin_show">Mostrar</string>
+    <string name="pin_hide">Ocultar</string>
+    <string name="pin_categories">Categorias</string>
+    <string name="pin_titles">Títulos</string>
+    <string name="locked">Bloqueado</string>
+    <string name="lock_now">Bloquear agora</string>
+    <string name="category_locked">Toda a categoria está bloqueada. Desbloqueie-a em Definições, em «Bloqueado».</string>
+    <string name="reminder_private">Algo que queria ver está prestes a começar</string>
+    <string name="pin_edit_hint">OK para ocultar ou bloquear. Esquerda e direita movem para cima ou para baixo.</string>
 </resources>

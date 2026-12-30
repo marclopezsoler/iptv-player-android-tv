@@ -241,3 +241,25 @@ news_next_desc|Tarjotaan viimeisen puolen minuutin aikana.
 news_close_desc|Takaisin-painike ensimmäisessä näkymässä voi sulkea Streamin kirjautumatta ulos.
 news_lists_desc|Ryhmittele elokuvia, sarjoja ja kanavia. Jokainen lista on rivi Etusivulla.
 news_tracks_desc|Valitse ne kerran elokuvalle, sarjalle tai kanavalle, niin Stream muistaa ne.
+pin_lock|PIN-lukitus
+pin_lock_desc|Lukitse luokkia, elokuvia, sarjoja ja kanavia tällä laitteella.
+pin_new|Valitse PIN-koodi
+pin_again|Kirjoita se uudelleen
+pin_enter|Anna PIN-koodi
+pin_different|PIN-koodit eivät täsmää. Aloita alusta.
+pin_wrong|Väärä PIN-koodi. Yrityksiä jäljellä: %d
+pin_wait|Liian monta väärää yritystä. Odota %s
+pin_forgotten|Unohtunutta PIN-koodia ei voi palauttaa. Sinun pitäisi tyhjentää sovelluksen tiedot, mikä poistaa myös profiilit, suosikit ja historian.
+pin_change|Vaihda PIN-koodi
+pin_off|Poista PIN-lukitus käytöstä
+pin_off_ask|Kaikki lukittu on sen jälkeen avoinna kenelle tahansa. Piilotetut luokat pysyvät piilossa, ja lukitukset palaavat, jos asetat PIN-koodin uudelleen.
+pin_lock_it|Lukitse PIN-koodilla
+pin_show|Näytä
+pin_hide|Piilota
+pin_categories|Luokat
+pin_titles|Nimikkeet
+locked|Lukittu
+lock_now|Lukitse nyt
+category_locked|Koko luokka on lukittu. Avaa lukitus: Asetukset, ”Lukittu”.
+reminder_private|Jokin, jonka halusit katsoa, alkaa pian
+pin_edit_hint|OK piilottaa tai lukitsee. Vasen ja oikea siirtävät ylös tai alas.

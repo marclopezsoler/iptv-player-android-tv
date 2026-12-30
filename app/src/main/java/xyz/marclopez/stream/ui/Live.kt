@@ -66,6 +66,8 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val favourites by remember(p.id) { repo.dao.favourites(p.id, Kind.LIVE) }.kept(m, "favourites")
     val hidden by remember(p.id) { repo.dao.hiddenChannels(p.id) }.kept(m, "hidden")
     val gone = remember(hidden) { hidden.orEmpty().mapTo(HashSet()) { it.key } }
+    val closed by remember(p.id) { repo.dao.shutCategories(p.id) }.kept(m, "shut")
+    val shut = remember(closed) { closed.orEmpty().filter { it.kind == Kind.LIVE }.mapTo(HashSet()) { it.remoteId } }
     val list = all?.filter { !it.hidden } ?: return Loader()
     val fav = favourites ?: return Loader()
     if (list.isEmpty() && Kind.LIVE in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
@@ -105,10 +107,12 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val collect = stringResource(R.string.add_to_list)
     val hide = stringResource(R.string.hide_channel); val hiddenNow = stringResource(R.string.channel_hidden)
     val like = stringResource(R.string.add_favourite); val unlike = stringResource(R.string.remove_favourite)
+    val lock = stringResource(R.string.pin_lock_it)
     /** What holding a channel offers. */
     fun more(c: Item) = nav.push(Route.Menu(c, listOf(
         Act(if (c.key in favKeys) unlike else like, if (c.key in favKeys) Ph.HeartOn else Ph.Heart) { app.scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } },
         Act(collect, Ph.List) { nav.push(Route.Lists(c)) },
+        Act(lock, Ph.Lock) { app.withPin(nav) { app.setLock(c, true) } },
         Act(hide, Ph.Hidden) {
             // The channel beside it takes the focus.
             val at = channels.indexOfFirst { x -> x.key == c.key }
@@ -143,13 +147,14 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
             }
         }
         Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
-            if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, onLook = ::look, onEnter = ::into)
+            if (!Hand.phone) SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, locked = shut, onLook = ::look, onEnter = ::into)
             if (Hand.phone && stored == null) Loader(Modifier.weight(1f).fillMaxHeight()) else Pivoted(.35f) {
                 LazyColumn(
                     (if (Hand.phone) Modifier.weight(1f).fadeTop(m.list("live/$chosen")) else Modifier.padding(start = 12.dp, top = 22.dp + TopSpace, bottom = MenuSpace + 10.dp).width(322.dp).quiet(22.dp, 0xB808090C)).fillMaxHeight().onFocusChanged { inList = it.hasFocus; if (it.hasFocus) { spot = chosen; m.values["spot"] = chosen } }
                         .focusProperties { onExit = away; onEnter = { if (m.pending == null) runCatching { enter.requestFocus() } } }.focusGroup(),
                     m.list("live/$chosen"), contentPadding = if (Hand.phone) PaddingValues(start = Side, end = Side, top = 4.dp, bottom = PhoneBar) else PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
+                    if (chosen in shut) item(key = "door") { Door(m, "door", Modifier.focusRequester(enter)) }
                     itemsIndexed(channels, key = { _, c -> c.key }) { n, c ->
                         ChannelRow(
                             m, c.key, c, c.key in favKeys, { open(c, preview) }, { more(c) },

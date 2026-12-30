@@ -241,3 +241,25 @@ news_next_desc|在最後半分鐘提示。
 news_close_desc|在第一個畫面按返回，可離開 Stream 而不登出。
 news_lists_desc|將電影、影集和頻道分類。每個清單在首頁顯示為一列。
 news_tracks_desc|為電影、影集或頻道選擇一次，Stream 就會記住。
+pin_lock|PIN 碼鎖
+pin_lock_desc|在此裝置上鎖定類別、電影、影集和頻道。
+pin_new|設定 PIN 碼
+pin_again|再輸入一次
+pin_enter|輸入 PIN 碼
+pin_different|兩次輸入的 PIN 碼不同，請重新開始。
+pin_wrong|PIN 碼錯誤。剩餘次數：%d
+pin_wait|錯誤次數過多，請等待 %s
+pin_forgotten|忘記的 PIN 碼無法復原。您必須清除應用程式資料，這也會刪除個人檔案、收藏和觀看記錄。
+pin_change|變更 PIN 碼
+pin_off|關閉 PIN 碼鎖
+pin_off_ask|所有已鎖定的內容將對任何人開放。隱藏的類別仍會隱藏；重新設定 PIN 碼後，鎖定會恢復。
+pin_lock_it|用 PIN 碼鎖定
+pin_show|顯示
+pin_hide|隱藏
+pin_categories|類別
+pin_titles|影片與頻道
+locked|已鎖定
+lock_now|立即鎖定
+category_locked|整個類別已鎖定。請在「設定」的「已鎖定」中解鎖。
+reminder_private|您想看的內容即將開始
+pin_edit_hint|按 OK 隱藏或鎖定，按左右鍵上移或下移。

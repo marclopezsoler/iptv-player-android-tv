@@ -242,4 +242,26 @@
     <string name="news_close_desc">প্রথম স্ক্রিনে ব্যাক চাপলে লগ আউট না করেই Stream থেকে বেরোনো যায়।</string>
     <string name="news_lists_desc">সিনেমা, সিরিজ ও চ্যানেল একসঙ্গে রাখুন। প্রতিটি তালিকা হোমে একটি সারি।</string>
     <string name="news_tracks_desc">সিনেমা, সিরিজ বা চ্যানেলের জন্য একবার বেছে নিন, Stream মনে রাখবে।</string>
+    <string name="pin_lock">পিন লক</string>
+    <string name="pin_lock_desc">এই ডিভাইসে বিভাগ, সিনেমা, সিরিজ ও চ্যানেল লক করুন।</string>
+    <string name="pin_new">একটি পিন বেছে নিন</string>
+    <string name="pin_again">আবার লিখুন</string>
+    <string name="pin_enter">আপনার পিন লিখুন</string>
+    <string name="pin_different">দুটি পিন আলাদা। আবার শুরু করুন।</string>
+    <string name="pin_wrong">ভুল পিন। আর চেষ্টা বাকি: %d</string>
+    <string name="pin_wait">অনেকবার ভুল হয়েছে। %s অপেক্ষা করুন</string>
+    <string name="pin_forgotten">ভুলে যাওয়া পিন ফিরে পাওয়া যায় না। আপনাকে অ্যাপের ডেটা মুছতে হবে, তাতে প্রোফাইল, পছন্দের তালিকা ও দেখার ইতিহাসও মুছে যাবে।</string>
+    <string name="pin_change">পিন বদলান</string>
+    <string name="pin_off">পিন লক বন্ধ করুন</string>
+    <string name="pin_off_ask">লক করা সবকিছু যে কেউ খুলতে পারবে। লুকানো বিভাগ লুকানোই থাকবে, আর আবার পিন দিলে লকগুলো ফিরে আসবে।</string>
+    <string name="pin_lock_it">পিন দিয়ে লক করুন</string>
+    <string name="pin_show">দেখান</string>
+    <string name="pin_hide">লুকান</string>
+    <string name="pin_categories">বিভাগ</string>
+    <string name="pin_titles">শিরোনাম</string>
+    <string name="locked">লক করা</string>
+    <string name="lock_now">এখনই লক করুন</string>
+    <string name="category_locked">পুরো বিভাগটি লক করা। সেটিংস-এ \"লক করা\" থেকে আনলক করুন।</string>
+    <string name="reminder_private">আপনি যা দেখতে চেয়েছিলেন তা একটু পরেই শুরু হবে</string>
+    <string name="pin_edit_hint">OK চেপে লুকান বা লক করুন। বাঁ ও ডান বোতাম দিয়ে উপরে বা নিচে সরান।</string>
 </resources>

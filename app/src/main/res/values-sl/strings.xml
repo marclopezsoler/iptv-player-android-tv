@@ -242,4 +242,26 @@
     <string name="news_close_desc">Nazaj na prvem zaslonu omogoča izhod iz Streama brez odjave.</string>
     <string name="news_lists_desc">Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.</string>
     <string name="news_tracks_desc">Izberite enkrat za film, serijo ali kanal in Stream si zapomni.</string>
+    <string name="pin_lock">Zaklep s PIN-om</string>
+    <string name="pin_lock_desc">Zaklenite kategorije, filme, serije in kanale v tej napravi.</string>
+    <string name="pin_new">Izberite PIN</string>
+    <string name="pin_again">Vnesite ga še enkrat</string>
+    <string name="pin_enter">Vnesite PIN</string>
+    <string name="pin_different">PIN-a se razlikujeta. Začnite znova.</string>
+    <string name="pin_wrong">Napačen PIN. Preostali poskusi: %d</string>
+    <string name="pin_wait">Preveč napačnih poskusov. Počakajte %s</string>
+    <string name="pin_forgotten">Pozabljenega PIN-a ni mogoče obnoviti. Izbrisati bi morali podatke aplikacije, s tem pa tudi profile, priljubljene in zgodovino.</string>
+    <string name="pin_change">Spremeni PIN</string>
+    <string name="pin_off">Izklopi zaklep s PIN-om</string>
+    <string name="pin_off_ask">Vse zaklenjeno bo dostopno vsakomur. Skrite kategorije ostanejo skrite, zaklepi pa se vrnejo, če znova nastavite PIN.</string>
+    <string name="pin_lock_it">Zakleni s PIN-om</string>
+    <string name="pin_show">Pokaži</string>
+    <string name="pin_hide">Skrij</string>
+    <string name="pin_categories">Kategorije</string>
+    <string name="pin_titles">Naslovi</string>
+    <string name="locked">Zaklenjeno</string>
+    <string name="lock_now">Zakleni zdaj</string>
+    <string name="category_locked">Zaklenjena je celotna kategorija. Odklenete jo tukaj: Nastavitve, »Zaklenjeno«.</string>
+    <string name="reminder_private">Kmalu se začne nekaj, kar ste želeli gledati</string>
+    <string name="pin_edit_hint">OK skrije ali zaklene. Levo in desno premakneta navzgor ali navzdol.</string>
 </resources>

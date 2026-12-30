@@ -242,4 +242,26 @@
     <string name="news_close_desc">Butang Kembali di skrin pertama boleh menutup Stream tanpa log keluar.</string>
     <string name="news_lists_desc">Kumpulkan filem, siri dan saluran. Setiap senarai ialah satu baris di Laman Utama.</string>
     <string name="news_tracks_desc">Pilih sekali untuk filem, siri atau saluran dan Stream akan mengingatinya.</string>
+    <string name="pin_lock">Kunci PIN</string>
+    <string name="pin_lock_desc">Kunci kategori, filem, siri dan saluran pada peranti ini.</string>
+    <string name="pin_new">Pilih PIN</string>
+    <string name="pin_again">Taip sekali lagi</string>
+    <string name="pin_enter">Masukkan PIN anda</string>
+    <string name="pin_different">Kedua-dua PIN berbeza. Mulakan semula.</string>
+    <string name="pin_wrong">PIN salah. Baki percubaan: %d</string>
+    <string name="pin_wait">Terlalu banyak percubaan salah. Tunggu %s</string>
+    <string name="pin_forgotten">PIN yang dilupakan tidak boleh dipulihkan. Anda perlu mengosongkan data aplikasi, yang turut memadamkan profil, kegemaran dan sejarah.</string>
+    <string name="pin_change">Tukar PIN</string>
+    <string name="pin_off">Matikan kunci PIN</string>
+    <string name="pin_off_ask">Semua yang dikunci akan terbuka kepada sesiapa sahaja. Kategori tersembunyi kekal tersembunyi, dan kunci akan kembali jika anda menetapkan PIN semula.</string>
+    <string name="pin_lock_it">Kunci dengan PIN</string>
+    <string name="pin_show">Tunjukkan</string>
+    <string name="pin_hide">Sembunyikan</string>
+    <string name="pin_categories">Kategori</string>
+    <string name="pin_titles">Tajuk</string>
+    <string name="locked">Dikunci</string>
+    <string name="lock_now">Kunci sekarang</string>
+    <string name="category_locked">Seluruh kategorinya dikunci. Buka kuncinya di Tetapan, di bawah \"Dikunci\".</string>
+    <string name="reminder_private">Sesuatu yang anda mahu tonton akan bermula sebentar lagi</string>
+    <string name="pin_edit_hint">OK untuk sembunyi atau kunci. Kiri dan kanan untuk alih ke atas atau ke bawah.</string>
 </resources>

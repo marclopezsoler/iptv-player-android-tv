@@ -242,4 +242,26 @@
     <string name="news_close_desc">Zurück auf der ersten Seite kann Stream verlassen, ohne dich abzumelden.</string>
     <string name="news_lists_desc">Filme, Serien und Sender gruppieren. Jede Liste ist eine Reihe auf der Startseite.</string>
     <string name="news_tracks_desc">Einmal für einen Film, eine Serie oder einen Sender wählen, Stream merkt es sich.</string>
+    <string name="pin_lock">PIN-Sperre</string>
+    <string name="pin_lock_desc">Kategorien, Filme, Serien und Sender auf diesem Gerät sperren.</string>
+    <string name="pin_new">PIN wählen</string>
+    <string name="pin_again">Noch einmal eingeben</string>
+    <string name="pin_enter">PIN eingeben</string>
+    <string name="pin_different">Die beiden PINs stimmen nicht überein. Beginne von vorn.</string>
+    <string name="pin_wrong">Falsche PIN. Verbleibende Versuche: %d</string>
+    <string name="pin_wait">Zu viele falsche Versuche. Warte %s</string>
+    <string name="pin_forgotten">Eine vergessene PIN lässt sich nicht wiederherstellen. Du müsstest die App-Daten löschen, und damit auch Profile, Favoriten und Verlauf.</string>
+    <string name="pin_change">PIN ändern</string>
+    <string name="pin_off">PIN-Sperre ausschalten</string>
+    <string name="pin_off_ask">Alles Gesperrte ist dann für jeden offen. Ausgeblendete Kategorien bleiben ausgeblendet, und die Sperren kehren zurück, wenn du wieder eine PIN festlegst.</string>
+    <string name="pin_lock_it">Mit PIN sperren</string>
+    <string name="pin_show">Einblenden</string>
+    <string name="pin_hide">Ausblenden</string>
+    <string name="pin_categories">Kategorien</string>
+    <string name="pin_titles">Titel</string>
+    <string name="locked">Gesperrt</string>
+    <string name="lock_now">Jetzt sperren</string>
+    <string name="category_locked">Die ganze Kategorie ist gesperrt. Entsperre sie unter Einstellungen, „Gesperrt“.</string>
+    <string name="reminder_private">Etwas, das du sehen wolltest, beginnt gleich</string>
+    <string name="pin_edit_hint">OK zum Ausblenden oder Sperren. Links und rechts verschieben nach oben oder unten.</string>
 </resources>

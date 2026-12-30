@@ -242,4 +242,26 @@
     <string name="news_close_desc">Το Πίσω στην πρώτη οθόνη σας αφήνει να βγείτε από το Stream χωρίς αποσύνδεση.</string>
     <string name="news_lists_desc">Ομαδοποιήστε ταινίες, σειρές και κανάλια. Κάθε λίστα είναι μια σειρά στην Αρχική.</string>
     <string name="news_tracks_desc">Επιλέξτε μία φορά για μια ταινία, σειρά ή κανάλι και το Stream το θυμάται.</string>
+    <string name="pin_lock">Κλείδωμα με PIN</string>
+    <string name="pin_lock_desc">Κλειδώστε κατηγορίες, ταινίες, σειρές και κανάλια σε αυτή τη συσκευή.</string>
+    <string name="pin_new">Επιλέξτε PIN</string>
+    <string name="pin_again">Πληκτρολογήστε το ξανά</string>
+    <string name="pin_enter">Εισαγάγετε το PIN σας</string>
+    <string name="pin_different">Τα δύο PIN διαφέρουν. Ξεκινήστε από την αρχή.</string>
+    <string name="pin_wrong">Λάθος PIN. Προσπάθειες που απομένουν: %d</string>
+    <string name="pin_wait">Πάρα πολλές λάθος προσπάθειες. Περιμένετε %s</string>
+    <string name="pin_forgotten">Ένα PIN που ξεχάσατε δεν ανακτάται. Θα πρέπει να διαγράψετε τα δεδομένα της εφαρμογής, μαζί με τα προφίλ, τα αγαπημένα και το ιστορικό.</string>
+    <string name="pin_change">Αλλαγή PIN</string>
+    <string name="pin_off">Απενεργοποίηση κλειδώματος με PIN</string>
+    <string name="pin_off_ask">Ό,τι είναι κλειδωμένο θα είναι ανοιχτό σε όλους. Οι κρυφές κατηγορίες μένουν κρυφές και τα κλειδώματα επιστρέφουν αν ορίσετε ξανά PIN.</string>
+    <string name="pin_lock_it">Κλείδωμα με PIN</string>
+    <string name="pin_show">Εμφάνιση</string>
+    <string name="pin_hide">Απόκρυψη</string>
+    <string name="pin_categories">Κατηγορίες</string>
+    <string name="pin_titles">Τίτλοι</string>
+    <string name="locked">Κλειδωμένα</string>
+    <string name="lock_now">Κλείδωμα τώρα</string>
+    <string name="category_locked">Όλη η κατηγορία είναι κλειδωμένη. Ξεκλειδώστε την στην ενότητα Ρυθμίσεις, στο «Κλειδωμένα».</string>
+    <string name="reminder_private">Κάτι που θέλατε να δείτε αρχίζει σε λίγο</string>
+    <string name="pin_edit_hint">Το OK κρύβει ή κλειδώνει. Αριστερά και δεξιά για μετακίνηση πάνω ή κάτω.</string>
 </resources>

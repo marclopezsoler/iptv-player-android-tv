@@ -242,4 +242,26 @@
     <string name="news_close_desc">Tombol Kembali di layar pertama bisa menutup Stream tanpa keluar dari akun.</string>
     <string name="news_lists_desc">Kelompokkan film, serial, dan saluran. Setiap daftar menjadi satu baris di Beranda.</string>
     <string name="news_tracks_desc">Pilih sekali untuk film, serial, atau saluran, Stream akan mengingatnya.</string>
+    <string name="pin_lock">Kunci PIN</string>
+    <string name="pin_lock_desc">Kunci kategori, film, serial, dan saluran di perangkat ini.</string>
+    <string name="pin_new">Pilih PIN</string>
+    <string name="pin_again">Ketik sekali lagi</string>
+    <string name="pin_enter">Masukkan PIN</string>
+    <string name="pin_different">Kedua PIN berbeda. Mulai lagi.</string>
+    <string name="pin_wrong">PIN salah. Sisa percobaan: %d</string>
+    <string name="pin_wait">Terlalu banyak percobaan salah. Tunggu %s</string>
+    <string name="pin_forgotten">PIN yang terlupa tidak dapat dipulihkan. Anda harus menghapus data aplikasi, yang juga menghapus profil, favorit, dan histori.</string>
+    <string name="pin_change">Ubah PIN</string>
+    <string name="pin_off">Nonaktifkan kunci PIN</string>
+    <string name="pin_off_ask">Semua yang terkunci akan terbuka bagi siapa saja. Kategori tersembunyi tetap tersembunyi, dan kunci akan kembali jika Anda menyetel PIN lagi.</string>
+    <string name="pin_lock_it">Kunci dengan PIN</string>
+    <string name="pin_show">Tampilkan</string>
+    <string name="pin_hide">Sembunyikan</string>
+    <string name="pin_categories">Kategori</string>
+    <string name="pin_titles">Judul</string>
+    <string name="locked">Terkunci</string>
+    <string name="lock_now">Kunci sekarang</string>
+    <string name="category_locked">Seluruh kategorinya terkunci. Buka kuncinya di Setelan, pada \"Terkunci\".</string>
+    <string name="reminder_private">Sesuatu yang ingin Anda tonton akan segera dimulai</string>
+    <string name="pin_edit_hint">OK untuk menyembunyikan atau mengunci. Kiri dan kanan untuk memindahkan ke atas atau bawah.</string>
 </resources>

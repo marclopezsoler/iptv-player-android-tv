@@ -1,5 +1,8 @@
 package xyz.marclopez.stream.ui
 
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import xyz.marclopez.stream.R
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.*
@@ -31,7 +34,7 @@ suspend fun FocusRequester.eventually(wanted: () -> Boolean) {
 
 /** Names down the side. Moving over one shows what it holds; OK, a click or a step towards that goes in. A click may come without moving there first. */
 @Composable
-fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap<String, FocusRequester>, name: @Composable (String) -> String, modifier: Modifier, bottom: Dp = MenuSpace + 10.dp, top: Dp = 22.dp, onLook: (String) -> Unit, onEnter: (String) -> Unit) {
+fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap<String, FocusRequester>, name: @Composable (String) -> String, modifier: Modifier, bottom: Dp = MenuSpace + 10.dp, top: Dp = 22.dp, locked: Set<String> = emptySet(), onLook: (String) -> Unit, onEnter: (String) -> Unit) {
     val state = m.list("menu")
     val at = ids.indexOf(here)
     var inside by remember { mutableStateOf(false) }
@@ -58,7 +61,8 @@ fun SideMenu(m: ScreenMemory, ids: List<String>, here: String, names: MutableMap
                     },
                     onFocus = { onLook(id) }, scale = 1f, shape = corner(11.dp), ring = false, lift = false,
                 ) { f ->
-                    Words(name(id), Modifier.fillMaxWidth().wash(if (f) Ink.hi else if (id == here) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 12.dp, vertical = 7.dp), Type.label, if (f) Ink.onHi else if (id == here) Ink.text else Ink.soft, maxLines = 2)
+                    Words(name(id), Modifier.fillMaxWidth().wash(if (f) Ink.hi else if (id == here) Color(0x2BFFFFFF) else Color(0x00FFFFFF)).padding(start = 12.dp, end = if (id in locked) 34.dp else 12.dp, top = 7.dp, bottom = 7.dp), Type.label, if (f) Ink.onHi else if (id == here) Ink.text else Ink.soft, maxLines = 2)
+                    if (id in locked) Box(Modifier.matchParentSize().padding(end = 12.dp), Alignment.CenterEnd) { Sign(Ph.Lock, stringResource(R.string.locked), 14.dp, if (f) Ink.onHi else Ink.soft) }
                 }
             }
         }

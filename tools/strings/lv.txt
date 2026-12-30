@@ -241,3 +241,25 @@ news_next_desc|Tiek piedāvāta pēdējās pusminūtes laikā.
 news_close_desc|“Atpakaļ” pirmajā ekrānā ļauj iziet no Stream, neizrakstoties.
 news_lists_desc|Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.
 news_tracks_desc|Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.
+pin_lock|PIN slēdzene
+pin_lock_desc|Bloķējiet kategorijas, filmas, seriālus un kanālus šajā ierīcē.
+pin_new|Izvēlieties PIN
+pin_again|Ievadiet to vēlreiz
+pin_enter|Ievadiet PIN
+pin_different|Abi PIN kodi atšķiras. Sāciet no jauna.
+pin_wrong|Nepareizs PIN. Atlikušie mēģinājumi: %d
+pin_wait|Pārāk daudz nepareizu mēģinājumu. Uzgaidiet %s
+pin_forgotten|Aizmirstu PIN nevar atgūt. Būtu jānotīra lietotnes dati, un tas izdzēš arī profilus, izlasi un vēsturi.
+pin_change|Mainīt PIN
+pin_off|Izslēgt PIN slēdzeni
+pin_off_ask|Viss bloķētais būs pieejams ikvienam. Paslēptās kategorijas paliks paslēptas, un bloķējumi atgriezīsies, ja atkal iestatīsiet PIN.
+pin_lock_it|Bloķēt ar PIN
+pin_show|Rādīt
+pin_hide|Paslēpt
+pin_categories|Kategorijas
+pin_titles|Nosaukumi
+locked|Bloķēts
+lock_now|Bloķēt tūlīt
+category_locked|Bloķēta visa kategorija. Atbloķējiet to šeit: Iestatījumi, “Bloķēts”.
+reminder_private|Drīz sāksies kaut kas, ko vēlējāties skatīties
+pin_edit_hint|OK paslēpj vai bloķē. Pa kreisi un pa labi pārvieto augšup vai lejup.

@@ -164,6 +164,14 @@ data class Progress(
 @Entity(primaryKeys = ["profileId", "key"])
 data class HiddenChannel(val profileId: Long, val key: String)
 
+/** The PIN, sealed, and whether what it locks is [shut] away. There is one row, or none without a PIN. */
+@Entity
+data class Gate(@PrimaryKey val id: Int = 0, val pin: String, val shut: Boolean, val wrong: Int = 0)
+
+/** A whole [category] or a single title. Providers list the same title several times and replace it now and then, so it is known by [name] and [year] too. Not [locked] means that something adult, which is locked by itself, was opened for good. */
+@Entity(primaryKeys = ["profileId", "kind", "category", "key"])
+data class Lock(val profileId: Long, val kind: Kind, val category: Boolean, val key: String, val locked: Boolean, val name: String = "", val year: Int? = null)
+
 /** How often a channel was watched. */
 @Entity(primaryKeys = ["profileId", "key"])
 data class Watched(val profileId: Long, val key: String, val times: Int, val lastAt: Long)
@@ -184,8 +192,20 @@ class ListedItem(@androidx.room.Embedded val item: Item, val listId: Long)
 @Entity(primaryKeys = ["profileId", "channel", "start"], indices = [Index("stop")])
 data class Programme(val profileId: Long, val channel: String, val start: Long, val stop: Long, val title: String, val desc: String?)
 
-/** Leaves out single channels that were hidden. */
-private const val SHOWN = "AND NOT EXISTS (SELECT 1 FROM HiddenChannel h WHERE h.profileId = i.profileId AND h.`key` = i.`key` AND i.kind = 'LIVE') "
+private const val SAME = "(l.`key` = i.`key` OR l.name != '' AND l.name = i.searchText AND (l.year IS NULL OR i.year IS NULL OR l.year = i.year))"
+private const val TITLE_LOCK = "(SELECT MAX(l.locked) FROM `Lock` l WHERE l.profileId = i.profileId AND l.kind = i.kind AND l.category = 0 AND $SAME)"
+private const val CATEGORY_LOCK = "(SELECT l.locked FROM `Lock` l WHERE l.profileId = i.profileId AND l.kind = i.kind AND l.category = 1 AND l.`key` = i.categoryId)"
+private const val ADULT_CATEGORY = "(SELECT k.adult FROM Category k WHERE k.profileId = i.profileId AND k.kind = i.kind AND k.remoteId = i.categoryId)"
+/** Whether a title i or its category is locked, with the PIN entered or not. */
+private const val MARKED = "(COALESCE($TITLE_LOCK, $CATEGORY_LOCK, i.adult) = 1 OR COALESCE($CATEGORY_LOCK, $ADULT_CATEGORY, 0) = 1)"
+private const val SHUT = "EXISTS (SELECT 1 FROM Gate WHERE shut = 1)"
+/** Leaves out what is locked, until the PIN is entered. */
+internal const val FREE = "AND NOT ($SHUT AND $MARKED) "
+/** The same for a line x of the viewing history. */
+private const val FREE_PAST = "AND NOT ($SHUT AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = x.profileId AND i.kind = x.kind AND i.`key` = x.`group` AND $MARKED)) "
+
+/** Leaves out what is locked, and single channels that were hidden. */
+private const val SHOWN = FREE + "AND NOT EXISTS (SELECT 1 FROM HiddenChannel h WHERE h.profileId = i.profileId AND h.`key` = i.`key` AND i.kind = 'LIVE') "
 
 private const val VISIBLE =
     "FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
@@ -224,8 +244,46 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropProfile(p)
     }
+
+    // Locks
+    @Query("SELECT * FROM Gate") fun gateFlow(): Flow<Gate?>
+    @Query("SELECT * FROM Gate") suspend fun gate(): Gate?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveGate(g: Gate)
+    @Query("UPDATE Gate SET wrong = :n") suspend fun wrongTries(n: Int)
+    @Query("UPDATE Gate SET shut = 0, wrong = 0") suspend fun openGate()
+    @Query("UPDATE Gate SET shut = 1 WHERE shut = 0") suspend fun shutGate()
+    @Query("DELETE FROM Gate") suspend fun dropGate()
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun lock(l: Lock)
+    @Query("DELETE FROM `Lock` WHERE rowid IN (SELECT l.rowid FROM `Lock` l JOIN Item i ON i.profileId = l.profileId AND i.kind = l.kind WHERE i.profileId = :p AND i.kind = :kind AND i.`key` = :key AND l.category = 0 AND $SAME)") suspend fun forgetLock(p: Long, kind: Kind, key: String)
+    /** Every copy of a title at once. */
+    @Transaction suspend fun lockTitle(i: Item, on: Boolean) { forgetLock(i.profileId, i.kind, i.key); lock(Lock(i.profileId, i.kind, false, i.key, on, i.searchText, i.year)) }
+    @Query("SELECT * FROM `Lock` WHERE profileId = :p") fun lockRows(p: Long): Flow<List<Lock>>
+    @Query("DELETE FROM `Lock` WHERE profileId = :p") suspend fun dropLocks(p: Long)
+    @Query("SELECT EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.`key` = :key AND $MARKED)") suspend fun isMarked(p: Long, kind: Kind, key: String): Boolean
+    /** Whether others should never see it, not even while the PIN is entered. */
+    @Query("SELECT EXISTS (SELECT 1 FROM Gate) AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.`key` = :key AND $MARKED)") suspend fun isPrivate(p: Long, kind: Kind, key: String): Boolean
+    /** Whether the PIN has to be entered for it now. */
+    @Query("SELECT $SHUT AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.`key` = :key AND $MARKED)") suspend fun isShut(p: Long, kind: Kind, key: String): Boolean
+    @Query(
+        "SELECT c.* FROM Category c LEFT JOIN `Lock` l ON l.profileId = c.profileId AND l.kind = c.kind AND l.category = 1 AND l.`key` = c.remoteId " +
+            "WHERE c.profileId = :p AND COALESCE(l.locked, c.adult) = 1 AND $SHUT ORDER BY c.kind, c.position",
+    )
+    fun shutCategories(p: Long): Flow<List<Category>>
+    /** Locked, with the PIN entered or not. */
+    @Query(
+        "SELECT c.* FROM Category c LEFT JOIN `Lock` l ON l.profileId = c.profileId AND l.kind = c.kind AND l.category = 1 AND l.`key` = c.remoteId " +
+            "WHERE c.profileId = :p AND COALESCE(l.locked, c.adult) = 1 ORDER BY c.kind, c.position",
+    )
+    fun markedCategories(p: Long): Flow<List<Category>>
+    @Query("SELECT EXISTS (SELECT 1 FROM Category i WHERE i.profileId = :p AND i.kind = :kind AND i.remoteId = :id AND COALESCE((SELECT l.locked FROM `Lock` l WHERE l.profileId = :p AND l.kind = :kind AND l.category = 1 AND l.`key` = :id), i.adult) = 1)")
+    suspend fun isCategoryMarked(p: Long, kind: Kind, id: String): Boolean
+    @Query("SELECT i.* FROM `Lock` l JOIN Item i ON i.profileId = l.profileId AND i.kind = l.kind AND $SAME WHERE l.profileId = :p AND l.category = 0 AND l.locked = 1 AND (i.`key` = l.`key` OR NOT EXISTS (SELECT 1 FROM Item e WHERE e.profileId = l.profileId AND e.kind = l.kind AND e.`key` = l.`key`)) GROUP BY l.kind, l.`key` ORDER BY i.kind, i.title") fun lockedTitles(p: Long): Flow<List<Item>>
+    /** For its button: without a PIN nothing counts as locked. */
+    @Query("SELECT EXISTS (SELECT 1 FROM Gate) AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.`key` = :key AND $MARKED)") fun isLocked(p: Long, kind: Kind, key: String): Flow<Boolean>
+
+    suspend fun isCategoryShut(p: Long, kind: Kind, id: String) = gate()?.shut == true && isCategoryMarked(p, kind, id)
 
     // Refresh
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertItems(l: List<Item>)
@@ -263,7 +321,7 @@ interface CatalogDao {
     /** The newest year up to [now] with at least [least] titles. */
     @Query("SELECT i.year $VISIBLE AND i.year <= :now GROUP BY i.year HAVING COUNT(*) >= :least ORDER BY i.year DESC LIMIT 1") suspend fun newestYear(p: Long, kind: Kind, now: Int, least: Int): Int?
     @Query("SELECT i.* $VISIBLE ORDER BY c.position, i.position") suspend fun everything(p: Long, kind: Kind): List<Item>
-    @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND categoryId = :c ORDER BY added DESC LIMIT :limit") suspend fun row(p: Long, kind: Kind, c: String, limit: Int): List<Item>
+    @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.categoryId = :c $FREE ORDER BY i.added DESC LIMIT :limit") suspend fun row(p: Long, kind: Kind, c: String, limit: Int): List<Item>
     @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.categoryId = :c $SHOWN ORDER BY i.position") suspend fun channels(p: Long, c: String): List<Item>
     @RawQuery suspend fun page(q: SupportSQLiteQuery): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND key = :key") suspend fun item(p: Long, kind: Kind, key: String): Item?
@@ -287,7 +345,7 @@ interface CatalogDao {
     @Query(
         "SELECT i.* FROM Detail d JOIN Item i ON i.profileId = d.profileId AND i.kind = d.kind AND i.`key` = d.`key` " +
             "JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-            "WHERE d.profileId = :p AND d.kind = :kind AND d.`key` != :key AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) " +
+            "WHERE d.profileId = :p AND d.kind = :kind AND d.`key` != :key AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $FREE" +
             "AND (instr(d.`cast`, :a) OR instr(d.`cast`, :b) OR instr(d.`cast`, :c) OR instr(d.director, :d)) ORDER BY i.year DESC LIMIT 20",
     )
     suspend fun samePeople(p: Long, kind: Kind, key: String, a: String, b: String, c: String, d: String): List<Item>
@@ -309,15 +367,15 @@ interface CatalogDao {
     /** Newest entry per film or series, unless that newest one is already watched. */
     @Query(
         "SELECT * FROM Progress x WHERE profileId = :p AND kind != 'LIVE' AND watched = 0 AND updatedAt = " +
-            "(SELECT MAX(updatedAt) FROM Progress y WHERE y.profileId = x.profileId AND y.kind = x.kind AND y.`group` = x.`group`) " +
+            "(SELECT MAX(updatedAt) FROM Progress y WHERE y.profileId = x.profileId AND y.kind = x.kind AND y.`group` = x.`group`) $FREE_PAST" +
             "ORDER BY updatedAt DESC LIMIT 20",
     )
     fun continuing(p: Long): Flow<List<Progress>>
-    @Query("SELECT * FROM Progress WHERE profileId = :p AND kind = 'LIVE' AND `key` NOT IN (SELECT `key` FROM HiddenChannel WHERE profileId = :p) ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
+    @Query("SELECT * FROM Progress x WHERE profileId = :p AND kind = 'LIVE' AND `key` NOT IN (SELECT `key` FROM HiddenChannel WHERE profileId = :p) $FREE_PAST ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun hideChannel(h: HiddenChannel)
     @Query("DELETE FROM HiddenChannel WHERE profileId = :p AND `key` = :key") suspend fun showChannel(p: Long, key: String)
-    @Query("SELECT i.* FROM HiddenChannel h JOIN Item i ON i.profileId = h.profileId AND i.kind = 'LIVE' AND i.`key` = h.`key` WHERE h.profileId = :p ORDER BY i.title") fun hiddenChannels(p: Long): Flow<List<Item>>
+    @Query("SELECT i.* FROM HiddenChannel h JOIN Item i ON i.profileId = h.profileId AND i.kind = 'LIVE' AND i.`key` = h.`key` WHERE h.profileId = :p $FREE ORDER BY i.title") fun hiddenChannels(p: Long): Flow<List<Item>>
     @Query("DELETE FROM HiddenChannel WHERE profileId = :p") suspend fun dropHidden(p: Long)
 
     @Query("SELECT * FROM Watched WHERE profileId = :p AND `key` = :key") suspend fun watched(p: Long, key: String): Watched?
@@ -396,15 +454,24 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class],
-    version = 7,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class],
+    version = 8,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
 
     companion object {
-        fun open(context: Context, secrets: Secrets) = Room.databaseBuilder(context, Db::class.java, "stream.db")
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+        fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
+            // Before anything is read: the app may have been closed while open to all.
+            .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+    }
+}
+
+val addLocks = object : Migration(7, 8) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Gate` (`id` INTEGER NOT NULL, `pin` TEXT NOT NULL, `shut` INTEGER NOT NULL, `wrong` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Lock` (`profileId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `category` INTEGER NOT NULL, `key` TEXT NOT NULL, `locked` INTEGER NOT NULL, `name` TEXT NOT NULL, `year` INTEGER, PRIMARY KEY(`profileId`, `kind`, `category`, `key`))")
     }
 }
 

@@ -242,4 +242,26 @@
     <string name="news_close_desc">Indietro nella prima schermata permette di uscire da Stream senza disconnettersi.</string>
     <string name="news_lists_desc">Raggruppa film, serie e canali. Ogni lista è una riga nella Home.</string>
     <string name="news_tracks_desc">Sceglili una volta per un film, una serie o un canale e Stream se lo ricorda.</string>
+    <string name="pin_lock">Blocco con PIN</string>
+    <string name="pin_lock_desc">Blocca categorie, film, serie e canali su questo dispositivo.</string>
+    <string name="pin_new">Scegli un PIN</string>
+    <string name="pin_again">Scrivilo di nuovo</string>
+    <string name="pin_enter">Inserisci il PIN</string>
+    <string name="pin_different">I due PIN sono diversi. Ricomincia.</string>
+    <string name="pin_wrong">PIN errato. Tentativi rimasti: %d</string>
+    <string name="pin_wait">Troppi tentativi errati. Attendi %s</string>
+    <string name="pin_forgotten">Un PIN dimenticato non si può recuperare. Dovresti cancellare i dati dell\'app, eliminando anche profili, preferiti e cronologia.</string>
+    <string name="pin_change">Cambia PIN</string>
+    <string name="pin_off">Disattiva il blocco con PIN</string>
+    <string name="pin_off_ask">Tutto ciò che è bloccato sarà aperto a chiunque. Le categorie nascoste restano nascoste e i blocchi tornano se imposti di nuovo un PIN.</string>
+    <string name="pin_lock_it">Blocca con PIN</string>
+    <string name="pin_show">Mostra</string>
+    <string name="pin_hide">Nascondi</string>
+    <string name="pin_categories">Categorie</string>
+    <string name="pin_titles">Titoli</string>
+    <string name="locked">Bloccato</string>
+    <string name="lock_now">Blocca ora</string>
+    <string name="category_locked">L\'intera categoria è bloccata. Sbloccala in Impostazioni, sotto «Bloccato».</string>
+    <string name="reminder_private">Qualcosa che volevi vedere sta per iniziare</string>
+    <string name="pin_edit_hint">OK per nascondere o bloccare. Sinistra e destra spostano in su o in giù.</string>
 </resources>

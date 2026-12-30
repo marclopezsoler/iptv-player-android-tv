@@ -242,4 +242,26 @@
     <string name="news_close_desc">Takaisin-painike ensimmäisessä näkymässä voi sulkea Streamin kirjautumatta ulos.</string>
     <string name="news_lists_desc">Ryhmittele elokuvia, sarjoja ja kanavia. Jokainen lista on rivi Etusivulla.</string>
     <string name="news_tracks_desc">Valitse ne kerran elokuvalle, sarjalle tai kanavalle, niin Stream muistaa ne.</string>
+    <string name="pin_lock">PIN-lukitus</string>
+    <string name="pin_lock_desc">Lukitse luokkia, elokuvia, sarjoja ja kanavia tällä laitteella.</string>
+    <string name="pin_new">Valitse PIN-koodi</string>
+    <string name="pin_again">Kirjoita se uudelleen</string>
+    <string name="pin_enter">Anna PIN-koodi</string>
+    <string name="pin_different">PIN-koodit eivät täsmää. Aloita alusta.</string>
+    <string name="pin_wrong">Väärä PIN-koodi. Yrityksiä jäljellä: %d</string>
+    <string name="pin_wait">Liian monta väärää yritystä. Odota %s</string>
+    <string name="pin_forgotten">Unohtunutta PIN-koodia ei voi palauttaa. Sinun pitäisi tyhjentää sovelluksen tiedot, mikä poistaa myös profiilit, suosikit ja historian.</string>
+    <string name="pin_change">Vaihda PIN-koodi</string>
+    <string name="pin_off">Poista PIN-lukitus käytöstä</string>
+    <string name="pin_off_ask">Kaikki lukittu on sen jälkeen avoinna kenelle tahansa. Piilotetut luokat pysyvät piilossa, ja lukitukset palaavat, jos asetat PIN-koodin uudelleen.</string>
+    <string name="pin_lock_it">Lukitse PIN-koodilla</string>
+    <string name="pin_show">Näytä</string>
+    <string name="pin_hide">Piilota</string>
+    <string name="pin_categories">Luokat</string>
+    <string name="pin_titles">Nimikkeet</string>
+    <string name="locked">Lukittu</string>
+    <string name="lock_now">Lukitse nyt</string>
+    <string name="category_locked">Koko luokka on lukittu. Avaa lukitus: Asetukset, ”Lukittu”.</string>
+    <string name="reminder_private">Jokin, jonka halusit katsoa, alkaa pian</string>
+    <string name="pin_edit_hint">OK piilottaa tai lukitsee. Vasen ja oikea siirtävät ylös tai alas.</string>
 </resources>

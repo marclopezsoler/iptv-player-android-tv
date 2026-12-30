@@ -241,3 +241,25 @@ news_next_desc|Son yarım dakikada önerilir.
 news_close_desc|İlk ekranda Geri tuşu, oturumu kapatmadan Stream'den çıkmanı sağlar.
 news_lists_desc|Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa'da bir sıradır.
 news_tracks_desc|Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.
+pin_lock|PIN kilidi
+pin_lock_desc|Bu cihazda kategorileri, filmleri, dizileri ve kanalları kilitleyin.
+pin_new|Bir PIN seçin
+pin_again|Tekrar yazın
+pin_enter|PIN'inizi girin
+pin_different|İki PIN farklı. Baştan başlayın.
+pin_wrong|Yanlış PIN. Kalan deneme: %d
+pin_wait|Çok fazla yanlış deneme. Bekleyin: %s
+pin_forgotten|Unutulan PIN kurtarılamaz. Uygulamanın verilerini temizlemeniz gerekir; bu, profilleri, favorileri ve geçmişi de siler.
+pin_change|PIN'i değiştir
+pin_off|PIN kilidini kapat
+pin_off_ask|Kilitli olan her şey herkese açık olur. Gizli kategoriler gizli kalır; yeniden PIN belirlerseniz kilitler geri gelir.
+pin_lock_it|PIN ile kilitle
+pin_show|Göster
+pin_hide|Gizle
+pin_categories|Kategoriler
+pin_titles|Başlıklar
+locked|Kilitli
+lock_now|Şimdi kilitle
+category_locked|Kategorinin tamamı kilitli. Kilidi şuradan açın: Ayarlar, "Kilitli".
+reminder_private|İzlemek istediğiniz bir şey başlamak üzere
+pin_edit_hint|OK gizler veya kilitler. Sol ve sağ, yukarı veya aşağı taşır.

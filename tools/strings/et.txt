@@ -241,3 +241,25 @@ news_next_desc|Pakutakse viimase poole minuti jooksul.
 news_close_desc|Tagasi esimesel kuval laseb Streamist lahkuda ilma välja logimata.
 news_lists_desc|Koonda filme, sarju ja kanaleid. Iga loend on rida Avalehel.
 news_tracks_desc|Vali filmi, sarja või kanali jaoks üks kord ja Stream jätab meelde.
+pin_lock|PIN-lukk
+pin_lock_desc|Lukusta selles seadmes kategooriaid, filme, sarju ja kanaleid.
+pin_new|Vali PIN
+pin_again|Sisesta see uuesti
+pin_enter|Sisesta PIN
+pin_different|PIN-koodid on erinevad. Alusta uuesti.
+pin_wrong|Vale PIN. Katseid jäänud: %d
+pin_wait|Liiga palju valesid katseid. Oota %s
+pin_forgotten|Unustatud PIN-i ei saa taastada. Peaksid kustutama rakenduse andmed ning koos nendega profiilid, lemmikud ja ajaloo.
+pin_change|Muuda PIN-i
+pin_off|Lülita PIN-lukk välja
+pin_off_ask|Kõik lukustatu on siis kõigile avatud. Peidetud kategooriad jäävad peidetuks ja lukud tulevad tagasi, kui määrad uuesti PIN-i.
+pin_lock_it|Lukusta PIN-iga
+pin_show|Kuva
+pin_hide|Peida
+pin_categories|Kategooriad
+pin_titles|Pealkirjad
+locked|Lukustatud
+lock_now|Lukusta kohe
+category_locked|Kogu kategooria on lukustatud. Ava see jaotises Seaded, „Lukustatud“ all.
+reminder_private|Miski, mida tahtsid vaadata, algab kohe
+pin_edit_hint|OK peidab või lukustab. Vasak ja parem nool liigutavad üles või alla.

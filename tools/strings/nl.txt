@@ -241,3 +241,25 @@ news_next_desc|Wordt in de laatste halve minuut aangeboden.
 news_close_desc|Met Terug op het eerste scherm kun je Stream verlaten zonder uit te loggen.
 news_lists_desc|Groepeer films, series en zenders. Elke lijst is een rij op Home.
 news_tracks_desc|Kies ze één keer voor een film, serie of zender en Stream onthoudt het.
+pin_lock|Pincodeslot
+pin_lock_desc|Vergrendel categorieën, films, series en zenders op dit apparaat.
+pin_new|Kies een pincode
+pin_again|Typ hem nog een keer
+pin_enter|Voer je pincode in
+pin_different|De twee pincodes zijn verschillend. Begin opnieuw.
+pin_wrong|Onjuiste pincode. Resterende pogingen: %d
+pin_wait|Te veel onjuiste pogingen. Wacht %s
+pin_forgotten|Een vergeten pincode kan niet worden hersteld. Je zou de app-gegevens moeten wissen, en daarmee ook profielen, favorieten en geschiedenis.
+pin_change|Pincode wijzigen
+pin_off|Pincodeslot uitschakelen
+pin_off_ask|Alles wat vergrendeld is, wordt voor iedereen toegankelijk. Verborgen categorieën blijven verborgen en de vergrendelingen komen terug als je opnieuw een pincode instelt.
+pin_lock_it|Vergrendelen met pincode
+pin_show|Tonen
+pin_hide|Verbergen
+pin_categories|Categorieën
+pin_titles|Titels
+locked|Vergrendeld
+lock_now|Nu vergrendelen
+category_locked|De hele categorie is vergrendeld. Ontgrendel die in Instellingen, onder ‘Vergrendeld’.
+reminder_private|Iets wat je wilde kijken begint zo
+pin_edit_hint|OK om te verbergen of te vergrendelen. Met links en rechts verplaats je omhoog of omlaag.

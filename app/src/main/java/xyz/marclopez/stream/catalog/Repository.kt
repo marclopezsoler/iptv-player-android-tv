@@ -234,6 +234,8 @@ class Repository(
         }
     }
 
+    /** What may be seen is another than before, so screens read again. */
+    fun changed() = _refresh.update { it.copy(version = it.version + 1) }
     private suspend fun attempt(k: Kind, block: suspend () -> Unit) = try { block(); done(k) } catch (e: SourceException) { failed(k, e.problem) }
     private fun done(k: Kind) = _refresh.update { it.copy(busy = it.busy - k, version = it.version + 1) }
     private fun failed(k: Kind, why: Problem) = _refresh.update { it.copy(busy = it.busy - k, problems = it.problems + (k to why)) }
@@ -370,7 +372,7 @@ class Repository(
         return dao.page(
             SimpleSQLiteQuery(
                 "SELECT i.* FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-                    "WHERE i.profileId = ? AND i.kind = ? AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $filter $made $named ORDER BY ${sort.sql} LIMIT ? OFFSET ?",
+                    "WHERE i.profileId = ? AND i.kind = ? AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $FREE $filter $made $named ORDER BY ${sort.sql} LIMIT ? OFFSET ?",
                 args.toTypedArray(),
             ),
         )
@@ -397,18 +399,20 @@ class Repository(
         SearchResults(m.await(), s.await(), l.await(), a.await())
     }
 
-    private val airing = ConcurrentHashMap<Long, Pair<Long, List<Pair<String, OnAir>>>>()
-    /** Looked up once a minute, not at every letter. */
+    private val airing = ConcurrentHashMap<Long, Triple<Long, Any, List<Pair<String, OnAir>>>>()
+    /** Looked up once a minute, not at every letter, and again when something is locked or opened. */
     private suspend fun titlesOnAir(p: Profile): List<Pair<String, OnAir>> {
-        airing[p.id]?.let { (at, l) -> if (clock() - at in 0..60_000) return l }
-        return onAir(p).map { TitleCleaner.normalise(it.programme.title) to it }.also { airing[p.id] = clock() to it }
+        val locks = (dao.gate()?.shut ?: false) to dao.lockRows(p.id).first()
+        airing[p.id]?.let { (at, then, l) -> if (then == locks && clock() - at in 0..60_000) return l }
+        return onAir(p).map { TitleCleaner.normalise(it.programme.title) to it }.also { airing[p.id] = Triple(clock(), locks, it) }
     }
 
     /** Categories to begin with when nothing has been typed yet. */
     suspend fun corners(p: Profile): List<Corner> {
         val used = HashSet<String>()
+        val shut = dao.shutCategories(p.id).first().mapTo(HashSet()) { it.kind to it.remoteId }
         return (if (p.login == Login.FREE) listOf(Kind.LIVE to 12) else listOf(Kind.MOVIE to 9, Kind.SERIES to 6)).flatMap { (kind, most) ->
-            dao.categoriesOnce(p.id, kind).filter { !it.hidden && !it.adult }.take(most).map { c ->
+            dao.categoriesOnce(p.id, kind).filter { !it.hidden && !it.adult && (kind to it.remoteId) !in shut }.take(most).map { c ->
                 Corner(c, if (kind == Kind.LIVE) null else dao.row(p.id, kind, c.remoteId, 12).filter { !it.adult }.mapNotNull { it.poster }.firstOrNull { used.add(it) })
             }
         }
@@ -540,7 +544,7 @@ class Repository(
         suspend fun entry(x: Progress): ShelfEntry? {
             val item = dao.item(x.profileId, x.kind, x.group) ?: return null
             val allowed = shown.getOrPut(x.kind) { dao.categoriesOnce(x.profileId, x.kind).filter { !it.adult && !it.hidden }.mapTo(HashSet()) { it.remoteId } }
-            if (item.adult || item.categoryId !in allowed) return null
+            if (item.adult || item.categoryId !in allowed || dao.isPrivate(x.profileId, x.kind, x.group)) return null
             val detail = dao.detail(x.profileId, x.kind, x.group)
             return ShelfEntry(x.profileId, x.kind, x.group, item.title, x.season, x.number, x.positionMs, x.durationMs, x.updatedAt, detail?.backdrop, item.poster ?: detail?.poster)
         }
@@ -548,7 +552,7 @@ class Repository(
     }
 
     /** Whether a picture of it may be kept for that screen. */
-    suspend fun mayShow(item: Item) = !item.adult && dao.categoriesOnce(item.profileId, item.kind).any { it.remoteId == item.categoryId && !it.adult && !it.hidden }
+    suspend fun mayShow(item: Item) = !item.adult && !dao.isPrivate(item.profileId, item.kind, item.key) && dao.categoriesOnce(item.profileId, item.kind).any { it.remoteId == item.categoryId && !it.adult && !it.hidden }
 
     // ---- Playback
 

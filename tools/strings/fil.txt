@@ -241,3 +241,25 @@ news_next_desc|Iniaalok sa huling kalahating minuto.
 news_close_desc|Ang Back sa unang screen ay puwedeng umalis sa Stream nang hindi nagla-log out.
 news_lists_desc|Pagsamahin ang mga pelikula, serye at channel. Bawat listahan ay isang hanay sa Home.
 news_tracks_desc|Pumili nang isang beses para sa pelikula, serye o channel, at tatandaan ito ng Stream.
+pin_lock|PIN lock
+pin_lock_desc|I-lock ang mga kategorya, pelikula, serye at channel sa device na ito.
+pin_new|Pumili ng PIN
+pin_again|I-type itong muli
+pin_enter|Ilagay ang iyong PIN
+pin_different|Magkaiba ang dalawang PIN. Magsimula ulit.
+pin_wrong|Maling PIN. Natitirang subok: %d
+pin_wait|Masyadong maraming maling subok. Maghintay ng %s
+pin_forgotten|Hindi na mababawi ang nakalimutang PIN. Kakailanganin mong i-clear ang data ng app, na magbubura rin sa mga profile, paborito at history.
+pin_change|Palitan ang PIN
+pin_off|I-off ang PIN lock
+pin_off_ask|Mabubuksan ng kahit sino ang lahat ng naka-lock. Mananatiling nakatago ang mga nakatagong kategorya, at babalik ang mga lock kung magtatakda ka ulit ng PIN.
+pin_lock_it|I-lock gamit ang PIN
+pin_show|Ipakita
+pin_hide|Itago
+pin_categories|Mga kategorya
+pin_titles|Mga pamagat
+locked|Naka-lock
+lock_now|I-lock ngayon
+category_locked|Naka-lock ang buong kategorya nito. I-unlock ito sa Mga Setting, sa ilalim ng "Naka-lock".
+reminder_private|Magsisimula na ang isang bagay na gusto mong panoorin
+pin_edit_hint|OK para itago o i-lock. Kaliwa at kanan para ilipat pataas o pababa.

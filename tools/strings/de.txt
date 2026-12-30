@@ -241,3 +241,25 @@ news_next_desc|Wird in der letzten halben Minute angeboten.
 news_close_desc|Zurück auf der ersten Seite kann Stream verlassen, ohne dich abzumelden.
 news_lists_desc|Filme, Serien und Sender gruppieren. Jede Liste ist eine Reihe auf der Startseite.
 news_tracks_desc|Einmal für einen Film, eine Serie oder einen Sender wählen, Stream merkt es sich.
+pin_lock|PIN-Sperre
+pin_lock_desc|Kategorien, Filme, Serien und Sender auf diesem Gerät sperren.
+pin_new|PIN wählen
+pin_again|Noch einmal eingeben
+pin_enter|PIN eingeben
+pin_different|Die beiden PINs stimmen nicht überein. Beginne von vorn.
+pin_wrong|Falsche PIN. Verbleibende Versuche: %d
+pin_wait|Zu viele falsche Versuche. Warte %s
+pin_forgotten|Eine vergessene PIN lässt sich nicht wiederherstellen. Du müsstest die App-Daten löschen, und damit auch Profile, Favoriten und Verlauf.
+pin_change|PIN ändern
+pin_off|PIN-Sperre ausschalten
+pin_off_ask|Alles Gesperrte ist dann für jeden offen. Ausgeblendete Kategorien bleiben ausgeblendet, und die Sperren kehren zurück, wenn du wieder eine PIN festlegst.
+pin_lock_it|Mit PIN sperren
+pin_show|Einblenden
+pin_hide|Ausblenden
+pin_categories|Kategorien
+pin_titles|Titel
+locked|Gesperrt
+lock_now|Jetzt sperren
+category_locked|Die ganze Kategorie ist gesperrt. Entsperre sie unter Einstellungen, „Gesperrt“.
+reminder_private|Etwas, das du sehen wolltest, beginnt gleich
+pin_edit_hint|OK zum Ausblenden oder Sperren. Links und rechts verschieben nach oben oder unten.

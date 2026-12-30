@@ -241,3 +241,25 @@ news_next_desc|Az utolsó fél percben jelenik meg.
 news_close_desc|A Vissza gomb az első képernyőn kijelentkezés nélkül is bezárhatja a Streamet.
 news_lists_desc|Csoportosíts filmeket, sorozatokat és csatornákat. Minden lista egy sor a Főoldalon.
 news_tracks_desc|Válaszd ki egyszer egy filmhez, sorozathoz vagy csatornához, és a Stream megjegyzi.
+pin_lock|PIN-zár
+pin_lock_desc|Kategóriák, filmek, sorozatok és csatornák zárolása ezen az eszközön.
+pin_new|Válassz PIN-kódot
+pin_again|Írd be újra
+pin_enter|Add meg a PIN-kódot
+pin_different|A két PIN-kód eltér. Kezdd újra.
+pin_wrong|Hibás PIN-kód. Hátralévő próbálkozások: %d
+pin_wait|Túl sok hibás próbálkozás. Várj: %s
+pin_forgotten|Az elfelejtett PIN-kód nem állítható vissza. Törölnöd kellene az alkalmazás adatait, amivel a profilok, a kedvencek és az előzmények is törlődnek.
+pin_change|PIN-kód módosítása
+pin_off|PIN-zár kikapcsolása
+pin_off_ask|Minden zárolt tartalom bárki számára elérhető lesz. A rejtett kategóriák rejtve maradnak, a zárolások pedig visszatérnek, ha újra beállítasz PIN-kódot.
+pin_lock_it|Zárolás PIN-kóddal
+pin_show|Megjelenítés
+pin_hide|Elrejtés
+pin_categories|Kategóriák
+pin_titles|Címek
+locked|Zárolva
+lock_now|Zárolás most
+category_locked|Az egész kategória zárolva van. Itt oldhatod fel: Beállítások, „Zárolva”.
+reminder_private|Hamarosan kezdődik valami, amit meg akartál nézni
+pin_edit_hint|Az OK elrejti vagy zárolja. A bal és a jobb gomb feljebb vagy lejjebb viszi.

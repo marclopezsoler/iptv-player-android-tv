@@ -200,12 +200,7 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
     var problem by remember { mutableStateOf<Problem?>(null) }
     var offer by remember { mutableStateOf(false) }
 
-    // Keeps logins out of screenshots, recordings and casts.
-    val window = LocalActivity.current!!.window
-    DisposableEffect(Unit) {
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
-    }
+    Unseen()
 
     fun connect() {
         if (busy) return

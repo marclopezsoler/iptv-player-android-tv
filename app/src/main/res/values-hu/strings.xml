@@ -242,4 +242,26 @@
     <string name="news_close_desc">A Vissza gomb az első képernyőn kijelentkezés nélkül is bezárhatja a Streamet.</string>
     <string name="news_lists_desc">Csoportosíts filmeket, sorozatokat és csatornákat. Minden lista egy sor a Főoldalon.</string>
     <string name="news_tracks_desc">Válaszd ki egyszer egy filmhez, sorozathoz vagy csatornához, és a Stream megjegyzi.</string>
+    <string name="pin_lock">PIN-zár</string>
+    <string name="pin_lock_desc">Kategóriák, filmek, sorozatok és csatornák zárolása ezen az eszközön.</string>
+    <string name="pin_new">Válassz PIN-kódot</string>
+    <string name="pin_again">Írd be újra</string>
+    <string name="pin_enter">Add meg a PIN-kódot</string>
+    <string name="pin_different">A két PIN-kód eltér. Kezdd újra.</string>
+    <string name="pin_wrong">Hibás PIN-kód. Hátralévő próbálkozások: %d</string>
+    <string name="pin_wait">Túl sok hibás próbálkozás. Várj: %s</string>
+    <string name="pin_forgotten">Az elfelejtett PIN-kód nem állítható vissza. Törölnöd kellene az alkalmazás adatait, amivel a profilok, a kedvencek és az előzmények is törlődnek.</string>
+    <string name="pin_change">PIN-kód módosítása</string>
+    <string name="pin_off">PIN-zár kikapcsolása</string>
+    <string name="pin_off_ask">Minden zárolt tartalom bárki számára elérhető lesz. A rejtett kategóriák rejtve maradnak, a zárolások pedig visszatérnek, ha újra beállítasz PIN-kódot.</string>
+    <string name="pin_lock_it">Zárolás PIN-kóddal</string>
+    <string name="pin_show">Megjelenítés</string>
+    <string name="pin_hide">Elrejtés</string>
+    <string name="pin_categories">Kategóriák</string>
+    <string name="pin_titles">Címek</string>
+    <string name="locked">Zárolva</string>
+    <string name="lock_now">Zárolás most</string>
+    <string name="category_locked">Az egész kategória zárolva van. Itt oldhatod fel: Beállítások, „Zárolva”.</string>
+    <string name="reminder_private">Hamarosan kezdődik valami, amit meg akartál nézni</string>
+    <string name="pin_edit_hint">Az OK elrejti vagy zárolja. A bal és a jobb gomb feljebb vagy lejjebb viszi.</string>
 </resources>

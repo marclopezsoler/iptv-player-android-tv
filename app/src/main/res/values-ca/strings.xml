@@ -242,4 +242,26 @@
     <string name="news_close_desc">Enrere a la primera pantalla permet sortir de Stream sense tancar la sessió.</string>
     <string name="news_lists_desc">Agrupa pel·lícules, sèries i canals. Cada llista és una fila a Inici.</string>
     <string name="news_tracks_desc">Tria\'ls un cop per a una pel·lícula, sèrie o canal i Stream ho recorda.</string>
+    <string name="pin_lock">Bloqueig amb PIN</string>
+    <string name="pin_lock_desc">Bloqueja categories, pel·lícules, sèries i canals en aquest dispositiu.</string>
+    <string name="pin_new">Tria un PIN</string>
+    <string name="pin_again">Torna\'l a escriure</string>
+    <string name="pin_enter">Escriu el PIN</string>
+    <string name="pin_different">Els dos PIN són diferents. Torna a començar.</string>
+    <string name="pin_wrong">PIN incorrecte. Intents restants: %d</string>
+    <string name="pin_wait">Massa intents incorrectes. Espera %s</string>
+    <string name="pin_forgotten">Un PIN oblidat no es pot recuperar. Hauries d\'esborrar les dades de l\'aplicació, i això també elimina els perfils, els preferits i l\'historial.</string>
+    <string name="pin_change">Canvia el PIN</string>
+    <string name="pin_off">Desactiva el bloqueig amb PIN</string>
+    <string name="pin_off_ask">Tot el que està bloquejat quedarà obert a tothom. Les categories amagades continuen amagades, i els bloqueigs tornen si tornes a posar un PIN.</string>
+    <string name="pin_lock_it">Bloqueja amb PIN</string>
+    <string name="pin_show">Mostra</string>
+    <string name="pin_hide">Amaga</string>
+    <string name="pin_categories">Categories</string>
+    <string name="pin_titles">Títols</string>
+    <string name="locked">Bloquejat</string>
+    <string name="lock_now">Bloqueja ara</string>
+    <string name="category_locked">Tota la categoria està bloquejada. Desbloqueja-la a Configuració, a «Bloquejat».</string>
+    <string name="reminder_private">Una cosa que volies veure és a punt de començar</string>
+    <string name="pin_edit_hint">OK per amagar o bloquejar. Esquerra i dreta la mouen amunt o avall.</string>
 </resources>

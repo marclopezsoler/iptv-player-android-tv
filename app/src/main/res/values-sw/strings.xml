@@ -242,4 +242,26 @@
     <string name="news_close_desc">Kitufe cha Rudi kwenye skrini ya kwanza kinaweza kufunga Stream bila kutoka kwenye akaunti.</string>
     <string name="news_lists_desc">Panga filamu, mfululizo na vituo pamoja. Kila orodha ni safu kwenye Mwanzo.</string>
     <string name="news_tracks_desc">Chagua mara moja kwa filamu, mfululizo au kituo, na Stream itakumbuka.</string>
+    <string name="pin_lock">Kufuli ya PIN</string>
+    <string name="pin_lock_desc">Funga aina, filamu, mifululizo na vituo kwenye kifaa hiki.</string>
+    <string name="pin_new">Chagua PIN</string>
+    <string name="pin_again">Iandike tena</string>
+    <string name="pin_enter">Weka PIN yako</string>
+    <string name="pin_different">PIN hizi mbili hazifanani. Anza tena.</string>
+    <string name="pin_wrong">PIN si sahihi. Majaribio yaliyobaki: %d</string>
+    <string name="pin_wait">Majaribio mengi yasiyo sahihi. Subiri %s</string>
+    <string name="pin_forgotten">PIN iliyosahaulika haiwezi kurejeshwa. Utalazimika kufuta data ya programu, jambo ambalo pia hufuta wasifu, vipendwa na historia.</string>
+    <string name="pin_change">Badilisha PIN</string>
+    <string name="pin_off">Zima kufuli ya PIN</string>
+    <string name="pin_off_ask">Kila kilichofungwa kitakuwa wazi kwa yeyote. Aina zilizofichwa zitabaki zimefichwa, na kufuli zitarudi ukiweka PIN tena.</string>
+    <string name="pin_lock_it">Funga kwa PIN</string>
+    <string name="pin_show">Onyesha</string>
+    <string name="pin_hide">Ficha</string>
+    <string name="pin_categories">Aina</string>
+    <string name="pin_titles">Majina</string>
+    <string name="locked">Imefungwa</string>
+    <string name="lock_now">Funga sasa</string>
+    <string name="category_locked">Aina yote imefungwa. Ifungue kwenye Mipangilio, chini ya \"Imefungwa\".</string>
+    <string name="reminder_private">Kitu ulichotaka kutazama kinakaribia kuanza</string>
+    <string name="pin_edit_hint">OK huficha au hufunga. Kushoto na kulia husogeza juu au chini.</string>
 </resources>

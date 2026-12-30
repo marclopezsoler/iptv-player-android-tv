@@ -242,4 +242,26 @@
     <string name="news_close_desc">دکمهٔ بازگشت در صفحهٔ اول می‌تواند بدون خروج از حساب از Stream خارج شود.</string>
     <string name="news_lists_desc">فیلم‌ها، سریال‌ها و کانال‌ها را دسته‌بندی کنید. هر فهرست یک ردیف در خانه است.</string>
     <string name="news_tracks_desc">یک بار برای فیلم، سریال یا کانال انتخاب کنید و Stream به خاطر می‌سپارد.</string>
+    <string name="pin_lock">قفل با پین</string>
+    <string name="pin_lock_desc">دسته‌ها، فیلم‌ها، سریال‌ها و کانال‌ها را در این دستگاه قفل کنید.</string>
+    <string name="pin_new">یک پین انتخاب کنید</string>
+    <string name="pin_again">دوباره وارد کنید</string>
+    <string name="pin_enter">پین خود را وارد کنید</string>
+    <string name="pin_different">دو پین یکسان نیستند. از نو شروع کنید.</string>
+    <string name="pin_wrong">پین اشتباه است. تلاش‌های باقی‌مانده: %d</string>
+    <string name="pin_wait">تلاش‌های اشتباه زیاد بود. %s صبر کنید</string>
+    <string name="pin_forgotten">پین فراموش‌شده قابل بازیابی نیست. باید داده‌های برنامه را پاک کنید که نمایه‌ها، علاقه‌مندی‌ها و سابقه را هم حذف می‌کند.</string>
+    <string name="pin_change">تغییر پین</string>
+    <string name="pin_off">خاموش کردن قفل با پین</string>
+    <string name="pin_off_ask">هر چه قفل است برای همه باز می‌شود. دسته‌های پنهان، پنهان می‌مانند و اگر دوباره پین بگذارید قفل‌ها برمی‌گردند.</string>
+    <string name="pin_lock_it">قفل کردن با پین</string>
+    <string name="pin_show">نمایش</string>
+    <string name="pin_hide">پنهان کردن</string>
+    <string name="pin_categories">دسته‌ها</string>
+    <string name="pin_titles">عنوان‌ها</string>
+    <string name="locked">قفل‌شده</string>
+    <string name="lock_now">اکنون قفل شود</string>
+    <string name="category_locked">کل این دسته قفل است. قفل آن را در تنظیمات، بخش «قفل‌شده» باز کنید.</string>
+    <string name="reminder_private">چیزی که می‌خواستید ببینید به‌زودی شروع می‌شود</string>
+    <string name="pin_edit_hint">OK پنهان یا قفل می‌کند. چپ و راست آن را بالا یا پایین می‌برد.</string>
 </resources>

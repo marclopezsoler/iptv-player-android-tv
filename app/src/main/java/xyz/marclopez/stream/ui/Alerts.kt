@@ -34,6 +34,8 @@ fun nextSleep(left: Int): Int = listOf(15, 30, 45, 60, 90, 120).firstOrNull { it
 /** The programme starting soon and the sleep timer's last minute. Both take keys before the screen below does. */
 class Alerts(private val app: StreamApp, private val nav: Navigator, private val scope: CoroutineScope) {
     var due by mutableStateOf<Reminder?>(null)
+    /** Something locked: shown without its name. */
+    var veiled by mutableStateOf(false)
     var shownAt = 0L
     var sleepy by mutableStateOf(false)
     private var swallow: Key? = null
@@ -76,6 +78,7 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
             val now = System.currentTimeMillis()
             val next = list.filter { it.profile == profile?.id && it.start > now - 2 * 60_000 }.minByOrNull { it.start } ?: break
             if (next.start - AHEAD <= now) {
+                alerts.veiled = app.repo.dao.isShut(next.profile, Kind.LIVE, next.channel)
                 alerts.due = next; alerts.shownAt = now
                 app.prefs.reminders = list - next // starts this over with the rest
                 break
@@ -105,8 +108,8 @@ fun BoxScope.AlertCards(a: Alerts) {
             Row(Modifier.then(if (Hand.touch) Modifier.safeDrawingPadding().padding(horizontal = 16.dp).clickable { a.open(r) } else Modifier).widthIn(max = 620.dp).glass(tone = .6f).padding(horizontal = 22.dp, vertical = 14.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
                 Sign(Ph.BellOn, null, 24.dp, Ink.text)
                 Column(Modifier.weight(1f, fill = false)) {
-                    Text(r.title, style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(meta(clock(r.start), r.name), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(if (a.veiled) stringResource(R.string.reminder_private) else r.title, style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(meta(clock(r.start), r.name.takeIf { !a.veiled }), style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (!Hand.touch) Text(stringResource(R.string.reminder_keys), Modifier.padding(top = 4.dp), style = Type.small, color = Ink.soft)
                 }
                 if (Hand.touch) Mover(Ph.Close) { a.due = null }

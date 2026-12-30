@@ -241,3 +241,25 @@ news_next_desc|Tilbys det siste halve minuttet.
 news_close_desc|Tilbake på den første skjermen kan lukke Stream uten å logge ut.
 news_lists_desc|Samle filmer, serier og kanaler. Hver liste er en rad på Hjem.
 news_tracks_desc|Velg dem én gang for en film, serie eller kanal, så husker Stream det.
+pin_lock|PIN-lås
+pin_lock_desc|Lås kategorier, filmer, serier og kanaler på denne enheten.
+pin_new|Velg en PIN-kode
+pin_again|Skriv den en gang til
+pin_enter|Skriv inn PIN-koden
+pin_different|De to PIN-kodene er forskjellige. Begynn på nytt.
+pin_wrong|Feil PIN-kode. Forsøk igjen: %d
+pin_wait|For mange feil forsøk. Vent %s
+pin_forgotten|En glemt PIN-kode kan ikke gjenopprettes. Du må i så fall slette appens data, og da slettes også profiler, favoritter og historikk.
+pin_change|Endre PIN-kode
+pin_off|Slå av PIN-lås
+pin_off_ask|Alt som er låst, blir åpent for alle. Skjulte kategorier forblir skjult, og låsene kommer tilbake hvis du velger en PIN-kode igjen.
+pin_lock_it|Lås med PIN-kode
+pin_show|Vis
+pin_hide|Skjul
+pin_categories|Kategorier
+pin_titles|Titler
+locked|Låst
+lock_now|Lås nå
+category_locked|Hele kategorien er låst. Lås den opp i Innstillinger, under «Låst».
+reminder_private|Noe du ville se, begynner snart
+pin_edit_hint|OK for å skjule eller låse. Venstre og høyre flytter opp eller ned.

@@ -241,3 +241,25 @@ news_next_desc|Ponúkne sa počas poslednej polminúty.
 news_close_desc|Späť na prvej obrazovke umožní opustiť Stream bez odhlásenia.
 news_lists_desc|Zoskupte filmy, seriály a kanály. Každý zoznam je rad na obrazovke Domov.
 news_tracks_desc|Vyberte ich raz pre film, seriál alebo kanál a Stream si ich zapamätá.
+pin_lock|Zámka PIN
+pin_lock_desc|Zamknite na tomto zariadení kategórie, filmy, seriály a kanály.
+pin_new|Zvoľte PIN
+pin_again|Zadajte ho znova
+pin_enter|Zadajte PIN
+pin_different|Zadané PINy sa líšia. Začnite znova.
+pin_wrong|Nesprávny PIN. Zostáva pokusov: %d
+pin_wait|Príliš veľa chybných pokusov. Počkajte %s
+pin_forgotten|Zabudnutý PIN sa nedá obnoviť. Museli by ste vymazať údaje aplikácie, čím sa odstránia aj profily, obľúbené a história.
+pin_change|Zmeniť PIN
+pin_off|Vypnúť zámku PIN
+pin_off_ask|Všetko zamknuté bude prístupné komukoľvek. Skryté kategórie zostanú skryté a zámky sa vrátia, keď znova nastavíte PIN.
+pin_lock_it|Zamknúť PINom
+pin_show|Zobraziť
+pin_hide|Skryť
+pin_categories|Kategórie
+pin_titles|Tituly
+locked|Zamknuté
+lock_now|Zamknúť hneď
+category_locked|Zamknutá je celá kategória. Odomknete ju v časti Nastavenia, pod položkou „Zamknuté“.
+reminder_private|O chvíľu sa začína niečo, čo ste chceli vidieť
+pin_edit_hint|OK skryje alebo zamkne. Doľava a doprava posúva nahor alebo nadol.

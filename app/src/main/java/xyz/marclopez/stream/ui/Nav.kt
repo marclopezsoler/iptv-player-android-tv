@@ -36,6 +36,10 @@ sealed interface Route {
     data class Multi(val start: List<Item>) : Route
     data class CatchUp(val channel: Item) : Route
     data object Settings : Route
+    /** Everything locked. */
+    data object Locked : Route
+    /** Asks for the PIN, or for a new one, and then goes on with [then]. */
+    class Pin(val make: Boolean, val then: () -> Unit) : Route
     data object Profiles : Route
     data object How : Route
     /** Tips and features, topic by topic. */
@@ -51,7 +55,7 @@ sealed interface Route {
      * A question. [key] is the part of it that matters most; [danger] marks what cannot be taken back.
      * [leaving]: asked on the way out. It also offers to only close the app, and so does going back once more.
      */
-    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val action: () -> Unit) : Route
+    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val unlocking: Boolean = false, val action: () -> Unit) : Route
 }
 
 class Act(val name: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val run: () -> Unit)

@@ -242,4 +242,26 @@
     <string name="news_close_desc">Lehen pantailan Atzera sakatuta, Stream utzi dezakezu saioa itxi gabe.</string>
     <string name="news_lists_desc">Taldekatu filmak, serieak eta kanalak. Zerrenda bakoitza Hasierako errenkada bat da.</string>
     <string name="news_tracks_desc">Aukeratu behin film, serie edo kanal baterako, eta Stream-ek gogoratuko du.</string>
+    <string name="pin_lock">PIN bidezko blokeoa</string>
+    <string name="pin_lock_desc">Blokeatu kategoriak, filmak, telesailak eta kanalak gailu honetan.</string>
+    <string name="pin_new">Aukeratu PIN bat</string>
+    <string name="pin_again">Idatzi berriro</string>
+    <string name="pin_enter">Idatzi zure PINa</string>
+    <string name="pin_different">Bi PINak desberdinak dira. Hasi berriro.</string>
+    <string name="pin_wrong">PIN okerra. Geratzen diren saiakerak: %d</string>
+    <string name="pin_wait">Saiakera oker gehiegi. Itxaron %s</string>
+    <string name="pin_forgotten">Ahaztutako PINa ezin da berreskuratu. Aplikazioaren datuak garbitu beharko zenituzke, eta horrek profilak, gogokoak eta historia ere ezabatzen ditu.</string>
+    <string name="pin_change">Aldatu PINa</string>
+    <string name="pin_off">Desaktibatu PIN bidezko blokeoa</string>
+    <string name="pin_off_ask">Blokeatutako guztia edonorentzat irekita geratuko da. Ezkutuko kategoriek ezkutuan jarraituko dute, eta blokeoak itzuliko dira berriro PINa jartzen baduzu.</string>
+    <string name="pin_lock_it">Blokeatu PINarekin</string>
+    <string name="pin_show">Erakutsi</string>
+    <string name="pin_hide">Ezkutatu</string>
+    <string name="pin_categories">Kategoriak</string>
+    <string name="pin_titles">Izenburuak</string>
+    <string name="locked">Blokeatuta</string>
+    <string name="lock_now">Blokeatu orain</string>
+    <string name="category_locked">Kategoria osoa blokeatuta dago. Desblokeatu hemen: Ezarpenak, «Blokeatuta».</string>
+    <string name="reminder_private">Ikusi nahi zenuen zerbait hastear dago</string>
+    <string name="pin_edit_hint">OK sakatuta, ezkutatu edo blokeatu. Ezkerrera eta eskuinera, gora edo behera mugitu.</string>
 </resources>

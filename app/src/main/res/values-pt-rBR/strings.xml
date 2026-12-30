@@ -242,4 +242,26 @@
     <string name="news_close_desc">Voltar na primeira tela permite sair do Stream sem encerrar a sessão.</string>
     <string name="news_lists_desc">Agrupe filmes, séries e canais. Cada lista é uma fileira no Início.</string>
     <string name="news_tracks_desc">Escolha uma vez para um filme, série ou canal e o Stream lembra.</string>
+    <string name="pin_lock">Bloqueio por PIN</string>
+    <string name="pin_lock_desc">Bloqueie categorias, filmes, séries e canais neste dispositivo.</string>
+    <string name="pin_new">Escolha um PIN</string>
+    <string name="pin_again">Digite novamente</string>
+    <string name="pin_enter">Digite seu PIN</string>
+    <string name="pin_different">Os dois PINs são diferentes. Comece de novo.</string>
+    <string name="pin_wrong">PIN incorreto. Tentativas restantes: %d</string>
+    <string name="pin_wait">Muitas tentativas incorretas. Aguarde %s</string>
+    <string name="pin_forgotten">Não é possível recuperar um PIN esquecido. Você teria que limpar os dados do app, o que também exclui os perfis, os favoritos e o histórico.</string>
+    <string name="pin_change">Alterar PIN</string>
+    <string name="pin_off">Desativar o bloqueio por PIN</string>
+    <string name="pin_off_ask">Tudo o que está bloqueado ficará aberto para qualquer pessoa. As categorias ocultas continuam ocultas, e os bloqueios voltam se você definir um PIN de novo.</string>
+    <string name="pin_lock_it">Bloquear com PIN</string>
+    <string name="pin_show">Mostrar</string>
+    <string name="pin_hide">Ocultar</string>
+    <string name="pin_categories">Categorias</string>
+    <string name="pin_titles">Títulos</string>
+    <string name="locked">Bloqueado</string>
+    <string name="lock_now">Bloquear agora</string>
+    <string name="category_locked">A categoria inteira está bloqueada. Desbloqueie em Configurações, em \"Bloqueado\".</string>
+    <string name="reminder_private">Algo que você queria ver está prestes a começar</string>
+    <string name="pin_edit_hint">OK para ocultar ou bloquear. Esquerda e direita movem para cima ou para baixo.</string>
 </resources>

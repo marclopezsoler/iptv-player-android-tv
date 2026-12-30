@@ -241,3 +241,25 @@ news_next_desc|Azken minutu erdian eskaintzen da.
 news_close_desc|Lehen pantailan Atzera sakatuta, Stream utzi dezakezu saioa itxi gabe.
 news_lists_desc|Taldekatu filmak, serieak eta kanalak. Zerrenda bakoitza Hasierako errenkada bat da.
 news_tracks_desc|Aukeratu behin film, serie edo kanal baterako, eta Stream-ek gogoratuko du.
+pin_lock|PIN bidezko blokeoa
+pin_lock_desc|Blokeatu kategoriak, filmak, telesailak eta kanalak gailu honetan.
+pin_new|Aukeratu PIN bat
+pin_again|Idatzi berriro
+pin_enter|Idatzi zure PINa
+pin_different|Bi PINak desberdinak dira. Hasi berriro.
+pin_wrong|PIN okerra. Geratzen diren saiakerak: %d
+pin_wait|Saiakera oker gehiegi. Itxaron %s
+pin_forgotten|Ahaztutako PINa ezin da berreskuratu. Aplikazioaren datuak garbitu beharko zenituzke, eta horrek profilak, gogokoak eta historia ere ezabatzen ditu.
+pin_change|Aldatu PINa
+pin_off|Desaktibatu PIN bidezko blokeoa
+pin_off_ask|Blokeatutako guztia edonorentzat irekita geratuko da. Ezkutuko kategoriek ezkutuan jarraituko dute, eta blokeoak itzuliko dira berriro PINa jartzen baduzu.
+pin_lock_it|Blokeatu PINarekin
+pin_show|Erakutsi
+pin_hide|Ezkutatu
+pin_categories|Kategoriak
+pin_titles|Izenburuak
+locked|Blokeatuta
+lock_now|Blokeatu orain
+category_locked|Kategoria osoa blokeatuta dago. Desblokeatu hemen: Ezarpenak, «Blokeatuta».
+reminder_private|Ikusi nahi zenuen zerbait hastear dago
+pin_edit_hint|OK sakatuta, ezkutatu edo blokeatu. Ezkerrera eta eskuinera, gora edo behera mugitu.

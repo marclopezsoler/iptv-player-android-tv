@@ -241,3 +241,25 @@ news_next_desc|Este oferit în ultima jumătate de minut.
 news_close_desc|Înapoi pe primul ecran permite ieșirea din Stream fără deconectare.
 news_lists_desc|Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.
 news_tracks_desc|Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.
+pin_lock|Blocare cu PIN
+pin_lock_desc|Blochează categorii, filme, seriale și canale pe acest dispozitiv.
+pin_new|Alege un PIN
+pin_again|Scrie-l din nou
+pin_enter|Introdu PIN-ul
+pin_different|Cele două PIN-uri sunt diferite. Ia-o de la capăt.
+pin_wrong|PIN greșit. Încercări rămase: %d
+pin_wait|Prea multe încercări greșite. Așteaptă %s
+pin_forgotten|Un PIN uitat nu poate fi recuperat. Ar trebui să ștergi datele aplicației, ceea ce șterge și profilurile, favoritele și istoricul.
+pin_change|Schimbă PIN-ul
+pin_off|Dezactivează blocarea cu PIN
+pin_off_ask|Tot ce este blocat va fi deschis oricui. Categoriile ascunse rămân ascunse, iar blocările revin dacă setezi din nou un PIN.
+pin_lock_it|Blochează cu PIN
+pin_show|Afișează
+pin_hide|Ascunde
+pin_categories|Categorii
+pin_titles|Titluri
+locked|Blocat
+lock_now|Blochează acum
+category_locked|Toată categoria este blocată. Deblocheaz-o în Setări, la „Blocat”.
+reminder_private|Ceva ce voiai să vezi începe în curând
+pin_edit_hint|OK ascunde sau blochează. Stânga și dreapta mută în sus sau în jos.

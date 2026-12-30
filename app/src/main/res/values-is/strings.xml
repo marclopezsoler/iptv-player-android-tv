@@ -242,4 +242,26 @@
     <string name="news_close_desc">Til baka á fyrsta skjánum getur lokað Stream án þess að skrá þig út.</string>
     <string name="news_lists_desc">Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.</string>
     <string name="news_tracks_desc">Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.</string>
+    <string name="pin_lock">PIN-lás</string>
+    <string name="pin_lock_desc">Læstu flokkum, kvikmyndum, þáttaröðum og rásum í þessu tæki.</string>
+    <string name="pin_new">Veldu PIN-númer</string>
+    <string name="pin_again">Sláðu það inn aftur</string>
+    <string name="pin_enter">Sláðu inn PIN-númerið</string>
+    <string name="pin_different">PIN-númerin eru ekki eins. Byrjaðu aftur.</string>
+    <string name="pin_wrong">Rangt PIN-númer. Tilraunir eftir: %d</string>
+    <string name="pin_wait">Of margar rangar tilraunir. Bíddu í %s</string>
+    <string name="pin_forgotten">Ekki er hægt að endurheimta gleymt PIN-númer. Þú þyrftir að hreinsa gögn forritsins, en það eyðir líka prófílum, uppáhaldi og ferli.</string>
+    <string name="pin_change">Breyta PIN-númeri</string>
+    <string name="pin_off">Slökkva á PIN-lás</string>
+    <string name="pin_off_ask">Allt sem er læst verður opið öllum. Faldir flokkar verða áfram faldir og lásarnir koma aftur ef þú velur PIN-númer á ný.</string>
+    <string name="pin_lock_it">Læsa með PIN-númeri</string>
+    <string name="pin_show">Sýna</string>
+    <string name="pin_hide">Fela</string>
+    <string name="pin_categories">Flokkar</string>
+    <string name="pin_titles">Titlar</string>
+    <string name="locked">Læst</string>
+    <string name="lock_now">Læsa núna</string>
+    <string name="category_locked">Allur flokkurinn er læstur. Opnaðu hann í Stillingar, undir „Læst“.</string>
+    <string name="reminder_private">Eitthvað sem þú vildir horfa á er að hefjast</string>
+    <string name="pin_edit_hint">OK felur eða læsir. Vinstri og hægri færa upp eða niður.</string>
 </resources>

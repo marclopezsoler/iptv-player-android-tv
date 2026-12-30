@@ -242,4 +242,26 @@
     <string name="news_close_desc">Späť na prvej obrazovke umožní opustiť Stream bez odhlásenia.</string>
     <string name="news_lists_desc">Zoskupte filmy, seriály a kanály. Každý zoznam je rad na obrazovke Domov.</string>
     <string name="news_tracks_desc">Vyberte ich raz pre film, seriál alebo kanál a Stream si ich zapamätá.</string>
+    <string name="pin_lock">Zámka PIN</string>
+    <string name="pin_lock_desc">Zamknite na tomto zariadení kategórie, filmy, seriály a kanály.</string>
+    <string name="pin_new">Zvoľte PIN</string>
+    <string name="pin_again">Zadajte ho znova</string>
+    <string name="pin_enter">Zadajte PIN</string>
+    <string name="pin_different">Zadané PINy sa líšia. Začnite znova.</string>
+    <string name="pin_wrong">Nesprávny PIN. Zostáva pokusov: %d</string>
+    <string name="pin_wait">Príliš veľa chybných pokusov. Počkajte %s</string>
+    <string name="pin_forgotten">Zabudnutý PIN sa nedá obnoviť. Museli by ste vymazať údaje aplikácie, čím sa odstránia aj profily, obľúbené a história.</string>
+    <string name="pin_change">Zmeniť PIN</string>
+    <string name="pin_off">Vypnúť zámku PIN</string>
+    <string name="pin_off_ask">Všetko zamknuté bude prístupné komukoľvek. Skryté kategórie zostanú skryté a zámky sa vrátia, keď znova nastavíte PIN.</string>
+    <string name="pin_lock_it">Zamknúť PINom</string>
+    <string name="pin_show">Zobraziť</string>
+    <string name="pin_hide">Skryť</string>
+    <string name="pin_categories">Kategórie</string>
+    <string name="pin_titles">Tituly</string>
+    <string name="locked">Zamknuté</string>
+    <string name="lock_now">Zamknúť hneď</string>
+    <string name="category_locked">Zamknutá je celá kategória. Odomknete ju v časti Nastavenia, pod položkou „Zamknuté“.</string>
+    <string name="reminder_private">O chvíľu sa začína niečo, čo ste chceli vidieť</string>
+    <string name="pin_edit_hint">OK skryje alebo zamkne. Doľava a doprava posúva nahor alebo nadol.</string>
 </resources>
