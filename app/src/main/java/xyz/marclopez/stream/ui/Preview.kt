@@ -81,7 +81,7 @@ fun rememberPreview(item: Item?): Preview {
         preview.engine?.quiet()
         preview.key = null
         delay(450)
-        val e = preview.engine ?: Engine(activity, app.http, app.prefs).also { it.preview = true; preview.engine = it }
+        val e = preview.engine ?: Engine(activity, app.http, app.prefs, store = app.repo::store).also { it.preview = true; preview.engine = it }
         val stream = app.repo.playChannel(p, item)
         e.onWorked = { f -> app.scope.launch { app.repo.dao.liveFormat(p.id, f) } }
         e.open(stream.urls, true, 0)

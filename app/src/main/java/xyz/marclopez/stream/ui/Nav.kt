@@ -10,6 +10,12 @@ import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.flow.Flow
 
 enum class Tab { HOME, FILMS, SERIES, LIVE, SEARCH, SETTINGS }
+/** Only where there can be something to see. */
+val xyz.marclopez.stream.catalog.Login.tabs get() = when (this) {
+    xyz.marclopez.stream.catalog.Login.FREE -> listOf(Tab.LIVE, Tab.SEARCH, Tab.SETTINGS)
+    xyz.marclopez.stream.catalog.Login.FILES -> Tab.entries - Tab.LIVE
+    else -> Tab.entries
+}
 
 sealed interface Route {
     data object Main : Route

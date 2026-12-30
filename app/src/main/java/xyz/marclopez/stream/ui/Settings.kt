@@ -95,7 +95,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         },
         Section("catalogue", R.string.catalogue) {
             Setting(m, "refresh", stringResource(if (refresh.busy.isEmpty()) R.string.refresh_now else R.string.refreshing), null, "") { if (refresh.busy.isEmpty()) app.refresh(p.id, force = true) }
-            for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)).filter { it.first == Kind.LIVE || p.login != Login.FREE }) {
+            for ((k, n, at) in listOf(Triple(Kind.MOVIE, R.string.films, p.moviesAt), Triple(Kind.SERIES, R.string.series, p.seriesAt), Triple(Kind.LIVE, R.string.live, p.liveAt)).filter { it.first in p.login.kinds }) {
                 val age = if (at == 0L) stringResource(R.string.never) else stringResource(R.string.updated, moment.format(Date(at)))
                 Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
             }
@@ -188,8 +188,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
 }
 
 /** What kind of source a profile is. */
-val Login.label get() = when (this) { Login.FREE -> R.string.free; Login.XTREAM -> R.string.xtream; Login.LINK -> R.string.m3u_link; Login.FILE -> R.string.m3u_file }
-val Login.icon get() = when (this) { Login.FREE -> Ph.World; Login.XTREAM -> Ph.Server; Login.LINK -> Ph.Link; Login.FILE -> Ph.File }
+val Login.label get() = when (this) { Login.FREE -> R.string.free; Login.XTREAM -> R.string.xtream; Login.LINK -> R.string.m3u_link; Login.FILE -> R.string.m3u_file; Login.FILES -> R.string.my_files }
+val Login.icon get() = when (this) { Login.FREE -> Ph.World; Login.XTREAM -> Ph.Server; Login.LINK -> Ph.Link; Login.FILE -> Ph.File; Login.FILES -> Ph.Folder }
 
 @Composable
 internal fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String = "", icon: ImageVector? = null, on: Boolean? = null, onClick: () -> Unit) =

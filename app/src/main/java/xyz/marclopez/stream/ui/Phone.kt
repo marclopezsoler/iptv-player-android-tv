@@ -115,7 +115,7 @@ val PhoneBar = 72.dp
 
 @Composable
 fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
-    val tabs = if (LocalProfile.current.login == Login.FREE) listOf(Tab.LIVE, Tab.SEARCH, Tab.SETTINGS) else Tab.entries
+    val tabs = LocalProfile.current.login.tabs
     var tab by remember { mutableStateOf((m.values["tab"] as Tab?)?.takeIf { it in tabs } ?: tabs.first()) }
     @Suppress("UNCHECKED_CAST")
     val memories = remember { m.values.getOrPut("tabs") { Tab.entries.associateWith { ScreenMemory() } } as Map<Tab, ScreenMemory> }

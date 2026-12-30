@@ -35,6 +35,7 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import xyz.marclopez.stream.Prefs
 import xyz.marclopez.stream.source.Problem
+import xyz.marclopez.stream.source.SourceException
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
@@ -98,7 +99,7 @@ private val CODED = setOf(MimeTypes.AUDIO_AC3, MimeTypes.AUDIO_E_AC3, MimeTypes.
 val SPEEDS = listOf(.75f, 1f, 1.25f, 1.5f, 2f)
 
 /** [small] is for one of several pictures at a time: less memory, and sound only when asked for. */
-class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs, private val small: Boolean = false) : Player.Listener {
+class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs, private val small: Boolean = false, store: suspend (String) -> xyz.marclopez.stream.files.Store = { throw SourceException(Problem.UNAVAILABLE) }) : Player.Listener {
     var playing by mutableStateOf(false); private set
     var buffering by mutableStateOf(true); private set
     var ended by mutableStateOf(false); private set
@@ -137,9 +138,13 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     private val sound = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build()
     private val calls = http.newBuilder().readTimeout(15, TimeUnit.SECONDS).build()
 
-    private fun source(factory: okhttp3.Call.Factory): DataSource.Factory = ResolvingDataSource.Factory(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(factory))) { spec ->
+    private val files = OpenFiles(store)
+    /** The viewer's own files that were asked for by the app itself, never by a stream. */
+    @Volatile private var mine: Set<android.net.Uri> = emptySet()
+
+    private fun source(factory: okhttp3.Call.Factory): DataSource.Factory = ResolvingDataSource.Factory({ Fork(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(factory)).createDataSource(), FileSource(files)) }) { spec ->
         // A stream may name further addresses; none of them may lead into this device.
-        if (!playable(spec.uri.toString()) && spec.uri.scheme != "data") throw java.io.IOException("address not allowed")
+        if (!playable(spec.uri.toString()) && spec.uri.scheme != "data" && spec.uri !in mine) throw java.io.IOException("address not allowed")
         spec
     }
     private val plain = source(calls)
@@ -182,6 +187,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         main.removeCallbacksAndMessages(null)
         this.urls = urls; this.live = live; this.startAt = startAt
         attempt = 0; retries = 0; started = false; generation++
+        mine = if (live) emptySet() else urls.map { android.net.Uri.parse(it.first) }.filterTo(HashSet(), ::isFile)
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems(); forget()
         player.playWhenReady = true
@@ -286,7 +292,9 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
 
     override fun onPlayerError(error: PlaybackException) {
         val http = generateSequence<Throwable>(error) { it.cause }.filterIsInstance<HttpDataSource.InvalidResponseCodeException>().firstOrNull()?.responseCode
+        val own = generateSequence<Throwable>(error) { it.cause }.filterIsInstance<SourceException>().firstOrNull()?.problem
         val why = when {
+            own != null -> own
             http != null -> Problem.UNAVAILABLE
             error.errorCode in 2000..2999 -> Problem.UNREACHABLE
             // A channel that is off the air often sends nothing, or a web page.
@@ -372,6 +380,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     fun release() {
         main.removeCallbacksAndMessages(null)
         player.release(); forget()
+        Thread { files.close() }.start()
         activity.window.attributes = activity.window.attributes.apply { preferredDisplayModeId = 0 }
     }
 }

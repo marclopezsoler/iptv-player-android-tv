@@ -263,3 +263,4 @@ lock_now|Lock now
 category_locked|Its whole category is locked. Unlock it in Settings, under Locked.
 reminder_private|Something you wanted to watch is about to start
 pin_edit_hint|OK to hide or lock. Left and right move it up or down.
+my_files|My files

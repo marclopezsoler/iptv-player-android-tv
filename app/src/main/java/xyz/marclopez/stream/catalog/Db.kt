@@ -5,13 +5,21 @@ import androidx.room.migration.Migration
 import android.content.Context
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteQuery
+import xyz.marclopez.stream.files.PlaceRow
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /** For FREE, [Profile.base] holds a country code. */
-enum class Login { XTREAM, LINK, FILE, FREE }
+/** [kinds] are what it can hold. */
+enum class Login(val kinds: List<Kind> = listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE)) {
+    XTREAM, LINK, FILE,
+    /** Free channels come without films or series. */
+    FREE(listOf(Kind.LIVE)),
+    /** The viewer's own files. */
+    FILES(listOf(Kind.MOVIE, Kind.SERIES)),
+}
 
 /** As the app sees it. It is stored as a [ProfileRow]. */
 data class Profile(
@@ -244,7 +252,32 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
+    }
+
+    // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
+    @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") fun placesFlow(p: Long): Flow<List<PlaceRow>>
+    @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") suspend fun places(p: Long): List<PlaceRow>
+    @Query("SELECT * FROM Place WHERE id = :id") suspend fun place(id: String): PlaceRow?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun savePlace(x: PlaceRow)
+    @Query("UPDATE Place SET scannedAt = :t WHERE id = :id") suspend fun scanned(id: String, t: Long)
+    @Query("DELETE FROM Place WHERE profileId = :p") suspend fun dropPlaces(p: Long)
+    @Query("DELETE FROM Place WHERE id = :id") suspend fun dropPlace(id: String)
+    @Query("SELECT * FROM Item WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun itemsIn(p: Long, id: String): List<Item>
+    @Query("SELECT * FROM Episode WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun episodesIn(p: Long, id: String): List<Episode>
+    @Query("DELETE FROM Item WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropItemsIn(p: Long, id: String)
+    @Query("DELETE FROM Episode WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropEpisodesIn(p: Long, id: String)
+    @Query("DELETE FROM Detail WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropDetailsIn(p: Long, id: String)
+    @Query("DELETE FROM Favourite WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropFavouritesIn(p: Long, id: String)
+    @Query("DELETE FROM Progress WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropProgressIn(p: Long, id: String)
+    @Query("DELETE FROM Chosen WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropChosenIn(p: Long, id: String)
+    @Query("DELETE FROM `Lock` WHERE profileId = :p AND category = 0 AND substr(`key`, 1, length(:id)) = :id") suspend fun dropLocksIn(p: Long, id: String)
+    @Query("DELETE FROM Listed WHERE listId IN (SELECT id FROM MyList WHERE profileId = :p) AND substr(`key`, 1, length(:id)) = :id") suspend fun dropListedIn(p: Long, id: String)
+    @Query("DELETE FROM `Change` WHERE profileId = :p AND instr(`key`, '|' || :id) > 0") suspend fun dropChangesIn(p: Long, id: String)
+    @Query("DELETE FROM Category WHERE profileId = :p AND NOT EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = Category.kind AND i.categoryId = Category.remoteId)") suspend fun dropEmptyCategories(p: Long)
+    @Transaction suspend fun removePlace(p: Long, id: String) {
+        dropItemsIn(p, id); dropEpisodesIn(p, id); dropDetailsIn(p, id); dropFavouritesIn(p, id); dropProgressIn(p, id); dropChosenIn(p, id); dropLocksIn(p, id); dropListedIn(p, id); dropChangesIn(p, id)
+        dropEmptyCategories(p); dropPlace(id)
     }
 
     // Locks
@@ -454,8 +487,8 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class],
-    version = 8,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, PlaceRow::class],
+    version = 9,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -464,7 +497,14 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addPlaces).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+    }
+}
+
+val addPlaces = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Place` (`id` TEXT NOT NULL, `profileId` INTEGER NOT NULL, `type` TEXT NOT NULL, `sealed` TEXT NOT NULL, `scannedAt` INTEGER NOT NULL, `shared` INTEGER NOT NULL, `hidden` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_Place_profileId` ON `Place` (`profileId`)")
     }
 }
 

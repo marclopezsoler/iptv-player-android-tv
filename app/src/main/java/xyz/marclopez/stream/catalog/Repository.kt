@@ -2,6 +2,7 @@ package xyz.marclopez.stream.catalog
 
 import java.util.concurrent.TimeUnit
 import androidx.sqlite.db.SimpleSQLiteQuery
+import xyz.marclopez.stream.files.*
 import xyz.marclopez.stream.source.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -37,7 +38,9 @@ data class SearchResults(val movies: List<Item> = emptyList(), val series: List<
 }
 
 /** What the player needs for one stream. */
-data class Playable(val urls: List<Pair<String, String?>>, val title: String, val subtitle: String?)
+data class Playable(val urls: List<Pair<String, String?>>, val title: String, val subtitle: String?, val subtitles: List<Sub> = emptyList())
+/** Subtitles in a file of their own. */
+data class Sub(val uri: String, val language: String?, val mime: String)
 
 private const val HOUR = 3_600_000L
 
@@ -59,12 +62,15 @@ fun listName(typed: String): String? = typed.replace(Regex("\\s+"), " ").trim().
 @kotlinx.serialization.Serializable
 data class Reminder(val profile: Long, val channel: String, val name: String, val title: String, val start: Long)
 
+private fun newPlaceId() = ByteArray(16).also(java.security.SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
+
 class Repository(
     val dao: CatalogDao,
     private val http: OkHttpClient,
     private val secrets: Secrets,
     private val files: File,
     private val free: FreeSource = FreeSource(),
+    private val stores: Stores = Stores { _, _, _ -> throw SourceException(Problem.UNSUPPORTED) },
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val locks = ConcurrentHashMap<Long, Mutex>()
@@ -191,8 +197,9 @@ class Repository(
 
     suspend fun refresh(id: Long, force: Boolean = false) = locks.getOrPut(id) { Mutex() }.withLock {
         val p = profile(id) ?: return@withLock
-        val all = if (p.login == Login.FREE) listOf(Kind.LIVE) else listOf(Kind.MOVIE, Kind.SERIES, Kind.LIVE)
-        val kinds = all.filter { force || due(p, it) }
+        val all = p.login.kinds
+        // Folders are read as a whole, and more often than a provider is asked.
+        val kinds = if (p.login == Login.FILES) all.takeIf { force || clock() - p.moviesAt > HOUR }.orEmpty() else all.filter { force || due(p, it) }
         if (kinds.isEmpty()) return@withLock
         // An imported file is read once and not kept.
         if (p.login == Login.FILE && !playlistFile(id).exists()) return@withLock
@@ -215,6 +222,12 @@ class Repository(
                     c.items(k, stage::item)
                     stage.publish()
                 }
+            } else if (p.login == Login.FILES) {
+                val stage = Stage(id, kinds, mayBeEmpty = true)
+                val problem = readPlaces(id, stage)
+                stage.publish()
+                kinds.forEach { if (problem == null) done(it) else failed(it, problem) }
+                changed()
             } else if (p.login == Login.FREE) attempt(Kind.LIVE) {
                 val stage = Stage(id, kinds)
                 readFree(p, stage)
@@ -240,7 +253,7 @@ class Repository(
     private fun done(k: Kind) = _refresh.update { it.copy(busy = it.busy - k, version = it.version + 1) }
     private fun failed(k: Kind, why: Problem) = _refresh.update { it.copy(busy = it.busy - k, problems = it.problems + (k to why)) }
 
-    private inner class Stage(val p: Long, val kinds: List<Kind>) : CatalogSink {
+    private inner class Stage(val p: Long, val kinds: List<Kind>, val mayBeEmpty: Boolean = false) : CatalogSink {
         private val categories = LinkedHashMap<Pair<Kind, String>, RemoteCategory>()
         private val items = ArrayList<Item>(BATCH)
         private val episodes = ArrayList<Episode>(BATCH)
@@ -279,12 +292,26 @@ class Repository(
 
         private suspend fun flushItems() { dao.insertItems(items.toList()); items.clear() }
 
+        /** What is known of a place that cannot be reached now stays as it is. */
+        suspend fun keep(place: String) {
+            prepare(); flushItems()
+            if (episodes.isNotEmpty()) { dao.insertEpisodes(episodes.toList()); episodes.clear() }
+            val old = dao.itemsIn(p, place)
+            for (k in kinds) {
+                val used = old.filter { it.kind == k }.mapTo(HashSet()) { it.categoryId }
+                dao.categoriesOnce(p, k).filter { it.remoteId in used }.forEach { category(RemoteCategory(k, it.remoteId, it.name)) }
+                if (used.isNotEmpty()) seen.merge(k, used.size, Int::plus)
+            }
+            old.chunked(BATCH).forEach { l -> dao.insertItems(l.map { it.copy(id = 0, profileId = -p) }) }
+            dao.episodesIn(p, place).chunked(BATCH).forEach { l -> dao.insertEpisodes(l.map { it.copy(profileId = -p) }) }
+        }
+
         suspend fun publish() {
             prepare()
             flushItems()
             if (episodes.isNotEmpty()) dao.insertEpisodes(episodes.toList())
             // An empty answer where there used to be content is a provider fault, not a real change.
-            for (k in kinds) if ((seen[k] ?: 0) == 0 && dao.count(p, k) > 0) throw SourceException(Problem.EMPTY)
+            if (!mayBeEmpty) for (k in kinds) if ((seen[k] ?: 0) == 0 && dao.count(p, k) > 0) throw SourceException(Problem.EMPTY)
             val playlist = kinds.size > 1
             for (k in kinds) {
                 val list = categories.values.filter { it.kind == k }.mapIndexed { n, c ->
@@ -298,6 +325,50 @@ class Repository(
 
     private fun RemoteEpisode.toRow(p: Long) =
         Episode(p, seriesKey, key, season, number, title, plot, image, durationSecs, ext, url)
+
+    // ---- The viewer's own files
+
+    private val _trouble = MutableStateFlow(emptyMap<String, Problem>())
+    /** Places that could not be read the last time, by their id. */
+    val trouble: StateFlow<Map<String, Problem>> = _trouble
+
+    /** Reads every place. Returns what is wrong when none of them could be read. */
+    private suspend fun readPlaces(p: Long, stage: Stage): Problem? {
+        val rows = dao.places(p).filterNot { it.hidden }
+        var last: Problem? = null
+        var good = 0
+        for (row in rows) try {
+            val place = row.open(secrets)
+            withContext(Dispatchers.IO) { store(row).use { Shelver(row.id, place.name, stage).shelve(it) } }
+            dao.scanned(row.id, clock()); _trouble.update { it - row.id }; good++
+        } catch (e: SourceException) {
+            stage.keep(row.id)
+            _trouble.update { it + (row.id to e.problem) }; last = e.problem
+        }
+        return last.takeIf { good == 0 }
+    }
+
+    /** For the player. A place that was removed is simply not there. */
+    suspend fun store(id: String): Store = store(dao.place(id) ?: throw SourceException(Problem.UNAVAILABLE))
+    fun store(row: PlaceRow): Store = stores.open(row.id, row.type, row.open(secrets))
+    fun place(row: PlaceRow): Place = row.open(secrets)
+
+    /** Adds it to the profile with the viewer's files, which is made and called [profile] if there is none yet. Returns the place's id. */
+    suspend fun addPlace(type: PlaceType, place: Place, profile: String, id: String = newPlaceId()): String {
+        val home = profiles().first().find { it.login == Login.FILES }
+        val p = save(home ?: Profile(name = profile, login = Login.FILES, base = "", secret = secrets.seal(Credentials())))
+        dao.savePlace(PlaceRow(id, p.id, type, place.seal(secrets)))
+        return id
+    }
+    suspend fun changePlace(id: String, change: (Place) -> Place) { dao.place(id)?.let { dao.savePlace(it.copy(sealed = change(it.open(secrets)).seal(secrets))) } }
+
+    /** Forgets the place and everything about its films. The files themselves are never touched. */
+    suspend fun removePlace(id: String) {
+        val row = dao.place(id) ?: return
+        // Not while it is being read, or it would come back.
+        locks.getOrPut(row.profileId) { Mutex() }.withLock { dao.removePlace(row.profileId, id) }
+        _trouble.update { it - id }; changed()
+    }
 
     /** One list out of reach is no reason to go without the other, unless that would take away channels already here. */
     private suspend fun readFree(p: Profile, sink: CatalogSink) {
@@ -411,7 +482,7 @@ class Repository(
     suspend fun corners(p: Profile): List<Corner> {
         val used = HashSet<String>()
         val shut = dao.shutCategories(p.id).first().mapTo(HashSet()) { it.kind to it.remoteId }
-        return (if (p.login == Login.FREE) listOf(Kind.LIVE to 12) else listOf(Kind.MOVIE to 9, Kind.SERIES to 6)).flatMap { (kind, most) ->
+        return listOf(Kind.LIVE to 12, Kind.MOVIE to 9, Kind.SERIES to 6).filter { (k, _) -> k in p.login.kinds && (k != Kind.LIVE || p.login == Login.FREE) }.flatMap { (kind, most) ->
             dao.categoriesOnce(p.id, kind).filter { !it.hidden && !it.adult && (kind to it.remoteId) !in shut }.take(most).map { c ->
                 Corner(c, if (kind == Kind.LIVE) null else dao.row(p.id, kind, c.remoteId, 12).filter { !it.adult }.mapNotNull { it.poster }.firstOrNull { used.add(it) })
             }
@@ -557,12 +628,16 @@ class Repository(
     // ---- Playback
 
     suspend fun playMovie(p: Profile, item: Item): Playable {
+        if (p.login == Login.FILES) return own(item.key, item.title, item.year?.toString())
         val c = credentials(p)
         val url = item.url?.let { UrlTemplate(c.username, c.password).fill(secrets.show(it)) } ?: client(p, c).movieUrl(item.key, item.ext)
         return Playable(listOf(url to null), item.title, item.year?.toString())
     }
 
+    private fun own(key: String, title: String, subtitle: String?) = Playable(listOf(xyz.marclopez.stream.player.fileUri(key).toString() to null), title, subtitle)
+
     suspend fun playEpisode(p: Profile, series: Item, e: Episode): Playable {
+        if (p.login == Login.FILES) return own(e.key, series.title, null)
         val c = credentials(p)
         val url = e.url?.let { UrlTemplate(c.username, c.password).fill(secrets.show(it)) } ?: client(p, c).episodeUrl(e.key, e.ext)
         return Playable(listOf(url to null), series.title, null)

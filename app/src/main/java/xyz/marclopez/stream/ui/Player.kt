@@ -86,7 +86,7 @@ fun PlayerScreen(initial: Route) {
     val activity = LocalActivity.current!!
     // A channel already running behind the menu carries on instead of starting again.
     val taken = remember { (initial as? Route.Channel)?.let { Handover.take(it.channel.key) } }
-    val engine = remember { taken ?: Engine(activity, app.http, app.prefs) }
+    val engine = remember { taken ?: Engine(activity, app.http, app.prefs, store = app.repo::store) }
     val state = remember { booleanArrayOf(taken != null, false) }
     val player = engine.player
     var route by remember { mutableStateOf(initial) }

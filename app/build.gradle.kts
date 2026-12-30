@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
     implementation(libs.okhttp)
+    implementation(libs.smbj)
     implementation(libs.serialization.json)
     implementation(libs.coroutines.android)
     implementation(libs.media3.exoplayer)

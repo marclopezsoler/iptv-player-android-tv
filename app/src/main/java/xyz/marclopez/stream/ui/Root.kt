@@ -281,7 +281,7 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask, onExit: () -> Unit) {
 private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Profile>, onExit: () -> Unit) {
     val nav = LocalNav.current
     // Free channels come without films or series, so there is only one place to go.
-    val tabs = if (LocalProfile.current.login == Login.FREE) listOf(Tab.LIVE, Tab.SEARCH, Tab.SETTINGS) else Tab.entries
+    val tabs = LocalProfile.current.login.tabs
     // Another layout starts afresh, at its own home.
     remember(Look.view) { if (m.values.put("view", Look.view) != Look.view && m.values["tabs"] != null) { for (k in listOf("tabs", "tab", "left")) m.values.remove(k); m.pending = null } }
     var tab by remember { mutableStateOf(m.values["tab"] as Tab? ?: tabs.first()) }

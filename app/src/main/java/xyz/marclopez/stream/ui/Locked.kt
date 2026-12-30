@@ -41,7 +41,7 @@ fun LockedScreen(m: ScreenMemory) {
                 items(categories, key = { "c/${it.kind}/${it.remoteId}" }) { c ->
                     Line(m, "c/${c.kind}/${c.remoteId}", c.label(), meta(stringResource(c.kind.label), hidden.takeIf { c.hidden }), { nav.push(if (c.kind == Kind.LIVE) Route.Guide(c.remoteId) else Route.All(c.kind, c)) }) { app.setLock(c, false) }
                 }
-                items(if (p.login == Login.FREE) listOf(Kind.LIVE) else Kind.entries, key = { "edit/$it" }) { k -> Setting(m, "edit/$k", stringResource(R.string.edit_categories), null, stringResource(k.label)) { nav.push(Route.Categories(k)) } }
+                items(p.login.kinds.sorted(), key = { "edit/$it" }) { k -> Setting(m, "edit/$k", stringResource(R.string.edit_categories), null, stringResource(k.label)) { nav.push(Route.Categories(k)) } }
                 heading("t", R.string.pin_titles, titles.isNotEmpty())
                 items(titles, key = { "t/${it.kind}/${it.key}" }) { i ->
                     Line(m, "t/${i.kind}/${i.key}", i.title, stringResource(i.kind.label), { if (i.kind == Kind.LIVE) app.scope.launch(Dispatchers.Main) { nav.push(dao.resume(i)) } else nav.push(Route.Details(i)) }) { app.setLock(i, false) }
