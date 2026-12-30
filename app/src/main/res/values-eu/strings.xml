@@ -329,4 +329,6 @@
     <string name="watch">Ikusi</string>
     <string name="dismiss">Baztertu</string>
     <string name="exact_ask">Gogorarazpenak garaiz iristeko, utzi Stream-i alarmak jartzen. Bestela, berandu irits daitezke.</string>
+    <string name="coming_up">Laster</string>
+    <string name="coming_up_desc">Bilatu partida edo saio bat eta ikusi zein kanaletan ematen duten, orain edo hurrengo hiru egunetan.</string>
 </resources>

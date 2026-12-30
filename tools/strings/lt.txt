@@ -328,3 +328,5 @@ starts_at|Pradžia %s
 watch|Žiūrėti
 dismiss|Atmesti
 exact_ask|Kad priminimai ateitų laiku, leiskite „Stream“ nustatyti signalus. Kitaip jie gali vėluoti.
+coming_up|Netrukus
+coming_up_desc|Ieškokite rungtynių ar laidos ir sužinokite, kuris kanalas ją rodo dabar arba per artimiausias tris dienas.

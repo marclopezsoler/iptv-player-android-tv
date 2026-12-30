@@ -329,4 +329,6 @@
     <string name="watch">ดู</string>
     <string name="dismiss">ปิด</string>
     <string name="exact_ask">เพื่อให้การเตือนมาตรงเวลา โปรดอนุญาตให้ Stream ตั้งปลุก มิฉะนั้นอาจมาช้า</string>
+    <string name="coming_up">เร็วๆ นี้</string>
+    <string name="coming_up_desc">ค้นหาการแข่งขันหรือรายการ แล้วดูว่าออกอากาศช่องไหน ตอนนี้หรือในอีกสามวันข้างหน้า</string>
 </resources>

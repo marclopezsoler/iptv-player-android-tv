@@ -328,3 +328,5 @@ starts_at|Début à %s
 watch|Regarder
 dismiss|Ignorer
 exact_ask|Pour que les rappels arrivent à l'heure, autorisez Stream à régler des alarmes. Sinon, ils peuvent être en retard.
+coming_up|À venir
+coming_up_desc|Cherchez un match ou une émission et voyez sur quelle chaîne, maintenant ou dans les trois prochains jours.

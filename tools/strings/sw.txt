@@ -328,3 +328,5 @@ starts_at|Kinaanza saa %s
 watch|Tazama
 dismiss|Ondoa
 exact_ask|Ili vikumbusho vifike kwa wakati, ruhusu Stream iweke kengele. Bila hivyo vinaweza kuchelewa.
+coming_up|Vinavyokuja
+coming_up_desc|Tafuta mechi au kipindi uone kinaonyeshwa kwenye chaneli gani, sasa au katika siku tatu zijazo.

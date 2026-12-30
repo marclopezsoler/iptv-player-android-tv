@@ -329,4 +329,6 @@
     <string name="watch">Xem</string>
     <string name="dismiss">Bỏ qua</string>
     <string name="exact_ask">Để lời nhắc đến đúng giờ, hãy cho phép Stream đặt báo thức. Nếu không, lời nhắc có thể đến muộn.</string>
+    <string name="coming_up">Sắp chiếu</string>
+    <string name="coming_up_desc">Tìm một trận đấu hoặc chương trình và xem kênh nào phát, ngay bây giờ hoặc trong ba ngày tới.</string>
 </resources>

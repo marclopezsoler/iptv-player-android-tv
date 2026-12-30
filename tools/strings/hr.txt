@@ -328,3 +328,5 @@ starts_at|Počinje u %s
 watch|Gledaj
 dismiss|Odbaci
 exact_ask|Da bi podsjetnici stizali na vrijeme, dopustite Streamu postavljanje alarma. Inače mogu kasniti.
+coming_up|Uskoro
+coming_up_desc|Potražite utakmicu ili emisiju i pogledajte na kojem je kanalu, sada ili u sljedeća tri dana.

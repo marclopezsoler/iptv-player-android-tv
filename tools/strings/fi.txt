@@ -328,3 +328,5 @@ starts_at|Alkaa klo %s
 watch|Katso
 dismiss|Hylkää
 exact_ask|Jotta muistutukset tulevat ajoissa, anna Streamin asettaa hälytyksiä. Muuten ne voivat myöhästyä.
+coming_up|Tulossa
+coming_up_desc|Hae ottelua tai ohjelmaa ja katso, miltä kanavalta se tulee, nyt tai seuraavan kolmen päivän aikana.

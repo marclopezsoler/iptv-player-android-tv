@@ -328,3 +328,5 @@ starts_at|Początek o %s
 watch|Oglądaj
 dismiss|Odrzuć
 exact_ask|Aby przypomnienia przychodziły na czas, zezwól aplikacji Stream na ustawianie alarmów. Inaczej mogą się spóźniać.
+coming_up|Wkrótce
+coming_up_desc|Wyszukaj mecz lub program i sprawdź, na którym kanale jest, teraz lub w ciągu najbliższych trzech dni.

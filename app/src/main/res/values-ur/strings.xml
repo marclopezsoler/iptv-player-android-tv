@@ -329,4 +329,6 @@
     <string name="watch">دیکھیں</string>
     <string name="dismiss">ہٹائیں</string>
     <string name="exact_ask">یاد دہانیاں وقت پر ملنے کے لیے Stream کو الارم لگانے کی اجازت دیں۔ ورنہ ان میں دیر ہو سکتی ہے۔</string>
+    <string name="coming_up">جلد آرہا ہے</string>
+    <string name="coming_up_desc">کوئی میچ یا پروگرام تلاش کریں اور دیکھیں کہ وہ ابھی یا اگلے تین دنوں میں کس چینل پر ہے۔</string>
 </resources>

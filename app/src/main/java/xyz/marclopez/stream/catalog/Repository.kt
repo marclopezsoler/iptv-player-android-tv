@@ -25,8 +25,8 @@ data class RefreshState(val busy: Set<Kind> = emptySet(), val problems: Map<Kind
 
 data class Continue(val item: Item, val progress: Progress)
 
-data class SearchResults(val movies: List<Item> = emptyList(), val series: List<Item> = emptyList(), val channels: List<Item> = emptyList(), val airing: List<OnAir> = emptyList()) {
-    val isEmpty get() = movies.isEmpty() && series.isEmpty() && channels.isEmpty() && airing.isEmpty()
+data class SearchResults(val movies: List<Item> = emptyList(), val series: List<Item> = emptyList(), val channels: List<Item> = emptyList(), val airing: List<OnAir> = emptyList(), val coming: List<OnAir> = emptyList()) {
+    val isEmpty get() = movies.isEmpty() && series.isEmpty() && channels.isEmpty() && airing.isEmpty() && coming.isEmpty()
 
     /** What was most likely meant: the title closest to the words typed. */
     fun best(text: String): Item? {
@@ -44,6 +44,8 @@ data class Playable(val urls: List<Pair<String, String?>>, val title: String, va
 data class Sub(val uri: String, val language: String?, val mime: String, val label: String? = null)
 
 private const val HOUR = 3_600_000L
+/** How far ahead programmes can be searched. */
+private const val AHEAD = 72 * HOUR
 
 data class OnAir(val channel: Item, val programme: Programme, val genre: Genre)
 
@@ -491,24 +493,33 @@ class Repository(
     /** Quoted so that words such as OR and NEAR are searched for, not obeyed. */
     private fun matching(plain: String) = plain.split(' ').joinToString(" ") { "\"$it*\"" }
 
-    /** Programmes on air are looked through too when [guide] says whose. */
-    suspend fun search(p: Long, text: String, guide: Profile? = null): SearchResults = coroutineScope {
+    suspend fun search(p: Long, text: String): SearchResults = coroutineScope {
         val plain = TitleCleaner.normalise(text)
         if (plain.isEmpty()) return@coroutineScope SearchResults()
         val match = matching(plain)
         val m = async { dao.search(p, Kind.MOVIE, match, plain, 40) }
         val s = async { dao.search(p, Kind.SERIES, match, plain, 40) }
         val l = async { dao.search(p, Kind.LIVE, match, plain, 40) }
-        val a = async { if (plain.length < 3 || guide == null) emptyList() else titlesOnAir(guide).filter { (t, _) -> t.startsWith(plain) || " $plain" in t }.map { it.second }.take(20) }
-        SearchResults(m.await(), s.await(), l.await(), a.await())
+        SearchResults(m.await(), s.await(), l.await())
     }
 
-    private val airing = ConcurrentHashMap<Long, Triple<Long, Any, List<Pair<String, OnAir>>>>()
-    /** Looked up once a minute, not at every letter, and again when something is locked or opened. */
-    private suspend fun titlesOnAir(p: Profile): List<Pair<String, OnAir>> {
-        val locks = (dao.gate()?.shut ?: false) to dao.lockRows(p.id).first()
-        airing[p.id]?.let { (at, then, l) -> if (then == locks && clock() - at in 0..60_000) return l }
-        return onAir(p).map { TitleCleaner.normalise(it.programme.title) to it }.also { airing[p.id] = Triple(clock(), locks, it) }
+    /** Programmes on now or in the next days with every word typed, in any order, in their name or description. Those that name one of the words come first, then the soonest. */
+    suspend fun searchGuide(p: Profile, text: String): List<OnAir> {
+        val plain = TitleCleaner.normalise(text)
+        if (plain.length < 3) return emptyList()
+        val words = plain.split(' ').distinct().sortedByDescending { it.length }
+        fun like(n: Int) = words.getOrNull(n)?.let { "% $it%" } ?: "%"
+        val now = clock()
+        val found = dao.findProgrammes(p.id, now, now + AHEAD, like(0), like(1), like(2), 400).filter { x -> words.all { " $it" in x.words } }
+        if (found.isEmpty()) return emptyList()
+        val channels = dao.channelsOf(p.id, Kind.LIVE, found.map { it.channel }.distinct()).groupBy(::channelKey)
+        val place = channels.keys.withIndex().associate { (n, k) -> k to n }
+        val names = dao.categoriesOnce(p.id, Kind.LIVE).associate { it.remoteId to it.name }
+        // At the same time, in the order of the channels.
+        return found.sortedWith(compareBy({ it.start }, { place[it.channel] ?: 0 })).mapNotNull { x -> channels[x.channel]?.first()?.let { c -> OnAir(c, x, genreOf(x.title, x.desc, c.title, names[c.categoryId].orEmpty())) } }
+            // The same channel is often there in several qualities, each with a guide of its own.
+            .distinctBy { (c, x) -> Triple(x.start, x.title, TitleCleaner.normalise(TitleCleaner.clean(c.title).title)) }
+            .sortedBy { (_, x) -> " ${TitleCleaner.normalise(x.title)}".let { t -> words.none { " $it" in t } } }
     }
 
     /** Categories to begin with when nothing has been typed yet. */
@@ -763,6 +774,17 @@ class Repository(
         wholeAt[id] = now
         val p = profile(id) ?: return
         if (!download(p, dao.allGuide(id, Kind.LIVE).toSet(), now, now + 6 * HOUR)) wholeAt.remove(id)
+    }
+
+    private val aheadAt = ConcurrentHashMap<Long, Long>()
+    /** The next days for every channel, to search in. Asked for at most every three hours. */
+    suspend fun refreshAhead(id: Long) {
+        val now = clock()
+        if (now - (aheadAt[id] ?: 0) < 3 * HOUR) return
+        aheadAt[id] = now
+        val p = profile(id) ?: return
+        dao.forgetUnwatched(id, now - 24 * HOUR, now - 14 * 24 * HOUR)
+        if (download(p, dao.allGuide(id, Kind.LIVE).toSet(), now, now + AHEAD)) wholeAt[id] = now else aheadAt.remove(id)
     }
 
     // ---- Guide

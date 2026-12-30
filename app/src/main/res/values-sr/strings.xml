@@ -329,4 +329,6 @@
     <string name="watch">Гледај</string>
     <string name="dismiss">Одбаци</string>
     <string name="exact_ask">Да би подсетници стизали на време, дозволите Stream-у да поставља аларме. Иначе могу да касне.</string>
+    <string name="coming_up">Ускоро</string>
+    <string name="coming_up_desc">Потражите утакмицу или емисију и погледајте на ком је каналу, сада или у наредна три дана.</string>
 </resources>

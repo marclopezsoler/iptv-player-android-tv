@@ -328,3 +328,5 @@ starts_at|Magsisimula nang %s
 watch|Panoorin
 dismiss|I-dismiss
 exact_ask|Para dumating sa oras ang mga paalala, payagan ang Stream na magtakda ng alarm. Kung hindi, maaaring mahuli ang mga ito.
+coming_up|Susunod
+coming_up_desc|Maghanap ng laban o programa at tingnan kung saang channel ito palabas, ngayon o sa susunod na tatlong araw.

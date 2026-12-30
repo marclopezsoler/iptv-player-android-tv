@@ -328,3 +328,5 @@ starts_at|Sākums %s
 watch|Skatīties
 dismiss|Noraidīt
 exact_ask|Lai atgādinājumi pienāktu laikā, atļaujiet Stream iestatīt signālus. Citādi tie var kavēties.
+coming_up|Drīzumā
+coming_up_desc|Meklējiet spēli vai raidījumu un uzziniet, kurā kanālā to rāda, tagad vai tuvāko trīs dienu laikā.

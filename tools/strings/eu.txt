@@ -328,3 +328,5 @@ starts_at|Hasiera: %s
 watch|Ikusi
 dismiss|Baztertu
 exact_ask|Gogorarazpenak garaiz iristeko, utzi Stream-i alarmak jartzen. Bestela, berandu irits daitezke.
+coming_up|Laster
+coming_up_desc|Bilatu partida edo saio bat eta ikusi zein kanaletan ematen duten, orain edo hurrengo hiru egunetan.

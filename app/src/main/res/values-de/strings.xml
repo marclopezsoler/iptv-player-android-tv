@@ -329,4 +329,6 @@
     <string name="watch">Ansehen</string>
     <string name="dismiss">Schließen</string>
     <string name="exact_ask">Damit Erinnerungen pünktlich kommen, erlaube Stream, Wecker zu stellen. Sonst können sie sich verspäten.</string>
+    <string name="coming_up">Demnächst</string>
+    <string name="coming_up_desc">Suche nach einem Spiel oder einer Sendung und sieh, auf welchem Sender es läuft, jetzt oder in den nächsten drei Tagen.</string>
 </resources>

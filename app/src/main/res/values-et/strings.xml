@@ -329,4 +329,6 @@
     <string name="watch">Vaata</string>
     <string name="dismiss">Loobu</string>
     <string name="exact_ask">Et meeldetuletused tuleksid õigel ajal, luba Streamil äratusi seada. Muidu võivad need hilineda.</string>
+    <string name="coming_up">Tulekul</string>
+    <string name="coming_up_desc">Otsi mängu või saadet ja vaata, mis kanalil see on, praegu või järgmise kolme päeva jooksul.</string>
 </resources>

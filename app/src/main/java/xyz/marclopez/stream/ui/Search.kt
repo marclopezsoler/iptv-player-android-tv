@@ -50,12 +50,22 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
     var results by remember { mutableStateOf(m.values["results"] as SearchResults? ?: SearchResults()) }
     var only by remember { mutableStateOf(m.values["only"] as String? ?: ALL) }
     var asked by remember { mutableStateOf(m.values["text"] as String?) }
-    LaunchedEffect(text) {
-        if (m.values["text"] == text) return@LaunchedEffect
-        delay(120)
-        results = app.repo.search(p.id, text, p)
-        m.values["text"] = text; m.values["results"] = results; asked = text
-        only = ALL; m.values["only"] = ALL
+    // It goes on when Search is left: what it brings is wanted the next time.
+    LaunchedEffect(p.id) { app.scope.launch { app.repo.refreshAhead(p.id) } }
+    val guide by app.repo.guideVersion.collectAsState()
+    LaunchedEffect(text, guide) {
+        val fresh = m.values["text"] != text
+        if (!fresh && m.values["guide"] == guide) return@LaunchedEffect
+        if (fresh) {
+            delay(120)
+            results = app.repo.search(p.id, text)
+            only = ALL; m.values["only"] = ALL
+        }
+        // The guide is long: films and channels do not wait for it.
+        val now = System.currentTimeMillis()
+        val (on, later) = app.repo.searchGuide(p, text).partition { it.programme.start <= now }
+        results = results.copy(airing = on.take(20), coming = later.take(40))
+        m.values["text"] = text; m.values["guide"] = guide; m.values["results"] = results; asked = text
     }
     val version by app.repo.refresh.collectAsState()
     val corners by loaded(m, "corners", version.version) { app.repo.corners(p) }
@@ -66,14 +76,22 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
     // Every way out through a result counts as a search worth remembering.
     fun leave(i: Item, to: Route) { app.searched(p.id, text, i); nav.push(to) }
     fun open(i: Item) = leave(i, if (i.kind == Kind.LIVE) Route.Channel(i, results.channels.takeIf { i in it } ?: listOf(i)) else Route.Details(i))
-    fun open(x: OnAir) = leave(x.channel, Route.Channel(x.channel, listOf(x.channel)))
+    val reminders by app.reminders.collectAsState()
+    val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
+    val reminded = stringResource(if (Hand.touch) R.string.reminder_told else R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    /** What is on opens; what is still to come sets a reminder or takes it back, as in the guide. */
+    fun open(x: OnAir) {
+        if (x.programme.start <= System.currentTimeMillis()) return leave(x.channel, Route.Channel(x.channel, listOf(x.channel)))
+        app.searched(p.id, text, x.channel)
+        app.scope.launch { app.notice.value = if (app.repo.remind(Reminder(p.id, x.channel.key, x.channel.title, x.programme.title, x.programme.start))) reminded else forgotten }
+    }
     val start = if (pad) 24.dp else Side
 
     val body: LazyListScope.() -> Unit = {
         if (text.isBlank()) explore(m, recent, corners.orEmpty(), start, { app.prefs.forgetSearches(p.id); recent = emptyList() }, { text = it }) { c -> nav.push(if (c.kind == Kind.LIVE) Route.Guide(c.remoteId) else Route.All(c.kind, c)) }
-        else found(m, results, text, only, start, liked, like, { only = it; m.values["only"] = it }, ::open, ::open)
+        else found(m, results, text, only, start, liked, set, like, { only = it; m.values["only"] = it }, ::open, ::open)
     }
-    val parts = listOfNotNull(ALL, "films".takeIf { results.movies.isNotEmpty() }, "series".takeIf { results.series.isNotEmpty() }, "channels".takeIf { results.channels.isNotEmpty() }, "now".takeIf { results.airing.isNotEmpty() })
+    val parts = listOfNotNull(ALL, "films".takeIf { results.movies.isNotEmpty() }, "series".takeIf { results.series.isNotEmpty() }, "channels".takeIf { results.channels.isNotEmpty() }, "now".takeIf { results.airing.isNotEmpty() }, "soon".takeIf { results.coming.isNotEmpty() })
     val filters: @Composable () -> Unit = {
         if (text.isNotBlank() && parts.size > 2) {
             val pick = { id: String -> only = id; m.values["only"] = id }
@@ -124,7 +142,7 @@ fun SearchLine(m: ScreenMemory, text: String, onChange: (String) -> Unit, modifi
 }
 
 @Composable
-private fun partName(id: String) = stringResource(when (id) { "films" -> R.string.films; "series" -> R.string.series; "channels" -> R.string.channels; "now" -> R.string.now_on_tv; else -> R.string.all_kinds })
+private fun partName(id: String) = stringResource(when (id) { "films" -> R.string.films; "series" -> R.string.series; "channels" -> R.string.channels; "now" -> R.string.now_on_tv; "soon" -> R.string.coming_up; else -> R.string.all_kinds })
 
 /** Letters for the remote. The line above them opens the TV's own keyboard, for other alphabets and for speaking. */
 @Composable
@@ -186,15 +204,22 @@ private fun LazyListScope.explore(m: ScreenMemory, recent: List<String>, corners
     }
 }
 
-private fun LazyListScope.found(m: ScreenMemory, r: SearchResults, text: String, only: String, start: androidx.compose.ui.unit.Dp, liked: Set<String>, like: (Item) -> Unit, whole: (String) -> Unit, open: (Item) -> Unit, air: (OnAir) -> Unit) {
+private fun LazyListScope.found(m: ScreenMemory, r: SearchResults, text: String, only: String, start: androidx.compose.ui.unit.Dp, liked: Set<String>, set: Set<Pair<String, Long>>, like: (Item) -> Unit, whole: (String) -> Unit, open: (Item) -> Unit, air: (OnAir) -> Unit) {
     val end = if (Hand.phone) Side else 40.dp
     fun has(part: String) = only == ALL || only == part
     val best = if (only == ALL) r.best(text) else null
     if (best != null) item(key = "best") { Best(m, best, Modifier.padding(start = start, end = end, top = 12.dp, bottom = 6.dp), "${best.kind}/${best.key}" in liked, { like(best) }) { open(best) } }
+    fun soon(list: List<OnAir>, modifier: Modifier) = items(list, key = { "soon/${it.channel.key}/${it.programme.start}" }) { x ->
+        Hit(m, "soon/${x.channel.key}/${x.programme.start}", x.channel, meta(dayClock(x.programme.start, System.currentTimeMillis()), x.programme.title), modifier, bell = x.channel.key to x.programme.start in set) { air(x) }
+    }
     if (Hand.phone) {
         val all = (if (has("films")) r.movies else emptyList()) + (if (has("series")) r.series else emptyList()) + (if (has("channels")) r.channels else emptyList())
         items(all.filter { it != best }, key = { "${it.kind}/${it.key}" }) { i -> Hit(m, "${i.kind}/${i.key}", i, meta(i), Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 3.dp), "${i.kind}/${i.key}" in liked, { like(i) }) { open(i) } }
         if (has("now")) items(r.airing, key = { "now/${it.channel.key}" }) { x -> Hit(m, "now/${x.channel.key}", x.channel, x.programme.title, Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 3.dp)) { air(x) } }
+        if (r.coming.isNotEmpty() && has("soon")) {
+            if (only == ALL) item(key = "soonTitle") { Box(Modifier.padding(top = 10.dp, bottom = 5.dp)) { RowTitle(stringResource(R.string.coming_up), start) } }
+            soon(r.coming, Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 3.dp))
+        }
         return
     }
     fun posters(id: String, title: Int, list: List<Item>) {
@@ -210,6 +235,12 @@ private fun LazyListScope.found(m: ScreenMemory, r: SearchResults, text: String,
     if (r.airing.isNotEmpty() && has("now")) {
         if (only == ALL) item(key = "nowTitle") { Box(Modifier.padding(bottom = 8.dp)) { RowTitle(stringResource(R.string.now_on_tv), start) } }
         items(r.airing.take(if (only == ALL) 4 else 20), key = { "now/${it.channel.key}" }) { x -> Hit(m, "now/${x.channel.key}", x.channel, x.programme.title, Modifier.fillMaxWidth().padding(start = start, end = end, bottom = 6.dp)) { air(x) } }
+    }
+    if (r.coming.isNotEmpty() && has("soon")) {
+        if (only == ALL) item(key = "soonTitle") { Box(Modifier.padding(top = 8.dp, bottom = 8.dp)) { RowTitle(stringResource(R.string.coming_up), start) } }
+        // Shortened only while there is a button that shows the rest.
+        val alone = r.copy(coming = emptyList()).isEmpty
+        soon(r.coming.take(if (only == ALL && !alone) 6 else 40), Modifier.fillMaxWidth().padding(start = start, end = end, bottom = 6.dp))
     }
 }
 
@@ -240,7 +271,7 @@ private fun Best(m: ScreenMemory, item: Item, modifier: Modifier, liked: Boolean
 }
 
 @Composable
-private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifier: Modifier, liked: Boolean = false, onLike: (() -> Unit)? = null, onClick: () -> Unit) =
+private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifier: Modifier, liked: Boolean = false, onLike: (() -> Unit)? = null, bell: Boolean? = null, onClick: () -> Unit) =
     Focusable(m, key, onClick, modifier, scale = 1.01f, shape = corner(12.dp), ring = false, lift = false) { f ->
         Row(Modifier.fillMaxWidth().wash(if (f) Ink.hi else Color(0x14FFFFFF)).padding(8.dp), Arrangement.spacedBy(13.dp), Alignment.CenterVertically) {
             if (item.kind == Kind.LIVE) Logo(item, Modifier.size(58.dp, 42.dp).clip(corner(8.dp)), 5.dp)
@@ -249,6 +280,7 @@ private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifie
                 Words(item.title, style = Type.label, color = if (f) Ink.onHi else Ink.text)
                 Words(under, style = Type.small, color = if (f) Color(0x99000000) else Ink.soft)
             }
+            if (bell != null) Sign(if (bell) Ph.BellOn else Ph.Bell, null, 18.dp, if (f) Ink.onHi else if (bell) Ink.text else Ink.soft)
             if (onLike != null) Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onLike), Alignment.Center) { Sign(if (liked) Ph.HeartOn else Ph.Heart, stringResource(if (liked) R.string.remove_favourite else R.string.add_favourite), 20.dp, if (liked) Ink.text else Ink.soft) }
         }
     }

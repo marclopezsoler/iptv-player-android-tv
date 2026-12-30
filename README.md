@@ -73,7 +73,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several profiles
 - Full-screen artwork, with your favourites, "Continue watching", recent additions and this year's films and series (or the closest year there is). Liquid glass is the default style and needs Android 13 or later; older devices get plain panels
 - Films and series with tidied titles, artwork and sorting
-- Search with the best match first, also among programmes on air, with letters for the remote beside the results, or by voice. Every list can be searched on its own too
+- Search with the best match first, also among the programmes of every channel, on now or in the next three days: type a team and see which channel has the match. OK on one still to come sets a reminder. With letters for the remote beside the results, or by voice. Every list can be searched on its own too
 - Film pages suggest similar titles, films with the same people (from details your provider already sent) and more of the same category, and open the trailer if the provider lists one
 - On a phone: lock the screen while watching, and slide on the left for brightness or on the right for volume
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
@@ -241,7 +241,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 
 | Who | When | What they can see |
 |---|---|---|
-| Your provider or playlist, and its guide | When you add it, on refresh, when you open Now on TV, before adding a channel to multiview, and while you browse or watch | Your IP address, your login and what you open |
+| Your provider or playlist, and its guide | When you add it, on refresh, when you open Now on TV or Search, before adding a channel to multiview, and while you browse or watch | Your IP address, your login and what you open |
 | TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |

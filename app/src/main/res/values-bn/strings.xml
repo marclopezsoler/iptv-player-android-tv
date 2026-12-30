@@ -329,4 +329,6 @@
     <string name="watch">দেখুন</string>
     <string name="dismiss">বাতিল</string>
     <string name="exact_ask">রিমাইন্ডার ঠিক সময়ে পেতে Stream-কে অ্যালার্ম সেট করার অনুমতি দিন। তা না হলে দেরি হতে পারে।</string>
+    <string name="coming_up">শিগগিরই</string>
+    <string name="coming_up_desc">কোনো ম্যাচ বা অনুষ্ঠান খুঁজুন আর দেখুন এখন বা আগামী তিন দিনে সেটি কোন চ্যানেলে আছে।</string>
 </resources>

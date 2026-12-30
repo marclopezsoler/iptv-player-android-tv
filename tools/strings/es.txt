@@ -328,3 +328,5 @@ starts_at|Empieza a las %s
 watch|Ver
 dismiss|Descartar
 exact_ask|Para que los recordatorios lleguen a tiempo, permite que Stream ponga alarmas. Si no, pueden llegar tarde.
+coming_up|Próximamente
+coming_up_desc|Busca un partido o un programa y mira en qué canal lo dan, ahora o en los próximos tres días.

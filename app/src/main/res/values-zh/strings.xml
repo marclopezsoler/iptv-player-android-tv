@@ -329,4 +329,6 @@
     <string name="watch">观看</string>
     <string name="dismiss">关闭</string>
     <string name="exact_ask">要准时收到提醒，请允许 Stream 设置闹钟，否则提醒可能会延迟。</string>
+    <string name="coming_up">即将播出</string>
+    <string name="coming_up_desc">搜索比赛或节目，看看现在或未来三天在哪个频道播出。</string>
 </resources>

@@ -329,4 +329,6 @@
     <string name="watch">Se</string>
     <string name="dismiss">Avvis</string>
     <string name="exact_ask">La Stream stille alarmer, så påminnelser kommer i tide. Ellers kan de bli forsinket.</string>
+    <string name="coming_up">Kommer snart</string>
+    <string name="coming_up_desc">Søk etter en kamp eller et program og se hvilken kanal som viser det, nå eller de neste tre dagene.</string>
 </resources>

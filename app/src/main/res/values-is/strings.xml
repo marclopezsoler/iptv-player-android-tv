@@ -329,4 +329,6 @@
     <string name="watch">Horfa</string>
     <string name="dismiss">Hunsa</string>
     <string name="exact_ask">Leyfðu Stream að stilla vekjara svo að áminningar komi á réttum tíma. Annars geta þær tafist.</string>
+    <string name="coming_up">Á næstunni</string>
+    <string name="coming_up_desc">Leitaðu að leik eða þætti og sjáðu á hvaða rás hann er, núna eða næstu þrjá daga.</string>
 </resources>

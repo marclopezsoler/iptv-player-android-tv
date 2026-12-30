@@ -329,4 +329,6 @@
     <string name="watch">Žiūrėti</string>
     <string name="dismiss">Atmesti</string>
     <string name="exact_ask">Kad priminimai ateitų laiku, leiskite „Stream“ nustatyti signalus. Kitaip jie gali vėluoti.</string>
+    <string name="coming_up">Netrukus</string>
+    <string name="coming_up_desc">Ieškokite rungtynių ar laidos ir sužinokite, kuris kanalas ją rodo dabar arba per artimiausias tris dienas.</string>
 </resources>

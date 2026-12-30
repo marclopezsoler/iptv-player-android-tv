@@ -329,4 +329,6 @@
     <string name="watch">Oglądaj</string>
     <string name="dismiss">Odrzuć</string>
     <string name="exact_ask">Aby przypomnienia przychodziły na czas, zezwól aplikacji Stream na ustawianie alarmów. Inaczej mogą się spóźniać.</string>
+    <string name="coming_up">Wkrótce</string>
+    <string name="coming_up_desc">Wyszukaj mecz lub program i sprawdź, na którym kanale jest, teraz lub w ciągu najbliższych trzech dni.</string>
 </resources>

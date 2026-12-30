@@ -328,3 +328,5 @@ starts_at|Başlangıç: %s
 watch|İzle
 dismiss|Kapat
 exact_ask|Hatırlatıcıların zamanında gelmesi için Stream'in alarm kurmasına izin verin. Aksi halde gecikebilirler.
+coming_up|Yakında
+coming_up_desc|Bir maç veya program arayın; şimdi ya da önümüzdeki üç gün içinde hangi kanalda olduğunu görün.

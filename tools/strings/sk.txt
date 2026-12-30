@@ -328,3 +328,5 @@ starts_at|Začiatok o %s
 watch|Sledovať
 dismiss|Zavrieť
 exact_ask|Aby pripomienky prichádzali včas, povoľte aplikácii Stream nastavovať budíky. Inak sa môžu oneskoriť.
+coming_up|Už čoskoro
+coming_up_desc|Vyhľadajte zápas alebo reláciu a zistite, na ktorom kanáli beží, teraz alebo v najbližších troch dňoch.

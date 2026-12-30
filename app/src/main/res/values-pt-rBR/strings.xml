@@ -329,4 +329,6 @@
     <string name="watch">Assistir</string>
     <string name="dismiss">Dispensar</string>
     <string name="exact_ask">Para os lembretes chegarem na hora, permita que o Stream defina alarmes. Sem isso, eles podem atrasar.</string>
+    <string name="coming_up">Em breve</string>
+    <string name="coming_up_desc">Busque um jogo ou programa e veja em qual canal ele passa, agora ou nos próximos três dias.</string>
 </resources>

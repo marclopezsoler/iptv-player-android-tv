@@ -202,7 +202,13 @@ data class Listed(val listId: Long, val kind: Kind, val key: String, val addedAt
 class ListedItem(@androidx.room.Embedded val item: Item, val listId: Long)
 
 @Entity(primaryKeys = ["profileId", "channel", "start"], indices = [Index("stop")])
-data class Programme(val profileId: Long, val channel: String, val start: Long, val stop: Long, val title: String, val desc: String?)
+data class Programme(
+    val profileId: Long, val channel: String, val start: Long, val stop: Long, val title: String, val desc: String?,
+    /** What it is searched by: a space before every word, no accents. Filled in when it is saved. */
+    @ColumnInfo(defaultValue = "") val words: String = "",
+) {
+    fun searchable() = copy(words = " " + TitleCleaner.normalise(title + " " + desc.orEmpty().take(300)))
+}
 
 private const val SAME = "(l.`key` = i.`key` OR l.name != '' AND l.name = i.searchText AND (l.year IS NULL OR i.year IS NULL OR l.year = i.year))"
 private const val TITLE_LOCK = "(SELECT MAX(l.locked) FROM `Lock` l WHERE l.profileId = i.profileId AND l.kind = i.kind AND l.category = 0 AND $SAME)"
@@ -222,6 +228,12 @@ private const val SHOWN = FREE + "AND NOT EXISTS (SELECT 1 FROM HiddenChannel h 
 private const val VISIBLE =
     "FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
         "WHERE i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $SHOWN"
+
+/** Channels whose whole guide is kept: favourites and recently opened categories. */
+private const val WANTED =
+    "FROM Item i LEFT JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
+        "LEFT JOIN Favourite f ON f.profileId = i.profileId AND f.kind = i.kind AND f.key = i.key " +
+        "WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL AND (f.key IS NOT NULL OR c.openedAt > :since)"
 
 @Dao
 interface CatalogDao {
@@ -509,14 +521,19 @@ interface CatalogDao {
     fun listed(p: Long): Flow<List<ListedItem>>
 
     // Guide
-    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertProgrammes(l: List<Programme>)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putProgrammes(l: List<Programme>)
+    suspend fun insertProgrammes(l: List<Programme>) = putProgrammes(l.map { it.searchable() })
+    /** Those not over yet with all three patterns in their words, the soonest first. */
+    @Query("SELECT * FROM Programme WHERE profileId = :p AND stop > :from AND start < :to AND words LIKE :a AND words LIKE :b AND words LIKE :c ORDER BY start LIMIT :most")
+    suspend fun findProgrammes(p: Long, from: Long, to: Long, a: String, b: String, c: String, most: Int): List<Programme>
+    @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND (i.epgId IN (:keys) OR '#' || i.key IN (:keys)) ORDER BY c.position, i.position")
+    suspend fun channelsOf(p: Long, kind: Kind, keys: List<String>): List<Item>
+    /** Past programmes of channels nobody watches, which came along for searching. */
+    @Query("DELETE FROM Programme WHERE profileId = :p AND stop < :before AND channel NOT LIKE '#%' AND channel NOT IN (SELECT i.epgId $WANTED)")
+    suspend fun forgetUnwatched(p: Long, before: Long, since: Long)
     @Query("SELECT * FROM Programme WHERE profileId = :p AND channel = :c AND stop > :from AND start < :to ORDER BY start") suspend fun programmes(p: Long, c: String, from: Long, to: Long): List<Programme>
     @Query("DELETE FROM Programme WHERE stop < :before") suspend fun forgetProgrammes(before: Long)
-    @Query(
-        "SELECT DISTINCT i.epgId FROM Item i LEFT JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-            "LEFT JOIN Favourite f ON f.profileId = i.profileId AND f.kind = i.kind AND f.key = i.key " +
-            "WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL AND (f.key IS NOT NULL OR c.openedAt > :since)",
-    )
+    @Query("SELECT DISTINCT i.epgId $WANTED")
     suspend fun wantedGuide(p: Long, since: Long): List<String>
     @Query("SELECT DISTINCT i.epgId $VISIBLE AND i.epgId IS NOT NULL") suspend fun allGuide(p: Long, kind: Kind): List<String>
     @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t)) ORDER BY c.position, i.position")
@@ -526,7 +543,7 @@ interface CatalogDao {
 
 @Database(
     entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class],
-    version = 11,
+    version = 12,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -535,7 +552,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -556,6 +573,11 @@ val addReminders = object : Migration(10, 11) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `Reminder` (`profile` INTEGER NOT NULL, `channel` TEXT NOT NULL, `name` TEXT NOT NULL, `title` TEXT NOT NULL, `start` INTEGER NOT NULL, PRIMARY KEY(`profile`, `channel`, `start`))")
     }
+}
+
+/** Programmes saved before have no words yet. They get them with the next guide. */
+val addWords = object : Migration(11, 12) {
+    override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Programme ADD COLUMN words TEXT NOT NULL DEFAULT ''")
 }
 
 val addLocks = object : Migration(7, 8) {

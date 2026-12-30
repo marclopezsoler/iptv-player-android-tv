@@ -330,4 +330,6 @@
     <string name="watch">Watch</string>
     <string name="dismiss">Dismiss</string>
     <string name="exact_ask">For reminders to come on time, allow Stream to set alarms. Without that they may be late.</string>
+    <string name="coming_up">Coming up</string>
+    <string name="coming_up_desc">Search for a match or a programme and see which channel shows it, now or in the next three days.</string>
 </resources>

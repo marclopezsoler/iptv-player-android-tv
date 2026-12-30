@@ -328,3 +328,5 @@ starts_at|Inizia alle %s
 watch|Guarda
 dismiss|Ignora
 exact_ask|Perché i promemoria arrivino in orario, consenti a Stream di impostare sveglie. Altrimenti possono arrivare in ritardo.
+coming_up|Prossimamente
+coming_up_desc|Cerca una partita o un programma e scopri su quale canale va in onda, ora o nei prossimi tre giorni.

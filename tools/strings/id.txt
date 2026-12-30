@@ -328,3 +328,5 @@ starts_at|Mulai pukul %s
 watch|Tonton
 dismiss|Tutup
 exact_ask|Agar pengingat datang tepat waktu, izinkan Stream menyetel alarm. Jika tidak, pengingat bisa terlambat.
+coming_up|Segera tayang
+coming_up_desc|Cari pertandingan atau acara dan lihat channel yang menayangkannya, sekarang atau dalam tiga hari ke depan.

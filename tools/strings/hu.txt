@@ -328,3 +328,5 @@ starts_at|Kezdés: %s
 watch|Megnézem
 dismiss|Elvetés
 exact_ask|Hogy az emlékeztetők időben érkezzenek, engedélyezd a Streamnek az ébresztések beállítását. Enélkül késhetnek.
+coming_up|Hamarosan
+coming_up_desc|Keress meccset vagy műsort, és nézd meg, melyik csatornán megy, most vagy a következő három napban.

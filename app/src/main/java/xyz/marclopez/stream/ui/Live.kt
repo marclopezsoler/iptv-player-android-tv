@@ -35,6 +35,18 @@ private const val HOUR = 3_600_000L
 
 fun clock(t: Long): String = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(t))
 
+/** The time, with the day unless it is today: "Tomorrow 20:45", "Fri 18:30". */
+fun dayClock(t: Long, now: Long): String {
+    val zone = java.time.ZoneId.systemDefault(); val lang = java.util.Locale.getDefault()
+    fun day(x: Long) = java.time.Instant.ofEpochMilli(x).atZone(zone).toLocalDate()
+    val name = when (java.time.temporal.ChronoUnit.DAYS.between(day(now), day(t))) {
+        0L -> return clock(t)
+        1L -> android.icu.text.RelativeDateTimeFormatter.getInstance(lang).format(android.icu.text.RelativeDateTimeFormatter.Direction.NEXT, android.icu.text.RelativeDateTimeFormatter.AbsoluteUnit.DAY)
+        else -> java.text.SimpleDateFormat("EEE", lang).format(Date(t))
+    }
+    return name.replaceFirstChar { it.titlecase(lang) } + " " + clock(t)
+}
+
 @Composable
 fun minuteClock(): Long {
     val t by produceState(System.currentTimeMillis()) { while (true) { delay(30_000); value = System.currentTimeMillis() } }

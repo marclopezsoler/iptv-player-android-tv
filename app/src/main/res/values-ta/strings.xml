@@ -329,4 +329,6 @@
     <string name="watch">பார்</string>
     <string name="dismiss">நிராகரி</string>
     <string name="exact_ask">நினைவூட்டல்கள் சரியான நேரத்தில் வர, Stream அலாரம் அமைக்க அனுமதிக்கவும். இல்லையெனில் அவை தாமதமாகலாம்.</string>
+    <string name="coming_up">விரைவில்</string>
+    <string name="coming_up_desc">ஒரு போட்டி அல்லது நிகழ்ச்சியைத் தேடி, இப்போது அல்லது அடுத்த மூன்று நாட்களில் எந்த சேனலில் வருகிறது என்று பாருங்கள்.</string>
 </resources>

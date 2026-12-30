@@ -328,3 +328,5 @@ starts_at|Bắt đầu lúc %s
 watch|Xem
 dismiss|Bỏ qua
 exact_ask|Để lời nhắc đến đúng giờ, hãy cho phép Stream đặt báo thức. Nếu không, lời nhắc có thể đến muộn.
+coming_up|Sắp chiếu
+coming_up_desc|Tìm một trận đấu hoặc chương trình và xem kênh nào phát, ngay bây giờ hoặc trong ba ngày tới.

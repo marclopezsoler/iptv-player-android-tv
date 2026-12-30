@@ -328,3 +328,5 @@ starts_at|Começa às %s
 watch|Assistir
 dismiss|Dispensar
 exact_ask|Para os lembretes chegarem na hora, permita que o Stream defina alarmes. Sem isso, eles podem atrasar.
+coming_up|Em breve
+coming_up_desc|Busque um jogo ou programa e veja em qual canal ele passa, agora ou nos próximos três dias.

@@ -328,3 +328,5 @@ starts_at|Algab kell %s
 watch|Vaata
 dismiss|Loobu
 exact_ask|Et meeldetuletused tuleksid õigel ajal, luba Streamil äratusi seada. Muidu võivad need hilineda.
+coming_up|Tulekul
+coming_up_desc|Otsi mängu või saadet ja vaata, mis kanalil see on, praegu või järgmise kolme päeva jooksul.

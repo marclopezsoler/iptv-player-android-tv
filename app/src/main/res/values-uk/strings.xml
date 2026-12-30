@@ -329,4 +329,6 @@
     <string name="watch">Дивитися</string>
     <string name="dismiss">Закрити</string>
     <string name="exact_ask">Щоб нагадування надходили вчасно, дозвольте Stream ставити будильники. Інакше вони можуть запізнюватися.</string>
+    <string name="coming_up">Незабаром</string>
+    <string name="coming_up_desc">Знайдіть матч або передачу й дізнайтеся, на якому каналі вони йдуть, зараз або в найближчі три дні.</string>
 </resources>

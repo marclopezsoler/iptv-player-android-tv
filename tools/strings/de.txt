@@ -328,3 +328,5 @@ starts_at|Beginnt um %s
 watch|Ansehen
 dismiss|Schließen
 exact_ask|Damit Erinnerungen pünktlich kommen, erlaube Stream, Wecker zu stellen. Sonst können sie sich verspäten.
+coming_up|Demnächst
+coming_up_desc|Suche nach einem Spiel oder einer Sendung und sieh, auf welchem Sender es läuft, jetzt oder in den nächsten drei Tagen.

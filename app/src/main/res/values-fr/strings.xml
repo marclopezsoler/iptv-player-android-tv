@@ -329,4 +329,6 @@
     <string name="watch">Regarder</string>
     <string name="dismiss">Ignorer</string>
     <string name="exact_ask">Pour que les rappels arrivent à l\'heure, autorisez Stream à régler des alarmes. Sinon, ils peuvent être en retard.</string>
+    <string name="coming_up">À venir</string>
+    <string name="coming_up_desc">Cherchez un match ou une émission et voyez sur quelle chaîne, maintenant ou dans les trois prochains jours.</string>
 </resources>

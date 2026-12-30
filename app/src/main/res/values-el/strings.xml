@@ -329,4 +329,6 @@
     <string name="watch">Προβολή</string>
     <string name="dismiss">Απόρριψη</string>
     <string name="exact_ask">Για να έρχονται έγκαιρα οι υπενθυμίσεις, επιτρέψτε στο Stream να ορίζει ξυπνητήρια. Διαφορετικά ίσως καθυστερούν.</string>
+    <string name="coming_up">Προσεχώς</string>
+    <string name="coming_up_desc">Αναζητήστε έναν αγώνα ή μια εκπομπή και δείτε σε ποιο κανάλι προβάλλεται, τώρα ή τις επόμενες τρεις ημέρες.</string>
 </resources>

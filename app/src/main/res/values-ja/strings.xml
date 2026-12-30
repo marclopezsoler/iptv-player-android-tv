@@ -329,4 +329,6 @@
     <string name="watch">視聴</string>
     <string name="dismiss">閉じる</string>
     <string name="exact_ask">リマインダーを時間どおりに受け取るには、Streamにアラームの設定を許可してください。許可しないと遅れることがあります。</string>
+    <string name="coming_up">まもなく放送</string>
+    <string name="coming_up_desc">試合や番組を検索すると、今から3日先までの放送チャンネルがわかります。</string>
 </resources>

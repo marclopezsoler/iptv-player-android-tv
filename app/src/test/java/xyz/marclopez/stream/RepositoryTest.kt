@@ -89,6 +89,29 @@ class RepositoryTest {
         now += 55 * 60_000; assertEquals(listOf("Resumen"), repo.onAir(p).map { it.programme.title })
     }
 
+    @Test fun theGuideOfEveryChannelIsSearched() = runBlocking {
+        answer("get_live_categories", """[{"category_id":"5","category_name":"Deportes"},{"category_id":"6","category_name":"XXX"}]""")
+        answer("get_live_streams", """[{"stream_id":50,"name":"Sport 1080p","category_id":"5","epg_channel_id":"Sport.es"},{"stream_id":51,"name":"Sport 720p","category_id":"5","epg_channel_id":"sport2.es"},
+            {"stream_id":52,"name":"Arena","category_id":"5","epg_channel_id":"arena.es"},{"stream_id":60,"name":"Late","category_id":"6","epg_channel_id":"late.es"}]""")
+        val f = java.text.SimpleDateFormat("yyyyMMddHHmmss Z", java.util.Locale.ROOT)
+        fun x(c: String, title: String, from: Int, desc: String = "") = """<programme channel="$c" start="${f.format(now + from * 60_000L)}" stop="${f.format(now + (from + 60) * 60_000L)}"><title>$title</title><desc>$desc</desc></programme>"""
+        val match = "Básquet: Real Madrid - Barça"
+        answers["/xmltv.php"] = { MockResponse().setBody("<tv>" + x("sport.es", match, 1500) + x("sport2.es", match, 1500) + x("arena.es", match, 1500) + x("arena.es", "Noticias", 30, "Barça de básquet") +
+            x("arena.es", "Barça - Baskonia", -10, "Partido de básquet") + x("arena.es", "Barça básquet, ayer", -200) + x("arena.es", "Barça básquet, lejos", 80 * 60) + x("late.es", "Barça básquet", 10) + "</tv>") }
+        val p = xtream()
+        suspend fun found(t: String) = repo.searchGuide(p, t).map { it.channel.key to it.programme.title }
+        assertEquals("nothing is known yet", emptyList<Any>(), found("barca"))
+        repo.refreshAhead(p.id)
+        assertEquals("any order, no accents, by name first, one quality of each channel",
+            listOf("52" to "Barça - Baskonia", "50" to match, "52" to match, "52" to "Noticias"), found("BARCA basquet"))
+        assertEquals("more words than the database is asked for", listOf("50", "52"), found("real madrid barca bas").map { it.first })
+        assertEquals("only the beginning of a word", emptyList<Any>(), found("arca"))
+        assertEquals("nothing special about signs", emptyList<Any>(), found("%_%")); assertEquals("too short", emptyList<Any>(), found("ba"))
+        val calls = asked.size; repo.refreshAhead(p.id); repo.refreshOnAir(p.id); assertEquals("not again so soon", calls, asked.size)
+        now += 26 * 3_600_000L; assertEquals("over", emptyList<Any>(), found("barca"))
+        now += 24 * 3_600_000L; repo.refreshAhead(p.id); assertEquals("old ones are dropped", emptyList<Any>(), db.dao().programmes(p.id, "arena.es", 0, now - 25 * 3_600_000L))
+    }
+
     @Test fun homeScreenListsWhatWasWatchedButNothingAdult() = runBlocking {
         answer("get_live_categories", """[{"category_id":"5","category_name":"News"},{"category_id":"6","category_name":"XXX"}]""")
         answer("get_live_streams", """[{"stream_id":50,"name":"News 24","category_id":"5"},{"stream_id":60,"name":"Late","category_id":"6"}]""")

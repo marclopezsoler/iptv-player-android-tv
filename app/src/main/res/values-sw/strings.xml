@@ -329,4 +329,6 @@
     <string name="watch">Tazama</string>
     <string name="dismiss">Ondoa</string>
     <string name="exact_ask">Ili vikumbusho vifike kwa wakati, ruhusu Stream iweke kengele. Bila hivyo vinaweza kuchelewa.</string>
+    <string name="coming_up">Vinavyokuja</string>
+    <string name="coming_up_desc">Tafuta mechi au kipindi uone kinaonyeshwa kwenye chaneli gani, sasa au katika siku tatu zijazo.</string>
 </resources>

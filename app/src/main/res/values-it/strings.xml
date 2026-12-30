@@ -329,4 +329,6 @@
     <string name="watch">Guarda</string>
     <string name="dismiss">Ignora</string>
     <string name="exact_ask">Perché i promemoria arrivino in orario, consenti a Stream di impostare sveglie. Altrimenti possono arrivare in ritardo.</string>
+    <string name="coming_up">Prossimamente</string>
+    <string name="coming_up_desc">Cerca una partita o un programma e scopri su quale canale va in onda, ora o nei prossimi tre giorni.</string>
 </resources>

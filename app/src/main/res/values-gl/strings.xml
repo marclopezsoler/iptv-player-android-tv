@@ -329,4 +329,6 @@
     <string name="watch">Ver</string>
     <string name="dismiss">Descartar</string>
     <string name="exact_ask">Para que os recordatorios cheguen a tempo, permite que Stream poña alarmas. Se non, poden chegar tarde.</string>
+    <string name="coming_up">Proximamente</string>
+    <string name="coming_up_desc">Busca un partido ou un programa e mira en que canle o dan, agora ou nos próximos tres días.</string>
 </resources>

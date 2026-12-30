@@ -329,4 +329,6 @@
     <string name="watch">İzle</string>
     <string name="dismiss">Kapat</string>
     <string name="exact_ask">Hatırlatıcıların zamanında gelmesi için Stream\'in alarm kurmasına izin verin. Aksi halde gecikebilirler.</string>
+    <string name="coming_up">Yakında</string>
+    <string name="coming_up_desc">Bir maç veya program arayın; şimdi ya da önümüzdeki üç gün içinde hangi kanalda olduğunu görün.</string>
 </resources>

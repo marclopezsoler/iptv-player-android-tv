@@ -329,4 +329,6 @@
     <string name="watch">Megnézem</string>
     <string name="dismiss">Elvetés</string>
     <string name="exact_ask">Hogy az emlékeztetők időben érkezzenek, engedélyezd a Streamnek az ébresztések beállítását. Enélkül késhetnek.</string>
+    <string name="coming_up">Hamarosan</string>
+    <string name="coming_up_desc">Keress meccset vagy műsort, és nézd meg, melyik csatornán megy, most vagy a következő három napban.</string>
 </resources>

@@ -328,3 +328,5 @@ starts_at|Începe la %s
 watch|Vizionează
 dismiss|Închide
 exact_ask|Pentru ca mementourile să vină la timp, permite-i lui Stream să seteze alarme. Altfel pot întârzia.
+coming_up|În curând
+coming_up_desc|Caută un meci sau o emisiune și vezi pe ce canal este, acum sau în următoarele trei zile.

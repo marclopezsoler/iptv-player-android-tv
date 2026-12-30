@@ -329,4 +329,6 @@
     <string name="watch">Mira-ho</string>
     <string name="dismiss">Descarta</string>
     <string name="exact_ask">Perquè els recordatoris arribin a temps, permet que Stream posi alarmes. Si no, poden arribar tard.</string>
+    <string name="coming_up">Properament</string>
+    <string name="coming_up_desc">Cerca un partit o un programa i mira a quin canal el fan, ara o en els pròxims tres dies.</string>
 </resources>

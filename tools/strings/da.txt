@@ -328,3 +328,5 @@ starts_at|Starter kl. %s
 watch|Se
 dismiss|Afvis
 exact_ask|Giv Stream lov til at indstille alarmer, så påmindelser kommer til tiden. Ellers kan de blive forsinket.
+coming_up|Kommer snart
+coming_up_desc|Søg efter en kamp eller et program, og se hvilken kanal der viser det, nu eller de næste tre dage.

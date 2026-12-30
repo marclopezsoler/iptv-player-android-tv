@@ -329,4 +329,6 @@
     <string name="watch">Tonton</string>
     <string name="dismiss">Tolak</string>
     <string name="exact_ask">Supaya peringatan tiba tepat pada masanya, benarkan Stream menetapkan penggera. Jika tidak, ia mungkin lewat.</string>
+    <string name="coming_up">Akan datang</string>
+    <string name="coming_up_desc">Cari perlawanan atau rancangan dan lihat saluran yang menyiarkannya, sekarang atau dalam tiga hari akan datang.</string>
 </resources>

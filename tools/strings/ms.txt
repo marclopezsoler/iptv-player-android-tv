@@ -328,3 +328,5 @@ starts_at|Bermula pada %s
 watch|Tonton
 dismiss|Tolak
 exact_ask|Supaya peringatan tiba tepat pada masanya, benarkan Stream menetapkan penggera. Jika tidak, ia mungkin lewat.
+coming_up|Akan datang
+coming_up_desc|Cari perlawanan atau rancangan dan lihat saluran yang menyiarkannya, sekarang atau dalam tiga hari akan datang.

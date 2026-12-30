@@ -328,3 +328,5 @@ starts_at|Begint om %s
 watch|Kijken
 dismiss|Sluiten
 exact_ask|Sta Stream toe wekkers te zetten, zodat herinneringen op tijd komen. Anders kunnen ze te laat zijn.
+coming_up|Binnenkort
+coming_up_desc|Zoek een wedstrijd of programma en zie op welke zender het is, nu of in de komende drie dagen.

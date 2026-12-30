@@ -153,7 +153,7 @@ class LockTest {
                 put("recent channels", dao.recentChannels(1).first().map { it.group }.toSet())
                 put("most watched", dao.mostWatched(1).first().keys())
                 put("on air", repo.onAir(p).map { it.channel.key }.toSet())
-                put("search on air", repo.search(1, "bulletin", p).airing.map { it.channel.key }.toSet())
+                put("search on air", repo.searchGuide(p, "bulletin").map { it.channel.key }.toSet())
             } else put("continuing", dao.continuing(1).first().map { it.group }.toSet())
         }
     }

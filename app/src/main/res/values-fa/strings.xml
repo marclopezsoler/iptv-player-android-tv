@@ -329,4 +329,6 @@
     <string name="watch">تماشا</string>
     <string name="dismiss">رد کردن</string>
     <string name="exact_ask">برای اینکه یادآورها به‌موقع برسند، به Stream اجازه دهید هشدار تنظیم کند. در غیر این صورت ممکن است دیر برسند.</string>
+    <string name="coming_up">به‌زودی</string>
+    <string name="coming_up_desc">مسابقه یا برنامه‌ای را جستجو کنید و ببینید اکنون یا در سه روز آینده از کدام کانال پخش می‌شود.</string>
 </resources>

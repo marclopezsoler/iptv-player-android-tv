@@ -329,4 +329,6 @@
     <string name="watch">Vizionează</string>
     <string name="dismiss">Închide</string>
     <string name="exact_ask">Pentru ca mementourile să vină la timp, permite-i lui Stream să seteze alarme. Altfel pot întârzia.</string>
+    <string name="coming_up">În curând</string>
+    <string name="coming_up_desc">Caută un meci sau o emisiune și vezi pe ce canal este, acum sau în următoarele trei zile.</string>
 </resources>

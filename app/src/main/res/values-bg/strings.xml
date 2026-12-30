@@ -329,4 +329,6 @@
     <string name="watch">Гледане</string>
     <string name="dismiss">Отхвърляне</string>
     <string name="exact_ask">За да идват напомнянията навреме, позволете на Stream да задава аларми. Без това може да закъснеят.</string>
+    <string name="coming_up">Предстои</string>
+    <string name="coming_up_desc">Потърсете мач или предаване и вижте по кой канал е, сега или през следващите три дни.</string>
 </resources>

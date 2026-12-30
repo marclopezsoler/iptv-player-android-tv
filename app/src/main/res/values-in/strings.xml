@@ -329,4 +329,6 @@
     <string name="watch">Tonton</string>
     <string name="dismiss">Tutup</string>
     <string name="exact_ask">Agar pengingat datang tepat waktu, izinkan Stream menyetel alarm. Jika tidak, pengingat bisa terlambat.</string>
+    <string name="coming_up">Segera tayang</string>
+    <string name="coming_up_desc">Cari pertandingan atau acara dan lihat channel yang menayangkannya, sekarang atau dalam tiga hari ke depan.</string>
 </resources>
