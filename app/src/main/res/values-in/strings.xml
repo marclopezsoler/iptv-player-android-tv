@@ -322,4 +322,11 @@
     <string name="share_show">Tampilkan lagi</string>
     <string name="share_hidden">Tersembunyi</string>
     <string name="place_away">Tidak dapat terhubung. Buka Stream di perangkat itu; keduanya harus di Wi-Fi yang sama.</string>
+    <string name="reminder_told">Pengingat dipasang. Muncul 5 menit sebelumnya.</string>
+    <string name="help_guide_touch">Pilih acara dan Stream mengingatkan 5 menit sebelumnya.</string>
+    <string name="reminders">Pengingat</string>
+    <string name="starts_at">Mulai pukul %s</string>
+    <string name="watch">Tonton</string>
+    <string name="dismiss">Tutup</string>
+    <string name="exact_ask">Agar pengingat datang tepat waktu, izinkan Stream menyetel alarm. Jika tidak, pengingat bisa terlambat.</string>
 </resources>

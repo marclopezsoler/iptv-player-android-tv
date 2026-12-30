@@ -322,4 +322,11 @@
     <string name="share_show">Znova pokaži</string>
     <string name="share_hidden">Skrito</string>
     <string name="place_away">Povezava ni mogoča. Odprite Stream v tisti napravi; obe morata biti v istem omrežju Wi-Fi.</string>
+    <string name="reminder_told">Opomnik nastavljen. Prikaže se 5 minut prej.</string>
+    <string name="help_guide_touch">Izberite oddajo in Stream vas opomni 5 minut prej.</string>
+    <string name="reminders">Opomniki</string>
+    <string name="starts_at">Začetek ob %s</string>
+    <string name="watch">Glej</string>
+    <string name="dismiss">Opusti</string>
+    <string name="exact_ask">Da bodo opomniki prišli pravočasno, dovolite Streamu nastavljanje alarmov. Sicer lahko zamujajo.</string>
 </resources>

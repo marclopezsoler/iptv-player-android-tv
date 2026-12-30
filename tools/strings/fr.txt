@@ -321,3 +321,10 @@ share_hide|Masquer ici
 share_show|Afficher à nouveau
 share_hidden|Masqué
 place_away|Connexion impossible. Ouvrez Stream sur cet appareil ; les deux doivent être sur le même Wi-Fi.
+reminder_told|Rappel ajouté. Il s'affiche 5 minutes avant.
+help_guide_touch|Choisissez un programme et Stream vous prévient 5 minutes avant.
+reminders|Rappels
+starts_at|Début à %s
+watch|Regarder
+dismiss|Ignorer
+exact_ask|Pour que les rappels arrivent à l'heure, autorisez Stream à régler des alarmes. Sinon, ils peuvent être en retard.

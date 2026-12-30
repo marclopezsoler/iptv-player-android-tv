@@ -321,3 +321,10 @@ share_hide|Itago rito
 share_show|Ipakita muli
 share_hidden|Nakatago
 place_away|Hindi makakonekta. Buksan ang Stream sa device na iyon; dapat nasa iisang Wi-Fi ang dalawa.
+reminder_told|Naitakda ang paalala. Lalabas ito 5 minuto bago magsimula.
+help_guide_touch|Pumili ng programa at ipapaalala ito ng Stream 5 minuto bago magsimula.
+reminders|Mga paalala
+starts_at|Magsisimula nang %s
+watch|Panoorin
+dismiss|I-dismiss
+exact_ask|Para dumating sa oras ang mga paalala, payagan ang Stream na magtakda ng alarm. Kung hindi, maaaring mahuli ang mga ito.

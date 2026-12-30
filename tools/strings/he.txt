@@ -321,3 +321,10 @@ share_hide|הסתרה כאן
 share_show|הצגה מחדש
 share_hidden|מוסתר
 place_away|אי אפשר להתחבר. יש לפתוח את Stream במכשיר ההוא; שניהם צריכים להיות באותה רשת Wi-Fi.
+reminder_told|התזכורת הוגדרה. היא תופיע 5 דקות לפני.
+help_guide_touch|בוחרים תוכנית, ו-Stream מזכיר 5 דקות לפני.
+reminders|תזכורות
+starts_at|מתחיל ב-%s
+watch|לצפייה
+dismiss|סגירה
+exact_ask|כדי שהתזכורות יגיעו בזמן, יש לאפשר ל-Stream להגדיר התראות מתוזמנות. אחרת הן עלולות לאחר.

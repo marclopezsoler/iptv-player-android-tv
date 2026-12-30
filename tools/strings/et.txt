@@ -321,3 +321,10 @@ share_hide|Peida siin
 share_show|Näita jälle
 share_hidden|Peidetud
 place_away|Ühendust ei saa. Ava Stream selles seadmes; mõlemad peavad olema samas Wi-Fi-võrgus.
+reminder_told|Meeldetuletus seatud. See ilmub 5 minutit varem.
+help_guide_touch|Vali saade ja Stream tuletab seda 5 minutit varem meelde.
+reminders|Meeldetuletused
+starts_at|Algab kell %s
+watch|Vaata
+dismiss|Loobu
+exact_ask|Et meeldetuletused tuleksid õigel ajal, luba Streamil äratusi seada. Muidu võivad need hilineda.

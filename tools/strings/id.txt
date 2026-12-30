@@ -321,3 +321,10 @@ share_hide|Sembunyikan di sini
 share_show|Tampilkan lagi
 share_hidden|Tersembunyi
 place_away|Tidak dapat terhubung. Buka Stream di perangkat itu; keduanya harus di Wi-Fi yang sama.
+reminder_told|Pengingat dipasang. Muncul 5 menit sebelumnya.
+help_guide_touch|Pilih acara dan Stream mengingatkan 5 menit sebelumnya.
+reminders|Pengingat
+starts_at|Mulai pukul %s
+watch|Tonton
+dismiss|Tutup
+exact_ask|Agar pengingat datang tepat waktu, izinkan Stream menyetel alarm. Jika tidak, pengingat bisa terlambat.

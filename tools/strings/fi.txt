@@ -321,3 +321,10 @@ share_hide|Piilota täällä
 share_show|Näytä taas
 share_hidden|Piilotettu
 place_away|Ei yhteyttä. Avaa Stream siinä laitteessa; molempien on oltava samassa Wi-Fi-verkossa.
+reminder_told|Muistutus asetettu. Se näkyy 5 minuuttia ennen.
+help_guide_touch|Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen.
+reminders|Muistutukset
+starts_at|Alkaa klo %s
+watch|Katso
+dismiss|Hylkää
+exact_ask|Jotta muistutukset tulevat ajoissa, anna Streamin asettaa hälytyksiä. Muuten ne voivat myöhästyä.

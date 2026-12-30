@@ -322,4 +322,11 @@
     <string name="share_show">Torna-ho a mostrar</string>
     <string name="share_hidden">Amagada</string>
     <string name="place_away">No s’hi pot connectar. Obre Stream en aquell dispositiu; tots dos han de ser a la mateixa Wi-Fi.</string>
+    <string name="reminder_told">Recordatori posat. Sortirà 5 minuts abans.</string>
+    <string name="help_guide_touch">Tria un programa i Stream t\'avisa 5 minuts abans.</string>
+    <string name="reminders">Recordatoris</string>
+    <string name="starts_at">Comença a les %s</string>
+    <string name="watch">Mira-ho</string>
+    <string name="dismiss">Descarta</string>
+    <string name="exact_ask">Perquè els recordatoris arribin a temps, permet que Stream posi alarmes. Si no, poden arribar tard.</string>
 </resources>

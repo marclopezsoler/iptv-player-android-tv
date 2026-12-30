@@ -97,7 +97,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             val p = app.repo.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
             val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
             val route = app.repo.dao.resume(item)
-            nav.reset(Route.Main); nav.push(route)
+            nav.reset(Route.Main)
+            // Back from a reminder's channel leads to where the reminder was set.
+            if (link.start > 0) nav.push(Route.Guide(item.categoryId, item.key, link.start))
+            nav.push(route)
         }
     }
     // Opened from its icon, not for something in particular.
@@ -157,6 +160,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app, LocalIncoming provides incoming) {
             val alerts = rememberAlerts(app, nav, profile)
+            if (Hand.touch) BellPermission(app, nav, profile)
             val hints = rememberHints(app.prefs, nav, newcomer = list.isEmpty(), ready = profile != null && !app.prefs.closed)
             val rtl = rtl()
             CompositionLocalProvider(LocalHints provides hints) { Box(Modifier.fillMaxSize().background(Ink.ground).onFocusChanged { hints.held = it.hasFocus }.onPreviewKeyEvent { alerts.key(it) || hints.key(it, rtl) }.then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
@@ -223,7 +227,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)
         is Route.Menu -> MenuScreen(m, r)
-        is Route.Guide -> LeftToRight { GuideScreen(m, r.category) }
+        is Route.Guide -> LeftToRight { GuideScreen(m, r) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
         Route.Now -> NowScreen(m)
         is Route.Multi -> LeftToRight { MultiScreen(r.start) }
@@ -274,7 +278,7 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask, onExit: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(horizontal = Side), Alignment.Center) {
         Column(Modifier.widthIn(max = 470.dp).fillMaxWidth().glass(28.dp).padding(horizontal = 30.dp, vertical = 28.dp)) {
             Box(Modifier.size(48.dp).clip(CircleShape).background(if (r.danger) Ink.live.copy(alpha = .22f) else Color(0x26FFFFFF)), Alignment.Center) {
-                Sign(if (r.danger) Ph.Trash else if (r.leaving) Ph.Leave else if (r.unlocking) Ph.Unlock else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
+                Sign(if (r.danger) Ph.Trash else if (r.leaving) Ph.Leave else if (r.unlocking) Ph.Unlock else if (r.ringing) Ph.BellOn else Ph.Add, null, 25.dp, if (r.danger) Ink.live else Ink.text)
             }
             Text(marked(title), Modifier.padding(top = 18.dp), style = Type.title.copy(fontSize = 23.sp, lineHeight = 29.sp, letterSpacing = Type.title.letterSpacing * .4f, fontWeight = plain))
             if (rest.isNotEmpty()) Text(marked(rest), Modifier.padding(top = 8.dp), style = Type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color(0xCCFFFFFF))

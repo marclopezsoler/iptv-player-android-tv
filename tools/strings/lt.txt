@@ -321,3 +321,10 @@ share_hide|Slėpti čia
 share_show|Vėl rodyti
 share_hidden|Paslėpta
 place_away|Nepavyksta pasiekti. Atidarykite „Stream“ tame įrenginyje; abu turi būti tame pačiame „Wi-Fi“ tinkle.
+reminder_told|Priminimas nustatytas. Jis pasirodys prieš 5 minutes.
+help_guide_touch|Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes.
+reminders|Priminimai
+starts_at|Pradžia %s
+watch|Žiūrėti
+dismiss|Atmesti
+exact_ask|Kad priminimai ateitų laiku, leiskite „Stream“ nustatyti signalus. Kitaip jie gali vėluoti.

@@ -321,3 +321,10 @@ share_hide|Ocultar aqui
 share_show|Mostrar de novo
 share_hidden|Oculta
 place_away|Não foi possível conectar. Abra o Stream nesse dispositivo; os dois precisam estar no mesmo Wi-Fi.
+reminder_told|Lembrete criado. Ele aparece 5 minutos antes.
+help_guide_touch|Escolha um programa e o Stream avisa 5 minutos antes.
+reminders|Lembretes
+starts_at|Começa às %s
+watch|Assistir
+dismiss|Dispensar
+exact_ask|Para os lembretes chegarem na hora, permita que o Stream defina alarmes. Sem isso, eles podem atrasar.

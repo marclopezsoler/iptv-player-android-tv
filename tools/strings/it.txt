@@ -321,3 +321,10 @@ share_hide|Nascondi qui
 share_show|Mostra di nuovo
 share_hidden|Nascosta
 place_away|Impossibile collegarsi. Apri Stream su quel dispositivo; entrambi devono essere sulla stessa rete Wi-Fi.
+reminder_told|Promemoria impostato. Appare 5 minuti prima.
+help_guide_touch|Scegli un programma e Stream ti avvisa 5 minuti prima.
+reminders|Promemoria
+starts_at|Inizia alle %s
+watch|Guarda
+dismiss|Ignora
+exact_ask|Perché i promemoria arrivino in orario, consenti a Stream di impostare sveglie. Altrimenti possono arrivare in ritardo.

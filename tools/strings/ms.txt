@@ -321,3 +321,10 @@ share_hide|Sembunyikan di sini
 share_show|Tunjukkan semula
 share_hidden|Tersembunyi
 place_away|Tidak dapat disambung. Buka Stream pada peranti itu; kedua-duanya mesti pada Wi-Fi yang sama.
+reminder_told|Peringatan ditetapkan. Ia muncul 5 minit lebih awal.
+help_guide_touch|Pilih rancangan dan Stream mengingatkan 5 minit sebelumnya.
+reminders|Peringatan
+starts_at|Bermula pada %s
+watch|Tonton
+dismiss|Tolak
+exact_ask|Supaya peringatan tiba tepat pada masanya, benarkan Stream menetapkan penggera. Jika tidak, ia mungkin lewat.

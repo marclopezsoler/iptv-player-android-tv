@@ -322,4 +322,11 @@
     <string name="share_show">Onyesha tena</string>
     <string name="share_hidden">Imefichwa</string>
     <string name="place_away">Imeshindwa kuunganisha. Fungua Stream kwenye kifaa hicho; vyote viwili lazima viwe kwenye Wi-Fi moja.</string>
+    <string name="reminder_told">Kikumbusho kimewekwa. Kitaonekana dakika 5 kabla.</string>
+    <string name="help_guide_touch">Chagua kipindi na Stream itakukumbusha dakika 5 kabla.</string>
+    <string name="reminders">Vikumbusho</string>
+    <string name="starts_at">Kinaanza saa %s</string>
+    <string name="watch">Tazama</string>
+    <string name="dismiss">Ondoa</string>
+    <string name="exact_ask">Ili vikumbusho vifike kwa wakati, ruhusu Stream iweke kengele. Bila hivyo vinaweza kuchelewa.</string>
 </resources>

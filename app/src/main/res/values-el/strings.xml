@@ -322,4 +322,11 @@
     <string name="share_show">Εμφάνιση ξανά</string>
     <string name="share_hidden">Κρυφό</string>
     <string name="place_away">Δεν είναι δυνατή η σύνδεση. Ανοίξτε το Stream σε εκείνη τη συσκευή· και οι δύο πρέπει να είναι στο ίδιο Wi-Fi.</string>
+    <string name="reminder_told">Η υπενθύμιση ορίστηκε. Εμφανίζεται 5 λεπτά πριν.</string>
+    <string name="help_guide_touch">Επιλέξτε μια εκπομπή και το Stream σας ειδοποιεί 5 λεπτά πριν.</string>
+    <string name="reminders">Υπενθυμίσεις</string>
+    <string name="starts_at">Αρχίζει στις %s</string>
+    <string name="watch">Προβολή</string>
+    <string name="dismiss">Απόρριψη</string>
+    <string name="exact_ask">Για να έρχονται έγκαιρα οι υπενθυμίσεις, επιτρέψτε στο Stream να ορίζει ξυπνητήρια. Διαφορετικά ίσως καθυστερούν.</string>
 </resources>

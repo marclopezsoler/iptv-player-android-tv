@@ -22,17 +22,17 @@ data class ShelfEntry(
 
 fun shelfId(profileId: Long, kind: Kind, key: String) = "$profileId/$kind/$key"
 
-/** What a card on the TV's home screen asks this app to play. It holds no address and no login. */
-data class ShelfLink(val profileId: Long, val kind: Kind, val key: String) {
+/** What a card on the TV's home screen, or a reminder for a programme that begins at [start], asks this app to play. It holds no address and no login. */
+data class ShelfLink(val profileId: Long, val kind: Kind, val key: String, val start: Long = 0) {
     fun intent(context: Context): Intent = Intent(ACTION).setComponent(ComponentName(context, MainActivity::class.java))
-        .putExtra("profile", profileId).putExtra("kind", kind.name).putExtra("key", key)
+        .putExtra("profile", profileId).putExtra("kind", kind.name).putExtra("key", key).apply { if (start > 0) putExtra("start", start) }
 
     companion object {
         private const val ACTION = "xyz.marclopez.stream.PLAY"
         fun from(i: Intent?): ShelfLink? {
             if (i?.action != ACTION) return null
             val kind = Kind.entries.find { it.name == i.getStringExtra("kind") } ?: return null
-            return ShelfLink(i.getLongExtra("profile", 0), kind, i.getStringExtra("key") ?: return null)
+            return ShelfLink(i.getLongExtra("profile", 0), kind, i.getStringExtra("key") ?: return null, i.getLongExtra("start", 0))
         }
     }
 }

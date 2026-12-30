@@ -60,8 +60,23 @@ private const val SITTING = 30 * 60_000L
 fun listName(typed: String): String? = typed.replace(Regex("\\s+"), " ").trim().take(40).trim().ifEmpty { null }
 
 /** A programme to be told about shortly before it starts. */
+@androidx.room.Entity(primaryKeys = ["profile", "channel", "start"])
 @kotlinx.serialization.Serializable
-data class Reminder(val profile: Long, val channel: String, val name: String, val title: String, val start: Long)
+data class Reminder(val profile: Long, val channel: String, val name: String, val title: String, val start: Long) {
+    /** What devices call it among themselves. */
+    val key get() = "$start|$channel"
+}
+
+/** How long after its start a programme is still announced, when Android was late. */
+const val LATE = 10 * 60_000L
+
+/** Where a programme went, by a [fresh] guide of its channel. Null if it stayed, or if that cannot be told for sure. */
+fun movedTo(r: Reminder, fresh: List<Programme>, now: Long): Long? {
+    if (fresh.any { it.start == r.start && it.title == r.title }) return null
+    // A guide that does not reach that far says nothing about it.
+    if (fresh.none { it.start <= r.start && it.stop > r.start }) return null
+    return fresh.filter { it.title == r.title && it.start in r.start - 3 * HOUR..r.start + 3 * HOUR }.map { it.start }.distinct().singleOrNull()?.takeIf { it > now - LATE }
+}
 
 private fun newPlaceId() = ByteArray(16).also(java.security.SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
 
@@ -617,6 +632,21 @@ class Repository(
         dao.mark(Change(p, What.HIDDEN, key, clock(), !hidden)); onChange()
     }
 
+    /** Sets a reminder or takes it back. Returns whether it is now set. */
+    suspend fun remind(r: Reminder): Boolean { val now = clock(); dao.forgetReminders(now - LATE); return dao.toggleReminder(r, now).also { onChange() } }
+    /** Takes over the reminders an earlier version kept elsewhere. */
+    suspend fun adopt(old: List<Reminder>) { val now = clock(); for (r in old) if (r.start > now && dao.profileRow(r.profile) != null && dao.reminderRows(r.profile).none { it.key == r.key }) dao.toggleReminder(r, now) }
+    /** Lets reminders go along with programmes that a [fresh] guide shows at another time. */
+    suspend fun follow(p: Long, fresh: List<Programme>) {
+        if (fresh.isEmpty()) return
+        val now = clock(); var moved = false
+        for (r in dao.reminderRows(p)) {
+            val key = channelKey(dao.item(p, Kind.LIVE, r.channel) ?: continue)
+            movedTo(r, fresh.filter { it.channel == key }, now)?.let { dao.moveReminder(r, it, now); moved = true }
+        }
+        if (moved) onChange()
+    }
+
     suspend fun forgetHistory(p: Long) { dao.forgetHistory(p, clock()); onChange() }
 
     // ---- Between devices
@@ -630,7 +660,10 @@ class Repository(
         /** Places this device shares, and those it got from [peer]: a name of a film in any other never leaves. */
         private suspend fun common(peer: String) = dao.allPlaces().filter { r -> place(r).peer.let { if (it.isEmpty()) r.shared else it == peer } }.mapTo(HashSet()) { it.id }
         override suspend fun profiles(peer: String) = mine().keys.let { if (FILES in it && common(peer).isEmpty()) it - FILES else it }
-        override suspend fun read(profile: String, peer: String) = mine()[profile]?.let { dao.notes(it) }.orEmpty().let { l -> if (profile == FILES) common(peer).let { c -> l.filter { it.place() in c } } else l }
+        override suspend fun read(profile: String, peer: String) = mine()[profile]?.let { p ->
+            val now = clock(); dao.forgetReminders(now - LATE)
+            dao.notes(p).filter { it.what != What.REMINDER || (it.key.substringBefore('|').toLongOrNull() ?: 0) > now }
+        }.orEmpty().let { l -> if (profile == FILES) common(peer).let { c -> l.filter { it.place() in c } } else l }
         override suspend fun merge(profile: String, notes: List<Note>, peer: String) {
             val l = if (profile == FILES) common(peer).let { c -> notes.filter { it.place() in c && (it.what != What.PROGRESS || it.text == null || it.text.take(PLACE_ID) == it.place()) } } else notes
             mine()[profile]?.let { dao.merge(it, l, clock()) }
@@ -757,7 +790,9 @@ class Repository(
             try {
                 val got = guideSlots.withPermit { if (whole) client(p).wholeGuide(item.key, key) else client(p).nowNext(item.key, key) }
                 asked[memo] = now
-                dao.insertProgrammes(got.map { Programme(p.id, it.channel, it.start, it.stop, it.title, it.desc) })
+                val fresh = got.map { Programme(p.id, it.channel, it.start, it.stop, it.title, it.desc) }
+                dao.insertProgrammes(fresh)
+                if (whole) follow(p.id, fresh)
                 dao.programmes(p.id, key, from, to)
             } catch (_: SourceException) { asked[memo] = now; saved }
         }
@@ -769,7 +804,7 @@ class Repository(
         val now = clock()
         if (!force && now - p.guideAt < 12 * HOUR) return
         dao.forgetProgrammes(now - 7 * 24 * HOUR)
-        val wanted = dao.wantedGuide(id, now - 14 * 24 * HOUR).toSet()
+        val wanted = dao.wantedGuide(id, now - 14 * 24 * HOUR).toSet() + dao.remindedGuide(id)
         if (download(p, wanted, now - 24 * HOUR, now + 72 * HOUR)) dao.guideAt(id, now)
     }
 
@@ -783,14 +818,17 @@ class Repository(
         }
         if (wanted.isEmpty() || url.isEmpty()) return false
         return try {
+            val told = dao.remindedGuide(id).toSet(); val fresh = ArrayList<Programme>()
             http.fetch(url) { s ->
                 val batch = ArrayList<Programme>(BATCH)
                 XmltvParser.parse(s, wanted, from, to) {
                     batch += Programme(id, it.channel, it.start, it.stop, it.title, it.desc)
+                    if (it.channel in told) fresh += batch.last()
                     if (batch.size >= BATCH) { dao.insertProgrammes(batch.toList()); batch.clear() }
                 }
                 dao.insertProgrammes(batch)
             }
+            follow(id, fresh)
             _guideVersion.update { it + 1 }
             true
         } catch (_: SourceException) { false /* Channels simply show no guide. */ }

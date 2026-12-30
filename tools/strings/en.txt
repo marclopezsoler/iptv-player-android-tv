@@ -321,3 +321,10 @@ share_hide|Hide here
 share_show|Show again
 share_hidden|Hidden
 place_away|Can’t reach it. Open Stream on that device; both must be on the same Wi-Fi.
+reminder_told|Reminder set. It appears 5 minutes before.
+help_guide_touch|Choose a programme and Stream reminds you 5 minutes before.
+reminders|Reminders
+starts_at|Starts at %s
+watch|Watch
+dismiss|Dismiss
+exact_ask|For reminders to come on time, allow Stream to set alarms. Without that they may be late.

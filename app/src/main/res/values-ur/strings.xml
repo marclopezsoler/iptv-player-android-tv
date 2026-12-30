@@ -322,4 +322,11 @@
     <string name="share_show">دوبارہ دکھائیں</string>
     <string name="share_hidden">چھپا ہوا</string>
     <string name="place_away">رابطہ نہیں ہو رہا۔ اس آلے پر Stream کھولیں؛ دونوں ایک ہی Wi-Fi پر ہونے چاہییں۔</string>
+    <string name="reminder_told">یاد دہانی لگ گئی۔ 5 منٹ پہلے ظاہر ہوگی۔</string>
+    <string name="help_guide_touch">کوئی پروگرام منتخب کریں، Stream 5 منٹ پہلے یاد دلائے گا۔</string>
+    <string name="reminders">یاد دہانیاں</string>
+    <string name="starts_at">%s پر شروع</string>
+    <string name="watch">دیکھیں</string>
+    <string name="dismiss">ہٹائیں</string>
+    <string name="exact_ask">یاد دہانیاں وقت پر ملنے کے لیے Stream کو الارم لگانے کی اجازت دیں۔ ورنہ ان میں دیر ہو سکتی ہے۔</string>
 </resources>

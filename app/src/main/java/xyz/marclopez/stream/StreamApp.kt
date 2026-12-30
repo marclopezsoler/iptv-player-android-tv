@@ -2,7 +2,6 @@ package xyz.marclopez.stream
 
 import xyz.marclopez.stream.files.*
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.encodeToString
 import xyz.marclopez.stream.ui.Route
 import xyz.marclopez.stream.catalog.Item
 import xyz.marclopez.stream.catalog.Reminder
@@ -76,7 +75,12 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets).also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
     private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
-    @Volatile var front = false
+    var front by mutableStateOf(false)
+    /** But only as a small window over something else. */
+    var small by mutableStateOf(false)
+    /** Something shown inside Stream would be noticed. */
+    val seen get() = front && !small
+    val reminders by lazy { repo.dao.reminders().stateIn(scope, SharingStarted.Eagerly, emptyList()) }
     /** A place is shared with the viewer's other devices. */
     val shares by lazy { repo.dao.sharesAny().stateIn(scope, SharingStarted.Eagerly, false) }
     val homeArt by lazy { HomeArt(this) }
@@ -144,6 +148,10 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         scope.launch { gate }
         // Nothing of this device is shared any more: no reason to stay awake, and the switch for it is gone.
         scope.launch { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
+        scope.launch {
+            repo.adopt(prefs.oldReminders); prefs.dropOldReminders()
+            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.closed }) { _, _, _ -> }.collect { Bell.ring(this@StreamApp) }
+        }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first
@@ -210,14 +218,20 @@ class Prefs(context: Context) {
         Look.view = View.entries.find { it.name == store.getString("view", null) } ?: View.DOCK
         Look.style = Style.entries.find { it.name == store.getString("style", null) } ?: Style.GLASS
     }
-    private var _reminders by mutableStateOf(try { Json.decodeFromString<List<Reminder>>(store.getString("reminders", "[]")!!) } catch (_: IllegalArgumentException) { emptyList() })
-    var reminders: List<Reminder> get() = _reminders; set(v) { _reminders = v; store.edit().putString("reminders", Json.encodeToString(v)).apply() }
-    /** Returns whether it is now set. */
-    fun remind(r: Reminder): Boolean {
-        val on = r !in reminders
-        reminders = reminders.filter { it != r && it.start > System.currentTimeMillis() } + listOfNotNull(r.takeIf { on })
-        return on
+    /** Up to version 2.7 they were kept here. */
+    val oldReminders: List<Reminder> get() = try { Json.decodeFromString(store.getString("reminders", "[]")!!) } catch (_: IllegalArgumentException) { emptyList() }
+    fun dropOldReminders() = store.edit().remove("reminders").apply()
+    private var _told by mutableStateOf(store.getStringSet("told", emptySet())!!.toSet())
+    /** Reminders this device has shown. They stay set until the programme begins, for the viewer's other devices. */
+    val told: Set<String> get() = _told
+    @Synchronized fun tell(r: Reminder) {
+        val old = System.currentTimeMillis() - 24 * 3_600_000L
+        _told = _told.filterTo(HashSet()) { (it.split('|').getOrNull(1)?.toLongOrNull() ?: 0) > old } + r.told
+        store.edit().putStringSet("told", _told).apply()
     }
+    private var _bellAsked by mutableStateOf(store.getBoolean("bellAsked", false))
+    /** Whether the viewer was asked to let reminders through. */
+    var bellAsked: Boolean get() = _bellAsked; set(v) { _bellAsked = v; store.edit().putBoolean("bellAsked", v).apply() }
     /** The last things looked for and opened, per profile. Kept on this device; cleared with the viewing history. */
     fun searches(profile: Long): List<String> = store.getString("searches/$profile", null)?.split('\n').orEmpty()
     fun searched(profile: Long, text: String) {

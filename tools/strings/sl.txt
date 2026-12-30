@@ -321,3 +321,10 @@ share_hide|Skrij tukaj
 share_show|Znova pokaži
 share_hidden|Skrito
 place_away|Povezava ni mogoča. Odprite Stream v tisti napravi; obe morata biti v istem omrežju Wi-Fi.
+reminder_told|Opomnik nastavljen. Prikaže se 5 minut prej.
+help_guide_touch|Izberite oddajo in Stream vas opomni 5 minut prej.
+reminders|Opomniki
+starts_at|Začetek ob %s
+watch|Glej
+dismiss|Opusti
+exact_ask|Da bodo opomniki prišli pravočasno, dovolite Streamu nastavljanje alarmov. Sicer lahko zamujajo.

@@ -321,3 +321,10 @@ share_hide|Skryť tu
 share_show|Znova zobraziť
 share_hidden|Skryté
 place_away|Nedá sa pripojiť. Otvorte Stream na danom zariadení; obe musia byť v rovnakej Wi-Fi.
+reminder_told|Pripomienka nastavená. Zobrazí sa 5 minút vopred.
+help_guide_touch|Vyberte reláciu a Stream vás upozorní 5 minút vopred.
+reminders|Pripomienky
+starts_at|Začiatok o %s
+watch|Sledovať
+dismiss|Zavrieť
+exact_ask|Aby pripomienky prichádzali včas, povoľte aplikácii Stream nastavovať budíky. Inak sa môžu oneskoriť.

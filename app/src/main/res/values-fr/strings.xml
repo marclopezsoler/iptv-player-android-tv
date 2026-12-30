@@ -322,4 +322,11 @@
     <string name="share_show">Afficher à nouveau</string>
     <string name="share_hidden">Masqué</string>
     <string name="place_away">Connexion impossible. Ouvrez Stream sur cet appareil ; les deux doivent être sur le même Wi-Fi.</string>
+    <string name="reminder_told">Rappel ajouté. Il s\'affiche 5 minutes avant.</string>
+    <string name="help_guide_touch">Choisissez un programme et Stream vous prévient 5 minutes avant.</string>
+    <string name="reminders">Rappels</string>
+    <string name="starts_at">Début à %s</string>
+    <string name="watch">Regarder</string>
+    <string name="dismiss">Ignorer</string>
+    <string name="exact_ask">Pour que les rappels arrivent à l\'heure, autorisez Stream à régler des alarmes. Sinon, ils peuvent être en retard.</string>
 </resources>

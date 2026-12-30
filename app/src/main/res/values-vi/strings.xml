@@ -322,4 +322,11 @@
     <string name="share_show">Hiện lại</string>
     <string name="share_hidden">Đã ẩn</string>
     <string name="place_away">Không kết nối được. Hãy mở Stream trên thiết bị đó; cả hai phải cùng mạng Wi-Fi.</string>
+    <string name="reminder_told">Đã đặt lời nhắc. Lời nhắc hiện trước 5 phút.</string>
+    <string name="help_guide_touch">Chọn một chương trình, Stream sẽ nhắc trước 5 phút.</string>
+    <string name="reminders">Lời nhắc</string>
+    <string name="starts_at">Bắt đầu lúc %s</string>
+    <string name="watch">Xem</string>
+    <string name="dismiss">Bỏ qua</string>
+    <string name="exact_ask">Để lời nhắc đến đúng giờ, hãy cho phép Stream đặt báo thức. Nếu không, lời nhắc có thể đến muộn.</string>
 </resources>

@@ -322,4 +322,11 @@
     <string name="share_show">Näytä taas</string>
     <string name="share_hidden">Piilotettu</string>
     <string name="place_away">Ei yhteyttä. Avaa Stream siinä laitteessa; molempien on oltava samassa Wi-Fi-verkossa.</string>
+    <string name="reminder_told">Muistutus asetettu. Se näkyy 5 minuuttia ennen.</string>
+    <string name="help_guide_touch">Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen.</string>
+    <string name="reminders">Muistutukset</string>
+    <string name="starts_at">Alkaa klo %s</string>
+    <string name="watch">Katso</string>
+    <string name="dismiss">Hylkää</string>
+    <string name="exact_ask">Jotta muistutukset tulevat ajoissa, anna Streamin asettaa hälytyksiä. Muuten ne voivat myöhästyä.</string>
 </resources>

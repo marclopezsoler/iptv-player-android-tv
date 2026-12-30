@@ -36,7 +36,8 @@ sealed interface Route {
     data object Phones : Route
     /** The viewer's other devices. */
     data object Sync : Route
-    data class Guide(val category: String?) : Route
+    /** Opens at [channel] and what it shows at [start], if given. */
+    data class Guide(val category: String?, val channel: String? = null, val start: Long = 0) : Route
     data object Now : Route
     /** Several channels at once, beginning with [start]. */
     data class Multi(val start: List<Item>) : Route
@@ -69,7 +70,7 @@ sealed interface Route {
      * A question. [key] is the part of it that matters most; [danger] marks what cannot be taken back.
      * [leaving]: asked on the way out. It also offers to only close the app, and so does going back once more.
      */
-    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val unlocking: Boolean = false, val action: () -> Unit) : Route
+    data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val unlocking: Boolean = false, val ringing: Boolean = false, val action: () -> Unit) : Route
 }
 
 class Act(val name: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val run: () -> Unit)

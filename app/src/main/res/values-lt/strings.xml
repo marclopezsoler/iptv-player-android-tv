@@ -322,4 +322,11 @@
     <string name="share_show">Vėl rodyti</string>
     <string name="share_hidden">Paslėpta</string>
     <string name="place_away">Nepavyksta pasiekti. Atidarykite „Stream“ tame įrenginyje; abu turi būti tame pačiame „Wi-Fi“ tinkle.</string>
+    <string name="reminder_told">Priminimas nustatytas. Jis pasirodys prieš 5 minutes.</string>
+    <string name="help_guide_touch">Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes.</string>
+    <string name="reminders">Priminimai</string>
+    <string name="starts_at">Pradžia %s</string>
+    <string name="watch">Žiūrėti</string>
+    <string name="dismiss">Atmesti</string>
+    <string name="exact_ask">Kad priminimai ateitų laiku, leiskite „Stream“ nustatyti signalus. Kitaip jie gali vėluoti.</string>
 </resources>

@@ -322,4 +322,11 @@
     <string name="share_show">重新顯示</string>
     <string name="share_hidden">已隱藏</string>
     <string name="place_away">無法連線。請在那台裝置上開啟 Stream；兩台裝置必須在同一 Wi-Fi 下。</string>
+    <string name="reminder_told">已設定提醒。會在 5 分鐘前顯示。</string>
+    <string name="help_guide_touch">選擇節目後，Stream 會提前 5 分鐘提醒你。</string>
+    <string name="reminders">提醒</string>
+    <string name="starts_at">%s 開始</string>
+    <string name="watch">觀看</string>
+    <string name="dismiss">關閉</string>
+    <string name="exact_ask">若要準時收到提醒，請允許 Stream 設定鬧鐘，否則提醒可能會延遲。</string>
 </resources>

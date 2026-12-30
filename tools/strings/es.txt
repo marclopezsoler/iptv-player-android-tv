@@ -321,3 +321,10 @@ share_hide|Ocultar aquí
 share_show|Volver a mostrar
 share_hidden|Oculta
 place_away|No se puede conectar. Abre Stream en ese dispositivo; los dos deben estar en la misma wifi.
+reminder_told|Recordatorio puesto. Saldrá 5 minutos antes.
+help_guide_touch|Elige un programa y Stream te avisa 5 minutos antes.
+reminders|Recordatorios
+starts_at|Empieza a las %s
+watch|Ver
+dismiss|Descartar
+exact_ask|Para que los recordatorios lleguen a tiempo, permite que Stream ponga alarmas. Si no, pueden llegar tarde.

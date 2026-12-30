@@ -321,3 +321,10 @@ share_hide|Ukryj tutaj
 share_show|Pokaż ponownie
 share_hidden|Ukryto
 place_away|Nie można się połączyć. Otwórz Stream na tamtym urządzeniu; oba muszą być w tej samej sieci Wi-Fi.
+reminder_told|Przypomnienie ustawione. Pojawi się 5 minut wcześniej.
+help_guide_touch|Wybierz program, a Stream przypomni o nim 5 minut wcześniej.
+reminders|Przypomnienia
+starts_at|Początek o %s
+watch|Oglądaj
+dismiss|Odrzuć
+exact_ask|Aby przypomnienia przychodziły na czas, zezwól aplikacji Stream na ustawianie alarmów. Inaczej mogą się spóźniać.

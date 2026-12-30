@@ -321,3 +321,10 @@ share_hide|Hier verbergen
 share_show|Weer tonen
 share_hidden|Verborgen
 place_away|Niet bereikbaar. Open Stream op dat apparaat; beide moeten op dezelfde wifi zitten.
+reminder_told|Herinnering ingesteld. Die verschijnt 5 minuten van tevoren.
+help_guide_touch|Kies een programma en Stream waarschuwt je 5 minuten van tevoren.
+reminders|Herinneringen
+starts_at|Begint om %s
+watch|Kijken
+dismiss|Sluiten
+exact_ask|Sta Stream toe wekkers te zetten, zodat herinneringen op tijd komen. Anders kunnen ze te laat zijn.

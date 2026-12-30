@@ -16,6 +16,7 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.launch
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.StreamApp
 
@@ -79,9 +80,13 @@ class Ears : Service() {
     }
 }
 
-/** After a restart or an update of the app. */
+/** After a restart or an update of the app. Android has forgotten the alarm for reminders by then. */
 class Awake : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
-        if (i.action == Intent.ACTION_BOOT_COMPLETED || i.action == Intent.ACTION_MY_PACKAGE_REPLACED) Ears.settle(c.applicationContext as StreamApp)
+        if (i.action != Intent.ACTION_BOOT_COMPLETED && i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        val app = c.applicationContext as StreamApp
+        Ears.settle(app)
+        val done = goAsync()
+        app.scope.launch { try { xyz.marclopez.stream.Bell.ring(app) } finally { done.finish() } }
     }
 }

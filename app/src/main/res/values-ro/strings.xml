@@ -322,4 +322,11 @@
     <string name="share_show">Arată din nou</string>
     <string name="share_hidden">Ascuns</string>
     <string name="place_away">Conectarea nu a reușit. Deschide Stream pe acel dispozitiv; ambele trebuie să fie în aceeași rețea Wi-Fi.</string>
+    <string name="reminder_told">Memento setat. Apare cu 5 minute înainte.</string>
+    <string name="help_guide_touch">Alege o emisiune și Stream te anunță cu 5 minute înainte.</string>
+    <string name="reminders">Mementouri</string>
+    <string name="starts_at">Începe la %s</string>
+    <string name="watch">Vizionează</string>
+    <string name="dismiss">Închide</string>
+    <string name="exact_ask">Pentru ca mementourile să vină la timp, permite-i lui Stream să seteze alarme. Altfel pot întârzia.</string>
 </resources>

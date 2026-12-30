@@ -176,7 +176,7 @@ private class Topic(val id: String, val title: String, val tips: List<Tip>)
 private fun topics(): List<Topic> {
     val multi = stringResource(R.string.multiview)
     return listOf(
-        Topic("live", stringResource(R.string.live), listOf(hold(), if (Hand.touch) slide() else last(), tip(Ph.Pause, R.string.help_pause, R.string.help_pause_desc), tip(Ph.Guide, R.string.guide, R.string.help_guide_desc))),
+        Topic("live", stringResource(R.string.live), listOf(hold(), if (Hand.touch) slide() else last(), tip(Ph.Pause, R.string.help_pause, R.string.help_pause_desc), tip(Ph.Guide, R.string.guide, if (Hand.touch) R.string.help_guide_touch else R.string.help_guide_desc))),
         Topic("multi", multi, listOf(tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Sound, R.string.audio, R.string.help_hear_desc))),
         Topic("lists", stringResource(R.string.my_lists) + " · " + stringResource(R.string.favourites), listOf(lists(), tip(Ph.HeartOn, R.string.favourites, R.string.help_fav_desc), tip(Ph.Tv, R.string.your_channels, R.string.help_yours_desc))),
         Topic("films", stringResource(R.string.films) + " · " + stringResource(R.string.series), listOf(tracks(), next(), Tip(Ph.Skip, stringResource(R.string.speed), "0.75× – 2×"))),

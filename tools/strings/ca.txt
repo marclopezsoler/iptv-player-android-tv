@@ -321,3 +321,10 @@ share_hide|Amaga-ho aquí
 share_show|Torna-ho a mostrar
 share_hidden|Amagada
 place_away|No s’hi pot connectar. Obre Stream en aquell dispositiu; tots dos han de ser a la mateixa Wi-Fi.
+reminder_told|Recordatori posat. Sortirà 5 minuts abans.
+help_guide_touch|Tria un programa i Stream t'avisa 5 minuts abans.
+reminders|Recordatoris
+starts_at|Comença a les %s
+watch|Mira-ho
+dismiss|Descarta
+exact_ask|Perquè els recordatoris arribin a temps, permet que Stream posi alarmes. Si no, poden arribar tard.

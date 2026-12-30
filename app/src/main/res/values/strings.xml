@@ -323,4 +323,11 @@
     <string name="share_show">Show again</string>
     <string name="share_hidden">Hidden</string>
     <string name="place_away">Can’t reach it. Open Stream on that device; both must be on the same Wi-Fi.</string>
+    <string name="reminder_told">Reminder set. It appears 5 minutes before.</string>
+    <string name="help_guide_touch">Choose a programme and Stream reminds you 5 minutes before.</string>
+    <string name="reminders">Reminders</string>
+    <string name="starts_at">Starts at %s</string>
+    <string name="watch">Watch</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="exact_ask">For reminders to come on time, allow Stream to set alarms. Without that they may be late.</string>
 </resources>

@@ -322,4 +322,11 @@
     <string name="share_show">Yeniden göster</string>
     <string name="share_hidden">Gizli</string>
     <string name="place_away">Ulaşılamıyor. O cihazda Stream’i aç; ikisi de aynı Wi-Fi ağında olmalı.</string>
+    <string name="reminder_told">Hatırlatıcı kuruldu. 5 dakika önce görünür.</string>
+    <string name="help_guide_touch">Bir program seçin, Stream 5 dakika önce hatırlatır.</string>
+    <string name="reminders">Hatırlatıcılar</string>
+    <string name="starts_at">Başlangıç: %s</string>
+    <string name="watch">İzle</string>
+    <string name="dismiss">Kapat</string>
+    <string name="exact_ask">Hatırlatıcıların zamanında gelmesi için Stream\'in alarm kurmasına izin verin. Aksi halde gecikebilirler.</string>
 </resources>

@@ -322,4 +322,11 @@
     <string name="share_show">फिर से दिखाएँ</string>
     <string name="share_hidden">छिपा हुआ</string>
     <string name="place_away">कनेक्ट नहीं हो पा रहा। उस डिवाइस पर Stream खोलें; दोनों एक ही Wi-Fi पर होने चाहिए।</string>
+    <string name="reminder_told">रिमाइंडर लग गया। यह 5 मिनट पहले दिखेगा।</string>
+    <string name="help_guide_touch">कोई कार्यक्रम चुनें, Stream 5 मिनट पहले याद दिलाएगा।</string>
+    <string name="reminders">रिमाइंडर</string>
+    <string name="starts_at">%s बजे शुरू</string>
+    <string name="watch">देखें</string>
+    <string name="dismiss">खारिज करें</string>
+    <string name="exact_ask">रिमाइंडर समय पर आएँ, इसके लिए Stream को अलार्म लगाने की अनुमति दें। वरना वे देर से आ सकते हैं।</string>
 </resources>

@@ -322,4 +322,11 @@
     <string name="share_show">הצגה מחדש</string>
     <string name="share_hidden">מוסתר</string>
     <string name="place_away">אי אפשר להתחבר. יש לפתוח את Stream במכשיר ההוא; שניהם צריכים להיות באותה רשת Wi-Fi.</string>
+    <string name="reminder_told">התזכורת הוגדרה. היא תופיע 5 דקות לפני.</string>
+    <string name="help_guide_touch">בוחרים תוכנית, ו-Stream מזכיר 5 דקות לפני.</string>
+    <string name="reminders">תזכורות</string>
+    <string name="starts_at">מתחיל ב-%s</string>
+    <string name="watch">לצפייה</string>
+    <string name="dismiss">סגירה</string>
+    <string name="exact_ask">כדי שהתזכורות יגיעו בזמן, יש לאפשר ל-Stream להגדיר התראות מתוזמנות. אחרת הן עלולות לאחר.</string>
 </resources>

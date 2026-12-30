@@ -321,3 +321,10 @@ share_hide|Dölj här
 share_show|Visa igen
 share_hidden|Dold
 place_away|Går inte att nå. Öppna Stream på den enheten; båda måste vara på samma wifi.
+reminder_told|Påminnelse satt. Den visas 5 minuter innan.
+help_guide_touch|Välj ett program så påminner Stream dig 5 minuter innan.
+reminders|Påminnelser
+starts_at|Börjar kl. %s
+watch|Titta
+dismiss|Avvisa
+exact_ask|Låt Stream ställa alarm så att påminnelser kommer i tid. Annars kan de bli sena.

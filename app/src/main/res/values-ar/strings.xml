@@ -322,4 +322,11 @@
     <string name="share_show">إظهار مجددًا</string>
     <string name="share_hidden">مخفي</string>
     <string name="place_away">تعذّر الوصول. افتح Stream على ذلك الجهاز؛ يجب أن يكون الجهازان على شبكة Wi-Fi نفسها.</string>
+    <string name="reminder_told">تم ضبط التذكير. يظهر قبل 5 دقائق.</string>
+    <string name="help_guide_touch">اختر برنامجًا وسيذكّرك Stream قبله بخمس دقائق.</string>
+    <string name="reminders">التذكيرات</string>
+    <string name="starts_at">يبدأ في %s</string>
+    <string name="watch">مشاهدة</string>
+    <string name="dismiss">تجاهل</string>
+    <string name="exact_ask">لتصل التذكيرات في موعدها، اسمح لـ Stream بضبط المنبّهات. بدون ذلك قد تتأخر.</string>
 </resources>

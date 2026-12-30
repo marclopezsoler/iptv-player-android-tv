@@ -322,4 +322,11 @@
     <string name="share_show">Tunjukkan semula</string>
     <string name="share_hidden">Tersembunyi</string>
     <string name="place_away">Tidak dapat disambung. Buka Stream pada peranti itu; kedua-duanya mesti pada Wi-Fi yang sama.</string>
+    <string name="reminder_told">Peringatan ditetapkan. Ia muncul 5 minit lebih awal.</string>
+    <string name="help_guide_touch">Pilih rancangan dan Stream mengingatkan 5 minit sebelumnya.</string>
+    <string name="reminders">Peringatan</string>
+    <string name="starts_at">Bermula pada %s</string>
+    <string name="watch">Tonton</string>
+    <string name="dismiss">Tolak</string>
+    <string name="exact_ask">Supaya peringatan tiba tepat pada masanya, benarkan Stream menetapkan penggera. Jika tidak, ia mungkin lewat.</string>
 </resources>

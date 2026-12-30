@@ -321,3 +321,10 @@ share_hide|Elrejtés itt
 share_show|Megjelenítés újra
 share_hidden|Rejtett
 place_away|Nem érhető el. Nyisd meg a Streamet azon az eszközön; mindkettőnek ugyanazon a Wi-Fin kell lennie.
+reminder_told|Emlékeztető beállítva. 5 perccel előtte jelenik meg.
+help_guide_touch|Válassz egy műsort, és a Stream 5 perccel előtte szól.
+reminders|Emlékeztetők
+starts_at|Kezdés: %s
+watch|Megnézem
+dismiss|Elvetés
+exact_ask|Hogy az emlékeztetők időben érkezzenek, engedélyezd a Streamnek az ébresztések beállítását. Enélkül késhetnek.

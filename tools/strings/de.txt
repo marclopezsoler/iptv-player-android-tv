@@ -321,3 +321,10 @@ share_hide|Hier ausblenden
 share_show|Wieder anzeigen
 share_hidden|Ausgeblendet
 place_away|Nicht erreichbar. Öffne Stream auf dem anderen Gerät; beide müssen im selben WLAN sein.
+reminder_told|Erinnerung gesetzt. Sie erscheint 5 Minuten vorher.
+help_guide_touch|Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher.
+reminders|Erinnerungen
+starts_at|Beginnt um %s
+watch|Ansehen
+dismiss|Schließen
+exact_ask|Damit Erinnerungen pünktlich kommen, erlaube Stream, Wecker zu stellen. Sonst können sie sich verspäten.

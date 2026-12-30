@@ -164,6 +164,6 @@ class PlacesTest {
         }).build())
         old.writableDatabase.execSQL("INSERT INTO HiddenChannel VALUES (1, 'kept')"); old.close()
         val d = Db.open(context, PlainSecrets(), name)
-        assertEquals(listOf("kept"), d.dao().hiddenRows(1).map { it.key }); assertTrue(d.dao().places(1).isEmpty()); d.close()
+        assertEquals(listOf("kept"), d.dao().hiddenRows(1).map { it.key }); assertTrue(d.dao().places(1).isEmpty()); assertTrue(d.dao().reminderRows(1).isEmpty()); d.close()
     }
 }

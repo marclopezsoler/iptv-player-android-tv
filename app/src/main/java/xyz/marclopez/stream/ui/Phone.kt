@@ -254,7 +254,8 @@ private const val HOUR = 3_600_000L
 
 /** The guide for fingers: each channel with what is on and what follows. The TV's grid moves with arrow keys. */
 @Composable
-fun TouchGuide(m: ScreenMemory, category: String?) {
+fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
+    val category = r.category
     val app = LocalApp.current
     val repo = app.repo
     val nav = LocalNav.current
@@ -267,13 +268,24 @@ fun TouchGuide(m: ScreenMemory, category: String?) {
     val version by repo.guideVersion.collectAsState()
     // Playlist guides arrive in one download, so a newly opened category may need it now.
     LaunchedEffect(Unit) { if (p.login != Login.XTREAM && list.take(20).all { repo.guide(p, it, now, now + HOUR / 2).isEmpty() }) repo.refreshGuide(p.id, force = true) }
-    val set = remember(app.prefs.reminders) { app.prefs.reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
-    val reminded = stringResource(R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    val reminders by app.reminders.collectAsState()
+    // Once, at the programme of a reminder, below the channel before it.
+    LaunchedEffect(Unit) {
+        val at = list.indexOfFirst { it.key == r.channel }
+        if (at >= 0 && m.values.put("came", true) == null) m.list("guide").scrollToItem(at)
+    }
+    val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
+    val reminded = stringResource(R.string.reminder_told); val forgotten = stringResource(R.string.reminder_off)
     LazyColumn(Modifier.fillMaxSize(), m.list("guide"), contentPadding = PaddingValues(top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item(key = "title") { Text(meta(stringResource(R.string.guide), named?.name), Modifier.padding(horizontal = Side), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         items(list, key = { it.key }) { c ->
             val guide by loaded(m, "guide/${c.key}", version, now / HOUR) { repo.guide(p, c, now, now + 24 * HOUR, whole = true) }
             val ahead = guide.orEmpty().filter { it.stop > now }
+            if (c.key == r.channel && r.start > 0 && ahead.isNotEmpty()) LaunchedEffect(Unit) {
+                val past = if (c.archiveDays > 0 && p.login == Login.XTREAM) 1 else 0
+                val at = ahead.indexOfFirst { it.start == r.start }
+                if (at >= 0 && m.values.put("came/row", true) == null) m.list("row/${c.key}").scrollToItem(at + past)
+            }
             // One strip per channel: who it is, and what it shows, without a gap between them.
             Row(Modifier.padding(start = Side).fillMaxWidth().height(82.dp).clip(RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)).background(Ink.raised), verticalAlignment = Alignment.CenterVertically) {
                 Column(
@@ -295,7 +307,7 @@ fun TouchGuide(m: ScreenMemory, category: String?) {
                         Column(
                             Modifier.width(if (on) 214.dp else 176.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
                                 if (on) nav.push(Route.Channel(c, list))
-                                else app.notice.value = if (app.prefs.remind(Reminder(p.id, c.key, c.title, x.title, x.start))) reminded else forgotten
+                                else app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, c.key, c.title, x.title, x.start))) reminded else forgotten }
                             }.padding(horizontal = 12.dp, vertical = 10.dp),
                         ) {
                             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {

@@ -322,4 +322,11 @@
     <string name="share_show">Volver a mostrar</string>
     <string name="share_hidden">Oculta</string>
     <string name="place_away">No se puede conectar. Abre Stream en ese dispositivo; los dos deben estar en la misma wifi.</string>
+    <string name="reminder_told">Recordatorio puesto. Saldrá 5 minutos antes.</string>
+    <string name="help_guide_touch">Elige un programa y Stream te avisa 5 minutos antes.</string>
+    <string name="reminders">Recordatorios</string>
+    <string name="starts_at">Empieza a las %s</string>
+    <string name="watch">Ver</string>
+    <string name="dismiss">Descartar</string>
+    <string name="exact_ask">Para que los recordatorios lleguen a tiempo, permite que Stream ponga alarmas. Si no, pueden llegar tarde.</string>
 </resources>

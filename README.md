@@ -65,7 +65,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Multiview**: up to four channels at once, from your provider, the free lists or both. OK moves the sound, OK again fills the screen, Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
 - **Now on TV**: everything on right now, sorted into football, sport, films, news, kids and music. The sorting is a guess from the titles and channel names in the guide
 - **Pause and rewind live TV**: a few minutes, depending on the free space on the TV
-- **Reminders**: press OK on a future programme in the guide. The reminder appears 5 minutes before, if Stream is open
+- **Reminders**: choose a future programme in the guide and Stream tells you 5 minutes before. On a phone or tablet it is a notification that opens the channel, even with Stream closed; on a TV it appears if Stream is open. With [sync](#sync-between-devices) on, a reminder set on the TV reaches your phone too. The device's own alarm does this, with no push service
 - **Last channel**: hold OK to jump between two channels
 - **Sleep timer**: stops playback and closes the connection
 - **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time. It is in Settings, and Back on the first screen offers it too, next to **Close app**, which leaves with the session open.

@@ -322,4 +322,11 @@
     <string name="share_show">Показать снова</string>
     <string name="share_hidden">Скрыто</string>
     <string name="place_away">Не удаётся подключиться. Откройте Stream на том устройстве; оба должны быть в одной сети Wi-Fi.</string>
+    <string name="reminder_told">Напоминание установлено. Оно появится за 5 минут.</string>
+    <string name="help_guide_touch">Выберите передачу, и Stream напомнит за 5 минут.</string>
+    <string name="reminders">Напоминания</string>
+    <string name="starts_at">Начало в %s</string>
+    <string name="watch">Смотреть</string>
+    <string name="dismiss">Закрыть</string>
+    <string name="exact_ask">Чтобы напоминания приходили вовремя, разрешите Stream ставить будильники. Иначе они могут опаздывать.</string>
 </resources>

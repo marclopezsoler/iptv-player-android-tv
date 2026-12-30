@@ -23,12 +23,17 @@ object What {
     /** Apart from [CHOSEN], so that neither choice undoes the other. Versions that do not know it pass over it. */
     const val LEAD = "lead"
     const val LIST = "list"; const val LISTED = "in"
+    /** A reminder: when it starts and on which channel. */
+    const val REMINDER = "bell"
     /** The history was cleared: nothing watched before that counts. */
     const val CLEARED = "past"
 }
 
 /** Nothing longer is taken from another device. */
 private const val LONGEST_LEAD = 3600L
+private const val LONGEST_NAME = 200
+private const val FARTHEST = 60 * 24 * 3_600_000L
+private fun oneLine(s: String?) = s.orEmpty().take(LONGEST_NAME).map { if (it.isISOControl()) ' ' else it }.joinToString("").trim()
 
 fun keyOf(kind: Kind, key: String) = "${kind.name}|$key"
 private fun kindOf(s: String): Pair<Kind, String>? = Kind.entries.find { it.name == s.substringBefore('|') }?.takeIf { '|' in s }?.let { it to s.substringAfter('|') }
@@ -68,6 +73,7 @@ internal suspend fun CatalogDao.collectNotes(p: Long): List<Note> = buildList {
     for (h in hiddenRows(p)) add(Note(What.HIDDEN, h.key, at(What.HIDDEN, h.key, 0)))
     for (c in chosenRows(p)) keyOf(c.kind, c.key).let { add(Note(What.CHOSEN, it, at(What.CHOSEN, it, 0), text = c.audio, more = c.subs)) }
     for (l in leadRows(p)) add(Note(What.LEAD, l.key, at(What.LEAD, l.key, 0), length = l.seconds.toLong()))
+    for (r in reminderRows(p)) add(Note(What.REMINDER, r.key, at(What.REMINDER, r.key, 0), text = r.title, more = r.name))
     val lists = listRows(p)
     for (l in lists) add(Note(What.LIST, l.uid, at(What.LIST, l.uid, l.createdAt), text = l.name, from = l.createdAt))
     val uids = lists.associate { it.id to it.uid }
@@ -119,6 +125,12 @@ internal suspend fun CatalogDao.takeOver(p: Long, notes: List<Note>, now: Long):
             }
             What.CHOSEN -> { val (kind, key) = kindOf(n.key) ?: continue; if (n.gone || n.at <= cleared || !newer(n)) continue; saveChosen(Chosen(p, kind, key, n.text, n.more)) }
             What.LEAD -> { if (n.gone || n.length !in 1..LONGEST_LEAD || !newer(n)) continue; saveLead(Lead(p, n.key, n.length.toInt())) }
+            What.REMINDER -> {
+                val start = n.key.substringBefore('|').toLongOrNull() ?: continue
+                val channel = n.key.substringAfter('|', "")
+                if (channel.isEmpty() || start <= now || start > now + FARTHEST || !newer(n)) continue
+                if (n.gone) removeReminder(p, channel, start) else saveReminder(Reminder(p, channel, oneLine(n.more), oneLine(n.text), start))
+            }
             What.LISTED -> {
                 val uid = n.key.substringBefore('|').let { alias[it] ?: it }
                 val (kind, key) = kindOf(n.key.substringAfter('|')) ?: continue

@@ -322,4 +322,11 @@
     <string name="share_show">Weer tonen</string>
     <string name="share_hidden">Verborgen</string>
     <string name="place_away">Niet bereikbaar. Open Stream op dat apparaat; beide moeten op dezelfde wifi zitten.</string>
+    <string name="reminder_told">Herinnering ingesteld. Die verschijnt 5 minuten van tevoren.</string>
+    <string name="help_guide_touch">Kies een programma en Stream waarschuwt je 5 minuten van tevoren.</string>
+    <string name="reminders">Herinneringen</string>
+    <string name="starts_at">Begint om %s</string>
+    <string name="watch">Kijken</string>
+    <string name="dismiss">Sluiten</string>
+    <string name="exact_ask">Sta Stream toe wekkers te zetten, zodat herinneringen op tijd komen. Anders kunnen ze te laat zijn.</string>
 </resources>

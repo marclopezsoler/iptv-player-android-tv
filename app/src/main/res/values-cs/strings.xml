@@ -322,4 +322,11 @@
     <string name="share_show">Znovu zobrazit</string>
     <string name="share_hidden">Skryto</string>
     <string name="place_away">Nelze se připojit. Otevřete Stream na onom zařízení; obě musí být ve stejné Wi-Fi.</string>
+    <string name="reminder_told">Připomenutí nastaveno. Zobrazí se 5 minut předem.</string>
+    <string name="help_guide_touch">Vyberte pořad a Stream vás upozorní 5 minut předem.</string>
+    <string name="reminders">Připomenutí</string>
+    <string name="starts_at">Začátek v %s</string>
+    <string name="watch">Sledovat</string>
+    <string name="dismiss">Zavřít</string>
+    <string name="exact_ask">Aby připomenutí přicházela včas, povolte aplikaci Stream nastavovat budíky. Jinak se mohou opozdit.</string>
 </resources>

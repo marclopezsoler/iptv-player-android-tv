@@ -321,3 +321,10 @@ share_hide|ซ่อนที่นี่
 share_show|แสดงอีกครั้ง
 share_hidden|ซ่อนอยู่
 place_away|เชื่อมต่อไม่ได้ เปิด Stream ในอุปกรณ์นั้น ทั้งสองเครื่องต้องใช้ Wi-Fi เดียวกัน
+reminder_told|ตั้งการเตือนแล้ว จะแสดงล่วงหน้า 5 นาที
+help_guide_touch|เลือกรายการ แล้ว Stream จะเตือนล่วงหน้า 5 นาที
+reminders|การเตือน
+starts_at|เริ่ม %s
+watch|ดู
+dismiss|ปิด
+exact_ask|เพื่อให้การเตือนมาตรงเวลา โปรดอนุญาตให้ Stream ตั้งปลุก มิฉะนั้นอาจมาช้า

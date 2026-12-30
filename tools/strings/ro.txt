@@ -321,3 +321,10 @@ share_hide|Ascunde aici
 share_show|Arată din nou
 share_hidden|Ascuns
 place_away|Conectarea nu a reușit. Deschide Stream pe acel dispozitiv; ambele trebuie să fie în aceeași rețea Wi-Fi.
+reminder_told|Memento setat. Apare cu 5 minute înainte.
+help_guide_touch|Alege o emisiune și Stream te anunță cu 5 minute înainte.
+reminders|Mementouri
+starts_at|Începe la %s
+watch|Vizionează
+dismiss|Închide
+exact_ask|Pentru ca mementourile să vină la timp, permite-i lui Stream să seteze alarme. Altfel pot întârzia.

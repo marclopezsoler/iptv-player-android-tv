@@ -321,3 +321,10 @@ share_hide|Paslēpt šeit
 share_show|Rādīt atkal
 share_hidden|Paslēpts
 place_away|Nevar izveidot savienojumu. Atveriet Stream tajā ierīcē; abām jābūt tajā pašā Wi-Fi tīklā.
+reminder_told|Atgādinājums iestatīts. Tas parādīsies 5 minūtes iepriekš.
+help_guide_touch|Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš.
+reminders|Atgādinājumi
+starts_at|Sākums %s
+watch|Skatīties
+dismiss|Noraidīt
+exact_ask|Lai atgādinājumi pienāktu laikā, atļaujiet Stream iestatīt signālus. Citādi tie var kavēties.

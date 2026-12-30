@@ -256,7 +256,7 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropLeads(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropLeads(p); dropReminders(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
     }
 
     // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
@@ -448,6 +448,29 @@ interface CatalogDao {
     @Query("DELETE FROM `Change` WHERE profileId = :p AND what = 'pick' AND at <= :at") suspend fun dropChosenChanges(p: Long, at: Long)
     @Transaction suspend fun clearBefore(p: Long, at: Long) { dropProgressBefore(p, at); dropChosenBefore(p, at); dropChosenChanges(p, at); mark(Change(p, What.CLEARED, "", at, true)) }
 
+    // Reminders
+    @Query("SELECT * FROM Reminder ORDER BY start") fun reminders(): Flow<List<Reminder>>
+    @Query("SELECT * FROM Reminder WHERE profile = :p ORDER BY start") suspend fun reminderRows(p: Long): List<Reminder>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveReminder(r: Reminder)
+    @Query("DELETE FROM Reminder WHERE profile = :p AND channel = :channel AND start = :start") suspend fun removeReminder(p: Long, channel: String, start: Long): Int
+    @Query("DELETE FROM Reminder WHERE profile = :p") suspend fun dropReminders(p: Long)
+    @Query("DELETE FROM Reminder WHERE start < :before") suspend fun dropRemindersBefore(before: Long)
+    /** Their keys begin with the start. */
+    @Query("DELETE FROM `Change` WHERE what = 'bell' AND CAST(`key` AS INTEGER) < :before") suspend fun dropReminderMarks(before: Long)
+    @Transaction suspend fun forgetReminders(before: Long) { dropRemindersBefore(before); dropReminderMarks(before) }
+    /** Returns whether it is now set. */
+    @Transaction suspend fun toggleReminder(r: Reminder, now: Long): Boolean {
+        val gone = removeReminder(r.profile, r.channel, r.start) > 0
+        if (!gone) saveReminder(r)
+        mark(Change(r.profile, What.REMINDER, r.key, now, gone)); return !gone
+    }
+    @Transaction suspend fun moveReminder(r: Reminder, to: Long, now: Long) {
+        val moved = r.copy(start = to)
+        removeReminder(r.profile, r.channel, r.start); mark(Change(r.profile, What.REMINDER, r.key, now, true))
+        saveReminder(moved); mark(Change(r.profile, What.REMINDER, moved.key, now, false))
+    }
+    @Query("SELECT DISTINCT i.epgId FROM Item i JOIN Reminder r ON r.profile = i.profileId AND r.channel = i.`key` WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL") suspend fun remindedGuide(p: Long): List<String>
+
     // Between devices
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun mark(c: Change)
     @Query("SELECT * FROM `Change` WHERE profileId = :p") suspend fun changes(p: Long): List<Change>
@@ -502,8 +525,8 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class],
-    version = 10,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class],
+    version = 11,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -512,7 +535,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -526,6 +549,12 @@ val addPlaces = object : Migration(9, 10) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `Place` (`id` TEXT NOT NULL, `profileId` INTEGER NOT NULL, `type` TEXT NOT NULL, `sealed` TEXT NOT NULL, `scannedAt` INTEGER NOT NULL, `shared` INTEGER NOT NULL, `hidden` INTEGER NOT NULL, PRIMARY KEY(`id`))")
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_Place_profileId` ON `Place` (`profileId`)")
+    }
+}
+
+val addReminders = object : Migration(10, 11) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Reminder` (`profile` INTEGER NOT NULL, `channel` TEXT NOT NULL, `name` TEXT NOT NULL, `title` TEXT NOT NULL, `start` INTEGER NOT NULL, PRIMARY KEY(`profile`, `channel`, `start`))")
     }
 }
 

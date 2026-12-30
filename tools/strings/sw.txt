@@ -321,3 +321,10 @@ share_hide|Ficha hapa
 share_show|Onyesha tena
 share_hidden|Imefichwa
 place_away|Imeshindwa kuunganisha. Fungua Stream kwenye kifaa hicho; vyote viwili lazima viwe kwenye Wi-Fi moja.
+reminder_told|Kikumbusho kimewekwa. Kitaonekana dakika 5 kabla.
+help_guide_touch|Chagua kipindi na Stream itakukumbusha dakika 5 kabla.
+reminders|Vikumbusho
+starts_at|Kinaanza saa %s
+watch|Tazama
+dismiss|Ondoa
+exact_ask|Ili vikumbusho vifike kwa wakati, ruhusu Stream iweke kengele. Bila hivyo vinaweza kuchelewa.

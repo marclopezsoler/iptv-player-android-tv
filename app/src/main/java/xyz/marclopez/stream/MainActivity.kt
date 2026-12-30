@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
         Locale.setDefault(resources.configuration.locales[0]) // for dates and names of countries
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (!Hand.touch) WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
-        if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = ShelfLink.from(intent); opened.value = plain(intent) }
+        if (savedInstanceState == null) { incoming.value = fileFrom(intent); chosen.value = link(intent); opened.value = plain(intent) }
         setContent { Root(application as StreamApp, incoming, chosen, opened, onExit = ::finish) }
         window.setBackgroundDrawable(null) // every screen paints all of itself
     }
@@ -53,15 +53,19 @@ class MainActivity : ComponentActivity() {
 
     override fun onPictureInPictureModeChanged(on: Boolean, newConfig: Configuration) {
         super.onPictureInPictureModeChanged(on, newConfig)
+        (application as StreamApp).small = on
         if (!on) Hand.read(this)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         fileFrom(intent)?.let { incoming.value = it }
-        ShelfLink.from(intent)?.let { chosen.value = it }
+        link(intent)?.let { chosen.value = it }
         if (plain(intent)) opened.value = true
     }
+
+    /** A reminder opened from the list of recent apps was answered long ago. */
+    private fun link(i: Intent?) = ShelfLink.from(i)?.takeIf { it.start == 0L || i!!.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0 }?.also { Bell.answered(this, it) }
 
     private fun plain(i: Intent?) = i?.action == Intent.ACTION_MAIN && ShelfLink.from(i) == null
 

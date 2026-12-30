@@ -322,4 +322,11 @@
     <string name="share_show">Vis igen</string>
     <string name="share_hidden">Skjult</string>
     <string name="place_away">Kan ikke få forbindelse. Åbn Stream på den enhed; begge skal være på samme Wi-Fi.</string>
+    <string name="reminder_told">Påmindelse sat. Den vises 5 minutter før.</string>
+    <string name="help_guide_touch">Vælg et program, så minder Stream dig om det 5 minutter før.</string>
+    <string name="reminders">Påmindelser</string>
+    <string name="starts_at">Starter kl. %s</string>
+    <string name="watch">Se</string>
+    <string name="dismiss">Afvis</string>
+    <string name="exact_ask">Giv Stream lov til at indstille alarmer, så påmindelser kommer til tiden. Ellers kan de blive forsinket.</string>
 </resources>

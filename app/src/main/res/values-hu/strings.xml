@@ -322,4 +322,11 @@
     <string name="share_show">Megjelenítés újra</string>
     <string name="share_hidden">Rejtett</string>
     <string name="place_away">Nem érhető el. Nyisd meg a Streamet azon az eszközön; mindkettőnek ugyanazon a Wi-Fin kell lennie.</string>
+    <string name="reminder_told">Emlékeztető beállítva. 5 perccel előtte jelenik meg.</string>
+    <string name="help_guide_touch">Válassz egy műsort, és a Stream 5 perccel előtte szól.</string>
+    <string name="reminders">Emlékeztetők</string>
+    <string name="starts_at">Kezdés: %s</string>
+    <string name="watch">Megnézem</string>
+    <string name="dismiss">Elvetés</string>
+    <string name="exact_ask">Hogy az emlékeztetők időben érkezzenek, engedélyezd a Streamnek az ébresztések beállítását. Enélkül késhetnek.</string>
 </resources>

@@ -322,4 +322,11 @@
     <string name="share_show">Pokaż ponownie</string>
     <string name="share_hidden">Ukryto</string>
     <string name="place_away">Nie można się połączyć. Otwórz Stream na tamtym urządzeniu; oba muszą być w tej samej sieci Wi-Fi.</string>
+    <string name="reminder_told">Przypomnienie ustawione. Pojawi się 5 minut wcześniej.</string>
+    <string name="help_guide_touch">Wybierz program, a Stream przypomni o nim 5 minut wcześniej.</string>
+    <string name="reminders">Przypomnienia</string>
+    <string name="starts_at">Początek o %s</string>
+    <string name="watch">Oglądaj</string>
+    <string name="dismiss">Odrzuć</string>
+    <string name="exact_ask">Aby przypomnienia przychodziły na czas, zezwól aplikacji Stream na ustawianie alarmów. Inaczej mogą się spóźniać.</string>
 </resources>

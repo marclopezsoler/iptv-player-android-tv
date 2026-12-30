@@ -322,4 +322,11 @@
     <string name="share_show">نمایش دوباره</string>
     <string name="share_hidden">پنهان</string>
     <string name="place_away">دسترسی ممکن نیست. Stream را در آن دستگاه باز کنید؛ هر دو باید روی یک Wi-Fi باشند.</string>
+    <string name="reminder_told">یادآور تنظیم شد. ۵ دقیقه قبل نمایش داده می‌شود.</string>
+    <string name="help_guide_touch">برنامه‌ای را انتخاب کنید تا Stream ۵ دقیقه پیش از آن یادآوری کند.</string>
+    <string name="reminders">یادآورها</string>
+    <string name="starts_at">شروع: %s</string>
+    <string name="watch">تماشا</string>
+    <string name="dismiss">رد کردن</string>
+    <string name="exact_ask">برای اینکه یادآورها به‌موقع برسند، به Stream اجازه دهید هشدار تنظیم کند. در غیر این صورت ممکن است دیر برسند.</string>
 </resources>

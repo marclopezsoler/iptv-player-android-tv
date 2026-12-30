@@ -322,4 +322,11 @@
     <string name="share_show">Erakutsi berriro</string>
     <string name="share_hidden">Ezkutatuta</string>
     <string name="place_away">Ezin da konektatu. Ireki Stream gailu horretan; biek Wi-Fi berean egon behar dute.</string>
+    <string name="reminder_told">Gogorarazpena jarrita. 5 minutu lehenago agertuko da.</string>
+    <string name="help_guide_touch">Aukeratu saio bat eta Stream-ek 5 minutu lehenago abisatuko dizu.</string>
+    <string name="reminders">Gogorarazpenak</string>
+    <string name="starts_at">Hasiera: %s</string>
+    <string name="watch">Ikusi</string>
+    <string name="dismiss">Baztertu</string>
+    <string name="exact_ask">Gogorarazpenak garaiz iristeko, utzi Stream-i alarmak jartzen. Bestela, berandu irits daitezke.</string>
 </resources>

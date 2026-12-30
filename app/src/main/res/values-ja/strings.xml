@@ -322,4 +322,11 @@
     <string name="share_show">再び表示</string>
     <string name="share_hidden">非表示</string>
     <string name="place_away">接続できません。そのデバイスで Stream を開いてください。両方が同じ Wi-Fi につながっている必要があります。</string>
+    <string name="reminder_told">リマインダーを設定しました。5分前に表示されます。</string>
+    <string name="help_guide_touch">番組を選ぶと、5分前にお知らせします。</string>
+    <string name="reminders">リマインダー</string>
+    <string name="starts_at">%sに開始</string>
+    <string name="watch">視聴</string>
+    <string name="dismiss">閉じる</string>
+    <string name="exact_ask">リマインダーを時間どおりに受け取るには、Streamにアラームの設定を許可してください。許可しないと遅れることがあります。</string>
 </resources>

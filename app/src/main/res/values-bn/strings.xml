@@ -322,4 +322,11 @@
     <string name="share_show">আবার দেখান</string>
     <string name="share_hidden">লুকানো</string>
     <string name="place_away">সংযোগ করা যাচ্ছে না। ওই ডিভাইসে Stream খুলুন; দুটিকেই একই Wi-Fi-তে থাকতে হবে।</string>
+    <string name="reminder_told">রিমাইন্ডার সেট হয়েছে। ৫ মিনিট আগে দেখা যাবে।</string>
+    <string name="help_guide_touch">একটি অনুষ্ঠান বেছে নিন, Stream ৫ মিনিট আগে মনে করিয়ে দেবে।</string>
+    <string name="reminders">রিমাইন্ডার</string>
+    <string name="starts_at">%s-এ শুরু</string>
+    <string name="watch">দেখুন</string>
+    <string name="dismiss">বাতিল</string>
+    <string name="exact_ask">রিমাইন্ডার ঠিক সময়ে পেতে Stream-কে অ্যালার্ম সেট করার অনুমতি দিন। তা না হলে দেরি হতে পারে।</string>
 </resources>

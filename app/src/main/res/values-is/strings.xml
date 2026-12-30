@@ -322,4 +322,11 @@
     <string name="share_show">Sýna aftur</string>
     <string name="share_hidden">Falið</string>
     <string name="place_away">Næ ekki sambandi. Opnaðu Stream í því tæki; bæði þurfa að vera á sama Wi-Fi.</string>
+    <string name="reminder_told">Áminning stillt. Hún birtist 5 mínútum áður.</string>
+    <string name="help_guide_touch">Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður.</string>
+    <string name="reminders">Áminningar</string>
+    <string name="starts_at">Hefst kl. %s</string>
+    <string name="watch">Horfa</string>
+    <string name="dismiss">Hunsa</string>
+    <string name="exact_ask">Leyfðu Stream að stilla vekjara svo að áminningar komi á réttum tíma. Annars geta þær tafist.</string>
 </resources>

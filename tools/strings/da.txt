@@ -321,3 +321,10 @@ share_hide|Skjul her
 share_show|Vis igen
 share_hidden|Skjult
 place_away|Kan ikke få forbindelse. Åbn Stream på den enhed; begge skal være på samme Wi-Fi.
+reminder_told|Påmindelse sat. Den vises 5 minutter før.
+help_guide_touch|Vælg et program, så minder Stream dig om det 5 minutter før.
+reminders|Påmindelser
+starts_at|Starter kl. %s
+watch|Se
+dismiss|Afvis
+exact_ask|Giv Stream lov til at indstille alarmer, så påmindelser kommer til tiden. Ellers kan de blive forsinket.

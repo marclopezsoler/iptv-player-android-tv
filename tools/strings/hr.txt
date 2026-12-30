@@ -321,3 +321,10 @@ share_hide|Sakrij ovdje
 share_show|Ponovno prikaži
 share_hidden|Skriveno
 place_away|Povezivanje nije moguće. Otvorite Stream na tom uređaju; oba moraju biti na istom Wi-Fiju.
+reminder_told|Podsjetnik postavljen. Pojavit će se 5 minuta prije.
+help_guide_touch|Odaberite emisiju i Stream će vas podsjetiti 5 minuta prije.
+reminders|Podsjetnici
+starts_at|Počinje u %s
+watch|Gledaj
+dismiss|Odbaci
+exact_ask|Da bi podsjetnici stizali na vrijeme, dopustite Streamu postavljanje alarma. Inače mogu kasniti.

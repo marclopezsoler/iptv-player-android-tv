@@ -321,3 +321,10 @@ share_hide|Ẩn ở đây
 share_show|Hiện lại
 share_hidden|Đã ẩn
 place_away|Không kết nối được. Hãy mở Stream trên thiết bị đó; cả hai phải cùng mạng Wi-Fi.
+reminder_told|Đã đặt lời nhắc. Lời nhắc hiện trước 5 phút.
+help_guide_touch|Chọn một chương trình, Stream sẽ nhắc trước 5 phút.
+reminders|Lời nhắc
+starts_at|Bắt đầu lúc %s
+watch|Xem
+dismiss|Bỏ qua
+exact_ask|Để lời nhắc đến đúng giờ, hãy cho phép Stream đặt báo thức. Nếu không, lời nhắc có thể đến muộn.

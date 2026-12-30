@@ -322,4 +322,11 @@
     <string name="share_show">Mostrar de novo</string>
     <string name="share_hidden">Oculta</string>
     <string name="place_away">Não foi possível conectar. Abra o Stream nesse dispositivo; os dois precisam estar no mesmo Wi-Fi.</string>
+    <string name="reminder_told">Lembrete criado. Ele aparece 5 minutos antes.</string>
+    <string name="help_guide_touch">Escolha um programa e o Stream avisa 5 minutos antes.</string>
+    <string name="reminders">Lembretes</string>
+    <string name="starts_at">Começa às %s</string>
+    <string name="watch">Assistir</string>
+    <string name="dismiss">Dispensar</string>
+    <string name="exact_ask">Para os lembretes chegarem na hora, permita que o Stream defina alarmes. Sem isso, eles podem atrasar.</string>
 </resources>

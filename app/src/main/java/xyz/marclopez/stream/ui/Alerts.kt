@@ -1,6 +1,15 @@
 package xyz.marclopez.stream.ui
 
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import xyz.marclopez.stream.Bell
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
@@ -16,14 +25,14 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import xyz.marclopez.stream.due
+import xyz.marclopez.stream.nextBell
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.StreamApp
 import xyz.marclopez.stream.catalog.Profile
 import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.source.Kind
 import java.util.Locale
-
-private const val AHEAD = 5 * 60_000L
 
 /** Minutes until the sleep timer ends, in the viewer's language. */
 fun minutes(n: Int): String = MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.SHORT).format(Measure(n, MeasureUnit.MINUTE))
@@ -77,19 +86,18 @@ class Alerts(private val app: StreamApp, private val nav: Navigator, private val
 fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
     val scope = rememberCoroutineScope()
     val alerts = remember { Alerts(app, nav, scope) }
-    val list = app.prefs.reminders
-    LaunchedEffect(list, profile?.id, app.prefs.closed) {
-        if (app.prefs.closed) return@LaunchedEffect
+    val list by app.reminders.collectAsState()
+    LaunchedEffect(list, profile?.id, app.prefs.closed, app.prefs.told, app.seen) {
+        // On a phone nobody would see the card then. The phone's own message may do it meanwhile.
+        if (app.prefs.closed || Hand.touch && !app.seen) return@LaunchedEffect
         while (true) {
             val now = System.currentTimeMillis()
-            val next = list.filter { it.profile == profile?.id && it.start > now - 2 * 60_000 }.minByOrNull { it.start } ?: break
-            if (next.start - AHEAD <= now) {
-                alerts.veiled = app.repo.dao.isShut(next.profile, Kind.LIVE, next.channel)
-                alerts.due = next; alerts.shownAt = now
-                app.prefs.reminders = list - next // starts this over with the rest
-                break
-            }
-            delay(minOf(next.start - AHEAD - now, 30_000))
+            val next = due(list, profile?.id, app.prefs.told, now).firstOrNull()
+            if (next == null) { delay(((nextBell(list, profile?.id, app.prefs.told, now) ?: break) - now).coerceIn(1, 30_000)); continue }
+            alerts.veiled = app.repo.dao.isShut(next.profile, Kind.LIVE, next.channel)
+            alerts.due = next; alerts.shownAt = now
+            app.prefs.tell(next) // starts this over with the rest
+            break
         }
     }
     LaunchedEffect(alerts.due) { if (alerts.due != null) { delay(60_000); alerts.due = null } }
@@ -104,6 +112,26 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
         app.sleepAt = null
     }
     return alerts
+}
+
+/** Asks once, as soon as there is a reminder, to be allowed to tell about it. Not over a film. */
+@Composable
+fun BellPermission(app: StreamApp, nav: Navigator, profile: Profile?) {
+    val list by app.reminders.collectAsState()
+    val title = stringResource(R.string.reminders); val text = stringResource(R.string.exact_ask); val yes = stringResource(R.string.settings)
+    fun exact() {
+        if (Build.VERSION.SDK_INT < 31 || Bell.exact(app)) return
+        nav.push(Route.Ask(text, yes, title = title, ringing = true) {
+            try { app.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${app.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: ActivityNotFoundException) { }
+        })
+    }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) exact() }
+    val wanted = !app.prefs.bellAsked && !app.prefs.closed && app.seen && !nav.top.route.video && list.any { it.profile == profile?.id && it.start > System.currentTimeMillis() }
+    LaunchedEffect(wanted) {
+        if (!wanted) return@LaunchedEffect
+        app.prefs.bellAsked = true
+        if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else exact()
+    }
 }
 
 @Composable

@@ -322,4 +322,11 @@
     <string name="share_show">Rādīt atkal</string>
     <string name="share_hidden">Paslēpts</string>
     <string name="place_away">Nevar izveidot savienojumu. Atveriet Stream tajā ierīcē; abām jābūt tajā pašā Wi-Fi tīklā.</string>
+    <string name="reminder_told">Atgādinājums iestatīts. Tas parādīsies 5 minūtes iepriekš.</string>
+    <string name="help_guide_touch">Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš.</string>
+    <string name="reminders">Atgādinājumi</string>
+    <string name="starts_at">Sākums %s</string>
+    <string name="watch">Skatīties</string>
+    <string name="dismiss">Noraidīt</string>
+    <string name="exact_ask">Lai atgādinājumi pienāktu laikā, atļaujiet Stream iestatīt signālus. Citādi tie var kavēties.</string>
 </resources>

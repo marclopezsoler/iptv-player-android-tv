@@ -321,3 +321,10 @@ share_hide|Fela hér
 share_show|Sýna aftur
 share_hidden|Falið
 place_away|Næ ekki sambandi. Opnaðu Stream í því tæki; bæði þurfa að vera á sama Wi-Fi.
+reminder_told|Áminning stillt. Hún birtist 5 mínútum áður.
+help_guide_touch|Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður.
+reminders|Áminningar
+starts_at|Hefst kl. %s
+watch|Horfa
+dismiss|Hunsa
+exact_ask|Leyfðu Stream að stilla vekjara svo að áminningar komi á réttum tíma. Annars geta þær tafist.

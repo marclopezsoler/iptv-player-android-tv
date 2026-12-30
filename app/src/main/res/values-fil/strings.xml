@@ -322,4 +322,11 @@
     <string name="share_show">Ipakita muli</string>
     <string name="share_hidden">Nakatago</string>
     <string name="place_away">Hindi makakonekta. Buksan ang Stream sa device na iyon; dapat nasa iisang Wi-Fi ang dalawa.</string>
+    <string name="reminder_told">Naitakda ang paalala. Lalabas ito 5 minuto bago magsimula.</string>
+    <string name="help_guide_touch">Pumili ng programa at ipapaalala ito ng Stream 5 minuto bago magsimula.</string>
+    <string name="reminders">Mga paalala</string>
+    <string name="starts_at">Magsisimula nang %s</string>
+    <string name="watch">Panoorin</string>
+    <string name="dismiss">I-dismiss</string>
+    <string name="exact_ask">Para dumating sa oras ang mga paalala, payagan ang Stream na magtakda ng alarm. Kung hindi, maaaring mahuli ang mga ito.</string>
 </resources>

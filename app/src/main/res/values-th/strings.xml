@@ -322,4 +322,11 @@
     <string name="share_show">แสดงอีกครั้ง</string>
     <string name="share_hidden">ซ่อนอยู่</string>
     <string name="place_away">เชื่อมต่อไม่ได้ เปิด Stream ในอุปกรณ์นั้น ทั้งสองเครื่องต้องใช้ Wi-Fi เดียวกัน</string>
+    <string name="reminder_told">ตั้งการเตือนแล้ว จะแสดงล่วงหน้า 5 นาที</string>
+    <string name="help_guide_touch">เลือกรายการ แล้ว Stream จะเตือนล่วงหน้า 5 นาที</string>
+    <string name="reminders">การเตือน</string>
+    <string name="starts_at">เริ่ม %s</string>
+    <string name="watch">ดู</string>
+    <string name="dismiss">ปิด</string>
+    <string name="exact_ask">เพื่อให้การเตือนมาตรงเวลา โปรดอนุญาตให้ Stream ตั้งปลุก มิฉะนั้นอาจมาช้า</string>
 </resources>

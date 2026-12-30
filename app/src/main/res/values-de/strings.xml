@@ -322,4 +322,11 @@
     <string name="share_show">Wieder anzeigen</string>
     <string name="share_hidden">Ausgeblendet</string>
     <string name="place_away">Nicht erreichbar. Öffne Stream auf dem anderen Gerät; beide müssen im selben WLAN sein.</string>
+    <string name="reminder_told">Erinnerung gesetzt. Sie erscheint 5 Minuten vorher.</string>
+    <string name="help_guide_touch">Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher.</string>
+    <string name="reminders">Erinnerungen</string>
+    <string name="starts_at">Beginnt um %s</string>
+    <string name="watch">Ansehen</string>
+    <string name="dismiss">Schließen</string>
+    <string name="exact_ask">Damit Erinnerungen pünktlich kommen, erlaube Stream, Wecker zu stellen. Sonst können sie sich verspäten.</string>
 </resources>

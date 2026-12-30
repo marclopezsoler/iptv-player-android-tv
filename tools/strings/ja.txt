@@ -321,3 +321,10 @@ share_hide|ここでは非表示にする
 share_show|再び表示
 share_hidden|非表示
 place_away|接続できません。そのデバイスで Stream を開いてください。両方が同じ Wi-Fi につながっている必要があります。
+reminder_told|リマインダーを設定しました。5分前に表示されます。
+help_guide_touch|番組を選ぶと、5分前にお知らせします。
+reminders|リマインダー
+starts_at|%sに開始
+watch|視聴
+dismiss|閉じる
+exact_ask|リマインダーを時間どおりに受け取るには、Streamにアラームの設定を許可してください。許可しないと遅れることがあります。

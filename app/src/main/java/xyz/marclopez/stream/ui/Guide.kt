@@ -25,6 +25,7 @@ import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 private const val HALF = 1_800_000L
 private const val SPAN = 6 * HALF
@@ -38,8 +39,9 @@ suspend fun Repository.guideChannels(profile: Long, category: String?, now: Long
 
 /** The whole grid is one focus target with its own cursor: moving never scrolls or refocuses hundreds of nodes. */
 @Composable
-fun GuideScreen(m: ScreenMemory, category: String?) {
-    if (Hand.touch) return TouchGuide(m, category)
+fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
+    if (Hand.touch) return TouchGuide(m, r)
+    val category = r.category
     val app = LocalApp.current
     val repo = app.repo
     val nav = LocalNav.current
@@ -50,9 +52,9 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
     }
     val list = channels ?: return Loader()
     if (list.isEmpty()) return Message(stringResource(R.string.empty_section))
-    var row by remember { mutableIntStateOf(m.values["row"] as Int? ?: 0) }
-    var cursor by remember { mutableLongStateOf(m.values["cursor"] as Long? ?: now) }
-    var left by remember { mutableLongStateOf(m.values["left"] as Long? ?: (now - now % HALF)) }
+    var row by remember { mutableIntStateOf(m.values["row"] as Int? ?: list.indexOfFirst { it.key == r.channel }.coerceAtLeast(0)) }
+    var cursor by remember { mutableLongStateOf(m.values["cursor"] as Long? ?: r.start.takeIf { it > 0 } ?: now) }
+    var left by remember { mutableLongStateOf(m.values["left"] as Long? ?: (cursor - cursor % HALF)) }
     val top = (row - ROWS / 2).coerceIn(0, maxOf(0, list.size - ROWS))
     val visible = list.subList(top, minOf(list.size, top + ROWS))
     val guides = remember { mutableStateMapOf<String, List<Programme>>().apply { @Suppress("UNCHECKED_CAST") (m.values["guides"] as Map<String, List<Programme>>?)?.let { putAll(it) } } }
@@ -73,7 +75,8 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
     }
     val selected = at(row, cursor)
     val reminded = stringResource(R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
-    val set = remember(app.prefs.reminders) { app.prefs.reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
+    val reminders by app.reminders.collectAsState()
+    val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
     val channel = list[row]
     val focus = remember { FocusRequester() }
     focus.once { true }
@@ -92,7 +95,7 @@ fun GuideScreen(m: ScreenMemory, category: String?) {
                 Key.DirectionLeft -> show((selected?.start ?: cursor) - 1)
                 Key.DirectionCenter, Key.Enter -> when {
                     selected == null || (selected.start <= now && selected.stop > now) -> nav.push(Route.Channel(channel, list))
-                    selected.start > now -> app.notice.value = if (app.prefs.remind(Reminder(p.id, channel.key, channel.title, selected.title, selected.start))) reminded else forgotten
+                    selected.start > now -> app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, channel.key, channel.title, selected.title, selected.start))) reminded else forgotten }
                     selected.stop <= now && channel.archiveDays > 0 && p.login == Login.XTREAM -> nav.push(Route.Past(channel, selected))
                 }
                 else -> return@onKeyEvent false

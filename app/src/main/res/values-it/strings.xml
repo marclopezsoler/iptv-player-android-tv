@@ -322,4 +322,11 @@
     <string name="share_show">Mostra di nuovo</string>
     <string name="share_hidden">Nascosta</string>
     <string name="place_away">Impossibile collegarsi. Apri Stream su quel dispositivo; entrambi devono essere sulla stessa rete Wi-Fi.</string>
+    <string name="reminder_told">Promemoria impostato. Appare 5 minuti prima.</string>
+    <string name="help_guide_touch">Scegli un programma e Stream ti avvisa 5 minuti prima.</string>
+    <string name="reminders">Promemoria</string>
+    <string name="starts_at">Inizia alle %s</string>
+    <string name="watch">Guarda</string>
+    <string name="dismiss">Ignora</string>
+    <string name="exact_ask">Perché i promemoria arrivino in orario, consenti a Stream di impostare sveglie. Altrimenti possono arrivare in ritardo.</string>
 </resources>
