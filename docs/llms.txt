@@ -9,7 +9,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Already pay for a service? Log in with Xtream Codes, an M3U link or an M3U file.
 - Stay on a channel for a moment and it starts playing behind the menu.
 - Every category in one side menu. It remembers where you stopped.
-- Multiview: Up to four channels at once, if your provider and your TV can. OK moves the sound, OK again fills the screen.
+- Multiview: Up to four channels, films or episodes at once, if your provider and your TV can. One big, the others small. Press OK on any of them to make it big, watch it alone or hear it.
 - Now on TV: Everything on right now, sorted into football, films, news and more. From the guide, where there is one.
 - Pause live TV: Pause live TV or go back a few minutes. How far depends on the free space on your TV.
 - Reminders: Choose a programme in the guide, and Stream tells you 5 minutes before it starts. Your phone does so even with Stream closed, also for reminders set on the TV if you turn on syncing.
@@ -58,7 +58,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.9.1, 2026-12-30, SHA-256 e2ad5982abd325eae7d84fbbaa2e1eb2696327552506f985f4d79900bae404e6)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.9.2, 2026-12-30, SHA-256 0c9d80ee9e005000be94e22a6d9b454ff377dceaf121b2024e943c4eb676593a)
 
 ## How to connect
 
