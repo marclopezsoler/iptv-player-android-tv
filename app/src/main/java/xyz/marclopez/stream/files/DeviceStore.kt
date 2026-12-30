@@ -1,11 +1,14 @@
 package xyz.marclopez.stream.files
 
+import android.Manifest
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.Cursor
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.os.ParcelFileDescriptor
 import android.os.storage.StorageManager
 import android.provider.DocumentsContract
@@ -27,7 +30,7 @@ private suspend fun <T> asking(block: () -> T): T = runInterruptible(Dispatchers
 
 private class DeviceFile(private val from: ParcelFileDescriptor) : Reader {
     private val file = FileInputStream(from.fileDescriptor).channel
-    override val size = from.statSize.takeIf { it >= 0 } ?: throw SourceException(Problem.UNSUPPORTED)
+    override val size = from.statSize.takeIf { it >= 0 } ?: run { from.close(); throw SourceException(Problem.UNSUPPORTED) }
     override fun read(at: Long, into: ByteArray, off: Int, len: Int): Int = file.read(ByteBuffer.wrap(into, off, len), at)
     override fun close() { runCatching { from.close() } }
 }
@@ -39,7 +42,17 @@ class FolderStore(private val resolver: ContentResolver, private val tree: Uri) 
     private fun children(path: String): List<Pair<String, Entry>> {
         val under = DocumentsContract.buildChildDocumentsUriUsingTree(tree, id(path))
         val columns = arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED)
-        return (resolver.query(under, columns, null, null, null) ?: throw SourceException(Problem.UNAVAILABLE)).use { c ->
+        // An app that keeps its files elsewhere may still be fetching them, or be offline. That is not an empty folder.
+        fun ask(tries: Int): Cursor {
+            val c = resolver.query(under, columns, null, null, null) ?: throw SourceException(Problem.UNAVAILABLE)
+            val more = c.extras ?: return c
+            if (more.getString(DocumentsContract.EXTRA_ERROR) == null && !more.getBoolean(DocumentsContract.EXTRA_LOADING)) return c
+            c.close()
+            if (tries == 0 || more.getString(DocumentsContract.EXTRA_ERROR) != null) throw SourceException(Problem.UNAVAILABLE)
+            Thread.sleep(500)
+            return ask(tries - 1)
+        }
+        return ask(10).use { c ->
             buildList { while (c.moveToNext()) { val name = c.getString(1) ?: continue; if (plainName(name)) add(c.getString(0) to Entry(name, c.getString(2) == Document.MIME_TYPE_DIR, c.getLong(3), c.getLong(4))) } }
         }.onEach { (id, e) -> ids[if (path.isEmpty()) e.name else "$path/${e.name}"] = id }
     }
@@ -64,19 +77,21 @@ class FilmStore(private val resolver: ContentResolver, private val film: Uri, pr
 /** The videos Android itself has found on one drive, for TVs without a window to pick a folder in. */
 class VideoStore(private val context: Context, private val volume: String) : Store {
     private class Video(val id: Long, val entry: Entry)
-    private val table: Uri = MediaStore.Video.Media.getContentUri(volume)
+    private val table: Uri = MediaStore.Video.Media.getContentUri(if (Build.VERSION.SDK_INT < 29) "external" else volume)
     private val all by lazy {
         val where = if (Build.VERSION.SDK_INT >= 29) MediaStore.MediaColumns.RELATIVE_PATH else @Suppress("DEPRECATION") MediaStore.MediaColumns.DATA
         val columns = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, where, MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_MODIFIED)
         (context.contentResolver.query(table, columns, null, null, null) ?: throw SourceException(Problem.UNAVAILABLE)).use { c ->
             buildMap { while (c.moveToNext()) {
                 val name = c.getString(1) ?: continue
-                val folder = c.getString(2).orEmpty().let { if (Build.VERSION.SDK_INT >= 29) it else it.substringBeforeLast('/').replace(Regex("^/storage/(emulated/\\d+|[^/]+)"), "") }.split('/').filter { it.isNotEmpty() }
+                val where = c.getString(2).orEmpty()
+                val folder = (if (Build.VERSION.SDK_INT >= 29) where else onDrive(where)?.takeIf { it.first == volume }?.second ?: continue).split('/').filter { it.isNotEmpty() }
                 if ((folder + name).all(::plainName)) put((folder + name).joinToString("/"), Video(c.getLong(0), Entry(name, false, c.getLong(3), c.getLong(4) * 1000)))
             } }
         }
     }
     override suspend fun list(path: String) = asking {
+        check(context)
         if (volume !in volumes(context).map { it.first }) throw SourceException(Problem.UNAVAILABLE)
         val under = if (path.isEmpty()) "" else "$path/"
         all.filterKeys { it.startsWith(under) }.entries.groupBy { it.key.removePrefix(under).substringBefore('/') }.map { (name, l) ->
@@ -87,10 +102,18 @@ class VideoStore(private val context: Context, private val volume: String) : Sto
     override fun close() = Unit
 
     companion object {
+        val permission = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE
+        /** Without it Android does not refuse: it says that there are no videos. */
+        fun check(context: Context) { if (context.checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) throw SourceException(Problem.UNAVAILABLE) }
+        private val drive = Regex("^/storage/(?:(emulated/\\d+)|([^/]+))/(?:(.*)/)?[^/]*$")
+        /** The drive and the folder of a file, from its whole path: Android 9 has no better way to tell. */
+        fun onDrive(data: String): Pair<String, String>? = drive.find(data)?.groupValues?.let { (_, own, other, folder) -> (if (own.isNotEmpty()) PRIMARY else other.lowercase()) to folder }
+        private const val PRIMARY = "external_primary"
         /** Drives there are now, with a name for each; the device's own comes without. */
         fun volumes(context: Context): List<Pair<String, String?>> {
-            if (Build.VERSION.SDK_INT < 29) return listOf("external" to null)
             val drives = (context.getSystemService(Context.STORAGE_SERVICE) as StorageManager).storageVolumes
+            if (Build.VERSION.SDK_INT < 29) return drives.filter { it.state == Environment.MEDIA_MOUNTED || it.state == Environment.MEDIA_MOUNTED_READ_ONLY }.sortedByDescending { it.isPrimary }
+                .mapNotNull { if (it.isPrimary) PRIMARY to null else it.uuid?.let { u -> u.lowercase() to it.getDescription(context) } }
             return MediaStore.getExternalVolumeNames(context).sortedByDescending { it == MediaStore.VOLUME_EXTERNAL_PRIMARY }.map { v ->
                 v to if (v == MediaStore.VOLUME_EXTERNAL_PRIMARY) null else drives.find { it.uuid?.lowercase() == v }?.getDescription(context) ?: v
             }

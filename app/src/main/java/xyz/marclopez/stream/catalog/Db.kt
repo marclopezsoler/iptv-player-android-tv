@@ -264,6 +264,8 @@ interface CatalogDao {
     @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") suspend fun places(p: Long): List<PlaceRow>
     @Query("SELECT * FROM Place") suspend fun allPlaces(): List<PlaceRow>
     @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1)") fun sharesAny(): Flow<Boolean>
+    /** Files on this device itself are shared. */
+    @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1 AND type IN ('FOLDER', 'FILM'))") fun lendsAny(): Flow<Boolean>
     @Query("SELECT * FROM Place WHERE id = :id") suspend fun place(id: String): PlaceRow?
     /** Changed where it is: replacing it would move it to the end. */
     @Upsert suspend fun savePlace(x: PlaceRow)

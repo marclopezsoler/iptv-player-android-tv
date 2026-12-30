@@ -133,7 +133,7 @@ fun AddPlaceScreen(m: ScreenMemory, editing: PlaceRow?) {
         if (volumes.size == 1) add(PlaceType.FOLDER, Place(volumes[0].second ?: here, uri = MEDIA + volumes[0].first))
         else nav.push(Route.Choose(context.getString(R.string.place_videos), volumes.map { Option(it.first, it.second ?: here) }, "") { v -> add(PlaceType.FOLDER, Place(volumes.first { it.first == v }.second ?: here, uri = MEDIA + v)) })
     }
-    val permission = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_VIDEO else Manifest.permission.READ_EXTERNAL_STORAGE
+    val permission = VideoStore.permission
     val allow = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) videos() else problem = Problem.UNAVAILABLE }
 
     val step = steps.last()
@@ -174,7 +174,9 @@ fun AddPlaceScreen(m: ScreenMemory, editing: PlaceRow?) {
             Unseen()
             var user by remember { mutableStateOf(step.place.user) }
             var pass by remember { mutableStateOf("") }
-            Page(stringResource(R.string.place_login, step.place.name), stringResource(R.string.place_login_desc)) {
+            // Which computer gets the login: a name alone may come from another device.
+            val from = app.nearby.trusted.find { it.id == step.place.peer }?.let { stringResource(R.string.share_from, it.name) }
+            Page(stringResource(R.string.place_login, step.place.name), meta(step.place.host, from) + "\n" + stringResource(R.string.place_login_desc)) {
                 Field(sm, "user", stringResource(R.string.username), user, { user = it }, initial = true)
                 Field(sm, "pass", stringResource(R.string.password), pass, { pass = it }, secret = true)
                 Spacer(Modifier.height(6.dp))

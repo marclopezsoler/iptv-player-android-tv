@@ -270,7 +270,7 @@ object Link {
                 val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()
                 if (other == null || sharing == null) { o.put(ByteArray(0)); return }
                 val fresh = nonce(); o.put(fresh)
-                Lend.answer(i, DataOutputStream(s.getOutputStream().buffered(1 shl 16)), s, session(other, part, fresh), sharing.lender, sharing.hold)
+                Lend.answer(i, DataOutputStream(s.getOutputStream().buffered(1 shl 16)), s, session(other, part, fresh), sharing.lender, sharing.hold) { known(other.id)?.let { it.sync && it.key == other.key } == true }
             }
         }
     }

@@ -74,7 +74,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     }
     val updates by lazy { Updates(this, http) }
     val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets).also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
-    private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { getString(R.string.my_files) }, { front || prefs.shareClosed }) { p -> scope.launch { repo.refresh(p, force = true) } } }
+    private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
     @Volatile var front = false
     /** A place is shared with the viewer's other devices. */
@@ -102,12 +102,11 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     /** Servers the viewer added. Pictures from anywhere else can be turned off. */
     private val ownHosts by lazy { repo.profiles().map { l -> l.mapNotNullTo(HashSet<String?>()) { it.base.toHttpUrlOrNull()?.host } as Set<String?> }.stateIn(scope, SharingStarted.Eagerly, null) }
 
-    private var refreshing: Job? = null
+    private val scans = Scans(scope)
     /** [force] comes from the viewer adding or refreshing a source, which also ends a closed session. */
     fun refresh(profile: Long, force: Boolean = false) {
         if (force) prefs.closed = false else if (prefs.closed) return
-        if (refreshing?.isActive == true && !force) return
-        refreshing = scope.launch {
+        scans.start(profile, force) {
             if (force) stills.fresh()
             repo.refresh(profile, force)
             repo.refreshGuide(profile, force)
@@ -133,7 +132,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     /** Ends every connection and makes no new ones until a profile is chosen. The logins stay on the TV. */
     fun closeSession() {
         prefs.closed = true
-        refreshing?.cancel()
+        scans.stop()
         scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
     }
 
@@ -143,6 +142,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
         scope.launch { repo.onChange = ::syncSoon }
         scope.launch { gate }
+        // Nothing of this device is shared any more: no reason to stay awake, and the switch for it is gone.
+        scope.launch { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
         val shelf = HomeShelf(this, homeArt)
         scope.launch {
             delay(3000) // the first screen comes first

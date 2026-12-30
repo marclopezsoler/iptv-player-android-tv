@@ -1,5 +1,12 @@
 package xyz.marclopez.stream.share
 
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -37,6 +44,8 @@ fun fileId(place: String, path: String) = Link.hex(MessageDigest.getInstance("SH
 interface Lender {
     suspend fun offer(): List<SharedPlace>
     suspend fun take(from: Paired, places: List<SharedPlace>)
+    /** Whether it is shared, and may be read now. */
+    suspend fun shares(place: String): Boolean
     /** Null unless the place is shared, and may be read now. */
     suspend fun files(place: String): List<SharedFile>?
     suspend fun open(place: String, file: String): Reader?
@@ -46,9 +55,10 @@ interface Lender {
 suspend fun inventory(store: Store): List<SharedFile> {
     val all = ArrayList<SharedFile>()
     var folders = 0
+    var skipped = false
     suspend fun look(path: List<String>) {
         if (++folders > Shelver.MOST) return
-        val l = try { store.list(path.joinToString("/")) } catch (e: SourceException) { if (path.isEmpty() || e.problem == Problem.UNREACHABLE) throw e else return }
+        val l = try { store.list(path.joinToString("/")) } catch (e: SourceException) { if (path.isEmpty() || e.problem == Problem.UNREACHABLE) throw e; skipped = true; return }
         for (e in l.sortedBy { it.name.lowercase() }) {
             if (e.name.startsWith(".")) continue
             if (e.folder) { if (path.size < Shelver.DEEPEST) look(path + e.name) }
@@ -56,6 +66,8 @@ suspend fun inventory(store: Store): List<SharedFile> {
         }
     }
     look(emptyList())
+    // The same as in Shelver: a drive that was pulled out is not an empty one.
+    if (skipped) store.list("")
     return all
 }
 
@@ -74,20 +86,22 @@ object Lend {
         return Link.open(k, way, ByteArray(n).also(::readFully))
     }
 
-    /** The side that has the files. [hold] is called once the other has proved who it is. */
-    internal suspend fun answer(i: DataInputStream, o: DataOutputStream, s: Socket, k: SecretKeySpec, lender: Lender, hold: () -> Unit) {
+    /** The side that has the files. [hold] is called once the other has proved who it is. [trusted] and what is shared are looked at before every answer: a line can stay open for hours. */
+    internal suspend fun answer(i: DataInputStream, o: DataOutputStream, s: Socket, k: SecretKeySpec, lender: Lender, hold: () -> Unit, trusted: () -> Boolean) {
         var n = 0L
         var now: Pair<String, Reader>? = null
         val part = ByteArray(PIECE)
         try {
             while (true) {
                 val a = Json.decodeFromString<Ask>(String(i.frame(k, "read q$n", 4096)))
+                if (!trusted()) return
                 if (n == 0L) { hold(); s.soTimeout = 120_000 }
                 if (a.file.isEmpty()) {
                     val l = try { lender.files(a.place) } catch (_: SourceException) { null }
                     with(Link) { o.page(k, "read a$n", Json.encodeToString(l)) }
                 } else {
                     val name = a.place + a.file
+                    if (!lender.shares(a.place)) { now?.second?.close(); now = null }
                     if (now?.first != name) { now?.second?.close(); now = null; now = try { lender.open(a.place, a.file) } catch (_: SourceException) { null }?.let { name to it } }
                     val r = now?.second
                     if (r == null || a.at < 0 || a.len !in 0..PIECE) o.frame(k, "read a$n", byteArrayOf(GONE.toByte()))
@@ -105,6 +119,7 @@ object Lend {
 
     /** The side that wants to read. One question at a time. */
     class Wire internal constructor(private val s: Socket, private val i: DataInputStream, private val o: DataOutputStream, private val k: SecretKeySpec) : Closeable {
+        internal var onClose: () -> Unit = {}
         private var n = 0L
         @Synchronized fun files(place: String): List<SharedFile> {
             o.frame(k, "read q$n", Json.encodeToString(Ask(place)).toByteArray())
@@ -125,24 +140,36 @@ object Lend {
             if (size < 0 || b.remaining() > len) throw IOException("nonsense")
             return size to b
         }
-        override fun close() { runCatching { s.close() } }
+        override fun close() { runCatching { s.close() }; onClose() }
     }
 }
 
+/** Waits for another device in [block], but not after the caller lost interest: only closing [line] ends such a wait. */
+internal suspend fun <T> unlessCancelled(line: Closeable, block: () -> T): T = coroutineScope {
+    var done = false
+    val watch = launch(Dispatchers.Default, CoroutineStart.UNDISPATCHED) { try { awaitCancellation() } finally { if (!done) line.close() } }
+    try { withContext(Dispatchers.IO) { block() }.also { done = true } }
+    // The line that was closed complains too, but that is not why this ended.
+    catch (e: Exception) { ensureActive(); throw e } finally { watch.cancel() }
+}
+
 /** Files on another of the viewer's devices. */
-class PeerStore(private val place: String, private val peer: String, private val nearby: Nearby) : Store {
+class PeerStore(private val place: String, private val dial: suspend () -> Lend.Wire, private val known: () -> List<SharedFile>? = { null }, private val keep: (List<SharedFile>) -> Unit = {}) : Store {
+    constructor(place: String, peer: String, nearby: Nearby) : this(place, { nearby.wire(peer) }, { nearby.listing(place) }, { nearby.listing(place, it) })
     private val wires = ArrayList<Lend.Wire>()
+    /** Lines that are open now. */
+    internal val busy get() = synchronized(wires) { wires.size }
     private var closed = false
 
-    private suspend fun wire() = nearby.wire(peer).also { w -> if (synchronized(wires) { closed.also { if (!it) wires += w } }) { w.close(); throw SourceException(Problem.UNAVAILABLE) } }
+    private suspend fun wire() = dial().also { w -> w.onClose = { synchronized(wires) { wires -= w } }; if (synchronized(wires) { closed.also { if (!it) wires += w } }) { w.close(); throw SourceException(Problem.UNAVAILABLE) } }
     private fun problem(e: Exception) = if (e is SourceException) e else SourceException(Problem.UNREACHABLE)
 
     private suspend fun listing(fresh: Boolean): List<SharedFile> {
-        if (!fresh) nearby.listing(place)?.let { return it }
+        if (!fresh) known()?.let { return it }
         val w = wire()
-        return try { kotlinx.coroutines.runInterruptible(kotlinx.coroutines.Dispatchers.IO) { w.files(place) } }
+        return try { unlessCancelled(w) { w.files(place) } }
         catch (e: IOException) { throw problem(e) } catch (e: GeneralSecurityException) { throw problem(e) } finally { w.close() }
-            .also { nearby.listing(place, it) }
+            .also(keep)
     }
 
     override suspend fun list(path: String): List<Entry> {
@@ -156,7 +183,7 @@ class PeerStore(private val place: String, private val peer: String, private val
     override suspend fun open(path: String): Reader {
         val id = fileId(place, path)
         var w = wire()
-        val length = try { kotlinx.coroutines.runInterruptible(kotlinx.coroutines.Dispatchers.IO) { w.read(place, id, 0, 0).first } } catch (e: IOException) { w.close(); throw problem(e) } catch (e: SourceException) { w.close(); throw e }
+        val length = try { unlessCancelled(w) { w.read(place, id, 0, 0).first } } catch (e: IOException) { w.close(); throw problem(e) } catch (e: SourceException) { w.close(); throw e }
         return object : Reader {
             override val size = length
             override fun read(at: Long, into: ByteArray, off: Int, len: Int): Int {

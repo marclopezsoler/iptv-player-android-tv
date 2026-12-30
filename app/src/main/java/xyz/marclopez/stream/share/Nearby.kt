@@ -188,9 +188,9 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     /** Opens a line to read files of [peer], where it was last or else wherever it is now. */
     suspend fun wire(peer: String): Lend.Wire {
         val p = trusted.find { it.id == peer && it.sync } ?: throw SourceException(Problem.UNAVAILABLE)
-        suspend fun dial(host: InetAddress, port: Int): Lend.Wire? = withContext(Dispatchers.IO) {
+        suspend fun dial(host: InetAddress, port: Int): Lend.Wire? {
             val s = Socket()
-            try { s.connect(InetSocketAddress(host, port), 2500); s.tcpNoDelay = true; s.soTimeout = 20_000; Link.wire(s, me, p).also { if (it == null) s.close() } } catch (_: IOException) { s.close(); null }
+            return unlessCancelled(s) { try { s.connect(InetSocketAddress(host, port), 2500); s.tcpNoDelay = true; s.soTimeout = 20_000; Link.wire(s, me, p).also { if (it == null) s.close() } } catch (_: IOException) { s.close(); null } }
         }
         val known = p.host.takeIf { it.isNotEmpty() }?.let { h -> withContext(Dispatchers.IO) { runCatching { InetAddress.getByName(h) }.getOrNull() } }?.takeIf(Link::near)
         known?.let { dial(it, p.port) }?.let { return it }
@@ -199,10 +199,10 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
         change(peer) { it.copy(host = tv.host.hostAddress.orEmpty(), port = tv.port) }
         return w
     }
-    private val listings = HashMap<String, Pair<Long, List<SharedFile>>>()
-    /** What a device had a moment ago, so that starting a film does not ask for everything again. */
-    @Synchronized fun listing(place: String) = listings[place]?.takeIf { android.os.SystemClock.elapsedRealtime() - it.first < 600_000 }?.second
-    @Synchronized fun listing(place: String, l: List<SharedFile>) { listings[place] = android.os.SystemClock.elapsedRealtime() to l }
+    private val listings = HashMap<String, List<SharedFile>>()
+    /** What a device had when it was last looked at, so that starting a film does not ask for everything again. */
+    @Synchronized fun listing(place: String) = listings[place]
+    @Synchronized fun listing(place: String, l: List<SharedFile>) { listings[place] = l }
 
     /** Whether the two trust each other now. */
     suspend fun pair(tv: Tv): Boolean {

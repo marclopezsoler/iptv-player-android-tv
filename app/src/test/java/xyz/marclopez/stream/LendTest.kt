@@ -47,6 +47,7 @@ class LendTest {
     private fun bytes(seed: Int, n: Int) = ByteArray(n) { (it * 31 + seed + it / 251).toByte() }
 
     private inner class Device(val id: String) {
+        var trusts = true
         val me = Link.Me(id, id)
         var disk = Disk(emptyMap())
         var ready = true
@@ -64,7 +65,7 @@ class LendTest {
         if (between == null) there = ss.accept() else { val a = ss.accept(); val b = Socket(ss.inetAddress, ss.localPort); there = ss.accept(); between(a, b) }
         ss.close(); here.soTimeout = 4000; there.soTimeout = 4000
         val held = CompletableDeferred<Unit>()
-        val other = async(Dispatchers.IO) { runCatching { Link.within(there, 8000, held) { Link.receive(there, server.me, { id -> Paired(client.id, key, client.id, sync = sync).takeIf { it.id == id } }, null, {}, server.repo.book, sharing = Link.Sharing(server.lending, 1, hold = { held.complete(Unit) })) { false } } } }
+        val other = async(Dispatchers.IO) { runCatching { Link.within(there, 8000, held) { Link.receive(there, server.me, { id -> Paired(client.id, key, client.id, sync = sync).takeIf { it.id == id && server.trusts } }, null, {}, server.repo.book, sharing = Link.Sharing(server.lending, 1, hold = { held.complete(Unit) })) { false } } } }
         try { withContext(Dispatchers.IO) { block(here) } } finally { here.close(); there.close(); other.await() }
     }
     private fun other(d: Device) = Paired(d.id, KEY, d.id, sync = true)
@@ -212,6 +213,70 @@ class LendTest {
         assertTrue(tv.repo.shelf(tv.dao.progressRows(p), emptyList()).isEmpty())
         now += 7_200_000; tv.repo.refresh(p, force = true)
         assertTrue("also after looking again", tv.dao.isShut(p, Kind.MOVIE, a.key))
+    }
+
+    @Test fun forgettingADeviceEndsWhatItIsReading(): Unit = runBlocking {
+        val phone = Device("phone"); val tv = Device("tv")
+        phone.disk = Disk(mapOf("Film A.mkv" to bytes(1, 100), "Film B.mkv" to bytes(2, 100))); val id = phone.folder(); val f = fileId(id, "Film A.mkv")
+        wire(tv, phone) { w ->
+            w!!.read(id, f, 0, 10); phone.trusts = false
+            assertTrue("the file it had open", runCatching { w.read(id, f, 10, 10) }.isFailure)
+        }
+        phone.trusts = true
+        for (end in listOf<suspend () -> Unit>({ phone.repo.sharePlace(id, false, false) }, { phone.ready = false })) {
+            phone.repo.sharePlace(id, true, false); phone.ready = true
+            wire(tv, phone) { w ->
+                w!!.read(id, f, 0, 10); runBlocking { end() }
+                assertThrows("no longer shared, or Stream closed", SourceException::class.java) { w.read(id, f, 10, 10) }
+            }
+        }
+    }
+
+    @Test fun aDrivePulledOutWhileAnotherDeviceLooksIsAFailure(): Unit = runBlocking {
+        var there = true
+        val drive = object : Store {
+            override suspend fun list(path: String): List<Entry> {
+                if (!there) throw SourceException(Problem.UNAVAILABLE)
+                there = false
+                return listOf(Entry("Action", true, 0, 0), Entry("Drama", true, 0, 0))
+            }
+            override suspend fun open(path: String) = throw SourceException(Problem.UNAVAILABLE)
+            override fun close() = Unit
+        }
+        assertTrue(runCatching { inventory(drive) }.isFailure)
+    }
+
+    /** A device that takes the call and then says nothing. */
+    private suspend fun <T> silent(block: suspend (PeerStore) -> T): T {
+        val ss = ServerSocket(0, 5, InetAddress.getLoopbackAddress())
+        val key = javax.crypto.spec.SecretKeySpec(ByteArray(32), "AES")
+        return ss.use { block(PeerStore("a".repeat(32), { val s = Socket(ss.inetAddress, ss.localPort); s.soTimeout = 6000; Lend.Wire(s, DataInputStream(s.getInputStream()), DataOutputStream(s.getOutputStream()), key) })) }
+    }
+
+    @Test fun aSilentDeviceKeepsNobodyWaiting(): Unit = runBlocking {
+        silent { p ->
+            val from = System.nanoTime()
+            assertNull(withTimeoutOrNull(300) { p.list("") })
+            assertTrue("gave up in time", System.nanoTime() - from < 2_000_000_000)
+        }
+    }
+
+    @Test fun finishedLinesAreLetGo(): Unit = runBlocking {
+        val phone = Device("phone"); val tv = Device("tv")
+        phone.disk = Disk(mapOf("Film A.mkv" to bytes(1, 100))); val id = phone.folder()
+        wire(tv, phone) { w ->
+            val p = PeerStore(id, { w!! })
+            runBlocking { p.open("Film A.mkv").close() }
+            assertEquals(0, p.busy)
+        }
+    }
+
+    @Test fun onlyFilesOfThisDeviceNeedItAwake(): Unit = runBlocking {
+        val phone = Device("phone")
+        val server = phone.repo.addPlace(PlaceType.SMB, Place("Films", host = "192.168.1.5"), "My files"); phone.repo.sharePlace(server, true, false)
+        assertFalse(phone.dao.lendsAny().first())
+        val id = phone.folder(); assertTrue(phone.dao.lendsAny().first())
+        phone.repo.sharePlace(id, false, false); assertFalse(phone.dao.lendsAny().first())
     }
 
     private companion object { val KEY = "ab".repeat(32) }

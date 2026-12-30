@@ -56,6 +56,7 @@ class Lending(private val repo: Repository, private val profile: () -> String, p
             known[place]?.takeIf { now - it.at < age } ?: withContext(Dispatchers.IO) { repo.store(r).use { inventory(it) } }.let { l -> Known(now, l, l.associate { fileId(place, it.path) to it.path }).also { known[place] = it } }
         }
     }
+    override suspend fun shares(place: String) = row(place) != null
     override suspend fun files(place: String) = look(place, 10_000)?.files
     override suspend fun open(place: String, file: String): Reader? {
         val path = look(place, 3600_000)?.paths?.get(file) ?: return null
