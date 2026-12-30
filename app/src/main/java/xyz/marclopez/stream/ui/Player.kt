@@ -146,10 +146,10 @@ fun PlayerScreen(initial: Route) {
         if (route is Route.Channel && playable != null) delay(350)
         engine.prefer(title()?.let { (kind, key) -> repo.dao.chosen(p.id, kind, key) })
         when (val r = route) {
-            is Route.Film -> repo.playMovie(p, r.item).let { playable = it; engine.open(it.urls, false, r.startMs) }
+            is Route.Film -> repo.playMovie(p, r.item).let { playable = it; engine.open(it.urls, false, r.startMs, it.subtitles) }
             is Route.Show -> {
                 next = null
-                repo.playEpisode(p, r.series, r.episode).let { playable = it; engine.open(it.urls, false, r.startMs) }
+                repo.playEpisode(p, r.series, r.episode).let { playable = it; engine.open(it.urls, false, r.startMs, it.subtitles) }
                 val all = repo.dao.episodes(p.id, r.series.key)
                 next = all.getOrNull(all.indexOfFirst { it.key == r.episode.key } + 1)?.takeIf { it.key != r.episode.key }
             }

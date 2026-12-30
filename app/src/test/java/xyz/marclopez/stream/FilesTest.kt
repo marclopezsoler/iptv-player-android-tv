@@ -3,6 +3,8 @@ package xyz.marclopez.stream
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import xyz.marclopez.stream.files.*
 import xyz.marclopez.stream.source.*
 import xyz.marclopez.stream.ui.filmTitle
@@ -32,6 +34,7 @@ class Shelf : CatalogSink {
     fun categoryOf(i: RemoteItem) = categories[i.kind to i.categoryId]
 }
 
+@RunWith(RobolectricTestRunner::class)
 class FilesTest {
     private fun shelve(vararg paths: String, place: String = "p1", size: Long = 700L shl 20, broken: Map<String, Problem> = emptyMap()) =
         Shelf().also { s -> runBlocking { Shelver(place, "My server", s).shelve(MapStore(paths.toList(), size, broken)) } }

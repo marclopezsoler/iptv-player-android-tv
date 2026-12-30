@@ -12,6 +12,8 @@ class Shelver(private val place: String, private val name: String, private val s
     private var videos = 0
     private var folders = 0
     private var skipped = false
+    /** Pictures in the folders on the way down, for the series in them. */
+    private val pictures = HashMap<List<String>, List<Entry>>()
 
     /** Returns how many videos there are. */
     suspend fun shelve(store: Store): Int {
@@ -30,6 +32,7 @@ class Shelver(private val place: String, private val name: String, private val s
             throw e
         }.filterNot { it.name.startsWith(".") || it.name.lowercase() in system }.sortedBy { it.name.lowercase() }
         val films = entries.filter { !it.folder && isVideo(it) }
+        entries.filter { !it.folder && Still.isPicture(it.name) }.let { if (it.isNotEmpty()) pictures[path] = it }
         val season = path.lastOrNull()?.let(::seasonOf)
         val numbers = if (season == null) emptyMap() else number(films)
         for (f in films) {
@@ -37,7 +40,7 @@ class Shelver(private val place: String, private val name: String, private val s
             videos++
             val base = f.name.substringBeforeLast('.')
             val ref = M3uParser.episodeOf(base)
-            if (season != null || ref != null) episode(path, f, ref, season, numbers[f.name]) else film(path, f)
+            if (season != null || ref != null) episode(path, f, ref, season, numbers[f.name]) else film(path, f, films.size == 1)
         }
         if (path.size < DEEPEST) for (d in entries) if (d.folder && videos < MOST) folder(store, path + d.name)
     }
@@ -49,9 +52,14 @@ class Shelver(private val place: String, private val name: String, private val s
         return sure.mapValues { (_, n) -> n ?: generateSequence(1) { it + 1 }.first(taken::add) }
     }
 
-    private suspend fun film(path: List<String>, f: Entry) {
+    private fun address(path: List<String>, e: Entry) = Still.address(FileKey.make(place, (path + e.name).joinToString("/")), e.changed)
+
+    private suspend fun film(path: List<String>, f: Entry, alone: Boolean) {
+        val beside = pictures[path].orEmpty()
+        // "folder.jpg" beside many films is a picture of none of them.
+        val picture = Still.named(f.name, beside) ?: if (alone && path.isNotEmpty()) Still.general(beside) else null
         val group = category(Kind.MOVIE, path.firstOrNull())
-        sink.item(RemoteItem(Kind.MOVIE, FileKey.make(place, (path + f.name).joinToString("/")), title(f.name.substringBeforeLast('.')), group, videos, added = f.changed, ext = extension(f.name)))
+        sink.item(RemoteItem(Kind.MOVIE, FileKey.make(place, (path + f.name).joinToString("/")), title(f.name.substringBeforeLast('.')), group, videos, poster = address(path, picture ?: f), added = f.changed, ext = extension(f.name)))
     }
 
     private suspend fun episode(path: List<String>, f: Entry, ref: M3uParser.EpisodeRef?, season: Int?, number: Int?) {
@@ -65,10 +73,12 @@ class Shelver(private val place: String, private val name: String, private val s
         if (series.add(key)) {
             // A folder that holds just this show is not a category.
             val top = path.firstOrNull()?.takeUnless { TitleCleaner.normalise(TitleCleaner.clean(title(it)).title) == TitleCleaner.normalise(clean.title) || (season != null && path.size == 1) }
-            sink.item(RemoteItem(Kind.SERIES, key, show, category(Kind.SERIES, top), series.size, added = f.changed))
+            val whole = if (season != null || TitleCleaner.normalise(TitleCleaner.clean(title(home.lastOrNull().orEmpty())).title) == TitleCleaner.normalise(clean.title)) listOf(home, path).distinct().filter { it.isNotEmpty() } else emptyList()
+            val picture = whole.firstNotNullOfOrNull { p -> Still.general(pictures[p].orEmpty())?.let { address(p, it) } } ?: address(path, f)
+            sink.item(RemoteItem(Kind.SERIES, key, show, category(Kind.SERIES, top), series.size, poster = picture, added = f.changed))
         }
         val rest = if (ref != null) ref.rest else leading.replaceFirst(base, "").trim(*edges)
-        sink.episode(RemoteEpisode(key, FileKey.make(place, (path + f.name).joinToString("/")), ref?.season ?: season ?: 1, ref?.number ?: number ?: 1, episodeTitle(rest), ext = extension(f.name)))
+        sink.episode(RemoteEpisode(key, FileKey.make(place, (path + f.name).joinToString("/")), ref?.season ?: season ?: 1, ref?.number ?: number ?: 1, episodeTitle(rest), image = address(path, Still.named(f.name, pictures[path].orEmpty()) ?: f), ext = extension(f.name)))
     }
 
     private suspend fun category(kind: Kind, folder: String?): String {

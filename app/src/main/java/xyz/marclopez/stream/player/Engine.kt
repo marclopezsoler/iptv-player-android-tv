@@ -140,6 +140,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
 
     private val files = OpenFiles(store)
     /** The viewer's own files that were asked for by the app itself, never by a stream. */
+    private var subs: List<xyz.marclopez.stream.catalog.Sub> = emptyList()
     @Volatile private var mine: Set<android.net.Uri> = emptySet()
 
     private fun source(factory: okhttp3.Call.Factory): DataSource.Factory = ResolvingDataSource.Factory({ Fork(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(factory)).createDataSource(), FileSource(files)) }) { spec ->
@@ -183,11 +184,11 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         player.setVideoFrameMetadataListener { time, _, format, _ -> if (!rateKnown) measure(time, format.frameRate) }
     }
 
-    fun open(urls: List<Pair<String, String?>>, live: Boolean, startAt: Long) {
+    fun open(urls: List<Pair<String, String?>>, live: Boolean, startAt: Long, subs: List<xyz.marclopez.stream.catalog.Sub> = emptyList()) {
         main.removeCallbacksAndMessages(null)
-        this.urls = urls; this.live = live; this.startAt = startAt
+        this.urls = urls; this.live = live; this.startAt = startAt; this.subs = subs
         attempt = 0; retries = 0; started = false; generation++
-        mine = if (live) emptySet() else urls.map { android.net.Uri.parse(it.first) }.filterTo(HashSet()) { isFile(it) || it.scheme == "content" }
+        mine = if (live) emptySet() else (urls.map { it.first } + subs.map { it.uri }).map(android.net.Uri::parse).filterTo(HashSet()) { isFile(it) || it.scheme == "content" }
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems(); forget()
         player.playWhenReady = true
@@ -221,7 +222,10 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
             rewind = Rewind(dir, minOf(64L * 1024 * 1024, Runtime.getRuntime().maxMemory() / 6), rewindBudget(activity.cacheDir.usableSpace), clock = android.os.SystemClock::elapsedRealtime)
             began = 0
         }
-        player.setMediaItem(MediaItem.fromUri(url), if (live) C.TIME_UNSET else startAt)
+        val item = MediaItem.Builder().setUri(url).setSubtitleConfigurations(subs.map { s ->
+            MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(s.uri)).setMimeType(s.mime).setLanguage(s.language).setLabel(s.label).build()
+        }).build()
+        player.setMediaItem(item, if (live) C.TIME_UNSET else startAt)
         player.prepare()
     }
 

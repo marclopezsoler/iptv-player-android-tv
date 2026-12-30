@@ -2,6 +2,7 @@
 
 package xyz.marclopez.stream.player
 
+import xyz.marclopez.stream.files.Subs
 import android.net.Uri
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
@@ -123,12 +124,24 @@ class FileSource(private val files: OpenFiles) : BaseDataSource(true) {
     private var at = 0L
     private var left = 0L
     private var again = true
+    /** A subtitle file as a whole. */
+    private var text: ByteArray? = null
 
     override fun open(spec: DataSpec): Long {
         transferInitializing(spec)
         key = keyOf(spec.uri); uri = spec.uri; at = spec.position; again = true
         // A connection left from before a pause may have ended meanwhile.
         val a = try { files.take(key) } catch (e: InterruptedIOException) { throw e } catch (_: IOException) { files.drop(key, null); files.take(key) }
+        if (Subs.isText(key)) {
+            if (a.size > Subs.LARGEST) { a.close(); throw IOException("too long") }
+            val b = ByteArray(a.size.toInt()); var got = 0
+            try { while (got < b.size) got += a.read(got.toLong(), b, got, b.size - got).also { if (it <= 0) throw IOException("shorter than it was") } } finally { files.give(key, a) }
+            val t = Subs.utf8(b); text = t
+            if (at > t.size) throw DataSourceException(PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE)
+            left = if (spec.length != C.LENGTH_UNSET.toLong()) minOf(spec.length, t.size - at) else t.size - at
+            transferStarted(spec)
+            return left
+        }
         file = a
         if (at > a.size) throw DataSourceException(PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE)
         left = if (spec.length != C.LENGTH_UNSET.toLong()) minOf(spec.length, a.size - at) else a.size - at
@@ -140,6 +153,7 @@ class FileSource(private val files: OpenFiles) : BaseDataSource(true) {
         if (length == 0) return 0
         if (left <= 0) return C.RESULT_END_OF_INPUT
         val want = minOf(left, length.toLong()).toInt()
+        text?.let { t -> System.arraycopy(t, at.toInt(), buffer, offset, want); at += want; left -= want; bytesTransferred(want); return want }
         val n = try { file!!.read(at, buffer, offset, want) } catch (e: InterruptedIOException) { throw e } catch (e: IOException) {
             // Once more over a new connection, at the same place.
             if (!again) throw e
@@ -156,6 +170,7 @@ class FileSource(private val files: OpenFiles) : BaseDataSource(true) {
     override fun getUri() = uri
     override fun close() {
         uri = null
+        if (text != null) { text = null; transferEnded() }
         file?.let { file = null; files.give(key, it); transferEnded() }
     }
 }

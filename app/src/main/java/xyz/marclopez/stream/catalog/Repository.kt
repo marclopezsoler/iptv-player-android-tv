@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.catalog
 
+import xyz.marclopez.stream.player.fileUri
 import java.util.concurrent.TimeUnit
 import androidx.sqlite.db.SimpleSQLiteQuery
 import xyz.marclopez.stream.files.*
@@ -40,7 +41,7 @@ data class SearchResults(val movies: List<Item> = emptyList(), val series: List<
 /** What the player needs for one stream. */
 data class Playable(val urls: List<Pair<String, String?>>, val title: String, val subtitle: String?, val subtitles: List<Sub> = emptyList())
 /** Subtitles in a file of their own. */
-data class Sub(val uri: String, val language: String?, val mime: String)
+data class Sub(val uri: String, val language: String?, val mime: String, val label: String? = null)
 
 private const val HOUR = 3_600_000L
 
@@ -639,7 +640,15 @@ class Repository(
         return Playable(listOf(url to null), item.title, item.year?.toString())
     }
 
-    private fun own(key: String, title: String, subtitle: String?) = Playable(listOf(xyz.marclopez.stream.player.fileUri(key).toString() to null), title, subtitle)
+    private suspend fun own(key: String, title: String, subtitle: String?) = Playable(listOf(fileUri(key).toString() to null), title, subtitle, subtitles(key))
+
+    /** Subtitles are looked for when the film starts, so that new ones are there at once. The film does without if that takes long. */
+    private suspend fun subtitles(key: String): List<Sub> {
+        val (place, path) = FileKey.split(key) ?: return emptyList()
+        val folder = path.substringBeforeLast('/', "")
+        val beside = try { withTimeoutOrNull(4000) { val s = store(place); try { s.list(folder) } finally { withContext(NonCancellable + Dispatchers.IO) { s.close() } } } } catch (_: SourceException) { null }
+        return Subs.of(path.substringAfterLast('/'), beside.orEmpty()).map { Sub(fileUri(FileKey.make(place, if (folder.isEmpty()) it.name else "$folder/${it.name}")).toString(), it.language, it.mime, it.label) }
+    }
 
     suspend fun playEpisode(p: Profile, series: Item, e: Episode): Playable {
         if (p.login == Login.FILES) return own(e.key, series.title, null)

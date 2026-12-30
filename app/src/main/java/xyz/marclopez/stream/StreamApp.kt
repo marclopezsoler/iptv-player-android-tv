@@ -48,6 +48,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         PlaceType.PEER -> throw xyz.marclopez.stream.source.SourceException(xyz.marclopez.stream.source.Problem.UNSUPPORTED)
     } }) }
     val prefs by lazy { Prefs(this) }
+    private val stills by lazy { Stills(cacheDir.resolve("stills"), scope, repo::store) }
     /** Forgets a place, and with it Android's permission to read it, unless another place needs that too. */
     fun removePlace(row: PlaceRow) { scope.launch {
         val uri = repo.place(row).uri
@@ -152,11 +153,11 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     private val artRule = Interceptor { chain ->
         val data = chain.request.data
         val elsewhere = prefs.outsideArt
-        if (data is String && !mayLoad(data, elsewhere, if (elsewhere) emptySet() else ownHosts.filterNotNull().first())) ErrorResult(null, chain.request, IOException("not allowed")) else chain.proceed()
+        if (data is String && !data.startsWith("${Still.SCHEME}://") && !mayLoad(data, elsewhere, if (elsewhere) emptySet() else ownHosts.filterNotNull().first())) ErrorResult(null, chain.request, IOException("not allowed")) else chain.proceed()
     }
 
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
-        .components { add(artRule); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        .components { add(artRule); add(stills); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
         .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
         .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
         .allowRgb565(true)

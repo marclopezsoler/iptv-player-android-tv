@@ -4,11 +4,14 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import xyz.marclopez.stream.files.*
 import xyz.marclopez.stream.source.*
 import java.io.IOException
 
 /** The second half needs the servers of tools/smb: SMB_TEST=1. */
+@RunWith(RobolectricTestRunner::class)
 class SmbTest {
     @Test fun addressesAsTyped() {
         assertEquals(Typed("nas", "", ""), Typed.parse(" nas "))
