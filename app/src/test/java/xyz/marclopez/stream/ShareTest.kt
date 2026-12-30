@@ -8,6 +8,8 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
 import xyz.marclopez.stream.share.*
+import xyz.marclopez.stream.ui.Arrival
+import xyz.marclopez.stream.ui.settle
 import java.io.ByteArrayOutputStream
 import java.net.InetAddress
 import java.net.ServerSocket
@@ -20,9 +22,9 @@ class ShareTest {
     private class Ends(val a: Socket, val b: Socket)
     private fun ends() = ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { s -> val a = Socket(s.inetAddress, s.localPort); Ends(a, s.accept()) }.also { it.a.soTimeout = 3000; it.b.soTimeout = 3000 }
 
-    private suspend fun visit(s: Socket, known: Paired?, seen: MutableList<Handed> = mutableListOf(), pairing: (suspend (String, String) -> Boolean)? = null): Paired? {
+    private suspend fun visit(s: Socket, known: Paired?, seen: MutableList<Handed> = mutableListOf(), says: Answer = Answer.PLAYING, pairing: (suspend (String, String) -> Boolean)? = null): Paired? {
         var got: Paired? = null
-        try { Link.within(s, 5000) { Link.receive(s, tv, { id -> known?.takeIf { it.id == id } }, pairing, { got = it }) { seen += it; true } } } catch (_: Exception) { }
+        try { Link.within(s, 5000) { Link.receive(s, tv, { id -> known?.takeIf { it.id == id } }, pairing, { got = it }) { what, _ -> seen += what; says } } } catch (_: Exception) { }
         return got
     }
 
@@ -62,7 +64,7 @@ class ShareTest {
             val say: suspend (String, String) -> Boolean = { _, x -> numbers += x; delay(300); false }
             listOf(
                 async(Dispatchers.IO) { runCatching { Link.within(left.a, 3000) { Link.pair(left.a, phone, true, say) } } },
-                async(Dispatchers.IO) { runCatching { Link.receive(left.b, tv, { null }, { _, _ -> delay(600); true }, {}) { true } } }, // pretends to be the TV
+                async(Dispatchers.IO) { runCatching { Link.receive(left.b, tv, { null }, { _, _ -> delay(600); true }, {}) { _, _ -> Answer.PLAYING } } }, // pretends to be the TV
                 async(Dispatchers.IO) { runCatching { Link.within(right.a, 3000) { Link.pair(right.a, phone, true) { _, _ -> delay(600); true } } } }, // and the phone
                 async(Dispatchers.IO) { visit(right.b, null, pairing = say) },
             ).forEach { it.await() }
@@ -92,6 +94,26 @@ class ShareTest {
         val third = async(Dispatchers.IO) { visit(r2.b, b, seen) }
         assertNotEquals(Answer.PLAYING, runCatching { Link.within(l2.a, 4000) { Link.send(l2.a, phone, a, what) } }.getOrNull()); third.await()
         assertEquals(1, seen.size)
+    }
+
+    @Test fun aTvThatIsPlayingSaysSoAndAnOlderPhoneStillUnderstands() = runBlocking {
+        val (a, b) = paired()
+        suspend fun ask(how: String, says: Answer): Answer {
+            val e = ends(); val there = async(Dispatchers.IO) { visit(e.b, b, says = says) }
+            return Link.within(e.a, 5000) { Link.send(e.a, phone, a!!, what.copy(how = how)) }.also { there.await() }
+        }
+        for (x in listOf(Answer.PLAYING, Answer.MISSING, Answer.SILENT, Answer.BUSY, Answer.FULL)) assertEquals(x, ask(Handed.ASKS, x))
+        assertEquals(Answer.DECLINED, ask(Handed.BESIDE, Answer.DECLINED))
+        assertEquals("an older phone", Answer.SILENT, ask("", Answer.DECLINED))
+        assertEquals("nothing new for an older TV", false, kotlinx.serialization.json.Json.encodeToString(what).contains("how"))
+    }
+
+    @Test fun nothingIsThrownOutWithoutAYes() {
+        for (wish in Arrival.entries) assertEquals(Arrival.REPLACE, settle(busy = false, room = false, wish))
+        assertEquals(Arrival.ASK, settle(busy = true, room = true, Arrival.ASK))
+        assertEquals(Arrival.ADD, settle(busy = true, room = true, Arrival.ADD))
+        assertEquals("multiview is full", Arrival.ASK, settle(busy = true, room = false, Arrival.ADD))
+        assertEquals(Arrival.REPLACE, settle(busy = true, room = false, Arrival.REPLACE))
     }
 
     @Test fun strangersAndNonsenseAreTurnedAway() = runBlocking {

@@ -112,14 +112,29 @@ class WatchingTest {
         assertEquals(Genre.OTHER, g("Saber y ganar")); assertEquals("part of a word does not count", Genre.OTHER, g("Transporte público"))
     }
 
-    @Test fun picturesNeitherOverlapNorLeaveTheScreen() {
+    @Test fun oneBigPictureAndTheOthersSmall() {
         for (n in 1..4) {
             val all = (0 until n).map { place(n, it) }
             for (a in all) { assertTrue(a[0] >= 0 && a[1] >= 0 && a[0] + a[2] <= 1.001 && a[1] + a[3] <= 1.001); assertEquals("keeps its shape", a[2], a[3], .001f) }
-            for (a in all) for (b in all) if (a !== b) assertTrue(a[0] + a[2] <= b[0] + .001 || b[0] + b[2] <= a[0] + .001 || a[1] + a[3] <= b[1] + .001 || b[1] + b[3] <= a[1] + .001)
+            for (a in all.drop(1)) { assertTrue("the first is the big one", all[0][2] > a[2] * 1.9f); assertEquals("in a row", all[1][1], a[1], .001f) }
+            // Two lie one over the other; more never do.
+            if (n > 2) for (a in all) for (b in all) if (a !== b) assertTrue(a[0] + a[2] <= b[0] + .001 || b[0] + b[2] <= a[0] + .001 || a[1] + a[3] <= b[1] + .001 || b[1] + b[3] <= a[1] + .001)
         }
-        assertEquals(1, beside(2, 0, 1, 0)); assertNull(beside(2, 0, 0, 1)); assertEquals(0, beside(3, 2, -1, 0)); assertEquals(2, beside(3, 1, 0, 1)); assertEquals(3, beside(4, 1, 0, 1)); assertNull(beside(4, 3, 1, 0))
-        assertNotNull(beside(3, 0, 1, 0))
+        for (n in 1..2) assertArrayEquals(floatArrayOf(0f, 0f, 1f, 1f), place(n, 0), 0f)
+        assertEquals(.75f, place(3, 0)[2], .001f); assertEquals(2 / 3f, place(4, 0)[2], .001f)
+    }
+
+    @Test fun arrowsGoFromPictureToPicture() {
+        val left = -1 to 0; val right = 1 to 0; val up = 0 to -1; val down = 0 to 1
+        fun go(n: Int, i: Int, d: Pair<Int, Int>) = beside(n, i, d.first, d.second)
+        for (d in listOf(left, right, up, down)) assertNull(go(1, 0, d))
+        assertEquals(1, go(2, 0, right)); assertEquals(1, go(2, 0, down)); assertNull(go(2, 0, left)); assertNull(go(2, 0, up))
+        assertEquals(0, go(2, 1, left)); assertEquals(0, go(2, 1, up)); assertNull(go(2, 1, right)); assertNull(go(2, 1, down))
+        for (n in 3..4) {
+            assertTrue(go(n, 0, down)!! in 1 until n); assertNull(go(n, 0, left)); assertNull(go(n, 0, right)); assertNull(go(n, 0, up))
+            for (i in 1 until n) { assertEquals(0, go(n, i, up)); assertNull(go(n, i, down)) }
+            assertNull(go(n, 1, left)); assertEquals(2, go(n, 1, right)); assertEquals(1, go(n, 2, left)); assertNull(go(n, n - 1, right))
+        }
     }
 
     @Test fun theNextEpisodeIsOfferedOnlyAtTheEnd() {

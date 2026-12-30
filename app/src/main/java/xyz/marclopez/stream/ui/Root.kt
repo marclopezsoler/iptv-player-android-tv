@@ -115,6 +115,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             if (nav.top.route == Route.Main) nav.push(Route.Channel(item, list))
         }
     }
+    val alerts = rememberAlerts(app, nav, list.firstOrNull())
     // Only a TV can be played on, only while this is on screen, and only once a phone is trusted or being added.
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(owner) { owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { app.front = true; try { awaitCancellation() } finally { app.front = false } } }
@@ -123,12 +124,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val open = if (Hand.touch) shares && app.nearby.trusted.any { it.sync } else app.nearby.trusted.isNotEmpty() || app.nearby.pairing
     LaunchedEffect(open, owner) {
         if (open) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            if (!Hand.touch) app.stage = { what ->
+            if (!Hand.touch) app.stage = { what, who ->
                 val p = if (app.prefs.closed) null else app.repo.profiles().first().firstOrNull()
                 val route = p?.let { app.find(it, what) }
-                // The phone lets go of its stream first: many accounts allow only one.
-                if (route != null) app.scope.launch(Dispatchers.Main) { delay(1200); app.resting = false; nav.reset(Route.Main); nav.push(route) }
-                route != null
+                if (route == null) xyz.marclopez.stream.share.Answer.MISSING else app.arrive(nav, alerts, what, who, route)
             }
             app.listen(nav, true)
             try { awaitCancellation() } finally { app.listen(nav, false); app.stage = null }
@@ -159,11 +158,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
 
     MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app, LocalIncoming provides incoming) {
-            val alerts = rememberAlerts(app, nav, profile)
             if (Hand.touch) BellPermission(app, nav, profile)
             val hints = rememberHints(app.prefs, nav, newcomer = list.isEmpty(), ready = profile != null && !app.prefs.closed)
             val rtl = rtl()
-            CompositionLocalProvider(LocalHints provides hints) { Box(Modifier.fillMaxSize().background(Ink.ground).onFocusChanged { hints.held = it.hasFocus }.onPreviewKeyEvent { alerts.key(it) || hints.key(it, rtl) }.then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
+            CompositionLocalProvider(LocalHints provides hints) { Box(Modifier.fillMaxSize().background(Ink.ground).onFocusChanged { hints.held = it.hasFocus }.onPreviewKeyEvent { alerts.key(it, rtl) || hints.key(it, rtl) }.then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
                 val entry = nav.top
                 Posture(entry.route.video)
                 BackHandler { if (nav.stack.size > 1 && (nav.top.route as? Route.Ask)?.leaving != true) nav.pop() else onExit() }

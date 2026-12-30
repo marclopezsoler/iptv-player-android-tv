@@ -12,6 +12,7 @@ recent_series|Neseniai pridėti serialai
 play|Leisti
 resume|Tęsti
 start_over|Nuo pradžių
+pause|Pristabdyti
 details|Išsamiau
 add_favourite|Pridėti prie mėgstamų
 remove_favourite|Pašalinti iš mėgstamų
@@ -150,12 +151,15 @@ remind_me|OK nustato priminimą
 reminder_set|Priminimas nustatytas. Jis pasirodys prieš 5 minutes, jei Stream atidaryta.
 reminder_off|Priminimas pašalintas
 reminder_keys|OK žiūrėti. Atgal uždaryti.
-add_channel|Pridėti kanalą
-change_channel|Keisti kanalą
+add_channel|Pridėti
+change_channel|Keisti
 remove_channel|Pašalinti
 multi_limit|Kanalai, kuriuos teikėjas leidžia vienu metu: %d
 multi_device|Šis televizorius negali rodyti šio kanalo kartu su kitais.
-multi_hint|OK garsui. Dar kartą OK visam ekranui. Laikykite OK, kad matytumėte daugiau.
+multi_hint|Paspauskite OK, kad matytumėte parinktis.
+make_big|Padidinti
+watch_alone|Žiūrėti tik šį
+listen_here|Klausytis šio kanalo
 football|Futbolas
 sport|Sportas
 news|Naujienos
@@ -192,6 +196,15 @@ matches|Taip, tas pats
 playing_on|Leidžiama įrenginyje %s
 tv_lacks|Televizorius to nerado savo profilyje
 tv_silent|Televizorius neatsakė
+arrive_title|Jei kas nors atsiunčiama atkuriant
+arrive_desc|Televizorius klausia prieš pakeisdamas tai, kas rodoma, ir gali tai pridėti prie „Keli kanalai“.
+arrive_ask|Pirma klausti
+arrive_add|Pridėti prie „Keli kanalai“
+arrive_replace|Leisti vietoj to
+arrive_wants|%s nori čia kai ką paleisti
+tv_busy|Televizorius jau kai ką rodo
+tv_declined|Televizoriuje nepriimta
+tv_accept|Priimkite televizoriuje
 check_updates|Ieškoti naujinių
 check_note|Klausia „GitHub“ tik tada, kai čia paspaudžiate
 up_to_date|Turite naujausią versiją
@@ -219,8 +232,8 @@ tip_own_desc|Stilius ir išdėstymas yra Nustatymuose.
 tip_slide|Braukite per vaizdą
 tip_slide_desc|Kairė pusė – ryškumui, dešinė – garsui.
 tip_send_desc|Siųskite tai, ką žiūrite, į „Stream“ televizoriuje.
-help_multi_desc|Iki keturių kanalų vienu metu, jei leidžia teikėjas ir šis įrenginys.
-help_hear_desc|Pasirinkite kanalą, kurį norite girdėti. Pasirinkite dar kartą, kad matytumėte per visą ekraną.
+help_multi_desc|Iki keturių kanalų, filmų ar serijų vienu metu, jei leidžia teikėjas ir šis įrenginys.
+help_hear_desc|Pasirinkite kanalą, kurį norite padidinti, žiūrėti vieną arba girdėti.
 help_guide_desc|Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes, jei bus atverta.
 help_pause|Pristabdykite tiesioginę TV
 help_pause_desc|Pristabdykite arba grįžkite kelias minutes atgal. Kiek, priklauso nuo laisvos vietos.

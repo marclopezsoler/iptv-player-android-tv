@@ -12,6 +12,7 @@ recent_series|Sèries afegides fa poc
 play|Reprodueix
 resume|Continua
 start_over|Des del principi
+pause|Pausa
 details|Detalls
 add_favourite|Afegeix a preferits
 remove_favourite|Treu de preferits
@@ -150,12 +151,15 @@ remind_me|OK posa un recordatori
 reminder_set|Recordatori posat. Sortirà 5 minuts abans, si Stream és obert.
 reminder_off|Recordatori tret
 reminder_keys|OK per mirar-ho. Enrere per tancar.
-add_channel|Afegeix un canal
-change_channel|Canvia el canal
+add_channel|Afegeix
+change_channel|Canvia
 remove_channel|Treu
 multi_limit|Canals que el teu proveïdor permet alhora: %d
 multi_device|Aquest televisor no pot mostrar aquest canal juntament amb els altres.
-multi_hint|OK per sentir-lo. OK un altre cop per a pantalla completa. Mantén OK per a més opcions.
+multi_hint|Prem OK per veure les opcions.
+make_big|Fes-lo gran
+watch_alone|Mira només aquest
+listen_here|Escolta aquest canal
 football|Futbol
 sport|Esports
 news|Notícies
@@ -192,6 +196,15 @@ matches|Sí, és el mateix
 playing_on|Reproduint a %s
 tv_lacks|La tele no ho ha trobat al seu perfil
 tv_silent|La tele no ha respost
+arrive_title|Si s'envia alguna cosa mentre es reprodueix
+arrive_desc|El televisor pregunta abans de substituir el que es reprodueix, i també ho pot afegir a la multipantalla.
+arrive_ask|Pregunta primer
+arrive_add|Afegeix a la multipantalla
+arrive_replace|Reprodueix-ho en lloc seu
+arrive_wants|%s vol reproduir aquí
+tv_busy|El televisor ja està reproduint alguna cosa
+tv_declined|No s'ha acceptat al televisor
+tv_accept|Accepta-ho al televisor
 check_updates|Comprova si hi ha actualitzacions
 check_note|Pregunta a GitHub només quan ho prems
 up_to_date|Tens l'última versió
@@ -219,8 +232,8 @@ tip_own_desc|L'estil i la vista són a Configuració.
 tip_slide|Llisca sobre la imatge
 tip_slide_desc|Costat esquerre per a la brillantor, dret per al volum.
 tip_send_desc|Envia el que mires a Stream a la teva tele.
-help_multi_desc|Fins a quatre canals alhora, si el teu proveïdor i aquest dispositiu poden.
-help_hear_desc|Tria un canal per sentir-lo. Torna'l a triar per veure'l a pantalla completa.
+help_multi_desc|Fins a quatre canals, pel·lícules o episodis alhora, si el teu proveïdor i aquest dispositiu poden.
+help_hear_desc|Tria un canal per fer-lo gran, mirar-lo sol o sentir-lo.
 help_guide_desc|Tria un programa i Stream t'avisa 5 minuts abans, si està obert.
 help_pause|Posa en pausa la tele en directe
 help_pause_desc|Posa en pausa o torna enrere uns minuts. Quant depèn de l'espai lliure.

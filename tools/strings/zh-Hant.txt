@@ -12,6 +12,7 @@ recent_series|最近新增的影集
 play|播放
 resume|繼續播放
 start_over|從頭播放
+pause|暫停
 details|詳細資訊
 add_favourite|加入我的最愛
 remove_favourite|從我的最愛移除
@@ -150,12 +151,15 @@ remind_me|按 OK 設定提醒
 reminder_set|已設定提醒。若 Stream 已開啟,會在 5 分鐘前顯示。
 reminder_off|已移除提醒
 reminder_keys|OK 觀看,返回關閉。
-add_channel|新增頻道
-change_channel|更換頻道
+add_channel|新增
+change_channel|更換
 remove_channel|移除
 multi_limit|供應商允許同時觀看的頻道數:%d
 multi_device|這部電視無法同時顯示此頻道與其他頻道。
-multi_hint|OK 聽聲音,再按 OK 全螢幕,長按 OK 查看更多。
+multi_hint|按 OK 可查看選項。
+make_big|放大
+watch_alone|只看這個
+listen_here|聽這個頻道
 football|足球
 sport|體育
 news|新聞
@@ -192,6 +196,15 @@ matches|是，相同
 playing_on|正在 %s 上播放
 tv_lacks|電視在其設定檔中找不到此內容
 tv_silent|電視沒有回應
+arrive_title|播放時收到其他裝置傳來的內容
+arrive_desc|電視在取代目前播放的內容前會先詢問，也可以把它加入多畫面。
+arrive_ask|先詢問
+arrive_add|加入多畫面
+arrive_replace|改播這個
+arrive_wants|%s 想在這裡播放
+tv_busy|電視正在播放其他內容
+tv_declined|電視上未接受
+tv_accept|請在電視上接受
 check_updates|檢查更新
 check_note|只有在你按下時才會詢問 GitHub
 up_to_date|你使用的是最新版本
@@ -219,8 +232,8 @@ tip_own_desc|風格和版面配置可在設定中變更。
 tip_slide|在畫面上滑動
 tip_slide_desc|左側調整亮度，右側調整音量。
 tip_send_desc|將正在觀看的內容傳送到電視上的 Stream。
-help_multi_desc|如果服務商和這部裝置支援，最多可同時觀看四個頻道。
-help_hear_desc|選擇頻道即可聽到聲音。再次選擇可全螢幕顯示。
+help_multi_desc|如果服務商和這部裝置支援，最多可同時觀看四個頻道、電影或劇集。
+help_hear_desc|選擇頻道即可放大、單獨觀看或收聽。
 help_guide_desc|選擇節目後，若 Stream 已開啟，會提前 5 分鐘提醒你。
 help_pause|暫停直播
 help_pause_desc|可暫停或倒退幾分鐘。長度取決於可用空間。

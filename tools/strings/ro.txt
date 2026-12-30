@@ -12,6 +12,7 @@ recent_series|Seriale adăugate recent
 play|Redă
 resume|Reia
 start_over|De la început
+pause|Pauză
 details|Detalii
 add_favourite|Adaugă la favorite
 remove_favourite|Elimină de la favorite
@@ -150,12 +151,15 @@ remind_me|OK setează un memento
 reminder_set|Memento setat. Apare cu 5 minute înainte, dacă Stream este deschis.
 reminder_off|Memento eliminat
 reminder_keys|OK pentru vizionare. Înapoi pentru închidere.
-add_channel|Adaugă un canal
-change_channel|Schimbă canalul
+add_channel|Adaugă
+change_channel|Schimbă
 remove_channel|Elimină
 multi_limit|Canale permise simultan de furnizorul tău: %d
 multi_device|Acest televizor nu poate afișa acest canal împreună cu celelalte.
-multi_hint|OK pentru sunet. Încă o dată OK pentru ecran complet. Ține apăsat OK pentru mai multe.
+multi_hint|Apasă OK pentru opțiuni.
+make_big|Mărește
+watch_alone|Vezi doar acest canal
+listen_here|Ascultă acest canal
 football|Fotbal
 sport|Sport
 news|Știri
@@ -192,6 +196,15 @@ matches|Da, este același
 playing_on|Se redă pe %s
 tv_lacks|Televizorul nu l-a găsit în profilul său
 tv_silent|Televizorul nu a răspuns
+arrive_title|Dacă se trimite ceva în timpul redării
+arrive_desc|Televizorul întreabă înainte de a înlocui ce rulează și poate adăuga la Mai multe canale.
+arrive_ask|Întreabă întâi
+arrive_add|Adaugă la Mai multe canale
+arrive_replace|Redă în loc
+arrive_wants|%s vrea să redea ceva aici
+tv_busy|Televizorul redă deja ceva
+tv_declined|Nu a fost acceptat pe televizor
+tv_accept|Acceptă pe televizor
 check_updates|Caută actualizări
 check_note|Întreabă GitHub doar când apeși aici
 up_to_date|Ai cea mai nouă versiune
@@ -219,8 +232,8 @@ tip_own_desc|Stilul și dispunerea sunt în Setări.
 tip_slide|Glisează pe imagine
 tip_slide_desc|Partea stângă pentru luminozitate, dreapta pentru volum.
 tip_send_desc|Trimite ce urmărești către Stream pe televizor.
-help_multi_desc|Până la patru canale odată, dacă furnizorul tău și acest dispozitiv permit.
-help_hear_desc|Alege un canal ca să-l auzi. Alege-l din nou pentru ecran complet.
+help_multi_desc|Până la patru canale, filme sau episoade odată, dacă furnizorul tău și acest dispozitiv permit.
+help_hear_desc|Alege un canal ca să-l mărești, să-l vezi singur sau să-l auzi.
 help_guide_desc|Alege o emisiune și Stream te anunță cu 5 minute înainte, dacă este deschis.
 help_pause|Pune pauză la TV în direct
 help_pause_desc|Pune pauză sau dă înapoi câteva minute. Cât de mult depinde de spațiul liber.

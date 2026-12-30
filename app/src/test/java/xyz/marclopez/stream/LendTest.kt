@@ -65,7 +65,7 @@ class LendTest {
         if (between == null) there = ss.accept() else { val a = ss.accept(); val b = Socket(ss.inetAddress, ss.localPort); there = ss.accept(); between(a, b) }
         ss.close(); here.soTimeout = 4000; there.soTimeout = 4000
         val held = CompletableDeferred<Unit>()
-        val other = async(Dispatchers.IO) { runCatching { Link.within(there, 8000, held) { Link.receive(there, server.me, { id -> Paired(client.id, key, client.id, sync = sync).takeIf { it.id == id && server.trusts } }, null, {}, server.repo.book, sharing = Link.Sharing(server.lending, 1, hold = { held.complete(Unit) })) { false } } } }
+        val other = async(Dispatchers.IO) { runCatching { Link.within(there, 8000, held) { Link.receive(there, server.me, { id -> Paired(client.id, key, client.id, sync = sync).takeIf { it.id == id && server.trusts } }, null, {}, server.repo.book, sharing = Link.Sharing(server.lending, 1, hold = { held.complete(Unit) })) { _, _ -> xyz.marclopez.stream.share.Answer.MISSING } } } }
         try { withContext(Dispatchers.IO) { block(here) } } finally { here.close(); there.close(); other.await() }
     }
     private fun other(d: Device) = Paired(d.id, KEY, d.id, sync = true)

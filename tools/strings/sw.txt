@@ -12,6 +12,7 @@ recent_series|Mifululizo iliyoongezwa karibuni
 play|Cheza
 resume|Endelea
 start_over|Anza mwanzo
+pause|Sitisha
 details|Maelezo
 add_favourite|Weka kwenye vipendwa
 remove_favourite|Ondoa kwenye vipendwa
@@ -150,12 +151,15 @@ remind_me|OK huweka kikumbusho
 reminder_set|Kikumbusho kimewekwa. Kitaonekana dakika 5 kabla, ikiwa Stream imefunguliwa.
 reminder_off|Kikumbusho kimeondolewa
 reminder_keys|OK kutazama. Rudi kufunga.
-add_channel|Ongeza kituo
-change_channel|Badilisha kituo
+add_channel|Ongeza
+change_channel|Badilisha
 remove_channel|Ondoa
 multi_limit|Vituo ambavyo mtoa huduma wako anaruhusu kwa wakati mmoja: %d
 multi_device|TV hii haiwezi kuonyesha kituo hiki pamoja na vingine.
-multi_hint|OK kwa sauti yake. OK tena kwa skrini nzima. Shikilia OK kwa zaidi.
+multi_hint|Bonyeza OK ili uone chaguo.
+make_big|Fanya kikubwa
+watch_alone|Tazama hiki pekee
+listen_here|Sikiliza kituo hiki
 football|Kandanda
 sport|Michezo
 news|Habari
@@ -192,6 +196,15 @@ matches|Ndiyo, ni ileile
 playing_on|Inacheza kwenye %s
 tv_lacks|TV haikuipata kwenye wasifu wake
 tv_silent|TV haikujibu
+arrive_title|Kitu kikitumwa wakati wa kucheza
+arrive_desc|TV huuliza kabla ya kubadilisha kinachocheza, na inaweza kukiongeza kwenye Vituo vingi.
+arrive_ask|Uliza kwanza
+arrive_add|Ongeza kwenye Vituo vingi
+arrive_replace|Cheza hiki badala yake
+arrive_wants|%s inataka kucheza kitu hapa
+tv_busy|TV tayari inacheza kitu
+tv_declined|Haikukubaliwa kwenye TV
+tv_accept|Ikubali kwenye TV
 check_updates|Angalia masasisho
 check_note|Huuliza GitHub tu unapobonyeza hapa
 up_to_date|Una toleo jipya zaidi
@@ -219,8 +232,8 @@ tip_own_desc|Mtindo na mpangilio viko kwenye Mipangilio.
 tip_slide|Telezesha kidole kwenye picha
 tip_slide_desc|Upande wa kushoto ni mwangaza, kulia ni sauti.
 tip_send_desc|Tuma unachotazama kwa Stream kwenye TV yako.
-help_multi_desc|Hadi vituo vinne kwa wakati mmoja, ikiwa mtoa huduma wako na kifaa hiki vinaweza.
-help_hear_desc|Chagua kituo ili ukisikie. Kichague tena kwa skrini nzima.
+help_multi_desc|Hadi vituo, filamu au vipindi vinne kwa wakati mmoja, ikiwa mtoa huduma wako na kifaa hiki vinaweza.
+help_hear_desc|Chagua kituo ili ukifanye kikubwa, ukitazame pekee au ukisikie.
 help_guide_desc|Chagua kipindi na Stream itakukumbusha dakika 5 kabla, ikiwa imefunguliwa.
 help_pause|Sitisha TV ya moja kwa moja
 help_pause_desc|Sitisha au rudi nyuma dakika chache. Kiasi gani hutegemea nafasi iliyopo.

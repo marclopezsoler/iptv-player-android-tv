@@ -97,7 +97,8 @@ fun rememberPreview(item: Item?): Preview {
 }
 
 @Composable
-fun PreviewPicture(engine: Engine, modifier: Modifier, playing: Boolean) = key(engine) {
+/** [above] is for a picture that lies over another one. It counts only for a new surface, hence the key. */
+fun PreviewPicture(engine: Engine, modifier: Modifier, playing: Boolean, above: Boolean = false) = key(engine, above) {
     val behind = LocalBehind.current
     var surface by remember { mutableStateOf<SurfaceView?>(null) }
     if (playing && Build.VERSION.SDK_INT >= 33) surface?.let { LaunchedEffect(it, behind) { behind.follow(it) } }
@@ -107,8 +108,9 @@ fun PreviewPicture(engine: Engine, modifier: Modifier, playing: Boolean) = key(e
                 useController = false; layoutParams = ViewGroup.LayoutParams(-1, -1); isFocusable = false; descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
                 setShutterBackgroundColor(Color.BLACK)
                 subtitleView?.visibility = android.view.View.GONE
-                player = engine.player
                 surface = videoSurfaceView as? SurfaceView
+                if (above) surface?.setZOrderMediaOverlay(true)
+                player = engine.player
             }
         }, modifier, onRelease = { it.player = null },
     )

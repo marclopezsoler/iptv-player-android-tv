@@ -12,6 +12,7 @@ recent_series|Serial yang baru ditambahkan
 play|Putar
 resume|Lanjutkan
 start_over|Mulai dari awal
+pause|Jeda
 details|Detail
 add_favourite|Tambahkan ke favorit
 remove_favourite|Hapus dari favorit
@@ -150,12 +151,15 @@ remind_me|OK memasang pengingat
 reminder_set|Pengingat dipasang. Muncul 5 menit sebelumnya jika Stream terbuka.
 reminder_off|Pengingat dihapus
 reminder_keys|OK untuk menonton. Kembali untuk menutup.
-add_channel|Tambah saluran
-change_channel|Ganti saluran
+add_channel|Tambah
+change_channel|Ganti
 remove_channel|Hapus
 multi_limit|Saluran yang diizinkan penyedia Anda secara bersamaan: %d
 multi_device|TV ini tidak dapat menampilkan saluran ini bersama yang lain.
-multi_hint|OK untuk suaranya. OK lagi untuk layar penuh. Tahan OK untuk opsi lain.
+multi_hint|Tekan OK untuk melihat opsi.
+make_big|Perbesar
+watch_alone|Tonton ini saja
+listen_here|Dengarkan saluran ini
 football|Sepak bola
 sport|Olahraga
 news|Berita
@@ -192,6 +196,15 @@ matches|Ya, sama
 playing_on|Diputar di %s
 tv_lacks|TV tidak menemukannya di profilnya
 tv_silent|TV tidak merespons
+arrive_title|Jika ada kiriman saat memutar
+arrive_desc|TV bertanya sebelum mengganti yang sedang diputar, dan bisa menambahkannya ke multitampilan.
+arrive_ask|Tanya dulu
+arrive_add|Tambahkan ke multitampilan
+arrive_replace|Putar ini saja
+arrive_wants|%s ingin memutar sesuatu di sini
+tv_busy|TV sedang memutar sesuatu
+tv_declined|Tidak diterima di TV
+tv_accept|Terima di TV
 check_updates|Periksa pembaruan
 check_note|Bertanya ke GitHub hanya saat Anda menekan ini
 up_to_date|Anda memakai versi terbaru
@@ -219,8 +232,8 @@ tip_own_desc|Gaya dan tata letak ada di Setelan.
 tip_slide|Geser jari di atas gambar
 tip_slide_desc|Sisi kiri untuk kecerahan, kanan untuk volume.
 tip_send_desc|Kirim yang sedang ditonton ke Stream di TV Anda.
-help_multi_desc|Hingga empat saluran sekaligus, jika penyedia dan perangkat ini mampu.
-help_hear_desc|Pilih saluran untuk mendengarnya. Pilih lagi untuk layar penuh.
+help_multi_desc|Hingga empat saluran, film, atau episode sekaligus, jika penyedia dan perangkat ini mampu.
+help_hear_desc|Pilih saluran untuk memperbesar, menonton itu saja, atau mendengarnya.
 help_guide_desc|Pilih acara dan Stream mengingatkan 5 menit sebelumnya, jika sedang terbuka.
 help_pause|Jeda TV langsung
 help_pause_desc|Jeda atau mundur beberapa menit. Seberapa jauh tergantung ruang kosong.

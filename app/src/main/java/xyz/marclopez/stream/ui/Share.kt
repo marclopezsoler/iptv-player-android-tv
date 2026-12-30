@@ -135,23 +135,29 @@ fun SharePanel(m: ScreenMemory, modifier: Modifier, what: () -> Handed?, onPlayi
     val nearby = LocalApp.current.nearby
     var tvs by remember { mutableStateOf<List<Tv>>(emptyList()) }
     var chosen by remember { mutableStateOf<Tv?>(null) }
+    /** The TV that is playing something else, and whether this could go beside it. */
+    var taken by remember { mutableStateOf<Pair<Tv, Boolean>?>(null) }
+    var how by remember { mutableStateOf("") }
     var problem by remember { mutableStateOf<String?>(null) }
     val help = stringResource(R.string.phone_help, stringResource(R.string.settings), stringResource(R.string.play_from_phone))
-    val lacks = stringResource(R.string.tv_lacks); val silent = stringResource(R.string.tv_silent)
+    val lacks = stringResource(R.string.tv_lacks); val silent = stringResource(R.string.tv_silent); val declined = stringResource(R.string.tv_declined)
     LaunchedEffect(Unit) { nearby.look { tvs = it } }
     LaunchedEffect(chosen) {
         val tv = chosen ?: return@LaunchedEffect
         problem = null
-        var answer = what()?.let { nearby.send(tv, it) } ?: Answer.MISSING
+        suspend fun send() = what()?.let { nearby.send(tv, it.copy(how = how)) } ?: Answer.MISSING
+        var answer = send()
         // First time, or the TV has forgotten this phone.
-        if (answer == Answer.STRANGER) answer = if (nearby.pair(tv)) what()?.let { nearby.send(tv, it) } ?: Answer.MISSING else Answer.STRANGER
+        if (answer == Answer.STRANGER) answer = if (nearby.pair(tv)) send() else Answer.STRANGER
         when (answer) {
             Answer.PLAYING -> onPlaying(tv.name)
             Answer.MISSING -> problem = lacks
             Answer.SILENT -> problem = silent
             Answer.STRANGER -> problem = help
+            Answer.BUSY, Answer.FULL -> taken = tv to (answer == Answer.BUSY)
+            Answer.DECLINED -> problem = declined
         }
-        chosen = null
+        chosen = null; how = ""
     }
     DisposableEffect(Unit) { onDispose { nearby.asking?.answer?.complete(false) } }
     val asking = nearby.asking
@@ -162,7 +168,18 @@ fun SharePanel(m: ScreenMemory, modifier: Modifier, what: () -> Handed?, onPlayi
                 Text(stringResource(R.string.play_on_tv), style = Type.row)
                 if (tvs.isEmpty() || chosen != null) CircularProgressIndicator(Modifier.size(18.dp), Color.White, 2.dp)
             }
-            for (tv in tvs) if (!tv.phone) Focusable(m, tv.id, { if (chosen == null) chosen = tv }, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
+            val other = taken
+            if (other != null) {
+                Text(other.first.name, style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.tv_busy), Modifier.padding(top = 4.dp, bottom = 14.dp), style = Type.row)
+                fun go(as_: String) { taken = null; how = as_; chosen = other.first }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill(m, "instead", stringResource(R.string.arrive_replace), { go(Handed.INSTEAD) }, icon = Ph.Play)
+                    if (other.second) Pill(m, "beside", stringResource(R.string.arrive_add), { go(Handed.BESIDE) }, icon = Ph.Grid)
+                    Pill(m, "leave", stringResource(R.string.cancel), { taken = null })
+                }
+            } else if (chosen != null && how.isNotEmpty()) Text(stringResource(R.string.tv_accept), Modifier.padding(vertical = 8.dp), style = Type.row)
+            else for (tv in tvs) if (!tv.phone) Focusable(m, tv.id, { if (chosen == null) chosen = tv }, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
                 Row(Modifier.fillMaxWidth().wash(if (focused || chosen == tv) Color(0x38FFFFFF) else Color(0x00FFFFFF)).padding(horizontal = 12.dp, vertical = 13.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                     Sign(Ph.Tv, null, 22.dp, Ink.text)
                     Text(tv.name, Modifier.weight(1f), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)

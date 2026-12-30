@@ -35,7 +35,7 @@ import java.security.GeneralSecurityException
 import kotlin.coroutines.resume
 
 /** A TV with Stream open on the same network. */
-data class Tv(val id: String, val name: String, val host: InetAddress, val port: Int, /** It only answers for syncing and shared files; nothing can be played on it. */ val phone: Boolean = false)
+data class Tv(val id: String, val name: String, val host: InetAddress, val port: Int, /** It only answers for syncing and shared files; nothing can be played on it. */ val phone: Boolean = false, /** It can tell that something is playing on it. */ val asks: Boolean = false)
 
 /** Phones and TVs find and trust each other here, without anybody in between. */
 class Nearby(private val context: Context, private val secrets: Secrets) {
@@ -72,7 +72,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     }
 
     /** On a TV, until cancelled: can be found by phones, and plays what a trusted one sends. */
-    suspend fun serve(phone: Boolean = false, book: () -> Book?, play: suspend (Handed) -> Boolean?) = withContext(Dispatchers.IO) {
+    suspend fun serve(phone: Boolean = false, book: () -> Book?, play: suspend (Handed, Paired) -> Answer) = withContext(Dispatchers.IO) {
         // The same place every time if it is free, so that others find it without searching.
         val server = try { ServerSocket(PORT) } catch (_: IOException) { try { ServerSocket(0) } catch (_: IOException) { return@withContext } }
         val sign = object : NsdManager.RegistrationListener {
@@ -81,7 +81,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
             override fun onServiceUnregistered(i: NsdServiceInfo) = Unit
             override fun onUnregistrationFailed(i: NsdServiceInfo, e: Int) = Unit
         }
-        val info = NsdServiceInfo().apply { serviceName = me.id; serviceType = TYPE; port = server.localPort; setAttribute("name", me.name); if (phone) setAttribute("phone", "1") }
+        val info = NsdServiceInfo().apply { serviceName = me.id; serviceType = TYPE; port = server.localPort; setAttribute("name", me.name); setAttribute("asks", "1"); if (phone) setAttribute("phone", "1") }
         port = server.localPort
         val readers = Readers(context)
         val up = runCatching { nsd.registerService(info, NsdManager.PROTOCOL_DNS_SD, sign) }.isSuccess
@@ -136,7 +136,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
             override fun onServiceResolved(r: NsdServiceInfo) {
                 val host = r.host?.takeIf(Link::near)
                 val name = r.attributes["name"]?.let { Link.clean(String(it)) }.orEmpty().ifEmpty { "TV" }
-                if (c.isActive) c.resume(host?.let { Tv(i.serviceName, name, it, r.port, r.attributes["phone"] != null) })
+                if (c.isActive) c.resume(host?.let { Tv(i.serviceName, name, it, r.port, r.attributes["phone"] != null, r.attributes["asks"] != null) })
             }
         }
         if (runCatching { nsd.resolveService(i, r) }.isFailure && c.isActive) c.resume(null)
@@ -150,7 +150,9 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
 
     suspend fun send(tv: Tv, what: Handed): Answer {
         val p = trusted.find { it.id == tv.id } ?: return Answer.STRANGER
-        return reach(tv, 40_000) { Link.send(it, me, p, what) } ?: Answer.SILENT
+        // An older TV would not understand the question.
+        val said = what.copy(how = if (!tv.asks) "" else what.how.ifEmpty { Handed.ASKS })
+        return reach(tv, 80_000) { Link.send(it, me, p, said) } ?: Answer.SILENT
     }
 
     private val one = Mutex()

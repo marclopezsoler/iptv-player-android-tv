@@ -52,16 +52,27 @@ class Alerts(private val app: StreamApp, private val nav: Navigator, private val
     /** Something locked: shown without its name. */
     var veiled by mutableStateOf(false)
     var shownAt = 0L
+    /** Another device wants to play something here. */
+    var visit by mutableStateOf<Visit?>(null)
     var sleepy by mutableStateOf(false)
     private var swallow: Key? = null
 
-    fun key(e: KeyEvent): Boolean {
+    fun key(e: KeyEvent, rtl: Boolean): Boolean {
         if (e.type == KeyEventType.KeyUp) return (swallow == e.key).also { if (it) swallow = null }
         if (e.key == swallow) return true // still held
         app.resting = false
         if (sleepy) { sleepy = false; app.sleepAt = null; swallow = e.key; return true }
-        val r = due ?: return false
         val ok = e.key == Key.DirectionCenter || e.key == Key.Enter
+        visit?.let { v ->
+            val by = when (e.key) { Key.DirectionLeft -> -1; Key.DirectionRight -> 1; Key.DirectionUp, Key.DirectionDown -> 0; else -> null }
+            if (by != null) { v.at = (v.at + if (rtl) -by else by).coerceIn(v.choices.indices); return true }
+            if (ok && (e.nativeKeyEvent.repeatCount > 0 || System.currentTimeMillis() - v.shownAt < 1200)) return false
+            if (!ok && e.key != Key.Back) return false
+            swallow = e.key
+            v.answer.complete(if (ok) v.choices[v.at] else null)
+            return true
+        }
+        val r = due ?: return false
         // It may have appeared in the very moment OK was pressed for something else.
         if (ok && System.currentTimeMillis() - shownAt < 1200) return false
         if (!ok && e.key != Key.Back) return false
@@ -137,6 +148,7 @@ fun BellPermission(app: StreamApp, nav: Navigator, profile: Profile?) {
 @Composable
 fun BoxScope.AlertCards(a: Alerts) {
     if (a.sleepy) Toast(stringResource(R.string.sleep_soon), Modifier.align(Alignment.BottomCenter))
+    a.visit?.let { return VisitCard(it) }
     a.due?.let { r ->
         Appear(r, dy = (-16).dp, modifier = Modifier.align(Alignment.TopCenter).padding(top = 28.dp)) {
             Row(Modifier.then(if (Hand.touch) Modifier.safeDrawingPadding().padding(horizontal = 16.dp).clickable { a.open(r) } else Modifier).widthIn(max = 620.dp).glass(tone = .6f).padding(horizontal = 22.dp, vertical = 14.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {

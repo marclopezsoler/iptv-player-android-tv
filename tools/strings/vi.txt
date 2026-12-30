@@ -12,6 +12,7 @@ recent_series|Phim bộ mới thêm
 play|Phát
 resume|Tiếp tục
 start_over|Xem từ đầu
+pause|Tạm dừng
 details|Chi tiết
 add_favourite|Thêm vào mục yêu thích
 remove_favourite|Xóa khỏi mục yêu thích
@@ -150,12 +151,15 @@ remind_me|OK để đặt lời nhắc
 reminder_set|Đã đặt lời nhắc. Lời nhắc hiện trước 5 phút nếu Stream đang mở.
 reminder_off|Đã xóa lời nhắc
 reminder_keys|OK để xem. Quay lại để đóng.
-add_channel|Thêm kênh
-change_channel|Đổi kênh
+add_channel|Thêm
+change_channel|Đổi
 remove_channel|Gỡ bỏ
 multi_limit|Số kênh nhà cung cấp của bạn cho phép cùng lúc: %d
 multi_device|TV này không thể hiển thị kênh này cùng với các kênh khác.
-multi_hint|OK để nghe tiếng. OK lần nữa để xem toàn màn hình. Giữ OK để xem thêm.
+multi_hint|Nhấn OK để xem tùy chọn.
+make_big|Phóng to
+watch_alone|Chỉ xem kênh này
+listen_here|Nghe kênh này
 football|Bóng đá
 sport|Thể thao
 news|Tin tức
@@ -192,6 +196,15 @@ matches|Có, giống nhau
 playing_on|Đang phát trên %s
 tv_lacks|TV không tìm thấy nội dung này trong hồ sơ của nó
 tv_silent|TV không phản hồi
+arrive_title|Nếu có nội dung gửi đến khi đang phát
+arrive_desc|TV hỏi trước khi thay nội dung đang phát, và có thể thêm vào Nhiều kênh.
+arrive_ask|Hỏi trước
+arrive_add|Thêm vào Nhiều kênh
+arrive_replace|Phát thay thế
+arrive_wants|%s muốn phát ở đây
+tv_busy|TV đang phát nội dung khác
+tv_declined|Không được chấp nhận trên TV
+tv_accept|Hãy chấp nhận trên TV
 check_updates|Kiểm tra bản cập nhật
 check_note|Chỉ hỏi GitHub khi bạn nhấn vào đây
 up_to_date|Bạn đang dùng phiên bản mới nhất
@@ -219,8 +232,8 @@ tip_own_desc|Phong cách và bố cục nằm trong Cài đặt.
 tip_slide|Vuốt trên hình
 tip_slide_desc|Bên trái chỉnh độ sáng, bên phải chỉnh âm lượng.
 tip_send_desc|Gửi nội dung đang xem đến Stream trên TV của bạn.
-help_multi_desc|Tối đa bốn kênh cùng lúc, nếu nhà cung cấp và thiết bị này cho phép.
-help_hear_desc|Chọn một kênh để nghe tiếng. Chọn lại để xem toàn màn hình.
+help_multi_desc|Tối đa bốn kênh, phim hoặc tập cùng lúc, nếu nhà cung cấp và thiết bị này cho phép.
+help_hear_desc|Chọn một kênh để phóng to, xem riêng hoặc nghe tiếng.
 help_guide_desc|Chọn một chương trình, Stream sẽ nhắc trước 5 phút nếu đang mở.
 help_pause|Tạm dừng truyền hình trực tiếp
 help_pause_desc|Tạm dừng hoặc lùi lại vài phút. Được bao lâu tùy vào dung lượng trống.

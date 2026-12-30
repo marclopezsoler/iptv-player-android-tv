@@ -12,6 +12,7 @@ recent_series|Nýlega bætt við: þáttaraðir
 play|Spila
 resume|Halda áfram
 start_over|Frá byrjun
+pause|Gera hlé
 details|Nánar
 add_favourite|Bæta í uppáhald
 remove_favourite|Fjarlægja úr uppáhaldi
@@ -150,12 +151,15 @@ remind_me|OK stillir áminningu
 reminder_set|Áminning stillt. Hún birtist 5 mínútum áður ef Stream er opið.
 reminder_off|Áminning fjarlægð
 reminder_keys|OK til að horfa. Til baka til að loka.
-add_channel|Bæta við rás
-change_channel|Skipta um rás
+add_channel|Bæta við
+change_channel|Skipta
 remove_channel|Fjarlægja
 multi_limit|Rásir sem þjónustan þín leyfir í einu: %d
 multi_device|Þetta sjónvarp getur ekki sýnt þessa rás með hinum.
-multi_hint|OK fyrir hljóðið. Aftur OK fyrir allan skjáinn. Haltu OK inni fyrir meira.
+multi_hint|Ýttu á OK til að sjá valkosti.
+make_big|Stækka
+watch_alone|Horfa aðeins á þessa
+listen_here|Hlusta á þessa rás
 football|Fótbolti
 sport|Íþróttir
 news|Fréttir
@@ -192,6 +196,15 @@ matches|Já, það er eins
 playing_on|Spilast í %s
 tv_lacks|Sjónvarpið fann þetta ekki í prófílnum sínum
 tv_silent|Sjónvarpið svaraði ekki
+arrive_title|Ef eitthvað er sent meðan á spilun stendur
+arrive_desc|Sjónvarpið spyr áður en það skiptir út því sem er í gangi og getur bætt því við Margar rásir.
+arrive_ask|Spyrja fyrst
+arrive_add|Bæta við Margar rásir
+arrive_replace|Spila í staðinn
+arrive_wants|%s vill spila eitthvað hér
+tv_busy|Sjónvarpið er þegar að spila eitthvað
+tv_declined|Ekki samþykkt í sjónvarpinu
+tv_accept|Samþykktu það í sjónvarpinu
 check_updates|Leita að uppfærslum
 check_note|Spyr GitHub aðeins þegar þú ýtir hér
 up_to_date|Þú ert með nýjustu útgáfuna
@@ -219,8 +232,8 @@ tip_own_desc|Stíll og uppröðun eru í Stillingum.
 tip_slide|Strjúktu yfir myndina
 tip_slide_desc|Vinstri hlið fyrir birtu, hægri fyrir hljóðstyrk.
 tip_send_desc|Sendu það sem þú horfir á í Stream í sjónvarpinu.
-help_multi_desc|Allt að fjórar rásir í einu, ef þjónustan þín og þetta tæki ráða við það.
-help_hear_desc|Veldu rás til að heyra í henni. Veldu hana aftur til að fylla skjáinn.
+help_multi_desc|Allt að fjórar rásir, kvikmyndir eða þættir í einu, ef þjónustan þín og þetta tæki ráða við það.
+help_hear_desc|Veldu rás til að stækka hana, horfa á hana eina eða heyra í henni.
 help_guide_desc|Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður, ef það er opið.
 help_pause|Settu beina útsendingu á bið
 help_pause_desc|Settu á bið eða farðu nokkrar mínútur aftur. Hve langt fer eftir lausu plássi.

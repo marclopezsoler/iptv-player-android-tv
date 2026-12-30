@@ -12,6 +12,7 @@ recent_series|Nesen pievienotie seriāli
 play|Atskaņot
 resume|Turpināt
 start_over|No sākuma
+pause|Pauze
 details|Informācija
 add_favourite|Pievienot izlasei
 remove_favourite|Noņemt no izlases
@@ -150,12 +151,15 @@ remind_me|OK iestata atgādinājumu
 reminder_set|Atgādinājums iestatīts. Tas parādīsies 5 minūtes iepriekš, ja Stream ir atvērts.
 reminder_off|Atgādinājums noņemts
 reminder_keys|OK, lai skatītos. Atpakaļ, lai aizvērtu.
-add_channel|Pievienot kanālu
-change_channel|Mainīt kanālu
+add_channel|Pievienot
+change_channel|Mainīt
 remove_channel|Noņemt
 multi_limit|Kanāli, ko pakalpojuma sniedzējs atļauj vienlaikus: %d
 multi_device|Šis televizors nevar rādīt šo kanālu kopā ar pārējiem.
-multi_hint|OK skaņai. Vēlreiz OK pilnekrānam. Turiet OK, lai redzētu vairāk.
+multi_hint|Nospiediet OK, lai redzētu iespējas.
+make_big|Palielināt
+watch_alone|Skatīties tikai šo
+listen_here|Klausīties šo kanālu
 football|Futbols
 sport|Sports
 news|Ziņas
@@ -192,6 +196,15 @@ matches|Jā, tas pats
 playing_on|Atskaņo ierīcē %s
 tv_lacks|Televizors to neatrada savā profilā
 tv_silent|Televizors neatbildēja
+arrive_title|Ja atskaņošanas laikā kaut kas tiek nosūtīts
+arrive_desc|Televizors jautā, pirms aizstāj to, kas tiek rādīts, un var to pievienot skatam “Vairāki kanāli”.
+arrive_ask|Vispirms jautāt
+arrive_add|Pievienot skatam “Vairāki kanāli”
+arrive_replace|Atskaņot tā vietā
+arrive_wants|%s vēlas šeit kaut ko atskaņot
+tv_busy|Televizors jau kaut ko atskaņo
+tv_declined|Televizorā netika pieņemts
+tv_accept|Pieņemiet to televizorā
 check_updates|Meklēt atjauninājumus
 check_note|Jautā GitHub tikai tad, kad nospiežat šo
 up_to_date|Jums ir jaunākā versija
@@ -219,8 +232,8 @@ tip_own_desc|Stils un izkārtojums ir Iestatījumos.
 tip_slide|Velciet pa attēlu
 tip_slide_desc|Kreisā puse spilgtumam, labā skaļumam.
 tip_send_desc|Nosūtiet skatīto uz Stream televizorā.
-help_multi_desc|Līdz četriem kanāliem vienlaikus, ja to ļauj pakalpojuma sniedzējs un šī ierīce.
-help_hear_desc|Izvēlieties kanālu, ko dzirdēt. Izvēlieties vēlreiz, lai skatītu pilnekrānā.
+help_multi_desc|Līdz četriem kanāliem, filmām vai sērijām vienlaikus, ja to ļauj pakalpojuma sniedzējs un šī ierīce.
+help_hear_desc|Izvēlieties kanālu, ko palielināt, skatīties atsevišķi vai dzirdēt.
 help_guide_desc|Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš, ja būs atvērta.
 help_pause|Apturiet tiešraidi
 help_pause_desc|Apturiet vai atgriezieties dažas minūtes atpakaļ. Cik tālu, atkarīgs no brīvās vietas.

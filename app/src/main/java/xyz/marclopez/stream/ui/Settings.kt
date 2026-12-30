@@ -112,6 +112,10 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             if (!Hand.touch) Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), on = prefs.matchRate) { prefs.matchRate = !prefs.matchRate }
             if (!Hand.phone) Setting(m, "preview", stringResource(R.string.live_preview), null, on = prefs.livePreview) { prefs.livePreview = !prefs.livePreview }
             if (!Hand.touch) Setting(m, "phones", stringResource(R.string.play_from_phone), null, LocalApp.current.nearby.trusted.size.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Phones) }
+            if (!Hand.touch) {
+                val title = stringResource(R.string.arrive_title); val options = Arrival.entries.map { Option(it.name, stringResource(it.label)) }
+                Setting(m, "arrival", title, null, stringResource(prefs.arrival.label)) { nav.push(Route.Choose(title, options, prefs.arrival.name) { prefs.arrival = Arrival.valueOf(it) }) }
+            }
             Setting(m, "sync", stringResource(R.string.sync), stringResource(R.string.sync_desc), LocalApp.current.nearby.trusted.count { it.sync }.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Sync) }
             Setting(m, "startLast", stringResource(R.string.start_last), null, on = prefs.startLast) { prefs.startLast = !prefs.startLast }
             Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), on = prefs.alwaysDecode) { prefs.alwaysDecode = !prefs.alwaysDecode }

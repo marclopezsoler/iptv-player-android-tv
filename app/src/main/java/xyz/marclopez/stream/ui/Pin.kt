@@ -48,7 +48,7 @@ fun Route.holds(profile: Long): List<Held> {
         is Route.Past -> channel.held()
         is Route.CatchUp -> channel.held()
         is Route.Station -> channel.held()
-        is Route.Multi -> start.flatMap { it.held() }
+        is Route.Multi -> start.flatMap { it.item.held() }
         is Route.Lists -> item?.held().orEmpty()
         is Route.Naming -> item?.held().orEmpty()
         is Route.All -> listOfNotNull(category?.let { Held(it.profileId, kind, it.remoteId, true) })

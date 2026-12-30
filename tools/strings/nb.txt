@@ -12,6 +12,7 @@ recent_series|Nylig tillagte serier
 play|Spill av
 resume|Fortsett
 start_over|Fra begynnelsen
+pause|Pause
 details|Detaljer
 add_favourite|Legg til i favoritter
 remove_favourite|Fjern fra favoritter
@@ -150,12 +151,15 @@ remind_me|OK setter en påminnelse
 reminder_set|Påminnelse satt. Den vises 5 minutter før hvis Stream er åpen.
 reminder_off|Påminnelse fjernet
 reminder_keys|OK for å se. Tilbake for å lukke.
-add_channel|Legg til kanal
-change_channel|Bytt kanal
+add_channel|Legg til
+change_channel|Bytt
 remove_channel|Fjern
 multi_limit|Kanaler leverandøren din tillater samtidig: %d
 multi_device|Denne TV-en kan ikke vise denne kanalen sammen med de andre.
-multi_hint|OK for lyden. OK igjen for fullskjerm. Hold inne OK for mer.
+multi_hint|Trykk OK for å se valgene.
+make_big|Gjør stor
+watch_alone|Se bare denne
+listen_here|Hør på denne kanalen
 football|Fotball
 sport|Sport
 news|Nyheter
@@ -192,6 +196,15 @@ matches|Ja, det er det samme
 playing_on|Spilles av på %s
 tv_lacks|TV-en fant det ikke i profilen sin
 tv_silent|TV-en svarte ikke
+arrive_title|Hvis noe sendes under avspilling
+arrive_desc|TV-en spør før den erstatter det som går, og kan legge det til i Flere kanaler.
+arrive_ask|Spør først
+arrive_add|Legg til i Flere kanaler
+arrive_replace|Spill av i stedet
+arrive_wants|%s vil spille av noe her
+tv_busy|TV-en spiller allerede av noe
+tv_declined|Ikke godtatt på TV-en
+tv_accept|Godta det på TV-en
 check_updates|Se etter oppdateringer
 check_note|Spør GitHub bare når du trykker her
 up_to_date|Du har den nyeste versjonen
@@ -219,8 +232,8 @@ tip_own_desc|Stil og oppsett finner du i Innstillinger.
 tip_slide|Dra over bildet
 tip_slide_desc|Venstre side for lysstyrke, høyre for volum.
 tip_send_desc|Send det du ser på, til Stream på TV-en din.
-help_multi_desc|Opptil fire kanaler samtidig, hvis leverandøren og enheten klarer det.
-help_hear_desc|Velg en kanal for å høre den. Velg den igjen for fullskjerm.
+help_multi_desc|Opptil fire kanaler, filmer eller episoder samtidig, hvis leverandøren og enheten klarer det.
+help_hear_desc|Velg en kanal for å gjøre den stor, se den alene eller høre den.
 help_guide_desc|Velg et program, så minner Stream deg på det 5 minutter før, hvis appen er åpen.
 help_pause|Sett direktesendt TV på pause
 help_pause_desc|Sett på pause eller gå noen minutter tilbake. Hvor langt avhenger av ledig plass.

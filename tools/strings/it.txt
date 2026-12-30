@@ -12,6 +12,7 @@ recent_series|Serie aggiunte di recente
 play|Riproduci
 resume|Riprendi
 start_over|Dall'inizio
+pause|Pausa
 details|Dettagli
 add_favourite|Aggiungi ai preferiti
 remove_favourite|Rimuovi dai preferiti
@@ -150,12 +151,15 @@ remind_me|OK imposta un promemoria
 reminder_set|Promemoria impostato. Appare 5 minuti prima, se Stream è aperto.
 reminder_off|Promemoria rimosso
 reminder_keys|OK per guardare. Indietro per chiudere.
-add_channel|Aggiungi canale
-change_channel|Cambia canale
+add_channel|Aggiungi
+change_channel|Cambia
 remove_channel|Rimuovi
 multi_limit|Canali che il tuo fornitore consente contemporaneamente: %d
 multi_device|Questo televisore non può mostrare questo canale insieme agli altri.
-multi_hint|OK per l'audio. Ancora OK per lo schermo intero. Tieni premuto OK per altro.
+multi_hint|Premi OK per le opzioni.
+make_big|Ingrandisci
+watch_alone|Guarda solo questo
+listen_here|Ascolta questo canale
 football|Calcio
 sport|Sport
 news|Notizie
@@ -192,6 +196,15 @@ matches|Sì, è lo stesso
 playing_on|In riproduzione su %s
 tv_lacks|La TV non l'ha trovato nel suo profilo
 tv_silent|La TV non ha risposto
+arrive_title|Se arriva qualcosa durante la riproduzione
+arrive_desc|La TV chiede prima di sostituire ciò che è in onda, e può aggiungerlo al multischermo.
+arrive_ask|Chiedi prima
+arrive_add|Aggiungi al multischermo
+arrive_replace|Riproduci al suo posto
+arrive_wants|%s vuole riprodurre qui
+tv_busy|La TV sta già riproducendo qualcosa
+tv_declined|Non accettato sulla TV
+tv_accept|Accettalo sulla TV
 check_updates|Cerca aggiornamenti
 check_note|Chiede a GitHub solo quando premi qui
 up_to_date|Hai l'ultima versione
@@ -219,8 +232,8 @@ tip_own_desc|Stile e disposizione sono nelle Impostazioni.
 tip_slide|Scorri sull'immagine
 tip_slide_desc|Lato sinistro per la luminosità, destro per il volume.
 tip_send_desc|Invia quello che guardi a Stream sulla tua TV.
-help_multi_desc|Fino a quattro canali insieme, se il tuo fornitore e questo dispositivo lo permettono.
-help_hear_desc|Scegli un canale per sentirlo. Sceglilo di nuovo per lo schermo intero.
+help_multi_desc|Fino a quattro canali, film o episodi insieme, se il tuo fornitore e questo dispositivo lo permettono.
+help_hear_desc|Scegli un canale per ingrandirlo, guardarlo da solo o sentirlo.
 help_guide_desc|Scegli un programma e Stream ti avvisa 5 minuti prima, se è aperto.
 help_pause|Metti in pausa la diretta
 help_pause_desc|Metti in pausa o torna indietro di qualche minuto. Quanto dipende dallo spazio libero.

@@ -12,6 +12,7 @@ recent_series|Nedavno dodane serije
 play|Pokreni
 resume|Nastavi
 start_over|Od početka
+pause|Pauza
 details|Detalji
 add_favourite|Dodaj u favorite
 remove_favourite|Ukloni iz favorita
@@ -150,12 +151,15 @@ remind_me|OK postavlja podsjetnik
 reminder_set|Podsjetnik postavljen. Pojavit će se 5 minuta prije ako je Stream otvoren.
 reminder_off|Podsjetnik uklonjen
 reminder_keys|OK za gledanje. Natrag za zatvaranje.
-add_channel|Dodaj kanal
-change_channel|Promijeni kanal
+add_channel|Dodaj
+change_channel|Promijeni
 remove_channel|Ukloni
 multi_limit|Broj kanala koje davatelj dopušta istodobno: %d
 multi_device|Ovaj televizor ne može prikazati ovaj kanal zajedno s ostalima.
-multi_hint|OK za zvuk. Ponovno OK za cijeli zaslon. Držite OK za više.
+multi_hint|Pritisnite OK za opcije.
+make_big|Povećaj
+watch_alone|Gledaj samo ovaj
+listen_here|Slušaj ovaj kanal
 football|Nogomet
 sport|Sport
 news|Vijesti
@@ -192,6 +196,15 @@ matches|Da, isti je
 playing_on|Reproducira se na %s
 tv_lacks|TV to nije pronašao u svojem profilu
 tv_silent|TV nije odgovorio
+arrive_title|Ako se nešto pošalje tijekom reprodukcije
+arrive_desc|TV pita prije nego što zamijeni ono što se gleda i može to dodati u Više kanala.
+arrive_ask|Prvo pitaj
+arrive_add|Dodaj u Više kanala
+arrive_replace|Reproduciraj umjesto toga
+arrive_wants|%s želi ovdje nešto reproducirati
+tv_busy|TV već nešto reproducira
+tv_declined|Nije prihvaćeno na TV-u
+tv_accept|Prihvatite na TV-u
 check_updates|Provjeri ažuriranja
 check_note|Pita GitHub samo kad ovo pritisnete
 up_to_date|Imate najnoviju verziju
@@ -219,8 +232,8 @@ tip_own_desc|Stil i raspored nalaze se u Postavkama.
 tip_slide|Povucite prstom po slici
 tip_slide_desc|Lijeva strana za svjetlinu, desna za glasnoću.
 tip_send_desc|Pošaljite ono što gledate u Stream na televizoru.
-help_multi_desc|Do četiri kanala odjednom, ako to mogu vaš pružatelj i ovaj uređaj.
-help_hear_desc|Odaberite kanal da biste ga čuli. Odaberite ga ponovno za cijeli zaslon.
+help_multi_desc|Do četiri kanala, filma ili epizode odjednom, ako to mogu vaš pružatelj i ovaj uređaj.
+help_hear_desc|Odaberite kanal da biste ga povećali, gledali samo njega ili ga čuli.
 help_guide_desc|Odaberite emisiju i Stream će vas podsjetiti 5 minuta prije, ako je otvoren.
 help_pause|Pauzirajte TV uživo
 help_pause_desc|Pauzirajte ili se vratite nekoliko minuta. Koliko, ovisi o slobodnom prostoru.

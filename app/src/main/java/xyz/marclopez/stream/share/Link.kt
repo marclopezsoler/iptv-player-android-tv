@@ -33,15 +33,21 @@ import javax.crypto.Mac
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
-/** What a phone hands to a TV: which title, never an address or a login. The TV looks it up in its own profile. */
+/**
+ * What a phone hands to a TV: which title, never an address or a login. The TV looks it up in its own profile.
+ * [how] it should start while something else plays there: [ASKS] to be told so first, [INSTEAD] of it or [BESIDE] it. An older phone says nothing.
+ */
 @Serializable
-data class Handed(val kind: String, val key: String, val title: String, val season: Int = 0, val number: Int = 0, val at: Long = 0)
+data class Handed(val kind: String, val key: String, val title: String, val season: Int = 0, val number: Int = 0, val at: Long = 0, val how: String = "") {
+    companion object { const val ASKS = "?"; const val INSTEAD = "instead"; const val BESIDE = "beside" }
+}
 
 /** A device this one trusts. [id] is what the other calls itself, [key] a secret only the two know. */
 @Serializable
 data class Paired(val id: String, val key: String, val name: String, val sync: Boolean = false, val last: Long = 0, val host: String = "", val port: Int = 0)
 
-enum class Answer { PLAYING, MISSING, STRANGER, SILENT }
+/** [BUSY] when something else plays there, [FULL] when nothing can be added to it either, [DECLINED] by whoever sits in front of it. */
+enum class Answer(val code: Int) { MISSING(0), PLAYING(1), /** It only listens for syncing, and Stream is not on its screen. */ SILENT(2), BUSY(3), FULL(4), DECLINED(5), STRANGER(-1) }
 
 /** How it went: [NOTHING] when the two have no profile in common, [REFUSED] when the other side has not turned it on. */
 enum class Synced { DONE, NOTHING, REFUSED, SILENT }
@@ -154,9 +160,10 @@ object Link {
         if (theirs.isEmpty()) return Answer.STRANGER
         val k = session(tv, part, theirs)
         o.put(seal(k, "to tv", Json.encodeToString(what).toByteArray()))
-        s.soTimeout = 25_000 // the TV may have to ask its provider for the episodes
-        // 2: it only listens for syncing, and Stream is not on its screen.
-        return when (open(k, "to phone", i.take()).singleOrNull()?.toInt()) { 1 -> Answer.PLAYING; 2 -> Answer.SILENT; else -> Answer.MISSING }
+        // The TV may have to ask its provider for the episodes, and then whoever is in front of it.
+        s.soTimeout = if (what.how == Handed.INSTEAD || what.how == Handed.BESIDE) 70_000 else 25_000
+        val code = open(k, "to phone", i.take()).singleOrNull()?.toInt()
+        return Answer.entries.find { it.code == code } ?: Answer.MISSING
     }
 
     internal fun DataOutputStream.page(k: SecretKeySpec, way: String, text: String) {
@@ -237,7 +244,7 @@ object Link {
     class Sharing(val lender: Lender, val port: Int, val met: (Paired, Int) -> Unit = { _, _ -> }, val hold: () -> Unit = {})
 
     /** On the TV: one visitor. [pairing] is null unless the viewer opened the screen for it. */
-    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, play: suspend (Handed) -> Boolean?) {
+    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, play: suspend (Handed, Paired) -> Answer) {
         val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
         when (String(i.take())) {
             PAIR -> if (pairing != null) pair(s, me, false, pairing)?.let(paired)
@@ -247,7 +254,10 @@ object Link {
                 val mine = nonce(); o.put(mine)
                 val k = session(phone, part, mine)
                 val what = Json.decodeFromString<Handed>(String(open(k, "to tv", i.take())))
-                o.put(seal(k, "to phone", byteArrayOf(when (play(what)) { true -> 1; false -> 0; null -> 2 })))
+                o.put(seal(k, "to phone", byteArrayOf(play(what, phone).let {
+                    // An older phone knows only the first three.
+                    if (what.how.isEmpty() && it.code > 2) Answer.SILENT else it
+                }.code.toByte())))
             }
             // Both sides have to have turned it on.
             SYNC -> {

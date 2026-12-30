@@ -12,6 +12,7 @@ recent_series|Mga bagong dagdag na serye
 play|I-play
 resume|Ituloy
 start_over|Magsimula ulit
+pause|I-pause
 details|Mga Detalye
 add_favourite|Idagdag sa mga paborito
 remove_favourite|Alisin sa mga paborito
@@ -150,12 +151,15 @@ remind_me|OK para magtakda ng paalala
 reminder_set|Naitakda ang paalala. Lalabas ito 5 minuto bago magsimula, kung bukas ang Stream.
 reminder_off|Inalis ang paalala
 reminder_keys|OK para manood. Bumalik para isara.
-add_channel|Magdagdag ng channel
-change_channel|Palitan ang channel
+add_channel|Magdagdag
+change_channel|Palitan
 remove_channel|Alisin
 multi_limit|Mga channel na sabay-sabay na pinapayagan ng provider mo: %d
 multi_device|Hindi maipapakita ng TV na ito ang channel na ito kasabay ng iba.
-multi_hint|OK para sa tunog. OK ulit para sa full screen. Pindutin nang matagal ang OK para sa iba pa.
+multi_hint|Pindutin ang OK para sa mga opsyon.
+make_big|Palakihin
+watch_alone|Ito lang ang panoorin
+listen_here|Pakinggan ang channel na ito
 football|Football
 sport|Sport
 news|Balita
@@ -192,6 +196,15 @@ matches|Oo, pareho
 playing_on|Nagpe-play sa %s
 tv_lacks|Hindi ito nahanap ng TV sa profile nito
 tv_silent|Hindi sumagot ang TV
+arrive_title|Kung may ipinadala habang may pine-play
+arrive_desc|Nagtatanong muna ang TV bago palitan ang pine-play, at puwede itong idagdag sa multiview.
+arrive_ask|Magtanong muna
+arrive_add|Idagdag sa multiview
+arrive_replace|Ito na lang ang i-play
+arrive_wants|Gustong mag-play dito ng %s
+tv_busy|May pine-play na ang TV
+tv_declined|Hindi tinanggap sa TV
+tv_accept|Tanggapin ito sa TV
 check_updates|Tingnan kung may update
 check_note|Nagtatanong lang sa GitHub kapag pinindot mo ito
 up_to_date|Nasa iyo ang pinakabagong bersyon
@@ -219,8 +232,8 @@ tip_own_desc|Nasa Mga Setting ang istilo at layout.
 tip_slide|I-slide ang daliri sa larawan
 tip_slide_desc|Kaliwa para sa liwanag, kanan para sa volume.
 tip_send_desc|Ipadala ang pinapanood mo sa Stream sa iyong TV.
-help_multi_desc|Hanggang apat na channel nang sabay, kung kaya ng provider mo at ng device na ito.
-help_hear_desc|Pumili ng channel para marinig ito. Piliin ulit para sa buong screen.
+help_multi_desc|Hanggang apat na channel, pelikula o episode nang sabay, kung kaya ng provider mo at ng device na ito.
+help_hear_desc|Pumili ng channel para palakihin, panoorin nang mag-isa o pakinggan ito.
 help_guide_desc|Pumili ng programa at ipapaalala ito ng Stream 5 minuto bago magsimula, kung bukas ito.
 help_pause|I-pause ang live TV
 help_pause_desc|Mag-pause o bumalik nang ilang minuto. Depende sa libreng espasyo kung gaano katagal.

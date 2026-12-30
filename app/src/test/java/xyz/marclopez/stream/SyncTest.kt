@@ -49,7 +49,7 @@ class SyncTest {
         val s = ServerSocket(0, 1, InetAddress.getLoopbackAddress())
         val here = Socket(s.inetAddress, s.localPort); val there = s.accept(); s.close()
         here.soTimeout = 4000; there.soTimeout = 4000
-        val other = async(Dispatchers.IO) { runCatching { Link.within(there, 8000) { Link.receive(there, b.me, { id -> Paired(a.id, keyB, a.id, sync = on).takeIf { it.id == id } }, null, {}, b.repo.book) { false } } } }
+        val other = async(Dispatchers.IO) { runCatching { Link.within(there, 8000) { Link.receive(there, b.me, { id -> Paired(a.id, keyB, a.id, sync = on).takeIf { it.id == id } }, null, {}, b.repo.book) { _, _ -> xyz.marclopez.stream.share.Answer.MISSING } } } }
         val r = runCatching { Link.within(here, 8000) { Link.sync(here, a.me, Paired(b.id, KEY, b.id, sync = true), a.repo.book) } }.getOrNull()
         other.await(); r
     }

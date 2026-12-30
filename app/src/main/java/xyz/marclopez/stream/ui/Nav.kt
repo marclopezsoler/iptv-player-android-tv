@@ -40,7 +40,7 @@ sealed interface Route {
     data class Guide(val category: String?, val channel: String? = null, val start: Long = 0) : Route
     data object Now : Route
     /** Several channels at once, beginning with [start]. */
-    data class Multi(val start: List<Item>) : Route
+    data class Multi(val start: List<Pick>) : Route
     data class CatchUp(val channel: Item) : Route
     data object Settings : Route
     /** Everything locked. */
@@ -72,6 +72,9 @@ sealed interface Route {
      */
     data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val unlocking: Boolean = false, val ringing: Boolean = false, val action: () -> Unit) : Route
 }
+
+/** A channel, a film or an episode of a series, for multiview. Without [at] it goes on from where it was left. */
+data class Pick(val item: Item, val episode: Episode? = null, val at: Long? = null)
 
 val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi || this is Route.File
 

@@ -12,6 +12,7 @@ recent_series|Viimeksi lisätyt sarjat
 play|Toista
 resume|Jatka
 start_over|Aloita alusta
+pause|Tauko
 details|Tiedot
 add_favourite|Lisää suosikkeihin
 remove_favourite|Poista suosikeista
@@ -150,12 +151,15 @@ remind_me|OK asettaa muistutuksen
 reminder_set|Muistutus asetettu. Se näkyy 5 minuuttia ennen, jos Stream on auki.
 reminder_off|Muistutus poistettu
 reminder_keys|OK katsoaksesi. Takaisin sulkeaksesi.
-add_channel|Lisää kanava
-change_channel|Vaihda kanava
+add_channel|Lisää
+change_channel|Vaihda
 remove_channel|Poista
 multi_limit|Kanavia, jotka palveluntarjoajasi sallii yhtä aikaa: %d
 multi_device|Tämä televisio ei voi näyttää tätä kanavaa muiden kanssa.
-multi_hint|OK kuuluviin. Uudelleen OK koko näytölle. Pidä OK painettuna lisää varten.
+multi_hint|Näet valinnat painamalla OK.
+make_big|Suurenna
+watch_alone|Katso vain tätä
+listen_here|Kuuntele tätä kanavaa
 football|Jalkapallo
 sport|Urheilu
 news|Uutiset
@@ -192,6 +196,15 @@ matches|Kyllä, se on sama
 playing_on|Toistetaan laitteella %s
 tv_lacks|Televisio ei löytänyt sitä profiilistaan
 tv_silent|Televisio ei vastannut
+arrive_title|Jos jotain lähetetään toiston aikana
+arrive_desc|TV kysyy ennen kuin korvaa sen, mitä katsotaan, ja voi lisätä sen kohtaan Monta kanavaa.
+arrive_ask|Kysy ensin
+arrive_add|Lisää kohtaan Monta kanavaa
+arrive_replace|Toista sen sijaan
+arrive_wants|%s haluaa toistaa jotain täällä
+tv_busy|TV toistaa jo jotain
+tv_declined|Ei hyväksytty TV:ssä
+tv_accept|Hyväksy se TV:ssä
 check_updates|Tarkista päivitykset
 check_note|Kysyy GitHubilta vain, kun painat tätä
 up_to_date|Sinulla on uusin versio
@@ -219,8 +232,8 @@ tip_own_desc|Tyyli ja asettelu löytyvät Asetuksista.
 tip_slide|Pyyhkäise kuvaa
 tip_slide_desc|Vasen puoli säätää kirkkautta, oikea äänenvoimakkuutta.
 tip_send_desc|Lähetä katsomasi television Streamiin.
-help_multi_desc|Jopa neljä kanavaa yhtä aikaa, jos palveluntarjoajasi ja tämä laite pystyvät siihen.
-help_hear_desc|Valitse kanava, jonka äänen haluat kuulla. Valitse uudelleen koko näytölle.
+help_multi_desc|Jopa neljä kanavaa, elokuvaa tai jaksoa yhtä aikaa, jos palveluntarjoajasi ja tämä laite pystyvät siihen.
+help_hear_desc|Valitse kanava, jonka haluat suurentaa, katsoa yksin tai kuulla.
 help_guide_desc|Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen, jos se on auki.
 help_pause|Pysäytä suora lähetys
 help_pause_desc|Pysäytä tai palaa muutama minuutti taaksepäin. Pituus riippuu vapaasta tilasta.

@@ -12,6 +12,7 @@ recent_series|סדרות שנוספו לאחרונה
 play|הפעלה
 resume|המשך
 start_over|מההתחלה
+pause|השהיה
 details|פרטים
 add_favourite|הוספה למועדפים
 remove_favourite|הסרה מהמועדפים
@@ -150,12 +151,15 @@ remind_me|OK מגדיר תזכורת
 reminder_set|התזכורת הוגדרה. היא תופיע 5 דקות לפני, אם Stream פתוח.
 reminder_off|התזכורת הוסרה
 reminder_keys|OK לצפייה. חזרה לסגירה.
-add_channel|הוספת ערוץ
-change_channel|החלפת ערוץ
+add_channel|הוספה
+change_channel|החלפה
 remove_channel|הסרה
 multi_limit|מספר הערוצים שהספק שלך מאפשר בו-זמנית: %d
 multi_device|הטלוויזיה הזו לא יכולה להציג את הערוץ הזה יחד עם האחרים.
-multi_hint|OK לשמע. שוב OK למסך מלא. לחיצה ארוכה על OK לעוד אפשרויות.
+multi_hint|לחיצה על OK מציגה אפשרויות.
+make_big|הגדלה
+watch_alone|צפייה רק בערוץ הזה
+listen_here|האזנה לערוץ הזה
 football|כדורגל
 sport|ספורט
 news|חדשות
@@ -192,6 +196,15 @@ matches|כן, אותו מספר
 playing_on|מופעל ב-%s
 tv_lacks|הטלוויזיה לא מצאה את זה בפרופיל שלה
 tv_silent|הטלוויזיה לא הגיבה
+arrive_title|אם נשלח משהו בזמן הפעלה
+arrive_desc|הטלוויזיה שואלת לפני שהיא מחליפה את מה שמוצג, ויכולה להוסיף לריבוי ערוצים.
+arrive_ask|לשאול קודם
+arrive_add|הוספה לריבוי ערוצים
+arrive_replace|הפעלה במקום זה
+arrive_wants|%s רוצה להפעיל כאן משהו
+tv_busy|הטלוויזיה כבר מפעילה משהו
+tv_declined|לא אושר בטלוויזיה
+tv_accept|אשרו בטלוויזיה
 check_updates|בדיקת עדכונים
 check_note|פונה ל-GitHub רק כשלוחצים כאן
 up_to_date|יש לך את הגרסה העדכנית
@@ -219,8 +232,8 @@ tip_own_desc|הסגנון והפריסה נמצאים בהגדרות.
 tip_slide|החלקה על התמונה
 tip_slide_desc|צד שמאל לבהירות, צד ימין לעוצמת הקול.
 tip_send_desc|שליחת מה שצופים בו אל Stream בטלוויזיה.
-help_multi_desc|עד ארבעה ערוצים בו-זמנית, אם הספק והמכשיר הזה מאפשרים.
-help_hear_desc|בוחרים ערוץ כדי לשמוע אותו. בחירה נוספת מציגה אותו במסך מלא.
+help_multi_desc|עד ארבעה ערוצים, סרטים או פרקים בו-זמנית, אם הספק והמכשיר הזה מאפשרים.
+help_hear_desc|בוחרים ערוץ כדי להגדיל אותו, לצפות רק בו או לשמוע אותו.
 help_guide_desc|בוחרים תוכנית, ו-Stream מזכיר 5 דקות לפני, אם הוא פתוח.
 help_pause|השהיית שידור חי
 help_pause_desc|אפשר להשהות או לחזור כמה דקות אחורה. כמה, תלוי במקום הפנוי.

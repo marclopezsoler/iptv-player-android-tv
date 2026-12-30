@@ -12,6 +12,7 @@ recent_series|Son eklenen diziler
 play|Oynat
 resume|Devam et
 start_over|Baştan başlat
+pause|Duraklat
 details|Ayrıntılar
 add_favourite|Favorilere ekle
 remove_favourite|Favorilerden çıkar
@@ -150,12 +151,15 @@ remind_me|OK hatırlatıcı kurar
 reminder_set|Hatırlatıcı kuruldu. Stream açıksa 5 dakika önce görünür.
 reminder_off|Hatırlatıcı kaldırıldı
 reminder_keys|İzlemek için OK. Kapatmak için Geri.
-add_channel|Kanal ekle
-change_channel|Kanalı değiştir
+add_channel|Ekle
+change_channel|Değiştir
 remove_channel|Kaldır
 multi_limit|Sağlayıcınızın aynı anda izin verdiği kanal sayısı: %d
 multi_device|Bu TV, bu kanalı diğerleriyle birlikte gösteremiyor.
-multi_hint|Sesi için OK. Tam ekran için tekrar OK. Daha fazlası için OK'i basılı tutun.
+multi_hint|Seçenekler için OK tuşuna basın.
+make_big|Büyüt
+watch_alone|Yalnızca bunu izle
+listen_here|Bu kanalı dinle
 football|Futbol
 sport|Spor
 news|Haberler
@@ -192,6 +196,15 @@ matches|Evet, aynı
 playing_on|%s üzerinde oynatılıyor
 tv_lacks|TV bunu profilinde bulamadı
 tv_silent|TV yanıt vermedi
+arrive_title|Oynatma sırasında bir şey gönderilirse
+arrive_desc|TV, oynatılanı değiştirmeden önce sorar ve onu çoklu görünüme ekleyebilir.
+arrive_ask|Önce sor
+arrive_add|Çoklu görünüme ekle
+arrive_replace|Onun yerine oynat
+arrive_wants|%s burada bir şey oynatmak istiyor
+tv_busy|TV zaten bir şey oynatıyor
+tv_declined|TV'de kabul edilmedi
+tv_accept|TV'de kabul edin
 check_updates|Güncellemeleri denetle
 check_note|GitHub'a yalnızca buna bastığınızda sorar
 up_to_date|En son sürümü kullanıyorsunuz
@@ -219,8 +232,8 @@ tip_own_desc|Stil ve düzen Ayarlar'da.
 tip_slide|Görüntünün üzerinde kaydırın
 tip_slide_desc|Sol taraf parlaklık, sağ taraf ses için.
 tip_send_desc|İzlediğinizi televizyonunuzdaki Stream'e gönderin.
-help_multi_desc|Sağlayıcınız ve bu cihaz izin verirse aynı anda dört kanala kadar.
-help_hear_desc|Sesini duymak için bir kanal seçin. Tam ekran için yeniden seçin.
+help_multi_desc|Sağlayıcınız ve bu cihaz izin verirse aynı anda dört kanala, filme veya bölüme kadar.
+help_hear_desc|Büyütmek, tek başına izlemek veya sesini duymak için bir kanal seçin.
 help_guide_desc|Bir program seçin, Stream açıksa 5 dakika önce hatırlatır.
 help_pause|Canlı yayını duraklatın
 help_pause_desc|Duraklatın veya birkaç dakika geri gidin. Ne kadar olacağı boş alana bağlıdır.

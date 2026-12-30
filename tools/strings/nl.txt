@@ -12,6 +12,7 @@ recent_series|Onlangs toegevoegde series
 play|Afspelen
 resume|Hervatten
 start_over|Vanaf het begin
+pause|Pauzeren
 details|Details
 add_favourite|Toevoegen aan favorieten
 remove_favourite|Verwijderen uit favorieten
@@ -150,12 +151,15 @@ remind_me|OK zet een herinnering
 reminder_set|Herinnering ingesteld. Die verschijnt 5 minuten van tevoren als Stream open is.
 reminder_off|Herinnering verwijderd
 reminder_keys|OK om te kijken. Terug om te sluiten.
-add_channel|Zender toevoegen
-change_channel|Zender wijzigen
+add_channel|Toevoegen
+change_channel|Wijzigen
 remove_channel|Verwijderen
 multi_limit|Zenders die je aanbieder tegelijk toestaat: %d
 multi_device|Deze tv kan deze zender niet samen met de andere tonen.
-multi_hint|OK voor het geluid. Nog eens OK voor volledig scherm. Houd OK ingedrukt voor meer.
+multi_hint|Druk op OK voor de opties.
+make_big|Groot tonen
+watch_alone|Alleen deze bekijken
+listen_here|Naar deze zender luisteren
 football|Voetbal
 sport|Sport
 news|Nieuws
@@ -192,6 +196,15 @@ matches|Ja, hetzelfde
 playing_on|Speelt af op %s
 tv_lacks|De tv heeft het niet gevonden in zijn profiel
 tv_silent|De tv heeft niet geantwoord
+arrive_title|Als er iets wordt gestuurd tijdens het afspelen
+arrive_desc|De tv vraagt het voordat hij vervangt wat er speelt, en kan het aan Meerdere zenders toevoegen.
+arrive_ask|Eerst vragen
+arrive_add|Toevoegen aan Meerdere zenders
+arrive_replace|In plaats daarvan afspelen
+arrive_wants|%s wil hier iets afspelen
+tv_busy|De tv speelt al iets af
+tv_declined|Niet geaccepteerd op de tv
+tv_accept|Accepteer het op de tv
 check_updates|Controleren op updates
 check_note|Vraagt het alleen aan GitHub als je hierop drukt
 up_to_date|Je hebt de nieuwste versie
@@ -219,8 +232,8 @@ tip_own_desc|Stijl en indeling vind je in Instellingen.
 tip_slide|Veeg over het beeld
 tip_slide_desc|Links voor helderheid, rechts voor volume.
 tip_send_desc|Stuur wat je kijkt naar Stream op je tv.
-help_multi_desc|Tot vier zenders tegelijk, als je aanbieder en dit apparaat dat kunnen.
-help_hear_desc|Kies een zender om hem te horen. Kies hem nog eens voor volledig scherm.
+help_multi_desc|Tot vier zenders, films of afleveringen tegelijk, als je aanbieder en dit apparaat dat kunnen.
+help_hear_desc|Kies een zender om hem groot te tonen, alleen te bekijken of te horen.
 help_guide_desc|Kies een programma en Stream waarschuwt je 5 minuten van tevoren, als het open is.
 help_pause|Pauzeer live-tv
 help_pause_desc|Pauzeer of ga een paar minuten terug. Hoe ver hangt af van de vrije ruimte.

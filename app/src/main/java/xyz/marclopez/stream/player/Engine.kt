@@ -267,6 +267,9 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     /** For one of several pictures: only one is heard, and only that one asks other apps to be quiet. */
     fun loud(on: Boolean) { player.setAudioAttributes(sound, on); player.volume = if (on) 1f else 0f }
 
+    /** For one of several pictures: the big one may be finer than the rest, where the channel offers a choice. */
+    fun large(on: Boolean) { if (small) player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().setMaxVideoSize(if (on) 1920 else 1280, if (on) 1080 else 720).build() }
+
     fun retry() { player.playWhenReady = true; attempt = 0; retries = 0; problem = null; buffering = true; if (!live && player.currentPosition > 0) startAt = player.currentPosition; load() }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {

@@ -12,6 +12,7 @@ recent_series|Neu hinzugefügte Serien
 play|Abspielen
 resume|Fortsetzen
 start_over|Von vorn
+pause|Pause
 details|Details
 add_favourite|Zu Favoriten hinzufügen
 remove_favourite|Aus Favoriten entfernen
@@ -150,12 +151,15 @@ remind_me|OK erinnert dich
 reminder_set|Erinnerung gesetzt. Sie erscheint 5 Minuten vorher, wenn Stream geöffnet ist.
 reminder_off|Erinnerung entfernt
 reminder_keys|OK zum Ansehen. Zurück zum Schließen.
-add_channel|Sender hinzufügen
-change_channel|Sender wechseln
+add_channel|Hinzufügen
+change_channel|Wechseln
 remove_channel|Entfernen
 multi_limit|Sender, die dein Anbieter gleichzeitig erlaubt: %d
 multi_device|Dieser Fernseher kann diesen Sender nicht zusammen mit den anderen zeigen.
-multi_hint|OK für den Ton. Nochmal OK für Vollbild. OK halten für mehr.
+multi_hint|OK zeigt die Optionen.
+make_big|Groß anzeigen
+watch_alone|Nur diesen ansehen
+listen_here|Diesen Sender hören
 football|Fußball
 sport|Sport
 news|Nachrichten
@@ -192,6 +196,15 @@ matches|Ja, dieselbe
 playing_on|Läuft auf %s
 tv_lacks|Der TV hat es in seinem Profil nicht gefunden
 tv_silent|Der TV hat nicht geantwortet
+arrive_title|Wenn während der Wiedergabe etwas gesendet wird
+arrive_desc|Der Fernseher fragt, bevor er Laufendes ersetzt, und kann es zu „Mehrere Sender“ hinzufügen.
+arrive_ask|Erst fragen
+arrive_add|Zu „Mehrere Sender“ hinzufügen
+arrive_replace|Stattdessen abspielen
+arrive_wants|%s möchte hier etwas abspielen
+tv_busy|Auf dem Fernseher läuft schon etwas
+tv_declined|Am Fernseher nicht angenommen
+tv_accept|Nimm es am Fernseher an
 check_updates|Nach Updates suchen
 check_note|Fragt GitHub nur, wenn du hier drückst
 up_to_date|Du hast die neueste Version
@@ -219,8 +232,8 @@ tip_own_desc|Stil und Ansicht findest du in den Einstellungen.
 tip_slide|Über das Bild wischen
 tip_slide_desc|Links für die Helligkeit, rechts für die Lautstärke.
 tip_send_desc|Schick, was du gerade ansiehst, an Stream auf deinem Fernseher.
-help_multi_desc|Bis zu vier Sender gleichzeitig, wenn dein Anbieter und dieses Gerät es können.
-help_hear_desc|Sender auswählen, um ihn zu hören. Noch einmal für Vollbild.
+help_multi_desc|Bis zu vier Sender, Filme oder Folgen gleichzeitig, wenn dein Anbieter und dieses Gerät es können.
+help_hear_desc|Sender auswählen, um ihn groß zu zeigen, allein anzusehen oder zu hören.
 help_guide_desc|Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher, wenn es geöffnet ist.
 help_pause|Live-TV anhalten
 help_pause_desc|Anhalten oder ein paar Minuten zurückgehen. Wie weit, hängt vom freien Speicher ab.

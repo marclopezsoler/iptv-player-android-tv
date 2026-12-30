@@ -86,14 +86,16 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val homeArt by lazy { HomeArt(this) }
 
     /** What to do with a title a phone sends, while there is a screen to show it on. */
-    var stage: (suspend (xyz.marclopez.stream.share.Handed) -> Boolean)? = null
+    var stage: (suspend (xyz.marclopez.stream.share.Handed, xyz.marclopez.stream.share.Paired) -> xyz.marclopez.stream.share.Answer)? = null
+    /** What is playing on the whole screen, for as long as it does. */
+    var showing: xyz.marclopez.stream.ui.Showing? = null
     private val listeners = HashSet<Any>()
     private var ears: Job? = null
     /** Answers other devices as long as at least one [who] asks for it. */
     @Synchronized fun listen(who: Any, on: Boolean) {
         if (on) listeners += who else listeners -= who
         if (listeners.isEmpty()) { ears?.cancel(); ears = null }
-        else if (ears?.isActive != true) ears = scope.launch { nearby.serve(xyz.marclopez.stream.ui.Hand.fingers(this@StreamApp), { repo.book.takeIf { !prefs.closed } }) { stage?.invoke(it) } }
+        else if (ears?.isActive != true) ears = scope.launch { nearby.serve(xyz.marclopez.stream.ui.Hand.fingers(this@StreamApp), { repo.book.takeIf { !prefs.closed } }) { what, who -> stage?.invoke(what, who) ?: xyz.marclopez.stream.share.Answer.SILENT } }
     }
 
     private var telling: Job? = null
@@ -209,6 +211,9 @@ class Prefs(context: Context) {
     var outsideArt: Boolean get() = _art; set(v) { _art = v; store.edit().putBoolean("outsideArt", v).apply() }
     private var _preview by mutableStateOf(store.getBoolean("livePreview", true))
     var livePreview: Boolean get() = _preview; set(v) { _preview = v; store.edit().putBoolean("livePreview", v).apply() }
+    private var _arrival by mutableStateOf(xyz.marclopez.stream.ui.Arrival.entries.find { it.name == store.getString("arrival", "") } ?: xyz.marclopez.stream.ui.Arrival.ASK)
+    /** What happens to something another device sends while this one is playing. */
+    var arrival: xyz.marclopez.stream.ui.Arrival get() = _arrival; set(v) { _arrival = v; store.edit().putString("arrival", v.name).apply() }
     private var _startLast by mutableStateOf(store.getBoolean("startLast", false))
     /** Opening the app goes straight to the channel watched last. */
     var startLast: Boolean get() = _startLast; set(v) { _startLast = v; store.edit().putBoolean("startLast", v).apply() }

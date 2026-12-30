@@ -12,6 +12,7 @@ recent_series|Gehitutako azken telesailak
 play|Erreproduzitu
 resume|Jarraitu
 start_over|Hasieratik
+pause|Pausatu
 details|Xehetasunak
 add_favourite|Gehitu gogokoetara
 remove_favourite|Kendu gogokoetatik
@@ -150,12 +151,15 @@ remind_me|OK sakatuta gogorarazpena jartzen da
 reminder_set|Gogorarazpena jarrita. 5 minutu lehenago agertuko da, Stream irekita badago.
 reminder_off|Gogorarazpena kenduta
 reminder_keys|OK ikusteko. Atzera ixteko.
-add_channel|Gehitu kanala
-change_channel|Aldatu kanala
+add_channel|Gehitu
+change_channel|Aldatu
 remove_channel|Kendu
 multi_limit|Zure hornitzaileak aldi berean onartzen dituen kanalak: %d
 multi_device|Telebista honek ezin du kanal hau besteekin batera erakutsi.
-multi_hint|OK entzuteko. OK berriro pantaila osorako. Eduki OK sakatuta aukera gehiagorako.
+multi_hint|Sakatu OK aukerak ikusteko.
+make_big|Jarri handian
+watch_alone|Ikusi hau bakarrik
+listen_here|Entzun kanal hau
 football|Futbola
 sport|Kirolak
 news|Albisteak
@@ -192,6 +196,15 @@ matches|Bai, bera da
 playing_on|%s gailuan erreproduzitzen
 tv_lacks|Telebistak ez du bere profilean aurkitu
 tv_silent|Telebistak ez du erantzun
+arrive_title|Erreproduzitzean zerbait bidaltzen bada
+arrive_desc|Telebistak galdetu egiten du ikusten ari dena ordeztu aurretik, eta pantaila anitzera gehi dezake.
+arrive_ask|Galdetu lehenik
+arrive_add|Gehitu pantaila anitzera
+arrive_replace|Erreproduzitu horren ordez
+arrive_wants|%s gailuak hemen erreproduzitu nahi du
+tv_busy|Telebista zerbait erreproduzitzen ari da
+tv_declined|Ez da onartu telebistan
+tv_accept|Onartu telebistan
 check_updates|Bilatu eguneraketak
 check_note|Hau sakatzean bakarrik galdetzen dio GitHubi
 up_to_date|Azken bertsioa duzu
@@ -219,8 +232,8 @@ tip_own_desc|Estiloa eta antolaera Ezarpenetan daude.
 tip_slide|Irristatu hatza irudian
 tip_slide_desc|Ezkerraldea distirarako, eskuinaldea bolumenerako.
 tip_send_desc|Bidali ikusten ari zarena zure telebistako Stream-era.
-help_multi_desc|Lau kanal gehienez aldi berean, zure hornitzaileak eta gailu honek ahal badute.
-help_hear_desc|Aukeratu kanal bat entzuteko. Aukeratu berriro pantaila osoan ikusteko.
+help_multi_desc|Lau kanal, film edo atal gehienez aldi berean, zure hornitzaileak eta gailu honek ahal badute.
+help_hear_desc|Aukeratu kanal bat handian jartzeko, bakarrik ikusteko edo entzuteko.
 help_guide_desc|Aukeratu saio bat eta Stream-ek 5 minutu lehenago abisatuko dizu, irekita badago.
 help_pause|Pausatu zuzeneko telebista
 help_pause_desc|Pausatu edo egin atzera minutu batzuk. Zenbat, leku librearen araberakoa da.

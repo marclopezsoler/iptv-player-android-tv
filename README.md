@@ -31,7 +31,7 @@ If Stream is useful to you, a star helps others find it. [Forks](https://github.
 
 | Multiview | Now on TV |
 |---|---|
-| ![Multiview, four channels at once](docs/images/multi.jpg) | ![Now on TV](docs/images/now.jpg) |
+| ![Multiview, one big picture and three small ones](docs/images/multi.jpg) | ![Now on TV](docs/images/now.jpg) |
 
 | Search | On a phone |
 |---|---|
@@ -61,8 +61,8 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **My files**: play your own films and series from a computer or NAS at home, from the phone or TV itself, or from a USB drive, and share them between your devices; [how to set it up](#my-files)
 - **PIN lock**: choose what needs a PIN, from a whole category to a single film, series or channel. One PIN opens everything, and leaving the app locks it again. Off by default; [how it works](#pin-lock)
 - **Favourites on every screen**: Films, Series and Live each start with their own
-- **Play on TV**: send what you are watching on the phone to Stream on the TV
-- **Multiview**: up to four channels at once, from your provider, the free lists or both. OK moves the sound, OK again fills the screen, Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
+- **Play on TV**: send what you are watching on the phone to Stream on the TV. If the TV is already playing something, the phone says so, and you choose to play yours instead or beside it in multiview; then the TV asks too. In the TV's Settings you can also let it do either without asking. Back leads to the page of what you sent
+- **Multiview**: up to four channels, films or episodes at once, from your provider, the free lists, your own files or all of them. One is big: a second lies over its corner, and from three on the small ones stand in a row below. OK opens what can be done with the selected one: make it big, watch it alone, listen to it, change it or remove it. Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
 - **Now on TV**: everything on right now, sorted into football, sport, films, news, kids and music. The sorting is a guess from the titles and channel names in the guide
 - **Pause and rewind live TV**: a few minutes, depending on the free space on the TV
 - **Reminders**: choose a future programme in the guide and Stream tells you 5 minutes before. On a phone or tablet it is a notification that opens the channel, even with Stream closed; on a TV it appears if Stream is open. With [sync](#sync-between-devices) on, a reminder set on the TV reaches your phone too. The device's own alarm does this, with no push service
@@ -242,7 +242,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 
 | Who | When | What they can see |
 |---|---|---|
-| Your provider or playlist, and its guide | When you add it, on refresh, when you open Now on TV or Search, before adding a channel to multiview, and while you browse or watch | Your IP address, your login and what you open |
+| Your provider or playlist, and its guide | When you add it, on refresh, when you open Now on TV or Search, before adding something to multiview, and while you browse or watch | Your IP address, your login and what you open |
 | TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |

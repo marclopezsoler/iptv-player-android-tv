@@ -79,7 +79,7 @@ fun nextIn(position: Long, length: Long, speed: Float, lead: Int = LEAD): Int? {
     return if (length <= 0 || left > minOf(lead * 1000L, if (lead == LEAD) length / 21 else length / 2)) null else ceil(maxOf(0, left) / speed / 1000.0).toInt()
 }
 
-private fun time(ms: Long): String {
+fun time(ms: Long): String {
     val s = maxOf(0, ms) / 1000
     return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s % 3600 / 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
 }
@@ -133,6 +133,19 @@ fun PlayerScreen(initial: Route) {
         }
     }
     val saveNow by rememberUpdatedState(::save)
+
+    /** This, for multiview to go on with. */
+    fun pick(): Pick? = when (val r = route) {
+        is Route.Channel -> Pick(r.channel)
+        is Route.Film -> Pick(r.item, null, if (engine.opening) r.startMs else player.currentPosition)
+        is Route.Show -> Pick(r.series, r.episode, if (engine.opening) r.startMs else player.currentPosition)
+        else -> null
+    }
+    DisposableEffect(Unit) {
+        val s = Showing({ engine.problem == null }, { listOfNotNull(pick()) })
+        app.showing = s
+        onDispose { if (app.showing === s) app.showing = null }
+    }
 
     /** What a choice of sound or subtitles is remembered for: a series as a whole, and everything else by itself. */
     fun title(): Pair<Kind, String>? = when (val r = route) {
@@ -360,7 +373,7 @@ fun PlayerScreen(initial: Route) {
                         Key(m, "on10", "10 s", { engine.shift(10_000) }, icon = Ph.Skip)
                         if (!Hand.touch && gone) Key(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Ph.Next)
                         app.lastChannel(c)?.let { Key(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Ph.Swap) }
-                        Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(c))) }, icon = Ph.Grid)
+                        Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(Pick(c)))) }, icon = Ph.Grid)
                         if (Hand.touch) {
                             if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Key(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Ph.List)
                             Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
@@ -389,6 +402,7 @@ fun PlayerScreen(initial: Route) {
                     val speedName = stringResource(R.string.speed)
                     val pace = NumberFormat.getInstance().format(engine.speed) + "×"
                     Pill(m, "speed", pace, { engine.pace(SPEEDS[(SPEEDS.indexOf(engine.speed) + 1) % SPEEDS.size]); touched++ }, Modifier.semantics { contentDescription = "$speedName $pace" }, icon = Ph.Speed)
+                    if (route is Route.Film || route is Route.Show) Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOfNotNull(pick()))) }, icon = Ph.Grid)
                     if (Hand.touch && route.handed(0) != null) Key(m, "share", stringResource(R.string.play_on_tv), { panel = Panel.SHARE }, icon = Ph.Cast)
                     SleepPill(m)
                     if (next != null) Key(m, "next", stringResource(R.string.next_episode), { saveNow(); playNext() }, icon = Ph.Next)

@@ -12,6 +12,7 @@ recent_series|Hiljuti lisatud sarjad
 play|Esita
 resume|Jätka
 start_over|Algusest
+pause|Paus
 details|Üksikasjad
 add_favourite|Lisa lemmikutesse
 remove_favourite|Eemalda lemmikutest
@@ -150,12 +151,15 @@ remind_me|OK seab meeldetuletuse
 reminder_set|Meeldetuletus seatud. See ilmub 5 minutit varem, kui Stream on avatud.
 reminder_off|Meeldetuletus eemaldatud
 reminder_keys|OK vaatamiseks. Tagasi sulgemiseks.
-add_channel|Lisa kanal
-change_channel|Vaheta kanalit
+add_channel|Lisa
+change_channel|Vaheta
 remove_channel|Eemalda
 multi_limit|Kanaleid, mida teenusepakkuja korraga lubab: %d
 multi_device|See teler ei saa seda kanalit koos teistega näidata.
-multi_hint|OK heli jaoks. Uuesti OK täisekraani jaoks. Hoia OK all, et näha rohkem.
+multi_hint|Valikute nägemiseks vajuta OK.
+make_big|Tee suureks
+watch_alone|Vaata ainult seda
+listen_here|Kuula seda kanalit
 football|Jalgpall
 sport|Sport
 news|Uudised
@@ -192,6 +196,15 @@ matches|Jah, sama
 playing_on|Esitatakse seadmes %s
 tv_lacks|Teler ei leidnud seda oma profiilist
 tv_silent|Teler ei vastanud
+arrive_title|Kui esituse ajal midagi saadetakse
+arrive_desc|Teler küsib enne käimasoleva asendamist ja võib selle lisada vaatesse „Mitu kanalit“.
+arrive_ask|Küsi enne
+arrive_add|Lisa vaatesse „Mitu kanalit“
+arrive_replace|Esita selle asemel
+arrive_wants|%s soovib siin midagi esitada
+tv_busy|Teler juba esitab midagi
+tv_declined|Teleris ei võetud vastu
+tv_accept|Võta see teleris vastu
 check_updates|Otsi värskendusi
 check_note|Küsib GitHubilt ainult siis, kui siia vajutad
 up_to_date|Sul on uusim versioon
@@ -219,8 +232,8 @@ tip_own_desc|Stiil ja paigutus on Seadetes.
 tip_slide|Libista sõrmega pildil
 tip_slide_desc|Vasak pool heleduse, parem helitugevuse jaoks.
 tip_send_desc|Saada vaadatav teleri Streami.
-help_multi_desc|Kuni neli kanalit korraga, kui teenusepakkuja ja see seade võimaldavad.
-help_hear_desc|Vali kanal, mida kuulda. Vali uuesti, et näha täisekraanil.
+help_multi_desc|Kuni neli kanalit, filmi või osa korraga, kui teenusepakkuja ja see seade võimaldavad.
+help_hear_desc|Vali kanal, et see suureks teha, seda eraldi vaadata või kuulata.
 help_guide_desc|Vali saade ja Stream tuletab seda 5 minutit varem meelde, kui see on avatud.
 help_pause|Peata otseülekanne
 help_pause_desc|Peata või mine mõni minut tagasi. Kui kaugele, sõltub vabast ruumist.

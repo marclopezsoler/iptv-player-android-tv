@@ -12,6 +12,7 @@ recent_series|Nově přidané seriály
 play|Přehrát
 resume|Pokračovat
 start_over|Od začátku
+pause|Pozastavit
 details|Podrobnosti
 add_favourite|Přidat do oblíbených
 remove_favourite|Odebrat z oblíbených
@@ -150,12 +151,15 @@ remind_me|OK nastaví připomenutí
 reminder_set|Připomenutí nastaveno. Zobrazí se 5 minut předem, pokud je Stream otevřený.
 reminder_off|Připomenutí odebráno
 reminder_keys|OK pro sledování. Zpět pro zavření.
-add_channel|Přidat kanál
-change_channel|Změnit kanál
+add_channel|Přidat
+change_channel|Změnit
 remove_channel|Odebrat
 multi_limit|Počet kanálů, které poskytovatel povoluje současně: %d
 multi_device|Tato televize nedokáže zobrazit tento kanál spolu s ostatními.
-multi_hint|OK pro zvuk. Znovu OK pro celou obrazovku. Podržte OK pro další možnosti.
+multi_hint|Stisknutím OK zobrazíte možnosti.
+make_big|Zvětšit
+watch_alone|Sledovat samostatně
+listen_here|Poslouchat tento kanál
 football|Fotbal
 sport|Sport
 news|Zprávy
@@ -192,6 +196,15 @@ matches|Ano, je stejné
 playing_on|Přehrává se na %s
 tv_lacks|Televize to ve svém profilu nenašla
 tv_silent|Televize neodpověděla
+arrive_title|Když něco přijde během přehrávání
+arrive_desc|Televize se zeptá, než nahradí to, co běží, a může to přidat do Více kanálů.
+arrive_ask|Nejdřív se zeptat
+arrive_add|Přidat do Více kanálů
+arrive_replace|Přehrát místo toho
+arrive_wants|%s zde chce něco přehrát
+tv_busy|Televize už něco přehrává
+tv_declined|Na televizi to nebylo přijato
+tv_accept|Přijměte to na televizi
 check_updates|Zkontrolovat aktualizace
 check_note|Ptá se GitHubu, jen když toto stisknete
 up_to_date|Máte nejnovější verzi
@@ -219,8 +232,8 @@ tip_own_desc|Styl a rozložení najdete v Nastavení.
 tip_slide|Přejeďte po obrazu
 tip_slide_desc|Levá strana mění jas, pravá hlasitost.
 tip_send_desc|Pošlete to, co sledujete, do aplikace Stream v televizi.
-help_multi_desc|Až čtyři kanály najednou, pokud to zvládne váš poskytovatel a toto zařízení.
-help_hear_desc|Vyberte kanál, který chcete slyšet. Dalším výběrem ho zobrazíte na celou obrazovku.
+help_multi_desc|Až čtyři kanály, filmy nebo epizody najednou, pokud to zvládne váš poskytovatel a toto zařízení.
+help_hear_desc|Vyberte kanál, který chcete zvětšit, sledovat samostatně nebo slyšet.
 help_guide_desc|Vyberte pořad a Stream vás upozorní 5 minut předem, pokud bude otevřený.
 help_pause|Pozastavte živé vysílání
 help_pause_desc|Pozastavte ho nebo se vraťte o několik minut. Jak daleko, záleží na volném místě.

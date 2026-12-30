@@ -12,6 +12,7 @@ recent_series|Nemrég hozzáadott sorozatok
 play|Lejátszás
 resume|Folytatás
 start_over|Elölről
+pause|Szünet
 details|Részletek
 add_favourite|Hozzáadás a kedvencekhez
 remove_favourite|Eltávolítás a kedvencekből
@@ -150,12 +151,15 @@ remind_me|Az OK emlékeztetőt állít be
 reminder_set|Emlékeztető beállítva. 5 perccel előtte jelenik meg, ha a Stream meg van nyitva.
 reminder_off|Emlékeztető törölve
 reminder_keys|OK a megtekintéshez. Vissza a bezáráshoz.
-add_channel|Csatorna hozzáadása
-change_channel|Csatornaváltás
+add_channel|Hozzáadás
+change_channel|Csere
 remove_channel|Eltávolítás
 multi_limit|A szolgáltató által egyszerre engedélyezett csatornák: %d
 multi_device|Ez a tévé nem tudja ezt a csatornát a többivel együtt megjeleníteni.
-multi_hint|OK a hanghoz. Újabb OK a teljes képernyőhöz. Tartsd nyomva az OK gombot a továbbiakhoz.
+multi_hint|Nyomj OK-t a lehetőségekhez.
+make_big|Nagyítás
+watch_alone|Csak ezt nézem
+listen_here|Ezt a csatornát hallgatom
 football|Futball
 sport|Sport
 news|Hírek
@@ -192,6 +196,15 @@ matches|Igen, ugyanaz
 playing_on|Lejátszás itt: %s
 tv_lacks|A tévé nem találta a profiljában
 tv_silent|A tévé nem válaszolt
+arrive_title|Ha lejátszás közben érkezik valami
+arrive_desc|A tévé kérdez, mielőtt lecserélné, ami megy, és hozzá is adhatja a Több csatorna nézethez.
+arrive_ask|Előbb kérdezzen
+arrive_add|Hozzáadás: Több csatorna
+arrive_replace|Lejátszás helyette
+arrive_wants|%s le szeretne játszani itt valamit
+tv_busy|A tévé már lejátszik valamit
+tv_declined|A tévén nem fogadták el
+tv_accept|Fogadd el a tévén
 check_updates|Frissítések keresése
 check_note|Csak akkor kérdezi a GitHubot, ha ezt megnyomod
 up_to_date|A legújabb verziód van
@@ -219,8 +232,8 @@ tip_own_desc|A stílus és az elrendezés a Beállításokban van.
 tip_slide|Húzd az ujjad a képen
 tip_slide_desc|Bal oldalon a fényerő, jobb oldalon a hangerő.
 tip_send_desc|Küldd át, amit nézel, a tévén futó Streamre.
-help_multi_desc|Akár négy csatorna egyszerre, ha a szolgáltatód és ez az eszköz bírja.
-help_hear_desc|Válassz egy csatornát, hogy halld. Válaszd újra a teljes képernyőhöz.
+help_multi_desc|Akár négy csatorna, film vagy epizód egyszerre, ha a szolgáltatód és ez az eszköz bírja.
+help_hear_desc|Válassz egy csatornát, hogy nagyítsd, csak azt nézd vagy halld.
 help_guide_desc|Válassz egy műsort, és a Stream 5 perccel előtte szól, ha nyitva van.
 help_pause|Állítsd meg az élő adást
 help_pause_desc|Állítsd meg, vagy ugorj vissza pár percet. A szabad helytől függ, mennyit.

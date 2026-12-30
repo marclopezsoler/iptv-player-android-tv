@@ -12,6 +12,7 @@ recent_series|Recently added series
 play|Play
 resume|Resume
 start_over|Start over
+pause|Pause
 details|Details
 add_favourite|Add to favourites
 remove_favourite|Remove from favourites
@@ -150,12 +151,15 @@ remind_me|OK sets a reminder
 reminder_set|Reminder set. It appears 5 minutes before, if Stream is open.
 reminder_off|Reminder removed
 reminder_keys|OK to watch. Back to close.
-add_channel|Add channel
-change_channel|Change channel
+add_channel|Add
+change_channel|Change
 remove_channel|Remove
 multi_limit|Channels your provider allows at the same time: %d
 multi_device|This TV can't show this channel together with the others.
-multi_hint|OK for its sound. OK again for full screen. Hold OK for more.
+multi_hint|Press OK for options.
+make_big|Make big
+watch_alone|Watch alone
+listen_here|Listen to this one
 football|Football
 sport|Sport
 news|News
@@ -192,6 +196,15 @@ matches|Yes, it is the same
 playing_on|Playing on %s
 tv_lacks|The TV did not find it in its profile
 tv_silent|The TV did not answer
+arrive_title|If something is sent while playing
+arrive_desc|The TV asks before replacing what is on, and can add it to multiview.
+arrive_ask|Ask first
+arrive_add|Add to multiview
+arrive_replace|Play it instead
+arrive_wants|%s wants to play something here
+tv_busy|The TV is already playing something
+tv_declined|It was not accepted on the TV
+tv_accept|Accept it on the TV
 check_updates|Check for updates
 check_note|Asks GitHub, only when you press this
 up_to_date|You have the latest version
@@ -219,8 +232,8 @@ tip_own_desc|Style and layout are in Settings.
 tip_slide|Slide on the picture
 tip_slide_desc|Left side for brightness, right side for volume.
 tip_send_desc|Send what you're watching to Stream on your TV.
-help_multi_desc|Up to four channels at once, if your provider and this device can.
-help_hear_desc|Choose a channel to hear it. Choose it again for full screen.
+help_multi_desc|Up to four channels, films or episodes at once, if your provider and this device can.
+help_hear_desc|Choose a channel to make it big, watch it alone or hear it.
 help_guide_desc|Choose a programme and Stream reminds you 5 minutes before, if it is open.
 help_pause|Pause live TV
 help_pause_desc|Pause or go back a few minutes. How far depends on the free space.
