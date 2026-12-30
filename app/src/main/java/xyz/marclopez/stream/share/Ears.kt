@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.StreamApp
+import xyz.marclopez.stream.spoken
 
 /**
  * Keeps a TV answering its viewer's other devices while Stream is closed. Runs only while syncing is on for one of them.
@@ -31,8 +32,8 @@ class Ears : Service() {
         val app = application as StreamApp
         if (i?.action == STOP) { app.prefs.shareClosed = false; stopSelf(); return START_NOT_STICKY }
         if (!tv(app)) return phone(app)
-        getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.sync), NotificationManager.IMPORTANCE_MIN))
-        val note = NotificationCompat.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle(getString(R.string.sync)).build()
+        getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(CHANNEL, spoken().getString(R.string.sync), NotificationManager.IMPORTANCE_MIN))
+        val note = NotificationCompat.Builder(this, CHANNEL).setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle(spoken().getString(R.string.sync)).build()
         try { ServiceCompat.startForeground(this, 1, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE) } catch (_: IllegalStateException) { stopSelf(); return START_NOT_STICKY }
         if (app.nearby.trusted.none { it.sync }) { stopSelf(); return START_NOT_STICKY }
         app.listen(this, true)
@@ -42,10 +43,10 @@ class Ears : Service() {
     private var home: ConnectivityManager.NetworkCallback? = null
 
     private fun phone(app: StreamApp): Int {
-        getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(FILES, getString(R.string.share_places), NotificationManager.IMPORTANCE_LOW))
+        getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(FILES, spoken().getString(R.string.share_places), NotificationManager.IMPORTANCE_LOW))
         val stop = PendingIntent.getService(this, 1, Intent(this, Ears::class.java).setAction(STOP), PendingIntent.FLAG_IMMUTABLE)
         val open = packageManager.getLaunchIntentForPackage(packageName)?.let { PendingIntent.getActivity(this, 2, it, PendingIntent.FLAG_IMMUTABLE) }
-        val note = NotificationCompat.Builder(this, FILES).setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle(getString(R.string.share_running)).setContentIntent(open).setOngoing(true).addAction(0, getString(R.string.share_stop), stop).build()
+        val note = NotificationCompat.Builder(this, FILES).setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle(spoken().getString(R.string.share_running)).setContentIntent(open).setOngoing(true).addAction(0, spoken().getString(R.string.share_stop), stop).build()
         try { ServiceCompat.startForeground(this, 2, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE) } catch (_: IllegalStateException) { stopSelf(); return START_NOT_STICKY }
         if (!app.prefs.shareClosed || app.nearby.trusted.none { it.sync }) { stopSelf(); return START_NOT_STICKY }
         if (home == null) home = object : ConnectivityManager.NetworkCallback() {

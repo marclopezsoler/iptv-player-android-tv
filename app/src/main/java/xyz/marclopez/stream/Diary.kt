@@ -117,7 +117,7 @@ class Diary(private val c: Context, private val prefs: Prefs, private val scope:
     }
 
     /** The service a calendar belongs to, and its account if the name does not already say it. */
-    fun about(x: Calendar): String = meta(x.service(::accountLabel) ?: c.getString(R.string.calendar_local), x.account.takeIf { it != x.name && !x.type.equals("LOCAL", true) })
+    fun about(x: Calendar): String = meta(x.service(::accountLabel) ?: c.spoken().getString(R.string.calendar_local), x.account.takeIf { it != x.name && !x.type.equals("LOCAL", true) })
     private fun accountLabel(type: String) = try {
         AccountManager.get(c).authenticatorTypes.firstOrNull { it.type == type }?.let { c.packageManager.getText(it.packageName, it.labelId, null)?.toString() }
     } catch (_: RuntimeException) { null }

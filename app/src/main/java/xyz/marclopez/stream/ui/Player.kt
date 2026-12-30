@@ -369,8 +369,8 @@ fun PlayerScreen(initial: Route) {
                         Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
                         val gone = late > AT_LIVE || !player.playWhenReady
                         if (Hand.touch && gone) Pill(m, "live", stringResource(R.string.back_to_live), { engine.toLive(); touched++ }, icon = Ph.Next)
-                        Key(m, "back10", "10 s", { engine.shift(-10_000) }, icon = Ph.Rewind)
-                        Key(m, "on10", "10 s", { engine.shift(10_000) }, icon = Ph.Skip)
+                        Key(m, "back10", span(10), { engine.shift(-10_000) }, icon = Ph.Rewind)
+                        Key(m, "on10", span(10), { engine.shift(10_000) }, icon = Ph.Skip)
                         if (!Hand.touch && gone) Key(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Ph.Next)
                         app.lastChannel(c)?.let { Key(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Ph.Swap) }
                         Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(Pick(c)))) }, icon = Ph.Grid)
@@ -395,8 +395,8 @@ fun PlayerScreen(initial: Route) {
                 if (open.panel == Panel.CONTROLS) Row(Modifier.padding(top = if (Hand.phone) 4.dp else 10.dp).horizontalScroll(rememberScrollState()).padding(if (Hand.phone) 2.dp else 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val running = player.playWhenReady && engine.generation >= 0 && (engine.playing || engine.buffering)
                     Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
-                    Key(m, "back10", "10 s", { nudge(-1, 0) }, icon = Ph.Rewind)
-                    Key(m, "on10", "10 s", { nudge(1, 0) }, icon = Ph.Skip)
+                    Key(m, "back10", span(10), { nudge(-1, 0) }, icon = Ph.Rewind)
+                    Key(m, "on10", span(10), { nudge(1, 0) }, icon = Ph.Skip)
                     Key(m, "restart", stringResource(R.string.start_over), { player.seekTo(0); position = 0 }, icon = Ph.Again)
                     Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                     val speedName = stringResource(R.string.speed)

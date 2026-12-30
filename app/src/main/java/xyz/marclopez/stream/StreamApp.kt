@@ -74,7 +74,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     }
     val updates by lazy { Updates(this, http) }
     val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets).also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
-    private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
+    private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { spoken().getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
     var front by mutableStateOf(false)
     /** But only as a small window over something else. */
@@ -166,7 +166,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
                     else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), combine(repo.dao.categories(p, Kind.LIVE), repo.dao.lockRows(p), locks.state) { _, _, _ -> }, repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
                 }
                 .debounce(300).distinctUntilChanged()
-                .collect { withContext(Dispatchers.IO) { shelf.show(it, (chosenLanguage(this@StreamApp)?.let(::createConfigurationContext) ?: this@StreamApp).getString(R.string.live)) } }
+                .collect { withContext(Dispatchers.IO) { shelf.show(it, spoken().getString(R.string.live)) } }
         }
     }
 

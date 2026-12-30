@@ -26,3 +26,6 @@ fun chosenLanguage(context: Context): Configuration? {
     if (tag.isEmpty()) return null
     return Configuration().apply { fontScale = 0f; setLocale(Locale.forLanguageTag(tag)); setLayoutDirection(locales[0]) }
 }
+
+/** This context in the language chosen in the app. Only the activity has it by itself: the app and its services speak the device's. */
+fun Context.spoken(): Context = chosenLanguage(this)?.let(::createConfigurationContext) ?: this

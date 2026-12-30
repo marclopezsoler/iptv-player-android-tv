@@ -339,9 +339,9 @@ fun MultiScreen(start: List<Pick>) {
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 Text(time(at), style = Type.small)
                 if (Hand.touch) Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    RoundButton(m, "back10", Ph.Rewind, "10 s") { nudge(strip, -1, 0) }
+                    RoundButton(m, "back10", Ph.Rewind, span(10)) { nudge(strip, -1, 0) }
                     RoundButton(m, "toggle", if (strip.paused || strip.engine.ended) Ph.Play else Ph.Pause, stringResource(if (strip.paused || strip.engine.ended) R.string.play else R.string.pause)) { toggle(strip); stir++ }
-                    RoundButton(m, "on10", Ph.Skip, "10 s") { nudge(strip, 1, 0) }
+                    RoundButton(m, "on10", Ph.Skip, span(10)) { nudge(strip, 1, 0) }
                 } else if (strip.paused) Sign(Ph.Pause, null, 18.dp, Ink.text)
                 Text("-" + time(length - at), style = Type.small, color = Ink.soft)
             }

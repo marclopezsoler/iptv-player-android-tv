@@ -38,8 +38,9 @@ import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.source.Kind
 import java.util.Locale
 
-/** Minutes until the sleep timer ends, in the viewer's language. */
-fun minutes(n: Int): String = MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.SHORT).format(Measure(n, MeasureUnit.MINUTE))
+/** An amount like "10 min", in the viewer's language. */
+fun unit(n: Int, of: MeasureUnit): String = MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.SHORT).format(Measure(n, of))
+fun minutes(n: Int) = unit(n, MeasureUnit.MINUTE)
 
 /** A length like "1 min, 30 sec", in the viewer's language. */
 fun span(secs: Int): String {

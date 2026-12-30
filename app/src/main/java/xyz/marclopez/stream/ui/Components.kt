@@ -2,6 +2,7 @@
 
 package xyz.marclopez.stream.ui
 
+import android.icu.util.MeasureUnit
 import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawOutline
@@ -363,5 +364,5 @@ fun problemText(p: Problem) = stringResource(
 )
 
 fun meta(vararg parts: String?) = parts.filterNot { it.isNullOrBlank() }.joinToString("  ·  ")
-fun length(secs: Int): String? = if (secs < 60) null else if (secs >= 3600) "${secs / 3600} h ${secs % 3600 / 60} min" else "${secs / 60} min"
+fun length(secs: Int): String? = if (secs < 60) null else if (secs >= 3600) unit(secs / 3600, MeasureUnit.HOUR) + " " + minutes(secs % 3600 / 60) else minutes(secs / 60)
 fun stars(r: Double?): String? = r?.let { "★ " + String.format(java.util.Locale.getDefault(), "%.1f", it) }

@@ -80,7 +80,7 @@ class Bell : BroadcastReceiver() {
         }
 
         private suspend fun show(app: StreamApp, r: Reminder, now: Long) {
-            val c = chosenLanguage(app)?.let(app::createConfigurationContext) ?: app
+            val c = app.spoken()
             // Anybody can read a phone that lies on the table.
             val veiled = app.repo.dao.isPrivate(r.profile, Kind.LIVE, r.channel) || app.repo.dao.item(r.profile, Kind.LIVE, r.channel)?.adult == true
             val clock = DateFormat.getTimeInstance(DateFormat.SHORT, c.resources.configuration.locales[0]).format(Date(r.start))
