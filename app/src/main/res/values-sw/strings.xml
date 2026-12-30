@@ -332,4 +332,6 @@
     <string name="coming_up">Vinavyokuja</string>
     <string name="coming_up_desc">Tafuta mechi au kipindi uone kinaonyeshwa kwenye chaneli gani, sasa au katika siku tatu zijazo.</string>
     <string name="reminders_desc">Simu hukuarifu dakika 5 kabla, hata Stream ikiwa imefungwa. Usawazishaji ukiwashwa, pia vikumbusho vilivyowekwa kwenye TV.</string>
+    <string name="channel_page">Ukurasa wa chaneli</string>
+    <string name="channel_page_desc">Shikilia chaneli ili uone inachoonyesha sasa na siku zijazo, uweke vikumbusho au uiongeze kwenye vipendwa.</string>
 </resources>

@@ -331,3 +331,5 @@ exact_ask|Pour que les rappels arrivent à l'heure, autorisez Stream à régler 
 coming_up|À venir
 coming_up_desc|Cherchez un match ou une émission et voyez sur quelle chaîne, maintenant ou dans les trois prochains jours.
 reminders_desc|Votre téléphone vous prévient 5 minutes avant, même quand Stream est fermé. Avec la synchronisation activée, aussi pour les rappels ajoutés sur la télé.
+channel_page|Page de la chaîne
+channel_page_desc|Maintenez l’appui sur une chaîne pour voir ce qu’elle diffuse maintenant et les prochains jours, créer des rappels ou l’ajouter aux favoris.

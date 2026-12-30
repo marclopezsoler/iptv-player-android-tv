@@ -331,3 +331,5 @@ exact_ask|若要準時收到提醒，請允許 Stream 設定鬧鐘，否則提�
 coming_up|即將播出
 coming_up_desc|搜尋比賽或節目，看看現在或未來三天在哪個頻道播出。
 reminders_desc|即使 Stream 已關閉，手機也會提前 5 分鐘通知你。開啟同步後，也包括在電視上設定的提醒。
+channel_page|頻道頁面
+channel_page_desc|長按頻道，即可查看現在和未來幾天的節目、設定提醒或加入最愛。

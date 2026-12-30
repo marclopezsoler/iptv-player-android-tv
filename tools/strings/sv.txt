@@ -331,3 +331,5 @@ exact_ask|Låt Stream ställa alarm så att påminnelser kommer i tid. Annars ka
 coming_up|Kommer snart
 coming_up_desc|Sök efter en match eller ett program och se vilken kanal som visar det, nu eller de närmaste tre dagarna.
 reminders_desc|Telefonen säger till 5 minuter innan, även när Stream är stängt. Med synkronisering på gäller det också påminnelser från tv:n.
+channel_page|Kanalens sida
+channel_page_desc|Håll på en kanal för att se vad den visar nu och de närmaste dagarna, ställa in påminnelser eller lägga till den i favoriter.

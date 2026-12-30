@@ -66,7 +66,8 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Now on TV**: everything on right now, sorted into football, sport, films, news, kids and music. The sorting is a guess from the titles and channel names in the guide
 - **Pause and rewind live TV**: a few minutes, depending on the free space on the TV
 - **Reminders**: choose a future programme in the guide and Stream tells you 5 minutes before. On a phone or tablet it is a notification that opens the channel, even with Stream closed; on a TV it appears if Stream is open. With [sync](#sync-between-devices) on, a reminder set on the TV reaches your phone too. The device's own alarm does this, with no push service
-- **Last channel**: hold OK to jump between two channels
+- **Channel page**: hold OK on a channel, or press and hold it on a phone, to see what it shows now and in the next three days. OK or a tap on a programme sets a reminder; its buttons watch the channel, add it to favourites or a list, open past programmes, lock it or hide it
+- **Last channel**: while watching, hold OK to jump between two channels
 - **Sleep timer**: stops playback and closes the connection
 - **Close session**: drops every connection and stays disconnected until you choose a profile again. Your login stays on the TV, encrypted. Useful when a provider allows one device at a time. It is in Settings, and Back on the first screen offers it too, next to **Close app**, which leaves with the session open.
 - Free TV and radio by country, no account needed
@@ -219,7 +220,7 @@ For a TV the whole family uses: you decide what needs a PIN, and everything else
 2. Lock what you want:
    - **a category**: Edit categories, OK on it, "Lock with PIN"
    - **a film or a series**, with all its episodes: the padlock on its page
-   - **a channel**: hold OK on it (or press and hold on a phone), "Lock with PIN"
+   - **a channel**: hold OK on it (or press and hold on a phone), then the padlock on its page
 3. To watch something locked, enter the PIN. It locks again when you leave the app. On a phone, a film in the small floating window keeps playing until that window closes.
 
 Good to know:

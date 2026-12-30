@@ -331,3 +331,5 @@ exact_ask|Gogorarazpenak garaiz iristeko, utzi Stream-i alarmak jartzen. Bestela
 coming_up|Laster
 coming_up_desc|Bilatu partida edo saio bat eta ikusi zein kanaletan ematen duten, orain edo hurrengo hiru egunetan.
 reminders_desc|Mugikorrak 5 minutu lehenago abisatzen dizu, Stream itxita badago ere. Sinkronizazioa aktibatuta, telebistan jarritakoez ere bai.
+channel_page|Kanalaren orria
+channel_page_desc|Eduki sakatuta kanal bat orain eta hurrengo egunetan zer ematen duen ikusteko, gogorarazpenak jartzeko edo gogokoetara gehitzeko.

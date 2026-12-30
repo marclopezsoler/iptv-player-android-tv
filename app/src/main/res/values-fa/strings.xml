@@ -332,4 +332,6 @@
     <string name="coming_up">به‌زودی</string>
     <string name="coming_up_desc">مسابقه یا برنامه‌ای را جستجو کنید و ببینید اکنون یا در سه روز آینده از کدام کانال پخش می‌شود.</string>
     <string name="reminders_desc">تلفن ۵ دقیقه قبل خبر می‌دهد، حتی وقتی Stream بسته است. با روشن بودن همگام‌سازی، یادآورهای تنظیم‌شده روی تلویزیون را هم.</string>
+    <string name="channel_page">صفحهٔ کانال</string>
+    <string name="channel_page_desc">کانالی را نگه دارید تا ببینید اکنون و در روزهای آینده چه پخش می‌کند، یادآور بگذارید یا آن را به علاقه‌مندی‌ها اضافه کنید.</string>
 </resources>

@@ -137,6 +137,7 @@ fun Focusable(
     requester.once { if (memory.pending != null) memory.pending == key else initial && memory.last == null }
     val lit = animateFloatAsState(if (focused) 1f else 0f, Follow, label = "lit")
     var held by remember { mutableStateOf(false) }
+    var down by remember { mutableStateOf(false) }
     Box(
         modifier
             .graphicsLayer {
@@ -152,7 +153,11 @@ fun Focusable(
             }
             .onPreviewKeyEvent { e ->
                 val center = e.key == Key.DirectionCenter || e.key == Key.Enter
+                val again = e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0
+                if (center && !again) down = e.type == KeyEventType.KeyDown
                 when {
+                    // Still held from the screen before, where it opened this one.
+                    center && again && !down -> true
                     onLongClick == null || !center -> false
                     e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0 -> { if (!held && e.nativeKeyEvent.isLongPress) { held = true; onLongClick() }; true }
                     e.type == KeyEventType.KeyUp && held -> { held = false; true }
@@ -216,12 +221,12 @@ fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color
 
 /** For fingers the name under a picture belongs to it. */
 @Composable
-fun Modifier.tap(onClick: () -> Unit) = if (Hand.touch) clickable(remember { MutableInteractionSource() }, null, onClick = onClick) else this
+fun Modifier.tap(onLongClick: (() -> Unit)? = null, onClick: () -> Unit) = if (Hand.touch) combinedClickable(remember { MutableInteractionSource() }, null, onLongClick = onLongClick, onClick = onClick) else this
 
 @Composable
 fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Unit, modifier: Modifier = Modifier, initial: Boolean = false, onFocus: () -> Unit = {}) {
     var focused by remember { mutableStateOf(false) }
-    Column(modifier.width(118.dp).tap(onClick).onFocusChanged { focused = it.hasFocus }) {
+    Column(modifier.width(118.dp).tap(onClick = onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(memory, key, onClick, initial = initial, onFocus = onFocus) { Picture(item.poster, item.title, Modifier.fillMaxWidth().aspectRatio(2f / 3)) }
         Spacer(Modifier.height(10.dp))
         Words(item.title, style = Type.small, color = if (focused) Ink.text else Ink.soft)
@@ -231,7 +236,7 @@ fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Uni
 @Composable
 fun WideCard(memory: ScreenMemory, key: String, image: String?, title: String, subtitle: String?, progress: Float?, onClick: () -> Unit, initial: Boolean = false, onFocus: () -> Unit = {}, onLongClick: (() -> Unit)? = null) {
     var focused by remember { mutableStateOf(false) }
-    Column(Modifier.width(214.dp).tap(onClick).onFocusChanged { focused = it.hasFocus }) {
+    Column(Modifier.width(214.dp).tap(onLongClick, onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(memory, key, onClick, initial = initial, scale = 1.06f, onFocus = onFocus, onLongClick = onLongClick) {
             Picture(image, title, Modifier.fillMaxWidth().aspectRatio(16f / 9))
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp))
@@ -243,9 +248,11 @@ fun WideCard(memory: ScreenMemory, key: String, image: String?, title: String, s
 }
 
 @Composable
-fun ChannelCard(memory: ScreenMemory, key: String, item: Item, modifier: Modifier = Modifier, initial: Boolean = false, onClick: () -> Unit) {
-    Column(modifier.width(118.dp).tap(onClick)) {
-        Focusable(memory, key, onClick, initial = initial) { Logo(item, Modifier.fillMaxWidth().aspectRatio(16f / 10)) }
+fun ChannelCard(memory: ScreenMemory, key: String, item: Item, modifier: Modifier = Modifier, initial: Boolean = false, list: List<Item> = emptyList(), onClick: () -> Unit) {
+    val nav = LocalNav.current
+    val hold = { nav.push(Route.Station(item, list)) }
+    Column(modifier.width(118.dp).tap(hold, onClick)) {
+        Focusable(memory, key, onClick, onLongClick = hold, initial = initial) { Logo(item, Modifier.fillMaxWidth().aspectRatio(16f / 10)) }
         Spacer(Modifier.height(9.dp))
         Text(item.title, style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

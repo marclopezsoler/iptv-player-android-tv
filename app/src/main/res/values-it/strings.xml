@@ -332,4 +332,6 @@
     <string name="coming_up">Prossimamente</string>
     <string name="coming_up_desc">Cerca una partita o un programma e scopri su quale canale va in onda, ora o nei prossimi tre giorni.</string>
     <string name="reminders_desc">Il telefono ti avvisa 5 minuti prima, anche con Stream chiuso. Con la sincronizzazione attiva, anche per i promemoria impostati sulla TV.</string>
+    <string name="channel_page">Pagina del canale</string>
+    <string name="channel_page_desc">Tieni premuto un canale per vedere cosa trasmette ora e nei prossimi giorni, impostare promemoria o aggiungerlo ai preferiti.</string>
 </resources>

@@ -332,4 +332,6 @@
     <string name="coming_up">À venir</string>
     <string name="coming_up_desc">Cherchez un match ou une émission et voyez sur quelle chaîne, maintenant ou dans les trois prochains jours.</string>
     <string name="reminders_desc">Votre téléphone vous prévient 5 minutes avant, même quand Stream est fermé. Avec la synchronisation activée, aussi pour les rappels ajoutés sur la télé.</string>
+    <string name="channel_page">Page de la chaîne</string>
+    <string name="channel_page_desc">Maintenez l’appui sur une chaîne pour voir ce qu’elle diffuse maintenant et les prochains jours, créer des rappels ou l’ajouter aux favoris.</string>
 </resources>

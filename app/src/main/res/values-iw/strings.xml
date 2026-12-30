@@ -332,4 +332,6 @@
     <string name="coming_up">בקרוב</string>
     <string name="coming_up_desc">חפשו משחק או תוכנית וראו באיזה ערוץ היא משודרת, עכשיו או בשלושת הימים הקרובים.</string>
     <string name="reminders_desc">הטלפון מודיע 5 דקות לפני, גם כש-Stream סגור. כשהסנכרון פועל, גם על תזכורות שהוגדרו בטלוויזיה.</string>
+    <string name="channel_page">דף הערוץ</string>
+    <string name="channel_page_desc">לחצו לחיצה ארוכה על ערוץ כדי לראות מה משודר עכשיו ובימים הקרובים, להגדיר תזכורות או להוסיף אותו למועדפים.</string>
 </resources>

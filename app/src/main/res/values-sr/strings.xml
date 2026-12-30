@@ -332,4 +332,6 @@
     <string name="coming_up">Ускоро</string>
     <string name="coming_up_desc">Потражите утакмицу или емисију и погледајте на ком је каналу, сада или у наредна три дана.</string>
     <string name="reminders_desc">Телефон вас обавештава 5 минута раније, чак и кад је Stream затворен. Уз укључену синхронизацију и о подсетницима са телевизора.</string>
+    <string name="channel_page">Страница канала</string>
+    <string name="channel_page_desc">Задржите канал да видите шта приказује сада и наредних дана, поставите подсетнике или га додате у омиљене.</string>
 </resources>

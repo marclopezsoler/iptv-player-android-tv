@@ -331,3 +331,5 @@ exact_ask|Để lời nhắc đến đúng giờ, hãy cho phép Stream đặt b
 coming_up|Sắp chiếu
 coming_up_desc|Tìm một trận đấu hoặc chương trình và xem kênh nào phát, ngay bây giờ hoặc trong ba ngày tới.
 reminders_desc|Điện thoại báo trước 5 phút, kể cả khi Stream đã đóng. Khi bật đồng bộ, cả những lời nhắc đặt trên TV.
+channel_page|Trang của kênh
+channel_page_desc|Nhấn giữ một kênh để xem kênh đang phát gì và trong những ngày tới, đặt lời nhắc hoặc thêm vào mục yêu thích.

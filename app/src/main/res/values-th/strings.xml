@@ -332,4 +332,6 @@
     <string name="coming_up">เร็วๆ นี้</string>
     <string name="coming_up_desc">ค้นหาการแข่งขันหรือรายการ แล้วดูว่าออกอากาศช่องไหน ตอนนี้หรือในอีกสามวันข้างหน้า</string>
     <string name="reminders_desc">โทรศัพท์จะแจ้งล่วงหน้า 5 นาที แม้ปิด Stream อยู่ เมื่อเปิดการซิงค์ จะรวมการเตือนที่ตั้งบนทีวีด้วย</string>
+    <string name="channel_page">หน้าของช่อง</string>
+    <string name="channel_page_desc">กดช่องค้างไว้เพื่อดูว่าตอนนี้และในอีกไม่กี่วันข้างหน้ามีอะไรออกอากาศ ตั้งการเตือน หรือเพิ่มในรายการโปรด</string>
 </resources>

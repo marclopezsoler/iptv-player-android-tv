@@ -85,19 +85,28 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
     val side = slip(left) { ((left - was[0]).toFloat() / HALF).also { was[0] = left } }
     val rise = slip(top) { (top - was[1]).toFloat().also { was[1] = top.toLong() } }
     val named by loaded(m, "name") { repo.dao.categoriesOnce(p.id, Kind.LIVE).find { it.remoteId == category } }
+    val pressed = remember { booleanArrayOf(false) }
+    fun press() { when {
+        selected == null || (selected.start <= now && selected.stop > now) -> nav.push(Route.Channel(channel, list))
+        selected.start > now -> app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, channel.key, channel.title, selected.title, selected.start))) reminded else forgotten }
+        selected.stop <= now && channel.archiveDays > 0 && p.login == Login.XTREAM -> nav.push(Route.Past(channel, selected))
+    } }
     Column(
         Modifier.fillMaxSize().focusRequester(focus).onKeyEvent { e ->
+            // Held, it opens the channel's page, so a press counts when it is let go.
+            if (e.key == Key.DirectionCenter || e.key == Key.Enter) {
+                val down = e.type == KeyEventType.KeyDown
+                if (down && e.nativeKeyEvent.repeatCount == 0) pressed[0] = true
+                else if (down && e.nativeKeyEvent.isLongPress && pressed[0]) { pressed[0] = false; nav.push(Route.Station(channel, list)) }
+                else if (!down && pressed[0]) { pressed[0] = false; press() }
+                return@onKeyEvent true
+            }
             if (e.type != KeyEventType.KeyDown) return@onKeyEvent false
             when (e.key) {
                 Key.DirectionUp -> if (row > 0) { row--; m.values["row"] = row }
                 Key.DirectionDown -> if (row < list.lastIndex) { row++; m.values["row"] = row }
                 Key.DirectionRight -> show(selected?.stop ?: (cursor + HALF))
                 Key.DirectionLeft -> show((selected?.start ?: cursor) - 1)
-                Key.DirectionCenter, Key.Enter -> when {
-                    selected == null || (selected.start <= now && selected.stop > now) -> nav.push(Route.Channel(channel, list))
-                    selected.start > now -> app.scope.launch { app.notice.value = if (repo.remind(Reminder(p.id, channel.key, channel.title, selected.title, selected.start))) reminded else forgotten }
-                    selected.stop <= now && channel.archiveDays > 0 && p.login == Login.XTREAM -> nav.push(Route.Past(channel, selected))
-                }
                 else -> return@onKeyEvent false
             }
             true

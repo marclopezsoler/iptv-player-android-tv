@@ -331,3 +331,5 @@ exact_ask|Para que los recordatorios lleguen a tiempo, permite que Stream ponga 
 coming_up|Próximamente
 coming_up_desc|Busca un partido o un programa y mira en qué canal lo dan, ahora o en los próximos tres días.
 reminders_desc|El móvil te avisa 5 minutos antes, incluso con Stream cerrado. Con la sincronización activada, también de los que pones en la tele.
+channel_page|Página del canal
+channel_page_desc|Mantén pulsado un canal para ver qué dan ahora y en los próximos días, poner recordatorios o añadirlo a favoritos.

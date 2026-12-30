@@ -331,3 +331,5 @@ exact_ask|Et meeldetuletused tuleksid õigel ajal, luba Streamil äratusi seada.
 coming_up|Tulekul
 coming_up_desc|Otsi mängu või saadet ja vaata, mis kanalil see on, praegu või järgmise kolme päeva jooksul.
 reminders_desc|Telefon annab 5 minutit varem märku ka siis, kui Stream on suletud. Kui sünkroonimine on sees, siis ka teleris seatud meeldetuletustest.
+channel_page|Kanali leht
+channel_page_desc|Hoia kanalit all, et näha, mida see praegu ja lähipäevil näitab, seada meeldetuletusi või lisada see lemmikutesse.

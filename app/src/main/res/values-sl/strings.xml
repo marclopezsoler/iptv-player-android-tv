@@ -332,4 +332,6 @@
     <string name="coming_up">Kmalu</string>
     <string name="coming_up_desc">Poiščite tekmo ali oddajo in poglejte, na katerem kanalu je, zdaj ali v naslednjih treh dneh.</string>
     <string name="reminders_desc">Telefon vas obvesti 5 minut prej, tudi ko je Stream zaprt. Z vklopljeno sinhronizacijo tudi o opomnikih s televizorja.</string>
+    <string name="channel_page">Stran kanala</string>
+    <string name="channel_page_desc">Pridržite kanal in si oglejte, kaj predvaja zdaj in v naslednjih dneh, nastavite opomnike ali ga dodajte med priljubljene.</string>
 </resources>

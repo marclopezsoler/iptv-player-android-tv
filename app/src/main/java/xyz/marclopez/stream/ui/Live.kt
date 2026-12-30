@@ -116,24 +116,12 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         preview.handOver(c.key)
         nav.push(Route.Channel(c, channels))
     }
-    val collect = stringResource(R.string.add_to_list)
-    val hide = stringResource(R.string.hide_channel); val hiddenNow = stringResource(R.string.channel_hidden)
-    val like = stringResource(R.string.add_favourite); val unlike = stringResource(R.string.remove_favourite)
-    val lock = stringResource(R.string.pin_lock_it)
-    /** What holding a channel offers. */
-    fun more(c: Item) = nav.push(Route.Menu(c, listOf(
-        Act(if (c.key in favKeys) unlike else like, if (c.key in favKeys) Ph.HeartOn else Ph.Heart) { app.scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } },
-        Act(collect, Ph.List) { nav.push(Route.Lists(c)) },
-        Act(lock, Ph.Lock) { app.withPin(nav) { app.setLock(c, true) } },
-        Act(hide, Ph.Hidden) {
-            // The channel beside it takes the focus.
-            val at = channels.indexOfFirst { x -> x.key == c.key }
-            val beside = channels.getOrNull(at + 1) ?: channels.getOrNull(at - 1)
-            m.last = beside?.key; m.values["channel"] = beside?.key; m.values["at/$chosen"] = beside?.key
-            app.scope.launch { repo.hideChannel(p.id, c.key, true) }
-            app.notice.value = hiddenNow
-        },
-    )))
+    /** Holding a channel opens its page. Hidden there, the channel beside it takes the focus here. */
+    fun more(c: Item) = nav.push(Route.Station(c, channels) {
+        val at = channels.indexOfFirst { x -> x.key == c.key }
+        val beside = channels.getOrNull(at + 1) ?: channels.getOrNull(at - 1)
+        m.last = beside?.key; m.values["channel"] = beside?.key; m.values["at/$chosen"] = beside?.key
+    })
     Box(Modifier.fillMaxSize()) {
         val calm = settled(now)
         val frame = remember(calm) { calm?.let { app.homeArt.frameOf(shelfId(p.id, Kind.LIVE, it.key)) } }

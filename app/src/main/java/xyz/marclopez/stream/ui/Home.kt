@@ -150,7 +150,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
             Chips(m, rows.map { "${it.first}" }, "${row.first}", chip, { id -> rows.find { "${it.first}" == id }?.let { rowName(it.first, it.second) }.orEmpty() }, { chosen = it.toInt(); m.values["row"] = chosen }, Modifier.padding(bottom = 7.dp))
             Dock(m, "${row.first}", row.second, { it.key }, enter = enter, above = chip) { d, k, onFocus ->
                 val focus = { onFocus(); nowKey = d.key; m.values["now"] = d.key }
-                val hold = if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) })
+                val hold = { nav.push(if (d.item.kind == Kind.LIVE) Route.Station(d.item, row.channels(emptyList())) else Route.Details(d.item)) }
                 DockCard(
                     m, k, d.frame ?: d.item.poster, if (d === calm) detail?.backdrop ?: d.wide else d.wide, d.item.title, { open(d) }, focus,
                     d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, tall = d.item.kind != Kind.LIVE && d.wide == null && d.frame == null, onLongClick = hold, initial = d === row.second.first(),
@@ -187,7 +187,7 @@ fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamApp, nav: 
 @Composable
 fun HomeCard(m: ScreenMemory, k: String, d: DockItem, wide: Boolean, onClick: () -> Unit, onFocus: () -> Unit = {}, initial: Boolean = false) {
     val nav = LocalNav.current
-    if (wide || d.item.kind == Kind.LIVE) WideCard(m, k, (d.wide ?: d.frame?.path ?: d.item.poster), d.item.title, null, d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, onClick, initial, onFocus, if (d.item.kind == Kind.LIVE) null else ({ nav.push(Route.Details(d.item)) }))
+    if (wide || d.item.kind == Kind.LIVE) WideCard(m, k, (d.wide ?: d.frame?.path ?: d.item.poster), d.item.title, null, d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, onClick, initial, onFocus, { nav.push(if (d.item.kind == Kind.LIVE) Route.Station(d.item) else Route.Details(d.item)) })
     else PosterCard(m, k, d.item, onClick, initial = initial, onFocus = onFocus)
 }
 

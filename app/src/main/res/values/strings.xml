@@ -333,4 +333,6 @@
     <string name="coming_up">Coming up</string>
     <string name="coming_up_desc">Search for a match or a programme and see which channel shows it, now or in the next three days.</string>
     <string name="reminders_desc">Your phone tells you 5 minutes before, even with Stream closed. With syncing on, that includes reminders set on the TV.</string>
+    <string name="channel_page">Channel page</string>
+    <string name="channel_page_desc">Hold a channel to see what it shows now and in the next days, set reminders or add it to favourites.</string>
 </resources>

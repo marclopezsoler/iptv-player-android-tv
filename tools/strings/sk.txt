@@ -331,3 +331,5 @@ exact_ask|Aby pripomienky prichádzali včas, povoľte aplikácii Stream nastavo
 coming_up|Už čoskoro
 coming_up_desc|Vyhľadajte zápas alebo reláciu a zistite, na ktorom kanáli beží, teraz alebo v najbližších troch dňoch.
 reminders_desc|Telefón vás upozorní 5 minút vopred, aj keď je Stream zatvorený. So zapnutou synchronizáciou aj na pripomienky z televízora.
+channel_page|Stránka kanála
+channel_page_desc|Podržaním kanála zobrazíte, čo beží teraz a v najbližších dňoch, nastavíte pripomienky alebo ho pridáte k obľúbeným.

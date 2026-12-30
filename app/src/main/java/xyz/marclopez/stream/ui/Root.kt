@@ -226,7 +226,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         Route.Help -> HelpScreen(m)
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)
-        is Route.Menu -> MenuScreen(m, r)
+        is Route.Station -> StationScreen(m, r)
         is Route.Guide -> LeftToRight { GuideScreen(m, r) }
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
         Route.Now -> NowScreen(m)
@@ -238,27 +238,6 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
         is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How, Route.ServerHelp, is Route.AddPlace, is Route.File -> Unit
         is Route.Places -> PlacesScreen(m, r.profile)
-    }
-}
-
-@Composable
-private fun MenuScreen(m: ScreenMemory, r: Route.Menu) {
-    val nav = LocalNav.current
-    Box(Modifier.fillMaxSize().padding(horizontal = Side), Alignment.Center) {
-        Column(Modifier.widthIn(max = 400.dp).fillMaxWidth().glass(28.dp).padding(18.dp), Arrangement.spacedBy(4.dp)) {
-            Row(Modifier.padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Logo(r.channel, Modifier.size(70.dp, 48.dp).clip(corner(10.dp)))
-                Text(r.channel.title, Modifier.padding(start = 16.dp), style = Type.row, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            }
-            r.actions.forEachIndexed { n, a ->
-                Focusable(m, "a$n", { nav.pop(); a.run() }, scale = 1f, shape = corner(14.dp), ring = false, initial = n == 0, lift = false) { focused ->
-                    Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Sign(a.icon, null, 22.dp, if (focused) Ink.onHi else Ink.text)
-                        Text(a.name, Modifier.padding(start = 14.dp), style = Type.label, color = if (focused) Ink.onHi else Ink.text)
-                    }
-                }
-            }
-        }
     }
 }
 

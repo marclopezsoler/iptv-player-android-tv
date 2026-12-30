@@ -331,3 +331,5 @@ exact_ask|Para os lembretes chegarem na hora, permita que o Stream defina alarme
 coming_up|Em breve
 coming_up_desc|Busque um jogo ou programa e veja em qual canal ele passa, agora ou nos próximos três dias.
 reminders_desc|O celular avisa 5 minutos antes, mesmo com o Stream fechado. Com a sincronização ativada, também dos lembretes criados na TV.
+channel_page|Página do canal
+channel_page_desc|Segure um canal para ver o que passa agora e nos próximos dias, criar lembretes ou adicioná-lo aos favoritos.

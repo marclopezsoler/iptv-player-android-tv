@@ -332,4 +332,6 @@
     <string name="coming_up">Už brzy</string>
     <string name="coming_up_desc">Vyhledejte zápas nebo pořad a zjistěte, na kterém kanálu běží, teď nebo v příštích třech dnech.</string>
     <string name="reminders_desc">Telefon vás upozorní 5 minut předem, i když je Stream zavřený. Se zapnutou synchronizací i na připomenutí z televize.</string>
+    <string name="channel_page">Stránka kanálu</string>
+    <string name="channel_page_desc">Podržením kanálu zobrazíte, co běží teď a v příštích dnech, nastavíte připomenutí nebo ho přidáte k oblíbeným.</string>
 </resources>

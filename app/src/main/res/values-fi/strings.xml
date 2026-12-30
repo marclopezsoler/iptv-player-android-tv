@@ -332,4 +332,6 @@
     <string name="coming_up">Tulossa</string>
     <string name="coming_up_desc">Hae ottelua tai ohjelmaa ja katso, miltä kanavalta se tulee, nyt tai seuraavan kolmen päivän aikana.</string>
     <string name="reminders_desc">Puhelin ilmoittaa 5 minuuttia ennen, vaikka Stream olisi suljettu. Kun synkronointi on päällä, myös televisiossa asetetuista muistutuksista.</string>
+    <string name="channel_page">Kanavan sivu</string>
+    <string name="channel_page_desc">Paina kanavaa pitkään, niin näet, mitä se näyttää nyt ja lähipäivinä, ja voit asettaa muistutuksia tai lisätä sen suosikkeihin.</string>
 </resources>

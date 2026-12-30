@@ -332,4 +332,6 @@
     <string name="coming_up">Susunod</string>
     <string name="coming_up_desc">Maghanap ng laban o programa at tingnan kung saang channel ito palabas, ngayon o sa susunod na tatlong araw.</string>
     <string name="reminders_desc">Aabisuhan ka ng telepono 5 minuto bago magsimula, kahit sarado ang Stream. Kapag naka-on ang pag-sync, pati ang mga paalalang itinakda sa TV.</string>
+    <string name="channel_page">Pahina ng channel</string>
+    <string name="channel_page_desc">Pindutin nang matagal ang isang channel para makita ang palabas ngayon at sa mga susunod na araw, magtakda ng paalala, o idagdag ito sa mga paborito.</string>
 </resources>

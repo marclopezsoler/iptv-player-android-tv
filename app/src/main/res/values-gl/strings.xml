@@ -332,4 +332,6 @@
     <string name="coming_up">Proximamente</string>
     <string name="coming_up_desc">Busca un partido ou un programa e mira en que canle o dan, agora ou nos próximos tres días.</string>
     <string name="reminders_desc">O móbil avísate 5 minutos antes, mesmo con Stream pechado. Coa sincronización activada, tamén dos que pos na tele.</string>
+    <string name="channel_page">Páxina da canle</string>
+    <string name="channel_page_desc">Mantén premida unha canle para ver que dan agora e nos próximos días, poñer recordatorios ou engadila a favoritos.</string>
 </resources>

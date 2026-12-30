@@ -289,7 +289,7 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
             // One strip per channel: who it is, and what it shows, without a gap between them.
             Row(Modifier.padding(start = Side).fillMaxWidth().height(82.dp).clip(RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)).background(Ink.raised), verticalAlignment = Alignment.CenterVertically) {
                 Column(
-                    Modifier.width(88.dp).fillMaxHeight().clickable(remember { MutableInteractionSource() }, null) { nav.push(Route.Channel(c, list)) }.padding(horizontal = 8.dp),
+                    Modifier.width(88.dp).fillMaxHeight().tap({ nav.push(Route.Station(c, list)) }) { nav.push(Route.Channel(c, list)) }.padding(horizontal = 8.dp),
                     Arrangement.Center, Alignment.CenterHorizontally,
                 ) {
                     Logo(c, Modifier.size(54.dp, 36.dp).clip(corner(7.dp)))

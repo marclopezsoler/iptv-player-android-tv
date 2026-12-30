@@ -231,7 +231,7 @@ private fun Favourite(m: ScreenMemory, on: Boolean, onClick: () -> Unit) =
 @Composable
 private fun EpisodeCard(m: ScreenMemory, key: String, image: String?, title: String, watched: Boolean, progress: Float?, onFocus: () -> Unit, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    Column(Modifier.width(150.dp).tap(onClick).onFocusChanged { focused = it.hasFocus }) {
+    Column(Modifier.width(150.dp).tap(onClick = onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(m, key, onClick, onFocus = onFocus, scale = 1f, shape = corner(13.dp), ringWidth = 2.5.dp, lift = false) {
             Picture(image, title, Modifier.fillMaxWidth().height(84.dp))
             if (progress != null && progress > 0) Bar(progress, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(9.dp), 3.dp)

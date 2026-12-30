@@ -331,3 +331,5 @@ exact_ask|Agar pengingat datang tepat waktu, izinkan Stream menyetel alarm. Jika
 coming_up|Segera tayang
 coming_up_desc|Cari pertandingan atau acara dan lihat channel yang menayangkannya, sekarang atau dalam tiga hari ke depan.
 reminders_desc|Ponsel memberi tahu 5 menit sebelumnya, meski Stream ditutup. Jika sinkronisasi aktif, termasuk pengingat yang dipasang di TV.
+channel_page|Halaman channel
+channel_page_desc|Tahan sebuah channel untuk melihat tayangannya sekarang dan beberapa hari ke depan, memasang pengingat, atau menambahkannya ke favorit.

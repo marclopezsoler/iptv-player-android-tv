@@ -332,4 +332,6 @@
     <string name="coming_up">まもなく放送</string>
     <string name="coming_up_desc">試合や番組を検索すると、今から3日先までの放送チャンネルがわかります。</string>
     <string name="reminders_desc">Streamを閉じていても、スマートフォンが5分前にお知らせします。同期をオンにすると、テレビで設定したリマインダーも届きます。</string>
+    <string name="channel_page">チャンネルのページ</string>
+    <string name="channel_page_desc">チャンネルを長押しすると、現在と今後数日の番組の確認、リマインダーの設定、お気に入りへの追加ができます。</string>
 </resources>

@@ -331,3 +331,5 @@ exact_ask|要准时收到提醒，请允许 Stream 设置闹钟，否则提醒�
 coming_up|即将播出
 coming_up_desc|搜索比赛或节目，看看现在或未来三天在哪个频道播出。
 reminders_desc|即使 Stream 已关闭，手机也会提前 5 分钟通知你。开启同步后，也包括在电视上设置的提醒。
+channel_page|频道页面
+channel_page_desc|长按频道，即可查看现在和未来几天的节目、设置提醒或加入收藏。

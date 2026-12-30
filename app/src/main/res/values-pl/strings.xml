@@ -332,4 +332,6 @@
     <string name="coming_up">Wkrótce</string>
     <string name="coming_up_desc">Wyszukaj mecz lub program i sprawdź, na którym kanale jest, teraz lub w ciągu najbliższych trzech dni.</string>
     <string name="reminders_desc">Telefon powiadomi 5 minut wcześniej, nawet gdy Stream jest zamknięty. Przy włączonej synchronizacji także o przypomnieniach z telewizora.</string>
+    <string name="channel_page">Strona kanału</string>
+    <string name="channel_page_desc">Przytrzymaj kanał, aby zobaczyć, co nadaje teraz i w najbliższych dniach, ustawić przypomnienia lub dodać go do ulubionych.</string>
 </resources>

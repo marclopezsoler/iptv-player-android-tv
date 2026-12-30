@@ -332,4 +332,6 @@
     <string name="coming_up">방송 예정</string>
     <string name="coming_up_desc">경기나 프로그램을 검색해 지금 또는 앞으로 3일 안에 어느 채널에서 방송하는지 확인하세요.</string>
     <string name="reminders_desc">Stream이 닫혀 있어도 휴대전화가 5분 전에 알려 줍니다. 동기화를 켜면 TV에서 설정한 알림도 포함됩니다.</string>
+    <string name="channel_page">채널 페이지</string>
+    <string name="channel_page_desc">채널을 길게 누르면 지금과 앞으로 며칠간의 방송을 보고, 알림을 설정하거나 즐겨찾기에 추가할 수 있습니다.</string>
 </resources>

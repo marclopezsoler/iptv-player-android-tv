@@ -332,4 +332,6 @@
     <string name="coming_up">Tulekul</string>
     <string name="coming_up_desc">Otsi mängu või saadet ja vaata, mis kanalil see on, praegu või järgmise kolme päeva jooksul.</string>
     <string name="reminders_desc">Telefon annab 5 minutit varem märku ka siis, kui Stream on suletud. Kui sünkroonimine on sees, siis ka teleris seatud meeldetuletustest.</string>
+    <string name="channel_page">Kanali leht</string>
+    <string name="channel_page_desc">Hoia kanalit all, et näha, mida see praegu ja lähipäevil näitab, seada meeldetuletusi või lisada see lemmikutesse.</string>
 </resources>

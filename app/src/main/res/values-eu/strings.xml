@@ -332,4 +332,6 @@
     <string name="coming_up">Laster</string>
     <string name="coming_up_desc">Bilatu partida edo saio bat eta ikusi zein kanaletan ematen duten, orain edo hurrengo hiru egunetan.</string>
     <string name="reminders_desc">Mugikorrak 5 minutu lehenago abisatzen dizu, Stream itxita badago ere. Sinkronizazioa aktibatuta, telebistan jarritakoez ere bai.</string>
+    <string name="channel_page">Kanalaren orria</string>
+    <string name="channel_page_desc">Eduki sakatuta kanal bat orain eta hurrengo egunetan zer ematen duen ikusteko, gogorarazpenak jartzeko edo gogokoetara gehitzeko.</string>
 </resources>

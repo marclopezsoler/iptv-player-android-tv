@@ -332,4 +332,6 @@
     <string name="coming_up">Uskoro</string>
     <string name="coming_up_desc">Potražite utakmicu ili emisiju i pogledajte na kojem je kanalu, sada ili u sljedeća tri dana.</string>
     <string name="reminders_desc">Telefon vas obavještava 5 minuta prije, čak i kad je Stream zatvoren. Uz uključenu sinkronizaciju i za podsjetnike s televizora.</string>
+    <string name="channel_page">Stranica kanala</string>
+    <string name="channel_page_desc">Zadržite kanal da vidite što prikazuje sada i sljedećih dana, postavite podsjetnike ili ga dodate u favorite.</string>
 </resources>

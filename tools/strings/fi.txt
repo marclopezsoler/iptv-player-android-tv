@@ -331,3 +331,5 @@ exact_ask|Jotta muistutukset tulevat ajoissa, anna Streamin asettaa hälytyksiä
 coming_up|Tulossa
 coming_up_desc|Hae ottelua tai ohjelmaa ja katso, miltä kanavalta se tulee, nyt tai seuraavan kolmen päivän aikana.
 reminders_desc|Puhelin ilmoittaa 5 minuuttia ennen, vaikka Stream olisi suljettu. Kun synkronointi on päällä, myös televisiossa asetetuista muistutuksista.
+channel_page|Kanavan sivu
+channel_page_desc|Paina kanavaa pitkään, niin näet, mitä se näyttää nyt ja lähipäivinä, ja voit asettaa muistutuksia tai lisätä sen suosikkeihin.

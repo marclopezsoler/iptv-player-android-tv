@@ -251,7 +251,7 @@ fun SomeScreen(m: ScreenMemory, r: Route.Some) {
             ) {
                 itemsIndexed(r.items, key = { _, i -> "${i.kind}/${i.key}" }) { n, i ->
                     val wide = if (Hand.phone) Modifier.fillMaxWidth() else Modifier
-                    if (i.kind == Kind.LIVE) ChannelCard(m, "some/${i.kind}/${i.key}", i, wide, initial = n == 0) { open(i) } else PosterCard(m, "some/${i.kind}/${i.key}", i, { open(i) }, wide, initial = n == 0)
+                    if (i.kind == Kind.LIVE) ChannelCard(m, "some/${i.kind}/${i.key}", i, wide, initial = n == 0, list = r.items.filter { it.kind == Kind.LIVE }) { open(i) } else PosterCard(m, "some/${i.kind}/${i.key}", i, { open(i) }, wide, initial = n == 0)
                 }
             }
         }

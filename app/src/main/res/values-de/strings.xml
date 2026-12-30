@@ -332,4 +332,6 @@
     <string name="coming_up">Demnächst</string>
     <string name="coming_up_desc">Suche nach einem Spiel oder einer Sendung und sieh, auf welchem Sender es läuft, jetzt oder in den nächsten drei Tagen.</string>
     <string name="reminders_desc">Dein Handy meldet sich 5 Minuten vorher, auch wenn Stream geschlossen ist. Mit eingeschalteter Synchronisierung auch bei Erinnerungen vom Fernseher.</string>
+    <string name="channel_page">Seite des Senders</string>
+    <string name="channel_page_desc">Halte einen Sender gedrückt, um zu sehen, was jetzt und in den nächsten Tagen läuft, Erinnerungen zu setzen oder ihn zu den Favoriten hinzuzufügen.</string>
 </resources>

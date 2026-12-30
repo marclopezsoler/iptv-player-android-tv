@@ -331,3 +331,5 @@ exact_ask|Perché i promemoria arrivino in orario, consenti a Stream di impostar
 coming_up|Prossimamente
 coming_up_desc|Cerca una partita o un programma e scopri su quale canale va in onda, ora o nei prossimi tre giorni.
 reminders_desc|Il telefono ti avvisa 5 minuti prima, anche con Stream chiuso. Con la sincronizzazione attiva, anche per i promemoria impostati sulla TV.
+channel_page|Pagina del canale
+channel_page_desc|Tieni premuto un canale per vedere cosa trasmette ora e nei prossimi giorni, impostare promemoria o aggiungerlo ai preferiti.

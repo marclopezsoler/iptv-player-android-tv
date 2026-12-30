@@ -64,16 +64,14 @@ sealed interface Route {
     data class Channel(val channel: Item, val list: List<Item>) : Route
     data class Past(val channel: Item, val programme: Programme) : Route
     data class Choose(val title: String, val options: List<Option>, val selected: String, val picture: (@Composable (String) -> Unit)? = null, val note: String? = null, val onPick: (String) -> Unit) : Route
-    /** What can be done with a [channel]: a few actions on a card. */
-    data class Menu(val channel: Item, val actions: List<Act>) : Route
+    /** A channel's own page: what it shows and what can be done with it. [list] is gone through while watching; [onHide] looks after the place it was opened from. */
+    data class Station(val channel: Item, val list: List<Item> = emptyList(), val onHide: () -> Unit = {}) : Route
     /**
      * A question. [key] is the part of it that matters most; [danger] marks what cannot be taken back.
      * [leaving]: asked on the way out. It also offers to only close the app, and so does going back once more.
      */
     data class Ask(val text: String, val yes: String, val key: String? = null, val title: String? = null, val danger: Boolean = false, val leaving: Boolean = false, val unlocking: Boolean = false, val ringing: Boolean = false, val action: () -> Unit) : Route
 }
-
-class Act(val name: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val run: () -> Unit)
 
 val Route.video get() = this is Route.Film || this is Route.Show || this is Route.Channel || this is Route.Past || this is Route.Multi || this is Route.File
 

@@ -331,3 +331,5 @@ exact_ask|Sta Stream toe wekkers te zetten, zodat herinneringen op tijd komen. A
 coming_up|Binnenkort
 coming_up_desc|Zoek een wedstrijd of programma en zie op welke zender het is, nu of in de komende drie dagen.
 reminders_desc|Je telefoon waarschuwt je 5 minuten van tevoren, ook als Stream gesloten is. Met synchronisatie aan ook voor herinneringen van de tv.
+channel_page|Pagina van de zender
+channel_page_desc|Houd een zender ingedrukt om te zien wat er nu en de komende dagen op is, herinneringen in te stellen of hem aan je favorieten toe te voegen.

@@ -331,3 +331,5 @@ exact_ask|Hatırlatıcıların zamanında gelmesi için Stream'in alarm kurması
 coming_up|Yakında
 coming_up_desc|Bir maç veya program arayın; şimdi ya da önümüzdeki üç gün içinde hangi kanalda olduğunu görün.
 reminders_desc|Stream kapalıyken bile telefonunuz 5 dakika önce haber verir. Eşitleme açıksa TV'de kurulan hatırlatıcılar da dahildir.
+channel_page|Kanal sayfası
+channel_page_desc|Şimdi ve önümüzdeki günlerde ne olduğunu görmek, hatırlatıcı kurmak veya favorilere eklemek için bir kanalı basılı tutun.

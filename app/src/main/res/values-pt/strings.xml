@@ -332,4 +332,6 @@
     <string name="coming_up">Em breve</string>
     <string name="coming_up_desc">Pesquise um jogo ou um programa e veja em que canal dá, agora ou nos próximos três dias.</string>
     <string name="reminders_desc">O telemóvel avisa-o 5 minutos antes, mesmo com o Stream fechado. Com a sincronização ligada, também dos lembretes definidos na TV.</string>
+    <string name="channel_page">Página do canal</string>
+    <string name="channel_page_desc">Mantenha premido um canal para ver o que dá agora e nos próximos dias, definir lembretes ou adicioná-lo aos favoritos.</string>
 </resources>

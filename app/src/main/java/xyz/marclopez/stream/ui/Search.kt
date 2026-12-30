@@ -271,8 +271,9 @@ private fun Best(m: ScreenMemory, item: Item, modifier: Modifier, liked: Boolean
 }
 
 @Composable
-private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifier: Modifier, liked: Boolean = false, onLike: (() -> Unit)? = null, bell: Boolean? = null, onClick: () -> Unit) =
-    Focusable(m, key, onClick, modifier, scale = 1.01f, shape = corner(12.dp), ring = false, lift = false) { f ->
+private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifier: Modifier, liked: Boolean = false, onLike: (() -> Unit)? = null, bell: Boolean? = null, onClick: () -> Unit) {
+    val nav = LocalNav.current
+    Focusable(m, key, onClick, modifier, if (item.kind == Kind.LIVE) ({ nav.push(Route.Station(item)) }) else null, scale = 1.01f, shape = corner(12.dp), ring = false, lift = false) { f ->
         Row(Modifier.fillMaxWidth().wash(if (f) Ink.hi else Color(0x14FFFFFF)).padding(8.dp), Arrangement.spacedBy(13.dp), Alignment.CenterVertically) {
             if (item.kind == Kind.LIVE) Logo(item, Modifier.size(58.dp, 42.dp).clip(corner(8.dp)), 5.dp)
             else Picture(item.poster, "", Modifier.width(42.dp).aspectRatio(2f / 3).clip(corner(7.dp)), plain = false)
@@ -284,3 +285,4 @@ private fun Hit(m: ScreenMemory, key: String, item: Item, under: String, modifie
             if (onLike != null) Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onLike), Alignment.Center) { Sign(if (liked) Ph.HeartOn else Ph.Heart, stringResource(if (liked) R.string.remove_favourite else R.string.add_favourite), 20.dp, if (liked) Ink.text else Ink.soft) }
         }
     }
+}

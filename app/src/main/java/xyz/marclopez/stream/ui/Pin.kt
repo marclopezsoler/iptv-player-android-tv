@@ -47,7 +47,7 @@ fun Route.holds(profile: Long): List<Held> {
         is Route.Channel -> channel.held()
         is Route.Past -> channel.held()
         is Route.CatchUp -> channel.held()
-        is Route.Menu -> channel.held()
+        is Route.Station -> channel.held()
         is Route.Multi -> start.flatMap { it.held() }
         is Route.Lists -> item?.held().orEmpty()
         is Route.Naming -> item?.held().orEmpty()

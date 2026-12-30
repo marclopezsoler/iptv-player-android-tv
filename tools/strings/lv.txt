@@ -331,3 +331,5 @@ exact_ask|Lai atgādinājumi pienāktu laikā, atļaujiet Stream iestatīt sign�
 coming_up|Drīzumā
 coming_up_desc|Meklējiet spēli vai raidījumu un uzziniet, kurā kanālā to rāda, tagad vai tuvāko trīs dienu laikā.
 reminders_desc|Tālrunis paziņo 5 minūtes iepriekš, pat ja Stream ir aizvērts. Ja sinhronizācija ir ieslēgta, arī par televizorā iestatītajiem atgādinājumiem.
+channel_page|Kanāla lapa
+channel_page_desc|Turiet kanālu, lai redzētu, ko tas rāda tagad un tuvākajās dienās, iestatītu atgādinājumus vai pievienotu to izlasei.

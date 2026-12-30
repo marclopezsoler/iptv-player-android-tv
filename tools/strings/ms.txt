@@ -331,3 +331,5 @@ exact_ask|Supaya peringatan tiba tepat pada masanya, benarkan Stream menetapkan 
 coming_up|Akan datang
 coming_up_desc|Cari perlawanan atau rancangan dan lihat saluran yang menyiarkannya, sekarang atau dalam tiga hari akan datang.
 reminders_desc|Telefon memberitahu anda 5 minit sebelumnya, walaupun Stream ditutup. Dengan penyegerakan dihidupkan, termasuk peringatan yang ditetapkan di TV.
+channel_page|Halaman saluran
+channel_page_desc|Tekan lama pada saluran untuk melihat siarannya sekarang dan beberapa hari akan datang, menetapkan peringatan atau menambahkannya ke kegemaran.

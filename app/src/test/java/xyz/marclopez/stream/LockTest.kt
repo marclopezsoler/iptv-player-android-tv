@@ -207,7 +207,7 @@ class LockTest {
         val programme = Programme(1, "horror", 0, 1, "x", null)
         val shut = listOf(
             Route.Details(film), Route.Film(film, 0), Route.Show(film, episode, 0), Route.Lists(film), Route.Naming(item = film),
-            Route.Channel(channel, listOf(free, channel)), Route.Past(channel, programme), Route.CatchUp(channel), Route.Menu(channel, emptyList()), Route.Multi(listOf(free, channel)),
+            Route.Channel(channel, listOf(free, channel)), Route.Past(channel, programme), Route.CatchUp(channel), Route.Station(channel), Route.Multi(listOf(free, channel)),
             Route.All(Kind.MOVIE, dao.categoriesOnce(1, Kind.MOVIE).first { it.remoteId == "3" }), Route.Guide("3"), Route.Categories(Kind.LIVE), Route.Locked, dao.resume(film), dao.resume(channel),
         )
         val open = listOf(Route.Main, Route.Settings, Route.Now, Route.Guide(null), Route.Guide("1"), Route.All(Kind.MOVIE, null), Route.Channel(free, listOf(free)), Route.Lists())
