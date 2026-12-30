@@ -18,6 +18,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Last channel: Hold OK and jump between two channels. Good for two matches.
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
 - Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
+- PIN lock: Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.
 - Favourites: All in one row on Home, and first in Films, Series and Live, each with its own.
 - Resume: Films and episodes start where you stopped, and the next episode is offered over the last half minute.
 - Audio and subtitles: Switch language while you watch, and choose the size of the subtitles.
@@ -25,7 +26,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
 - Smooth motion: Matches the TV's refresh rate to the video.
 - Several profiles: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.
-- Your categories: Hide, reorder or lock them with a PIN. Single films, series and channels can be locked too. Adult categories start hidden.
+- Your categories: Hide or reorder them. Adult ones start hidden.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
 - Style: The film fills the screen and everything else floats on liquid glass. Before Android 13 you get plain panels.
 - Phones: The same app for phones and tablets. Slide on the picture for brightness and volume, and lock the screen against stray taps.

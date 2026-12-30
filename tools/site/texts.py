@@ -24,6 +24,7 @@ T["en"] = dict(
  gh="It's yours too", ghp="All the code is public, under GPL-3.0. A star helps others find it. A fork makes it your own. A better translation or a bug report makes it better for everyone.", fork="Fork it", issue="Report or suggest",
  f1="Stream is only a player. It hosts no channels, films or series. Use it with a service you are entitled to watch, or with the free channels.", f2="Channel names and logos belong to their broadcasters. Not affiliated with any broadcaster, IPTV provider or Google.", by="Made by {m}.", theme="Theme", auto="Device", light="Light", dark="Dark", lang="Language", alt="A white plush ball wearing red and blue 3D glasses, mouth open in amazement",
  ver="Version", notes="Release notes", feat="What you get", feats=[("Sync between devices", "Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists."),
+ ("PIN lock", "Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered."),
  ("Favourites", "All in one row on Home, and first in Films, Series and Live, each with its own."),
  ("Resume", "Films and episodes start where you stopped, and the next episode is offered over the last half minute."),
  ("Audio and subtitles", "Switch language while you watch, and choose the size of the subtitles."),
@@ -31,7 +32,7 @@ T["en"] = dict(
  ("Dolby and DTS sound", "Decoded in the app, even if your TV can't do it."),
  ("Smooth motion", "Matches the TV's refresh rate to the video."),
  ("Several profiles", "Keep free channels and your own services side by side. Close the app and stay logged in, or close the session."),
- ("Your categories", "Hide, reorder or lock them with a PIN. Single films, series and channels can be locked too. Adult categories start hidden.")],
+ ("Your categories", "Hide or reorder them. Adult ones start hidden.")],
 )
 T["es"] = dict(
  lic="Licencias", stats="Descargas", legal="Aviso legal", news="Novedades", keys="app IPTV para TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canales gratis, TDT online, radio online, guía de TV, EPG, IPTV código abierto",
@@ -57,6 +58,7 @@ T["es"] = dict(
  gh="También es tuyo", ghp="Todo el código es público, con licencia GPL-3.0. Una estrella ayuda a que otros lo encuentren. Un fork lo hace tuyo. Una traducción mejor o un aviso de error lo mejora para todos.", fork="Haz un fork", issue="Avisa o propón",
  f1="Stream es solo un reproductor. No aloja canales, películas ni series. Úsalo con un servicio al que tengas derecho, o con los canales gratuitos.", f2="Los nombres y logotipos de los canales son de sus cadenas. Sin relación con ninguna cadena, proveedor IPTV ni Google.", by="Hecho por {m}.", theme="Tema", auto="Dispositivo", light="Claro", dark="Oscuro", lang="Idioma", alt="Una bola de peluche blanca con gafas 3D rojas y azules y la boca abierta de asombro",
  ver="Versión", notes="Novedades", feat="Qué incluye", feats=[("Sincronizar dispositivos", "Empieza una película en una pantalla y sigue en otra. Los favoritos, las listas y dónde lo dejaste van directamente entre tus dispositivos por tu propia wifi, cifrados y sin servidor. Apagado hasta que lo actives. No vale para listas M3U."),
+ ("Bloqueo con PIN", "Elige qué pide un PIN: una categoría entera, o una sola película, serie o canal. Los títulos sueltos desaparecen de todas las listas y del buscador hasta que lo escribes. Un PIN lo abre todo, y al salir de la app se vuelve a bloquear. Apagado hasta que lo actives. Guarda bien el PIN: no se puede recuperar."),
  ("Favoritos", "Todos en una fila en Inicio, y los primeros en Películas, Series y En directo, cada sección con los suyos."),
  ("Sigue donde lo dejaste", "Las películas y los episodios se reanudan, y el siguiente se ofrece durante el último medio minuto."),
  ("Audio y subtítulos", "Cambia de idioma mientras ves algo y elige el tamaño de los subtítulos."),
@@ -64,7 +66,7 @@ T["es"] = dict(
  ("Sonido Dolby y DTS", "Lo decodifica la app, aunque tu tele no pueda."),
  ("Movimiento fluido", "Ajusta la frecuencia de la tele a la del vídeo."),
  ("Varios perfiles", "Ten a mano los canales gratuitos y tus propios servicios. Cierra la app sin salir de tu cuenta, o cierra la sesión."),
- ("Tus categorías", "Ocúltalas, reordénalas o bloquéalas con un PIN. También puedes bloquear una película, una serie o un canal. Las de adultos empiezan ocultas.")],
+ ("Tus categorías", "Ocúltalas o reordénalas. Las de adultos empiezan ocultas.")],
 )
 T["ca"] = dict(
  lic="Llicències", stats="Descàrregues", legal="Avís legal", news="Novetats", keys="app IPTV per a TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canals gratuïts, TDT en línia, ràdio en línia, guia de TV, EPG, IPTV codi obert",
@@ -90,6 +92,7 @@ T["ca"] = dict(
  gh="També és teu", ghp="Tot el codi és públic, amb llicència GPL-3.0. Una estrella ajuda que altres el trobin. Un fork el fa teu. Una traducció millor o un avís d'error el millora per a tothom.", fork="Fes-ne un fork", issue="Avisa o proposa",
  f1="Stream és només un reproductor. No allotja canals, pel·lícules ni sèries. Fes-lo servir amb un servei al qual tinguis dret, o amb els canals gratuïts.", f2="Els noms i logotips dels canals són de les seves cadenes. Sense relació amb cap cadena, proveïdor IPTV ni Google.", by="Fet per {m}.", theme="Tema", auto="Dispositiu", light="Clar", dark="Fosc", lang="Idioma", alt="Una bola de peluix blanca amb ulleres 3D vermelles i blaves i la boca oberta de sorpresa",
  ver="Versió", notes="Novetats", feat="Què inclou", feats=[("Sincronitza dispositius", "Comença una pel·lícula en una pantalla i continua en una altra. Els preferits, les llistes i on ho has deixat van directament entre els teus dispositius per la teva Wi-Fi, xifrats i sense servidor. Apagat fins que ho activis. No serveix per a llistes M3U."),
+ ("Bloqueig amb PIN", "Tria què demana un PIN: una categoria sencera, o una sola pel·lícula, sèrie o canal. Els títols solts desapareixen de totes les llistes i del cercador fins que l'escrius. Un PIN ho obre tot, i en sortir de l'app es torna a bloquejar. Apagat fins que l'activis. Desa bé el PIN: no es pot recuperar."),
  ("Preferits", "Tots en una fila a l'inici, i els primers a Pel·lícules, Sèries i En directe, cada secció amb els seus."),
  ("Continua on ho vas deixar", "Les pel·lícules i els episodis es reprenen, i el següent es proposa durant l'últim mig minut."),
  ("Àudio i subtítols", "Canvia d'idioma mentre mires i tria la mida dels subtítols."),
@@ -97,7 +100,7 @@ T["ca"] = dict(
  ("So Dolby i DTS", "El descodifica l'app, encara que la teva tele no pugui."),
  ("Moviment fluid", "Ajusta la freqüència de la tele a la del vídeo."),
  ("Diversos perfils", "Tingues a mà els canals gratuïts i els teus propis serveis. Tanca l'app sense sortir del compte, o tanca la sessió."),
- ("Les teves categories", "Amaga-les, reordena-les o bloqueja-les amb un PIN. També pots bloquejar una pel·lícula, una sèrie o un canal. Les d'adults comencen amagades.")],
+ ("Les teves categories", "Amaga-les o reordena-les. Les d'adults comencen amagades.")],
 )
 T["fr"] = dict(
  lic="Licences", stats="Téléchargements", legal="Mentions légales", news="Nouveautés", keys="application IPTV pour TV, lecteur IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lecteur M3U, Xtream Codes, chaînes gratuites, radio en ligne, guide TV, EPG, IPTV open source",
@@ -123,6 +126,7 @@ T["fr"] = dict(
  gh="Il est aussi à vous", ghp="Tout le code est public, sous GPL-3.0. Une étoile aide les autres à le trouver. Un fork en fait le vôtre. Une meilleure traduction ou un bug signalé l'améliore pour tous.", fork="Forker", issue="Signaler ou proposer",
  f1="Stream n'est qu'un lecteur. Il n'héberge ni chaînes, ni films, ni séries. Utilisez-le avec un service auquel vous avez droit, ou avec les chaînes gratuites.", f2="Les noms et logos des chaînes appartiennent à leurs diffuseurs. Sans lien avec un diffuseur, un fournisseur IPTV ou Google.", by="Fait par {m}.", theme="Thème", auto="Appareil", light="Clair", dark="Sombre", lang="Langue", alt="Une boule en peluche blanche avec des lunettes 3D rouge et bleu, bouche bée",
  ver="Version", notes="Nouveautés", feat="Ce qu'il offre", feats=[("Synchroniser les appareils", "Commencez un film sur un écran et continuez sur un autre. Favoris, listes et reprise passent directement entre vos appareils par votre propre Wi-Fi, chiffrés et sans serveur. Désactivé tant que vous ne l'activez pas. Pas pour les listes M3U."),
+ ("Verrouillage par code PIN", "Choisissez ce qui demande un code PIN : une catégorie entière, ou un seul film, une seule série ou chaîne. Les titres verrouillés un par un disparaissent des listes et de la recherche jusqu'à la saisie du code. Un seul code ouvre tout, et quitter l'app reverrouille. Désactivé par défaut. Gardez bien votre code : il est irrécupérable."),
  ("Favoris", "Tous sur une ligne à l'accueil, et en premier dans Films, Séries et Direct, chacun avec les siens."),
  ("Reprise", "Films et épisodes reprennent là où vous étiez, et l'épisode suivant est proposé pendant la dernière demi-minute."),
  ("Audio et sous-titres", "Changez de langue pendant la lecture et choisissez la taille des sous-titres."),
@@ -130,7 +134,7 @@ T["fr"] = dict(
  ("Son Dolby et DTS", "Décodé dans l'app, même si votre télé ne sait pas le faire."),
  ("Mouvement fluide", "Accorde la fréquence de la télé à celle de la vidéo."),
  ("Plusieurs profils", "Gardez côte à côte les chaînes gratuites et vos propres services. Fermez l'app en restant connecté, ou fermez la session."),
- ("Vos catégories", "Masquez-les, réordonnez-les ou verrouillez-les par code PIN. Un film, une série ou une chaîne peut aussi être verrouillé. Celles pour adultes sont masquées au départ.")],
+ ("Vos catégories", "Masquez-les ou réordonnez-les. Celles pour adultes sont masquées au départ.")],
 )
 T["it"] = dict(
  lic="Licenze", stats="Download", legal="Note legali", news="Novità", keys="app IPTV per TV, lettore IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lettore M3U, Xtream Codes, canali gratuiti, radio online, guida TV, EPG, IPTV open source",
@@ -156,6 +160,7 @@ T["it"] = dict(
  gh="È anche tuo", ghp="Tutto il codice è pubblico, con licenza GPL-3.0. Una stella aiuta gli altri a trovarlo. Un fork lo rende tuo. Una traduzione migliore o un bug segnalato lo migliora per tutti.", fork="Fai un fork", issue="Segnala o proponi",
  f1="Stream è solo un lettore. Non ospita canali, film o serie. Usalo con un servizio a cui hai diritto, o con i canali gratuiti.", f2="Nomi e loghi dei canali appartengono alle emittenti. Nessun legame con emittenti, fornitori IPTV o Google.", by="Fatto da {m}.", theme="Tema", auto="Dispositivo", light="Chiaro", dark="Scuro", lang="Lingua", alt="Una palla di peluche bianca con occhiali 3D rossi e blu, a bocca aperta",
  ver="Versione", notes="Novità", feat="Cosa offre", feats=[("Sincronizza i dispositivi", "Inizia un film su uno schermo e continua su un altro. Preferiti, liste e punto di ripresa passano direttamente tra i tuoi dispositivi tramite il tuo Wi-Fi, cifrati e senza server. Spento finché non lo attivi. Non per le liste M3U."),
+ ("Blocco con PIN", "Scegli cosa richiede un PIN: un'intera categoria, o un singolo film, una serie o un canale. I singoli titoli spariscono da ogni lista e dalla ricerca finché non lo inserisci. Un PIN apre tutto, e uscendo dall'app si blocca di nuovo. Spento finché non lo attivi. Conserva bene il PIN: non si può recuperare."),
  ("Preferiti", "Tutti in una riga nella Home, e i primi in Film, Serie e Dal vivo, ogni sezione con i suoi."),
  ("Riprendi", "Film ed episodi ripartono da dove eri rimasto, e il prossimo episodio è proposto durante l'ultimo mezzo minuto."),
  ("Audio e sottotitoli", "Cambia lingua mentre guardi e scegli la dimensione dei sottotitoli."),
@@ -163,7 +168,7 @@ T["it"] = dict(
  ("Audio Dolby e DTS", "Decodificato nell'app, anche se la tua TV non può farlo."),
  ("Movimento fluido", "Adatta la frequenza della TV a quella del video."),
  ("Più profili", "Tieni insieme i canali gratuiti e i tuoi servizi. Chiudi l'app restando connesso, o chiudi la sessione."),
- ("Le tue categorie", "Nascondile, riordinale o bloccale con un PIN. Puoi bloccare anche un singolo film, una serie o un canale. Quelle per adulti sono nascoste all'inizio.")],
+ ("Le tue categorie", "Nascondile o riordinale. Quelle per adulti sono nascoste all'inizio.")],
 )
 T["de"] = dict(
  lic="Lizenzen", stats="Downloads", legal="Rechtlicher Hinweis", news="Neuigkeiten", keys="IPTV-App für TV, IPTV-Player, IPTV Android TV, IPTV Google TV, IPTV Chromecast, M3U-Player, Xtream Codes, kostenlose Sender, Internetradio, TV-Programm, EPG, IPTV Open Source",
@@ -189,6 +194,7 @@ T["de"] = dict(
  gh="Es gehört auch dir", ghp="Der gesamte Code ist öffentlich, unter GPL-3.0. Ein Stern hilft anderen, ihn zu finden. Ein Fork macht ihn zu deinem. Eine bessere Übersetzung oder ein gemeldeter Fehler hilft allen.", fork="Forken", issue="Melden oder vorschlagen",
  f1="Stream ist nur ein Player. Er stellt keine Sender, Filme oder Serien bereit. Nutze ihn mit einem Dienst, zu dem du berechtigt bist, oder mit den freien Sendern.", f2="Sendernamen und Logos gehören den Sendern. Keine Verbindung zu Sendern, IPTV-Anbietern oder Google.", by="Gemacht von {m}.", theme="Design", auto="Gerät", light="Hell", dark="Dunkel", lang="Sprache", alt="Eine weiße Plüschkugel mit rot-blauer 3D-Brille, staunend mit offenem Mund",
  ver="Version", notes="Neuerungen", feat="Was du bekommst", feats=[("Geräte abgleichen", "Einen Film auf einem Bildschirm anfangen und auf einem anderen weiterschauen. Favoriten, Listen und die letzte Stelle gehen direkt zwischen deinen Geräten über dein eigenes WLAN, verschlüsselt und ohne Server. Aus, bis du es einschaltest. Nicht für M3U-Listen."),
+ ("PIN-Sperre", "Bestimme, was eine PIN braucht: eine ganze Kategorie oder ein einzelner Film, eine Serie oder ein Sender. Einzelne Titel verschwinden aus allen Listen und der Suche, bis du sie eingibst. Eine PIN öffnet alles, und beim Verlassen der App wird wieder gesperrt. Aus, bis du sie einschaltest. Merk dir die PIN gut: Sie lässt sich nicht wiederherstellen."),
  ("Favoriten", "Alle in einer Reihe auf der Startseite und ganz vorn bei Filmen, Serien und Live, jeweils mit den eigenen."),
  ("Fortsetzen", "Filme und Folgen starten dort, wo du aufgehört hast. Die nächste Folge wird in der letzten halben Minute angeboten."),
  ("Ton und Untertitel", "Wechsle beim Schauen die Sprache und wähle die Größe der Untertitel."),
@@ -196,7 +202,7 @@ T["de"] = dict(
  ("Dolby- und DTS-Ton", "In der App dekodiert, auch wenn dein Fernseher es nicht kann."),
  ("Flüssige Bewegung", "Passt die Bildfrequenz des Fernsehers an das Video an."),
  ("Mehrere Profile", "Freie Sender und deine eigenen Dienste nebeneinander. Schließe die App und bleib angemeldet, oder beende die Sitzung."),
- ("Deine Kategorien", "Ausblenden, umsortieren oder mit PIN sperren. Auch einzelne Filme, Serien und Sender lassen sich sperren. Die für Erwachsene sind anfangs ausgeblendet.")],
+ ("Deine Kategorien", "Ausblenden oder umsortieren. Die für Erwachsene sind anfangs ausgeblendet.")],
 )
 T["zh"] = dict(
  lic="许可证", stats="下载量", legal="法律声明", news="新功能", keys="电视 IPTV 应用, IPTV 播放器, Android TV IPTV, Google TV IPTV, Chromecast IPTV, M3U 播放器, Xtream Codes, 免费电视频道, 网络广播, 节目指南, EPG, 开源 IPTV",
@@ -222,6 +228,7 @@ T["zh"] = dict(
  gh="它也属于你", ghp="全部代码公开，采用 GPL-3.0 许可证。加星能帮助更多人发现它，复刻后它就是你的，更好的翻译或错误报告会让所有人受益。", fork="复刻", issue="反馈或建议",
  f1="Stream 只是播放器，不提供任何频道、电影或剧集。请配合你有权使用的服务或免费频道使用。", f2="频道名称和标志归各电视台所有。本项目与任何电视台、IPTV 服务商或 Google 均无关联。", by="作者：{m}。", theme="主题", auto="跟随设备", light="浅色", dark="深色", lang="语言", alt="戴着红蓝 3D 眼镜、惊讶张嘴的白色毛绒球",
  ver="版本", notes="更新说明", feat="功能一览", feats=[("设备间同步", "在一个屏幕上开始看电影，在另一个屏幕上继续。收藏、列表和观看进度通过你自己的 Wi-Fi 在设备之间直接传送，全程加密，没有服务器。默认关闭，由你开启。不适用于 M3U 播放列表。"),
+ ("PIN 码锁", "由你决定哪些内容需要 PIN 码：整个分类，或单部电影、剧集、单个频道。单独锁定的内容会从所有列表和搜索中消失，输入 PIN 码后才会出现。一个 PIN 码打开全部，离开应用后重新锁定。默认关闭，由你开启。请记好 PIN 码：忘记后无法找回。"),
  ("收藏", "全部收藏在主页排成一行，并排在电影、剧集和直播的最前面，各有各的收藏。"),
  ("续播", "电影和剧集从上次停下的地方继续，下一集会在最后半分钟提示。"),
  ("音轨和字幕", "观看时切换语言，并可调整字幕大小。"),
@@ -229,7 +236,7 @@ T["zh"] = dict(
  ("杜比和 DTS 音效", "由应用解码，即使电视本身不支持。"),
  ("流畅画面", "让电视刷新率与视频匹配。"),
  ("多个配置", "免费频道和你自己的服务可同时保留。可以关闭应用并保持登录，也可以关闭会话。"),
- ("你的分类", "可隐藏、重新排序或用 PIN 码锁定，也可单独锁定电影、剧集或频道。成人分类默认隐藏。")],
+ ("你的分类", "可隐藏或重新排序。成人分类默认隐藏。")],
 )
 # The same file runs on TVs, phones and tablets. The page shows the one for the device it is opened on.
 DEVICES = {

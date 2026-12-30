@@ -58,6 +58,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 ## Features
 
 - **Sync between devices**: start a film on one screen and continue on another. Favourites, lists, history and where you stopped are kept alike over your own Wi-Fi, with no server and no account. Off by default; [how to turn it on](#sync-between-devices)
+- **PIN lock**: choose what needs a PIN, from a whole category to a single film, series or channel. One PIN opens everything, and leaving the app locks it again. Off by default; [how it works](#pin-lock)
 - **Favourites on every screen**: Films, Series and Live each start with their own
 - **Play on TV**: send what you are watching on the phone to Stream on the TV
 - **Multiview**: up to four channels at once, from your provider, the free lists or both. OK moves the sound, OK again fills the screen, Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
@@ -83,7 +84,6 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Matches the TV's refresh rate to the video for smooth motion
 - Can show what you were watching on the TV's home screen, ready to resume (off by default)
 - Hide and reorder categories; adult ones start hidden
-- **PIN lock**: lock categories, or single films, series and channels, behind four digits. Off by default; [what it covers](#pin-lock)
 - 49 languages, chosen in the app or taken from the TV, right-to-left ones included: Arabic, Basque, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu and Vietnamese
 
 The translations were written by an AI and have not been checked by native speakers. Corrections are welcome: edit `tools/strings/<language>.txt` and run `python3 tools/strings.py`.
@@ -140,13 +140,25 @@ What you watch, like or add to a list is then sent straight to the other device:
 
 ## PIN lock
 
-Set a PIN in Settings > Privacy > PIN lock. Categories that look adult by their name are locked at once. Lock others in Edit categories, a film or series on its own page, and a channel in its menu.
+For a TV the whole family uses: you decide what needs a PIN, and everything else stays one press away.
 
-- A locked category keeps its name, with a padlock. Single locked titles disappear from every list, from search and from the home screen, and come back while the lock is open.
+![Films, with two locked categories: a padlock in the menu and "Enter your PIN" in place of the films](docs/images/lock.jpg)
+
+1. Open Settings > Privacy > PIN lock and choose four digits. Categories that look adult by their name are locked at once.
+2. Lock what you want:
+   - **a category**: Edit categories, OK on it, "Lock with PIN"
+   - **a film or a series**, with all its episodes: the padlock on its page
+   - **a channel**: hold OK on it (or press and hold on a phone), "Lock with PIN"
+3. To watch something locked, enter the PIN. It locks again when you leave the app. On a phone, a film in the small floating window keeps playing until that window closes.
+
+Good to know:
+
+- A locked category keeps its name, with a padlock. Single locked titles disappear from every list, from search and from Stream's Home, and come back while the lock is open. Nothing locked is ever shown on the TV's own home screen.
 - One PIN opens everything until you leave the app or press "Lock now". Settings > Privacy > Locked lists all of it.
 - After five wrong tries there is a wait of 30 seconds, which doubles each time, up to 15 minutes.
 - **A forgotten PIN cannot be recovered.** The only way out is to clear the app's data in Android's settings, which also deletes profiles, favourites and history. Anyone who can open those settings can remove the lock the same way. Your provider's login is then needed again, but the free channels need none.
 - Each device has its own PIN and its own locks. Favourites are synced, so a device without a PIN can show them.
+- Locking a category covers what is listed in it. If your provider also lists a film in another category, it still shows there: lock the film itself, and all its copies with the same name and year are locked.
 - Adult categories are recognised by name. Lock the unclear ones yourself.
 - A single lock can be lost if your provider renames the title. Locking its category is sturdier.
 
