@@ -267,3 +267,57 @@ next_button|Järgmise osa nupp
 next_button_at|Järgmise osa nupp: %s enne lõppu
 next_button_note|Kui kaua enne lõppu see ilmub, selle sarja kõigis osades.
 by_default|%s (vaikimisi)
+my_files|Minu failid
+my_files_desc|Filmid kodusest arvutist, sellest seadmest või USB-pulgalt
+places|Kaustad ja kettad
+add_place|Lisa kaust
+place_server|Kaust teises arvutis
+place_server_desc|Jagatud koduvõrgus: Windows, Linux, Mac või NAS
+place_folder|Kaust selles seadmes
+place_folder_desc|Või sellega ühendatud USB-kettal
+place_videos|Videod selles seadmes või USB-kettal
+place_film|Üks film
+place_film_desc|See jääb Streami, kuni selle eemaldad
+place_help|Kuidas seda seadistada?
+place_searching|Otsitakse arvuteid, mis jagavad kaustu…
+place_address|Arvuti nimi või aadress
+place_next|Edasi
+place_login|Sisselogimine: %s
+place_login_desc|Selle arvuti kasutaja, kes tohib kausta näha. Sisselogimisandmed salvestatakse krüpteeritult sellesse seadmesse.
+place_guest|Ilma sisselogimiseta
+place_pick|Milline kaust?
+place_share|Jagatud kausta nimi
+place_use|Kasuta seda kausta
+place_empty|Siin rohkem kaustu pole.
+place_unreachable|Ühendust ei saa. Kas arvuti on sees ja samas Wi-Fi-võrgus?
+place_rejected|Kasutajanime või parooli ei aktsepteeritud või ei tohi see kasutaja kausta näha.
+place_gone|Seda kausta või filmi enam pole.
+place_old|See arvuti pakub ainult SMB 1, vana jagamisviisi, mis pole turvaline. Lülita seal sisse uuem versioon.
+place_seen|Loetud: %s
+place_open|Ühendus pole krüpteeritud
+place_login_change|Muuda sisselogimist
+place_remove|Kas eemaldada „%s“ Streamist? Kaovad ka lemmikud ja vaatamiskohad. Sinu faile ei puututa.
+place_none|Filme veel pole. Lisa kaust enda omadega.
+place_this|See seade
+server_steps|1. Loo filmidega arvutis kasutaja ainult Streami jaoks.\n2. Jaga kausta selle kasutajaga, ainult lugemiseks.\n3. Vali siin see arvuti ja sisesta kasutajanimi ja parool.\nArvuti peab olema sees ja samas võrgus.
+server_scan|Iga sammu piltidega näed, kui skannid selle või avad:
+share_places|Jaga minu seadmetega
+share_nobody|Lisa kõigepealt seade, millega sünkroonida
+share_with|Seadmetega: %s
+share_on|Jagatud
+share_from|Seadmest %s
+share_ask|Kas jagada seda oma seadmetega?
+share_warning|Kõik seadmed, millega sünkroonid, saavad seda esitada: %s ja need, mille hiljem lisad. Selle seadme PIN-lukk seal ei kehti.
+share_yes|Jaga
+share_login|Kas saata ka sisselogimisandmed?
+share_login_note|Siis saavad su seadmed kausta kohe avada. Saadetud andmeid tagasi võtta ei saa; peaksid need selles arvutis ära muutma.
+share_login_no|Ei, küsi igas seadmes
+share_login_yes|Jah, saada krüpteeritult
+share_closed|Ka siis, kui Stream on suletud
+share_closed_desc|Sinu teised seadmed saavad selle seadme faile igal ajal esitada, ainult sinu Wi-Fi-võrgus.
+share_running|Sinu filme jagatakse sinu seadmetega
+share_stop|Lõpeta
+share_hide|Peida siin
+share_show|Näita jälle
+share_hidden|Peidetud
+place_away|Ühendust ei saa. Ava Stream selles seadmes; mõlemad peavad olema samas Wi-Fi-võrgus.

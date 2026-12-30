@@ -267,3 +267,57 @@ next_button|下一集按钮
 next_button_at|下一集按钮：结束前 %s
 next_button_note|在结束前多久显示，适用于本剧所有剧集。
 by_default|%s（默认）
+my_files|我的文件
+my_files_desc|来自家中电脑、本设备或 U 盘的影片
+places|文件夹和驱动器
+add_place|添加文件夹
+place_server|其他电脑上的文件夹
+place_server_desc|由 Windows、Linux、Mac 或 NAS 在家庭网络中共享
+place_folder|本设备上的文件夹
+place_folder_desc|或已连接的 U 盘上的文件夹
+place_videos|本设备或 U 盘上的视频
+place_film|单个影片
+place_film_desc|会一直留在 Stream 中，直到你将其移除
+place_help|如何设置？
+place_searching|正在查找共享文件夹的电脑…
+place_address|电脑的名称或地址
+place_next|下一步
+place_login|登录 %s
+place_login_desc|该电脑上有权查看此文件夹的用户。登录信息会加密保存在本设备上。
+place_guest|不使用登录信息
+place_pick|选择哪个文件夹？
+place_share|共享文件夹的名称
+place_use|使用此文件夹
+place_empty|这里没有更多文件夹了。
+place_unreachable|无法连接。电脑是否已开机，并在同一 Wi-Fi 下？
+place_rejected|用户名或密码未被接受，或该用户无权查看此文件夹。
+place_gone|此文件夹或影片已不在那里。
+place_old|那台电脑只提供 SMB 1，这是一种不安全的旧式共享方式。请在那台电脑上启用较新的版本。
+place_seen|读取时间：%s
+place_open|连接未加密
+place_login_change|更改登录信息
+place_remove|从 Stream 中移除“%s”？其收藏和观看进度也会一并移除。你的文件不会被改动。
+place_none|这里还没有影片。请添加一个存有你的影片的文件夹。
+place_this|本设备
+server_steps|1. 在存放影片的电脑上，创建一个仅供 Stream 使用的用户。\n2. 将文件夹以只读方式共享给该用户。\n3. 在这里选择那台电脑，并输入用户名和密码。\n电脑必须开机，并在同一网络中。
+server_scan|要查看每一步的图文说明，请扫描此码或打开：
+share_places|与我的设备共享
+share_nobody|请先添加要同步的设备
+share_with|共享给 %s
+share_on|已共享
+share_from|来自 %s
+share_ask|要与你的设备共享吗？
+share_warning|与你同步的每台设备都可以播放：%s，以及以后添加的设备。本设备的 PIN 码锁在那些设备上无效。
+share_yes|共享
+share_login|同时发送登录信息吗？
+share_login_note|这样你的设备就能立即打开文件夹。已发送的登录信息无法收回，只能在那台电脑上更改。
+share_login_no|否，在每台设备上询问
+share_login_yes|是，加密发送
+share_closed|关闭 Stream 时也共享
+share_closed_desc|你的其他设备可随时播放本设备上的文件，仅限你的 Wi-Fi。
+share_running|你的影片正在与你的设备共享
+share_stop|停止
+share_hide|在此隐藏
+share_show|重新显示
+share_hidden|已隐藏
+place_away|无法连接。请在那台设备上打开 Stream；两台设备必须在同一 Wi-Fi 下。

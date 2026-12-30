@@ -267,3 +267,57 @@ next_button|Hurrengo atalaren botoia
 next_button_at|Hurrengo atalaren botoia: amaiera baino %s lehenago
 next_button_note|Amaiera baino zenbat lehenago agertzen den, serie honen atal guztietan.
 by_default|%s (lehenetsia)
+my_files|Nire fitxategiak
+my_files_desc|Etxeko ordenagailu bateko, gailu honetako edo USB memoria bateko filmak
+places|Karpetak eta unitateak
+add_place|Gehitu karpeta bat
+place_server|Beste ordenagailu bateko karpeta
+place_server_desc|Windows, Linux, Mac edo NAS batek etxeko sarean partekatua
+place_folder|Gailu honetako karpeta
+place_folder_desc|Edo hari konektatutako USB unitate batekoa
+place_videos|Gailu honetako edo USB unitate bateko bideoak
+place_film|Film bat
+place_film_desc|Stream-en geratzen da kentzen duzun arte
+place_help|Nola konfiguratzen da?
+place_searching|Karpetak partekatzen dituzten ordenagailuak bilatzen…
+place_address|Ordenagailuaren izena edo helbidea
+place_next|Hurrengoa
+place_login|%s: sarbidea
+place_login_desc|Karpeta ikus dezakeen ordenagailu horretako erabiltzaile bat. Sarbidea zifratuta gordetzen da gailu honetan.
+place_guest|Erabiltzailerik eta pasahitzik gabe
+place_pick|Zein karpeta?
+place_share|Partekatutako karpetaren izena
+place_use|Erabili karpeta hau
+place_empty|Hemen ez dago karpeta gehiagorik.
+place_unreachable|Ezin da konektatu. Ordenagailua piztuta eta Wi-Fi berean dago?
+place_rejected|Erabiltzailea edo pasahitza ez da onartu, edo erabiltzaile horrek ezin du karpeta ikusi.
+place_gone|Karpeta edo film hau ez dago jada hor.
+place_old|Ordenagailu horrek SMB 1 baino ez du eskaintzen, segurua ez den partekatze modu zahar bat. Aktibatu han bertsio berriago bat.
+place_seen|Irakurrita: %s
+place_open|Konexioa ez dago zifratuta
+place_login_change|Aldatu sarbidea
+place_remove|“%s” Stream-etik kendu? Gogokoak eta aurrerapena ere kenduko dira. Zure fitxategiak ez dira ukitzen.
+place_none|Oraindik ez dago filmik. Gehitu zureak dituen karpeta bat.
+place_this|Gailu hau
+server_steps|1. Filmak dituen ordenagailuan, sortu Stream-entzat bakarrik den erabiltzaile bat.\n2. Partekatu karpeta erabiltzaile horrekin, irakurtzeko soilik.\n3. Hemen, aukeratu ordenagailu hori eta idatzi erabiltzailea eta pasahitza.\nOrdenagailuak piztuta eta sare berean egon behar du.
+server_scan|Urrats guztiak irudiekin ikusteko, eskaneatu hau edo ireki:
+share_places|Partekatu nire gailuekin
+share_nobody|Lehenengo, gehitu sinkronizatzeko gailu bat
+share_with|Honekin: %s
+share_on|Partekatuta
+share_from|Hemendik: %s
+share_ask|Hau zure gailuekin partekatu?
+share_warning|Sinkronizatzen dituzun gailu guztiek erreproduzitu ahal izango dute: %s, eta gero gehitzen dituzunek. Gailu honetako PIN bidezko blokeoak ez du haietan balio.
+share_yes|Partekatu
+share_login|Sarbidea ere bidali?
+share_login_note|Horrela zure gailuek berehala ireki dezakete karpeta. Bidalitako sarbidea ezin da atzera hartu; ordenagailu horretan aldatu beharko zenuke.
+share_login_no|Ez, eskatu gailu bakoitzean
+share_login_yes|Bai, bidali zifratuta
+share_closed|Stream itxita dagoenean ere bai
+share_closed_desc|Zure beste gailuek edozein unetan erreproduzi ditzakete gailu honetako fitxategiak, zure Wi-Fian bakarrik.
+share_running|Zure filmak zure gailuekin partekatzen ari dira
+share_stop|Gelditu
+share_hide|Ezkutatu hemen
+share_show|Erakutsi berriro
+share_hidden|Ezkutatuta
+place_away|Ezin da konektatu. Ireki Stream gailu horretan; biek Wi-Fi berean egon behar dute.

@@ -267,3 +267,57 @@ next_button|Bouton d'épisode suivant
 next_button_at|Bouton d'épisode suivant : %s avant la fin
 next_button_note|Combien de temps avant la fin il apparaît, dans tous les épisodes de cette série.
 by_default|%s (par défaut)
+my_files|Mes fichiers
+my_files_desc|Les films d’un ordinateur de la maison, de cet appareil ou d’une clé USB
+places|Dossiers et disques
+add_place|Ajouter un dossier
+place_server|Dossier sur un autre ordinateur
+place_server_desc|Partagé sur votre réseau domestique par Windows, Linux, un Mac ou un NAS
+place_folder|Dossier sur cet appareil
+place_folder_desc|Ou sur un disque USB qui y est branché
+place_videos|Vidéos sur cet appareil ou un disque USB
+place_film|Un film
+place_film_desc|Il reste dans Stream jusqu’à ce que vous le retiriez
+place_help|Comment faire ?
+place_searching|Recherche d’ordinateurs qui partagent des dossiers…
+place_address|Nom ou adresse de l’ordinateur
+place_next|Suivant
+place_login|Identifiants pour %s
+place_login_desc|Un utilisateur de cet ordinateur qui peut voir le dossier. Les identifiants sont enregistrés chiffrés sur cet appareil.
+place_guest|Sans identifiants
+place_pick|Quel dossier ?
+place_share|Nom du dossier partagé
+place_use|Utiliser ce dossier
+place_empty|Il n’y a pas d’autre dossier ici.
+place_unreachable|Connexion impossible. L’ordinateur est-il allumé et sur le même Wi-Fi ?
+place_rejected|L’identifiant ou le mot de passe n’a pas été accepté, ou cet utilisateur ne peut pas voir le dossier.
+place_gone|Ce dossier ou ce film n’est plus là.
+place_old|Cet ordinateur ne propose que SMB 1, un ancien mode de partage qui n’est pas sûr. Activez-y une version plus récente.
+place_seen|Lu : %s
+place_open|La connexion n’est pas chiffrée
+place_login_change|Modifier les identifiants
+place_remove|Retirer « %s » de Stream ? Ses favoris et la progression partent aussi. Vos fichiers ne sont pas touchés.
+place_none|Pas encore de films. Ajoutez un dossier avec les vôtres.
+place_this|Cet appareil
+server_steps|1. Sur l’ordinateur où sont vos films, créez un utilisateur réservé à Stream.\n2. Partagez le dossier avec cet utilisateur, en lecture seule.\n3. Ici, choisissez cet ordinateur et saisissez l’identifiant et le mot de passe.\nL’ordinateur doit être allumé et sur le même réseau.
+server_scan|Pour chaque étape en images, scannez ceci ou ouvrez :
+share_places|Partager avec mes appareils
+share_nobody|Ajoutez d’abord un appareil à synchroniser
+share_with|Avec %s
+share_on|Partagé
+share_from|De %s
+share_ask|Partager ceci avec vos appareils ?
+share_warning|Tous les appareils synchronisés pourront le lire : %s, et ceux que vous ajouterez plus tard. Le verrouillage par code PIN de cet appareil n’y compte pas.
+share_yes|Partager
+share_login|Envoyer aussi les identifiants ?
+share_login_note|Vos appareils pourront alors ouvrir le dossier tout de suite. Des identifiants envoyés ne peuvent pas être repris ; il faudrait les changer sur cet ordinateur.
+share_login_no|Non, les demander sur chaque appareil
+share_login_yes|Oui, les envoyer chiffrés
+share_closed|Même quand Stream est fermé
+share_closed_desc|Vos autres appareils peuvent lire les fichiers de celui-ci à tout moment, uniquement sur votre Wi-Fi.
+share_running|Vos films sont partagés avec vos appareils
+share_stop|Arrêter
+share_hide|Masquer ici
+share_show|Afficher à nouveau
+share_hidden|Masqué
+place_away|Connexion impossible. Ouvrez Stream sur cet appareil ; les deux doivent être sur le même Wi-Fi.

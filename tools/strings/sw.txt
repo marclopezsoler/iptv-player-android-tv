@@ -267,3 +267,57 @@ next_button|Kitufe cha kipindi kinachofuata
 next_button_at|Kitufe cha kipindi kinachofuata: %s kabla ya mwisho
 next_button_note|Muda gani kabla ya mwisho kinaonekana, katika vipindi vyote vya mfululizo huu.
 by_default|%s (chaguomsingi)
+my_files|Faili zangu
+my_files_desc|Filamu kutoka kompyuta ya nyumbani, kifaa hiki au hifadhi ya USB
+places|Folda na hifadhi
+add_place|Ongeza folda
+place_server|Folda kwenye kompyuta nyingine
+place_server_desc|Inashirikiwa kwenye mtandao wa nyumbani na Windows, Linux, Mac au NAS
+place_folder|Folda kwenye kifaa hiki
+place_folder_desc|Au kwenye hifadhi ya USB iliyounganishwa nacho
+place_videos|Video kwenye kifaa hiki au hifadhi ya USB
+place_film|Filamu moja
+place_film_desc|Hubaki kwenye Stream hadi uiondoe
+place_help|Ninawekaje mipangilio hii?
+place_searching|Inatafuta kompyuta zinazoshiriki folda…
+place_address|Jina au anwani ya kompyuta
+place_next|Endelea
+place_login|Kuingia kwenye %s
+place_login_desc|Mtumiaji wa kompyuta hiyo anayeruhusiwa kuona folda. Taarifa za kuingia huhifadhiwa kwa usimbaji fiche kwenye kifaa hiki.
+place_guest|Bila kuingia
+place_pick|Folda ipi?
+place_share|Jina la folda inayoshirikiwa
+place_use|Tumia folda hii
+place_empty|Hakuna folda zaidi hapa.
+place_unreachable|Imeshindwa kuunganisha. Je, kompyuta imewashwa na iko kwenye Wi-Fi moja?
+place_rejected|Jina la mtumiaji au nenosiri halikukubaliwa, au mtumiaji huyu haruhusiwi kuona folda.
+place_gone|Folda au filamu hii haipo tena hapo.
+place_old|Kompyuta hiyo inatoa SMB 1 pekee, njia ya zamani ya kushiriki isiyo salama. Washa toleo jipya zaidi hapo.
+place_seen|Imesomwa: %s
+place_open|Muunganisho haujasimbwa kwa njia fiche
+place_login_change|Badilisha taarifa za kuingia
+place_remove|Ungependa kuondoa “%s” kwenye Stream? Vipendwa na maendeleo yake yataondoka pia. Faili zako haziguswi.
+place_none|Bado hakuna filamu hapa. Ongeza folda yenye filamu zako.
+place_this|Kifaa hiki
+server_steps|1. Kwenye kompyuta yenye filamu zako, unda mtumiaji wa Stream pekee.\n2. Shiriki folda na mtumiaji huyo, kwa kusoma tu.\n3. Hapa, chagua kompyuta hiyo na uweke jina la mtumiaji na nenosiri.\nKompyuta lazima iwe imewashwa na kwenye mtandao mmoja.
+server_scan|Kwa kila hatua yenye picha, changanua hii au ufungue:
+share_places|Shiriki na vifaa vyangu
+share_nobody|Kwanza ongeza kifaa cha kusawazisha nacho
+share_with|Na %s
+share_on|Inashirikiwa
+share_from|Kutoka %s
+share_ask|Ungependa kushiriki hii na vifaa vyako?
+share_warning|Kila kifaa unachosawazisha nacho kinaweza kuicheza: %s, na utakavyoongeza baadaye. Kufuli ya PIN ya kifaa hiki haifanyi kazi huko.
+share_yes|Shiriki
+share_login|Utume taarifa za kuingia pia?
+share_login_note|Hapo vifaa vyako vitaweza kufungua folda mara moja. Taarifa zilizotumwa haziwezi kurudishwa; itabidi uzibadilishe kwenye kompyuta hiyo.
+share_login_no|Hapana, uliza kwenye kila kifaa
+share_login_yes|Ndiyo, tuma kwa usimbaji fiche
+share_closed|Pia Stream ikiwa imefungwa
+share_closed_desc|Vifaa vyako vingine vinaweza kucheza faili za kifaa hiki wakati wowote, kwenye Wi-Fi yako pekee.
+share_running|Filamu zako zinashirikiwa na vifaa vyako
+share_stop|Simamisha
+share_hide|Ficha hapa
+share_show|Onyesha tena
+share_hidden|Imefichwa
+place_away|Imeshindwa kuunganisha. Fungua Stream kwenye kifaa hicho; vyote viwili lazima viwe kwenye Wi-Fi moja.

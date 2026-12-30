@@ -267,3 +267,57 @@ next_button|Tlačítko další epizody
 next_button_at|Tlačítko další epizody: %s před koncem
 next_button_note|Jak dlouho před koncem se objeví, ve všech epizodách tohoto seriálu.
 by_default|%s (výchozí)
+my_files|Moje soubory
+my_files_desc|Filmy z počítače doma, z tohoto zařízení nebo z USB disku
+places|Složky a disky
+add_place|Přidat složku
+place_server|Složka na jiném počítači
+place_server_desc|Sdílená v domácí síti z Windows, Linuxu, Macu nebo NAS
+place_folder|Složka v tomto zařízení
+place_folder_desc|Nebo na připojeném USB disku
+place_videos|Videa v tomto zařízení nebo na USB disku
+place_film|Jeden film
+place_film_desc|Zůstane ve Stream, dokud ho neodeberete
+place_help|Jak to nastavit?
+place_searching|Hledají se počítače, které sdílejí složky…
+place_address|Název nebo adresa počítače
+place_next|Další
+place_login|Přihlášení k %s
+place_login_desc|Uživatel onoho počítače, který smí složku vidět. Přihlašovací údaje se ukládají zašifrované v tomto zařízení.
+place_guest|Bez přihlášení
+place_pick|Která složka?
+place_share|Název sdílené složky
+place_use|Použít tuto složku
+place_empty|Další složky tu nejsou.
+place_unreachable|Nelze se připojit. Je počítač zapnutý a ve stejné Wi-Fi?
+place_rejected|Uživatelské jméno nebo heslo nebylo přijato, nebo tento uživatel nesmí složku vidět.
+place_gone|Tato složka nebo film už tam není.
+place_old|Tento počítač nabízí jen SMB 1, starý způsob sdílení, který není bezpečný. Zapněte na něm novější verzi.
+place_seen|Načteno: %s
+place_open|Připojení není šifrované
+place_login_change|Změnit přihlášení
+place_remove|Odebrat „%s“ ze Stream? Zmizí i oblíbené a rozkoukaná místa. Vašich souborů se to nedotkne.
+place_none|Zatím žádné filmy. Přidejte složku s vlastními.
+place_this|Toto zařízení
+server_steps|1. Na počítači s filmy vytvořte uživatele jen pro Stream.\n2. Sdílejte složku s tímto uživatelem, jen pro čtení.\n3. Zde vyberte tento počítač a zadejte uživatelské jméno a heslo.\nPočítač musí být zapnutý a ve stejné síti.
+server_scan|Každý krok s obrázky uvidíte, když naskenujete tento kód nebo otevřete:
+share_places|Sdílet s mými zařízeními
+share_nobody|Nejdřív přidejte zařízení k synchronizaci
+share_with|Se zařízením %s
+share_on|Sdíleno
+share_from|Ze zařízení %s
+share_ask|Sdílet to s vašimi zařízeními?
+share_warning|Přehrát to může každé zařízení, se kterým synchronizujete: %s, i ta, která přidáte později. Zámek PIN tohoto zařízení tam neplatí.
+share_yes|Sdílet
+share_login|Poslat i přihlášení?
+share_login_note|Vaše zařízení pak složku hned otevřou. Odeslané přihlášení nelze vzít zpět; museli byste ho na onom počítači změnit.
+share_login_no|Ne, zeptat se na každém zařízení
+share_login_yes|Ano, poslat zašifrované
+share_closed|I když je Stream zavřený
+share_closed_desc|Vaše ostatní zařízení mohou kdykoli přehrávat soubory z tohoto, jen ve vaší Wi-Fi.
+share_running|Vaše filmy se sdílejí s vašimi zařízeními
+share_stop|Zastavit
+share_hide|Skrýt zde
+share_show|Znovu zobrazit
+share_hidden|Skryto
+place_away|Nelze se připojit. Otevřete Stream na onom zařízení; obě musí být ve stejné Wi-Fi.

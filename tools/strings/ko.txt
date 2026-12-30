@@ -267,3 +267,57 @@ next_button|다음 화 버튼
 next_button_at|다음 화 버튼: 끝나기 %s 전
 next_button_note|끝나기 얼마 전에 표시할지 정합니다. 이 시리즈의 모든 화에 적용됩니다.
 by_default|%s (기본값)
+my_files|내 파일
+my_files_desc|집에 있는 컴퓨터, 이 기기 또는 USB 드라이브의 영화
+places|폴더 및 드라이브
+add_place|폴더 추가
+place_server|다른 컴퓨터의 폴더
+place_server_desc|Windows, Linux, Mac 또는 NAS가 홈 네트워크에서 공유한 폴더
+place_folder|이 기기의 폴더
+place_folder_desc|또는 연결된 USB 드라이브의 폴더
+place_videos|이 기기 또는 USB 드라이브의 동영상
+place_film|영화 한 편
+place_film_desc|제거할 때까지 Stream에 남아 있습니다
+place_help|어떻게 설정하나요?
+place_searching|폴더를 공유하는 컴퓨터를 찾는 중…
+place_address|컴퓨터 이름 또는 주소
+place_next|다음
+place_login|%s 로그인
+place_login_desc|폴더를 볼 수 있는 해당 컴퓨터의 사용자입니다. 로그인 정보는 이 기기에 암호화되어 저장됩니다.
+place_guest|로그인 없이
+place_pick|어떤 폴더인가요?
+place_share|공유 폴더 이름
+place_use|이 폴더 사용
+place_empty|여기에는 폴더가 더 없습니다.
+place_unreachable|연결할 수 없습니다. 컴퓨터가 켜져 있고 같은 Wi-Fi에 있나요?
+place_rejected|사용자 이름이나 비밀번호가 승인되지 않았거나, 이 사용자가 폴더를 볼 수 없습니다.
+place_gone|이 폴더 또는 영화가 더 이상 없습니다.
+place_old|그 컴퓨터는 안전하지 않은 옛 공유 방식인 SMB 1만 제공합니다. 그 컴퓨터에서 최신 버전을 켜세요.
+place_seen|읽은 시간: %s
+place_open|연결이 암호화되지 않았습니다
+place_login_change|로그인 정보 변경
+place_remove|Stream에서 “%s”을(를) 제거할까요? 즐겨찾기와 시청 위치도 사라집니다. 파일은 그대로 유지됩니다.
+place_none|아직 영화가 없습니다. 내 영화가 있는 폴더를 추가하세요.
+place_this|이 기기
+server_steps|1. 영화가 있는 컴퓨터에서 Stream 전용 사용자를 만드세요.\n2. 그 사용자에게 폴더를 읽기 전용으로 공유하세요.\n3. 여기에서 그 컴퓨터를 선택하고 사용자 이름과 비밀번호를 입력하세요.\n컴퓨터가 켜져 있고 같은 네트워크에 있어야 합니다.
+server_scan|그림과 함께 단계별로 보려면 이 코드를 스캔하거나 다음 주소를 여세요:
+share_places|내 기기와 공유
+share_nobody|먼저 동기화할 기기를 추가하세요
+share_with|공유 대상: %s
+share_on|공유됨
+share_from|%s에서 가져옴
+share_ask|내 기기와 공유할까요?
+share_warning|동기화하는 모든 기기에서 재생할 수 있습니다: %s 및 나중에 추가하는 기기. 이 기기의 PIN 잠금은 다른 기기에 적용되지 않습니다.
+share_yes|공유
+share_login|로그인 정보도 보낼까요?
+share_login_note|그러면 내 기기에서 바로 폴더를 열 수 있습니다. 보낸 로그인 정보는 회수할 수 없으며, 그 컴퓨터에서 변경해야 합니다.
+share_login_no|아니요, 기기마다 묻기
+share_login_yes|예, 암호화해서 보내기
+share_closed|Stream이 닫혀 있을 때도
+share_closed_desc|다른 기기에서 이 기기의 파일을 언제든지 재생할 수 있습니다. 내 Wi-Fi에서만 가능합니다.
+share_running|내 영화를 내 기기와 공유하는 중입니다
+share_stop|중지
+share_hide|여기서 숨기기
+share_show|다시 표시
+share_hidden|숨김
+place_away|연결할 수 없습니다. 그 기기에서 Stream을 여세요. 두 기기가 같은 Wi-Fi에 있어야 합니다.

@@ -267,3 +267,57 @@ next_button|Przycisk następnego odcinka
 next_button_at|Przycisk następnego odcinka: %s przed końcem
 next_button_note|Ile czasu przed końcem się pojawia, we wszystkich odcinkach tego serialu.
 by_default|%s (domyślnie)
+my_files|Moje pliki
+my_files_desc|Filmy z komputera w domu, z tego urządzenia lub z pendrive’a
+places|Foldery i dyski
+add_place|Dodaj folder
+place_server|Folder na innym komputerze
+place_server_desc|Udostępniony w sieci domowej przez Windows, Linux, Maca lub NAS
+place_folder|Folder na tym urządzeniu
+place_folder_desc|Lub na podłączonym do niego dysku USB
+place_videos|Filmy wideo na tym urządzeniu lub dysku USB
+place_film|Jeden film
+place_film_desc|Zostaje w Stream, dopóki go nie usuniesz
+place_help|Jak to skonfigurować?
+place_searching|Szukanie komputerów, które udostępniają foldery…
+place_address|Nazwa lub adres komputera
+place_next|Dalej
+place_login|Logowanie do %s
+place_login_desc|Użytkownik tamtego komputera, który może widzieć folder. Dane logowania są zapisane na tym urządzeniu w postaci zaszyfrowanej.
+place_guest|Bez logowania
+place_pick|Który folder?
+place_share|Nazwa udostępnionego folderu
+place_use|Użyj tego folderu
+place_empty|Nie ma tu więcej folderów.
+place_unreachable|Nie można się połączyć. Czy komputer jest włączony i w tej samej sieci Wi-Fi?
+place_rejected|Nazwa użytkownika lub hasło nie zostały przyjęte albo ten użytkownik nie może widzieć folderu.
+place_gone|Tego folderu lub filmu już tam nie ma.
+place_old|Tamten komputer oferuje tylko SMB 1, stary sposób udostępniania, który nie jest bezpieczny. Włącz na nim nowszą wersję.
+place_seen|Odczytano: %s
+place_open|Połączenie nie jest szyfrowane
+place_login_change|Zmień dane logowania
+place_remove|Usunąć „%s” ze Stream? Znikną też ulubione i postęp. Twoje pliki pozostaną nietknięte.
+place_none|Nie ma jeszcze filmów. Dodaj folder ze swoimi.
+place_this|To urządzenie
+server_steps|1. Na komputerze z filmami utwórz użytkownika tylko dla Stream.\n2. Udostępnij folder temu użytkownikowi, tylko do odczytu.\n3. Tutaj wybierz ten komputer i wpisz nazwę użytkownika oraz hasło.\nKomputer musi być włączony i w tej samej sieci.
+server_scan|Aby zobaczyć każdy krok z obrazkami, zeskanuj to lub otwórz:
+share_places|Udostępnij moim urządzeniom
+share_nobody|Najpierw dodaj urządzenie do synchronizacji
+share_with|Dla: %s
+share_on|Udostępniono
+share_from|Z: %s
+share_ask|Udostępnić to swoim urządzeniom?
+share_warning|Każde synchronizowane urządzenie będzie mogło to odtworzyć: %s oraz te, które dodasz później. Blokada PIN z tego urządzenia tam nie działa.
+share_yes|Udostępnij
+share_login|Wysłać też dane logowania?
+share_login_note|Wtedy Twoje urządzenia od razu otworzą folder. Wysłanych danych nie da się cofnąć; trzeba by je zmienić na tamtym komputerze.
+share_login_no|Nie, pytaj na każdym urządzeniu
+share_login_yes|Tak, wyślij zaszyfrowane
+share_closed|Także gdy Stream jest zamknięty
+share_closed_desc|Twoje inne urządzenia mogą w każdej chwili odtwarzać pliki z tego, tylko w Twojej sieci Wi-Fi.
+share_running|Twoje filmy są udostępniane Twoim urządzeniom
+share_stop|Zatrzymaj
+share_hide|Ukryj tutaj
+share_show|Pokaż ponownie
+share_hidden|Ukryto
+place_away|Nie można się połączyć. Otwórz Stream na tamtym urządzeniu; oba muszą być w tej samej sieci Wi-Fi.

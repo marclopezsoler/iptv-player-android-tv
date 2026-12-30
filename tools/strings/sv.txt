@@ -267,3 +267,57 @@ next_button|Knapp för nästa avsnitt
 next_button_at|Knapp för nästa avsnitt: %s före slutet
 next_button_note|Hur långt före slutet den visas, i alla avsnitt av den här serien.
 by_default|%s (standard)
+my_files|Mina filer
+my_files_desc|Filmer från en dator hemma, den här enheten eller ett USB-minne
+places|Mappar och enheter
+add_place|Lägg till en mapp
+place_server|Mapp på en annan dator
+place_server_desc|Delad i hemnätverket av Windows, Linux, en Mac eller en NAS
+place_folder|Mapp på den här enheten
+place_folder_desc|Eller på en ansluten USB-enhet
+place_videos|Videor på den här enheten eller en USB-enhet
+place_film|En film
+place_film_desc|Den finns kvar i Stream tills du tar bort den
+place_help|Hur ställer jag in det här?
+place_searching|Söker efter datorer som delar mappar…
+place_address|Datorns namn eller adress
+place_next|Nästa
+place_login|Inloggning för %s
+place_login_desc|En användare på den datorn som får se mappen. Inloggningen sparas krypterad på den här enheten.
+place_guest|Utan inloggning
+place_pick|Vilken mapp?
+place_share|Namn på den delade mappen
+place_use|Använd den här mappen
+place_empty|Det finns inga fler mappar här.
+place_unreachable|Går inte att nå. Är datorn på, och på samma wifi?
+place_rejected|Användarnamnet eller lösenordet godkändes inte, eller så får användaren inte se mappen.
+place_gone|Den här mappen eller filmen finns inte kvar.
+place_old|Den datorn erbjuder bara SMB 1, en gammal sorts delning som inte är säker. Slå på en nyare version där.
+place_seen|Läst: %s
+place_open|Anslutningen är inte krypterad
+place_login_change|Ändra inloggning
+place_remove|Ta bort ”%s” från Stream? Favoriter och var du slutade försvinner också. Dina filer rörs inte.
+place_none|Inga filmer än. Lägg till en mapp med dina egna.
+place_this|Den här enheten
+server_steps|1. Skapa en användare enbart för Stream på datorn med dina filmer.\n2. Dela mappen med den användaren, endast för läsning.\n3. Välj datorn här och ange användarnamn och lösenord.\nDatorn måste vara på och i samma nätverk.
+server_scan|Skanna den här för varje steg med bilder, eller öppna:
+share_places|Dela med mina enheter
+share_nobody|Lägg först till en enhet att synka med
+share_with|Med %s
+share_on|Delad
+share_from|Från %s
+share_ask|Dela det här med dina enheter?
+share_warning|Alla enheter du synkar med kan spela upp det: %s, och de du lägger till senare. Ett PIN-lås på den här enheten gäller inte där.
+share_yes|Dela
+share_login|Skicka inloggningen också?
+share_login_note|Då kan dina enheter öppna mappen direkt. En skickad inloggning går inte att ta tillbaka; du måste ändra den på den datorn.
+share_login_no|Nej, fråga på varje enhet
+share_login_yes|Ja, skicka den krypterad
+share_closed|Även när Stream är stängt
+share_closed_desc|Dina andra enheter kan när som helst spela upp filerna på den här, bara på ditt eget wifi.
+share_running|Dina filmer delas med dina enheter
+share_stop|Stoppa
+share_hide|Dölj här
+share_show|Visa igen
+share_hidden|Dold
+place_away|Går inte att nå. Öppna Stream på den enheten; båda måste vara på samma wifi.

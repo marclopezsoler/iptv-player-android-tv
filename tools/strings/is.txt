@@ -267,3 +267,57 @@ next_button|Hnappur fyrir næsta þátt
 next_button_at|Hnappur fyrir næsta þátt: %s fyrir lok
 next_button_note|Hversu löngu fyrir lok hann birtist, í öllum þáttum þessarar þáttaraðar.
 by_default|%s (sjálfgefið)
+my_files|Mínar skrár
+my_files_desc|Kvikmyndir úr tölvu heima, þessu tæki eða USB-lykli
+places|Möppur og drif
+add_place|Bæta við möppu
+place_server|Mappa í annarri tölvu
+place_server_desc|Deilt á heimanetinu af Windows, Linux, Mac eða NAS
+place_folder|Mappa í þessu tæki
+place_folder_desc|Eða á USB-drifi sem er tengt við það
+place_videos|Myndbönd í þessu tæki eða á USB-drifi
+place_film|Ein kvikmynd
+place_film_desc|Hún er áfram í Stream þar til þú fjarlægir hana
+place_help|Hvernig set ég þetta upp?
+place_searching|Leita að tölvum sem deila möppum…
+place_address|Nafn eða vistfang tölvunnar
+place_next|Áfram
+place_login|Innskráning á %s
+place_login_desc|Notandi í þeirri tölvu sem má sjá möppuna. Innskráningin er geymd dulkóðuð í þessu tæki.
+place_guest|Án innskráningar
+place_pick|Hvaða mappa?
+place_share|Nafn deildu möppunnar
+place_use|Nota þessa möppu
+place_empty|Hér eru ekki fleiri möppur.
+place_unreachable|Næ ekki sambandi. Er kveikt á tölvunni og er hún á sama Wi-Fi?
+place_rejected|Notandanafnið eða lykilorðið var ekki samþykkt, eða notandinn má ekki sjá möppuna.
+place_gone|Þessi mappa eða kvikmynd er ekki lengur þarna.
+place_old|Sú tölva býður aðeins upp á SMB 1, gamla og óörugga deilingu. Kveiktu á nýrri útgáfu þar.
+place_seen|Lesið: %s
+place_open|Tengingin er ekki dulkóðuð
+place_login_change|Breyta innskráningu
+place_remove|Fjarlægja „%s“ úr Stream? Uppáhald og framvinda fara líka. Skrárnar þínar eru ekki snertar.
+place_none|Engar kvikmyndir enn. Bættu við möppu með þínum eigin.
+place_this|Þetta tæki
+server_steps|1. Búðu til notanda eingöngu fyrir Stream í tölvunni með kvikmyndunum.\n2. Deildu möppunni með þeim notanda, aðeins til lestrar.\n3. Veldu tölvuna hér og sláðu inn notandanafn og lykilorð.\nKveikt þarf að vera á tölvunni og hún á sama neti.
+server_scan|Skannaðu þetta til að sjá hvert skref með myndum, eða opnaðu:
+share_places|Deila með tækjunum mínum
+share_nobody|Bættu fyrst við tæki til að samstilla við
+share_with|Með %s
+share_on|Deilt
+share_from|Frá %s
+share_ask|Deila þessu með tækjunum þínum?
+share_warning|Öll tæki sem þú samstillir við geta spilað þetta: %s, og þau sem þú bætir við síðar. PIN-lás í þessu tæki gildir ekki þar.
+share_yes|Deila
+share_login|Senda innskráninguna líka?
+share_login_note|Þá geta tækin þín opnað möppuna strax. Senda innskráningu er ekki hægt að afturkalla; þú þyrftir að breyta henni í þeirri tölvu.
+share_login_no|Nei, spyrja í hverju tæki
+share_login_yes|Já, senda hana dulkóðaða
+share_closed|Líka þegar Stream er lokað
+share_closed_desc|Hin tækin þín geta spilað skrárnar í þessu hvenær sem er, aðeins á þínu Wi-Fi.
+share_running|Kvikmyndunum þínum er deilt með tækjunum þínum
+share_stop|Stöðva
+share_hide|Fela hér
+share_show|Sýna aftur
+share_hidden|Falið
+place_away|Næ ekki sambandi. Opnaðu Stream í því tæki; bæði þurfa að vera á sama Wi-Fi.

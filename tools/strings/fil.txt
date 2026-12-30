@@ -267,3 +267,57 @@ next_button|Button ng susunod na episode
 next_button_at|Button ng susunod na episode: %s bago matapos
 next_button_note|Gaano katagal bago matapos ito lalabas, sa lahat ng episode ng seryeng ito.
 by_default|%s (default)
+my_files|Mga file ko
+my_files_desc|Mga pelikula mula sa computer sa bahay, sa device na ito o sa USB drive
+places|Mga folder at drive
+add_place|Magdagdag ng folder
+place_server|Folder sa ibang computer
+place_server_desc|Naka-share sa network sa bahay ng Windows, Linux, Mac o NAS
+place_folder|Folder sa device na ito
+place_folder_desc|O sa USB drive na nakakabit dito
+place_videos|Mga video sa device na ito o sa USB drive
+place_film|Isang pelikula
+place_film_desc|Mananatili ito sa Stream hanggang alisin mo
+place_help|Paano ito ise-set up?
+place_searching|Naghahanap ng mga computer na nagsi-share ng folder…
+place_address|Pangalan o address ng computer
+place_next|Susunod
+place_login|Login para sa %s
+place_login_desc|Isang user ng computer na iyon na puwedeng makakita sa folder. Naka-encrypt na naka-save ang login sa device na ito.
+place_guest|Walang login
+place_pick|Aling folder?
+place_share|Pangalan ng naka-share na folder
+place_use|Gamitin ang folder na ito
+place_empty|Wala nang ibang folder dito.
+place_unreachable|Hindi makakonekta. Bukas ba ang computer at nasa iisang Wi-Fi?
+place_rejected|Hindi tinanggap ang username o password, o hindi puwedeng makita ng user na ito ang folder.
+place_gone|Wala na roon ang folder o pelikulang ito.
+place_old|SMB 1 lang ang inaalok ng computer na iyon, isang lumang paraan ng pag-share na hindi ligtas. I-on doon ang mas bagong bersyon.
+place_seen|Nabasa: %s
+place_open|Hindi naka-encrypt ang koneksyon
+place_login_change|Palitan ang login
+place_remove|Alisin ang “%s” sa Stream? Mawawala rin ang mga paborito at progreso nito. Hindi gagalawin ang mga file mo.
+place_none|Wala pang pelikula rito. Magdagdag ng folder na may sarili mong mga pelikula.
+place_this|Ang device na ito
+server_steps|1. Sa computer na may mga pelikula mo, gumawa ng user para lang sa Stream.\n2. I-share ang folder sa user na iyon, pambasa lang.\n3. Dito, piliin ang computer na iyon at ilagay ang username at password.\nDapat bukas ang computer at nasa iisang network.
+server_scan|Para sa bawat hakbang na may larawan, i-scan ito o buksan ang:
+share_places|I-share sa mga device ko
+share_nobody|Magdagdag muna ng device na isi-sync
+share_with|Sa %s
+share_on|Naka-share
+share_from|Mula sa %s
+share_ask|I-share ito sa mga device mo?
+share_warning|Mape-play ito ng bawat device na kasabay mong nagsi-sync: %s, at ng mga idaragdag mo pa. Walang bisa roon ang PIN lock ng device na ito.
+share_yes|I-share
+share_login|Ipadala rin ang login?
+share_login_note|Mabubuksan agad ng mga device mo ang folder. Hindi na mababawi ang naipadalang login; kakailanganin mong palitan ito sa computer na iyon.
+share_login_no|Hindi, itanong sa bawat device
+share_login_yes|Oo, ipadala nang naka-encrypt
+share_closed|Kahit sarado ang Stream
+share_closed_desc|Mape-play ng iba mong device ang mga file nito anumang oras, sa Wi-Fi mo lang.
+share_running|Naka-share ang mga pelikula mo sa mga device mo
+share_stop|Ihinto
+share_hide|Itago rito
+share_show|Ipakita muli
+share_hidden|Nakatago
+place_away|Hindi makakonekta. Buksan ang Stream sa device na iyon; dapat nasa iisang Wi-Fi ang dalawa.

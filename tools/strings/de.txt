@@ -267,3 +267,57 @@ next_button|Taste für die nächste Folge
 next_button_at|Taste für die nächste Folge: %s vor dem Ende
 next_button_note|Wie lange vor dem Ende sie erscheint, in allen Folgen dieser Serie.
 by_default|%s (Standard)
+my_files|Eigene Dateien
+my_files_desc|Filme von einem Computer zu Hause, von diesem Gerät oder einem USB-Stick
+places|Ordner und Laufwerke
+add_place|Ordner hinzufügen
+place_server|Ordner auf einem anderen Computer
+place_server_desc|Im Heimnetz freigegeben von Windows, Linux, einem Mac oder NAS
+place_folder|Ordner auf diesem Gerät
+place_folder_desc|Oder auf einem angeschlossenen USB-Laufwerk
+place_videos|Videos auf diesem Gerät oder einem USB-Laufwerk
+place_film|Ein Film
+place_film_desc|Er bleibt in Stream, bis du ihn entfernst
+place_help|Wie richte ich das ein?
+place_searching|Suche nach Computern mit freigegebenen Ordnern…
+place_address|Name oder Adresse des Computers
+place_next|Weiter
+place_login|Anmeldung bei %s
+place_login_desc|Ein Benutzer dieses Computers, der den Ordner sehen darf. Die Zugangsdaten werden verschlüsselt auf diesem Gerät gespeichert.
+place_guest|Ohne Anmeldung
+place_pick|Welcher Ordner?
+place_share|Name des freigegebenen Ordners
+place_use|Diesen Ordner verwenden
+place_empty|Hier gibt es keine weiteren Ordner.
+place_unreachable|Nicht erreichbar. Ist der Computer eingeschaltet und im selben WLAN?
+place_rejected|Benutzername oder Passwort wurde nicht akzeptiert, oder dieser Benutzer darf den Ordner nicht sehen.
+place_gone|Dieser Ordner oder Film ist nicht mehr da.
+place_old|Dieser Computer bietet nur SMB 1 an, eine alte Art der Freigabe, die nicht sicher ist. Schalte dort eine neuere Version ein.
+place_seen|Gelesen: %s
+place_open|Die Verbindung ist nicht verschlüsselt
+place_login_change|Zugangsdaten ändern
+place_remove|„%s“ aus Stream entfernen? Favoriten und Fortschritt gehen mit verloren. Deine Dateien bleiben unberührt.
+place_none|Noch keine Filme. Füge einen Ordner mit deinen eigenen hinzu.
+place_this|Dieses Gerät
+server_steps|1. Lege auf dem Computer mit deinen Filmen einen Benutzer nur für Stream an.\n2. Gib den Ordner für diesen Benutzer frei, nur zum Lesen.\n3. Wähle hier diesen Computer und gib Benutzername und Passwort ein.\nDer Computer muss eingeschaltet und im selben Netzwerk sein.
+server_scan|Für jeden Schritt mit Bildern scanne das oder öffne:
+share_places|Mit meinen Geräten teilen
+share_nobody|Füge zuerst ein Gerät zum Abgleichen hinzu
+share_with|Mit %s
+share_on|Geteilt
+share_from|Von %s
+share_ask|Das mit deinen Geräten teilen?
+share_warning|Jedes Gerät, mit dem du abgleichst, kann es abspielen: %s, und alle, die du später hinzufügst. Die PIN-Sperre dieses Geräts gilt dort nicht.
+share_yes|Teilen
+share_login|Auch die Zugangsdaten senden?
+share_login_note|Dann können deine Geräte den Ordner sofort öffnen. Gesendete Zugangsdaten lassen sich nicht zurückholen; du müsstest sie auf dem Computer ändern.
+share_login_no|Nein, auf jedem Gerät danach fragen
+share_login_yes|Ja, verschlüsselt senden
+share_closed|Auch wenn Stream geschlossen ist
+share_closed_desc|Deine anderen Geräte können die Dateien von diesem jederzeit abspielen, nur in deinem WLAN.
+share_running|Deine Filme werden mit deinen Geräten geteilt
+share_stop|Beenden
+share_hide|Hier ausblenden
+share_show|Wieder anzeigen
+share_hidden|Ausgeblendet
+place_away|Nicht erreichbar. Öffne Stream auf dem anderen Gerät; beide müssen im selben WLAN sein.

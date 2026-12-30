@@ -267,3 +267,57 @@ next_button|Pulsante episodio successivo
 next_button_at|Pulsante episodio successivo: %s prima della fine
 next_button_note|Quanto prima della fine compare, in tutti gli episodi di questa serie.
 by_default|%s (predefinito)
+my_files|I miei file
+my_files_desc|Film da un computer di casa, da questo dispositivo o da una chiavetta USB
+places|Cartelle e unità
+add_place|Aggiungi una cartella
+place_server|Cartella su un altro computer
+place_server_desc|Condivisa nella rete di casa da Windows, Linux, un Mac o un NAS
+place_folder|Cartella su questo dispositivo
+place_folder_desc|O su un’unità USB collegata
+place_videos|Video su questo dispositivo o su un’unità USB
+place_film|Un film
+place_film_desc|Resta in Stream finché non lo rimuovi
+place_help|Come si configura?
+place_searching|Ricerca dei computer che condividono cartelle…
+place_address|Nome o indirizzo del computer
+place_next|Avanti
+place_login|Accesso a %s
+place_login_desc|Un utente di quel computer che può vedere la cartella. Le credenziali sono salvate cifrate su questo dispositivo.
+place_guest|Senza credenziali
+place_pick|Quale cartella?
+place_share|Nome della cartella condivisa
+place_use|Usa questa cartella
+place_empty|Qui non ci sono altre cartelle.
+place_unreachable|Impossibile collegarsi. Il computer è acceso e sulla stessa rete Wi-Fi?
+place_rejected|Nome utente o password non accettati, oppure questo utente non può vedere la cartella.
+place_gone|Questa cartella o questo film non c’è più.
+place_old|Quel computer offre solo SMB 1, un vecchio tipo di condivisione non sicuro. Attiva lì una versione più recente.
+place_seen|Letta: %s
+place_open|La connessione non è cifrata
+place_login_change|Cambia credenziali
+place_remove|Rimuovere “%s” da Stream? Verranno rimossi anche i preferiti e i progressi. I tuoi file non vengono toccati.
+place_none|Ancora nessun film. Aggiungi una cartella con i tuoi.
+place_this|Questo dispositivo
+server_steps|1. Sul computer con i tuoi film, crea un utente solo per Stream.\n2. Condividi la cartella con quell’utente, in sola lettura.\n3. Qui, scegli quel computer e inserisci nome utente e password.\nIl computer deve essere acceso e sulla stessa rete.
+server_scan|Per ogni passaggio con le immagini, scansiona questo o apri:
+share_places|Condividi con i miei dispositivi
+share_nobody|Prima aggiungi un dispositivo da sincronizzare
+share_with|Con %s
+share_on|Condivisa
+share_from|Da %s
+share_ask|Condividere con i tuoi dispositivi?
+share_warning|Tutti i dispositivi che sincronizzi potranno riprodurlo: %s, e quelli che aggiungerai in seguito. Il blocco con PIN di questo dispositivo lì non vale.
+share_yes|Condividi
+share_login|Inviare anche le credenziali?
+share_login_note|Così i tuoi dispositivi potranno aprire subito la cartella. Le credenziali inviate non si possono ritirare; dovresti cambiarle su quel computer.
+share_login_no|No, chiedile su ogni dispositivo
+share_login_yes|Sì, inviale cifrate
+share_closed|Anche con Stream chiuso
+share_closed_desc|Gli altri tuoi dispositivi possono riprodurre i file di questo in qualsiasi momento, solo sulla tua rete Wi-Fi.
+share_running|I tuoi film sono condivisi con i tuoi dispositivi
+share_stop|Interrompi
+share_hide|Nascondi qui
+share_show|Mostra di nuovo
+share_hidden|Nascosta
+place_away|Impossibile collegarsi. Apri Stream su quel dispositivo; entrambi devono essere sulla stessa rete Wi-Fi.

@@ -267,3 +267,57 @@ next_button|Gumb za sljedeću epizodu
 next_button_at|Gumb za sljedeću epizodu: %s prije kraja
 next_button_note|Koliko prije kraja se pojavljuje, u svim epizodama ove serije.
 by_default|%s (zadano)
+my_files|Moje datoteke
+my_files_desc|Filmovi s računala kod kuće, s ovog uređaja ili s USB sticka
+places|Mape i pogoni
+add_place|Dodaj mapu
+place_server|Mapa na drugom računalu
+place_server_desc|U kućnoj mreži dijeli je Windows, Linux, Mac ili NAS
+place_folder|Mapa na ovom uređaju
+place_folder_desc|Ili na priključenom USB pogonu
+place_videos|Videozapisi na ovom uređaju ili USB pogonu
+place_film|Jedan film
+place_film_desc|Ostaje u Streamu dok ga ne uklonite
+place_help|Kako se to postavlja?
+place_searching|Traže se računala koja dijele mape…
+place_address|Naziv ili adresa računala
+place_next|Dalje
+place_login|Prijava na %s
+place_login_desc|Korisnik tog računala koji smije vidjeti mapu. Podaci za prijavu spremaju se šifrirano na ovom uređaju.
+place_guest|Bez prijave
+place_pick|Koja mapa?
+place_share|Naziv dijeljene mape
+place_use|Upotrijebi ovu mapu
+place_empty|Ovdje nema više mapa.
+place_unreachable|Povezivanje nije moguće. Je li računalo uključeno i na istom Wi-Fiju?
+place_rejected|Korisničko ime ili lozinka nisu prihvaćeni ili taj korisnik ne smije vidjeti mapu.
+place_gone|Te mape ili filma više nema.
+place_old|To računalo nudi samo SMB 1, stari način dijeljenja koji nije siguran. Uključite na njemu noviju verziju.
+place_seen|Pročitano: %s
+place_open|Veza nije šifrirana
+place_login_change|Promijeni prijavu
+place_remove|Ukloniti „%s” iz Streama? Nestat će i favoriti i napredak. Vaše se datoteke ne diraju.
+place_none|Još nema filmova. Dodajte mapu sa svojima.
+place_this|Ovaj uređaj
+server_steps|1. Na računalu s filmovima napravite korisnika samo za Stream.\n2. Podijelite mapu s tim korisnikom, samo za čitanje.\n3. Ovdje odaberite to računalo i upišite korisničko ime i lozinku.\nRačunalo mora biti uključeno i u istoj mreži.
+server_scan|Za svaki korak sa slikama skenirajte ovo ili otvorite:
+share_places|Dijeli s mojim uređajima
+share_nobody|Najprije dodajte uređaj za sinkronizaciju
+share_with|S uređajem %s
+share_on|Dijeli se
+share_from|S uređaja %s
+share_ask|Podijeliti ovo s vašim uređajima?
+share_warning|Može ga reproducirati svaki uređaj s kojim sinkronizirate: %s, i oni koje dodate poslije. Zaključavanje PIN-om s ovog uređaja ondje ne vrijedi.
+share_yes|Dijeli
+share_login|Poslati i prijavu?
+share_login_note|Tada vaši uređaji mogu odmah otvoriti mapu. Poslana prijava ne može se povući; morali biste je promijeniti na tom računalu.
+share_login_no|Ne, pitaj na svakom uređaju
+share_login_yes|Da, pošalji šifrirano
+share_closed|I kad je Stream zatvoren
+share_closed_desc|Vaši drugi uređaji mogu u svakom trenutku reproducirati datoteke s ovoga, samo na vašem Wi-Fiju.
+share_running|Vaši se filmovi dijele s vašim uređajima
+share_stop|Zaustavi
+share_hide|Sakrij ovdje
+share_show|Ponovno prikaži
+share_hidden|Skriveno
+place_away|Povezivanje nije moguće. Otvorite Stream na tom uređaju; oba moraju biti na istom Wi-Fiju.

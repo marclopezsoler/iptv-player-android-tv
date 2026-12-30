@@ -267,3 +267,57 @@ next_button|Botão de episódio seguinte
 next_button_at|Botão de episódio seguinte: %s antes do fim
 next_button_note|Quanto tempo antes do fim aparece, em todos os episódios desta série.
 by_default|%s (predefinição)
+my_files|Os meus ficheiros
+my_files_desc|Filmes de um computador em casa, deste dispositivo ou de uma pen USB
+places|Pastas e unidades
+add_place|Adicionar uma pasta
+place_server|Pasta noutro computador
+place_server_desc|Partilhada na sua rede doméstica por Windows, Linux, um Mac ou um NAS
+place_folder|Pasta neste dispositivo
+place_folder_desc|Ou numa unidade USB ligada a ele
+place_videos|Vídeos neste dispositivo ou numa unidade USB
+place_film|Um filme
+place_film_desc|Fica no Stream até o remover
+place_help|Como se configura?
+place_searching|A procurar computadores que partilham pastas…
+place_address|Nome ou endereço do computador
+place_next|Seguinte
+place_login|Acesso a %s
+place_login_desc|Um utilizador desse computador que possa ver a pasta. O acesso fica guardado, cifrado, neste dispositivo.
+place_guest|Sem utilizador nem palavra-passe
+place_pick|Que pasta?
+place_share|Nome da pasta partilhada
+place_use|Usar esta pasta
+place_empty|Não há mais pastas aqui.
+place_unreachable|Não é possível ligar. O computador está ligado e na mesma rede Wi-Fi?
+place_rejected|O utilizador ou a palavra-passe não foram aceites, ou esse utilizador não pode ver a pasta.
+place_gone|Esta pasta ou este filme já não está lá.
+place_old|Esse computador só oferece SMB 1, uma forma antiga de partilha que não é segura. Ative lá uma versão mais recente.
+place_seen|Lida: %s
+place_open|A ligação não é cifrada
+place_login_change|Alterar o acesso
+place_remove|Remover “%s” do Stream? Os favoritos e o progresso também são removidos. Os seus ficheiros não são alterados.
+place_none|Ainda não há filmes. Adicione uma pasta com os seus.
+place_this|Este dispositivo
+server_steps|1. No computador com os seus filmes, crie um utilizador só para o Stream.\n2. Partilhe a pasta com esse utilizador, apenas para leitura.\n3. Aqui, escolha esse computador e introduza o utilizador e a palavra-passe.\nO computador tem de estar ligado e na mesma rede.
+server_scan|Para ver cada passo com imagens, leia este código ou abra:
+share_places|Partilhar com os meus dispositivos
+share_nobody|Primeiro adicione um dispositivo para sincronizar
+share_with|Com %s
+share_on|Partilhada
+share_from|De %s
+share_ask|Partilhar isto com os seus dispositivos?
+share_warning|Todos os dispositivos com que sincroniza podem reproduzi-lo: %s, e os que adicionar mais tarde. O bloqueio por PIN deste dispositivo não conta neles.
+share_yes|Partilhar
+share_login|Enviar também o acesso?
+share_login_note|Assim, os seus dispositivos podem abrir logo a pasta. Um acesso enviado não pode ser recuperado; teria de o alterar nesse computador.
+share_login_no|Não, pedir em cada dispositivo
+share_login_yes|Sim, enviar cifrado
+share_closed|Também com o Stream fechado
+share_closed_desc|Os seus outros dispositivos podem reproduzir os ficheiros deste a qualquer momento, só na sua rede Wi-Fi.
+share_running|Os seus filmes estão a ser partilhados com os seus dispositivos
+share_stop|Parar
+share_hide|Ocultar aqui
+share_show|Mostrar novamente
+share_hidden|Oculta
+place_away|Não é possível ligar. Abra o Stream nesse dispositivo; ambos têm de estar na mesma rede Wi-Fi.

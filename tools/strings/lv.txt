@@ -267,3 +267,57 @@ next_button|Nākamās sērijas poga
 next_button_at|Nākamās sērijas poga: %s pirms beigām
 next_button_note|Cik ilgi pirms beigām tā parādās visās šī seriāla sērijās.
 by_default|%s (noklusējums)
+my_files|Mani faili
+my_files_desc|Filmas no mājas datora, šīs ierīces vai USB zibatmiņas
+places|Mapes un diski
+add_place|Pievienot mapi
+place_server|Mape citā datorā
+place_server_desc|Kopīgota mājas tīklā no Windows, Linux, Mac vai NAS
+place_folder|Mape šajā ierīcē
+place_folder_desc|Vai tai pievienotā USB diskā
+place_videos|Video šajā ierīcē vai USB diskā
+place_film|Viena filma
+place_film_desc|Tā paliek lietotnē Stream, līdz to noņemsiet
+place_help|Kā to iestatīt?
+place_searching|Meklē datorus, kas kopīgo mapes…
+place_address|Datora nosaukums vai adrese
+place_next|Tālāk
+place_login|Pieteikšanās: %s
+place_login_desc|Tā datora lietotājs, kurš drīkst redzēt mapi. Pieteikšanās dati tiek glabāti šifrēti šajā ierīcē.
+place_guest|Bez pieteikšanās
+place_pick|Kura mape?
+place_share|Kopīgotās mapes nosaukums
+place_use|Izmantot šo mapi
+place_empty|Šeit vairs nav mapju.
+place_unreachable|Nevar izveidot savienojumu. Vai dators ir ieslēgts un tajā pašā Wi-Fi tīklā?
+place_rejected|Lietotājvārds vai parole netika pieņemta, vai arī šis lietotājs nedrīkst redzēt mapi.
+place_gone|Šīs mapes vai filmas tur vairs nav.
+place_old|Šis dators piedāvā tikai SMB 1 — vecu kopīgošanas veidu, kas nav drošs. Ieslēdziet tajā jaunāku versiju.
+place_seen|Nolasīts: %s
+place_open|Savienojums nav šifrēts
+place_login_change|Mainīt pieteikšanās datus
+place_remove|Vai noņemt “%s” no Stream? Pazudīs arī izlase un skatīšanās vietas. Jūsu faili netiek aiztikti.
+place_none|Filmu vēl nav. Pievienojiet mapi ar savējām.
+place_this|Šī ierīce
+server_steps|1. Datorā ar filmām izveidojiet lietotāju tikai priekš Stream.\n2. Kopīgojiet mapi ar šo lietotāju, tikai lasīšanai.\n3. Šeit izvēlieties šo datoru un ievadiet lietotājvārdu un paroli.\nDatoram jābūt ieslēgtam un tajā pašā tīklā.
+server_scan|Lai redzētu katru soli ar attēliem, noskenējiet šo vai atveriet:
+share_places|Kopīgot ar manām ierīcēm
+share_nobody|Vispirms pievienojiet ierīci, ar ko sinhronizēt
+share_with|Ar: %s
+share_on|Kopīgots
+share_from|No: %s
+share_ask|Vai kopīgot to ar jūsu ierīcēm?
+share_warning|To varēs atskaņot visas ierīces, ar kurām sinhronizējat: %s, un tās, ko pievienosiet vēlāk. Šīs ierīces PIN slēdzene tur neattiecas.
+share_yes|Kopīgot
+share_login|Vai nosūtīt arī pieteikšanās datus?
+share_login_note|Tad jūsu ierīces var uzreiz atvērt mapi. Nosūtītus datus nevar atsaukt; tie būtu jāmaina tajā datorā.
+share_login_no|Nē, prasīt katrā ierīcē
+share_login_yes|Jā, nosūtīt šifrētus
+share_closed|Arī tad, kad Stream ir aizvērts
+share_closed_desc|Citas jūsu ierīces var jebkurā laikā atskaņot šīs ierīces failus, tikai jūsu Wi-Fi tīklā.
+share_running|Jūsu filmas tiek kopīgotas ar jūsu ierīcēm
+share_stop|Pārtraukt
+share_hide|Paslēpt šeit
+share_show|Rādīt atkal
+share_hidden|Paslēpts
+place_away|Nevar izveidot savienojumu. Atveriet Stream tajā ierīcē; abām jābūt tajā pašā Wi-Fi tīklā.

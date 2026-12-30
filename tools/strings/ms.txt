@@ -267,3 +267,57 @@ next_button|Butang episod seterusnya
 next_button_at|Butang episod seterusnya: %s sebelum tamat
 next_button_note|Berapa lama sebelum tamat ia muncul, dalam semua episod siri ini.
 by_default|%s (lalai)
+my_files|Fail saya
+my_files_desc|Filem daripada komputer di rumah, peranti ini atau pemacu USB
+places|Folder dan pemacu
+add_place|Tambah folder
+place_server|Folder pada komputer lain
+place_server_desc|Dikongsi dalam rangkaian rumah oleh Windows, Linux, Mac atau NAS
+place_folder|Folder pada peranti ini
+place_folder_desc|Atau pada pemacu USB yang disambungkan
+place_videos|Video pada peranti ini atau pemacu USB
+place_film|Satu filem
+place_film_desc|Kekal dalam Stream sehingga anda membuangnya
+place_help|Bagaimana cara menyediakannya?
+place_searching|Mencari komputer yang berkongsi folder…
+place_address|Nama atau alamat komputer
+place_next|Seterusnya
+place_login|Log masuk ke %s
+place_login_desc|Pengguna komputer itu yang boleh melihat folder. Log masuk disimpan secara disulitkan pada peranti ini.
+place_guest|Tanpa log masuk
+place_pick|Folder yang mana?
+place_share|Nama folder yang dikongsi
+place_use|Guna folder ini
+place_empty|Tiada lagi folder di sini.
+place_unreachable|Tidak dapat disambung. Adakah komputer hidup dan pada Wi-Fi yang sama?
+place_rejected|Nama pengguna atau kata laluan tidak diterima, atau pengguna ini tidak boleh melihat folder.
+place_gone|Folder atau filem ini sudah tiada di situ.
+place_old|Komputer itu hanya menawarkan SMB 1, cara perkongsian lama yang tidak selamat. Hidupkan versi yang lebih baharu di situ.
+place_seen|Dibaca: %s
+place_open|Sambungan tidak disulitkan
+place_login_change|Tukar log masuk
+place_remove|Buang “%s” daripada Stream? Kegemaran dan kemajuannya turut hilang. Fail anda tidak disentuh.
+place_none|Belum ada filem. Tambah folder dengan filem anda sendiri.
+place_this|Peranti ini
+server_steps|1. Pada komputer yang ada filem anda, cipta pengguna khas untuk Stream.\n2. Kongsi folder dengan pengguna itu, untuk dibaca sahaja.\n3. Di sini, pilih komputer itu dan masukkan nama pengguna serta kata laluan.\nKomputer mesti hidup dan berada pada rangkaian yang sama.
+server_scan|Untuk setiap langkah dengan gambar, imbas ini atau buka:
+share_places|Kongsi dengan peranti saya
+share_nobody|Tambah dahulu peranti untuk disegerakkan
+share_with|Dengan %s
+share_on|Dikongsi
+share_from|Daripada %s
+share_ask|Kongsi ini dengan peranti anda?
+share_warning|Setiap peranti yang anda segerakkan boleh memainkannya: %s, dan yang anda tambah kemudian. Kunci PIN pada peranti ini tidak terpakai di sana.
+share_yes|Kongsi
+share_login|Hantar log masuk juga?
+share_login_note|Peranti anda boleh terus membuka folder. Log masuk yang telah dihantar tidak boleh ditarik balik; anda perlu menukarnya pada komputer itu.
+share_login_no|Tidak, tanya pada setiap peranti
+share_login_yes|Ya, hantar secara disulitkan
+share_closed|Juga semasa Stream ditutup
+share_closed_desc|Peranti anda yang lain boleh memainkan fail pada peranti ini pada bila-bila masa, hanya pada Wi-Fi anda.
+share_running|Filem anda dikongsi dengan peranti anda
+share_stop|Henti
+share_hide|Sembunyikan di sini
+share_show|Tunjukkan semula
+share_hidden|Tersembunyi
+place_away|Tidak dapat disambung. Buka Stream pada peranti itu; kedua-duanya mesti pada Wi-Fi yang sama.

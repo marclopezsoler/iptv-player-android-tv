@@ -267,3 +267,57 @@ next_button|Tombol episode berikutnya
 next_button_at|Tombol episode berikutnya: %s sebelum selesai
 next_button_note|Berapa lama sebelum selesai tombol ini muncul, di semua episode serial ini.
 by_default|%s (default)
+my_files|File saya
+my_files_desc|Film dari komputer di rumah, perangkat ini, atau drive USB
+places|Folder dan drive
+add_place|Tambah folder
+place_server|Folder di komputer lain
+place_server_desc|Dibagikan di jaringan rumah oleh Windows, Linux, Mac, atau NAS
+place_folder|Folder di perangkat ini
+place_folder_desc|Atau di drive USB yang terhubung
+place_videos|Video di perangkat ini atau drive USB
+place_film|Satu film
+place_film_desc|Tetap ada di Stream sampai Anda menghapusnya
+place_help|Bagaimana cara menyiapkannya?
+place_searching|Mencari komputer yang membagikan folder…
+place_address|Nama atau alamat komputer
+place_next|Berikutnya
+place_login|Login untuk %s
+place_login_desc|Pengguna di komputer itu yang boleh melihat folder. Login disimpan terenkripsi di perangkat ini.
+place_guest|Tanpa login
+place_pick|Folder yang mana?
+place_share|Nama folder yang dibagikan
+place_use|Gunakan folder ini
+place_empty|Tidak ada folder lagi di sini.
+place_unreachable|Tidak dapat terhubung. Apakah komputer menyala dan di Wi-Fi yang sama?
+place_rejected|Nama pengguna atau sandi tidak diterima, atau pengguna ini tidak boleh melihat folder.
+place_gone|Folder atau film ini sudah tidak ada di sana.
+place_old|Komputer itu hanya menyediakan SMB 1, cara berbagi lama yang tidak aman. Aktifkan versi yang lebih baru di sana.
+place_seen|Dibaca: %s
+place_open|Koneksi tidak dienkripsi
+place_login_change|Ubah login
+place_remove|Hapus “%s” dari Stream? Favorit dan progresnya juga hilang. File Anda tidak disentuh.
+place_none|Belum ada film. Tambahkan folder berisi film Anda.
+place_this|Perangkat ini
+server_steps|1. Di komputer berisi film Anda, buat pengguna khusus untuk Stream.\n2. Bagikan folder dengan pengguna itu, hanya untuk dibaca.\n3. Di sini, pilih komputer itu dan masukkan nama pengguna serta sandinya.\nKomputer harus menyala dan di jaringan yang sama.
+server_scan|Untuk setiap langkah dengan gambar, pindai ini atau buka:
+share_places|Bagikan ke perangkat saya
+share_nobody|Tambahkan dulu perangkat untuk disinkronkan
+share_with|Dengan %s
+share_on|Dibagikan
+share_from|Dari %s
+share_ask|Bagikan ini ke perangkat Anda?
+share_warning|Setiap perangkat yang Anda sinkronkan dapat memutarnya: %s, dan yang Anda tambahkan nanti. Kunci PIN di perangkat ini tidak berlaku di sana.
+share_yes|Bagikan
+share_login|Kirim login juga?
+share_login_note|Perangkat Anda dapat langsung membuka folder. Login yang sudah dikirim tidak bisa ditarik kembali; Anda harus mengubahnya di komputer itu.
+share_login_no|Tidak, tanyakan di setiap perangkat
+share_login_yes|Ya, kirim terenkripsi
+share_closed|Juga saat Stream ditutup
+share_closed_desc|Perangkat Anda yang lain dapat memutar file di perangkat ini kapan saja, hanya di Wi-Fi Anda.
+share_running|Film Anda dibagikan ke perangkat Anda
+share_stop|Berhenti
+share_hide|Sembunyikan di sini
+share_show|Tampilkan lagi
+share_hidden|Tersembunyi
+place_away|Tidak dapat terhubung. Buka Stream di perangkat itu; keduanya harus di Wi-Fi yang sama.

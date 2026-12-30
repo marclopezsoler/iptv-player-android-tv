@@ -267,3 +267,57 @@ next_button|Sonraki bölüm düğmesi
 next_button_at|Sonraki bölüm düğmesi: bitmeden %s önce
 next_button_note|Bu dizinin tüm bölümlerinde, bitmeden ne kadar önce görüneceği.
 by_default|%s (varsayılan)
+my_files|Dosyalarım
+my_files_desc|Evdeki bir bilgisayardan, bu cihazdan veya USB bellekten filmler
+places|Klasörler ve sürücüler
+add_place|Klasör ekle
+place_server|Başka bir bilgisayardaki klasör
+place_server_desc|Ev ağında Windows, Linux, Mac veya NAS tarafından paylaşılan
+place_folder|Bu cihazdaki klasör
+place_folder_desc|Veya cihaza takılı bir USB sürücüde
+place_videos|Bu cihazdaki veya USB sürücüdeki videolar
+place_film|Tek bir film
+place_film_desc|Sen kaldırana kadar Stream’de kalır
+place_help|Bunu nasıl ayarlarım?
+place_searching|Klasör paylaşan bilgisayarlar aranıyor…
+place_address|Bilgisayarın adı veya adresi
+place_next|İleri
+place_login|%s için giriş
+place_login_desc|O bilgisayarın, klasörü görebilen bir kullanıcısı. Giriş bilgileri bu cihazda şifrelenmiş olarak saklanır.
+place_guest|Giriş yapmadan
+place_pick|Hangi klasör?
+place_share|Paylaşılan klasörün adı
+place_use|Bu klasörü kullan
+place_empty|Burada başka klasör yok.
+place_unreachable|Ulaşılamıyor. Bilgisayar açık ve aynı Wi-Fi ağında mı?
+place_rejected|Kullanıcı adı veya şifre kabul edilmedi ya da bu kullanıcı klasörü göremiyor.
+place_gone|Bu klasör veya film artık orada değil.
+place_old|O bilgisayar yalnızca SMB 1 sunuyor; bu, güvenli olmayan eski bir paylaşım yöntemi. Orada daha yeni bir sürümü aç.
+place_seen|Okundu: %s
+place_open|Bağlantı şifreli değil
+place_login_change|Giriş bilgilerini değiştir
+place_remove|“%s” Stream’den kaldırılsın mı? Favorileri ve ilerlemesi de silinir. Dosyalarına dokunulmaz.
+place_none|Henüz film yok. Kendi filmlerinin olduğu bir klasör ekle.
+place_this|Bu cihaz
+server_steps|1. Filmlerinin olduğu bilgisayarda yalnızca Stream için bir kullanıcı oluştur.\n2. Klasörü bu kullanıcıyla yalnızca okuma izniyle paylaş.\n3. Burada o bilgisayarı seç, kullanıcı adını ve şifreyi gir.\nBilgisayar açık ve aynı ağda olmalı.
+server_scan|Her adımı resimlerle görmek için bunu tara veya şu adresi aç:
+share_places|Cihazlarımla paylaş
+share_nobody|Önce eşitlenecek bir cihaz ekle
+share_with|Şununla: %s
+share_on|Paylaşılıyor
+share_from|Kaynak: %s
+share_ask|Bu, cihazlarınla paylaşılsın mı?
+share_warning|Eşitlediğin her cihaz bunu oynatabilir: %s ve sonradan ekleyeceklerin. Bu cihazdaki PIN kilidi orada geçerli değildir.
+share_yes|Paylaş
+share_login|Giriş bilgileri de gönderilsin mi?
+share_login_note|Böylece cihazların klasörü hemen açabilir. Gönderilen giriş bilgileri geri alınamaz; o bilgisayarda değiştirmen gerekir.
+share_login_no|Hayır, her cihazda sorulsun
+share_login_yes|Evet, şifreli gönder
+share_closed|Stream kapalıyken de
+share_closed_desc|Diğer cihazların bu cihazdaki dosyaları istediği zaman oynatabilir, yalnızca senin Wi-Fi ağında.
+share_running|Filmlerin cihazlarınla paylaşılıyor
+share_stop|Durdur
+share_hide|Burada gizle
+share_show|Yeniden göster
+share_hidden|Gizli
+place_away|Ulaşılamıyor. O cihazda Stream’i aç; ikisi de aynı Wi-Fi ağında olmalı.

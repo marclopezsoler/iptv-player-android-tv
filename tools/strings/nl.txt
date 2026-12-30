@@ -267,3 +267,57 @@ next_button|Knop voor volgende aflevering
 next_button_at|Knop voor volgende aflevering: %s voor het einde
 next_button_note|Hoe lang voor het einde hij verschijnt, in alle afleveringen van deze serie.
 by_default|%s (standaard)
+my_files|Mijn bestanden
+my_files_desc|Films van een computer thuis, dit apparaat of een USB-stick
+places|Mappen en schijven
+add_place|Map toevoegen
+place_server|Map op een andere computer
+place_server_desc|Gedeeld op je thuisnetwerk door Windows, Linux, een Mac of een NAS
+place_folder|Map op dit apparaat
+place_folder_desc|Of op een aangesloten USB-schijf
+place_videos|Video’s op dit apparaat of een USB-schijf
+place_film|Eén film
+place_film_desc|Die blijft in Stream tot je hem verwijdert
+place_help|Hoe stel ik dit in?
+place_searching|Zoeken naar computers die mappen delen…
+place_address|Naam of adres van de computer
+place_next|Volgende
+place_login|Inloggen op %s
+place_login_desc|Een gebruiker van die computer die de map mag zien. De inloggegevens worden versleuteld op dit apparaat bewaard.
+place_guest|Zonder inloggegevens
+place_pick|Welke map?
+place_share|Naam van de gedeelde map
+place_use|Deze map gebruiken
+place_empty|Hier zijn geen mappen meer.
+place_unreachable|Niet bereikbaar. Staat de computer aan en zit hij op dezelfde wifi?
+place_rejected|De gebruikersnaam of het wachtwoord is niet geaccepteerd, of deze gebruiker mag de map niet zien.
+place_gone|Deze map of film is er niet meer.
+place_old|Die computer biedt alleen SMB 1, een oude manier van delen die niet veilig is. Zet daar een nieuwere versie aan.
+place_seen|Gelezen: %s
+place_open|De verbinding is niet versleuteld
+place_login_change|Inloggegevens wijzigen
+place_remove|‘%s’ uit Stream verwijderen? Favorieten en voortgang gaan ook weg. Je bestanden blijven onaangeroerd.
+place_none|Nog geen films. Voeg een map met je eigen films toe.
+place_this|Dit apparaat
+server_steps|1. Maak op de computer met je films een gebruiker alleen voor Stream.\n2. Deel de map met die gebruiker, alleen om te lezen.\n3. Kies hier die computer en vul de gebruikersnaam en het wachtwoord in.\nDe computer moet aan staan en op hetzelfde netwerk zitten.
+server_scan|Voor elke stap met afbeeldingen scan je dit of open je:
+share_places|Delen met mijn apparaten
+share_nobody|Voeg eerst een apparaat toe om mee te synchroniseren
+share_with|Met %s
+share_on|Gedeeld
+share_from|Van %s
+share_ask|Dit met je apparaten delen?
+share_warning|Elk apparaat waarmee je synchroniseert kan het afspelen: %s, en alle die je later toevoegt. Een pincodeslot op dit apparaat geldt daar niet.
+share_yes|Delen
+share_login|De inloggegevens ook sturen?
+share_login_note|Dan kunnen je apparaten de map meteen openen. Verstuurde inloggegevens zijn niet terug te halen; je zou ze op die computer moeten wijzigen.
+share_login_no|Nee, op elk apparaat vragen
+share_login_yes|Ja, versleuteld sturen
+share_closed|Ook als Stream gesloten is
+share_closed_desc|Je andere apparaten kunnen de bestanden van dit apparaat altijd afspelen, alleen op je eigen wifi.
+share_running|Je films worden gedeeld met je apparaten
+share_stop|Stoppen
+share_hide|Hier verbergen
+share_show|Weer tonen
+share_hidden|Verborgen
+place_away|Niet bereikbaar. Open Stream op dat apparaat; beide moeten op dezelfde wifi zitten.

@@ -267,3 +267,57 @@ next_button|Botó d'episodi següent
 next_button_at|Botó d'episodi següent: %s abans del final
 next_button_note|Quant abans del final apareix, a tots els episodis d'aquesta sèrie.
 by_default|%s (per defecte)
+my_files|Els meus fitxers
+my_files_desc|Pel·lícules d’un ordinador de casa, d’aquest dispositiu o d’una memòria USB
+places|Carpetes i unitats
+add_place|Afegeix una carpeta
+place_server|Carpeta d’un altre ordinador
+place_server_desc|Compartida a la xarxa de casa per Windows, Linux, un Mac o un NAS
+place_folder|Carpeta d’aquest dispositiu
+place_folder_desc|O d’una unitat USB que hi estigui connectada
+place_videos|Vídeos d’aquest dispositiu o d’una unitat USB
+place_film|Una pel·lícula
+place_film_desc|Es queda a Stream fins que la treguis
+place_help|Com es configura?
+place_searching|S’estan buscant ordinadors que comparteixen carpetes…
+place_address|Nom o adreça de l’ordinador
+place_next|Següent
+place_login|Accés a %s
+place_login_desc|Un usuari d’aquell ordinador que pugui veure la carpeta. L’accés es desa xifrat en aquest dispositiu.
+place_guest|Sense usuari ni contrasenya
+place_pick|Quina carpeta?
+place_share|Nom de la carpeta compartida
+place_use|Fes servir aquesta carpeta
+place_empty|Aquí no hi ha més carpetes.
+place_unreachable|No s’hi pot connectar. L’ordinador està encès i a la mateixa Wi-Fi?
+place_rejected|No s’ha acceptat l’usuari o la contrasenya, o aquest usuari no pot veure la carpeta.
+place_gone|Aquesta carpeta o pel·lícula ja no hi és.
+place_old|Aquell ordinador només ofereix SMB 1, una manera antiga de compartir que no és segura. Activa-hi una versió més nova.
+place_seen|Llegida: %s
+place_open|La connexió no està xifrada
+place_login_change|Canvia l’accés
+place_remove|Vols treure «%s» de Stream? També se’n treuen els preferits i el progrés. Els teus fitxers no es toquen.
+place_none|Encara no hi ha pel·lícules. Afegeix una carpeta amb les teves.
+place_this|Aquest dispositiu
+server_steps|1. A l’ordinador amb les teves pel·lícules, crea un usuari només per a Stream.\n2. Comparteix la carpeta amb aquest usuari, només de lectura.\n3. Aquí, tria aquell ordinador i escriu-hi l’usuari i la contrasenya.\nL’ordinador ha d’estar encès i a la mateixa xarxa.
+server_scan|Per veure cada pas amb imatges, escaneja això o obre:
+share_places|Comparteix amb els meus dispositius
+share_nobody|Primer afegeix un dispositiu per sincronitzar
+share_with|Amb %s
+share_on|Compartida
+share_from|De %s
+share_ask|Vols compartir això amb els teus dispositius?
+share_warning|Tots els dispositius amb què sincronitzes ho podran reproduir: %s, i els que afegeixis més endavant. El bloqueig amb PIN d’aquest dispositiu no hi compta.
+share_yes|Comparteix
+share_login|Vols enviar-hi també l’accés?
+share_login_note|Així els teus dispositius podran obrir la carpeta de seguida. Un accés enviat no es pot fer tornar; l’hauries de canviar en aquell ordinador.
+share_login_no|No, demana’l a cada dispositiu
+share_login_yes|Sí, envia’l xifrat
+share_closed|També amb Stream tancat
+share_closed_desc|Els teus altres dispositius poden reproduir els fitxers d’aquest en qualsevol moment, només a la teva Wi-Fi.
+share_running|Les teves pel·lícules es comparteixen amb els teus dispositius
+share_stop|Atura
+share_hide|Amaga-ho aquí
+share_show|Torna-ho a mostrar
+share_hidden|Amagada
+place_away|No s’hi pot connectar. Obre Stream en aquell dispositiu; tots dos han de ser a la mateixa Wi-Fi.

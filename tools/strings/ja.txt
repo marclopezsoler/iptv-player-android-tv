@@ -267,3 +267,57 @@ next_button|次のエピソードボタン
 next_button_at|次のエピソードボタン: 終了の%s前
 next_button_note|終了のどのくらい前に表示するか。このシリーズの全エピソードに適用されます。
 by_default|%s（デフォルト）
+my_files|マイファイル
+my_files_desc|自宅のパソコン、このデバイス、USB ドライブにある映画
+places|フォルダとドライブ
+add_place|フォルダを追加
+place_server|別のパソコンのフォルダ
+place_server_desc|Windows、Linux、Mac、NAS がホームネットワークで共有しているもの
+place_folder|このデバイスのフォルダ
+place_folder_desc|または接続した USB ドライブのフォルダ
+place_videos|このデバイスまたは USB ドライブの動画
+place_film|映画 1 本
+place_film_desc|外すまで Stream に残ります
+place_help|設定方法
+place_searching|フォルダを共有しているパソコンを探しています…
+place_address|パソコンの名前またはアドレス
+place_next|次へ
+place_login|%s へのログイン
+place_login_desc|フォルダを見ることができる、そのパソコンのユーザーです。ログイン情報はこのデバイスに暗号化して保存されます。
+place_guest|ログインなし
+place_pick|どのフォルダですか？
+place_share|共有フォルダの名前
+place_use|このフォルダを使う
+place_empty|ここにはほかのフォルダはありません。
+place_unreachable|接続できません。パソコンの電源が入っていて、同じ Wi-Fi につながっていますか？
+place_rejected|ユーザー名またはパスワードが受け付けられなかったか、このユーザーはフォルダを見ることができません。
+place_gone|このフォルダまたは映画はもうありません。
+place_old|そのパソコンは、安全でない古い共有方式の SMB 1 にしか対応していません。パソコン側で新しいバージョンを有効にしてください。
+place_seen|読み取り：%s
+place_open|接続は暗号化されていません
+place_login_change|ログイン情報を変更
+place_remove|「%s」を Stream から外しますか？お気に入りと視聴位置も消えます。ファイルには影響しません。
+place_none|まだ映画がありません。自分の映画が入ったフォルダを追加してください。
+place_this|このデバイス
+server_steps|1. 映画があるパソコンで、Stream 専用のユーザーを作ります。\n2. そのユーザーに、フォルダを読み取り専用で共有します。\n3. ここでそのパソコンを選び、ユーザー名とパスワードを入力します。\nパソコンの電源が入っていて、同じネットワークにある必要があります。
+server_scan|画像付きの手順は、これをスキャンするか、次を開いてください：
+share_places|自分のデバイスと共有
+share_nobody|先に同期するデバイスを追加してください
+share_with|共有先：%s
+share_on|共有中
+share_from|%s から
+share_ask|自分のデバイスと共有しますか？
+share_warning|同期しているすべてのデバイスで再生できます：%s、および今後追加するデバイス。このデバイスの PIN ロックは、ほかのデバイスでは効きません。
+share_yes|共有
+share_login|ログイン情報も送りますか？
+share_login_note|送ると、ほかのデバイスですぐにフォルダを開けます。送ったログイン情報は取り消せません。そのパソコンで変更する必要があります。
+share_login_no|いいえ、各デバイスで入力する
+share_login_yes|はい、暗号化して送る
+share_closed|Stream を閉じている間も
+share_closed_desc|ほかのデバイスから、このデバイスのファイルをいつでも再生できます。自分の Wi-Fi 内に限ります。
+share_running|映画を自分のデバイスと共有しています
+share_stop|停止
+share_hide|ここでは非表示にする
+share_show|再び表示
+share_hidden|非表示
+place_away|接続できません。そのデバイスで Stream を開いてください。両方が同じ Wi-Fi につながっている必要があります。

@@ -267,3 +267,57 @@ next_button|Buton pentru episodul următor
 next_button_at|Buton pentru episodul următor: %s înainte de final
 next_button_note|Cu cât timp înainte de final apare, în toate episoadele acestui serial.
 by_default|%s (implicit)
+my_files|Fișierele mele
+my_files_desc|Filme de pe un computer de acasă, de pe acest dispozitiv sau de pe un stick USB
+places|Dosare și unități
+add_place|Adaugă un dosar
+place_server|Dosar de pe alt computer
+place_server_desc|Partajat în rețeaua de acasă de Windows, Linux, un Mac sau un NAS
+place_folder|Dosar de pe acest dispozitiv
+place_folder_desc|Sau de pe o unitate USB conectată la el
+place_videos|Videoclipuri de pe acest dispozitiv sau de pe o unitate USB
+place_film|Un film
+place_film_desc|Rămâne în Stream până îl elimini
+place_help|Cum se configurează?
+place_searching|Se caută computere care partajează dosare…
+place_address|Numele sau adresa computerului
+place_next|Înainte
+place_login|Conectare la %s
+place_login_desc|Un utilizator al acelui computer care poate vedea dosarul. Datele de conectare sunt păstrate criptat pe acest dispozitiv.
+place_guest|Fără date de conectare
+place_pick|Care dosar?
+place_share|Numele dosarului partajat
+place_use|Folosește acest dosar
+place_empty|Nu mai sunt dosare aici.
+place_unreachable|Conectarea nu a reușit. Computerul este pornit și în aceeași rețea Wi-Fi?
+place_rejected|Numele de utilizator sau parola nu au fost acceptate ori acest utilizator nu poate vedea dosarul.
+place_gone|Acest dosar sau film nu mai este acolo.
+place_old|Acel computer oferă doar SMB 1, un mod vechi de partajare care nu este sigur. Activează acolo o versiune mai nouă.
+place_seen|Citit: %s
+place_open|Conexiunea nu este criptată
+place_login_change|Schimbă datele de conectare
+place_remove|Elimini „%s” din Stream? Dispar și favoritele și progresul. Fișierele tale nu sunt atinse.
+place_none|Încă nu sunt filme aici. Adaugă un dosar cu ale tale.
+place_this|Acest dispozitiv
+server_steps|1. Pe computerul cu filmele tale, creează un utilizator doar pentru Stream.\n2. Partajează dosarul cu acel utilizator, doar pentru citire.\n3. Aici, alege acel computer și introdu numele de utilizator și parola.\nComputerul trebuie să fie pornit și în aceeași rețea.
+server_scan|Pentru fiecare pas cu imagini, scanează acest cod sau deschide:
+share_places|Partajează cu dispozitivele mele
+share_nobody|Adaugă întâi un dispozitiv pentru sincronizare
+share_with|Cu %s
+share_on|Partajat
+share_from|De la %s
+share_ask|Partajezi cu dispozitivele tale?
+share_warning|Orice dispozitiv cu care sincronizezi îl poate reda: %s și cele pe care le adaugi ulterior. Blocarea cu PIN de pe acest dispozitiv nu contează acolo.
+share_yes|Partajează
+share_login|Trimiți și datele de conectare?
+share_login_note|Astfel dispozitivele tale pot deschide imediat dosarul. Datele trimise nu pot fi retrase; ar trebui să le schimbi pe acel computer.
+share_login_no|Nu, cere-le pe fiecare dispozitiv
+share_login_yes|Da, trimite-le criptat
+share_closed|Și când Stream este închis
+share_closed_desc|Celelalte dispozitive ale tale pot reda oricând fișierele acestuia, doar în rețeaua ta Wi-Fi.
+share_running|Filmele tale sunt partajate cu dispozitivele tale
+share_stop|Oprește
+share_hide|Ascunde aici
+share_show|Arată din nou
+share_hidden|Ascuns
+place_away|Conectarea nu a reușit. Deschide Stream pe acel dispozitiv; ambele trebuie să fie în aceeași rețea Wi-Fi.

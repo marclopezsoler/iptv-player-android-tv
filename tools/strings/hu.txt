@@ -267,3 +267,57 @@ next_button|Következő rész gombja
 next_button_at|Következő rész gombja: %s a vége előtt
 next_button_note|Mennyivel a vége előtt jelenjen meg, a sorozat minden részében.
 by_default|%s (alapértelmezett)
+my_files|Saját fájlok
+my_files_desc|Filmek egy otthoni számítógépről, erről az eszközről vagy pendrive-ról
+places|Mappák és meghajtók
+add_place|Mappa hozzáadása
+place_server|Mappa egy másik számítógépen
+place_server_desc|Az otthoni hálózaton megosztva: Windows, Linux, Mac vagy NAS
+place_folder|Mappa ezen az eszközön
+place_folder_desc|Vagy egy hozzá csatlakoztatott USB-meghajtón
+place_videos|Videók ezen az eszközön vagy egy USB-meghajtón
+place_film|Egy film
+place_film_desc|A Streamben marad, amíg el nem távolítod
+place_help|Hogyan kell beállítani?
+place_searching|Mappákat megosztó számítógépek keresése…
+place_address|A számítógép neve vagy címe
+place_next|Tovább
+place_login|Belépés: %s
+place_login_desc|A számítógép egy felhasználója, aki láthatja a mappát. A belépési adatok titkosítva, ezen az eszközön tárolódnak.
+place_guest|Belépés nélkül
+place_pick|Melyik mappa?
+place_share|A megosztott mappa neve
+place_use|Ennek a mappának a használata
+place_empty|Itt nincs több mappa.
+place_unreachable|Nem érhető el. Be van kapcsolva a számítógép, és ugyanazon a Wi-Fin van?
+place_rejected|A felhasználónevet vagy a jelszót nem fogadta el, vagy ez a felhasználó nem láthatja a mappát.
+place_gone|Ez a mappa vagy film már nincs ott.
+place_old|Az a számítógép csak SMB 1-et kínál, egy régi, nem biztonságos megosztási módot. Kapcsolj be rajta újabb verziót.
+place_seen|Beolvasva: %s
+place_open|A kapcsolat nincs titkosítva
+place_login_change|Belépés módosítása
+place_remove|Eltávolítod a Streamből: „%s”? A kedvencek és a megtekintési állapot is törlődik. A fájljaidhoz nem nyúlunk.
+place_none|Még nincsenek filmek. Adj hozzá egy mappát a sajátjaiddal.
+place_this|Ez az eszköz
+server_steps|1. A filmeket tároló számítógépen hozz létre egy felhasználót csak a Streamnek.\n2. Oszd meg a mappát ezzel a felhasználóval, csak olvasásra.\n3. Itt válaszd ki a számítógépet, és írd be a felhasználónevet és a jelszót.\nA számítógépnek bekapcsolva, ugyanazon a hálózaton kell lennie.
+server_scan|Minden lépéshez képekkel olvasd be ezt, vagy nyisd meg:
+share_places|Megosztás az eszközeimmel
+share_nobody|Előbb adj hozzá egy eszközt a szinkronizáláshoz
+share_with|Ezekkel: %s
+share_on|Megosztva
+share_from|Innen: %s
+share_ask|Megosztod ezt az eszközeiddel?
+share_warning|Minden eszköz lejátszhatja, amellyel szinkronizálsz: %s, és amelyeket később adsz hozzá. Az itteni PIN-zár ott nem érvényes.
+share_yes|Megosztás
+share_login|Elküldöd a belépést is?
+share_login_note|Így az eszközeid azonnal megnyithatják a mappát. Az elküldött belépés nem vonható vissza; azon a számítógépen kellene megváltoztatnod.
+share_login_no|Nem, kérdezze meg minden eszközön
+share_login_yes|Igen, titkosítva küldje
+share_closed|Akkor is, ha a Stream be van zárva
+share_closed_desc|A többi eszközöd bármikor lejátszhatja ennek a fájljait, csak a saját Wi-Fiden.
+share_running|A filmjeid meg vannak osztva az eszközeiddel
+share_stop|Leállítás
+share_hide|Elrejtés itt
+share_show|Megjelenítés újra
+share_hidden|Rejtett
+place_away|Nem érhető el. Nyisd meg a Streamet azon az eszközön; mindkettőnek ugyanazon a Wi-Fin kell lennie.

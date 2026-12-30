@@ -267,3 +267,57 @@ next_button|Nút tập tiếp theo
 next_button_at|Nút tập tiếp theo: %s trước khi hết
 next_button_note|Nút hiện ra trước khi hết bao lâu, trong mọi tập của phim bộ này.
 by_default|%s (mặc định)
+my_files|Tệp của tôi
+my_files_desc|Phim từ máy tính ở nhà, thiết bị này hoặc ổ USB
+places|Thư mục và ổ đĩa
+add_place|Thêm thư mục
+place_server|Thư mục trên máy tính khác
+place_server_desc|Được chia sẻ trong mạng gia đình bởi Windows, Linux, máy Mac hoặc NAS
+place_folder|Thư mục trên thiết bị này
+place_folder_desc|Hoặc trên ổ USB cắm vào thiết bị
+place_videos|Video trên thiết bị này hoặc ổ USB
+place_film|Một phim
+place_film_desc|Phim ở lại trong Stream cho đến khi bạn gỡ bỏ
+place_help|Thiết lập thế nào?
+place_searching|Đang tìm máy tính có chia sẻ thư mục…
+place_address|Tên hoặc địa chỉ của máy tính
+place_next|Tiếp
+place_login|Đăng nhập vào %s
+place_login_desc|Một người dùng của máy tính đó được phép xem thư mục. Thông tin đăng nhập được lưu mã hóa trên thiết bị này.
+place_guest|Không đăng nhập
+place_pick|Thư mục nào?
+place_share|Tên thư mục được chia sẻ
+place_use|Dùng thư mục này
+place_empty|Không còn thư mục nào ở đây.
+place_unreachable|Không kết nối được. Máy tính có đang bật và cùng mạng Wi-Fi không?
+place_rejected|Tên người dùng hoặc mật khẩu không được chấp nhận, hoặc người dùng này không được xem thư mục.
+place_gone|Thư mục hoặc phim này không còn ở đó.
+place_old|Máy tính đó chỉ có SMB 1, một kiểu chia sẻ cũ không an toàn. Hãy bật phiên bản mới hơn trên máy đó.
+place_seen|Đã đọc: %s
+place_open|Kết nối không được mã hóa
+place_login_change|Đổi thông tin đăng nhập
+place_remove|Gỡ “%s” khỏi Stream? Mục yêu thích và tiến độ xem cũng bị gỡ. Các tệp của bạn không bị động đến.
+place_none|Chưa có phim nào. Hãy thêm thư mục chứa phim của bạn.
+place_this|Thiết bị này
+server_steps|1. Trên máy tính chứa phim, tạo một người dùng chỉ dành cho Stream.\n2. Chia sẻ thư mục với người dùng đó, chỉ để đọc.\n3. Tại đây, chọn máy tính đó rồi nhập tên người dùng và mật khẩu.\nMáy tính phải đang bật và ở cùng mạng.
+server_scan|Để xem từng bước kèm hình, hãy quét mã này hoặc mở:
+share_places|Chia sẻ với các thiết bị của tôi
+share_nobody|Trước tiên hãy thêm một thiết bị để đồng bộ
+share_with|Với %s
+share_on|Đang chia sẻ
+share_from|Từ %s
+share_ask|Chia sẻ mục này với các thiết bị của bạn?
+share_warning|Mọi thiết bị bạn đồng bộ đều phát được: %s, và cả những thiết bị thêm sau này. Khóa bằng mã PIN trên thiết bị này không có hiệu lực ở đó.
+share_yes|Chia sẻ
+share_login|Gửi cả thông tin đăng nhập?
+share_login_note|Khi đó các thiết bị của bạn mở được thư mục ngay. Thông tin đã gửi không thể thu hồi; bạn sẽ phải đổi nó trên máy tính đó.
+share_login_no|Không, hỏi trên từng thiết bị
+share_login_yes|Có, gửi dạng mã hóa
+share_closed|Cả khi Stream đã đóng
+share_closed_desc|Các thiết bị khác của bạn có thể phát tệp trên thiết bị này bất cứ lúc nào, chỉ trong Wi-Fi của bạn.
+share_running|Phim của bạn đang được chia sẻ với các thiết bị của bạn
+share_stop|Dừng
+share_hide|Ẩn ở đây
+share_show|Hiện lại
+share_hidden|Đã ẩn
+place_away|Không kết nối được. Hãy mở Stream trên thiết bị đó; cả hai phải cùng mạng Wi-Fi.

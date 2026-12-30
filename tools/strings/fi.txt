@@ -267,3 +267,57 @@ next_button|Seuraavan jakson painike
 next_button_at|Seuraavan jakson painike: %s ennen loppua
 next_button_note|Kuinka kauan ennen loppua se näkyy, tämän sarjan kaikissa jaksoissa.
 by_default|%s (oletus)
+my_files|Omat tiedostot
+my_files_desc|Elokuvia kotitietokoneelta, tältä laitteelta tai USB-tikulta
+places|Kansiot ja asemat
+add_place|Lisää kansio
+place_server|Kansio toisella tietokoneella
+place_server_desc|Jaettu kotiverkossa: Windows, Linux, Mac tai NAS
+place_folder|Kansio tällä laitteella
+place_folder_desc|Tai siihen liitetyllä USB-asemalla
+place_videos|Videot tällä laitteella tai USB-asemalla
+place_film|Yksi elokuva
+place_film_desc|Se pysyy Streamissa, kunnes poistat sen
+place_help|Miten tämä otetaan käyttöön?
+place_searching|Etsitään tietokoneita, jotka jakavat kansioita…
+place_address|Tietokoneen nimi tai osoite
+place_next|Seuraava
+place_login|Kirjautuminen: %s
+place_login_desc|Kyseisen tietokoneen käyttäjä, joka saa nähdä kansion. Tunnukset tallennetaan salattuina tälle laitteelle.
+place_guest|Ilman tunnuksia
+place_pick|Mikä kansio?
+place_share|Jaetun kansion nimi
+place_use|Käytä tätä kansiota
+place_empty|Täällä ei ole enempää kansioita.
+place_unreachable|Ei yhteyttä. Onko tietokone päällä ja samassa Wi-Fi-verkossa?
+place_rejected|Käyttäjätunnusta tai salasanaa ei hyväksytty, tai käyttäjä ei saa nähdä kansiota.
+place_gone|Tätä kansiota tai elokuvaa ei enää ole.
+place_old|Tietokone tarjoaa vain SMB 1:n, vanhan jakotavan, joka ei ole turvallinen. Ota siinä käyttöön uudempi versio.
+place_seen|Luettu: %s
+place_open|Yhteyttä ei ole salattu
+place_login_change|Vaihda tunnukset
+place_remove|Poistetaanko ”%s” Streamista? Myös suosikit ja katselukohdat poistuvat. Tiedostoihisi ei kosketa.
+place_none|Ei vielä elokuvia. Lisää kansio, jossa on omiasi.
+place_this|Tämä laite
+server_steps|1. Luo elokuviesi tietokoneelle käyttäjä vain Streamia varten.\n2. Jaa kansio tälle käyttäjälle, vain lukuoikeudella.\n3. Valitse tietokone täällä ja anna käyttäjätunnus ja salasana.\nTietokoneen on oltava päällä ja samassa verkossa.
+server_scan|Katso jokainen vaihe kuvin skannaamalla tämä tai avaa:
+share_places|Jaa laitteilleni
+share_nobody|Lisää ensin laite, jonka kanssa synkronoida
+share_with|Laitteille: %s
+share_on|Jaettu
+share_from|Laitteelta %s
+share_ask|Jaetaanko tämä laitteillesi?
+share_warning|Kaikki laitteet, joiden kanssa synkronoit, voivat toistaa sen: %s ja myöhemmin lisättävät. Tämän laitteen PIN-lukitus ei päde niissä.
+share_yes|Jaa
+share_login|Lähetetäänkö myös tunnukset?
+share_login_note|Silloin laitteesi voivat avata kansion heti. Lähetettyjä tunnuksia ei voi perua; ne pitäisi vaihtaa kyseisellä tietokoneella.
+share_login_no|Ei, kysy joka laitteella
+share_login_yes|Kyllä, lähetä salattuina
+share_closed|Myös kun Stream on suljettu
+share_closed_desc|Muut laitteesi voivat toistaa tämän laitteen tiedostoja milloin vain, mutta vain omassa Wi-Fi-verkossasi.
+share_running|Elokuvasi on jaettu laitteillesi
+share_stop|Lopeta
+share_hide|Piilota täällä
+share_show|Näytä taas
+share_hidden|Piilotettu
+place_away|Ei yhteyttä. Avaa Stream siinä laitteessa; molempien on oltava samassa Wi-Fi-verkossa.

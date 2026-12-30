@@ -267,3 +267,57 @@ next_button|Kitos serijos mygtukas
 next_button_at|Kitos serijos mygtukas: %s iki pabaigos
 next_button_note|Kiek laiko iki pabaigos jis pasirodo visose šio serialo serijose.
 by_default|%s (numatyta)
+my_files|Mano failai
+my_files_desc|Filmai iš namų kompiuterio, šio įrenginio ar USB atmintinės
+places|Aplankai ir diskai
+add_place|Pridėti aplanką
+place_server|Aplankas kitame kompiuteryje
+place_server_desc|Bendrinamas namų tinkle iš „Windows“, „Linux“, „Mac“ ar NAS
+place_folder|Aplankas šiame įrenginyje
+place_folder_desc|Arba prie jo prijungtame USB diske
+place_videos|Vaizdo įrašai šiame įrenginyje ar USB diske
+place_film|Vienas filmas
+place_film_desc|Jis lieka „Stream“, kol jį pašalinsite
+place_help|Kaip tai nustatyti?
+place_searching|Ieškoma kompiuterių, kurie bendrina aplankus…
+place_address|Kompiuterio pavadinimas arba adresas
+place_next|Toliau
+place_login|Prisijungimas prie %s
+place_login_desc|To kompiuterio naudotojas, kuris gali matyti aplanką. Prisijungimo duomenys saugomi užšifruoti šiame įrenginyje.
+place_guest|Be prisijungimo
+place_pick|Kuris aplankas?
+place_share|Bendrinamo aplanko pavadinimas
+place_use|Naudoti šį aplanką
+place_empty|Čia daugiau aplankų nėra.
+place_unreachable|Nepavyksta pasiekti. Ar kompiuteris įjungtas ir tame pačiame „Wi-Fi“ tinkle?
+place_rejected|Naudotojo vardas arba slaptažodis nepriimtas, arba šis naudotojas negali matyti aplanko.
+place_gone|Šio aplanko ar filmo ten nebėra.
+place_old|Tas kompiuteris siūlo tik SMB 1 – seną nesaugų bendrinimo būdą. Įjunkite jame naujesnę versiją.
+place_seen|Nuskaityta: %s
+place_open|Ryšys nešifruotas
+place_login_change|Keisti prisijungimą
+place_remove|Pašalinti „%s“ iš „Stream“? Dings ir mėgstami bei peržiūros vietos. Jūsų failai neliečiami.
+place_none|Filmų dar nėra. Pridėkite aplanką su savais.
+place_this|Šis įrenginys
+server_steps|1. Kompiuteryje su filmais sukurkite naudotoją tik „Stream“ programai.\n2. Bendrinkite aplanką su tuo naudotoju, tik skaityti.\n3. Čia pasirinkite tą kompiuterį ir įveskite naudotojo vardą bei slaptažodį.\nKompiuteris turi būti įjungtas ir tame pačiame tinkle.
+server_scan|Kad matytumėte kiekvieną žingsnį su paveikslėliais, nuskaitykite arba atidarykite:
+share_places|Bendrinti su mano įrenginiais
+share_nobody|Pirmiausia pridėkite įrenginį sinchronizavimui
+share_with|Su %s
+share_on|Bendrinama
+share_from|Iš %s
+share_ask|Bendrinti tai su jūsų įrenginiais?
+share_warning|Tai galės leisti visi įrenginiai, su kuriais sinchronizuojate: %s, ir vėliau pridėti. Šio įrenginio PIN užraktas ten negalioja.
+share_yes|Bendrinti
+share_login|Siųsti ir prisijungimo duomenis?
+share_login_note|Tada jūsų įrenginiai galės iškart atidaryti aplanką. Išsiųstų duomenų atšaukti nebegalima; juos reikėtų pakeisti tame kompiuteryje.
+share_login_no|Ne, klausti kiekviename įrenginyje
+share_login_yes|Taip, siųsti užšifruotus
+share_closed|Ir tada, kai „Stream“ uždaryta
+share_closed_desc|Kiti jūsų įrenginiai gali bet kada leisti šio įrenginio failus, tik jūsų „Wi-Fi“ tinkle.
+share_running|Jūsų filmai bendrinami su jūsų įrenginiais
+share_stop|Stabdyti
+share_hide|Slėpti čia
+share_show|Vėl rodyti
+share_hidden|Paslėpta
+place_away|Nepavyksta pasiekti. Atidarykite „Stream“ tame įrenginyje; abu turi būti tame pačiame „Wi-Fi“ tinkle.

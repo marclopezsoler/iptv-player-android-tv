@@ -267,3 +267,57 @@ next_button|Botón de episodio seguinte
 next_button_at|Botón de episodio seguinte: %s antes do final
 next_button_note|Canto antes do final aparece, en todos os episodios desta serie.
 by_default|%s (predeterminado)
+my_files|Os meus ficheiros
+my_files_desc|Películas dun ordenador da casa, deste dispositivo ou dunha memoria USB
+places|Cartafoles e unidades
+add_place|Engadir un cartafol
+place_server|Cartafol doutro ordenador
+place_server_desc|Compartido na túa rede doméstica por Windows, Linux, un Mac ou un NAS
+place_folder|Cartafol deste dispositivo
+place_folder_desc|Ou dunha unidade USB conectada a el
+place_videos|Vídeos deste dispositivo ou dunha unidade USB
+place_film|Unha película
+place_film_desc|Queda en Stream ata que a quites
+place_help|Como se configura?
+place_searching|Buscando ordenadores que comparten cartafoles…
+place_address|Nome ou enderezo do ordenador
+place_next|Seguinte
+place_login|Acceso a %s
+place_login_desc|Un usuario dese ordenador que poida ver o cartafol. O acceso gárdase cifrado neste dispositivo.
+place_guest|Sen usuario nin contrasinal
+place_pick|Que cartafol?
+place_share|Nome do cartafol compartido
+place_use|Usar este cartafol
+place_empty|Aquí non hai máis cartafoles.
+place_unreachable|Non se pode conectar. O ordenador está aceso e na mesma wifi?
+place_rejected|Non se aceptou o usuario ou o contrasinal, ou ese usuario non pode ver o cartafol.
+place_gone|Este cartafol ou película xa non está aí.
+place_old|Ese ordenador só ofrece SMB 1, un xeito antigo de compartir que non é seguro. Activa alí unha versión máis nova.
+place_seen|Lido: %s
+place_open|A conexión non está cifrada
+place_login_change|Cambiar o acceso
+place_remove|Quitar «%s» de Stream? Tamén se quitan os favoritos e o progreso. Os teus ficheiros non se tocan.
+place_none|Aínda non hai películas. Engade un cartafol coas túas.
+place_this|Este dispositivo
+server_steps|1. No ordenador coas túas películas, crea un usuario só para Stream.\n2. Comparte o cartafol con ese usuario, só para lectura.\n3. Aquí, escolle ese ordenador e escribe o usuario e o contrasinal.\nO ordenador ten que estar aceso e na mesma rede.
+server_scan|Para ver cada paso con imaxes, escanea isto ou abre:
+share_places|Compartir cos meus dispositivos
+share_nobody|Primeiro engade un dispositivo co que sincronizar
+share_with|Con %s
+share_on|Compartido
+share_from|De %s
+share_ask|Compartir isto cos teus dispositivos?
+share_warning|Todos os dispositivos cos que sincronizas poderán reproducilo: %s, e os que engadas despois. O bloqueo con PIN deste dispositivo non conta neles.
+share_yes|Compartir
+share_login|Enviar tamén o acceso?
+share_login_note|Así os teus dispositivos poderán abrir o cartafol axiña. Un acceso enviado non se pode recuperar; terías que cambialo nese ordenador.
+share_login_no|Non, pedilo en cada dispositivo
+share_login_yes|Si, envialo cifrado
+share_closed|Tamén con Stream pechado
+share_closed_desc|Os teus outros dispositivos poden reproducir os ficheiros deste en calquera momento, só na túa wifi.
+share_running|As túas películas compártense cos teus dispositivos
+share_stop|Deter
+share_hide|Agochar aquí
+share_show|Volver mostrar
+share_hidden|Agochado
+place_away|Non se pode conectar. Abre Stream nese dispositivo; os dous deben estar na mesma wifi.
