@@ -16,9 +16,9 @@ MAIN = set(NAV.values())
 LIVE = {"Now on TV": "now", "Guide": "guide", "Beacon 24": "channel"}
 # On each screen: the text of a button, and where it goes.
 LINKS = {
-    "tv": {"home": {"Play": "player", "Details": "film", "#0": "film"}, "films": {"#0": "film2"}, "live": LIVE, "guide": {"Markets Today": "channel"},
+    "tv": {"home": {"Play": "player", "Details": "film", "#0": "film"}, "films": {"#0": "film", "#4": "film2", "#5": "film2"}, "live": LIVE, "guide": {"Markets Today": "channel"},
            "film": {"Resume": "player"}, "film2": {"Play": "player2", "Resume": "player2"}, "menu": {"Add to favourites": "<", "Hide channel": "<"}},
-    "ph": {"home": {"Resume": "player", "Play": "player", "Details": "film", "Spring": "film"}, "films": {"Sprite Fright": "film2"}, "live": LIVE,
+    "ph": {"home": {"Resume": "player", "Play": "player", "Details": "film", "Spring": "film"}, "films": {"Sprite Fright": "film2", "Spring": "film"}, "live": LIVE,
            "film": {"Resume": "player", "Play": "player"}, "film2": {"Play": "player2", "Resume": "player2"}, "menu": {"Add to favourites": "<", "Hide channel": "<"}},
 }
 HOLD = {"live": {"Beacon 24": "menu"}}
