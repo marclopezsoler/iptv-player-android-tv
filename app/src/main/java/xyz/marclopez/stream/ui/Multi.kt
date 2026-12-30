@@ -281,7 +281,8 @@ fun MultiScreen(start: List<Pick>) {
                     // The names go after a moment; the sign for whose sound it is stays.
                     val sounds = heard === t; val named = awake || t.engine.problem != null || t.paused
                     if (!hidden && (named || sounds && alone == null && n > 1)) Row(
-                        Modifier.align(Alignment.TopStart).padding(12.dp).clip(corner(8.dp)).background(Color(0xB3000000)).animateContentSize().padding(horizontal = 10.dp, vertical = 6.dp),
+                        // On a phone the arrow back stands in that corner of the screen.
+                        Modifier.align(Alignment.TopStart).then(if (Hand.touch && p[0] == 0f && p[1] == 0f) Modifier.safeDrawingPadding().padding(start = 70.dp, top = 20.dp) else Modifier.padding(12.dp)).clip(corner(8.dp)).background(Color(0xB3000000)).animateContentSize().padding(horizontal = 10.dp, vertical = 6.dp),
                         Arrangement.spacedBy(7.dp), Alignment.CenterVertically,
                     ) {
                         if (sounds) Sign(Ph.Sound, null, 15.dp, Ink.text)

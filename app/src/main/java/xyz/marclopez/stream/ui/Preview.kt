@@ -108,6 +108,7 @@ fun PreviewPicture(engine: Engine, modifier: Modifier, playing: Boolean, above: 
                 useController = false; layoutParams = ViewGroup.LayoutParams(-1, -1); isFocusable = false; descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
                 setShutterBackgroundColor(Color.BLACK)
                 subtitleView?.visibility = android.view.View.GONE
+                engine.moved()
                 surface = videoSurfaceView as? SurfaceView
                 if (above) surface?.setZOrderMediaOverlay(true)
                 player = engine.player

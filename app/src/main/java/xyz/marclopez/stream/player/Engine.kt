@@ -288,7 +288,11 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
 
     override fun onVideoSizeChanged(v: VideoSize) { if (v.width > 0) size = (v.width * v.pixelWidthHeightRatio).toInt() to v.height }
 
-    override fun onRenderedFirstFrame() { opening = false }
+    override fun onRenderedFirstFrame() { opening = false; main.removeCallbacks(redraw) }
+
+    /** The picture has moved to another surface. Some decoders never draw on the new one; those start again at the same place. */
+    fun moved() { main.removeCallbacks(redraw); if (!opening && !soundOnly && problem == null) main.postDelayed(redraw, 2_000) }
+    private val redraw = Runnable { if (!opening && !ended && problem == null && player.playbackState != Player.STATE_IDLE) { player.stop(); player.prepare() } }
 
     override fun onTracksChanged(tracks: Tracks) {
         soundOnly = tracks.containsType(C.TRACK_TYPE_AUDIO) && !tracks.containsType(C.TRACK_TYPE_VIDEO)
