@@ -264,4 +264,8 @@
     <string name="category_locked">Az egész kategória zárolva van. Itt oldhatod fel: Beállítások, „Zárolva”.</string>
     <string name="reminder_private">Hamarosan kezdődik valami, amit meg akartál nézni</string>
     <string name="pin_edit_hint">Az OK elrejti vagy zárolja. A bal és a jobb gomb feljebb vagy lejjebb viszi.</string>
+    <string name="next_button">Következő rész gombja</string>
+    <string name="next_button_at">Következő rész gombja: %s a vége előtt</string>
+    <string name="next_button_note">Mennyivel a vége előtt jelenjen meg, a sorozat minden részében.</string>
+    <string name="by_default">%s (alapértelmezett)</string>
 </resources>

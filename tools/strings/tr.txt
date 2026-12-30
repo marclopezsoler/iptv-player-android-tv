@@ -263,3 +263,7 @@ lock_now|Şimdi kilitle
 category_locked|Kategorinin tamamı kilitli. Kilidi şuradan açın: Ayarlar, "Kilitli".
 reminder_private|İzlemek istediğiniz bir şey başlamak üzere
 pin_edit_hint|OK gizler veya kilitler. Sol ve sağ, yukarı veya aşağı taşır.
+next_button|Sonraki bölüm düğmesi
+next_button_at|Sonraki bölüm düğmesi: bitmeden %s önce
+next_button_note|Bu dizinin tüm bölümlerinde, bitmeden ne kadar önce görüneceği.
+by_default|%s (varsayılan)

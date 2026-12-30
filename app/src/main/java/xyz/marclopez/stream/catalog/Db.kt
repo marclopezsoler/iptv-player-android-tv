@@ -176,6 +176,10 @@ data class Lock(val profileId: Long, val kind: Kind, val category: Boolean, val 
 @Entity(primaryKeys = ["profileId", "key"])
 data class Watched(val profileId: Long, val key: String, val times: Int, val lastAt: Long)
 
+/** How many [seconds] before the end of an episode the next one is offered, for a whole series. Only where it was chosen. */
+@Entity(primaryKeys = ["profileId", "key"])
+data class Lead(val profileId: Long, val key: String, val seconds: Int)
+
 /** The sound and subtitles chosen for a film, a whole series or a channel. Null where nothing was chosen, empty for no subtitles. */
 @Entity(primaryKeys = ["profileId", "kind", "key"])
 data class Chosen(val profileId: Long, val kind: Kind, val key: String, val audio: String? = null, val subs: String? = null)
@@ -244,7 +248,7 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropLeads(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropProfile(p)
     }
 
     // Locks
@@ -393,6 +397,11 @@ interface CatalogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveChosen(c: Chosen)
     @Query("DELETE FROM Chosen WHERE profileId = :p") suspend fun dropChosen(p: Long)
 
+    @Query("SELECT seconds FROM Lead WHERE profileId = :p AND `key` = :key") fun lead(p: Long, key: String): Flow<Int?>
+    @Query("SELECT * FROM Lead WHERE profileId = :p") suspend fun leadRows(p: Long): List<Lead>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveLead(l: Lead)
+    @Query("DELETE FROM Lead WHERE profileId = :p") suspend fun dropLeads(p: Long)
+
     /** Everything that tells what was watched. */
     @Transaction suspend fun forgetHistory(p: Long, now: Long) { dropWatched(p); clearBefore(p, now) }
     @Query("DELETE FROM Progress WHERE profileId = :p AND updatedAt <= :at") suspend fun dropProgressBefore(p: Long, at: Long)
@@ -454,8 +463,8 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class],
-    version = 8,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class],
+    version = 9,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -464,7 +473,13 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+    }
+}
+
+val addLeads = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Lead` (`profileId` INTEGER NOT NULL, `key` TEXT NOT NULL, `seconds` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `key`))")
     }
 }
 

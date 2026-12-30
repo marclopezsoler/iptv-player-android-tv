@@ -264,4 +264,8 @@
     <string name="category_locked">Hele kategorien er låst. Lås den opp i Innstillinger, under «Låst».</string>
     <string name="reminder_private">Noe du ville se, begynner snart</string>
     <string name="pin_edit_hint">OK for å skjule eller låse. Venstre og høyre flytter opp eller ned.</string>
+    <string name="next_button">Knapp for neste episode</string>
+    <string name="next_button_at">Knapp for neste episode: %s før slutten</string>
+    <string name="next_button_note">Hvor lenge før slutten den vises, i alle episoder av denne serien.</string>
+    <string name="by_default">%s (standard)</string>
 </resources>

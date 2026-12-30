@@ -263,3 +263,7 @@ lock_now|Zárolás most
 category_locked|Az egész kategória zárolva van. Itt oldhatod fel: Beállítások, „Zárolva”.
 reminder_private|Hamarosan kezdődik valami, amit meg akartál nézni
 pin_edit_hint|Az OK elrejti vagy zárolja. A bal és a jobb gomb feljebb vagy lejjebb viszi.
+next_button|Következő rész gombja
+next_button_at|Következő rész gombja: %s a vége előtt
+next_button_note|Mennyivel a vége előtt jelenjen meg, a sorozat minden részében.
+by_default|%s (alapértelmezett)

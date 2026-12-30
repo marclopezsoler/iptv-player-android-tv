@@ -263,3 +263,7 @@ lock_now|Zamknout hned
 category_locked|Je zamčená celá kategorie. Odemknete ji v části Nastavení, pod položkou „Zamčeno“.
 reminder_private|Za chvíli začíná něco, co jste chtěli vidět
 pin_edit_hint|OK skryje nebo zamkne. Doleva a doprava posouvá nahoru nebo dolů.
+next_button|Tlačítko další epizody
+next_button_at|Tlačítko další epizody: %s před koncem
+next_button_note|Jak dlouho před koncem se objeví, ve všech epizodách tohoto seriálu.
+by_default|%s (výchozí)

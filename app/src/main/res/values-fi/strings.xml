@@ -264,4 +264,8 @@
     <string name="category_locked">Koko luokka on lukittu. Avaa lukitus: Asetukset, ”Lukittu”.</string>
     <string name="reminder_private">Jokin, jonka halusit katsoa, alkaa pian</string>
     <string name="pin_edit_hint">OK piilottaa tai lukitsee. Vasen ja oikea siirtävät ylös tai alas.</string>
+    <string name="next_button">Seuraavan jakson painike</string>
+    <string name="next_button_at">Seuraavan jakson painike: %s ennen loppua</string>
+    <string name="next_button_note">Kuinka kauan ennen loppua se näkyy, tämän sarjan kaikissa jaksoissa.</string>
+    <string name="by_default">%s (oletus)</string>
 </resources>

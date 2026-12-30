@@ -264,4 +264,8 @@
     <string name="category_locked">Cả danh mục này đang bị khóa. Mở khóa trong Cài đặt, mục \"Đã khóa\".</string>
     <string name="reminder_private">Nội dung bạn muốn xem sắp bắt đầu</string>
     <string name="pin_edit_hint">Nhấn OK để ẩn hoặc khóa. Nhấn trái, phải để chuyển lên hoặc xuống.</string>
+    <string name="next_button">Nút tập tiếp theo</string>
+    <string name="next_button_at">Nút tập tiếp theo: %s trước khi hết</string>
+    <string name="next_button_note">Nút hiện ra trước khi hết bao lâu, trong mọi tập của phim bộ này.</string>
+    <string name="by_default">%s (mặc định)</string>
 </resources>

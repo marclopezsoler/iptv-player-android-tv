@@ -264,4 +264,8 @@
     <string name="category_locked">ทั้งหมวดหมู่นี้ถูกล็อก ปลดล็อกได้ที่ การตั้งค่า ในส่วน \"ล็อกอยู่\"</string>
     <string name="reminder_private">รายการที่คุณอยากดูกำลังจะเริ่ม</string>
     <string name="pin_edit_hint">กด OK เพื่อซ่อนหรือล็อก กดซ้ายหรือขวาเพื่อเลื่อนขึ้นหรือลง</string>
+    <string name="next_button">ปุ่มตอนถัดไป</string>
+    <string name="next_button_at">ปุ่มตอนถัดไป: %s ก่อนจบ</string>
+    <string name="next_button_note">ให้ปุ่มแสดงก่อนจบนานเท่าใด ใช้กับทุกตอนของซีรีส์นี้</string>
+    <string name="by_default">%s (ค่าเริ่มต้น)</string>
 </resources>

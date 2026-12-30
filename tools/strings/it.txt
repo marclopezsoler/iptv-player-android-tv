@@ -263,3 +263,7 @@ lock_now|Blocca ora
 category_locked|L'intera categoria è bloccata. Sbloccala in Impostazioni, sotto «Bloccato».
 reminder_private|Qualcosa che volevi vedere sta per iniziare
 pin_edit_hint|OK per nascondere o bloccare. Sinistra e destra spostano in su o in giù.
+next_button|Pulsante episodio successivo
+next_button_at|Pulsante episodio successivo: %s prima della fine
+next_button_note|Quanto prima della fine compare, in tutti gli episodi di questa serie.
+by_default|%s (predefinito)

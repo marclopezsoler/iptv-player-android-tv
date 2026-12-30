@@ -263,3 +263,7 @@ lock_now|Zakleni zdaj
 category_locked|Zaklenjena je celotna kategorija. Odklenete jo tukaj: Nastavitve, »Zaklenjeno«.
 reminder_private|Kmalu se začne nekaj, kar ste želeli gledati
 pin_edit_hint|OK skrije ali zaklene. Levo in desno premakneta navzgor ali navzdol.
+next_button|Gumb za naslednjo epizodo
+next_button_at|Gumb za naslednjo epizodo: %s pred koncem
+next_button_note|Koliko časa pred koncem se prikaže, v vseh epizodah te serije.
+by_default|%s (privzeto)

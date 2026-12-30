@@ -264,4 +264,8 @@
     <string name="category_locked">Toda a categoria está bloqueada. Desbloqueie-a em Definições, em «Bloqueado».</string>
     <string name="reminder_private">Algo que queria ver está prestes a começar</string>
     <string name="pin_edit_hint">OK para ocultar ou bloquear. Esquerda e direita movem para cima ou para baixo.</string>
+    <string name="next_button">Botão de episódio seguinte</string>
+    <string name="next_button_at">Botão de episódio seguinte: %s antes do fim</string>
+    <string name="next_button_note">Quanto tempo antes do fim aparece, em todos os episódios desta série.</string>
+    <string name="by_default">%s (predefinição)</string>
 </resources>

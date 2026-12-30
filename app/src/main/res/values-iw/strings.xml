@@ -264,4 +264,8 @@
     <string name="category_locked">הקטגוריה כולה נעולה. אפשר לבטל את הנעילה תחת הגדרות, \"נעול\".</string>
     <string name="reminder_private">משהו שרצית לראות עומד להתחיל</string>
     <string name="pin_edit_hint">OK מסתיר או נועל. שמאלה וימינה מזיזים למעלה או למטה.</string>
+    <string name="next_button">לחצן הפרק הבא</string>
+    <string name="next_button_at">לחצן הפרק הבא: %s לפני הסוף</string>
+    <string name="next_button_note">כמה זמן לפני הסוף הוא מופיע, בכל פרקי הסדרה הזו.</string>
+    <string name="by_default">%s (ברירת מחדל)</string>
 </resources>

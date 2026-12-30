@@ -15,6 +15,8 @@ import xyz.marclopez.stream.player.Rewind
 import xyz.marclopez.stream.player.rewindBudget
 import xyz.marclopez.stream.ui.Hint
 import xyz.marclopez.stream.ui.Hints
+import xyz.marclopez.stream.ui.LEAD
+import xyz.marclopez.stream.ui.LEADS
 import xyz.marclopez.stream.ui.NEWS
 import xyz.marclopez.stream.ui.Navigator
 import xyz.marclopez.stream.ui.Route
@@ -127,6 +129,15 @@ class WatchingTest {
         assertEquals(15, nextIn(length - 30_000, length, 2f))
         // Skipping ahead from the offer always leaves the episode watched, which takes more than 95 %.
         for (l in listOf(60_000L, 5 * 60_000L, length, 3 * 3_600_000L)) { val first = (0..l step 100).first { nextIn(it, l, 1f) != null }; assertTrue(first.toDouble() / l > .95) }
+    }
+
+    @Test fun theNextEpisodeIsOfferedWhenTheSeriesSaysSo() {
+        val length = 22 * 60_000L
+        assertNull(nextIn(length - 121_000, length, 1f, 120)); assertEquals(120, nextIn(length - 120_000, length, 1f, 120)); assertEquals(60, nextIn(length - 120_000, length, 2f, 120))
+        assertNull(nextIn(length - 11_000, length, 1f, 10)); assertEquals(10, nextIn(length - 10_000, length, 1f, 10))
+        // Never in the first half of a very short one.
+        assertNull(nextIn(119_000, 240_000, 1f, 300)); assertEquals(120, nextIn(120_000, 240_000, 1f, 300))
+        assertTrue(LEAD in LEADS); assertEquals(LEADS.sorted().distinct(), LEADS)
     }
 
     @Test fun sleepTimerGoesRound() { assertEquals(listOf(15, 30, 45, 60, 90, 120, 0), generateSequence(nextSleep(0)) { nextSleep(it) }.take(7).toList()); assertEquals(30, nextSleep(22)) }

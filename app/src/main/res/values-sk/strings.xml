@@ -264,4 +264,8 @@
     <string name="category_locked">Zamknutá je celá kategória. Odomknete ju v časti Nastavenia, pod položkou „Zamknuté“.</string>
     <string name="reminder_private">O chvíľu sa začína niečo, čo ste chceli vidieť</string>
     <string name="pin_edit_hint">OK skryje alebo zamkne. Doľava a doprava posúva nahor alebo nadol.</string>
+    <string name="next_button">Tlačidlo ďalšej epizódy</string>
+    <string name="next_button_at">Tlačidlo ďalšej epizódy: %s pred koncom</string>
+    <string name="next_button_note">Ako dlho pred koncom sa objaví, vo všetkých epizódach tohto seriálu.</string>
+    <string name="by_default">%s (predvolené)</string>
 </resources>

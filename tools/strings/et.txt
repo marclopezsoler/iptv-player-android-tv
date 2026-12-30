@@ -263,3 +263,7 @@ lock_now|Lukusta kohe
 category_locked|Kogu kategooria on lukustatud. Ava see jaotises Seaded, „Lukustatud“ all.
 reminder_private|Miski, mida tahtsid vaadata, algab kohe
 pin_edit_hint|OK peidab või lukustab. Vasak ja parem nool liigutavad üles või alla.
+next_button|Järgmise osa nupp
+next_button_at|Järgmise osa nupp: %s enne lõppu
+next_button_note|Kui kaua enne lõppu see ilmub, selle sarja kõigis osades.
+by_default|%s (vaikimisi)

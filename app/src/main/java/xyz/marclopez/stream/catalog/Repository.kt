@@ -463,13 +463,13 @@ class Repository(
         dao.mark(Change(p, What.FAVOURITE, keyOf(kind, key), now, gone)); onChange()
     }
 
-    /** Applies the 2% and 95% rules. Finishing an episode queues [next] so the series stays in "Continue watching". */
-    suspend fun saveProgress(p: Long, kind: Kind, key: String, group: String, position: Long, duration: Long, episode: Episode? = null, next: Episode? = null) {
+    /** Applies the 2% and 95% rules. [done] counts as watched before that. Finishing an episode queues [next] so the series stays in "Continue watching". */
+    suspend fun saveProgress(p: Long, kind: Kind, key: String, group: String, position: Long, duration: Long, episode: Episode? = null, next: Episode? = null, done: Boolean = false) {
         if (duration <= 0) return
         val part = position.toDouble() / duration
         if (part < 0.02) return
         val now = clock()
-        val watched = part > 0.95
+        val watched = done || part > 0.95
         dao.saveProgress(Progress(p, kind, key, group, if (watched) 0 else position, duration, watched, now, episode?.season ?: 0, episode?.number ?: 0))
         if (watched && next != null) {
             val existing = dao.progress(p, kind, next.key)
@@ -492,6 +492,11 @@ class Repository(
     suspend fun choose(p: Long, kind: Kind, key: String, audio: String? = null, subs: String? = null): Chosen {
         val old = dao.chosen(p, kind, key) ?: Chosen(p, kind, key)
         return old.copy(audio = audio ?: old.audio, subs = subs ?: old.subs).also { dao.saveChosen(it); dao.mark(Change(p, What.CHOSEN, keyOf(kind, key), clock(), false)) }
+    }
+
+    /** From now on the next episode of [series] is offered this many [seconds] before the end. */
+    suspend fun setLead(p: Long, series: String, seconds: Int) {
+        dao.saveLead(Lead(p, series, seconds)); dao.mark(Change(p, What.LEAD, series, clock(), false)); onChange()
     }
 
     /** The list called [name], new unless there is one already. Null when there is no name. */

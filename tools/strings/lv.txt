@@ -263,3 +263,7 @@ lock_now|Bloķēt tūlīt
 category_locked|Bloķēta visa kategorija. Atbloķējiet to šeit: Iestatījumi, “Bloķēts”.
 reminder_private|Drīz sāksies kaut kas, ko vēlējāties skatīties
 pin_edit_hint|OK paslēpj vai bloķē. Pa kreisi un pa labi pārvieto augšup vai lejup.
+next_button|Nākamās sērijas poga
+next_button_at|Nākamās sērijas poga: %s pirms beigām
+next_button_note|Cik ilgi pirms beigām tā parādās visās šī seriāla sērijās.
+by_default|%s (noklusējums)

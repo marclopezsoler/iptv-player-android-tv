@@ -66,10 +66,17 @@ import kotlin.math.ceil
 
 private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT, SHARE }
 
-/** Seconds until the next episode, once this one is in its last half minute, or null before that. Short ones wait until they count as watched. */
-fun nextIn(position: Long, length: Long, speed: Float): Int? {
+/** Seconds before the end at which the next episode is offered, unless something else was chosen for the series. */
+const val LEAD = 30
+val LEADS = listOf(10, 15, 20, LEAD, 45, 60, 90, 120, 180, 300)
+
+/**
+ * Seconds until the next episode, once this one is in its last [lead] seconds, or null before that.
+ * Short ones wait until they count as watched, or for a chosen time at least until half of them is over.
+ */
+fun nextIn(position: Long, length: Long, speed: Float, lead: Int = LEAD): Int? {
     val left = length - position
-    return if (length <= 0 || left > minOf(30_000L, length / 21)) null else ceil(maxOf(0, left) / speed / 1000.0).toInt()
+    return if (length <= 0 || left > minOf(lead * 1000L, if (lead == LEAD) length / 21 else length / 2)) null else ceil(maxOf(0, left) / speed / 1000.0).toInt()
 }
 
 private fun time(ms: Long): String {
@@ -110,13 +117,18 @@ fun PlayerScreen(initial: Route) {
     val pip = floating(engine.playing && !engine.opening && !engine.soundOnly && engine.problem == null, engine.size.first, engine.size.second)
     LaunchedEffect(pip) { if (pip) { panel = Panel.NONE; level = null } }
 
+    // Also follows a choice that arrives from another device while this plays.
+    var lead by remember { mutableIntStateOf(LEAD) }
+    val series = (route as? Route.Show)?.series?.key
+    LaunchedEffect(series) { if (series != null) repo.dao.lead(p.id, series).collect { lead = it ?: LEAD } }
+
     fun save() {
         if (player.duration <= 0 || player.currentPosition <= 0) return
         val at = if (engine.ended) player.duration else player.currentPosition
         val length = player.duration
         when (val r = route) {
             is Route.Film -> app.scope.launch { repo.saveProgress(p.id, Kind.MOVIE, r.item.key, r.item.key, at, length) }
-            is Route.Show -> { val n = next; app.scope.launch { repo.saveProgress(p.id, Kind.SERIES, r.episode.key, r.series.key, at, length, r.episode, n) } }
+            is Route.Show -> { val n = next; val done = nextIn(at, length, 1f, lead) != null; app.scope.launch { repo.saveProgress(p.id, Kind.SERIES, r.episode.key, r.series.key, at, length, r.episode, n, done) } }
             else -> Unit
         }
     }
@@ -221,7 +233,7 @@ fun PlayerScreen(initial: Route) {
     val offering = next != null && !enough && !pip && !locked && engine.problem == null && !engine.opening
     LaunchedEffect(offering, panel) {
         while (offering && !engine.ended && (panel == Panel.NONE || panel == Panel.NEXT)) {
-            val near = nextIn(player.currentPosition, player.duration, engine.speed) != null
+            val near = nextIn(player.currentPosition, player.duration, engine.speed, lead) != null
             if (near && panel == Panel.NONE && player.playWhenReady) panel = Panel.NEXT else if (!near && panel == Panel.NEXT) panel = Panel.NONE
             delay(400)
         }
@@ -414,7 +426,7 @@ fun PlayerScreen(initial: Route) {
                 val over = remember { engine.ended }
                 LaunchedEffect(Unit) {
                     if (over) { while (left > 0) { delay(1000); left-- }; playNext() }
-                    else while (true) { left = nextIn(player.currentPosition, player.duration, engine.speed) ?: left; delay(200) }
+                    else while (true) { left = nextIn(player.currentPosition, player.duration, engine.speed, lead) ?: left; delay(200) }
                 }
                 Column(Modifier.align(Alignment.BottomEnd).padding(horizontal = Side, vertical = 26.dp).width(330.dp).glass(tone = .42f).padding(20.dp)) {
                     Text(stringResource(R.string.next_in, left), style = Type.label, color = Ink.soft)

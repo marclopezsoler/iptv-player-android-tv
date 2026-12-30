@@ -264,4 +264,8 @@
     <string name="category_locked">整個類別已鎖定。請在「設定」的「已鎖定」中解鎖。</string>
     <string name="reminder_private">您想看的內容即將開始</string>
     <string name="pin_edit_hint">按 OK 隱藏或鎖定，按左右鍵上移或下移。</string>
+    <string name="next_button">下一集按鈕</string>
+    <string name="next_button_at">下一集按鈕：結束前 %s</string>
+    <string name="next_button_note">在結束前多久顯示，適用於本劇所有集數。</string>
+    <string name="by_default">%s（預設）</string>
 </resources>

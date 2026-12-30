@@ -264,4 +264,8 @@
     <string name="category_locked">इसकी पूरी कैटगरी लॉक है। इसे सेटिंग में \"लॉक है\" से अनलॉक करें।</string>
     <string name="reminder_private">आप जो देखना चाहते थे, वह शुरू होने वाला है</string>
     <string name="pin_edit_hint">OK से छिपाएं या लॉक करें। बाएं और दाएं बटन से ऊपर या नीचे ले जाएं।</string>
+    <string name="next_button">अगले एपिसोड का बटन</string>
+    <string name="next_button_at">अगले एपिसोड का बटन: अंत से %s पहले</string>
+    <string name="next_button_note">अंत से कितनी देर पहले यह दिखे, इस सीरीज़ के सभी एपिसोड में।</string>
+    <string name="by_default">%s (डिफ़ॉल्ट)</string>
 </resources>

@@ -263,3 +263,7 @@ lock_now|Bloqueja ara
 category_locked|Tota la categoria està bloquejada. Desbloqueja-la a Configuració, a «Bloquejat».
 reminder_private|Una cosa que volies veure és a punt de començar
 pin_edit_hint|OK per amagar o bloquejar. Esquerra i dreta la mouen amunt o avall.
+next_button|Botó d'episodi següent
+next_button_at|Botó d'episodi següent: %s abans del final
+next_button_note|Quant abans del final apareix, a tots els episodis d'aquesta sèrie.
+by_default|%s (per defecte)

@@ -264,4 +264,8 @@
     <string name="category_locked">Seluruh kategorinya terkunci. Buka kuncinya di Setelan, pada \"Terkunci\".</string>
     <string name="reminder_private">Sesuatu yang ingin Anda tonton akan segera dimulai</string>
     <string name="pin_edit_hint">OK untuk menyembunyikan atau mengunci. Kiri dan kanan untuk memindahkan ke atas atau bawah.</string>
+    <string name="next_button">Tombol episode berikutnya</string>
+    <string name="next_button_at">Tombol episode berikutnya: %s sebelum selesai</string>
+    <string name="next_button_note">Berapa lama sebelum selesai tombol ini muncul, di semua episode serial ini.</string>
+    <string name="by_default">%s (default)</string>
 </resources>

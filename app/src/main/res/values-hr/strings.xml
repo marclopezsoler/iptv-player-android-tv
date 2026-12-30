@@ -264,4 +264,8 @@
     <string name="category_locked">Cijela je kategorija zaključana. Otključajte je u odjeljku Postavke, pod „Zaključano”.</string>
     <string name="reminder_private">Uskoro počinje nešto što ste htjeli gledati</string>
     <string name="pin_edit_hint">OK skriva ili zaključava. Lijevo i desno pomiču prema gore ili dolje.</string>
+    <string name="next_button">Gumb za sljedeću epizodu</string>
+    <string name="next_button_at">Gumb za sljedeću epizodu: %s prije kraja</string>
+    <string name="next_button_note">Koliko prije kraja se pojavljuje, u svim epizodama ove serije.</string>
+    <string name="by_default">%s (zadano)</string>
 </resources>

@@ -263,3 +263,7 @@ lock_now|Nu vergrendelen
 category_locked|De hele categorie is vergrendeld. Ontgrendel die in Instellingen, onder ‘Vergrendeld’.
 reminder_private|Iets wat je wilde kijken begint zo
 pin_edit_hint|OK om te verbergen of te vergrendelen. Met links en rechts verplaats je omhoog of omlaag.
+next_button|Knop voor volgende aflevering
+next_button_at|Knop voor volgende aflevering: %s voor het einde
+next_button_note|Hoe lang voor het einde hij verschijnt, in alle afleveringen van deze serie.
+by_default|%s (standaard)
