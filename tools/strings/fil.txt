@@ -263,3 +263,7 @@ lock_now|I-lock ngayon
 category_locked|Naka-lock ang buong kategorya nito. I-unlock ito sa Mga Setting, sa ilalim ng "Naka-lock".
 reminder_private|Magsisimula na ang isang bagay na gusto mong panoorin
 pin_edit_hint|OK para itago o i-lock. Kaliwa at kanan para ilipat pataas o pababa.
+next_button|Button ng susunod na episode
+next_button_at|Button ng susunod na episode: %s bago matapos
+next_button_note|Gaano katagal bago matapos ito lalabas, sa lahat ng episode ng seryeng ito.
+by_default|%s (default)

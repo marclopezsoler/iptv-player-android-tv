@@ -28,6 +28,12 @@ private const val AHEAD = 5 * 60_000L
 /** Minutes until the sleep timer ends, in the viewer's language. */
 fun minutes(n: Int): String = MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.SHORT).format(Measure(n, MeasureUnit.MINUTE))
 
+/** A length like "1 min, 30 sec", in the viewer's language. */
+fun span(secs: Int): String {
+    val parts = listOfNotNull(Measure(secs / 60, MeasureUnit.MINUTE).takeIf { secs >= 60 }, Measure(secs % 60, MeasureUnit.SECOND).takeIf { secs % 60 > 0 })
+    return MeasureFormat.getInstance(Locale.getDefault(), MeasureFormat.FormatWidth.SHORT).formatMeasures(*parts.toTypedArray())
+}
+
 /** The next longer choice after what is left, or none after the longest. */
 fun nextSleep(left: Int): Int = listOf(15, 30, 45, 60, 90, 120).firstOrNull { it > left } ?: 0
 

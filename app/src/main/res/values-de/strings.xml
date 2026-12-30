@@ -264,4 +264,8 @@
     <string name="category_locked">Die ganze Kategorie ist gesperrt. Entsperre sie unter Einstellungen, „Gesperrt“.</string>
     <string name="reminder_private">Etwas, das du sehen wolltest, beginnt gleich</string>
     <string name="pin_edit_hint">OK zum Ausblenden oder Sperren. Links und rechts verschieben nach oben oder unten.</string>
+    <string name="next_button">Taste für die nächste Folge</string>
+    <string name="next_button_at">Taste für die nächste Folge: %s vor dem Ende</string>
+    <string name="next_button_note">Wie lange vor dem Ende sie erscheint, in allen Folgen dieser Serie.</string>
+    <string name="by_default">%s (Standard)</string>
 </resources>

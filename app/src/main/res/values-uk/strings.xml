@@ -264,4 +264,8 @@
     <string name="category_locked">Заблоковано всю категорію. Розблокувати її можна тут: Налаштування, «Заблоковано».</string>
     <string name="reminder_private">Незабаром почнеться те, що ви хотіли подивитися</string>
     <string name="pin_edit_hint">OK — сховати або заблокувати. Ліворуч і праворуч — перемістити вище або нижче.</string>
+    <string name="next_button">Кнопка наступного епізоду</string>
+    <string name="next_button_at">Кнопка наступного епізоду: %s до кінця</string>
+    <string name="next_button_note">За скільки до кінця вона з\'являється, в усіх епізодах цього серіалу.</string>
+    <string name="by_default">%s (типово)</string>
 </resources>

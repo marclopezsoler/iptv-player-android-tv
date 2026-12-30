@@ -263,3 +263,7 @@ lock_now|立即锁定
 category_locked|整个分类已锁定。请在“设置”的“已锁定”中解锁。
 reminder_private|您想看的内容即将开始
 pin_edit_hint|按 OK 隐藏或锁定，按左右键上移或下移。
+next_button|下一集按钮
+next_button_at|下一集按钮：结束前 %s
+next_button_note|在结束前多久显示，适用于本剧所有剧集。
+by_default|%s（默认）

@@ -128,6 +128,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
             CardRow(m, "related/$id", name, list, { it.key }, all = { nav.push(category?.takeIf { id == "category" }?.let { Route.All(it.kind, it) } ?: Route.Some(name, list)) }) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }) } }
     }
         BackArrow(Modifier.padding(start = Side, top = 10.dp))
+        if (series) LeadButton(m, item, Modifier.align(Alignment.TopEnd).padding(end = Side, top = 10.dp))
     }
     Box(Modifier.fillMaxSize()) {
         Stage(detail?.backdrop, item.poster ?: detail?.poster, left = true)
@@ -160,7 +161,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
                     Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, initial = true, enabled = e != null)
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item); LeadButton(m, item, label = true)
                 }
             }
             problem?.let {
@@ -205,6 +206,23 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
 
 /** The provider's answer, even when there was nothing in it. */
 private class Got(val detail: Detail?)
+
+/** When the next episode of a series is offered. On a TV [label] says so beside it, only while it has the focus. */
+@Composable
+private fun LeadButton(m: ScreenMemory, series: Item, modifier: Modifier = Modifier, label: Boolean = false) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val lead = remember { app.repo.dao.lead(series.profileId, series.key) }.collectAsState(null).value ?: LEAD
+    val title = stringResource(R.string.next_button)
+    val note = stringResource(R.string.next_button_note)
+    val says = stringResource(R.string.next_button_at, span(lead))
+    val options = LEADS.map { Option("$it", if (it == LEAD) stringResource(R.string.by_default, span(it)) else span(it)) }
+    var focused by remember { mutableStateOf(false) }
+    Row(modifier.onFocusChanged { focused = it.hasFocus }, Arrangement.spacedBy(9.dp), Alignment.CenterVertically) {
+        RoundButton(m, "lead", Ph.Timer, says) { nav.push(Route.Choose(title, options, "$lead", note = note) { app.scope.launch { app.repo.setLead(series.profileId, series.key, it.toInt()) } }) }
+        if (label && focused) Text(says, style = Type.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
 
 @Composable
 private fun Favourite(m: ScreenMemory, on: Boolean, onClick: () -> Unit) =

@@ -264,4 +264,8 @@
     <string name="category_locked">Naka-lock ang buong kategorya nito. I-unlock ito sa Mga Setting, sa ilalim ng \"Naka-lock\".</string>
     <string name="reminder_private">Magsisimula na ang isang bagay na gusto mong panoorin</string>
     <string name="pin_edit_hint">OK para itago o i-lock. Kaliwa at kanan para ilipat pataas o pababa.</string>
+    <string name="next_button">Button ng susunod na episode</string>
+    <string name="next_button_at">Button ng susunod na episode: %s bago matapos</string>
+    <string name="next_button_note">Gaano katagal bago matapos ito lalabas, sa lahat ng episode ng seryeng ito.</string>
+    <string name="by_default">%s (default)</string>
 </resources>

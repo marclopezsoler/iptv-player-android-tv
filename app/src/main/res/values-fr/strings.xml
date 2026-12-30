@@ -264,4 +264,8 @@
     <string name="category_locked">Toute la catégorie est verrouillée. Déverrouillez-la dans Réglages, sous « Verrouillé ».</string>
     <string name="reminder_private">Un programme que vous vouliez voir va bientôt commencer</string>
     <string name="pin_edit_hint">OK pour masquer ou verrouiller. Gauche et droite déplacent vers le haut ou le bas.</string>
+    <string name="next_button">Bouton d\'épisode suivant</string>
+    <string name="next_button_at">Bouton d\'épisode suivant : %s avant la fin</string>
+    <string name="next_button_note">Combien de temps avant la fin il apparaît, dans tous les épisodes de cette série.</string>
+    <string name="by_default">%s (par défaut)</string>
 </resources>

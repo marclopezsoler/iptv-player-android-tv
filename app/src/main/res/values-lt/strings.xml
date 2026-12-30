@@ -264,4 +264,8 @@
     <string name="category_locked">Užrakinta visa kategorija. Atrakinkite ją čia: Nustatymai, „Užrakinta“.</string>
     <string name="reminder_private">Tuoj prasidės tai, ką norėjote žiūrėti</string>
     <string name="pin_edit_hint">OK paslepia arba užrakina. Kairėn ir dešinėn perkelia aukštyn arba žemyn.</string>
+    <string name="next_button">Kitos serijos mygtukas</string>
+    <string name="next_button_at">Kitos serijos mygtukas: %s iki pabaigos</string>
+    <string name="next_button_note">Kiek laiko iki pabaigos jis pasirodo visose šio serialo serijose.</string>
+    <string name="by_default">%s (numatyta)</string>
 </resources>

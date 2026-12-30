@@ -263,3 +263,7 @@ lock_now|Zaključaj odmah
 category_locked|Cijela je kategorija zaključana. Otključajte je u odjeljku Postavke, pod „Zaključano”.
 reminder_private|Uskoro počinje nešto što ste htjeli gledati
 pin_edit_hint|OK skriva ili zaključava. Lijevo i desno pomiču prema gore ili dolje.
+next_button|Gumb za sljedeću epizodu
+next_button_at|Gumb za sljedeću epizodu: %s prije kraja
+next_button_note|Koliko prije kraja se pojavljuje, u svim epizodama ove serije.
+by_default|%s (zadano)

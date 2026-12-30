@@ -264,4 +264,8 @@
     <string name="category_locked">Seluruh kategorinya dikunci. Buka kuncinya di Tetapan, di bawah \"Dikunci\".</string>
     <string name="reminder_private">Sesuatu yang anda mahu tonton akan bermula sebentar lagi</string>
     <string name="pin_edit_hint">OK untuk sembunyi atau kunci. Kiri dan kanan untuk alih ke atas atau ke bawah.</string>
+    <string name="next_button">Butang episod seterusnya</string>
+    <string name="next_button_at">Butang episod seterusnya: %s sebelum tamat</string>
+    <string name="next_button_note">Berapa lama sebelum tamat ia muncul, dalam semua episod siri ini.</string>
+    <string name="by_default">%s (lalai)</string>
 </resources>

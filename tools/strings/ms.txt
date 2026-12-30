@@ -263,3 +263,7 @@ lock_now|Kunci sekarang
 category_locked|Seluruh kategorinya dikunci. Buka kuncinya di Tetapan, di bawah "Dikunci".
 reminder_private|Sesuatu yang anda mahu tonton akan bermula sebentar lagi
 pin_edit_hint|OK untuk sembunyi atau kunci. Kiri dan kanan untuk alih ke atas atau ke bawah.
+next_button|Butang episod seterusnya
+next_button_at|Butang episod seterusnya: %s sebelum tamat
+next_button_note|Berapa lama sebelum tamat ia muncul, dalam semua episod siri ini.
+by_default|%s (lalai)

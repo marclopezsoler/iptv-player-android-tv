@@ -264,4 +264,8 @@
     <string name="category_locked">L\'intera categoria è bloccata. Sbloccala in Impostazioni, sotto «Bloccato».</string>
     <string name="reminder_private">Qualcosa che volevi vedere sta per iniziare</string>
     <string name="pin_edit_hint">OK per nascondere o bloccare. Sinistra e destra spostano in su o in giù.</string>
+    <string name="next_button">Pulsante episodio successivo</string>
+    <string name="next_button_at">Pulsante episodio successivo: %s prima della fine</string>
+    <string name="next_button_note">Quanto prima della fine compare, in tutti gli episodi di questa serie.</string>
+    <string name="by_default">%s (predefinito)</string>
 </resources>

@@ -263,3 +263,7 @@ lock_now|Læsa núna
 category_locked|Allur flokkurinn er læstur. Opnaðu hann í Stillingar, undir „Læst“.
 reminder_private|Eitthvað sem þú vildir horfa á er að hefjast
 pin_edit_hint|OK felur eða læsir. Vinstri og hægri færa upp eða niður.
+next_button|Hnappur fyrir næsta þátt
+next_button_at|Hnappur fyrir næsta þátt: %s fyrir lok
+next_button_note|Hversu löngu fyrir lok hann birtist, í öllum þáttum þessarar þáttaraðar.
+by_default|%s (sjálfgefið)

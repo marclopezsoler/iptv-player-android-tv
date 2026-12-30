@@ -264,4 +264,8 @@
     <string name="category_locked">الفئة كلها مقفلة. ألغِ قفلها في الإعدادات، ضمن «مقفل».</string>
     <string name="reminder_private">شيء أردت مشاهدته على وشك أن يبدأ</string>
     <string name="pin_edit_hint">زر OK للإخفاء أو القفل. زرّا اليسار واليمين للنقل إلى أعلى أو أسفل.</string>
+    <string name="next_button">زر الحلقة التالية</string>
+    <string name="next_button_at">زر الحلقة التالية: قبل النهاية بـ %s</string>
+    <string name="next_button_note">كم من الوقت قبل النهاية يظهر، في كل حلقات هذا المسلسل.</string>
+    <string name="by_default">%s (افتراضي)</string>
 </resources>

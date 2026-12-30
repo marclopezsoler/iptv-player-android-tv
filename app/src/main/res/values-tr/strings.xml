@@ -264,4 +264,8 @@
     <string name="category_locked">Kategorinin tamamı kilitli. Kilidi şuradan açın: Ayarlar, \"Kilitli\".</string>
     <string name="reminder_private">İzlemek istediğiniz bir şey başlamak üzere</string>
     <string name="pin_edit_hint">OK gizler veya kilitler. Sol ve sağ, yukarı veya aşağı taşır.</string>
+    <string name="next_button">Sonraki bölüm düğmesi</string>
+    <string name="next_button_at">Sonraki bölüm düğmesi: bitmeden %s önce</string>
+    <string name="next_button_note">Bu dizinin tüm bölümlerinde, bitmeden ne kadar önce görüneceği.</string>
+    <string name="by_default">%s (varsayılan)</string>
 </resources>

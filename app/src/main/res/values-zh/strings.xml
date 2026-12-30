@@ -264,4 +264,8 @@
     <string name="category_locked">整个分类已锁定。请在“设置”的“已锁定”中解锁。</string>
     <string name="reminder_private">您想看的内容即将开始</string>
     <string name="pin_edit_hint">按 OK 隐藏或锁定，按左右键上移或下移。</string>
+    <string name="next_button">下一集按钮</string>
+    <string name="next_button_at">下一集按钮：结束前 %s</string>
+    <string name="next_button_note">在结束前多久显示，适用于本剧所有剧集。</string>
+    <string name="by_default">%s（默认）</string>
 </resources>

@@ -54,7 +54,7 @@ sealed interface Route {
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route
     data class Past(val channel: Item, val programme: Programme) : Route
-    data class Choose(val title: String, val options: List<Option>, val selected: String, val picture: (@Composable (String) -> Unit)? = null, val onPick: (String) -> Unit) : Route
+    data class Choose(val title: String, val options: List<Option>, val selected: String, val picture: (@Composable (String) -> Unit)? = null, val note: String? = null, val onPick: (String) -> Unit) : Route
     /** What can be done with a [channel]: a few actions on a card. */
     data class Menu(val channel: Item, val actions: List<Act>) : Route
     /**

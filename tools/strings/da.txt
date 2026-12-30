@@ -263,3 +263,7 @@ lock_now|Lås nu
 category_locked|Hele kategorien er låst. Lås den op i Indstillinger under "Låst".
 reminder_private|Noget, du ville se, begynder om lidt
 pin_edit_hint|OK for at skjule eller låse. Venstre og højre flytter op eller ned.
+next_button|Knap til næste afsnit
+next_button_at|Knap til næste afsnit: %s før slutningen
+next_button_note|Hvor længe før slutningen den vises, i alle afsnit af denne serie.
+by_default|%s (standard)

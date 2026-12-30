@@ -264,4 +264,8 @@
     <string name="category_locked">カテゴリ全体がロックされています。設定の「ロック中」で解除できます。</string>
     <string name="reminder_private">見たかった番組がまもなく始まります</string>
     <string name="pin_edit_hint">OKで非表示またはロック、左右で上下に移動します。</string>
+    <string name="next_button">次のエピソードボタン</string>
+    <string name="next_button_at">次のエピソードボタン: 終了の%s前</string>
+    <string name="next_button_note">終了のどのくらい前に表示するか。このシリーズの全エピソードに適用されます。</string>
+    <string name="by_default">%s（デフォルト）</string>
 </resources>

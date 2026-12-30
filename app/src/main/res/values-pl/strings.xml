@@ -264,4 +264,8 @@
     <string name="category_locked">Cała kategoria jest zablokowana. Odblokuj ją tutaj: Ustawienia, „Zablokowane”.</string>
     <string name="reminder_private">Zaraz zacznie się coś, co chcesz obejrzeć</string>
     <string name="pin_edit_hint">OK ukrywa lub blokuje. Lewo i prawo przesuwają w górę lub w dół.</string>
+    <string name="next_button">Przycisk następnego odcinka</string>
+    <string name="next_button_at">Przycisk następnego odcinka: %s przed końcem</string>
+    <string name="next_button_note">Ile czasu przed końcem się pojawia, we wszystkich odcinkach tego serialu.</string>
+    <string name="by_default">%s (domyślnie)</string>
 </resources>

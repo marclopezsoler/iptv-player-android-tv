@@ -263,3 +263,7 @@ lock_now|今すぐロック
 category_locked|カテゴリ全体がロックされています。設定の「ロック中」で解除できます。
 reminder_private|見たかった番組がまもなく始まります
 pin_edit_hint|OKで非表示またはロック、左右で上下に移動します。
+next_button|次のエピソードボタン
+next_button_at|次のエピソードボタン: 終了の%s前
+next_button_note|終了のどのくらい前に表示するか。このシリーズの全エピソードに適用されます。
+by_default|%s（デフォルト）

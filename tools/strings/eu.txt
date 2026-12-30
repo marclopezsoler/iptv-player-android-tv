@@ -263,3 +263,7 @@ lock_now|Blokeatu orain
 category_locked|Kategoria osoa blokeatuta dago. Desblokeatu hemen: Ezarpenak, «Blokeatuta».
 reminder_private|Ikusi nahi zenuen zerbait hastear dago
 pin_edit_hint|OK sakatuta, ezkutatu edo blokeatu. Ezkerrera eta eskuinera, gora edo behera mugitu.
+next_button|Hurrengo atalaren botoia
+next_button_at|Hurrengo atalaren botoia: amaiera baino %s lehenago
+next_button_note|Amaiera baino zenbat lehenago agertzen den, serie honen atal guztietan.
+by_default|%s (lehenetsia)

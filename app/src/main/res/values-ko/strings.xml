@@ -264,4 +264,8 @@
     <string name="category_locked">카테고리 전체가 잠겨 있습니다. 설정의 \'잠김\'에서 잠금을 해제하세요.</string>
     <string name="reminder_private">보고 싶어 하신 방송이 곧 시작합니다</string>
     <string name="pin_edit_hint">OK로 숨기거나 잠그고, 왼쪽/오른쪽으로 위아래로 옮깁니다.</string>
+    <string name="next_button">다음 화 버튼</string>
+    <string name="next_button_at">다음 화 버튼: 끝나기 %s 전</string>
+    <string name="next_button_note">끝나기 얼마 전에 표시할지 정합니다. 이 시리즈의 모든 화에 적용됩니다.</string>
+    <string name="by_default">%s (기본값)</string>
 </resources>

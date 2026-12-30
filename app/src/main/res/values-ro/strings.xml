@@ -264,4 +264,8 @@
     <string name="category_locked">Toată categoria este blocată. Deblocheaz-o în Setări, la „Blocat”.</string>
     <string name="reminder_private">Ceva ce voiai să vezi începe în curând</string>
     <string name="pin_edit_hint">OK ascunde sau blochează. Stânga și dreapta mută în sus sau în jos.</string>
+    <string name="next_button">Buton pentru episodul următor</string>
+    <string name="next_button_at">Buton pentru episodul următor: %s înainte de final</string>
+    <string name="next_button_note">Cu cât timp înainte de final apare, în toate episoadele acestui serial.</string>
+    <string name="by_default">%s (implicit)</string>
 </resources>

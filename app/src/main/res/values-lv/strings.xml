@@ -264,4 +264,8 @@
     <string name="category_locked">Bloķēta visa kategorija. Atbloķējiet to šeit: Iestatījumi, “Bloķēts”.</string>
     <string name="reminder_private">Drīz sāksies kaut kas, ko vēlējāties skatīties</string>
     <string name="pin_edit_hint">OK paslēpj vai bloķē. Pa kreisi un pa labi pārvieto augšup vai lejup.</string>
+    <string name="next_button">Nākamās sērijas poga</string>
+    <string name="next_button_at">Nākamās sērijas poga: %s pirms beigām</string>
+    <string name="next_button_note">Cik ilgi pirms beigām tā parādās visās šī seriāla sērijās.</string>
+    <string name="by_default">%s (noklusējums)</string>
 </resources>

@@ -264,4 +264,8 @@
     <string name="category_locked">Цела категорија је закључана. Откључајте је овде: Подешавања, „Закључано“.</string>
     <string name="reminder_private">Ускоро почиње нешто што сте желели да гледате</string>
     <string name="pin_edit_hint">OK сакрива или закључава. Лево и десно померају нагоре или надоле.</string>
+    <string name="next_button">Дугме за следећу епизоду</string>
+    <string name="next_button_at">Дугме за следећу епизоду: %s пре краја</string>
+    <string name="next_button_note">Колико пре краја се појављује, у свим епизодама ове серије.</string>
+    <string name="by_default">%s (подразумевано)</string>
 </resources>

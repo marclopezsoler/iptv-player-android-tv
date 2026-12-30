@@ -264,4 +264,8 @@
     <string name="category_locked">کل این دسته قفل است. قفل آن را در تنظیمات، بخش «قفل‌شده» باز کنید.</string>
     <string name="reminder_private">چیزی که می‌خواستید ببینید به‌زودی شروع می‌شود</string>
     <string name="pin_edit_hint">OK پنهان یا قفل می‌کند. چپ و راست آن را بالا یا پایین می‌برد.</string>
+    <string name="next_button">دکمهٔ قسمت بعدی</string>
+    <string name="next_button_at">دکمهٔ قسمت بعدی: %s پیش از پایان</string>
+    <string name="next_button_note">چه مدت پیش از پایان ظاهر شود، در همهٔ قسمت‌های این سریال.</string>
+    <string name="by_default">%s (پیش‌فرض)</string>
 </resources>

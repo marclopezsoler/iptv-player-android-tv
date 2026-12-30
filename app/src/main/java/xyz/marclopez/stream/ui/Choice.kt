@@ -51,7 +51,7 @@ fun ChoiceScreen(m: ScreenMemory, title: String, note: String?, options: List<Op
     remember(options) { if (m.last == null) state.requestScrollToItem(maxOf(0, at - 6)) }
     Column(Modifier.fillMaxSize().padding(horizontal = if (Hand.phone) 6.dp else Side)) {
         Text(title, Modifier.padding(top = if (Hand.phone) 14.dp else 44.dp, start = 10.dp), style = Type.title)
-        if (note != null) Text(note, Modifier.padding(top = 6.dp, start = 10.dp).widthIn(max = 720.dp), style = Type.body, color = Ink.soft)
+        if (note != null) Text(note, Modifier.padding(top = 6.dp, start = 10.dp, end = 10.dp).widthIn(max = 720.dp), style = Type.body, color = Ink.soft)
         Spacer(Modifier.height(12.dp))
         Pivoted(.35f) {
             LazyVerticalGrid(

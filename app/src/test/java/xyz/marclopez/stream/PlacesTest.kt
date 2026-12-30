@@ -104,7 +104,9 @@ class PlacesTest {
     @Test fun removingAPlaceRemovesEverythingAboutIt() = runBlocking {
         val a = add("a"); add("b"); look(); val id = p().id
         for (i in db.dao().everything(id, Kind.MOVIE)) { repo.toggleFavourite(id, Kind.MOVIE, i.key); repo.saveProgress(id, Kind.MOVIE, i.key, i.key, 500, 1000) }
+        val show = db.dao().everything(id, Kind.SERIES).single().key; repo.setLead(id, show, 60)
         repo.removePlace(a)
+        assertTrue(db.dao().leadRows(id).isEmpty())
         assertEquals(listOf("Film C"), films()); assertTrue(db.dao().everything(id, Kind.SERIES).isEmpty())
         assertEquals(1, db.dao().favouriteRows(id).size); assertEquals(1, db.dao().progressRows(id).size)
         assertTrue(db.dao().changes(id).none { a in it.key })

@@ -184,6 +184,10 @@ data class Lock(val profileId: Long, val kind: Kind, val category: Boolean, val 
 @Entity(primaryKeys = ["profileId", "key"])
 data class Watched(val profileId: Long, val key: String, val times: Int, val lastAt: Long)
 
+/** How many [seconds] before the end of an episode the next one is offered, for a whole series. Only where it was chosen. */
+@Entity(primaryKeys = ["profileId", "key"])
+data class Lead(val profileId: Long, val key: String, val seconds: Int)
+
 /** The sound and subtitles chosen for a film, a whole series or a channel. Null where nothing was chosen, empty for no subtitles. */
 @Entity(primaryKeys = ["profileId", "kind", "key"])
 data class Chosen(val profileId: Long, val kind: Kind, val key: String, val audio: String? = null, val subs: String? = null)
@@ -252,7 +256,7 @@ interface CatalogDao {
     @Transaction
     suspend fun deleteProfile(p: Long) {
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
+        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropLeads(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
     }
 
     // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
@@ -273,10 +277,11 @@ interface CatalogDao {
     @Query("DELETE FROM Chosen WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropChosenIn(p: Long, id: String)
     @Query("DELETE FROM `Lock` WHERE profileId = :p AND category = 0 AND substr(`key`, 1, length(:id)) = :id") suspend fun dropLocksIn(p: Long, id: String)
     @Query("DELETE FROM Listed WHERE listId IN (SELECT id FROM MyList WHERE profileId = :p) AND substr(`key`, 1, length(:id)) = :id") suspend fun dropListedIn(p: Long, id: String)
-    @Query("DELETE FROM `Change` WHERE profileId = :p AND instr(`key`, '|' || :id) > 0") suspend fun dropChangesIn(p: Long, id: String)
+    @Query("DELETE FROM Lead WHERE profileId = :p AND substr(`key`, 1, length(:id)) = :id") suspend fun dropLeadsIn(p: Long, id: String)
+    @Query("DELETE FROM `Change` WHERE profileId = :p AND instr(`key`, :id) > 0") suspend fun dropChangesIn(p: Long, id: String)
     @Query("DELETE FROM Category WHERE profileId = :p AND NOT EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = Category.kind AND i.categoryId = Category.remoteId)") suspend fun dropEmptyCategories(p: Long)
     @Transaction suspend fun removePlace(p: Long, id: String) {
-        dropItemsIn(p, id); dropEpisodesIn(p, id); dropDetailsIn(p, id); dropFavouritesIn(p, id); dropProgressIn(p, id); dropChosenIn(p, id); dropLocksIn(p, id); dropListedIn(p, id); dropChangesIn(p, id)
+        dropItemsIn(p, id); dropEpisodesIn(p, id); dropDetailsIn(p, id); dropFavouritesIn(p, id); dropProgressIn(p, id); dropChosenIn(p, id); dropLeadsIn(p, id); dropLocksIn(p, id); dropListedIn(p, id); dropChangesIn(p, id)
         dropEmptyCategories(p); dropPlace(id)
     }
 
@@ -426,6 +431,11 @@ interface CatalogDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveChosen(c: Chosen)
     @Query("DELETE FROM Chosen WHERE profileId = :p") suspend fun dropChosen(p: Long)
 
+    @Query("SELECT seconds FROM Lead WHERE profileId = :p AND `key` = :key") fun lead(p: Long, key: String): Flow<Int?>
+    @Query("SELECT * FROM Lead WHERE profileId = :p") suspend fun leadRows(p: Long): List<Lead>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveLead(l: Lead)
+    @Query("DELETE FROM Lead WHERE profileId = :p") suspend fun dropLeads(p: Long)
+
     /** Everything that tells what was watched. */
     @Transaction suspend fun forgetHistory(p: Long, now: Long) { dropWatched(p); clearBefore(p, now) }
     @Query("DELETE FROM Progress WHERE profileId = :p AND updatedAt <= :at") suspend fun dropProgressBefore(p: Long, at: Long)
@@ -487,8 +497,8 @@ interface CatalogDao {
 }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, PlaceRow::class],
-    version = 9,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class],
+    version = 10,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -497,11 +507,17 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addPlaces).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
-val addPlaces = object : Migration(8, 9) {
+val addLeads = object : Migration(8, 9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Lead` (`profileId` INTEGER NOT NULL, `key` TEXT NOT NULL, `seconds` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `key`))")
+    }
+}
+
+val addPlaces = object : Migration(9, 10) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `Place` (`id` TEXT NOT NULL, `profileId` INTEGER NOT NULL, `type` TEXT NOT NULL, `sealed` TEXT NOT NULL, `scannedAt` INTEGER NOT NULL, `shared` INTEGER NOT NULL, `hidden` INTEGER NOT NULL, PRIMARY KEY(`id`))")
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_Place_profileId` ON `Place` (`profileId`)")

@@ -263,3 +263,7 @@ lock_now|Funga sasa
 category_locked|Aina yote imefungwa. Ifungue kwenye Mipangilio, chini ya "Imefungwa".
 reminder_private|Kitu ulichotaka kutazama kinakaribia kuanza
 pin_edit_hint|OK huficha au hufunga. Kushoto na kulia husogeza juu au chini.
+next_button|Kitufe cha kipindi kinachofuata
+next_button_at|Kitufe cha kipindi kinachofuata: %s kabla ya mwisho
+next_button_note|Muda gani kabla ya mwisho kinaonekana, katika vipindi vyote vya mfululizo huu.
+by_default|%s (chaguomsingi)

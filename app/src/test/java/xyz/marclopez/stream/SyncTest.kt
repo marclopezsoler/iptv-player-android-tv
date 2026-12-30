@@ -107,6 +107,19 @@ class SyncTest {
         same(a, b)
     }
 
+    @Test fun whenTheNextEpisodeIsOfferedIsTheSameEverywhere() = runBlocking {
+        val tv = Device("tv"); val phone = Device("phone")
+        suspend fun Device.lead() = dao.lead(p, "s1").first()
+        tv.repo.setLead(tv.p, "s1", 120); meet(phone, tv); assertEquals(120, phone.lead()); same(tv, phone)
+        // Apart from each other, one changes the sound and the other the time: both stay.
+        later(); phone.repo.setLead(phone.p, "s1", 10); later(); tv.repo.choose(tv.p, Kind.SERIES, "s1", audio = "es"); meet(tv, phone)
+        for (d in listOf(tv, phone)) { assertEquals(10, d.lead()); assertEquals("es", d.dao.chosen(d.p, Kind.SERIES, "s1")?.audio) }
+        same(tv, phone)
+        // It is a setting, not history.
+        later(); tv.repo.forgetHistory(tv.p); meet(phone, tv); for (d in listOf(tv, phone)) assertEquals(10, d.lead())
+        later(); assertTrue(!tv.dao.merge(tv.p, listOf(Note(What.LEAD, "s1", now, length = -5), Note(What.LEAD, "s1", now, length = 1L shl 40)), now)); assertEquals(10, tv.lead())
+    }
+
     @Test fun aClockRunningAheadDoesNotWinForEver() = runBlocking {
         val a = Device("a"); val b = Device("b"); val real = now
         now = real + 90L * 86_400_000; a.watch("1", 20); now = real; meet(a, b)

@@ -256,6 +256,10 @@ class RepositoryTest {
         now += 10
         repo.saveProgress(1, Kind.SERIES, "e2", "s", 99_000, 100_000, ep(2), null)
         assertTrue(dao.continuing(1).first().isEmpty())
+        // Two minutes of credits left of twenty-two: over, once the next one is offered.
+        now += 10
+        repo.saveProgress(1, Kind.SERIES, "e1", "s", 1_200_000, 1_320_000, ep(1), ep(2), done = true)
+        assertTrue(dao.progress(1, Kind.SERIES, "e1")!!.watched); assertEquals("e2", dao.continuing(1).first().single().key)
     }
 
     @Test fun oddSeriesShapes() = runBlocking {

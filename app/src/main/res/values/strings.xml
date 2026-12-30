@@ -265,5 +265,9 @@
     <string name="category_locked">Its whole category is locked. Unlock it in Settings, under Locked.</string>
     <string name="reminder_private">Something you wanted to watch is about to start</string>
     <string name="pin_edit_hint">OK to hide or lock. Left and right move it up or down.</string>
+    <string name="next_button">Next episode button</string>
+    <string name="next_button_at">Next episode button: %s before the end</string>
+    <string name="next_button_note">How long before the end it appears, in every episode of this series.</string>
+    <string name="by_default">%s (default)</string>
     <string name="my_files">My files</string>
 </resources>

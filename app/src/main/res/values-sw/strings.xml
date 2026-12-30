@@ -264,4 +264,8 @@
     <string name="category_locked">Aina yote imefungwa. Ifungue kwenye Mipangilio, chini ya \"Imefungwa\".</string>
     <string name="reminder_private">Kitu ulichotaka kutazama kinakaribia kuanza</string>
     <string name="pin_edit_hint">OK huficha au hufunga. Kushoto na kulia husogeza juu au chini.</string>
+    <string name="next_button">Kitufe cha kipindi kinachofuata</string>
+    <string name="next_button_at">Kitufe cha kipindi kinachofuata: %s kabla ya mwisho</string>
+    <string name="next_button_note">Muda gani kabla ya mwisho kinaonekana, katika vipindi vyote vya mfululizo huu.</string>
+    <string name="by_default">%s (chaguomsingi)</string>
 </resources>

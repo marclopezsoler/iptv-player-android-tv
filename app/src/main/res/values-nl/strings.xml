@@ -264,4 +264,8 @@
     <string name="category_locked">De hele categorie is vergrendeld. Ontgrendel die in Instellingen, onder ‘Vergrendeld’.</string>
     <string name="reminder_private">Iets wat je wilde kijken begint zo</string>
     <string name="pin_edit_hint">OK om te verbergen of te vergrendelen. Met links en rechts verplaats je omhoog of omlaag.</string>
+    <string name="next_button">Knop voor volgende aflevering</string>
+    <string name="next_button_at">Knop voor volgende aflevering: %s voor het einde</string>
+    <string name="next_button_note">Hoe lang voor het einde hij verschijnt, in alle afleveringen van deze serie.</string>
+    <string name="by_default">%s (standaard)</string>
 </resources>

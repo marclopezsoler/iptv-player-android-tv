@@ -264,4 +264,8 @@
     <string name="category_locked">இதன் முழு வகையும் பூட்டப்பட்டுள்ளது. அமைப்புகள் பகுதியில் \"பூட்டப்பட்டது\" என்பதில் திறக்கலாம்.</string>
     <string name="reminder_private">நீங்கள் பார்க்க விரும்பியது விரைவில் தொடங்குகிறது</string>
     <string name="pin_edit_hint">OK மறைக்கும் அல்லது பூட்டும். இடது, வலது பட்டன்கள் மேலே அல்லது கீழே நகர்த்தும்.</string>
+    <string name="next_button">அடுத்த எபிசோடு பொத்தான்</string>
+    <string name="next_button_at">அடுத்த எபிசோடு பொத்தான்: முடிவுக்கு %s முன்</string>
+    <string name="next_button_note">முடிவுக்கு எவ்வளவு நேரம் முன் இது தோன்றும், இந்தத் தொடரின் எல்லா எபிசோடுகளிலும்.</string>
+    <string name="by_default">%s (இயல்பு)</string>
 </resources>

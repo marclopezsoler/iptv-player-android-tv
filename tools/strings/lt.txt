@@ -263,3 +263,7 @@ lock_now|Užrakinti dabar
 category_locked|Užrakinta visa kategorija. Atrakinkite ją čia: Nustatymai, „Užrakinta“.
 reminder_private|Tuoj prasidės tai, ką norėjote žiūrėti
 pin_edit_hint|OK paslepia arba užrakina. Kairėn ir dešinėn perkelia aukštyn arba žemyn.
+next_button|Kitos serijos mygtukas
+next_button_at|Kitos serijos mygtukas: %s iki pabaigos
+next_button_note|Kiek laiko iki pabaigos jis pasirodo visose šio serialo serijose.
+by_default|%s (numatyta)
