@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefon vas obvesti 5 minut prej, tudi ko je Stream zaprt. Z vklopljeno sinhronizacijo tudi o opomnikih s televizorja.</string>
     <string name="channel_page">Stran kanala</string>
     <string name="channel_page_desc">Pridržite kanal in si oglejte, kaj predvaja zdaj in v naslednjih dneh, nastavite opomnike ali ga dodajte med priljubljene.</string>
+    <string name="calendar_title">Dodaj opomnike v koledar</string>
+    <string name="calendar_desc">Prikažejo se v koledarju, ki ga izberete v tem telefonu, z obvestilom 10 minut prej. Vidi jih vsak, ki vidi ta koledar.</string>
+    <string name="calendar_none">V tej napravi ni koledarja, v katerega bi jih dodali.</string>
+    <string name="calendar_denied">Dovolite dostop do koledarja v nastavitvah Androida.</string>
+    <string name="calendar_tv">V Streamu v telefonu v nastavitvah izberite koledar. Ob vklopljeni sinhronizaciji se tam prikažejo tudi opomniki s televizorja.</string>
 </resources>

@@ -347,4 +347,9 @@
     <string name="reminders_desc">Streamを閉じていても、スマートフォンが5分前にお知らせします。同期をオンにすると、テレビで設定したリマインダーも届きます。</string>
     <string name="channel_page">チャンネルのページ</string>
     <string name="channel_page_desc">チャンネルを長押しすると、現在と今後数日の番組の確認、リマインダーの設定、お気に入りへの追加ができます。</string>
+    <string name="calendar_title">リマインダーをカレンダーに追加</string>
+    <string name="calendar_desc">このスマートフォンで選んだカレンダーに表示され、10分前に通知されます。そのカレンダーを見られる人には表示されます。</string>
+    <string name="calendar_none">この端末には追加できるカレンダーがありません。</string>
+    <string name="calendar_denied">Androidの設定でカレンダーへのアクセスを許可してください。</string>
+    <string name="calendar_tv">スマートフォンのStreamの設定でカレンダーを選びます。同期をオンにすると、テレビで設定したリマインダーも表示されます。</string>
 </resources>

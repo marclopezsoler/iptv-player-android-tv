@@ -346,3 +346,8 @@ coming_up_desc|Cari pertandingan atau acara dan lihat channel yang menayangkanny
 reminders_desc|Ponsel memberi tahu 5 menit sebelumnya, meski Stream ditutup. Jika sinkronisasi aktif, termasuk pengingat yang dipasang di TV.
 channel_page|Halaman channel
 channel_page_desc|Tahan sebuah channel untuk melihat tayangannya sekarang dan beberapa hari ke depan, memasang pengingat, atau menambahkannya ke favorit.
+calendar_title|Tambahkan pengingat ke kalender
+calendar_desc|Pengingat muncul di kalender yang Anda pilih di ponsel ini, dengan pemberitahuan 10 menit sebelumnya. Siapa pun yang dapat melihat kalender itu akan melihatnya.
+calendar_none|Tidak ada kalender di perangkat ini untuk menambahkannya.
+calendar_denied|Izinkan akses ke kalender di setelan Android.
+calendar_tv|Di Stream pada ponsel, pilih kalender di Setelan. Jika sinkronisasi aktif, pengingat dari TV juga muncul di sana.

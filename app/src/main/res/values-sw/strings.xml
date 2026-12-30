@@ -347,4 +347,9 @@
     <string name="reminders_desc">Simu hukuarifu dakika 5 kabla, hata Stream ikiwa imefungwa. Usawazishaji ukiwashwa, pia vikumbusho vilivyowekwa kwenye TV.</string>
     <string name="channel_page">Ukurasa wa chaneli</string>
     <string name="channel_page_desc">Shikilia chaneli ili uone inachoonyesha sasa na siku zijazo, uweke vikumbusho au uiongeze kwenye vipendwa.</string>
+    <string name="calendar_title">Ongeza vikumbusho kwenye kalenda</string>
+    <string name="calendar_desc">Huonekana kwenye kalenda unayochagua katika simu hii, na taarifa dakika 10 kabla. Yeyote anayeweza kuona kalenda hiyo huviona.</string>
+    <string name="calendar_none">Hakuna kalenda kwenye kifaa hiki ya kuviongeza.</string>
+    <string name="calendar_denied">Ruhusu ufikiaji wa kalenda katika mipangilio ya Android.</string>
+    <string name="calendar_tv">Katika Stream kwenye simu, chagua kalenda katika Mipangilio. Usawazishaji ukiwashwa, vikumbusho vilivyowekwa kwenye TV pia huonekana hapo.</string>
 </resources>

@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefonas praneša prieš 5 minutes, net kai „Stream“ uždaryta. Įjungus sinchronizavimą – ir apie televizoriuje nustatytus priminimus.</string>
     <string name="channel_page">Kanalo puslapis</string>
     <string name="channel_page_desc">Palaikykite kanalą, kad pamatytumėte, ką jis rodo dabar ir artimiausiomis dienomis, nustatytumėte priminimus ar pridėtumėte prie mėgstamų.</string>
+    <string name="calendar_title">Pridėti priminimus į kalendorių</string>
+    <string name="calendar_desc">Jie rodomi šiame telefone pasirinktame kalendoriuje su pranešimu prieš 10 minučių. Juos mato visi, kas mato tą kalendorių.</string>
+    <string name="calendar_none">Šiame įrenginyje nėra kalendoriaus, į kurį būtų galima juos pridėti.</string>
+    <string name="calendar_denied">Leiskite prieigą prie kalendoriaus „Android“ nustatymuose.</string>
+    <string name="calendar_tv">Telefone, „Stream“ nustatymuose, pasirinkite kalendorių. Įjungus sinchronizavimą, ten rodomi ir televizoriuje nustatyti priminimai.</string>
 </resources>

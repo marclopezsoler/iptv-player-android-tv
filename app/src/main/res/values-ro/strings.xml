@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefonul te anunță cu 5 minute înainte, chiar dacă Stream este închis. Cu sincronizarea pornită, și pentru mementourile setate pe televizor.</string>
     <string name="channel_page">Pagina canalului</string>
     <string name="channel_page_desc">Ține apăsat pe un canal ca să vezi ce difuzează acum și în zilele următoare, să setezi mementouri sau să îl adaugi la favorite.</string>
+    <string name="calendar_title">Adaugă mementourile într-un calendar</string>
+    <string name="calendar_desc">Apar în calendarul ales pe acest telefon, cu o notificare cu 10 minute înainte. Le vede oricine poate vedea acel calendar.</string>
+    <string name="calendar_none">Pe acest dispozitiv nu există un calendar în care să fie adăugate.</string>
+    <string name="calendar_denied">Permite accesul la calendar în setările Android.</string>
+    <string name="calendar_tv">În Stream pe telefon, alege un calendar în setări. Cu sincronizarea activată, apar acolo și mementourile setate pe televizor.</string>
 </resources>

@@ -346,3 +346,8 @@ coming_up_desc|Keress meccset vagy műsort, és nézd meg, melyik csatornán meg
 reminders_desc|A telefon 5 perccel előtte szól, akkor is, ha a Stream be van zárva. Bekapcsolt szinkronizálással a tévén beállítottakról is.
 channel_page|A csatorna oldala
 channel_page_desc|Tarts lenyomva egy csatornát, hogy lásd, mit ad most és a következő napokban, emlékeztetőt állíts be, vagy a kedvencekhez add.
+calendar_title|Emlékeztetők hozzáadása naptárhoz
+calendar_desc|A telefonon kiválasztott naptárban jelennek meg, 10 perccel korábbi értesítéssel. Mindenki látja őket, aki látja azt a naptárat.
+calendar_none|Ezen az eszközön nincs naptár, amelyhez hozzá lehetne adni őket.
+calendar_denied|Engedélyezd a naptár elérését az Android beállításaiban.
+calendar_tv|A telefonos Stream beállításaiban válassz naptárat. Bekapcsolt szinkronizálással a tévén beállított emlékeztetők is ott jelennek meg.

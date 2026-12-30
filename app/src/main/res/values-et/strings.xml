@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefon annab 5 minutit varem märku ka siis, kui Stream on suletud. Kui sünkroonimine on sees, siis ka teleris seatud meeldetuletustest.</string>
     <string name="channel_page">Kanali leht</string>
     <string name="channel_page_desc">Hoia kanalit all, et näha, mida see praegu ja lähipäevil näitab, seada meeldetuletusi või lisada see lemmikutesse.</string>
+    <string name="calendar_title">Lisa meeldetuletused kalendrisse</string>
+    <string name="calendar_desc">Need ilmuvad selles telefonis valitud kalendrisse, teavitus tuleb 10 minutit varem. Neid näeb igaüks, kes seda kalendrit näeb.</string>
+    <string name="calendar_none">Selles seadmes pole kalendrit, kuhu neid lisada.</string>
+    <string name="calendar_denied">Luba juurdepääs kalendrile Androidi seadetes.</string>
+    <string name="calendar_tv">Vali telefonis Streami seadetes kalender. Kui sünkroonimine on sees, ilmuvad sinna ka teleris seatud meeldetuletused.</string>
 </resources>

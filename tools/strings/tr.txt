@@ -346,3 +346,8 @@ coming_up_desc|Bir maç veya program arayın; şimdi ya da önümüzdeki üç g�
 reminders_desc|Stream kapalıyken bile telefonunuz 5 dakika önce haber verir. Eşitleme açıksa TV'de kurulan hatırlatıcılar da dahildir.
 channel_page|Kanal sayfası
 channel_page_desc|Şimdi ve önümüzdeki günlerde ne olduğunu görmek, hatırlatıcı kurmak veya favorilere eklemek için bir kanalı basılı tutun.
+calendar_title|Hatırlatıcıları bir takvime ekle
+calendar_desc|Bu telefonda seçtiğiniz takvimde görünürler ve 10 dakika önce bildirim gelir. O takvimi görebilen herkes onları görür.
+calendar_none|Bu cihazda eklenebilecekleri bir takvim yok.
+calendar_denied|Android ayarlarından takvime erişim izni verin.
+calendar_tv|Telefondaki Stream'de Ayarlar'dan bir takvim seçin. Eşitleme açıksa TV'de kurulan hatırlatıcılar da orada görünür.

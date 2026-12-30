@@ -346,3 +346,8 @@ coming_up_desc|Busca un partido ou un programa e mira en que canle o dan, agora 
 reminders_desc|O móbil avísate 5 minutos antes, mesmo con Stream pechado. Coa sincronización activada, tamén dos que pos na tele.
 channel_page|Páxina da canle
 channel_page_desc|Mantén premida unha canle para ver que dan agora e nos próximos días, poñer recordatorios ou engadila a favoritos.
+calendar_title|Engadir recordatorios a un calendario
+calendar_desc|Aparecen no calendario que elixas neste móbil, cun aviso 10 minutos antes. Veos calquera que poida ver ese calendario.
+calendar_none|Neste dispositivo non hai ningún calendario onde engadilos.
+calendar_denied|Permite o acceso ao calendario nos axustes de Android.
+calendar_tv|En Stream no móbil, elixe un calendario en Axustes. Coa sincronización activada, tamén aparecen os que pos na tele.

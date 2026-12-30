@@ -347,4 +347,9 @@
     <string name="reminders_desc">Stream kapalıyken bile telefonunuz 5 dakika önce haber verir. Eşitleme açıksa TV\'de kurulan hatırlatıcılar da dahildir.</string>
     <string name="channel_page">Kanal sayfası</string>
     <string name="channel_page_desc">Şimdi ve önümüzdeki günlerde ne olduğunu görmek, hatırlatıcı kurmak veya favorilere eklemek için bir kanalı basılı tutun.</string>
+    <string name="calendar_title">Hatırlatıcıları bir takvime ekle</string>
+    <string name="calendar_desc">Bu telefonda seçtiğiniz takvimde görünürler ve 10 dakika önce bildirim gelir. O takvimi görebilen herkes onları görür.</string>
+    <string name="calendar_none">Bu cihazda eklenebilecekleri bir takvim yok.</string>
+    <string name="calendar_denied">Android ayarlarından takvime erişim izni verin.</string>
+    <string name="calendar_tv">Telefondaki Stream\'de Ayarlar\'dan bir takvim seçin. Eşitleme açıksa TV\'de kurulan hatırlatıcılar da orada görünür.</string>
 </resources>

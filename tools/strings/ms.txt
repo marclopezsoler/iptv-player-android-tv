@@ -346,3 +346,8 @@ coming_up_desc|Cari perlawanan atau rancangan dan lihat saluran yang menyiarkann
 reminders_desc|Telefon memberitahu anda 5 minit sebelumnya, walaupun Stream ditutup. Dengan penyegerakan dihidupkan, termasuk peringatan yang ditetapkan di TV.
 channel_page|Halaman saluran
 channel_page_desc|Tekan lama pada saluran untuk melihat siarannya sekarang dan beberapa hari akan datang, menetapkan peringatan atau menambahkannya ke kegemaran.
+calendar_title|Tambah peringatan pada kalendar
+calendar_desc|Peringatan muncul dalam kalendar yang anda pilih pada telefon ini, dengan pemberitahuan 10 minit sebelumnya. Sesiapa yang boleh melihat kalendar itu akan melihatnya.
+calendar_none|Tiada kalendar pada peranti ini untuk menambahkannya.
+calendar_denied|Benarkan akses kepada kalendar dalam tetapan Android.
+calendar_tv|Dalam Stream pada telefon, pilih kalendar dalam Tetapan. Jika penyegerakan dihidupkan, peringatan dari TV juga muncul di sana.

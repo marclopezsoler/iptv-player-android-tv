@@ -347,4 +347,9 @@
     <string name="reminders_desc">הטלפון מודיע 5 דקות לפני, גם כש-Stream סגור. כשהסנכרון פועל, גם על תזכורות שהוגדרו בטלוויזיה.</string>
     <string name="channel_page">דף הערוץ</string>
     <string name="channel_page_desc">לחצו לחיצה ארוכה על ערוץ כדי לראות מה משודר עכשיו ובימים הקרובים, להגדיר תזכורות או להוסיף אותו למועדפים.</string>
+    <string name="calendar_title">הוספת תזכורות ליומן</string>
+    <string name="calendar_desc">הן מופיעות ביומן שבוחרים בטלפון הזה, עם התראה 10 דקות לפני. כל מי שרואה את היומן רואה אותן.</string>
+    <string name="calendar_none">אין במכשיר הזה יומן שאפשר להוסיף אותן אליו.</string>
+    <string name="calendar_denied">יש לאשר גישה ליומן בהגדרות Android.</string>
+    <string name="calendar_tv">ב-Stream בטלפון, בוחרים יומן בהגדרות. כשהסנכרון פועל, גם תזכורות שהוגדרו בטלוויזיה מופיעות שם.</string>
 </resources>

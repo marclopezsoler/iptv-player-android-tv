@@ -346,3 +346,8 @@ coming_up_desc|Ieškokite rungtynių ar laidos ir sužinokite, kuris kanalas ją
 reminders_desc|Telefonas praneša prieš 5 minutes, net kai „Stream“ uždaryta. Įjungus sinchronizavimą – ir apie televizoriuje nustatytus priminimus.
 channel_page|Kanalo puslapis
 channel_page_desc|Palaikykite kanalą, kad pamatytumėte, ką jis rodo dabar ir artimiausiomis dienomis, nustatytumėte priminimus ar pridėtumėte prie mėgstamų.
+calendar_title|Pridėti priminimus į kalendorių
+calendar_desc|Jie rodomi šiame telefone pasirinktame kalendoriuje su pranešimu prieš 10 minučių. Juos mato visi, kas mato tą kalendorių.
+calendar_none|Šiame įrenginyje nėra kalendoriaus, į kurį būtų galima juos pridėti.
+calendar_denied|Leiskite prieigą prie kalendoriaus „Android“ nustatymuose.
+calendar_tv|Telefone, „Stream“ nustatymuose, pasirinkite kalendorių. Įjungus sinchronizavimą, ten rodomi ir televizoriuje nustatyti priminimai.

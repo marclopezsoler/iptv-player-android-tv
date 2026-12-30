@@ -346,3 +346,8 @@ coming_up_desc|Suche nach einem Spiel oder einer Sendung und sieh, auf welchem S
 reminders_desc|Dein Handy meldet sich 5 Minuten vorher, auch wenn Stream geschlossen ist. Mit eingeschalteter Synchronisierung auch bei Erinnerungen vom Fernseher.
 channel_page|Seite des Senders
 channel_page_desc|Halte einen Sender gedrückt, um zu sehen, was jetzt und in den nächsten Tagen läuft, Erinnerungen zu setzen oder ihn zu den Favoriten hinzuzufügen.
+calendar_title|Erinnerungen in einen Kalender eintragen
+calendar_desc|Sie erscheinen in dem Kalender, den du auf diesem Handy wählst, mit einem Hinweis 10 Minuten vorher. Wer diesen Kalender sehen kann, sieht auch sie.
+calendar_none|Auf diesem Gerät gibt es keinen Kalender dafür.
+calendar_denied|Erlaube den Zugriff auf den Kalender in den Android-Einstellungen.
+calendar_tv|Wähle in Stream auf dem Handy in den Einstellungen einen Kalender. Mit eingeschalteter Synchronisierung erscheinen dort auch Erinnerungen vom Fernseher.

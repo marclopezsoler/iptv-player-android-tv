@@ -347,4 +347,9 @@
     <string name="reminders_desc">Stream이 닫혀 있어도 휴대전화가 5분 전에 알려 줍니다. 동기화를 켜면 TV에서 설정한 알림도 포함됩니다.</string>
     <string name="channel_page">채널 페이지</string>
     <string name="channel_page_desc">채널을 길게 누르면 지금과 앞으로 며칠간의 방송을 보고, 알림을 설정하거나 즐겨찾기에 추가할 수 있습니다.</string>
+    <string name="calendar_title">캘린더에 알림 추가</string>
+    <string name="calendar_desc">이 휴대전화에서 선택한 캘린더에 표시되고 10분 전에 알려 줍니다. 그 캘린더를 볼 수 있는 사람은 누구나 볼 수 있습니다.</string>
+    <string name="calendar_none">이 기기에 추가할 수 있는 캘린더가 없습니다.</string>
+    <string name="calendar_denied">Android 설정에서 캘린더 접근을 허용하세요.</string>
+    <string name="calendar_tv">휴대전화의 Stream 설정에서 캘린더를 선택하세요. 동기화를 켜면 TV에서 설정한 알림도 표시됩니다.</string>
 </resources>

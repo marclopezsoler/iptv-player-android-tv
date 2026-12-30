@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefon powiadomi 5 minut wcześniej, nawet gdy Stream jest zamknięty. Przy włączonej synchronizacji także o przypomnieniach z telewizora.</string>
     <string name="channel_page">Strona kanału</string>
     <string name="channel_page_desc">Przytrzymaj kanał, aby zobaczyć, co nadaje teraz i w najbliższych dniach, ustawić przypomnienia lub dodać go do ulubionych.</string>
+    <string name="calendar_title">Dodawaj przypomnienia do kalendarza</string>
+    <string name="calendar_desc">Pojawiają się w kalendarzu wybranym na tym telefonie, z powiadomieniem 10 minut wcześniej. Widzi je każdy, kto widzi ten kalendarz.</string>
+    <string name="calendar_none">Na tym urządzeniu nie ma kalendarza, do którego można je dodać.</string>
+    <string name="calendar_denied">Zezwól na dostęp do kalendarza w ustawieniach Androida.</string>
+    <string name="calendar_tv">W Stream na telefonie wybierz kalendarz w Ustawieniach. Przy włączonej synchronizacji pojawią się tam też przypomnienia z telewizora.</string>
 </resources>

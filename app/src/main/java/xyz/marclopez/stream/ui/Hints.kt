@@ -37,7 +37,7 @@ import xyz.marclopez.stream.Updates
 enum class Hint { TIPS, NEWS, UPDATE }
 
 /** The version whose news the card tells. Change it only together with [news]. */
-const val NEWS = "2.9.2"
+const val NEWS = "2.10"
 
 /** What to show, if anything. [tips] is "due" for somebody new, "done" afterwards; [news] is the last version told about. */
 fun hintDue(tips: String, news: String): Hint? = when {
@@ -117,8 +117,10 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 @Composable private fun next() = tip(Ph.Next, R.string.next_episode, R.string.news_next_desc)
 @Composable private fun own() = tip(Ph.Gear, R.string.tip_own, R.string.tip_own_desc)
 
+@Composable private fun calendar() = tip(Ph.BellOn, R.string.calendar_title, if (Hand.touch) R.string.calendar_desc else R.string.calendar_tv)
+
 @Composable private fun tips() = if (Hand.touch) listOf(hold(), slide(), send()) else listOf(hold(), last(), own())
-@Composable private fun news() = listOf(tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Up, R.string.make_big, R.string.help_hear_desc), tip(Ph.Cast, R.string.play_from_phone, R.string.arrive_desc))
+@Composable private fun news() = listOf(calendar(), tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Cast, R.string.play_from_phone, R.string.arrive_desc))
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {
@@ -176,7 +178,7 @@ private class Topic(val id: String, val title: String, val tips: List<Tip>)
 private fun topics(): List<Topic> {
     val multi = stringResource(R.string.multiview)
     return listOf(
-        Topic("live", stringResource(R.string.live), listOf(hold(), if (Hand.touch) slide() else last(), tip(Ph.Pause, R.string.help_pause, R.string.help_pause_desc), tip(Ph.Guide, R.string.guide, if (Hand.touch) R.string.help_guide_touch else R.string.help_guide_desc))),
+        Topic("live", stringResource(R.string.live), listOf(hold(), if (Hand.touch) slide() else last(), tip(Ph.Pause, R.string.help_pause, R.string.help_pause_desc), tip(Ph.Guide, R.string.guide, if (Hand.touch) R.string.help_guide_touch else R.string.help_guide_desc), calendar())),
         Topic("multi", multi, listOf(tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Up, R.string.make_big, R.string.help_hear_desc))),
         Topic("lists", stringResource(R.string.my_lists) + " · " + stringResource(R.string.favourites), listOf(lists(), tip(Ph.HeartOn, R.string.favourites, R.string.help_fav_desc), tip(Ph.Tv, R.string.your_channels, R.string.help_yours_desc))),
         Topic("films", stringResource(R.string.films) + " · " + stringResource(R.string.series), listOf(tracks(), next(), Tip(Ph.Skip, stringResource(R.string.speed), "0.75× – 2×"))),

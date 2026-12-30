@@ -346,3 +346,8 @@ coming_up_desc|Bilatu partida edo saio bat eta ikusi zein kanaletan ematen duten
 reminders_desc|Mugikorrak 5 minutu lehenago abisatzen dizu, Stream itxita badago ere. Sinkronizazioa aktibatuta, telebistan jarritakoez ere bai.
 channel_page|Kanalaren orria
 channel_page_desc|Eduki sakatuta kanal bat orain eta hurrengo egunetan zer ematen duen ikusteko, gogorarazpenak jartzeko edo gogokoetara gehitzeko.
+calendar_title|Gehitu gogorarazpenak egutegi batera
+calendar_desc|Mugikor honetan aukeratzen duzun egutegian agertzen dira, 10 minutu lehenagoko abisuarekin. Egutegi hori ikus dezakeen edonork ikusten ditu.
+calendar_none|Gailu honetan ez dago haiek gehitzeko egutegirik.
+calendar_denied|Baimendu egutegirako sarbidea Android-en ezarpenetan.
+calendar_tv|Mugikorreko Stream-en, aukeratu egutegi bat Ezarpenetan. Sinkronizazioa aktibatuta, telebistan jarritakoak ere hor agertzen dira.

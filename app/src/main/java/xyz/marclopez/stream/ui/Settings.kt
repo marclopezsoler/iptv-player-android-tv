@@ -1,6 +1,8 @@
 package xyz.marclopez.stream.ui
 
 import kotlinx.coroutines.flow.combine
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import xyz.marclopez.stream.Updates
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.lazy.items
@@ -117,6 +119,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 Setting(m, "arrival", title, null, stringResource(prefs.arrival.label)) { nav.push(Route.Choose(title, options, prefs.arrival.name) { prefs.arrival = Arrival.valueOf(it) }) }
             }
             Setting(m, "sync", stringResource(R.string.sync), stringResource(R.string.sync_desc), LocalApp.current.nearby.trusted.count { it.sync }.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Sync) }
+            if (Hand.touch) CalendarSetting(m)
             Setting(m, "startLast", stringResource(R.string.start_last), null, on = prefs.startLast) { prefs.startLast = !prefs.startLast }
             Setting(m, "decode", stringResource(R.string.always_decode), stringResource(R.string.always_decode_desc), on = prefs.alwaysDecode) { prefs.alwaysDecode = !prefs.alwaysDecode }
         },
@@ -190,6 +193,26 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         SideMenu(m, ids, here, names, name, Modifier.focusProperties { onExit = away }, if (toTabs == null) 22.dp else MenuSpace + 10.dp, top = 66.dp, onLook = { if (it != here) { look(it); wanted = it } }, onEnter = { id -> scope.launch { doors.getOrPut(id) { FocusRequester() }.eventually { here == id } } })
         list(Modifier.weight(1f).fillMaxHeight().focusProperties { onExit = away }.focusGroup())
     }
+}
+
+/** Android asks for the permission only when the viewer turns this on. */
+@Composable
+private fun CalendarSetting(m: ScreenMemory) {
+    val app = LocalApp.current; val nav = LocalNav.current; val prefs = app.prefs
+    val scope = rememberCoroutineScope()
+    val title = stringResource(R.string.calendar_title); val off = stringResource(R.string.off); val text = stringResource(R.string.calendar_desc)
+    val none = stringResource(R.string.calendar_none); val denied = stringResource(R.string.calendar_denied)
+    fun choose() { scope.launch {
+        val all = app.diary.calendars()
+        if (all.isEmpty()) { app.notice.value = none; return@launch }
+        val options = listOf(Option("", off)) + all.map { Option("${it.id}", if (it.name == it.account || it.account.isEmpty()) it.name else "${it.name} · ${it.account}") }
+        nav.push(Route.Choose(title, options, prefs.calendar?.toString().orEmpty()) { key ->
+            prefs.calendarName = all.find { "${it.id}" == key }?.name.orEmpty(); prefs.calendar = key.toLongOrNull()
+            app.scope.launch { app.diary.keep() }
+        })
+    } }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (app.diary.allowed()) choose() else app.notice.value = denied }
+    Setting(m, "calendar", title, text, if (prefs.calendar != null && app.diary.allowed()) prefs.calendarName else off) { if (app.diary.allowed()) choose() else ask.launch(xyz.marclopez.stream.Diary.ASKS) }
 }
 
 /** What kind of source a profile is. */

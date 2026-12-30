@@ -346,3 +346,8 @@ coming_up_desc|Meklējiet spēli vai raidījumu un uzziniet, kurā kanālā to r
 reminders_desc|Tālrunis paziņo 5 minūtes iepriekš, pat ja Stream ir aizvērts. Ja sinhronizācija ir ieslēgta, arī par televizorā iestatītajiem atgādinājumiem.
 channel_page|Kanāla lapa
 channel_page_desc|Turiet kanālu, lai redzētu, ko tas rāda tagad un tuvākajās dienās, iestatītu atgādinājumus vai pievienotu to izlasei.
+calendar_title|Pievienot atgādinājumus kalendāram
+calendar_desc|Tie parādās kalendārā, ko izvēlaties šajā tālrunī, ar paziņojumu 10 minūtes iepriekš. Tos redz ikviens, kas redz šo kalendāru.
+calendar_none|Šajā ierīcē nav kalendāra, kuram tos pievienot.
+calendar_denied|Atļaujiet piekļuvi kalendāram Android iestatījumos.
+calendar_tv|Tālruņa Stream iestatījumos izvēlieties kalendāru. Ja sinhronizācija ir ieslēgta, tur parādās arī televizorā iestatītie atgādinājumi.

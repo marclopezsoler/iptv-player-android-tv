@@ -347,4 +347,9 @@
     <string name="reminders_desc">Je telefoon waarschuwt je 5 minuten van tevoren, ook als Stream gesloten is. Met synchronisatie aan ook voor herinneringen van de tv.</string>
     <string name="channel_page">Pagina van de zender</string>
     <string name="channel_page_desc">Houd een zender ingedrukt om te zien wat er nu en de komende dagen op is, herinneringen in te stellen of hem aan je favorieten toe te voegen.</string>
+    <string name="calendar_title">Herinneringen aan een agenda toevoegen</string>
+    <string name="calendar_desc">Ze verschijnen in de agenda die je op deze telefoon kiest, met een melding 10 minuten vooraf. Iedereen die die agenda kan zien, ziet ze.</string>
+    <string name="calendar_none">Er is op dit apparaat geen agenda om ze aan toe te voegen.</string>
+    <string name="calendar_denied">Geef toegang tot de agenda in de instellingen van Android.</string>
+    <string name="calendar_tv">Kies in Stream op je telefoon een agenda bij Instellingen. Met synchronisatie aan verschijnen herinneringen van de tv daar ook.</string>
 </resources>

@@ -346,3 +346,8 @@ coming_up_desc|Zoek een wedstrijd of programma en zie op welke zender het is, nu
 reminders_desc|Je telefoon waarschuwt je 5 minuten van tevoren, ook als Stream gesloten is. Met synchronisatie aan ook voor herinneringen van de tv.
 channel_page|Pagina van de zender
 channel_page_desc|Houd een zender ingedrukt om te zien wat er nu en de komende dagen op is, herinneringen in te stellen of hem aan je favorieten toe te voegen.
+calendar_title|Herinneringen aan een agenda toevoegen
+calendar_desc|Ze verschijnen in de agenda die je op deze telefoon kiest, met een melding 10 minuten vooraf. Iedereen die die agenda kan zien, ziet ze.
+calendar_none|Er is op dit apparaat geen agenda om ze aan toe te voegen.
+calendar_denied|Geef toegang tot de agenda in de instellingen van Android.
+calendar_tv|Kies in Stream op je telefoon een agenda bij Instellingen. Met synchronisatie aan verschijnen herinneringen van de tv daar ook.

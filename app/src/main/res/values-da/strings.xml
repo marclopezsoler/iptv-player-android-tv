@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefonen giver besked 5 minutter før, også når Stream er lukket. Med synkronisering slået til gælder det også påmindelser fra tv\'et.</string>
     <string name="channel_page">Kanalens side</string>
     <string name="channel_page_desc">Hold på en kanal for at se, hvad den viser nu og de næste dage, sætte påmindelser eller føje den til favoritter.</string>
+    <string name="calendar_title">Føj påmindelser til en kalender</string>
+    <string name="calendar_desc">De vises i den kalender, du vælger på denne telefon, med en besked 10 minutter før. Alle, der kan se kalenderen, kan se dem.</string>
+    <string name="calendar_none">Der er ingen kalender på enheden at føje dem til.</string>
+    <string name="calendar_denied">Giv adgang til kalenderen i Androids indstillinger.</string>
+    <string name="calendar_tv">Vælg en kalender under Indstillinger i Stream på telefonen. Med synkronisering slået til vises påmindelser fra tv\'et også der.</string>
 </resources>

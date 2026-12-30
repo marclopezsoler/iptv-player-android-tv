@@ -347,4 +347,9 @@
     <string name="reminders_desc">تلفن ۵ دقیقه قبل خبر می‌دهد، حتی وقتی Stream بسته است. با روشن بودن همگام‌سازی، یادآورهای تنظیم‌شده روی تلویزیون را هم.</string>
     <string name="channel_page">صفحهٔ کانال</string>
     <string name="channel_page_desc">کانالی را نگه دارید تا ببینید اکنون و در روزهای آینده چه پخش می‌کند، یادآور بگذارید یا آن را به علاقه‌مندی‌ها اضافه کنید.</string>
+    <string name="calendar_title">افزودن یادآورها به تقویم</string>
+    <string name="calendar_desc">در تقویمی که در این گوشی انتخاب می‌کنید نمایش داده می‌شوند و 10 دقیقه قبل اعلان می‌آید. هر کس آن تقویم را ببیند، آن‌ها را هم می‌بیند.</string>
+    <string name="calendar_none">در این دستگاه تقویمی برای افزودن آن‌ها نیست.</string>
+    <string name="calendar_denied">در تنظیمات Android اجازهٔ دسترسی به تقویم را بدهید.</string>
+    <string name="calendar_tv">در Stream گوشی، از تنظیمات یک تقویم انتخاب کنید. با روشن بودن همگام‌سازی، یادآورهای تلویزیون هم آنجا نمایش داده می‌شوند.</string>
 </resources>

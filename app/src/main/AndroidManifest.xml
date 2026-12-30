@@ -23,6 +23,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- So that a reminder comes on time. Without it Android may be late. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Only asked for on a phone, when you choose a calendar to add reminders to. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <queries>
         <!-- To know whether the device has a speech app for searching by voice. -->
         <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>

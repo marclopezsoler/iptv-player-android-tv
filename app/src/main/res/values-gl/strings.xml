@@ -347,4 +347,9 @@
     <string name="reminders_desc">O móbil avísate 5 minutos antes, mesmo con Stream pechado. Coa sincronización activada, tamén dos que pos na tele.</string>
     <string name="channel_page">Páxina da canle</string>
     <string name="channel_page_desc">Mantén premida unha canle para ver que dan agora e nos próximos días, poñer recordatorios ou engadila a favoritos.</string>
+    <string name="calendar_title">Engadir recordatorios a un calendario</string>
+    <string name="calendar_desc">Aparecen no calendario que elixas neste móbil, cun aviso 10 minutos antes. Veos calquera que poida ver ese calendario.</string>
+    <string name="calendar_none">Neste dispositivo non hai ningún calendario onde engadilos.</string>
+    <string name="calendar_denied">Permite o acceso ao calendario nos axustes de Android.</string>
+    <string name="calendar_tv">En Stream no móbil, elixe un calendario en Axustes. Coa sincronización activada, tamén aparecen os que pos na tele.</string>
 </resources>

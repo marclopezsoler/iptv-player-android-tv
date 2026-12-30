@@ -347,4 +347,9 @@
     <string name="reminders_desc">El mòbil t\'avisa 5 minuts abans, fins i tot amb Stream tancat. Amb la sincronització activada, també dels que poses a la tele.</string>
     <string name="channel_page">Pàgina del canal</string>
     <string name="channel_page_desc">Mantén premut un canal per veure què fa ara i els pròxims dies, posar recordatoris o afegir-lo a preferits.</string>
+    <string name="calendar_title">Afegir recordatoris a un calendari</string>
+    <string name="calendar_desc">Apareixen al calendari que triïs en aquest mòbil, amb un avís 10 minuts abans. Els veu tothom qui pugui veure aquell calendari.</string>
+    <string name="calendar_none">En aquest dispositiu no hi ha cap calendari on afegir-los.</string>
+    <string name="calendar_denied">Permet l\'accés al calendari a la configuració d\'Android.</string>
+    <string name="calendar_tv">A Stream al mòbil, tria un calendari a Configuració. Amb la sincronització activada, també hi apareixen els que poses a la tele.</string>
 </resources>

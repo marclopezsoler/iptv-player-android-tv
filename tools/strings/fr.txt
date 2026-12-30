@@ -346,3 +346,8 @@ coming_up_desc|Cherchez un match ou une émission et voyez sur quelle chaîne, m
 reminders_desc|Votre téléphone vous prévient 5 minutes avant, même quand Stream est fermé. Avec la synchronisation activée, aussi pour les rappels ajoutés sur la télé.
 channel_page|Page de la chaîne
 channel_page_desc|Maintenez l’appui sur une chaîne pour voir ce qu’elle diffuse maintenant et les prochains jours, créer des rappels ou l’ajouter aux favoris.
+calendar_title|Ajouter les rappels à un agenda
+calendar_desc|Ils apparaissent dans l'agenda choisi sur ce téléphone, avec une alerte 10 minutes avant. Toute personne qui voit cet agenda les voit.
+calendar_none|Aucun agenda sur cet appareil où les ajouter.
+calendar_denied|Autorisez l'accès à l'agenda dans les paramètres d'Android.
+calendar_tv|Dans Stream sur votre téléphone, choisissez un agenda dans les paramètres. Avec la synchronisation, les rappels créés sur la télé y apparaissent aussi.

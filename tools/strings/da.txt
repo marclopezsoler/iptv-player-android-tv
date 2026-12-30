@@ -346,3 +346,8 @@ coming_up_desc|Søg efter en kamp eller et program, og se hvilken kanal der vise
 reminders_desc|Telefonen giver besked 5 minutter før, også når Stream er lukket. Med synkronisering slået til gælder det også påmindelser fra tv'et.
 channel_page|Kanalens side
 channel_page_desc|Hold på en kanal for at se, hvad den viser nu og de næste dage, sætte påmindelser eller føje den til favoritter.
+calendar_title|Føj påmindelser til en kalender
+calendar_desc|De vises i den kalender, du vælger på denne telefon, med en besked 10 minutter før. Alle, der kan se kalenderen, kan se dem.
+calendar_none|Der er ingen kalender på enheden at føje dem til.
+calendar_denied|Giv adgang til kalenderen i Androids indstillinger.
+calendar_tv|Vælg en kalender under Indstillinger i Stream på telefonen. Med synkronisering slået til vises påmindelser fra tv'et også der.

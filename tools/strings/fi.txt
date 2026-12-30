@@ -346,3 +346,8 @@ coming_up_desc|Hae ottelua tai ohjelmaa ja katso, miltä kanavalta se tulee, nyt
 reminders_desc|Puhelin ilmoittaa 5 minuuttia ennen, vaikka Stream olisi suljettu. Kun synkronointi on päällä, myös televisiossa asetetuista muistutuksista.
 channel_page|Kanavan sivu
 channel_page_desc|Paina kanavaa pitkään, niin näet, mitä se näyttää nyt ja lähipäivinä, ja voit asettaa muistutuksia tai lisätä sen suosikkeihin.
+calendar_title|Lisää muistutukset kalenteriin
+calendar_desc|Ne näkyvät tässä puhelimessa valitsemassasi kalenterissa, ja ilmoitus tulee 10 minuuttia ennen. Kaikki, jotka näkevät kalenterin, näkevät ne.
+calendar_none|Tässä laitteessa ei ole kalenteria, johon ne voisi lisätä.
+calendar_denied|Salli kalenterin käyttö Androidin asetuksissa.
+calendar_tv|Valitse kalenteri puhelimen Streamin asetuksissa. Kun synkronointi on päällä, myös televisiossa asetetut muistutukset näkyvät siellä.

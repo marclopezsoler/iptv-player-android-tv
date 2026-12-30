@@ -347,4 +347,9 @@
     <string name="reminders_desc">Aabisuhan ka ng telepono 5 minuto bago magsimula, kahit sarado ang Stream. Kapag naka-on ang pag-sync, pati ang mga paalalang itinakda sa TV.</string>
     <string name="channel_page">Pahina ng channel</string>
     <string name="channel_page_desc">Pindutin nang matagal ang isang channel para makita ang palabas ngayon at sa mga susunod na araw, magtakda ng paalala, o idagdag ito sa mga paborito.</string>
+    <string name="calendar_title">Idagdag ang mga paalala sa kalendaryo</string>
+    <string name="calendar_desc">Lumalabas ang mga ito sa kalendaryong pipiliin mo sa teleponong ito, na may abiso 10 minuto bago magsimula. Makikita ito ng sinumang nakakakita sa kalendaryong iyon.</string>
+    <string name="calendar_none">Walang kalendaryo sa device na ito na mapagdaragdagan.</string>
+    <string name="calendar_denied">Payagan ang access sa kalendaryo sa mga setting ng Android.</string>
+    <string name="calendar_tv">Sa Stream sa telepono, pumili ng kalendaryo sa Mga Setting. Kapag naka-on ang pag-sync, lumalabas din doon ang mga paalalang itinakda sa TV.</string>
 </resources>

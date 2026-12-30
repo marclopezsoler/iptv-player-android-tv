@@ -21,7 +21,7 @@ class Rounds : JobService() {
     override fun onStartJob(p: JobParameters): Boolean {
         val app = application as StreamApp
         if (app.prefs.closed || app.nearby.trusted.none { it.sync }) return false
-        work = app.scope.launch { try { app.nearby.syncAll(app.repo.book, 15_000); xyz.marclopez.stream.Bell.ring(app) } finally { jobFinished(p, false) } }
+        work = app.scope.launch { try { app.nearby.syncAll(app.repo.book, 15_000); xyz.marclopez.stream.announce(app) } finally { jobFinished(p, false) } }
         return true
     }
 

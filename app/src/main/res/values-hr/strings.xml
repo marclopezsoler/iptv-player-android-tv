@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefon vas obavještava 5 minuta prije, čak i kad je Stream zatvoren. Uz uključenu sinkronizaciju i za podsjetnike s televizora.</string>
     <string name="channel_page">Stranica kanala</string>
     <string name="channel_page_desc">Zadržite kanal da vidite što prikazuje sada i sljedećih dana, postavite podsjetnike ili ga dodate u favorite.</string>
+    <string name="calendar_title">Dodaj podsjetnike u kalendar</string>
+    <string name="calendar_desc">Pojavljuju se u kalendaru koji odabereš na ovom telefonu, uz obavijest 10 minuta prije. Vidi ih svatko tko vidi taj kalendar.</string>
+    <string name="calendar_none">Na ovom uređaju nema kalendara u koji bi se dodali.</string>
+    <string name="calendar_denied">Dopusti pristup kalendaru u postavkama Androida.</string>
+    <string name="calendar_tv">U Streamu na telefonu odaberi kalendar u postavkama. Uz uključenu sinkronizaciju ondje se pojavljuju i podsjetnici s televizora.</string>
 </resources>

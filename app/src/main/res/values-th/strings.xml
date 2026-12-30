@@ -347,4 +347,9 @@
     <string name="reminders_desc">โทรศัพท์จะแจ้งล่วงหน้า 5 นาที แม้ปิด Stream อยู่ เมื่อเปิดการซิงค์ จะรวมการเตือนที่ตั้งบนทีวีด้วย</string>
     <string name="channel_page">หน้าของช่อง</string>
     <string name="channel_page_desc">กดช่องค้างไว้เพื่อดูว่าตอนนี้และในอีกไม่กี่วันข้างหน้ามีอะไรออกอากาศ ตั้งการเตือน หรือเพิ่มในรายการโปรด</string>
+    <string name="calendar_title">เพิ่มการเตือนลงในปฏิทิน</string>
+    <string name="calendar_desc">จะแสดงในปฏิทินที่คุณเลือกบนโทรศัพท์เครื่องนี้ พร้อมแจ้งเตือนล่วงหน้า 10 นาที ทุกคนที่เห็นปฏิทินนั้นจะเห็นการเตือนด้วย</string>
+    <string name="calendar_none">อุปกรณ์นี้ไม่มีปฏิทินให้เพิ่ม</string>
+    <string name="calendar_denied">อนุญาตให้เข้าถึงปฏิทินในการตั้งค่าของ Android</string>
+    <string name="calendar_tv">ใน Stream บนโทรศัพท์ เลือกปฏิทินในการตั้งค่า เมื่อเปิดการซิงค์ การเตือนที่ตั้งบนทีวีจะแสดงที่นั่นด้วย</string>
 </resources>

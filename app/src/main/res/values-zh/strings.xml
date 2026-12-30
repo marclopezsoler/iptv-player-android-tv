@@ -347,4 +347,9 @@
     <string name="reminders_desc">即使 Stream 已关闭，手机也会提前 5 分钟通知你。开启同步后，也包括在电视上设置的提醒。</string>
     <string name="channel_page">频道页面</string>
     <string name="channel_page_desc">长按频道，即可查看现在和未来几天的节目、设置提醒或加入收藏。</string>
+    <string name="calendar_title">将提醒添加到日历</string>
+    <string name="calendar_desc">提醒会显示在你在此手机上选择的日历中，并提前 10 分钟通知。能看到该日历的人都能看到这些提醒。</string>
+    <string name="calendar_none">此设备上没有可添加提醒的日历。</string>
+    <string name="calendar_denied">请在 Android 设置中允许访问日历。</string>
+    <string name="calendar_tv">在手机上的 Stream 设置中选择一个日历。开启同步后，在电视上设置的提醒也会显示在其中。</string>
 </resources>

@@ -346,3 +346,8 @@ coming_up_desc|搜尋比賽或節目，看看現在或未來三天在哪個頻�
 reminders_desc|即使 Stream 已關閉，手機也會提前 5 分鐘通知你。開啟同步後，也包括在電視上設定的提醒。
 channel_page|頻道頁面
 channel_page_desc|長按頻道，即可查看現在和未來幾天的節目、設定提醒或加入最愛。
+calendar_title|將提醒加入日曆
+calendar_desc|提醒會顯示在你於這支手機選擇的日曆中，並提前 10 分鐘通知。能看到該日曆的人都能看到這些提醒。
+calendar_none|這部裝置上沒有可加入提醒的日曆。
+calendar_denied|請在 Android 設定中允許存取日曆。
+calendar_tv|在手機上的 Stream 設定中選擇日曆。開啟同步後，在電視上設定的提醒也會顯示在其中。

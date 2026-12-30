@@ -347,4 +347,9 @@
     <string name="reminders_desc">Mugikorrak 5 minutu lehenago abisatzen dizu, Stream itxita badago ere. Sinkronizazioa aktibatuta, telebistan jarritakoez ere bai.</string>
     <string name="channel_page">Kanalaren orria</string>
     <string name="channel_page_desc">Eduki sakatuta kanal bat orain eta hurrengo egunetan zer ematen duen ikusteko, gogorarazpenak jartzeko edo gogokoetara gehitzeko.</string>
+    <string name="calendar_title">Gehitu gogorarazpenak egutegi batera</string>
+    <string name="calendar_desc">Mugikor honetan aukeratzen duzun egutegian agertzen dira, 10 minutu lehenagoko abisuarekin. Egutegi hori ikus dezakeen edonork ikusten ditu.</string>
+    <string name="calendar_none">Gailu honetan ez dago haiek gehitzeko egutegirik.</string>
+    <string name="calendar_denied">Baimendu egutegirako sarbidea Android-en ezarpenetan.</string>
+    <string name="calendar_tv">Mugikorreko Stream-en, aukeratu egutegi bat Ezarpenetan. Sinkronizazioa aktibatuta, telebistan jarritakoak ere hor agertzen dira.</string>
 </resources>

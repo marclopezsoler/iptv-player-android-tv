@@ -346,3 +346,8 @@ coming_up_desc|Cerca un partit o un programa i mira a quin canal el fan, ara o e
 reminders_desc|El mòbil t'avisa 5 minuts abans, fins i tot amb Stream tancat. Amb la sincronització activada, també dels que poses a la tele.
 channel_page|Pàgina del canal
 channel_page_desc|Mantén premut un canal per veure què fa ara i els pròxims dies, posar recordatoris o afegir-lo a preferits.
+calendar_title|Afegir recordatoris a un calendari
+calendar_desc|Apareixen al calendari que triïs en aquest mòbil, amb un avís 10 minuts abans. Els veu tothom qui pugui veure aquell calendari.
+calendar_none|En aquest dispositiu no hi ha cap calendari on afegir-los.
+calendar_denied|Permet l'accés al calendari a la configuració d'Android.
+calendar_tv|A Stream al mòbil, tria un calendari a Configuració. Amb la sincronització activada, també hi apareixen els que poses a la tele.

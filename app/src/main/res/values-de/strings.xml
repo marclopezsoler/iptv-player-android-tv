@@ -347,4 +347,9 @@
     <string name="reminders_desc">Dein Handy meldet sich 5 Minuten vorher, auch wenn Stream geschlossen ist. Mit eingeschalteter Synchronisierung auch bei Erinnerungen vom Fernseher.</string>
     <string name="channel_page">Seite des Senders</string>
     <string name="channel_page_desc">Halte einen Sender gedrückt, um zu sehen, was jetzt und in den nächsten Tagen läuft, Erinnerungen zu setzen oder ihn zu den Favoriten hinzuzufügen.</string>
+    <string name="calendar_title">Erinnerungen in einen Kalender eintragen</string>
+    <string name="calendar_desc">Sie erscheinen in dem Kalender, den du auf diesem Handy wählst, mit einem Hinweis 10 Minuten vorher. Wer diesen Kalender sehen kann, sieht auch sie.</string>
+    <string name="calendar_none">Auf diesem Gerät gibt es keinen Kalender dafür.</string>
+    <string name="calendar_denied">Erlaube den Zugriff auf den Kalender in den Android-Einstellungen.</string>
+    <string name="calendar_tv">Wähle in Stream auf dem Handy in den Einstellungen einen Kalender. Mit eingeschalteter Synchronisierung erscheinen dort auch Erinnerungen vom Fernseher.</string>
 </resources>

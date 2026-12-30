@@ -347,4 +347,9 @@
     <string name="reminders_desc">Il telefono ti avvisa 5 minuti prima, anche con Stream chiuso. Con la sincronizzazione attiva, anche per i promemoria impostati sulla TV.</string>
     <string name="channel_page">Pagina del canale</string>
     <string name="channel_page_desc">Tieni premuto un canale per vedere cosa trasmette ora e nei prossimi giorni, impostare promemoria o aggiungerlo ai preferiti.</string>
+    <string name="calendar_title">Aggiungi i promemoria a un calendario</string>
+    <string name="calendar_desc">Compaiono nel calendario che scegli su questo telefono, con un avviso 10 minuti prima. Li vede chiunque possa vedere quel calendario.</string>
+    <string name="calendar_none">Su questo dispositivo non c\'è un calendario a cui aggiungerli.</string>
+    <string name="calendar_denied">Consenti l\'accesso al calendario nelle impostazioni di Android.</string>
+    <string name="calendar_tv">In Stream sul telefono, scegli un calendario nelle impostazioni. Con la sincronizzazione attiva compaiono anche i promemoria impostati sulla TV.</string>
 </resources>

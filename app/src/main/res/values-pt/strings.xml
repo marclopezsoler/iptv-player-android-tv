@@ -347,4 +347,9 @@
     <string name="reminders_desc">O telemóvel avisa-o 5 minutos antes, mesmo com o Stream fechado. Com a sincronização ligada, também dos lembretes definidos na TV.</string>
     <string name="channel_page">Página do canal</string>
     <string name="channel_page_desc">Mantenha premido um canal para ver o que dá agora e nos próximos dias, definir lembretes ou adicioná-lo aos favoritos.</string>
+    <string name="calendar_title">Adicionar lembretes a um calendário</string>
+    <string name="calendar_desc">Aparecem no calendário que escolher neste telemóvel, com um aviso 10 minutos antes. Quem puder ver esse calendário também os vê.</string>
+    <string name="calendar_none">Neste dispositivo não há um calendário onde os adicionar.</string>
+    <string name="calendar_denied">Permita o acesso ao calendário nas definições do Android.</string>
+    <string name="calendar_tv">No Stream do telemóvel, escolha um calendário nas definições. Com a sincronização ligada, os lembretes criados na TV também aparecem lá.</string>
 </resources>

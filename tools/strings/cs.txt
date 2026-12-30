@@ -346,3 +346,8 @@ coming_up_desc|Vyhledejte zápas nebo pořad a zjistěte, na kterém kanálu bě
 reminders_desc|Telefon vás upozorní 5 minut předem, i když je Stream zavřený. Se zapnutou synchronizací i na připomenutí z televize.
 channel_page|Stránka kanálu
 channel_page_desc|Podržením kanálu zobrazíte, co běží teď a v příštích dnech, nastavíte připomenutí nebo ho přidáte k oblíbeným.
+calendar_title|Přidávat připomenutí do kalendáře
+calendar_desc|Objeví se v kalendáři, který na tomto telefonu vyberete, s upozorněním 10 minut předem. Uvidí je každý, kdo vidí tento kalendář.
+calendar_none|V tomto zařízení není kalendář, do kterého by se dala přidat.
+calendar_denied|Povolte přístup ke kalendáři v nastavení Androidu.
+calendar_tv|Ve Streamu v telefonu vyberte v Nastavení kalendář. Se zapnutou synchronizací se tam objeví i připomenutí z televize.

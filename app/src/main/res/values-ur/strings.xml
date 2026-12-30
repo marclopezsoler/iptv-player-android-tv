@@ -347,4 +347,9 @@
     <string name="reminders_desc">Stream بند ہو تب بھی فون 5 منٹ پہلے بتاتا ہے۔ سنک آن ہو تو ٹی وی پر لگائی گئی یاد دہانیاں بھی۔</string>
     <string name="channel_page">چینل کا صفحہ</string>
     <string name="channel_page_desc">کسی چینل کو دبا کر رکھیں اور دیکھیں کہ ابھی اور اگلے دنوں میں کیا ہے، یاد دہانی لگائیں یا اسے پسندیدہ میں شامل کریں۔</string>
+    <string name="calendar_title">یاد دہانیاں کیلنڈر میں شامل کریں</string>
+    <string name="calendar_desc">یہ اس فون پر آپ کے منتخب کردہ کیلنڈر میں نظر آتی ہیں، اور 10 منٹ پہلے اطلاع ملتی ہے۔ جو بھی وہ کیلنڈر دیکھ سکتا ہے، انہیں دیکھتا ہے۔</string>
+    <string name="calendar_none">اس آلے پر کوئی کیلنڈر نہیں جس میں انہیں شامل کیا جا سکے۔</string>
+    <string name="calendar_denied">Android کی ترتیبات میں کیلنڈر تک رسائی کی اجازت دیں۔</string>
+    <string name="calendar_tv">فون پر Stream کی ترتیبات میں کیلنڈر منتخب کریں۔ ہم آہنگی آن ہو تو TV پر لگائی گئی یاد دہانیاں بھی وہاں نظر آتی ہیں۔</string>
 </resources>

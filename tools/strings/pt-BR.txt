@@ -346,3 +346,8 @@ coming_up_desc|Busque um jogo ou programa e veja em qual canal ele passa, agora 
 reminders_desc|O celular avisa 5 minutos antes, mesmo com o Stream fechado. Com a sincronização ativada, também dos lembretes criados na TV.
 channel_page|Página do canal
 channel_page_desc|Segure um canal para ver o que passa agora e nos próximos dias, criar lembretes ou adicioná-lo aos favoritos.
+calendar_title|Adicionar lembretes a uma agenda
+calendar_desc|Eles aparecem na agenda que você escolher neste celular, com um aviso 10 minutos antes. Quem puder ver essa agenda também os vê.
+calendar_none|Não há uma agenda neste dispositivo para adicioná-los.
+calendar_denied|Permita o acesso à agenda nas configurações do Android.
+calendar_tv|No Stream do celular, escolha uma agenda nas configurações. Com a sincronização ativada, os lembretes criados na TV também aparecem lá.

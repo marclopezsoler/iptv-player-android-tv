@@ -348,4 +348,9 @@
     <string name="reminders_desc">Your phone tells you 5 minutes before, even with Stream closed. With syncing on, that includes reminders set on the TV.</string>
     <string name="channel_page">Channel page</string>
     <string name="channel_page_desc">Hold a channel to see what it shows now and in the next days, set reminders or add it to favourites.</string>
+    <string name="calendar_title">Add reminders to a calendar</string>
+    <string name="calendar_desc">They appear in the calendar you choose on this phone, with a notice 10 minutes before. Anyone who can see that calendar sees them.</string>
+    <string name="calendar_none">There is no calendar on this device to add them to.</string>
+    <string name="calendar_denied">Allow access to the calendar in Android\'s settings.</string>
+    <string name="calendar_tv">In Stream on your phone, choose a calendar in Settings. With syncing on, reminders set on the TV appear there too.</string>
 </resources>

@@ -347,4 +347,9 @@
     <string name="reminders_desc">Telefon vás upozorní 5 minut předem, i když je Stream zavřený. Se zapnutou synchronizací i na připomenutí z televize.</string>
     <string name="channel_page">Stránka kanálu</string>
     <string name="channel_page_desc">Podržením kanálu zobrazíte, co běží teď a v příštích dnech, nastavíte připomenutí nebo ho přidáte k oblíbeným.</string>
+    <string name="calendar_title">Přidávat připomenutí do kalendáře</string>
+    <string name="calendar_desc">Objeví se v kalendáři, který na tomto telefonu vyberete, s upozorněním 10 minut předem. Uvidí je každý, kdo vidí tento kalendář.</string>
+    <string name="calendar_none">V tomto zařízení není kalendář, do kterého by se dala přidat.</string>
+    <string name="calendar_denied">Povolte přístup ke kalendáři v nastavení Androidu.</string>
+    <string name="calendar_tv">Ve Streamu v telefonu vyberte v Nastavení kalendář. Se zapnutou synchronizací se tam objeví i připomenutí z televize.</string>
 </resources>

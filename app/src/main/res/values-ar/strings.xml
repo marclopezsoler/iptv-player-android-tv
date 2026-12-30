@@ -347,4 +347,9 @@
     <string name="reminders_desc">يخبرك هاتفك قبل البدء بخمس دقائق، حتى وStream مغلق. ومع تفعيل المزامنة، يشمل ذلك التذكيرات المضبوطة على التلفاز.</string>
     <string name="channel_page">صفحة القناة</string>
     <string name="channel_page_desc">اضغط مطولًا على قناة لترى ما تعرضه الآن وفي الأيام القادمة، ولضبط التذكيرات أو إضافتها إلى المفضلة.</string>
+    <string name="calendar_title">إضافة التذكيرات إلى تقويم</string>
+    <string name="calendar_desc">تظهر في التقويم الذي تختاره على هذا الهاتف، مع تنبيه قبل 10 دقائق. ويراها كل من يمكنه رؤية ذلك التقويم.</string>
+    <string name="calendar_none">لا يوجد على هذا الجهاز تقويم لإضافتها إليه.</string>
+    <string name="calendar_denied">اسمح بالوصول إلى التقويم في إعدادات Android.</string>
+    <string name="calendar_tv">في Stream على هاتفك، اختر تقويمًا من الإعدادات. ومع تفعيل المزامنة، تظهر فيه أيضًا التذكيرات المضبوطة على التلفاز.</string>
 </resources>
