@@ -50,6 +50,11 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 
 ## Install
 
+- Fire TV Stick, step by step: https://stream.marclopez.xyz/install/fire-tv/
+- Chromecast and Google TV, step by step: https://stream.marclopez.xyz/install/google-tv/
+- TVs with Android TV, step by step: https://stream.marclopez.xyz/install/android-tv/
+- TV boxes, step by step: https://stream.marclopez.xyz/install/tv-box/
+- Android phone or tablet, step by step: https://stream.marclopez.xyz/install/phone/
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.

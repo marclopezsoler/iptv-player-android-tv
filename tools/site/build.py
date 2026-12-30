@@ -2,6 +2,7 @@
 """Writes the website into docs/: one plain page per language, plus what search engines and AI crawlers look for."""
 import json, os, re, subprocess
 from pages import write_pages
+from devices import DEVICES, KINDS, links
 from texts import T, NAMES
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DOCS = os.path.join(HERE, "../../docs")
@@ -31,7 +32,7 @@ for l, t in T.items():
     v["sources"] = tabs([("live", a["live"], t["live"]), ("radio", {"ca": "Ràdio", "zh": "广播"}.get(l, "Radio"), t["radio"]), ("guide", a["guide"], t["guide"]), ("films", a["films"], t["films"])])
     v["powers"] = tabs([("multi", a["multiview"], t["multi"]), ("now", a["now_on_tv"], t["nowp"]), ("pause", t["tpause"], t["pause"]), ("remind", t["tremind"], t["remind"])])
     v["say0"] = t["say"][0]
-    v.update(n1=a["free"], n2=a["xtream"], n3=a["m3u_link"], n4=a["m3u_file"], n5=a["my_files"], how=t["how"])
+    v.update(n1=a["free"], n2=a["xtream"], n3=a["m3u_link"], n4=a["m3u_file"], n5=a["my_files"], how=t["how"], devices=links(l))
     v["table"] = "\n".join(f'      <tr><th scope="row">{x}</th><td>{y}</td></tr>' for x, y in t["rows"])
     more = t["feats"][:4] + t["more"] + t["feats"][4:]
     v["features"] = tabs([(img, x, y) for img, (x, y) in zip(("sync", "remind", "lock", "files", "search", "trailer", "last", "sleep", "fav", "resume", "audio", "past", "dolby", "rate", "profiles", "cats"), more, strict=True)]); v["feat0"] = more[0][1]
@@ -44,10 +45,10 @@ for l, t in T.items():
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], page)
     write("index.html" if l == "en" else f"{l}/index.html", out)
 
-small = write_pages({x: NAMES[x] for x in T}, SITE, write, app)
+small = write_pages({x: NAMES[x] for x in T}, SITE, write, app, APK)
 at = lambda l, page: SITE + ("/" if l == "en" else f"/{l}/") + (page and page + "/")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(f"<url><loc>{at(l, page)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{at(x, page)}"/>' for x in T) + "</url>" for page in ["", *small] for l in T) + "\n</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 e = T["en"]; plain = lambda s: re.sub("<[^>]+>", "", s).replace("&nbsp;", " ")
-write("llms.txt", f"# Stream\n\n> {e['desc']} Licensed under GPL-3.0.\n\n{plain(e['f1'])}\n\n## What it does\n\n- {plain(e['openp'])}\n- {e['live']}\n- {e['films']}\n- Multiview: {e['multi']}\n- Now on TV: {e['nowp']}\n- Pause live TV: {e['pause']}\n- Reminders: {e['remind']}\n- " + "\n- ".join(f"{x}: {y}" for x, y in e["more"] + e["feats"]) + "\n- Layouts: Dock, Rows, Tiles. 49 interface languages.\n- Style: " + e['say'][0] + "\n- Phones: " + e['phonep'] + "\n- Needs Android 9 or later. Tested on a Chromecast with Google TV.\n\n## Privacy: what each party can see\n\n- Us: Nothing\n" + "\n".join(f"- {x}: {plain(y)}" for x, y in e["rows"]) + f"\n\n{e['key']}\n\n## Install\n\n- On the TV, with the Downloader app: {SITE.removeprefix('https://')}/tv\n- With Obtainium, for updates: {REPO}\n- On an Android phone or tablet: open {SITE} there and press the download button. The same file works on both.\n- File: {APK} (version {VERSION}, {DATE}, SHA-256 {SHA})\n\n## How to connect\n\n{e['connp']}\n\n- Free channels: {e['c1']}\n- Xtream Codes: {e['c2'].rstrip(':')}, for example tv.example.com:8080.\n- M3U link: {e['c3']}\n- M3U file: {e['c4']}\n\n{plain(e['connn'])}\n\n## Links\n\n- [Source code]({REPO})\n- [Privacy and security in detail]({REPO}#privacy-and-security)\n- [Report a problem]({REPO}/issues)\n- [Legal note]({SITE}/legal/)\n\n## Languages\n\n" + "\n".join(f"- [{NAMES[x]}]({url(x)})" for x in T) + "\n")
+write("llms.txt", f"# Stream\n\n> {e['desc']} Licensed under GPL-3.0.\n\n{plain(e['f1'])}\n\n## What it does\n\n- {plain(e['openp'])}\n- {e['live']}\n- {e['films']}\n- Multiview: {e['multi']}\n- Now on TV: {e['nowp']}\n- Pause live TV: {e['pause']}\n- Reminders: {e['remind']}\n- " + "\n- ".join(f"{x}: {y}" for x, y in e["more"] + e["feats"]) + "\n- Layouts: Dock, Rows, Tiles. 49 interface languages.\n- Style: " + e['say'][0] + "\n- Phones: " + e['phonep'] + "\n- Needs Android 9 or later. Tested on a Chromecast with Google TV.\n\n## Privacy: what each party can see\n\n- Us: Nothing\n" + "\n".join(f"- {x}: {plain(y)}" for x, y in e["rows"]) + f"\n\n{e['key']}\n\n## Install\n\n" + "".join(f"- {n}, step by step: {SITE}/install/{k}/\n" for k, n in zip(KINDS, DEVICES["en"]["names"])) + f"- On the TV, with the Downloader app: {SITE.removeprefix('https://')}/tv\n- With Obtainium, for updates: {REPO}\n- On an Android phone or tablet: open {SITE} there and press the download button. The same file works on both.\n- File: {APK} (version {VERSION}, {DATE}, SHA-256 {SHA})\n\n## How to connect\n\n{e['connp']}\n\n- Free channels: {e['c1']}\n- Xtream Codes: {e['c2'].rstrip(':')}, for example tv.example.com:8080.\n- M3U link: {e['c3']}\n- M3U file: {e['c4']}\n\n{plain(e['connn'])}\n\n## Links\n\n- [Source code]({REPO})\n- [Privacy and security in detail]({REPO}#privacy-and-security)\n- [Report a problem]({REPO}/issues)\n- [Legal note]({SITE}/legal/)\n\n## Languages\n\n" + "\n".join(f"- [{NAMES[x]}]({url(x)})" for x in T) + "\n")
 print("wrote", ", ".join(T))

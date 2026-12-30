@@ -118,7 +118,7 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 @Composable private fun own() = tip(Ph.Gear, R.string.tip_own, R.string.tip_own_desc)
 
 @Composable private fun tips() = if (Hand.touch) listOf(hold(), slide(), send()) else listOf(hold(), last(), own())
-@Composable private fun news() = listOf(tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Up, R.string.make_big, R.string.help_hear_desc), tip(Ph.Cast, R.string.play_from_phone, R.string.arrive_desc), tip(Ph.Info, R.string.channel_page, R.string.channel_page_desc), tip(Ph.BellOn, R.string.reminders, R.string.reminders_desc))
+@Composable private fun news() = listOf(tip(Ph.Grid, R.string.multiview, R.string.help_multi_desc), tip(Ph.Up, R.string.make_big, R.string.help_hear_desc), tip(Ph.Cast, R.string.play_from_phone, R.string.arrive_desc))
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {
