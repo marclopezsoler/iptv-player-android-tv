@@ -150,7 +150,6 @@ td{font-size:clamp(.9rem,2vh,1.075rem);line-height:1.4;color:var(--mute)}
 h3{font-size:clamp(1.4rem,2.3vw,2rem);font-weight:650;letter-spacing:-.03em;line-height:1.1}
 .ways .type{font:600 1.125rem/1.4 ui-monospace,Menlo,monospace;background:var(--box);padding:.7em .9em;border-radius:.6rem;overflow-wrap:anywhere;user-select:all}
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.ways.four{grid-template-columns:repeat(4,1fr);column-gap:clamp(1.2rem,2.5vw,2.5rem)}}
 .in .lead{max-width:46em;margin-top:clamp(.8rem,2vh,1.5rem)}
 .in .note{max-width:52em}
 
@@ -324,11 +323,12 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
 
   <section class="in" id="connect">
     <div><h2>{{conn}}</h2><p class="lead">{{connp}}</p></div>
-    <div class="ways four">
+    <div class="ways">
       <div><h3>{{n1}}</h3><p>{{c1}}</p></div>
       <div><h3>{{n2}}</h3><p>{{c2}}</p><p class="type">tv.example.com:8080</p></div>
       <div><h3>{{n3}}</h3><p>{{c3}}</p><p class="type">example.com/list.m3u</p></div>
       <div><h3>{{n4}}</h3><p>{{c4}}</p></div>
+      <div><h3>{{n5}}</h3><p>{{c5}} <a href="{{base}}server/">{{how}}</a></p></div>
     </div>
     <p class="note">{{connn}}</p>
   </section>
@@ -402,7 +402,7 @@ function rise(h){
   const last=h.lastChild&&h.lastChild.firstChild;if(last)last.addEventListener('animationend',()=>{h.innerHTML=whole;h.classList.remove('rising')},{once:true});else{h.innerHTML=whole;h.classList.remove('rising')}
 }
 if(window.IntersectionObserver&&window.Intl&&Intl.Segmenter&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
-  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,.four>div,.note,.lead,.say,.acts .btn,footer');
+  const things=document.querySelectorAll('section h2,.names button,.screen,.cap,.top p,.who>p,caption,tr,.kind button,.put h3,.put li,.other>div,#connect .ways>div,.note,.lead,.say,.acts .btn,footer');
   const seen=new IntersectionObserver(all=>{
     let k=0;for(const {target:e,isIntersecting:here,boundingClientRect:b} of all){
       if(!here){if(b.height&&b.bottom<0){seen.unobserve(e);e.classList.remove('wait')}continue}

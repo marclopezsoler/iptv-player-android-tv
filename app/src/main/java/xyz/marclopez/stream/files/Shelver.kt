@@ -34,13 +34,16 @@ class Shelver(private val place: String, private val name: String, private val s
         val films = entries.filter { !it.folder && isVideo(it) }
         entries.filter { !it.folder && Still.isPicture(it.name) }.let { if (it.isNotEmpty()) pictures[path] = it }
         val season = path.lastOrNull()?.let(::seasonOf)
+        // "Film A (2019)/Film A (2019).mkv": such a folder holds one film, and is no category.
+        val folder = TitleCleaner.clean(title(path.lastOrNull().orEmpty()))
+        val single = path.size == 1 && (films.any { same(TitleCleaner.clean(title(it.name.substringBeforeLast('.'))).title, folder.title) } || (films.size == 1 && folder.year != null))
         val numbers = if (season == null) emptyMap() else number(films)
         for (f in films) {
             if (videos >= MOST) return
             videos++
             val base = f.name.substringBeforeLast('.')
             val ref = M3uParser.episodeOf(base)
-            if (season != null || ref != null) episode(path, f, ref, season, numbers[f.name]) else film(path, f, films.size == 1)
+            if (season != null || ref != null) episode(path, f, ref, season, numbers[f.name]) else film(path, f, films.size == 1, if (single) null else path.firstOrNull())
         }
         if (path.size < DEEPEST) for (d in entries) if (d.folder && videos < MOST) folder(store, path + d.name)
     }
@@ -54,11 +57,11 @@ class Shelver(private val place: String, private val name: String, private val s
 
     private fun address(path: List<String>, e: Entry) = Still.address(FileKey.make(place, (path + e.name).joinToString("/")), e.changed)
 
-    private suspend fun film(path: List<String>, f: Entry, alone: Boolean) {
+    private suspend fun film(path: List<String>, f: Entry, alone: Boolean, top: String?) {
         val beside = pictures[path].orEmpty()
         // "folder.jpg" beside many films is a picture of none of them.
         val picture = Still.named(f.name, beside) ?: if (alone && path.isNotEmpty()) Still.general(beside) else null
-        val group = category(Kind.MOVIE, path.firstOrNull())
+        val group = category(Kind.MOVIE, top)
         sink.item(RemoteItem(Kind.MOVIE, FileKey.make(place, (path + f.name).joinToString("/")), title(f.name.substringBeforeLast('.')), group, videos, poster = address(path, picture ?: f), added = f.changed, ext = extension(f.name)))
     }
 
@@ -115,6 +118,7 @@ class Shelver(private val place: String, private val name: String, private val s
             val before = n.substring(0, cut.range.first).trim(*edges, '(', '[')
             return if (before.isEmpty()) n else listOfNotNull(before, sharp.find(n, cut.range.first)?.value).joinToString(" ")
         }
+        private fun same(a: String, b: String) = TitleCleaner.normalise(a).let { it.isNotEmpty() && it == TitleCleaner.normalise(b) }
         private fun episodeTitle(rest: String): String {
             val t = title(" $rest").trim(*edges)
             return if (t.isEmpty() || sharp.matchEntire(t) != null) "" else TitleCleaner.clean(t).title.takeIf { it != "?" }.orEmpty()

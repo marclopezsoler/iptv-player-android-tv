@@ -48,6 +48,11 @@ class FilesTest {
         assertEquals("mkv", s.items.first { "Film A" in it.rawTitle }.ext)
     }
 
+    @Test fun aFolderOfOneFilmIsNotACategory() {
+        val s = shelve("Film A (2019)/Film A (2019).mkv", "Film A (2019)/extra.mkv", "Film.B.2020.1080p/film.b.2020.1080p.mkv", "Film C (2021)/abc.mkv", "Action/Film D (2018)/Film D (2018).mkv", "Drama/Film E.mkv")
+        assertEquals(mapOf("Film A" to "My server", "extra" to "My server", "film b" to "My server", "abc" to "My server", "Film D" to "Action", "Film E" to "Drama"), s.items.associate { title(it).title to s.categoryOf(it) })
+    }
+
     @Test fun episodesAreGrouped() {
         val s = shelve("Show 1/Season 1/S01E02.mkv", "Show 1/Season 1/03 - Name.mkv", "Show.1.S01E04.1080p.mkv")
         assertEquals(listOf("Show 1"), s.items.map { title(it).title })

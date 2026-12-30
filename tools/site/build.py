@@ -22,7 +22,7 @@ def write(path, text):
     path = os.path.join(DOCS, path); os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w", encoding="utf-8").write(text)
 
 for l, t in T.items():
-    assert t.keys() == T["en"].keys() and len(t["rows"]) == 7 and len(t["say"]) == 3 and len(t["feats"]) == 10 and len(t["more"]) == 4, l
+    assert t.keys() == T["en"].keys() and len(t["rows"]) == 8 and len(t["say"]) == 3 and len(t["feats"]) == 11 and len(t["more"]) == 4, l
     a = app(l); v = {k: x for k, x in t.items() if isinstance(x, str)}
     v["w2a"] = t["w2a"].format(o=link("https://obtainium.imranr.dev", "Obtainium")); v["w3a"] = t["w3a"].format(d=link(FILE, t["w3d"]))
     v["by"] = t["by"].format(m=link("https://marclopez.xyz", "Marc López"))
@@ -31,10 +31,10 @@ for l, t in T.items():
     v["sources"] = tabs([("live", a["live"], t["live"]), ("radio", {"ca": "Ràdio", "zh": "广播"}.get(l, "Radio"), t["radio"]), ("guide", a["guide"], t["guide"]), ("films", a["films"], t["films"])])
     v["powers"] = tabs([("multi", a["multiview"], t["multi"]), ("now", a["now_on_tv"], t["nowp"]), ("pause", t["tpause"], t["pause"]), ("remind", t["tremind"], t["remind"])])
     v["say0"] = t["say"][0]
-    v.update(n1=a["free"], n2=a["xtream"], n3=a["m3u_link"], n4=a["m3u_file"])
+    v.update(n1=a["free"], n2=a["xtream"], n3=a["m3u_link"], n4=a["m3u_file"], n5=a["my_files"], how=t["how"])
     v["table"] = "\n".join(f'      <tr><th scope="row">{x}</th><td>{y}</td></tr>' for x, y in t["rows"])
-    more = t["feats"][:2] + t["more"] + t["feats"][2:]
-    v["features"] = tabs([(img, x, y) for img, (x, y) in zip(("sync", "lock", "search", "trailer", "last", "sleep", "fav", "resume", "audio", "past", "dolby", "rate", "profiles", "cats"), more, strict=True)]); v["feat0"] = more[0][1]
+    more = t["feats"][:3] + t["more"] + t["feats"][3:]
+    v["features"] = tabs([(img, x, y) for img, (x, y) in zip(("sync", "lock", "files", "search", "trailer", "last", "sleep", "fav", "resume", "audio", "past", "dolby", "rate", "profiles", "cats"), more, strict=True)]); v["feat0"] = more[0][1]
     v["alternates"] = "\n".join(f'<link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{url(x)}">' for x in T) + f'\n<link rel="alternate" hreflang="x-default" href="{url("en")}">'
     v["languages"] = " ".join(f'<a href="{"/" if x == "en" else f"/{x}/"}" lang="{x}" hreflang="{x}" data-lang="{x}"{" aria-current=page" if x == l else ""}>{NAMES[x]}</a>' for x in T)
     v["ld"] = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stream", "description": t["desc"], "url": url(l), "inLanguage": l, "keywords": t["keys"], "alternateName": "Stream IPTV player", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 9+, Android TV 9+, Google TV",
@@ -44,7 +44,7 @@ for l, t in T.items():
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], page)
     write("index.html" if l == "en" else f"{l}/index.html", out)
 
-small = write_pages({x: NAMES[x] for x in T}, SITE, write)
+small = write_pages({x: NAMES[x] for x in T}, SITE, write, app)
 at = lambda l, page: SITE + ("/" if l == "en" else f"/{l}/") + (page and page + "/")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(f"<url><loc>{at(l, page)}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{at(x, page)}"/>' for x in T) + "</url>" for page in ["", *small] for l in T) + "\n</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

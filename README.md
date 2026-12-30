@@ -4,7 +4,7 @@
 
 [![Downloads](docs/stats/badge.svg)](https://stream.marclopez.xyz/stats/)
 
-A private, open source IPTV app for Android TV, Google TV, Chromecast with Google TV, and Android phones and tablets. It plays free TV and radio, M3U playlists and Xtream Codes services, with a TV guide (EPG), films and series, and nobody in between.
+A private, open source IPTV app for Android TV, Google TV, Chromecast with Google TV, and Android phones and tablets. It plays free TV and radio, M3U playlists, Xtream Codes services and your own films from a computer at home, with a TV guide (EPG), films and series, and nobody in between.
 
 Website: https://stream.marclopez.xyz
 
@@ -58,6 +58,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 ## Features
 
 - **Sync between devices**: start a film on one screen and continue on another. Favourites, lists, history and where you stopped are kept alike over your own Wi-Fi, with no server and no account. Off by default; [how to turn it on](#sync-between-devices)
+- **My files**: play your own films and series from a computer or NAS at home, from the phone or TV itself, or from a USB drive, and share them between your devices; [how to set it up](#my-files)
 - **PIN lock**: choose what needs a PIN, from a whole category to a single film, series or channel. One PIN opens everything, and leaving the app locks it again. Off by default; [how it works](#pin-lock)
 - **Favourites on every screen**: Films, Series and Live each start with their own
 - **Play on TV**: send what you are watching on the phone to Stream on the TV
@@ -79,7 +80,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - A side menu lists every category of films, series and channels
 - Three layouts (dock, rows, tiles) and three styles (Stream, liquid glass, minimal), under Settings > Appearance
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
-- Built-in player: resume, audio and subtitle choice, and the next episode offered over the last half minute, with a countdown
+- Built-in player: resume, audio and subtitle choice, and the next episode offered near the end, with a countdown. Choose when the button appears, from 10 seconds to 5 minutes before the end, for each series with the timer button on its page; your synced devices follow
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
 - Can show what you were watching on the TV's home screen, ready to resume (off by default)
@@ -104,7 +105,7 @@ Downloader and Obtainium are made by others, with their own privacy rules. Downl
 
 ## Connect
 
-Open Stream and choose one of four ways in. Add more later in Settings; each one is a separate profile.
+Open Stream and choose one of five ways in. Add more later in Settings; each one is a separate profile.
 
 | Way in | What you need | |
 |---|---|---|
@@ -112,6 +113,7 @@ Open Stream and choose one of four ways in. Add more later in Settings; each one
 | Xtream Codes | Server address, username and password | Your provider gives you these. The address looks like `tv.example.com:8080` |
 | M3U link | One long address | Type it whole. If it contains a username and password, Stream offers Xtream Codes, which loads more. A guide link is optional |
 | M3U file | A `.m3u` file on the TV | Open it with a file manager and choose Stream. It asks before adding it |
+| My files | Your own films | On a computer at home, on this device or on a USB drive. [How to set it up](#my-files) |
 
 - Typing is easier from a phone: the remote in the Google TV app has a keyboard.
 - Leave out `http://` and `https://`, and Stream tries the encrypted connection first.
@@ -135,8 +137,77 @@ What you watch, like or add to a list is then sent straight to the other device:
 - With Stream closed, a phone makes a round about every 15 minutes while on Wi-Fi. Android decides the exact moment and may delay it to save battery.
 - TVs in different homes are kept alike by a phone that is paired with both.
 - Everybody who uses the same login shares one history. If two devices changed the same thing, the latest change wins.
-- Not synced: M3U playlists, your login, settings and searches. "Close session" pauses it on that device.
+- Not synced: M3U playlists, your provider's login, settings and searches. Folders of [your own films](#my-files) are only shared if you say so. "Close session" pauses it on that device.
 - Guest and hotel networks often keep devices from seeing each other, and then it cannot work.
+
+## My files
+
+Your own films and series, in the same place as everything else: with artwork, search, subtitles, favourites and "Continue watching".
+
+![My files: films from a computer at home, sorted by its folders](docs/images/files.jpg)
+
+| Where they are | How |
+|---|---|
+| A computer or NAS at home | Share the folder on your network (SMB), then Add profile > My files > Folder on another computer. Computers that announce themselves are listed; for the rest, type the name or address |
+| The phone or TV, or a USB drive in it | Folder on this device. On a TV that has no window to choose a folder, Stream lists the videos Android has found on that drive |
+| One film | One film. It stays in Stream until you remove it. You can also open a video from another app with Stream |
+
+Settings > Folders and drives lists them all, and adds or removes them. **Stream only ever reads**: it cannot change or delete a file, and removing a folder from Stream does not touch it.
+
+### Set up the computer
+
+The same steps, in seven languages: [stream.marclopez.xyz/server](https://stream.marclopez.xyz/server/).
+
+Make a user just for Stream, who can only read that folder. The login you type on the TV is then worth nothing anywhere else.
+
+**Windows 10 and 11**
+
+1. Right-click Start and open Terminal (or PowerShell) as administrator. Type `net user stream * /add` and choose a password.
+2. Right-click the folder with your films, Properties > Sharing > Share. Type `stream`, press Add, leave it on "Read" and press Share.
+3. In Settings > Network & internet, open your network's properties: it has to be a private network.
+4. The computer's name is under Settings > System > About. Its address is in `ipconfig`, after "IPv4".
+
+**Linux** (Debian, Ubuntu; on others the first command and the name of the service differ)
+
+```
+sudo apt install -y samba
+sudo useradd -M -s /usr/sbin/nologin stream
+sudo smbpasswd -a stream
+sudo nano /etc/samba/smb.conf
+```
+
+Add this at the end, with your own folder and your own user name in place of `anna`:
+
+```
+[Films]
+path = /home/anna/Films
+read only = yes
+valid users = stream
+force user = anna
+```
+
+Then `sudo systemctl restart smbd`. If you use the ufw firewall: `sudo ufw allow from 192.168.0.0/16 to any port 445 proto tcp`, with your own network's addresses. `hostname -I` shows the computer's address.
+
+**Mac or NAS**: turn on file sharing (SMB) in its settings, add the folder, and give a new user read-only access to it. On a Mac, also turn on that user under the options for Windows file sharing.
+
+**Never open port 445 to the internet** in your router. Stream does not need it, and only connects to addresses inside a home network.
+
+### Good to know
+
+- The first folder level becomes the categories. A film may have its own folder, with a `poster.jpg` and subtitle files beside it. Without a picture, Stream takes one from the film.
+- Names like `Film (2019).mkv` give the title and the year. `S01E02` or a folder called `Season 1` makes a series.
+- Films are listed as of the last look, when you open Stream (at most once an hour) or with "Refresh now". A computer that is asleep loses nothing from the list.
+- SMB 2 and 3 are supported. SMB 1 is refused because it is not safe.
+- At most 20,000 videos per folder, 12 levels deep. Files are played as they are, without converting: what a device cannot decode does not play, and a large film needs good Wi-Fi.
+
+### Share them between your devices
+
+Open a folder in Settings > Folders and drives and turn on "Share with my devices". Every device you [sync](#sync-between-devices) with then lists and plays its films, also those you pair later.
+
+- **Files on the phone or TV itself** are read from it while they play, over your own Wi-Fi, encrypted and with no server. A phone answers while Stream is open. "Also while Stream is closed" keeps it answering, with a notification that has a Stop button.
+- **A folder on a computer**: your devices get its address and connect to the computer themselves. Stream asks separately whether to send the login too. A login that was sent cannot be taken back, only changed on the computer.
+- The PIN lock of one device does not count on another.
+- Unpairing a device, or turning sharing off, ends its access to the files here at once. The folder leaves its list when the two next connect.
 
 ## PIN lock
 
@@ -175,8 +246,11 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown (can be turned off) | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |
 | GitHub | Only when you press "Check for updates", and when you then choose to update | Your IP address and the version you download |
-| Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your login or an address |
-| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your login or an address |
+| A computer or NAS at home | Only if you add one of its folders: on refresh, while you play from it, and for its pictures | The device's address inside your network, the login you typed for it, and the files it opens |
+| Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your provider's login or an address |
+| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
+
+To list computers in your home, the "Folder on another computer" screen asks your network who shares folders, while it is open. Stream only connects to such a computer at an address inside a home network.
 
 Your internet provider can see which servers the TV connects to and, wherever a source uses plain `http`, everything that is sent, login included. No player can hide your IP address from the server it plays from. Requests carry no name, no identifier and no cookies: servers only see the name of the network library, which many apps share.
 
@@ -185,6 +259,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 ### Your keys
 
 - Your account is encrypted on the device (AES-256-GCM): name, server address, username, password, playlist links and expiry date. The key is created on the TV and held by the Android Keystore, which does not let apps read it out, not even this one. Stream addresses from your own playlists, which often contain a login or a token, are encrypted too. Imported playlist files are deleted once read.
+- The logins, addresses and names of your own folders are encrypted in the same way. A connection with a login is signed, and encrypted if the computer can; the list of folders says when it is not encrypted. A folder open to everybody, without a login, has neither. A login sent to a paired device travels encrypted and is kept encrypted there.
 - There is no recovery and no copy. If the TV is reset, you log in again.
 - Not encrypted: the names of channels and films, artwork links (which can show the provider's address, but not your login), favourites and history. Other apps cannot read them.
 - Many providers only offer `http`, in which case your login travels unencrypted between the TV and the provider, and no player can change that. If you type a server without `http://` or `https://`, the encrypted connection is tried first. The app marks unencrypted profiles under Settings, and moves them to the encrypted address by itself if the provider has one that works. The mark describes the provider's own address: a provider can still send the video itself from somewhere else, without encryption.
@@ -201,7 +276,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - Reminders are kept on the TV only, and so are your last eight searches per profile, which "Clear viewing history" also deletes.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
-- Playlists can only point to network addresses, never to files on the TV. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
+- Playlists can only point to network addresses, never to files on the TV or to your own folders. Downloads have size limits, and a playlist sent by another app is added only after you confirm.
 - Showing what you were watching on the TV's home screen is off by default. If you turn it on, the app writes titles, progress and a picture to Android TV's shared Watch Next list, which the home screen app can read; on most TVs that app is Google's. The picture is the artwork, or a still of the video taken on the TV. No adult content, hidden categories, addresses or logins are written.
 - The media library's reports to Android's own playback statistics, which are on by default, are switched off.
 - The app file contains no hidden data for Google: the encrypted library list that Android's build tools add by default is left out.

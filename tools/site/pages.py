@@ -1,5 +1,6 @@
-"""The two small pages, each at one address per language: /legal/ and /es/legal/, /stats/ and /es/stats/. build.py calls write_pages()."""
+"""The small pages, each at one address per language: /legal/ and /es/legal/, /stats/ and /es/stats/, /server/ and /es/server/. build.py calls write_pages()."""
 import json, os, re
+from server import SERVER, guide
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ISSUES = "https://github.com/marclopezsoler/iptv-player-android-tv/issues"
@@ -71,18 +72,19 @@ STATS = {
  "zh": {"h": "总下载量", "days": "每日总量", "by": "按版本", "on": "更新于", "n1": "这是下载次数，不是人数。更新、重复下载、机器人和我们自己的检查也计算在内。", "n2": "由 GitHub 统计。我们每天以及每次发布新版本时保存日期、版本和次数，不保存任何下载者的信息。", "csv": "全部数据", "err": "无法加载数据。"},
 }
 
-def write_pages(names, site, write):
+def write_pages(names, site, write, app):
     """Returns the paths written, for the sitemap."""
     shell = open(os.path.join(HERE, "small.html"), encoding="utf-8").read(); chart = open(os.path.join(HERE, "stats.html"), encoding="utf-8").read()
-    assert LEGAL.keys() == STATS.keys() == names.keys()
+    assert LEGAL.keys() == STATS.keys() == SERVER.keys() == names.keys()
     fill = lambda s, v: re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], s)
     code = lambda l: "zh-Hans" if l == "zh" else l
-    for page in ("legal", "stats"):
+    for page in ("legal", "stats", "server"):
         path = lambda l: f"/{page}/" if l == "en" else f"/{l}/{page}/"
         for l in names:
             if page == "legal":
                 title, parts, words = LEGAL[l]; desc = parts[0][1]
                 body = f"<main class=legal>\n<h1>{title}</h1>\n" + "\n".join(f"<h2>{h}</h2>\n<p>{t.format(l=LISTS, i=f'<a href={chr(34)}{ISSUES}{chr(34)}>{words}</a>')}</p>" for h, t in parts) + f"\n<p>{DATED[l]}</p>\n</main>"
+            elif page == "server": title, desc, body = SERVER[l]["title"], SERVER[l]["desc"], guide(l, app(l))
             else:
                 w = STATS[l]; title, desc = w["h"], w["n2"]; body = fill(chart, {**w, "words": json.dumps({"on": w["on"], "err": w["err"]}, ensure_ascii=False)})
             write(path(l).strip("/") + "/index.html", fill(shell, {
@@ -90,4 +92,4 @@ def write_pages(names, site, write):
                 "connect": " connect-src 'self';" if page == "stats" else "",
                 "alternates": "\n".join(f'<link rel="alternate" hreflang="{code(x)}" href="{site}{path(x)}">' for x in names) + f'\n<link rel="alternate" hreflang="x-default" href="{site}{path("en")}">',
                 "languages": " ".join(f'<a href="{path(x)}" lang="{code(x)}" hreflang="{code(x)}" data-lang="{x}"{" aria-current=page" if x == l else ""}>{names[x]}</a>' for x in names)}))
-    return ["legal", "stats"]
+    return ["legal", "stats", "server"]
