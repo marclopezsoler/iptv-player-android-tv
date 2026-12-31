@@ -313,11 +313,11 @@ private fun AskScreen(m: ScreenMemory, r: Route.Ask, onExit: () -> Unit) {
 private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Profile>, onExit: () -> Unit) {
     val nav = LocalNav.current
     // Free channels come without films or series, so there is only one place to go.
-    val tabs = LocalProfile.current.login.tabs
+    val tabs = LocalProfile.current.tabs
     // Another layout starts afresh, at its own home.
     remember(Look.view) { if (m.values.put("view", Look.view) != Look.view && m.values["tabs"] != null) { for (k in listOf("tabs", "tab", "left")) m.values.remove(k); m.pending = null } }
-    var tab by remember { mutableStateOf(m.values["tab"] as Tab? ?: tabs.first()) }
-    val tiles = Look.view == View.TILES && tabs.size == Tab.entries.size
+    var tab by remember { mutableStateOf((m.values["tab"] as Tab?)?.takeIf { it in tabs } ?: tabs.first()) }
+    val tiles = Look.view == View.TILES && Tab.HOME in tabs
     val bar = !tiles
     val above = Look.view == View.ROWS
     val memories = remember(Look.view) { @Suppress("UNCHECKED_CAST") (m.values.getOrPut("tabs") { Tab.entries.associateWith { ScreenMemory() } } as Map<Tab, ScreenMemory>) }
@@ -332,6 +332,8 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
     var focusIn by remember { mutableStateOf(false) }
     var moved by remember { mutableIntStateOf(0) }
     fun go(t: Tab) { memories.getValue(t).let { it.pending = it.last }; if (t == Tab.SEARCH) typeNow.value = true; tab = t; m.values["tab"] = t; moved++ }
+    // Its section turned out to be empty.
+    if (tab !in tabs) go(tabs.first())
     // Without a menu to hold it meanwhile, the focus follows once the new section has something to give it to.
     LaunchedEffect(moved) {
         if (moved > 0) repeat(60) { n ->

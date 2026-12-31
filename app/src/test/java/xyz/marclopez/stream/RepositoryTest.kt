@@ -1,5 +1,7 @@
 package xyz.marclopez.stream
 
+import xyz.marclopez.stream.ui.Tab
+import xyz.marclopez.stream.ui.tabs
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import xyz.marclopez.stream.catalog.*
@@ -220,6 +222,32 @@ class RepositoryTest {
         assertEquals(listOf("11"), repo.search(p.id, "conexion est").movies.map { it.key })
         assertTrue(repo.search(p.id, "\" OR *").isEmpty)
         assertTrue(repo.search(p.id, "enganza").isEmpty)
+    }
+
+    private suspend fun menu() = repo.profiles().first().single().tabs
+
+    @Test fun theMenuLeavesOutWhatTheProviderDoesNotHave() = runBlocking {
+        val p = repo.addXtream("Casa", server.url("/").toString(), "ann", "pw")
+        assertEquals("nothing is known yet", Tab.entries, menu())
+        repo.refresh(p.id)
+        assertEquals(listOf(Tab.HOME, Tab.FILMS, Tab.SEARCH, Tab.SETTINGS), menu())
+        answer("get_series_categories", """[{"category_id":"5","category_name":"Drama"}]"""); answer("get_series", """[{"series_id":7,"name":"Nova","category_id":"5"}]""")
+        now += 1000; repo.refresh(p.id, force = true)
+        assertEquals("it has some now", listOf(Tab.HOME, Tab.FILMS, Tab.SERIES, Tab.SEARCH, Tab.SETTINGS), menu())
+    }
+
+    @Test fun whatCouldNotBeLoadedStaysInTheMenu() = runBlocking {
+        answers["get_series"] = { MockResponse().setResponseCode(500) }; xtream()
+        assertNotNull(repo.refresh.value.problems[Kind.SERIES]); assertTrue(Tab.SERIES in menu()); assertFalse(Tab.LIVE in menu())
+    }
+
+    @Test fun whatTheViewerHidStaysInTheMenu() = runBlocking {
+        val p = xtream(); for (c in listOf("1", "2")) db.dao().hide(p.id, Kind.MOVIE, c, true)
+        assertFalse(db.dao().any(p.id, Kind.MOVIE)); assertTrue("or it could not be shown again", Tab.FILMS in menu())
+    }
+
+    @Test fun aSourceWithNothingAtAllKeepsItsMenu() = runBlocking {
+        answer("get_vod_streams", "[]"); xtream(); assertEquals(Tab.entries, menu())
     }
 
     @Test fun brokenRefreshKeepsOldCatalogue() = runBlocking {

@@ -415,4 +415,24 @@ class HelperTest {
         dao.insertItems(listOf(item("x", Kind.MOVIE, "x"), item("ok", Kind.MOVIE)))
         assertEquals("ok", dao.firstOf(1, Kind.MOVIE)?.key); dao.saveProgress(Progress(1, Kind.MOVIE, "x", "x", 5000, 90_000, false, 10)); assertNull(dao.seenLast(1, Kind.MOVIE))
     }
+
+    // The cross
+
+    @Test fun theListsHaveACrossAboveTheFirstRow() {
+        nav.reset(Route.Main); val h = helper(); h.menu(everything); clock += 1000
+        h.key(press(android.view.KeyEvent.KEYCODE_DPAD_UP), false); h.key(press(android.view.KeyEvent.KEYCODE_DPAD_UP, android.view.KeyEvent.ACTION_UP), false); assertEquals(CROSS, h.chosen)
+        h.key(press(android.view.KeyEvent.KEYCODE_DPAD_UP), false); h.key(press(android.view.KeyEvent.KEYCODE_DPAD_UP, android.view.KeyEvent.ACTION_UP), false); assertEquals("nothing above it", CROSS, h.chosen)
+        h.key(press(android.view.KeyEvent.KEYCODE_DPAD_DOWN), false); h.key(press(android.view.KeyEvent.KEYCODE_DPAD_DOWN, android.view.KeyEvent.ACTION_UP), false); assertEquals(0, h.chosen)
+        h.key(press(android.view.KeyEvent.KEYCODE_DPAD_UP), false); h.key(press(android.view.KeyEvent.KEYCODE_DPAD_UP, android.view.KeyEvent.ACTION_UP), false); h.key(press(android.view.KeyEvent.KEYCODE_DPAD_CENTER), false)
+        assertNull(h.now); assertTrue("closing a list is not a no", h.inMenu)
+    }
+
+    @Test fun theCrossClosesATopicAltogether() {
+        nav.reset(Route.Main); val h = helper(); h.menu(everything); h.topic("live"); assertTrue(h.cross); h.press(CROSS); assertNull(h.now)
+    }
+
+    @Test fun onAPhoneEveryCardHasOneExceptTheGoodbye() {
+        nav.reset(Route.Main); val h = helper(touch = true); h.tour(everything); assertTrue(h.cross); h.press(CROSS); assertEquals(Shown.Bye, h.now); assertFalse(h.cross)
+        val tv = helper(); tv.tour(everything); assertFalse("it has a button to close", tv.cross)
+    }
 }

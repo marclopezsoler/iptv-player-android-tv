@@ -12,6 +12,9 @@ const val LOST_PLAYING = 8000L
 
 val LocalHelper = staticCompositionLocalOf<Helper?> { null }
 
+/** The cross of a card, as [Helper.chosen]. */
+const val CROSS = -1
+
 /** What the ball has on screen. */
 sealed interface Shown {
     /** Offers the tour to somebody new. */
@@ -68,6 +71,8 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
         is Shown.Topic -> helps(s.id).map { it.id }
         else -> emptyList()
     }
+    /** Whether the card has a cross. On a TV only the lists need one: the others have a button for it. */
+    val cross get() = now == Shown.Menu || now is Shown.Topic || touch && now != null && now != Shown.Bye
     fun helps(topic: String) = all.filter { it.topic == topic }
 
     private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); own = nav.stack.lastOrNull(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false; found = false; done = false; pressing = false }
@@ -159,6 +164,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
 
     /** Chooses a row or a button of the card, as a finger does. */
     fun press(n: Int) {
+        if (n == CROSS) return close()
         when (val s = now) {
             Shown.Greet -> if (n == 0) has?.let(::tour) ?: leave() else no()
             Shown.Menu -> when (val r = rows.getOrNull(n)) { null -> Unit; "tour" -> has?.let(::tour); "news" -> { end(); onNews() }; else -> topic(r) }
@@ -195,7 +201,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
             // It may have appeared in the very moment OK was pressed for something else.
             Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> if (clock() - shownAt > 600) press(chosen)
             Key.Back, Key.Escape -> out()
-            Key.DirectionUp -> if (list) chosen = (chosen - 1).coerceAtLeast(0)
+            Key.DirectionUp -> if (list) chosen = (chosen - 1).coerceAtLeast(CROSS)
             Key.DirectionDown -> if (list) chosen = (chosen + 1).coerceAtMost(rows.lastIndex)
             Key.DirectionLeft, Key.DirectionRight -> if (!list && s != Shown.Bye) chosen = if ((e.key == Key.DirectionRight) != rtl) 1 else 0
             Key.Tab -> Unit

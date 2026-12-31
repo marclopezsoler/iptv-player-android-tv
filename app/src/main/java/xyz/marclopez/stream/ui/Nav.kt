@@ -17,6 +17,12 @@ val xyz.marclopez.stream.catalog.Login.tabs get() = when (this) {
     else -> Tab.entries
 }
 
+/** The sections of the menu: none that the source has nothing for. With nothing at all they stay, as something must have gone wrong. */
+val Profile.tabs: List<Tab> get() {
+    val gone = empty.map { when (it) { Kind.MOVIE -> Tab.FILMS; Kind.SERIES -> Tab.SERIES; Kind.LIVE -> Tab.LIVE } }
+    return login.tabs.let { l -> (l - gone.toSet()).takeIf { left -> left.any { it == Tab.FILMS || it == Tab.SERIES || it == Tab.LIVE } } ?: l }
+}
+
 sealed interface Route {
     data object Main : Route
     data class Login(val editing: Profile? = null) : Route

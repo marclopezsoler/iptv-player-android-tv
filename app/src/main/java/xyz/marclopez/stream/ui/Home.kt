@@ -253,9 +253,9 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
             Row(Modifier.padding(horizontal = Side).pointedAt(MENU, false), Arrangement.spacedBy(16.dp)) {
                 for ((tab, name, icon, kind) in listOf(
                     Door(Tab.LIVE, R.string.live, Ph.Tv, Kind.LIVE), Door(Tab.FILMS, R.string.films, Ph.Film, Kind.MOVIE), Door(Tab.SERIES, R.string.series, Ph.Series, Kind.SERIES),
-                )) {
+                ).filter { it.tab in p.tabs }) {
                     val count by loaded(m, "count/$kind", refresh.version) { app.repo.dao.count(p.id, kind) }
-                    Tile(m, "tile/$tab", { go(tab) }, Modifier.weight(1f).height(158.dp), initial = tab == Tab.LIVE) { f ->
+                    Tile(m, "tile/$tab", { go(tab) }, Modifier.weight(1f).height(158.dp), initial = tab == p.tabs.minByOrNull { when (it) { Tab.LIVE -> 0; Tab.FILMS -> 1; Tab.SERIES -> 2; else -> 3 } }) { f ->
                         Sign(icon, null, 44.dp, if (f) Ink.onHi else Ink.text)
                         Spacer(Modifier.weight(1f))
                         Words(stringResource(name), style = Type.title, color = if (f) Ink.onHi else Ink.text)
@@ -264,8 +264,8 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
                 }
             }
             Row(Modifier.padding(start = Side, end = Side, top = 16.dp), Arrangement.spacedBy(16.dp)) {
-                for ((key, name, icon, act) in listOf<Four>(
-                    Four("guide", R.string.guide, Ph.Guide) { nav.push(Route.Guide(null)) },
+                for ((key, name, icon, act) in listOfNotNull<Four>(
+                    if (Tab.LIVE in p.tabs) Four("guide", R.string.guide, Ph.Guide) { nav.push(Route.Guide(null)) } else null,
                     Four("search", R.string.search, Ph.Search) { go(Tab.SEARCH) },
                     Four("settings", R.string.settings, Ph.Gear) { nav.push(Route.Settings) },
                 )) Tile(m, "tile/$key", act, Modifier.weight(1f).height(56.dp)) { f ->

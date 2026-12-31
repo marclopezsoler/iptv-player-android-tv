@@ -41,6 +41,8 @@ data class Profile(
     val seriesAt: Long = 0,
     val liveAt: Long = 0,
     val guideAt: Long = 0,
+    /** What the source was asked for and does not have. Not stored: it follows from the catalogue. */
+    val empty: Set<Kind> = emptySet(),
 )
 
 /** What is stored: everything about the account itself is in [sealed], which only this device can read. */
@@ -357,6 +359,8 @@ interface CatalogDao {
     /** Whether any channel to be seen has a guide that goes on after [now]. */
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now)))") suspend fun anyComing(p: Long, kind: Kind, now: Long): Boolean
     @Query("SELECT COUNT(*) FROM Item WHERE profileId = :p AND kind = :kind") suspend fun count(p: Long, kind: Kind): Int
+    /** Whether there is anything at all, hidden and locked things too. */
+    @Query("SELECT EXISTS (SELECT 1 FROM Item WHERE profileId = :p AND kind = :kind)") suspend fun holds(p: Long, kind: Kind): Boolean
     @Query("DELETE FROM Item WHERE profileId = :p AND kind = :kind") suspend fun deleteItems(p: Long, kind: Kind)
     @Query("UPDATE Item SET profileId = :p WHERE profileId = -:p AND kind = :kind") suspend fun publishItems(p: Long, kind: Kind)
     @Query("DELETE FROM Category WHERE profileId = :p AND kind = :kind") suspend fun deleteCategories(p: Long, kind: Kind)

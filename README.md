@@ -82,6 +82,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - On a phone: lock the screen while watching, and slide on the left for brightness or on the right for volume
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
 - A side menu lists every category of films, series and channels
+- The menu shows only the sections your provider has something for: with films alone, there is no Series and no Live
 - Three layouts (dock, rows, tiles) and three styles (Stream, liquid glass, minimal), under Settings > Appearance
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
 - Built-in player: resume, audio and subtitle choice, and the next episode offered near the end, with a countdown. Choose when the button appears, from 10 seconds to 5 minutes before the end, for each series with the timer button on its page; your synced devices follow
@@ -132,6 +133,7 @@ A new device greets you with a ball in 3D glasses beside the menu. Press it for 
 - **It takes you there.** The app opens the real screen, darkens the rest and rings the button it is talking about. For keys nobody finds alone, such as holding OK for the last channel, it waits until you try.
 - **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. The app looks at the catalogue on the device and asks nobody.
 - **Once per device.** After the tour, or if you say no, the ball leaves the menu for good. It stays in Settings > Help, with every topic, as often as you like.
+- **Close it any time** with Back or the cross. On a TV, press Up from the first line of a list to reach the cross.
 - **Hints.** If you go the long way round three times, the ball tells you the shorter one: each hint once, at most one a day, never over a video. Turn them off in Settings > Help.
 - Updating from an older version? The ball stands in the menu once for you too, without a greeting.
 - What you play during the tour does not appear in your history.

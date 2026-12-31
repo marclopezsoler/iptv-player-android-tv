@@ -38,6 +38,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -110,7 +111,7 @@ fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
         val to = app.repo.dao.routeTo(at, s.help, p, System.currentTimeMillis()) { runCatching { withTimeoutOrNull(LOST_PLAYING) { app.repo.detail(p, it) } } } ?: return@LaunchedEffect helper.fail()
         // Something to jump back to, for whoever has not changed channel yet.
         if (to is Route.Channel && app.lastChannel(to.channel) == null) to.list.firstOrNull { it.key != to.channel.key }?.let { app.watched(Route.Channel(it, to.list)) }
-        val first = p.login.tabs.first()
+        val first = p.tabs.first()
         helper.visit(to, if (to == Route.Main) at.tab ?: first else null, first)
         launch { delay(helper.patience + 50); helper.lost() }
         // Whatever else the viewer opened there, they have tried it.
@@ -176,7 +177,7 @@ private fun Card(helper: Helper, s: Shown) {
                 is Shown.Tip -> stringResource(s.help.title) to (if (Hand.touch) s.help.phone else s.help.tv)?.let { stringResource(it.text) }
             }
             if (s is Shown.Walk && s.list.size > 1) Text(stringResource(R.string.step_of, s.at + 1, s.list.size), style = Type.small, color = Dark)
-            Text(title, style = Type.row, color = Dark)
+            Text(title, Modifier.padding(end = if (helper.cross) 26.dp else 0.dp), style = Type.row, color = Dark)
             if (text != null) Text(text, Modifier.padding(top = 3.dp), style = Type.body, color = Dark)
             if (helper.waiting) Text(stringResource(R.string.your_turn), Modifier.padding(top = 6.dp), style = Type.label, color = Dark)
             Spacer(Modifier.height(11.dp))
@@ -194,7 +195,18 @@ private fun Card(helper: Helper, s: Shown) {
                 }
             }
         }
+        if (helper.cross) Cross(helper, Modifier.align(Alignment.TopEnd))
         Ball(if (big) 76.dp else 46.dp, Modifier.offset(x = (-20).dp, y = (-18).dp), if (rtl()) 9f else -9f)
+    }
+}
+
+/** Closes the card. The place to touch is larger than what is seen. */
+@Composable
+private fun Cross(helper: Helper, modifier: Modifier) {
+    val on = helper.chosen == CROSS
+    val name = stringResource(R.string.step_close)
+    Box(modifier.size(46.dp).semantics { contentDescription = name; role = Role.Button }.pointerInput(helper.now) { detectTapGestures { helper.press(CROSS) } }, Alignment.Center) {
+        Box(Modifier.size(28.dp).clip(CircleShape).background(if (on) Dark else Color(0x73FFFFFF)), Alignment.Center) { Sign(Ph.Close, null, 14.dp, if (on) Color.White else Dark) }
     }
 }
 

@@ -102,7 +102,10 @@ class Repository(
     // ---- Profiles
 
     /** Opened off the main thread, and only when something about a profile changed. */
-    fun profiles(): Flow<List<Profile>> = dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets) } }.flowOn(Dispatchers.IO)
+    fun profiles(): Flow<List<Profile>> = dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } }.flowOn(Dispatchers.IO)
+    /** A section counts as empty only once it has been loaded: one that failed may well have something. */
+    private suspend fun lacking(p: Profile): Set<Kind> =
+        listOf(Kind.MOVIE to p.moviesAt, Kind.SERIES to p.seriesAt, Kind.LIVE to p.liveAt).filter { (k, at) -> at > 0 && !dao.holds(p.id, k) }.mapTo(HashSet()) { it.first }
     suspend fun profile(id: Long): Profile? = dao.profileRow(id)?.open(secrets)
 
     suspend fun addXtream(name: String, server: String, user: String, pass: String, editing: Profile? = null): Profile {
