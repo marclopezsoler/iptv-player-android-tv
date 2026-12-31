@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.content.pm.PackageInfoCompat
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -49,13 +50,14 @@ class Updates(private val context: Context, http: OkHttpClient) {
         state = try { ask(language) ?: State.Latest } catch (_: IOException) { State.Failed }
     }
 
-    /** Looks without anybody having asked, and says nothing if it fails. */
-    suspend fun look(language: String): State.Found? = try { ask(language) } catch (_: IOException) { null }
+    /** The newest version, if it is newer than this one. For when nobody asked: it says nothing if it fails. */
+    suspend fun look(): String? = try { latest().takeIf(::isNew) } catch (_: IOException) { null }
 
-    private suspend fun ask(language: String): State.Found? {
+    private suspend fun ask(language: String): State.Found? = latest().takeIf(::isNew)?.let { found(it, language) }
+
+    private suspend fun latest(): String {
         val to = withContext(Dispatchers.IO) { http.newBuilder().followRedirects(false).build().newCall(Request.Builder().url("$HOME/latest").head().build()).execute().use { it.header("Location") } }
-        val v = version(to) ?: throw IOException("no version")
-        return if (isNew(v)) found(v, language) else null
+        return version(to) ?: throw IOException("no version")
     }
 
     fun isNew(version: String) = newer(version, installed().versionName.orEmpty())
@@ -71,6 +73,7 @@ class Updates(private val context: Context, http: OkHttpClient) {
 
     /** Android itself asks before anything is installed. */
     suspend fun fetch(found: State.Found) {
+        if (state is State.Fetching) return
         val version = found.version
         val file = File(context.cacheDir, "update.apk")
         state = State.Fetching(version, 0, found.news)
@@ -94,21 +97,26 @@ class Updates(private val context: Context, http: OkHttpClient) {
 
     enum class Renewed { REFUSED, NOT_NOW, FAILED }
 
-    /** Replaces this app without a question, which ends it: an answer means that it did not happen. Nothing opens on the screen. */
-    suspend fun renew(found: State.Found, free: () -> Boolean): Renewed {
+    /** Replaces this app without a question, which ends it: an answer means that it did not happen. Nothing opens on the screen. Only while [free]. */
+    suspend fun renew(version: String, free: () -> Boolean): Renewed {
         if (state is State.Fetching) return Renewed.NOT_NOW
         val file = File(context.cacheDir, "renew.apk")
+        var id: Int? = null
         return try {
             withContext(Dispatchers.IO) {
-                download(found.version, file) { }
-                if (!free()) return@withContext Renewed.NOT_NOW
+                download(version, file) { }
                 val answer = CompletableDeferred<Int>()
-                val id = install(file, true) { answer.complete(it.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)); true }
-                val status = withTimeoutOrNull(120_000) { answer.await() }
-                runCatching { context.packageManager.packageInstaller.abandonSession(id) }
-                if (status == null || status == PackageInstaller.STATUS_FAILURE_STORAGE) Renewed.FAILED else Renewed.REFUSED
+                id = install(file, true, free) { answer.complete(it.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)); true } ?: return@withContext Renewed.NOT_NOW
+                // The installer has its own copy, and this app may end at any moment.
+                file.delete()
+                // Android may take a while, to scan it for one. Whoever comes back meanwhile comes first.
+                val status = withTimeoutOrNull(120_000) { while (free()) { withTimeoutOrNull(500) { answer.await() }?.let { return@withTimeoutOrNull it } }; NOT_NOW }
+                when (status) { NOT_NOW -> Renewed.NOT_NOW; null, PackageInstaller.STATUS_FAILURE_STORAGE -> Renewed.FAILED; else -> Renewed.REFUSED }
             }
-        } catch (_: IOException) { Renewed.FAILED } finally { file.delete() }
+        } catch (e: CancellationException) { throw e } catch (_: IOException) { Renewed.FAILED } catch (_: RuntimeException) { Renewed.FAILED } finally {
+            file.delete()
+            id?.let { runCatching { context.packageManager.packageInstaller.abandonSession(it) } }
+        }
     }
 
     private suspend fun download(version: String, file: File, onPercent: (Int) -> Unit) {
@@ -143,32 +151,40 @@ class Updates(private val context: Context, http: OkHttpClient) {
         return new.packageName == context.packageName && !a.isNullOrEmpty() && a == b && PackageInfoCompat.getLongVersionCode(new) > PackageInfoCompat.getLongVersionCode(now)
     }
 
-    /** [onAnswer] says whether it was the last one. */
-    private fun install(file: File, quiet: Boolean, onAnswer: (Intent) -> Boolean): Int {
+    /** [onAnswer] says whether it was the last one. Null if it was no longer [free] when all was ready. */
+    private fun install(file: File, quiet: Boolean, free: () -> Boolean = { true }, onAnswer: (Intent) -> Boolean): Int? {
         val installer = context.packageManager.packageInstaller
         val id = installer.createSession(PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(context.packageName); setSize(file.length())
             if (quiet && Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         })
         val action = "${context.packageName}.INSTALL"
-        ContextCompat.registerReceiver(context, object : BroadcastReceiver() {
+        val ear = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
                 if (i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1) != id) return
                 if (onAnswer(i)) runCatching { c.unregisterReceiver(this) }
             }
-        }, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
-        installer.openSession(id).use { s ->
-            s.openWrite("stream", 0, file.length()).use { o -> file.inputStream().use { it.copyTo(o) }; s.fsync(o) }
-            // The installer fills in its answer, so this one intent has to be changeable; it can only reach this app.
-            val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
-            s.commit(PendingIntent.getBroadcast(context, id, Intent(action).setPackage(context.packageName), flags).intentSender)
         }
-        return id
+        var going = false
+        try {
+            ContextCompat.registerReceiver(context, ear, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
+            installer.openSession(id).use { s ->
+                s.openWrite("stream", 0, file.length()).use { o -> file.inputStream().use { it.copyTo(o) }; s.fsync(o) }
+                if (!free()) return null
+                // The installer fills in its answer, so this one intent has to be changeable; it can only reach this app.
+                val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
+                s.commit(PendingIntent.getBroadcast(context, id, Intent(action).setPackage(context.packageName), flags).intentSender)
+                going = true
+            }
+            return id
+        } finally { if (!going) { runCatching { context.unregisterReceiver(ear) }; runCatching { installer.abandonSession(id) } } }
     }
 
     companion object {
         private const val HOME = "https://github.com/marclopezsoler/iptv-player-android-tv/releases"
         private const val LARGEST = 100L * 1024 * 1024
+        /** No answer of Android's. */
+        private const val NOT_NOW = Int.MIN_VALUE
         private const val SPARE = 20L * 1024 * 1024
         private const val NEWS_LARGEST = 64L * 1024
 

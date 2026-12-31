@@ -128,13 +128,13 @@ Stream does not sell or hand out accounts.
 
 ## Updates
 
-"Update by itself" in Settings > About is off until you turn it on. Then Stream looks for a new version once a day, over Wi-Fi or cable, and installs it while you are not using it.
+"Update by itself" in Settings > About is off until you turn it on. Then Stream looks for a new version once a day, over Wi-Fi or cable, and installs it while you are not using it. A phone on mobile data waits for Wi-Fi.
 
-- **Never in the middle of something.** Not while Stream is on the screen, nor while another device plays a file from this one. It waits until about a minute after you leave.
+- **Never in the middle of something.** Not while Stream is on the screen, nor while another device plays a file from this one. It waits until about a minute after you leave, or longer if another device is still playing.
 - **Android 12 or later:** Android wants you to allow it once. Press "Let Stream install its updates", right below, and allow it there. Until then Stream only tells you about new versions.
 - **Android 9 to 11:** Android asks before every install, so Stream shows a card at home instead, once per version. The same card appears if there was no chance to install for three days.
 - **Google Play Protect** may want to scan an app it does not know yet. That is between you and Google: no app can answer it for you. If it stops an update, Stream shows the card.
-- After "Close session", Stream makes no connections, so it does not look for updates either.
+- After "Close session", Stream makes no connections, so it does not look for updates either. If you always leave that way, you get the card after three days.
 - Each device has its own switch. It is neither synced nor exported.
 
 ## The helper
@@ -293,7 +293,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown. Off in a new installation, which asks once; can be changed in Settings | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |
-| GitHub | When you press "Check for updates" and choose to update. Once a day, only if you turn on "Update by itself" | Your IP address and the version you download |
+| GitHub | When you press "Check for updates" and choose to update. If you turn on "Update by itself": once a day, for each new version, and when a card tells you about one | Your IP address and the version you download |
 | A computer or NAS at home | Only if you add one of its folders: on refresh, while you play from it, and for its pictures | The device's address inside your network, the login you typed for it, and the files it opens |
 | Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your provider's login or an address |
 | Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |

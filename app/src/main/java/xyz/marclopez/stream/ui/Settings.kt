@@ -40,6 +40,7 @@ import kotlinx.coroutines.launch
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import xyz.marclopez.stream.Upkeep
 import java.text.DateFormat
 import java.util.Date
@@ -161,7 +162,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 when (at) { is Updates.State.Found -> offer(at); is Updates.State.Fetching, Updates.State.Asking -> Unit; else -> app.scope.launch { updates.check(language) }.also { asked = true } }
             }
             // Android's own setting may have changed while it was open.
-            val allowed = remember(app.front, prefs.autoUpdate) { updates.allowed }
+            var allowed by remember { mutableStateOf(updates.allowed) }
+            LifecycleResumeEffect(Unit) { allowed = updates.allowed; onPauseOrDispose { } }
             val asks = Build.VERSION.SDK_INT < 31
             Setting(m, "auto", stringResource(R.string.auto_update), stringResource(if (asks) R.string.auto_update_tell else R.string.auto_update_note), on = prefs.autoUpdate) { prefs.autoUpdate = !prefs.autoUpdate; Upkeep.settle(app, prefs.autoUpdate) }
             if (prefs.autoUpdate && !asks && !allowed) Setting(m, "allow", stringResource(R.string.auto_allow), stringResource(R.string.auto_allow_desc), "") {

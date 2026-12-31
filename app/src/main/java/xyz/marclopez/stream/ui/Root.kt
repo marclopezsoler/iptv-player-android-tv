@@ -184,7 +184,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             val tell = tip != null && profile != null && !app.prefs.closed && nav.top.route == Route.Main && hints.now == null && helper.now == null
             LaunchedEffect(tell) { if (tell) { delay(900); val h = app.repo.dao.has(profile, System.currentTimeMillis()); app.hint = null; helper.tell(tip, h) } }
             // A newer version that could not be installed without the viewer.
-            val newer = app.prefs.newer?.takeIf { it.tell && !it.told }
+            val newer = app.prefs.newer?.takeIf { it.tell && !it.told && app.updates.state !is Updates.State.Fetching }
             val offer = newer != null && profile != null && !app.prefs.closed && nav.top.route == Route.Main && hints.now == null && helper.now == null
             val language = LocalConfiguration.current.locales[0].toLanguageTag()
             val getting = stringResource(R.string.update_to, newer?.version.orEmpty()); val failed = stringResource(R.string.update_failed)

@@ -52,7 +52,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         for (again in listOf(true, false)) try { db.openHelper.writableDatabase; return true } catch (e: android.database.SQLException) {
             if (!noRoom(e)) throw e
             // Pictures can be fetched again, and a little space is enough.
-            if (again) for (n in listOf("rewind", "images", "stills", "update.apk")) cacheDir.resolve(n).deleteRecursively()
+            if (again) for (n in listOf("rewind", "images", "stills", "update.apk", "renew.apk")) cacheDir.resolve(n).deleteRecursively()
         }
         return false
     }
@@ -184,7 +184,11 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         open()
         begin { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
         begin { gate }
-        begin { Upkeep.settle(this@StreamApp, prefs.autoUpdate); snapshotFlow { front }.collect { if (!it && renewLater) { renewLater = false; Upkeep.soon(this@StreamApp, 60_000L) } } }
+        begin { Upkeep.settle(this@StreamApp, prefs.autoUpdate); snapshotFlow { front to prefs.closed }.collect { (here, closed) ->
+            if (!here && renewLater) { renewLater = false; Upkeep.soon(this@StreamApp, 60_000L) }
+            // The daily look may always fall while the session is closed.
+            if (here && !closed && prefs.autoUpdate && due(prefs.looked, System.currentTimeMillis())) Upkeep.soon(this@StreamApp, 60_000L)
+        } }
         // Nothing of this device is shared any more: no reason to stay awake, and the switch for it is gone.
         begin { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
         begin {
@@ -320,7 +324,9 @@ class Prefs(context: Context) {
     var news: String get() = _news; set(v) { _news = v; store.edit().putString("news", v).apply() }
     private var _autoUpdate by mutableStateOf(store.getBoolean("autoUpdate", false))
     /** Whether Stream looks for newer versions, and installs them, without being asked. Off until turned on. */
-    var autoUpdate: Boolean get() = _autoUpdate; set(v) { _autoUpdate = v; store.edit().putBoolean("autoUpdate", v).apply(); if (!v) newer = null }
+    var autoUpdate: Boolean get() = _autoUpdate; set(v) { _autoUpdate = v; store.edit().putBoolean("autoUpdate", v).apply(); if (!v) { newer = null; looked = 0 } }
+    /** When GitHub was last asked that way. */
+    var looked: Long get() = store.getLong("looked", 0); set(v) = store.edit().putLong("looked", v).apply()
     private var _newer by mutableStateOf(read<Newer>("newer"))
     /** The newer version found that way. */
     var newer: Newer? get() = _newer; set(v) { _newer = v; store.edit().putString("newer", v?.let { Json.encodeToString(it) }).apply() }
