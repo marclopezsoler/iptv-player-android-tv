@@ -122,6 +122,7 @@ err_unavailable|Dit is nu niet beschikbaar.
 err_unsupported|Deze video-indeling kan niet worden afgespeeld.
 err_bad_data|De provider heeft een onverwacht antwoord gestuurd.
 err_empty|De provider heeft een lege lijst gestuurd, dus de vorige is behouden.
+err_full|Er is geen ruimte meer op dit apparaat. Verwijder iets en probeer het opnieuw.
 app_language|App-taal
 system_language|Zelfde als de tv
 ends_at|Eindigt om %1$s

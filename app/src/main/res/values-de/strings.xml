@@ -123,6 +123,7 @@
     <string name="err_unsupported">Dieses Videoformat kann nicht abgespielt werden.</string>
     <string name="err_bad_data">Der Anbieter hat eine unerwartete Antwort gesendet.</string>
     <string name="err_empty">Der Anbieter hat eine leere Liste gesendet, daher wurde die vorherige behalten.</string>
+    <string name="err_full">Auf diesem Gerät ist kein Speicherplatz mehr frei. Lösche etwas und versuche es noch einmal.</string>
     <string name="app_language">App-Sprache</string>
     <string name="system_language">Wie der Fernseher</string>
     <string name="ends_at">Endet um %1$s</string>

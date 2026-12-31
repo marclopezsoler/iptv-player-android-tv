@@ -59,7 +59,7 @@ fun Note.place(): String? {
 }
 const val PLACE_ID = 32
 
-/** The same for two devices that hold the same notes. */
+/** The same for two devices that hold the same notes, whatever their versions: how a [Note] is written here must not change, so a new field may not count. */
 fun digest(notes: List<Note>): String = MessageDigest.getInstance("SHA-256").run {
     notes.map { it.toString() }.sorted().forEach { update(it.toByteArray()); update(10) }
     digest().joinToString("") { "%02x".format(it) }

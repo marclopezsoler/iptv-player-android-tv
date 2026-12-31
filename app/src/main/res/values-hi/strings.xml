@@ -123,6 +123,7 @@
     <string name="err_unsupported">यह वीडियो फ़ॉर्मैट नहीं चलाया जा सकता।</string>
     <string name="err_bad_data">सेवा देने वाली कंपनी से अनचाहा जवाब मिला।</string>
     <string name="err_empty">सेवा देने वाली कंपनी ने खाली सूची भेजी, इसलिए पिछली सूची रखी गई है।</string>
+    <string name="err_full">इस डिवाइस पर जगह नहीं बची है। कुछ हटाएँ और फिर से कोशिश करें।</string>
     <string name="app_language">ऐप की भाषा</string>
     <string name="system_language">टीवी जैसी</string>
     <string name="ends_at">%1$s पर समाप्त</string>

@@ -123,6 +123,7 @@
     <string name="err_unsupported">Không phát được định dạng video này.</string>
     <string name="err_bad_data">Nhà cung cấp gửi về dữ liệu không như mong đợi.</string>
     <string name="err_empty">Nhà cung cấp gửi về danh sách trống nên danh sách trước đó được giữ lại.</string>
+    <string name="err_full">Thiết bị này không còn chỗ trống. Hãy xóa bớt rồi thử lại.</string>
     <string name="app_language">Ngôn ngữ ứng dụng</string>
     <string name="system_language">Giống TV</string>
     <string name="ends_at">Kết thúc lúc %1$s</string>

@@ -123,6 +123,7 @@
     <string name="err_unsupported">無法播放這種影片格式。</string>
     <string name="err_bad_data">服務供應商傳回了非預期的資料。</string>
     <string name="err_empty">服務供應商傳回空白清單，因此保留了先前的清單。</string>
+    <string name="err_full">此裝置已沒有剩餘空間。請刪除一些內容後再試一次。</string>
     <string name="app_language">應用程式語言</string>
     <string name="system_language">與電視相同</string>
     <string name="ends_at">%1$s 結束</string>

@@ -123,6 +123,7 @@
     <string name="err_unsupported">Videoformatet kan ikke afspilles.</string>
     <string name="err_bad_data">Udbyderen sendte et uventet svar.</string>
     <string name="err_empty">Udbyderen sendte en tom liste, så den forrige er bevaret.</string>
+    <string name="err_full">Der er ikke mere plads på enheden. Slet noget, og prøv igen.</string>
     <string name="app_language">Appsprog</string>
     <string name="system_language">Samme som tv\'et</string>
     <string name="ends_at">Slutter kl. %1$s</string>

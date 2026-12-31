@@ -122,6 +122,7 @@ err_unavailable|Al momento non è disponibile.
 err_unsupported|Questo formato video non può essere riprodotto.
 err_bad_data|Il fornitore ha inviato una risposta inattesa.
 err_empty|Il fornitore ha inviato una lista vuota, quindi è stata mantenuta la precedente.
+err_full|Non c'è più spazio su questo dispositivo. Elimina qualcosa e riprova.
 app_language|Lingua dell'app
 system_language|Come il televisore
 ends_at|Finisce alle %1$s

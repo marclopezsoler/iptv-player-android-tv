@@ -3,6 +3,9 @@ package xyz.marclopez.stream.catalog
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.room.migration.Migration
 import android.content.Context
+import android.database.sqlite.SQLiteCantOpenDatabaseException
+import android.database.sqlite.SQLiteDiskIOException
+import android.database.sqlite.SQLiteFullException
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteQuery
 import xyz.marclopez.stream.files.PlaceRow
@@ -540,6 +543,9 @@ interface CatalogDao {
     suspend fun channelsOnAir(p: Long, kind: Kind, t: Long): List<Item>
     @Query("SELECT * FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t") suspend fun onAir(p: Long, t: Long): List<Programme>
 }
+
+/** Whether the database could not be read or written because the device has no space left. */
+fun noRoom(e: Throwable) = generateSequence(e) { it.cause }.any { it is SQLiteFullException || it is SQLiteDiskIOException || it is SQLiteCantOpenDatabaseException }
 
 @Database(
     entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class],

@@ -122,6 +122,7 @@ err_unavailable|Dette er ikke tilgjengelig akkurat nå.
 err_unsupported|Videoformatet kan ikke spilles av.
 err_bad_data|Leverandøren sendte et uventet svar.
 err_empty|Leverandøren sendte en tom liste, så den forrige ble beholdt.
+err_full|Det er ikke mer plass på enheten. Slett noe og prøv igjen.
 app_language|Appspråk
 system_language|Samme som TV-en
 ends_at|Slutter kl. %1$s

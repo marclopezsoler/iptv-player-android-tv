@@ -360,6 +360,7 @@ fun problemText(p: Problem) = stringResource(
         Problem.UNSUPPORTED -> R.string.err_unsupported
         Problem.BAD_DATA -> R.string.err_bad_data
         Problem.EMPTY -> R.string.err_empty
+        Problem.FULL -> R.string.err_full
     },
 )
 

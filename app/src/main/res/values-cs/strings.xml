@@ -123,6 +123,7 @@
     <string name="err_unsupported">Tento formát videa nelze přehrát.</string>
     <string name="err_bad_data">Poskytovatel poslal neočekávanou odpověď.</string>
     <string name="err_empty">Poskytovatel poslal prázdný seznam, proto zůstal zachován předchozí.</string>
+    <string name="err_full">V tomto zařízení už není místo. Něco smažte a zkuste to znovu.</string>
     <string name="app_language">Jazyk aplikace</string>
     <string name="system_language">Stejný jako v televizoru</string>
     <string name="ends_at">Končí v %1$s</string>

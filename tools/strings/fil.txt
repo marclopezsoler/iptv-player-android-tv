@@ -122,6 +122,7 @@ err_unavailable|Hindi ito available sa ngayon.
 err_unsupported|Hindi ma-play ang format ng video na ito.
 err_bad_data|May ipinadalang hindi inaasahan ang provider.
 err_empty|Walang laman ang listahang ipinadala ng provider, kaya pinanatili ang dati.
+err_full|Wala nang espasyo sa device na ito. Magbura ng kahit ano at subukan ulit.
 app_language|Wika ng app
 system_language|Katulad ng sa TV
 ends_at|Matatapos nang %1$s

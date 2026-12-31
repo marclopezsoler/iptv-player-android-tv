@@ -122,6 +122,7 @@ err_unavailable|This isn't available right now.
 err_unsupported|This video format can't be played.
 err_bad_data|The provider sent something unexpected.
 err_empty|The provider sent an empty list, so the previous one was kept.
+err_full|There is no space left on this device. Delete something and try again.
 app_language|App language
 system_language|Same as the TV
 ends_at|Ends at %1$s

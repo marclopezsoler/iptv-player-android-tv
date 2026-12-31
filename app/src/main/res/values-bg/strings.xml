@@ -123,6 +123,7 @@
     <string name="err_unsupported">Този видеоформат не се поддържа.</string>
     <string name="err_bad_data">Доставчикът изпрати неочакван отговор.</string>
     <string name="err_empty">Доставчикът изпрати празен списък, затова е запазен предишният.</string>
+    <string name="err_full">На това устройство няма свободно място. Изтрийте нещо и опитайте отново.</string>
     <string name="app_language">Език на приложението</string>
     <string name="system_language">Като на телевизора</string>
     <string name="ends_at">Свършва в %1$s</string>

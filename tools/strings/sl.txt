@@ -122,6 +122,7 @@ err_unavailable|To trenutno ni na voljo.
 err_unsupported|Ta oblika videa ni podprta.
 err_bad_data|Ponudnik je poslal nepričakovan odgovor.
 err_empty|Ponudnik je poslal prazen seznam, zato je ohranjen prejšnji.
+err_full|V tej napravi ni več prostora. Izbrišite kaj in poskusite znova.
 app_language|Jezik aplikacije
 system_language|Enak kot na TV-ju
 ends_at|Konča se ob %1$s

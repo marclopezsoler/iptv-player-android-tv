@@ -123,6 +123,7 @@
     <string name="err_unsupported">Este formato de vídeo non se pode reproducir.</string>
     <string name="err_bad_data">O provedor enviou unha resposta inesperada.</string>
     <string name="err_empty">O provedor enviou unha lista baleira e conservouse a anterior.</string>
+    <string name="err_full">Non queda espazo neste dispositivo. Borra algo e téntao de novo.</string>
     <string name="app_language">Idioma da aplicación</string>
     <string name="system_language">O mesmo que o televisor</string>
     <string name="ends_at">Remata ás %1$s</string>

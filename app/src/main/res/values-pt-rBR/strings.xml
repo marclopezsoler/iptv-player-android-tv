@@ -123,6 +123,7 @@
     <string name="err_unsupported">Não é possível reproduzir este formato de vídeo.</string>
     <string name="err_bad_data">O provedor enviou uma resposta inesperada.</string>
     <string name="err_empty">O provedor enviou uma lista vazia, então a anterior foi mantida.</string>
+    <string name="err_full">Não há mais espaço neste dispositivo. Apague algo e tente de novo.</string>
     <string name="app_language">Idioma do app</string>
     <string name="system_language">Igual ao da TV</string>
     <string name="ends_at">Termina às %1$s</string>

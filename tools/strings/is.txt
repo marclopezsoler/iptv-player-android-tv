@@ -122,6 +122,7 @@ err_unavailable|Þetta er ekki í boði eins og er.
 err_unsupported|Ekki er hægt að spila þetta myndsnið.
 err_bad_data|Þjónustuveitan sendi óvænt svar.
 err_empty|Þjónustuveitan sendi tóman lista og því var fyrri listanum haldið.
+err_full|Ekkert pláss er eftir í tækinu. Eyddu einhverju og reyndu aftur.
 app_language|Tungumál forrits
 system_language|Sama og í sjónvarpinu
 ends_at|Lýkur kl. %1$s

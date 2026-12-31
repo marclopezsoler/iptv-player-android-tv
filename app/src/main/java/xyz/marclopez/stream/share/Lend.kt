@@ -9,7 +9,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 import xyz.marclopez.stream.files.*
 import xyz.marclopez.stream.source.Problem
 import xyz.marclopez.stream.source.SourceException
@@ -93,12 +92,12 @@ object Lend {
         val part = ByteArray(PIECE)
         try {
             while (true) {
-                val a = Json.decodeFromString<Ask>(String(i.frame(k, "read q$n", 4096)))
+                val a = Words.decodeFromString<Ask>(String(i.frame(k, "read q$n", 4096)))
                 if (!trusted()) return
                 if (n == 0L) { hold(); s.soTimeout = 120_000 }
                 if (a.file.isEmpty()) {
                     val l = try { lender.files(a.place) } catch (_: SourceException) { null }
-                    with(Link) { o.page(k, "read a$n", Json.encodeToString(l)) }
+                    with(Link) { o.page(k, "read a$n", Words.encodeToString(l)) }
                 } else {
                     val name = a.place + a.file
                     if (!lender.shares(a.place)) { now?.second?.close(); now = null }
@@ -122,9 +121,9 @@ object Lend {
         internal var onClose: () -> Unit = {}
         private var n = 0L
         @Synchronized fun files(place: String): List<SharedFile> {
-            o.frame(k, "read q$n", Json.encodeToString(Ask(place)).toByteArray())
+            o.frame(k, "read q$n", Words.encodeToString(Ask(place)).toByteArray())
             s.soTimeout = 60_000 // a folder with many files takes a while to look through
-            val l = try { Json.decodeFromString<List<SharedFile>?>(with(Link) { i.page(k, "read a$n") }) } catch (_: IllegalArgumentException) { throw IOException("nonsense") }
+            val l = try { Words.decodeFromString<List<SharedFile>?>(with(Link) { i.page(k, "read a$n") }) } catch (_: IllegalArgumentException) { throw IOException("nonsense") }
             n++; s.soTimeout = 20_000
             if (l == null) throw SourceException(Problem.UNREACHABLE)
             if (l.size > Shelver.MOST) throw SourceException(Problem.BAD_DATA)
@@ -132,7 +131,7 @@ object Lend {
         }
         /** Returns the file's size and up to [len] bytes from [at]. */
         @Synchronized fun read(place: String, file: String, at: Long, len: Int): Pair<Long, ByteBuffer> {
-            o.frame(k, "read q$n", Json.encodeToString(Ask(place, file, at, len)).toByteArray())
+            o.frame(k, "read q$n", Words.encodeToString(Ask(place, file, at, len)).toByteArray())
             val b = ByteBuffer.wrap(try { i.frame(k, "read a$n", PIECE + 64) } catch (e: GeneralSecurityException) { throw IOException(e) })
             n++
             if (!b.hasRemaining() || b.get().toInt() != OK || b.remaining() < 8) throw SourceException(Problem.UNAVAILABLE)

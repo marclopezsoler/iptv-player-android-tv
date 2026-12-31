@@ -36,11 +36,28 @@ import java.util.concurrent.TimeUnit
 
 class StreamApp : Application(), SingletonImageLoader.Factory {
     /** Refreshes outlive screens; nothing here runs once the app is closed. */
-    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, e ->
+        // A full device must not close the app. Anything else is a mistake of ours and shows as one.
+        if (noRoom(e)) notice.value = spoken().getString(R.string.err_full) else Thread.currentThread().let { t -> (t.uncaughtExceptionHandler ?: Thread.getDefaultUncaughtExceptionHandler())?.uncaughtException(t, e) }
+    })
     /** Sends no name of its own: servers only see the library's, which many apps share. No cookies are kept. */
     val http: OkHttpClient by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
     private val secrets by lazy { KeystoreSecrets(this) }
     private val db by lazy { Db.open(this, secrets) }
+    private val _opened = MutableStateFlow<Boolean?>(null)
+    /** Whether the database is open. False when the device has no space even for that, null until it is known. */
+    val opened: StateFlow<Boolean?> = _opened
+    fun open() { scope.launch(Dispatchers.IO) { _opened.value = opens() } }
+    private fun opens(): Boolean {
+        for (again in listOf(true, false)) try { db.openHelper.writableDatabase; return true } catch (e: android.database.SQLException) {
+            if (!noRoom(e)) throw e
+            // Pictures can be fetched again, and a little space is enough.
+            if (again) for (n in listOf("rewind", "images", "stills", "update.apk")) cacheDir.resolve(n).deleteRecursively()
+        }
+        return false
+    }
+    /** Does [work] once the database is open. */
+    private fun begin(work: suspend CoroutineScope.() -> Unit) { scope.launch { opened.first { it == true }; work() } }
     val repo: Repository by lazy { Repository(db.dao(), http, secrets, filesDir, stores = { id, type, place -> when (type) {
         PlaceType.SMB -> SmbStore(place)
         PlaceType.FOLDER, PlaceType.FILM -> deviceStore(this, type, place)
@@ -149,16 +166,17 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
-        scope.launch { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
-        scope.launch { gate }
+        open()
+        begin { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
+        begin { gate }
         // Nothing of this device is shared any more: no reason to stay awake, and the switch for it is gone.
-        scope.launch { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
-        scope.launch {
+        begin { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
+        begin {
             repo.adopt(prefs.oldReminders); prefs.dropOldReminders()
             combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { listOf(prefs.closed, seen, prefs.chosen) }) { _, _, _ -> }.collect { announce(this@StreamApp) } // also on leaving: the alarm may have come while the card had no time to
         }
         val shelf = HomeShelf(this, homeArt)
-        scope.launch {
+        begin {
             delay(3000) // the first screen comes first
             combine(repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
                 .flatMapLatest { p ->

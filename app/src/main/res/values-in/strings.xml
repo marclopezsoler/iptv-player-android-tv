@@ -123,6 +123,7 @@
     <string name="err_unsupported">Format video ini tidak dapat diputar.</string>
     <string name="err_bad_data">Penyedia mengirim respons yang tidak terduga.</string>
     <string name="err_empty">Penyedia mengirim daftar kosong, jadi daftar sebelumnya dipertahankan.</string>
+    <string name="err_full">Tidak ada ruang tersisa di perangkat ini. Hapus sesuatu lalu coba lagi.</string>
     <string name="app_language">Bahasa aplikasi</string>
     <string name="system_language">Sama dengan TV</string>
     <string name="ends_at">Selesai pukul %1$s</string>

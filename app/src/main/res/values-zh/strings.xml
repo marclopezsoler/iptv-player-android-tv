@@ -123,6 +123,7 @@
     <string name="err_unsupported">无法播放此视频格式。</string>
     <string name="err_bad_data">服务商返回了异常数据。</string>
     <string name="err_empty">服务商返回了空列表，因此保留了之前的列表。</string>
+    <string name="err_full">此设备已没有剩余空间。请删除一些内容后重试。</string>
     <string name="app_language">应用语言</string>
     <string name="system_language">与电视相同</string>
     <string name="ends_at">%1$s 结束</string>

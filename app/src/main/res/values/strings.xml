@@ -124,6 +124,7 @@
     <string name="err_unsupported">This video format can\'t be played.</string>
     <string name="err_bad_data">The provider sent something unexpected.</string>
     <string name="err_empty">The provider sent an empty list, so the previous one was kept.</string>
+    <string name="err_full">There is no space left on this device. Delete something and try again.</string>
     <string name="app_language">App language</string>
     <string name="system_language">Same as the TV</string>
     <string name="ends_at">Ends at %1$s</string>

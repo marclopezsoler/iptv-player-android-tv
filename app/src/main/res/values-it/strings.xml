@@ -123,6 +123,7 @@
     <string name="err_unsupported">Questo formato video non può essere riprodotto.</string>
     <string name="err_bad_data">Il fornitore ha inviato una risposta inattesa.</string>
     <string name="err_empty">Il fornitore ha inviato una lista vuota, quindi è stata mantenuta la precedente.</string>
+    <string name="err_full">Non c\'è più spazio su questo dispositivo. Elimina qualcosa e riprova.</string>
     <string name="app_language">Lingua dell\'app</string>
     <string name="system_language">Come il televisore</string>
     <string name="ends_at">Finisce alle %1$s</string>

@@ -260,6 +260,10 @@ class Repository(
                     Kind.entries.forEach(::done)
                 } catch (e: SourceException) { kinds.forEach { failed(it, e.problem) } }
             }
+        } catch (e: android.database.SQLException) {
+            // What was there before stays.
+            if (!noRoom(e)) throw e
+            _refresh.value.busy.forEach { failed(it, Problem.FULL) }
         } finally {
             _refresh.update { it.copy(busy = emptySet()) }
         }
@@ -836,7 +840,7 @@ class Repository(
         val id = p.id
         val c = credentials(p)
         val url = when (p.login) {
-            Login.XTREAM -> client(p, c).guideUrl
+            Login.XTREAM -> try { client(p, c).guideUrl } catch (_: SourceException) { "" }
             Login.FREE -> free.guide(p.base)
             else -> c.guideUrl
         }

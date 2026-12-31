@@ -123,6 +123,7 @@
     <string name="err_unsupported">אי אפשר להפעיל את פורמט הווידאו הזה.</string>
     <string name="err_bad_data">התקבלה תשובה לא צפויה מהספק.</string>
     <string name="err_empty">הספק שלח רשימה ריקה, ולכן הרשימה הקודמת נשמרה.</string>
+    <string name="err_full">לא נשאר מקום במכשיר הזה. מחקו משהו ונסו שוב.</string>
     <string name="app_language">שפת האפליקציה</string>
     <string name="system_language">כמו בטלוויזיה</string>
     <string name="ends_at">מסתיים ב-%1$s</string>

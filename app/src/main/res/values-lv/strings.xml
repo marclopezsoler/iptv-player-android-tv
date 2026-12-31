@@ -123,6 +123,7 @@
     <string name="err_unsupported">Šo video formātu nevar atskaņot.</string>
     <string name="err_bad_data">Pakalpojuma sniedzējs nosūtīja neparedzētu atbildi.</string>
     <string name="err_empty">Pakalpojuma sniedzējs nosūtīja tukšu sarakstu, tāpēc tika paturēts iepriekšējais.</string>
+    <string name="err_full">Šajā ierīcē vairs nav vietas. Izdzēsiet kaut ko un mēģiniet vēlreiz.</string>
     <string name="app_language">Lietotnes valoda</string>
     <string name="system_language">Tāda pati kā televizorā</string>
     <string name="ends_at">Beidzas plkst. %1$s</string>

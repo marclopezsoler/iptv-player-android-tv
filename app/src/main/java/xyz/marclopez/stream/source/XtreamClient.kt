@@ -7,7 +7,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.*
-import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.BufferedInputStream
@@ -33,11 +35,25 @@ fun JsonElement?.objects(): List<JsonObject> = when (this) {
     else -> emptyList()
 }
 
+/** Parts of an address that let whoever reads them in. */
+private val LOGIN = setOf("password", "pass", "token")
+
+/** Whether going from [from] to [to] would send a login that was encrypted in the open. A provider may send the video itself from anywhere. */
+internal fun exposes(from: HttpUrl, to: HttpUrl) = from.isHttps && !to.isHttps && (from.password.isNotEmpty() ||
+    from.queryParameterNames.any { n -> n.lowercase() in LOGIN && from.queryParameterValues(n).any { v -> !v.isNullOrEmpty() && (v in to.queryParameterNames.flatMap(to::queryParameterValues) || v in to.pathSegments) } })
+
+private val keepEncrypted = Interceptor { chain ->
+    val r = chain.proceed(chain.request())
+    val to = r.header("Location")?.takeIf { r.isRedirect }?.let(chain.request().url::resolve)
+    if (to != null && exposes(chain.request().url, to)) { r.close(); throw IOException("would send the login in the open") }
+    r
+}
+
 /** Runs a request and turns every failure into a [SourceException] without addresses in it. */
 suspend fun <T> OkHttpClient.fetch(url: String, most: Long = Guarded.LIST, block: suspend (InputStream) -> T): T = withContext(Dispatchers.IO) {
     val request = try { Request.Builder().url(url).build() } catch (_: IllegalArgumentException) { throw SourceException(Problem.UNREACHABLE) }
     try {
-        newCall(request).execute().use { r ->
+        newBuilder().addNetworkInterceptor(keepEncrypted).build().newCall(request).execute().use { r ->
             when {
                 r.code == 401 || r.code == 403 -> throw SourceException(Problem.REJECTED, "http ${r.code}")
                 !r.isSuccessful -> throw SourceException(Problem.UNAVAILABLE, "http ${r.code}")
@@ -55,8 +71,11 @@ suspend fun <T> OkHttpClient.fetch(url: String, most: Long = Guarded.LIST, block
 class XtreamClient(private val base: String, private val user: String, private val pass: String, private val http: OkHttpClient) {
     private val json = Json { isLenient = true; ignoreUnknownKeys = true }
 
+    /** There is none when the device could not read its key. Then the login is asked for again. */
+    private fun page(name: String) = "$base/$name".toHttpUrlOrNull() ?: throw SourceException(Problem.REJECTED)
+
     private fun api(action: String?, vararg extra: Pair<String, String>): String =
-        "$base/player_api.php".toHttpUrl().newBuilder().apply {
+        page("player_api.php").newBuilder().apply {
             addQueryParameter("username", user)
             addQueryParameter("password", pass)
             action?.let { addQueryParameter("action", it) }
@@ -64,7 +83,7 @@ class XtreamClient(private val base: String, private val user: String, private v
         }.build().toString()
 
     val guideUrl: String
-        get() = "$base/xmltv.php".toHttpUrl().newBuilder()
+        get() = page("xmltv.php").newBuilder()
             .addQueryParameter("username", user).addQueryParameter("password", pass).build().toString()
 
     private suspend fun element(url: String): JsonElement = http.fetch(url, Guarded.PAGE) { s ->

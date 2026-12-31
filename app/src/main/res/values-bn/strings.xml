@@ -123,6 +123,7 @@
     <string name="err_unsupported">এই ভিডিও ফরম্যাট চালানো যাবে না।</string>
     <string name="err_bad_data">পরিষেবা প্রদানকারীর কাছ থেকে অপ্রত্যাশিত উত্তর এসেছে।</string>
     <string name="err_empty">পরিষেবা প্রদানকারী খালি তালিকা পাঠিয়েছে, তাই আগেরটি রাখা হয়েছে।</string>
+    <string name="err_full">এই ডিভাইসে আর জায়গা নেই। কিছু মুছে আবার চেষ্টা করুন।</string>
     <string name="app_language">অ্যাপের ভাষা</string>
     <string name="system_language">টিভির মতো</string>
     <string name="ends_at">%1$s-এ শেষ হবে</string>

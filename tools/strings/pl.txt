@@ -122,6 +122,7 @@ err_unavailable|Ta treść jest teraz niedostępna.
 err_unsupported|Nie można odtworzyć tego formatu wideo.
 err_bad_data|Dostawca przesłał nieoczekiwaną odpowiedź.
 err_empty|Dostawca przesłał pustą listę, więc zachowano poprzednią.
+err_full|Na tym urządzeniu nie ma już miejsca. Usuń coś i spróbuj ponownie.
 app_language|Język aplikacji
 system_language|Taki sam jak w telewizorze
 ends_at|Koniec o %1$s

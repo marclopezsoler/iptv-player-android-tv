@@ -122,6 +122,7 @@ err_unavailable|Bu içerik şu anda kullanılamıyor.
 err_unsupported|Bu video biçimi desteklenmiyor.
 err_bad_data|Sağlayıcı beklenmeyen bir yanıt gönderdi.
 err_empty|Sağlayıcı boş bir liste gönderdi, bu yüzden önceki liste korundu.
+err_full|Bu cihazda yer kalmadı. Bir şeyler silip tekrar deneyin.
 app_language|Uygulama dili
 system_language|TV ile aynı
 ends_at|Bitiş: %1$s

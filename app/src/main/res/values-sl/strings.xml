@@ -123,6 +123,7 @@
     <string name="err_unsupported">Ta oblika videa ni podprta.</string>
     <string name="err_bad_data">Ponudnik je poslal nepričakovan odgovor.</string>
     <string name="err_empty">Ponudnik je poslal prazen seznam, zato je ohranjen prejšnji.</string>
+    <string name="err_full">V tej napravi ni več prostora. Izbrišite kaj in poskusite znova.</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="system_language">Enak kot na TV-ju</string>
     <string name="ends_at">Konča se ob %1$s</string>

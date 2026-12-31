@@ -123,6 +123,7 @@
     <string name="err_unsupported">Aquest format de vídeo no es pot reproduir.</string>
     <string name="err_bad_data">El proveïdor ha enviat una resposta inesperada.</string>
     <string name="err_empty">El proveïdor ha enviat una llista buida i s\'ha conservat l\'anterior.</string>
+    <string name="err_full">No queda espai en aquest dispositiu. Esborra alguna cosa i torna-ho a provar.</string>
     <string name="app_language">Idioma de l\'aplicació</string>
     <string name="system_language">El mateix que el televisor</string>
     <string name="ends_at">Acaba a les %1$s</string>

@@ -123,6 +123,7 @@
     <string name="err_unsupported">Acest format video nu poate fi redat.</string>
     <string name="err_bad_data">Furnizorul a trimis un răspuns neașteptat.</string>
     <string name="err_empty">Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.</string>
+    <string name="err_full">Nu mai este spațiu pe acest dispozitiv. Ștergeți ceva și încercați din nou.</string>
     <string name="app_language">Limba aplicației</string>
     <string name="system_language">La fel ca televizorul</string>
     <string name="ends_at">Se termină la %1$s</string>

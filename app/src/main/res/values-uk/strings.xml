@@ -123,6 +123,7 @@
     <string name="err_unsupported">Цей формат відео не підтримується.</string>
     <string name="err_bad_data">Провайдер надіслав неочікувану відповідь.</string>
     <string name="err_empty">Провайдер надіслав порожній список, тому збережено попередній.</string>
+    <string name="err_full">На цьому пристрої не залишилося місця. Видаліть щось і спробуйте ще раз.</string>
     <string name="app_language">Мова застосунку</string>
     <string name="system_language">Як на телевізорі</string>
     <string name="ends_at">Закінчиться о %1$s</string>

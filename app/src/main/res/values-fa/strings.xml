@@ -123,6 +123,7 @@
     <string name="err_unsupported">این قالب ویدیویی قابل پخش نیست.</string>
     <string name="err_bad_data">پاسخ ارائه‌دهنده غیرمنتظره بود.</string>
     <string name="err_empty">ارائه‌دهنده فهرست خالی فرستاد، بنابراین فهرست قبلی حفظ شد.</string>
+    <string name="err_full">فضای خالی در این دستگاه نمانده است. چیزی را حذف کنید و دوباره امتحان کنید.</string>
     <string name="app_language">زبان برنامه</string>
     <string name="system_language">مانند تلویزیون</string>
     <string name="ends_at">پایان در %1$s</string>

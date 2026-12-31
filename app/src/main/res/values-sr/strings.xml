@@ -123,6 +123,7 @@
     <string name="err_unsupported">Овај видео формат није подржан.</string>
     <string name="err_bad_data">Провајдер је послао неочекиван одговор.</string>
     <string name="err_empty">Провајдер је послао празну листу, па је задржана претходна.</string>
+    <string name="err_full">На овом уређају више нема места. Избришите нешто и покушајте поново.</string>
     <string name="app_language">Језик апликације</string>
     <string name="system_language">Исто као на ТВ-у</string>
     <string name="ends_at">Завршава се у %1$s</string>

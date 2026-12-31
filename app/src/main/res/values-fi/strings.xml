@@ -123,6 +123,7 @@
     <string name="err_unsupported">Tätä videomuotoa ei voi toistaa.</string>
     <string name="err_bad_data">Palveluntarjoaja lähetti odottamattoman vastauksen.</string>
     <string name="err_empty">Palveluntarjoaja lähetti tyhjän listan, joten edellinen säilytettiin.</string>
+    <string name="err_full">Laitteessa ei ole enää tilaa. Poista jotain ja yritä uudelleen.</string>
     <string name="app_language">Sovelluksen kieli</string>
     <string name="system_language">Sama kuin televisiossa</string>
     <string name="ends_at">Päättyy klo %1$s</string>

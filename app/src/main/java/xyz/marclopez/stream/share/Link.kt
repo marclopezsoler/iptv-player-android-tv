@@ -52,6 +52,12 @@ enum class Answer(val code: Int) { MISSING(0), PLAYING(1), /** It only listens f
 /** How it went: [NOTHING] when the two have no profile in common, [REFUSED] when the other side has not turned it on. */
 enum class Synced { DONE, NOTHING, REFUSED, SILENT }
 
+/**
+ * How devices write to each other. Versions differ, and nobody has to update, so what a newer one adds is passed over.
+ * Versions before 2.10.3 refuse a whole message with something unknown in it: to them nothing new may be sent, see [Tv.asks].
+ */
+internal val Words = Json { ignoreUnknownKeys = true }
+
 /** What this device can compare with another. */
 interface Book {
     /** Those that [peer] may have too. */
@@ -159,7 +165,7 @@ object Link {
         val theirs = i.take()
         if (theirs.isEmpty()) return Answer.STRANGER
         val k = session(tv, part, theirs)
-        o.put(seal(k, "to tv", Json.encodeToString(what).toByteArray()))
+        o.put(seal(k, "to tv", Words.encodeToString(what).toByteArray()))
         // The TV may have to ask its provider for the episodes, and then whoever is in front of it.
         s.soTimeout = if (what.how == Handed.INSTEAD || what.how == Handed.BESIDE) 70_000 else 25_000
         val code = open(k, "to phone", i.take()).singleOrNull()?.toInt()
@@ -197,9 +203,9 @@ object Link {
         s.soTimeout = 25_000
         val names = names(other, book)
         val mine = names.mapValues { book.read(it.value, other.id) }
-        o.page(k, "sync 1", Json.encodeToString(mine.mapValues { digest(it.value) }))
-        val page = Json.decodeFromString<Page>(i.page(k, "sync 2"))
-        o.page(k, "sync 3", Json.encodeToString(Page(page.common, mine.filterKeys { it in page.notes })))
+        o.page(k, "sync 1", Words.encodeToString(mine.mapValues { digest(it.value) }))
+        val page = Words.decodeFromString<Page>(i.page(k, "sync 2"))
+        o.page(k, "sync 3", Words.encodeToString(Page(page.common, mine.filterKeys { it in page.notes })))
         for ((name, notes) in page.notes) names[name]?.let { book.merge(it, notes, other.id) }
         if (!open(k, "sync 4", i.take()).contentEquals(byteArrayOf(1))) throw IOException("not done")
         return if (page.common == 0) Synced.NOTHING else Synced.DONE
@@ -210,11 +216,11 @@ object Link {
         val fresh = nonce(); o.put(fresh)
         val k = session(other, part, fresh)
         s.soTimeout = 25_000
-        val theirs = Json.decodeFromString<Map<String, String>>(i.page(k, "sync 1"))
+        val theirs = Words.decodeFromString<Map<String, String>>(i.page(k, "sync 1"))
         val names = names(other, book).filterKeys { it in theirs }
         val differ = names.mapValues { book.read(it.value, other.id) }.filter { (n, notes) -> digest(notes) != theirs[n] }
-        o.page(k, "sync 2", Json.encodeToString(Page(names.size, differ)))
-        for ((name, notes) in Json.decodeFromString<Page>(i.page(k, "sync 3")).notes) if (name in differ) book.merge(names.getValue(name), notes, other.id)
+        o.page(k, "sync 2", Words.encodeToString(Page(names.size, differ)))
+        for ((name, notes) in Words.decodeFromString<Page>(i.page(k, "sync 3")).notes) if (name in differ) book.merge(names.getValue(name), notes, other.id)
         o.put(seal(k, "sync 4", byteArrayOf(1)))
         return names.isNotEmpty()
     }
@@ -227,8 +233,8 @@ object Link {
         val theirs = i.take()
         if (theirs.isEmpty()) return null
         val k = session(other, part, theirs)
-        o.page(k, "places 1", Json.encodeToString(mine))
-        return Json.decodeFromString<Offer>(i.page(k, "places 2"))
+        o.page(k, "places 1", Words.encodeToString(mine))
+        return Words.decodeFromString<Offer>(i.page(k, "places 2"))
     }
 
     /** To read files of [other]. Null when it does not share. */
@@ -253,7 +259,7 @@ object Link {
                 if (phone == null) { o.put(ByteArray(0)); return }
                 val mine = nonce(); o.put(mine)
                 val k = session(phone, part, mine)
-                val what = Json.decodeFromString<Handed>(String(open(k, "to tv", i.take())))
+                val what = Words.decodeFromString<Handed>(String(open(k, "to tv", i.take())))
                 o.put(seal(k, "to phone", byteArrayOf(play(what, phone).let {
                     // An older phone knows only the first three.
                     if (what.how.isEmpty() && it.code > 2) Answer.SILENT else it
@@ -271,8 +277,8 @@ object Link {
                 val fresh = nonce(); o.put(fresh)
                 val k = session(other, part, fresh)
                 s.soTimeout = 25_000
-                val theirs = Json.decodeFromString<Offer>(i.page(k, "places 1"))
-                o.page(k, "places 2", Json.encodeToString(Offer(sharing.port, sharing.lender.offer())))
+                val theirs = Words.decodeFromString<Offer>(i.page(k, "places 1"))
+                o.page(k, "places 2", Words.encodeToString(Offer(sharing.port, sharing.lender.offer())))
                 sharing.met(other, theirs.port)
                 sharing.lender.take(other, theirs.places)
             }

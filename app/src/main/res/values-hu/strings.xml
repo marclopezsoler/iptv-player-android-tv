@@ -123,6 +123,7 @@
     <string name="err_unsupported">Ez a videóformátum nem játszható le.</string>
     <string name="err_bad_data">A szolgáltató váratlan választ küldött.</string>
     <string name="err_empty">A szolgáltató üres listát küldött, ezért az előző maradt meg.</string>
+    <string name="err_full">Nincs több hely ezen az eszközön. Töröljön valamit, és próbálja újra.</string>
     <string name="app_language">Az alkalmazás nyelve</string>
     <string name="system_language">A tévé nyelve</string>
     <string name="ends_at">Vége: %1$s</string>

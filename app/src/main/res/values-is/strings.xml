@@ -123,6 +123,7 @@
     <string name="err_unsupported">Ekki er hægt að spila þetta myndsnið.</string>
     <string name="err_bad_data">Þjónustuveitan sendi óvænt svar.</string>
     <string name="err_empty">Þjónustuveitan sendi tóman lista og því var fyrri listanum haldið.</string>
+    <string name="err_full">Ekkert pláss er eftir í tækinu. Eyddu einhverju og reyndu aftur.</string>
     <string name="app_language">Tungumál forrits</string>
     <string name="system_language">Sama og í sjónvarpinu</string>
     <string name="ends_at">Lýkur kl. %1$s</string>

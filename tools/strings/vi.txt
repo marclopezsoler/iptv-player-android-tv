@@ -122,6 +122,7 @@ err_unavailable|Nội dung này hiện không xem được.
 err_unsupported|Không phát được định dạng video này.
 err_bad_data|Nhà cung cấp gửi về dữ liệu không như mong đợi.
 err_empty|Nhà cung cấp gửi về danh sách trống nên danh sách trước đó được giữ lại.
+err_full|Thiết bị này không còn chỗ trống. Hãy xóa bớt rồi thử lại.
 app_language|Ngôn ngữ ứng dụng
 system_language|Giống TV
 ends_at|Kết thúc lúc %1$s

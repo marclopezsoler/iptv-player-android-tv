@@ -63,6 +63,9 @@ import xyz.marclopez.stream.files.*
 
 @Composable
 fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, opened: MutableState<Boolean>, onExit: () -> Unit) {
+    val ready by app.opened.collectAsState()
+    if (ready == false) return NoRoom(app::open)
+    if (ready == null) return Box(Modifier.fillMaxSize().background(Ink.ground))
     val nav = remember { Navigator() }
     val profiles by app.repo.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
@@ -192,6 +195,17 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                 AlertCards(alerts)
             } }
         }
+    }
+}
+
+/** Shown instead of everything else: without the database there is nothing to show. */
+@Composable
+private fun NoRoom(retry: () -> Unit) = MaterialTheme(darkColorScheme(background = Ink.ground, surface = Ink.ground, onSurface = Ink.text)) {
+    val m = remember { ScreenMemory() }
+    Column(Modifier.fillMaxSize().background(Ink.ground).padding(horizontal = Side), Arrangement.Center, Alignment.CenterHorizontally) {
+        Text(stringResource(R.string.err_full), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Spacer(Modifier.height(20.dp))
+        Pill(m, "retry", stringResource(R.string.retry), retry, initial = true)
     }
 }
 

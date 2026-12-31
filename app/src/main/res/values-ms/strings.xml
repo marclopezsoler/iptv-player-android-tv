@@ -123,6 +123,7 @@
     <string name="err_unsupported">Format video ini tidak dapat dimainkan.</string>
     <string name="err_bad_data">Pembekal menghantar respons yang tidak dijangka.</string>
     <string name="err_empty">Pembekal menghantar senarai kosong, jadi senarai sebelumnya dikekalkan.</string>
+    <string name="err_full">Tiada ruang lagi pada peranti ini. Padamkan sesuatu dan cuba lagi.</string>
     <string name="app_language">Bahasa apl</string>
     <string name="system_language">Sama seperti TV</string>
     <string name="ends_at">Tamat pada %1$s</string>

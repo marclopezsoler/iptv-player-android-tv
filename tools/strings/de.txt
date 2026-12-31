@@ -122,6 +122,7 @@ err_unavailable|Das ist gerade nicht verfügbar.
 err_unsupported|Dieses Videoformat kann nicht abgespielt werden.
 err_bad_data|Der Anbieter hat eine unerwartete Antwort gesendet.
 err_empty|Der Anbieter hat eine leere Liste gesendet, daher wurde die vorherige behalten.
+err_full|Auf diesem Gerät ist kein Speicherplatz mehr frei. Lösche etwas und versuche es noch einmal.
 app_language|App-Sprache
 system_language|Wie der Fernseher
 ends_at|Endet um %1$s

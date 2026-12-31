@@ -123,6 +123,7 @@
     <string name="err_unsupported">Ovaj format videa nije podržan.</string>
     <string name="err_bad_data">Pružatelj usluge poslao je neočekivan odgovor.</string>
     <string name="err_empty">Pružatelj usluge poslao je prazan popis pa je zadržan prethodni.</string>
+    <string name="err_full">Na ovom uređaju više nema mjesta. Izbrišite nešto i pokušajte ponovno.</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="system_language">Isti kao na TV-u</string>
     <string name="ends_at">Završava u %1$s</string>

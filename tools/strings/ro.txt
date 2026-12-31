@@ -122,6 +122,7 @@ err_unavailable|Momentan nu este disponibil.
 err_unsupported|Acest format video nu poate fi redat.
 err_bad_data|Furnizorul a trimis un răspuns neașteptat.
 err_empty|Furnizorul a trimis o listă goală, așa că a fost păstrată cea anterioară.
+err_full|Nu mai este spațiu pe acest dispozitiv. Ștergeți ceva și încercați din nou.
 app_language|Limba aplicației
 system_language|La fel ca televizorul
 ends_at|Se termină la %1$s

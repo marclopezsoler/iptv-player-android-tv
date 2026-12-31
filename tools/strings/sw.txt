@@ -122,6 +122,7 @@ err_unavailable|Haipatikani kwa sasa.
 err_unsupported|Muundo huu wa video hauwezi kuchezwa.
 err_bad_data|Mtoa huduma ametuma jibu lisilotarajiwa.
 err_empty|Mtoa huduma ametuma orodha tupu, kwa hivyo iliyotangulia imehifadhiwa.
+err_full|Hakuna nafasi iliyobaki kwenye kifaa hiki. Futa kitu kisha ujaribu tena.
 app_language|Lugha ya programu
 system_language|Sawa na TV
 ends_at|Inaisha saa %1$s

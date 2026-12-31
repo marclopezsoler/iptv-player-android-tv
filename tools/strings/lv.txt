@@ -122,6 +122,7 @@ err_unavailable|Pašlaik tas nav pieejams.
 err_unsupported|Šo video formātu nevar atskaņot.
 err_bad_data|Pakalpojuma sniedzējs nosūtīja neparedzētu atbildi.
 err_empty|Pakalpojuma sniedzējs nosūtīja tukšu sarakstu, tāpēc tika paturēts iepriekšējais.
+err_full|Šajā ierīcē vairs nav vietas. Izdzēsiet kaut ko un mēģiniet vēlreiz.
 app_language|Lietotnes valoda
 system_language|Tāda pati kā televizorā
 ends_at|Beidzas plkst. %1$s

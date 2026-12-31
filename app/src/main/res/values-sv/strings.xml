@@ -123,6 +123,7 @@
     <string name="err_unsupported">Videoformatet kan inte spelas upp.</string>
     <string name="err_bad_data">Leverantören skickade ett oväntat svar.</string>
     <string name="err_empty">Leverantören skickade en tom lista, så den tidigare behölls.</string>
+    <string name="err_full">Det finns inget utrymme kvar på enheten. Ta bort något och försök igen.</string>
     <string name="app_language">Appspråk</string>
     <string name="system_language">Samma som tv:n</string>
     <string name="ends_at">Slutar kl. %1$s</string>

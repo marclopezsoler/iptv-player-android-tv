@@ -122,6 +122,7 @@ err_unavailable|Tento obsah teď není k dispozici.
 err_unsupported|Tento formát videa nelze přehrát.
 err_bad_data|Poskytovatel poslal neočekávanou odpověď.
 err_empty|Poskytovatel poslal prázdný seznam, proto zůstal zachován předchozí.
+err_full|V tomto zařízení už není místo. Něco smažte a zkuste to znovu.
 app_language|Jazyk aplikace
 system_language|Stejný jako v televizoru
 ends_at|Končí v %1$s

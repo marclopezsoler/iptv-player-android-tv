@@ -122,6 +122,7 @@ err_unavailable|Šiuo metu tai nepasiekiama.
 err_unsupported|Šio vaizdo formato paleisti negalima.
 err_bad_data|Teikėjas atsiuntė netikėtą atsakymą.
 err_empty|Teikėjas atsiuntė tuščią sąrašą, todėl paliktas ankstesnis.
+err_full|Šiame įrenginyje nebeliko vietos. Ką nors ištrinkite ir bandykite dar kartą.
 app_language|Programos kalba
 system_language|Kaip televizoriaus
 ends_at|Baigiasi %1$s

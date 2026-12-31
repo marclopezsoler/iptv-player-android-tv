@@ -60,7 +60,7 @@ interface CatalogSink {
     suspend fun episode(e: RemoteEpisode)
 }
 
-enum class Problem { UNREACHABLE, REJECTED, EXPIRED, TOO_MANY, UNAVAILABLE, UNSUPPORTED, BAD_DATA, EMPTY }
+enum class Problem { UNREACHABLE, REJECTED, EXPIRED, TOO_MANY, UNAVAILABLE, UNSUPPORTED, BAD_DATA, EMPTY, /** No room on this device. */ FULL }
 
 /** Deliberately carries no address: messages may be shown or logged. */
 class SourceException(val problem: Problem, detail: String = "") : Exception("$problem $detail".trim())

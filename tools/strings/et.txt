@@ -122,6 +122,7 @@ err_unavailable|See pole praegu saadaval.
 err_unsupported|Seda videovormingut ei saa esitada.
 err_bad_data|Teenusepakkuja saatis ootamatu vastuse.
 err_empty|Teenusepakkuja saatis tühja loendi, seega jäeti alles eelmine.
+err_full|Selles seadmes pole enam ruumi. Kustuta midagi ja proovi uuesti.
 app_language|Rakenduse keel
 system_language|Sama mis teleril
 ends_at|Lõpeb kell %1$s
