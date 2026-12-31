@@ -140,6 +140,7 @@
     <string name="privacy">Adatvédelem</string>
     <string name="outside_art">Képek betöltése más webhelyekről</string>
     <string name="outside_art_desc">A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.</string>
+    <string name="art_load">Képek betöltése</string>
     <string name="close_session">Munkamenet bezárása</string>
     <string name="close_session_desc">A Stream bontja a kapcsolatot. A belépési adataid ezen a tévén maradnak.</string>
     <string name="close_app">Alkalmazás bezárása</string>
@@ -248,6 +249,7 @@
     <string name="sync">Szinkronizálás eszközök között</string>
     <string name="sync_desc">Kedvencek, listák és hogy hol tartasz, a saját Wi-Fi-hálózatodon</string>
     <string name="sync_help">Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű profilok szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.</string>
+    <string name="sync_home">Nyissa meg ezt a képernyőt egyszer minden olyan Wi-Fin, ahol szinkronizálni szeretne. Máshol ez az eszköz nem keresi az Ön eszközeit, és nem is válaszol nekik.</string>
     <string name="sync_never">Még nincs szinkronizálva</string>
     <string name="sync_last">Utolsó szinkronizálás: %s</string>
     <string name="news_sync_desc">Kezdd el az egyik képernyőn, és folytasd a másikon, a saját Wi-Fi-hálózatodon. A Beállításokban kapcsolható be.</string>

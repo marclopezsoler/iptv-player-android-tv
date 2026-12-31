@@ -140,6 +140,7 @@
     <string name="privacy">Confidențialitate</string>
     <string name="outside_art">Încarcă imagini de pe alte site-uri</string>
     <string name="outside_art_desc">Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.</string>
+    <string name="art_load">Încarcă imaginile</string>
     <string name="close_session">Închide sesiunea</string>
     <string name="close_session_desc">Stream se deconectează. Datele tale de conectare rămân pe acest televizor.</string>
     <string name="close_app">Închide aplicația</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sincronizare între dispozitive</string>
     <string name="sync_desc">Favorite, liste și unde ai rămas, prin propriul Wi-Fi</string>
     <string name="sync_help">Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează profilurile cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.</string>
+    <string name="sync_home">Deschideți acest ecran o dată în fiecare rețea Wi-Fi în care doriți să sincronizați. În celelalte, acest dispozitiv nu vă caută dispozitivele și nici nu le răspunde.</string>
     <string name="sync_never">Încă nesincronizat</string>
     <string name="sync_last">Ultima sincronizare: %s</string>
     <string name="news_sync_desc">Începe pe un ecran și continuă pe altul, prin propriul Wi-Fi. Se activează din Setări.</string>

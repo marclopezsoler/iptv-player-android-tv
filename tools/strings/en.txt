@@ -139,6 +139,7 @@ style_minimal|Minimal
 privacy|Privacy
 outside_art|Load pictures from other sites
 outside_art_desc|Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider's server.
+art_load|Load pictures
 close_session|Close session
 close_session_desc|Stream disconnects. Your login stays on this TV.
 close_app|Close app
@@ -247,6 +248,7 @@ only_player|Stream is only a player. Add only what you have the right to watch.
 sync|Sync between devices
 sync_desc|Favourites, lists and where you stopped, over your own Wi-Fi
 sync_help|Open this screen on both devices, on the same Wi-Fi. Profiles with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.
+sync_home|Open this screen once on each Wi-Fi you want to sync on. On any other, this device neither looks for your devices nor answers them.
 sync_never|Not synced yet
 sync_last|Last synced: %s
 news_sync_desc|Start on one screen and continue on another, over your own Wi-Fi. Turn it on in Settings.

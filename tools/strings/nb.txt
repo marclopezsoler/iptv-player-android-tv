@@ -139,6 +139,7 @@ style_minimal|Minimalistisk
 privacy|Personvern
 outside_art|Last inn bilder fra andre nettsteder
 outside_art_desc|Plakater og logoer kommer ofte fra andre nettsteder, som da ser IP-adressen din. Av: bare bilder fra leverandørens server.
+art_load|Last inn bilder
 close_session|Avslutt økten
 close_session_desc|Stream kobler fra. Innloggingen din blir værende på denne TV-en.
 close_app|Lukk appen
@@ -247,6 +248,7 @@ only_player|Stream er bare en avspiller. Legg bare til det du har rett til å se
 sync|Synkroniser mellom enheter
 sync_desc|Favoritter, lister og hvor du slapp, over ditt eget Wi-Fi
 sync_help|Åpne denne skjermen på begge enhetene, på samme Wi-Fi. Profiler med samme innlogging synkroniseres, unntatt M3U-lister. TV-en svarer også når Stream er lukket.
+sync_home|Åpne denne skjermen én gang på hvert Wi-Fi der du vil synkronisere. På andre leter ikke denne enheten etter enhetene dine, og svarer dem heller ikke.
 sync_never|Ikke synkronisert ennå
 sync_last|Sist synkronisert: %s
 news_sync_desc|Start på én skjerm og fortsett på en annen over ditt eget Wi-Fi. Slå det på i Innstillinger.

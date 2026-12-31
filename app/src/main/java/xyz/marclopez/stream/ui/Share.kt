@@ -104,7 +104,9 @@ fun SyncScreen(m: ScreenMemory) {
     var tvs by remember { mutableStateOf<List<Tv>>(emptyList()) }
     var chosen by remember { mutableStateOf<Tv?>(null) }
     DisposableEffect(Unit) { nearby.syncing = true; nearby.pairing = !Hand.touch; onDispose { nearby.syncing = false; nearby.pairing = false; nearby.asking?.answer?.complete(false) } }
-    LaunchedEffect(Unit) { nearby.look { tvs = it } }
+    val met = remember { HashSet<String>() }
+    // Opening this is how the viewer says that this network is one to sync on.
+    LaunchedEffect(Unit) { nearby.look { l -> tvs = l; for (tv in l) if (nearby.trusted.any { it.id == tv.id && it.sync } && met.add(tv.id)) app.scope.launch { nearby.sync(tv, app.repo.book) } } }
     LaunchedEffect(chosen) { chosen?.let { tv -> if (nearby.pair(tv)) nearby.sync(tv, app.repo.book); chosen = null } }
     val asking = nearby.asking
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Side, vertical = if (Hand.phone) 24.dp else 60.dp)) {
@@ -112,6 +114,7 @@ fun SyncScreen(m: ScreenMemory) {
         else {
             Text(stringResource(R.string.sync), style = Type.display(if (Hand.phone) 32 else 46))
             Text(stringResource(R.string.sync_help), Modifier.padding(top = 10.dp, bottom = 26.dp).widthIn(max = 640.dp), style = if (Hand.phone) Type.body else Type.row, color = Ink.soft)
+            if (Hand.touch) Text(stringResource(R.string.sync_home), Modifier.padding(bottom = 26.dp).widthIn(max = 640.dp), style = Type.body, color = Ink.soft)
             Column(Modifier.widthIn(max = 560.dp), Arrangement.spacedBy(6.dp)) {
                 for (p in nearby.trusted) {
                     val last = if (p.last > 0) stringResource(R.string.sync_last, java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(p.last))) else stringResource(R.string.sync_never)

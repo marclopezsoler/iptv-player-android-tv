@@ -140,6 +140,7 @@
     <string name="privacy">隱私</string>
     <string name="outside_art">載入其他網站的圖片</string>
     <string name="outside_art_desc">海報和標誌常來自其他網站，這些網站會看到你的 IP 位址。關閉：只顯示你的供應商伺服器上的圖片。</string>
+    <string name="art_load">載入圖片</string>
     <string name="close_session">關閉連線</string>
     <string name="close_session_desc">Stream 會中斷連線。你的登入資料會保留在這台電視上。</string>
     <string name="close_app">關閉應用程式</string>
@@ -248,6 +249,7 @@
     <string name="sync">在裝置之間同步</string>
     <string name="sync_desc">透過你自己的 Wi-Fi 同步收藏、清單和觀看進度</string>
     <string name="sync_help">在同一 Wi-Fi 下的兩台裝置上開啟此畫面。登入資料相同的設定檔會同步，M3U 播放清單除外。關閉 Stream 後電視仍會回應。</string>
+    <string name="sync_home">在每個要同步的 Wi-Fi 上開啟一次此畫面。在其他 Wi-Fi 上，此裝置不會尋找你的裝置，也不會回應它們。</string>
     <string name="sync_never">尚未同步</string>
     <string name="sync_last">上次同步：%s</string>
     <string name="news_sync_desc">在一個螢幕開始，在另一個螢幕繼續，透過你自己的 Wi-Fi。可在設定中開啟。</string>

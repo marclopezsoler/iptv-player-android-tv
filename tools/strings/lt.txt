@@ -139,6 +139,7 @@ style_minimal|Minimalus
 privacy|Privatumas
 outside_art|Įkelti vaizdus iš kitų svetainių
 outside_art_desc|Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.
+art_load|Įkelti paveikslėlius
 close_session|Uždaryti seansą
 close_session_desc|„Stream“ atsijungia. Prisijungimo duomenys lieka šiame televizoriuje.
 close_app|Uždaryti programą
@@ -247,6 +248,7 @@ only_player|„Stream“ yra tik leistuvė. Pridėkite tik tai, ką turite teis�
 sync|Sinchronizuoti įrenginius
 sync_desc|Mėgstami, sąrašai ir kur sustojote, per jūsų „Wi-Fi“
 sync_help|Atidarykite šį ekraną abiejuose įrenginiuose, tame pačiame „Wi-Fi“ tinkle. Sinchronizuojami profiliai su tais pačiais prisijungimo duomenimis, išskyrus M3U sąrašus. Televizorius atsako ir tada, kai „Stream“ uždaryta.
+sync_home|Atidarykite šį ekraną po kartą kiekviename „Wi-Fi“ tinkle, kuriame norite sinchronizuoti. Kituose šis įrenginys jūsų įrenginių neieško ir jiems neatsako.
 sync_never|Dar nesinchronizuota
 sync_last|Paskutinį kartą sinchronizuota: %s
 news_sync_desc|Pradėkite viename ekrane ir tęskite kitame per savo „Wi-Fi“. Įjungiama Nustatymuose.

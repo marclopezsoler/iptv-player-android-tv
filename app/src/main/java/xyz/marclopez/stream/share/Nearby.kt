@@ -38,13 +38,18 @@ import kotlin.coroutines.resume
 data class Tv(val id: String, val name: String, val host: InetAddress, val port: Int, /** It only answers for syncing and shared files; nothing can be played on it. */ val phone: Boolean = false, /** It can tell that something is playing on it. */ val asks: Boolean = false)
 
 /** Phones and TVs find and trust each other here, without anybody in between. */
-class Nearby(private val context: Context, private val secrets: Secrets) {
+class Nearby(private val context: Context, private val secrets: Secrets, /** This device is carried around. */ private val roams: () -> Boolean = { false }) {
     /** Shares places with the viewer's other devices. Null while the session is closed. */
     var lender: () -> Lender? = { null }
     /** Nothing more is wanted from a device: what it shared goes. */
     var left: (String) -> Unit = {}
     @Volatile private var port = 0
     private val store = context.getSharedPreferences("nearby", Context.MODE_PRIVATE)
+    private val homes by lazy { Homes(store, secrets, roams) { Homes.around(context) } }
+    /** Whether the viewer's devices may be looked for on this network without being asked to. */
+    fun home() = homes.here()
+    /** The same, now and whenever it changes. */
+    fun homeOrNot() = homes.watch(Homes.moves(context))
     private val nsd by lazy { context.getSystemService(Context.NSD_SERVICE) as NsdManager }
     private val me by lazy {
         val id = store.getString("id", null) ?: Link.newId().also { store.edit().putString("id", it).apply() }
@@ -55,7 +60,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     val trusted: List<Paired> get() = _trusted
     private fun keep(l: List<Paired>) { _trusted = l; store.edit().putString("trusted", secrets.hide(Json.encodeToString(l))).apply() }
     @Synchronized private fun trust(p: Paired) = keep((listOf(p.copy(sync = syncing)) + trusted.filterNot { it.id == p.id }).take(20))
-    @Synchronized fun forget(p: Paired) { keep(trusted.filterNot { it.id == p.id }); left(p.id) }
+    @Synchronized fun forget(p: Paired) { keep(trusted.filterNot { it.id == p.id }); if (trusted.none { it.sync }) homes.forget(); left(p.id) }
     @Synchronized private fun change(id: String, how: (Paired) -> Paired) { if (trusted.any { it.id == id }) keep(trusted.map { if (it.id == id) how(it) else it }) }
     fun sync(p: Paired, on: Boolean) { change(p.id) { it.copy(sync = on) }; if (!on) left(p.id) }
 
@@ -162,12 +167,14 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
         // Places first: only what is in a place both have is compared.
         lender()?.let { l -> reach(tv, 30_000) { Link.places(it, me, p, Offer(port, l.offer())) }?.let { l.take(p, it.places) } }
         val how = reach(tv, 60_000) { Link.sync(it, me, p, book) } ?: Synced.SILENT
+        if (how == Synced.DONE || how == Synced.NOTHING) homes.learn()
         if (how != Synced.SILENT) change(p.id) { it.copy(host = tv.host.hostAddress.orEmpty(), port = tv.port, last = if (how == Synced.DONE) System.currentTimeMillis() else it.last) }
         how
     }
     /** The same with every device whose place is known from before, without searching for it. Tells which answered. */
     suspend fun syncKnown(book: Book): Set<String> {
         val met = HashSet<String>()
+        if (!home()) return met
         for (p in trusted) if (p.sync && p.host.isNotEmpty()) {
             val at = try { InetAddress.getByName(p.host) } catch (_: IOException) { continue }
             if (Link.near(at) && sync(Tv(p.id, p.name, at, p.port), book).let { it != null && it != Synced.SILENT }) met += p.id
@@ -176,6 +183,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     }
     /** And then up to [ms] looking for those that were not where they used to be. */
     suspend fun syncAll(book: Book, ms: Long) {
+        if (!home()) return
         val met = syncKnown(book)
         val missing = trusted.filter { it.sync && it.id !in met }.mapTo(HashSet()) { it.id }
         if (missing.isEmpty()) return
@@ -190,6 +198,7 @@ class Nearby(private val context: Context, private val secrets: Secrets) {
     /** Opens a line to read files of [peer], where it was last or else wherever it is now. */
     suspend fun wire(peer: String): Lend.Wire {
         val p = trusted.find { it.id == peer && it.sync } ?: throw SourceException(Problem.UNAVAILABLE)
+        if (!home()) throw SourceException(Problem.UNREACHABLE)
         suspend fun dial(host: InetAddress, port: Int): Lend.Wire? {
             val s = Socket()
             return unlessCancelled(s) { try { s.connect(InetSocketAddress(host, port), 2500); s.tcpNoDelay = true; s.soTimeout = 20_000; Link.wire(s, me, p).also { if (it == null) s.close() } } catch (_: IOException) { s.close(); null } }

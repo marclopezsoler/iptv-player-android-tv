@@ -140,6 +140,7 @@
     <string name="privacy">Zasebnost</string>
     <string name="outside_art">Naloži slike z drugih spletnih mest</string>
     <string name="outside_art_desc">Plakati in logotipi pogosto prihajajo z drugih spletnih mest, ki vidijo vaš naslov IP. Izklopljeno: samo slike s strežnika vašega ponudnika.</string>
+    <string name="art_load">Naloži slike</string>
     <string name="close_session">Zapri sejo</string>
     <string name="close_session_desc">Stream prekine povezavo. Podatki za prijavo ostanejo na tem televizorju.</string>
     <string name="close_app">Zapri aplikacijo</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sinhronizacija med napravami</string>
     <string name="sync_desc">Priljubljene, seznami in kje ste ostali, prek vašega omrežja Wi-Fi</string>
     <string name="sync_help">Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se profili z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.</string>
+    <string name="sync_home">Odprite ta zaslon enkrat v vsakem omrežju Wi-Fi, kjer želite sinhronizirati. V drugih ta naprava ne išče vaših naprav in jim ne odgovarja.</string>
     <string name="sync_never">Še ni sinhronizirano</string>
     <string name="sync_last">Zadnja sinhronizacija: %s</string>
     <string name="news_sync_desc">Začnite na enem zaslonu in nadaljujte na drugem prek svojega omrežja Wi-Fi. Vklopite v Nastavitvah.</string>

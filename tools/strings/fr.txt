@@ -139,6 +139,7 @@ style_minimal|Minimaliste
 privacy|Confidentialité
 outside_art|Charger les images d'autres sites
 outside_art_desc|Les affiches et logos viennent souvent d'autres sites, qui voient alors votre adresse IP. Désactivé : seulement les images du serveur de votre fournisseur.
+art_load|Charger les images
 close_session|Fermer la session
 close_session_desc|Stream se déconnecte. Vos identifiants restent sur ce téléviseur.
 close_app|Fermer l'app
@@ -247,6 +248,7 @@ only_player|Stream n'est qu'un lecteur. N'ajoutez que ce que vous avez le droit 
 sync|Synchroniser les appareils
 sync_desc|Favoris, listes et reprise de lecture, par votre propre Wi-Fi
 sync_help|Ouvrez cet écran sur les deux appareils, sur le même Wi-Fi. Les profils ayant les mêmes identifiants sont synchronisés, sauf les listes M3U. Le téléviseur répond aussi quand Stream est fermé.
+sync_home|Ouvrez cet écran une fois sur chaque Wi-Fi où vous voulez synchroniser. Sur les autres, cet appareil ne cherche pas les vôtres et ne leur répond pas.
 sync_never|Pas encore synchronisé
 sync_last|Dernière synchronisation : %s
 news_sync_desc|Commencez sur un écran et continuez sur un autre, par votre propre Wi-Fi. À activer dans les réglages.

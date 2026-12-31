@@ -139,6 +139,7 @@ style_minimal|Minimal
 privacy|Datenschutz
 outside_art|Bilder von anderen Websites laden
 outside_art_desc|Poster und Logos kommen oft von anderen Websites, die dann deine IP-Adresse sehen. Aus: nur Bilder vom Server deines Anbieters.
+art_load|Bilder laden
 close_session|Sitzung schließen
 close_session_desc|Stream trennt die Verbindung. Deine Zugangsdaten bleiben auf diesem Fernseher.
 close_app|App schließen
@@ -247,6 +248,7 @@ only_player|Stream ist nur ein Player. Füge nur hinzu, was du auch ansehen darf
 sync|Zwischen Geräten abgleichen
 sync_desc|Favoriten, Listen und wo du aufgehört hast, über dein eigenes WLAN
 sync_help|Öffne diese Seite auf beiden Geräten im selben WLAN. Profile mit denselben Zugangsdaten werden abgeglichen, außer M3U-Listen. Ein Fernseher antwortet auch, wenn Stream geschlossen ist.
+sync_home|Öffne diesen Bildschirm einmal in jedem WLAN, in dem du abgleichen möchtest. In anderen sucht dieses Gerät deine Geräte nicht und antwortet ihnen auch nicht.
 sync_never|Noch nicht abgeglichen
 sync_last|Zuletzt abgeglichen: %s
 news_sync_desc|Auf einem Bildschirm anfangen, auf einem anderen weiterschauen, über dein eigenes WLAN. In den Einstellungen einschalten.

@@ -139,6 +139,7 @@ style_minimal|Tối giản
 privacy|Quyền riêng tư
 outside_art|Tải hình ảnh từ trang khác
 outside_art_desc|Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.
+art_load|Tải hình ảnh
 close_session|Đóng phiên
 close_session_desc|Stream ngắt kết nối. Thông tin đăng nhập của bạn vẫn ở trên TV này.
 close_app|Đóng ứng dụng
@@ -247,6 +248,7 @@ only_player|Stream chỉ là trình phát. Chỉ thêm những gì bạn có quy
 sync|Đồng bộ giữa các thiết bị
 sync_desc|Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn
 sync_help|Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các hồ sơ có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.
+sync_home|Mở màn hình này một lần trên mỗi mạng Wi-Fi mà bạn muốn đồng bộ. Trên mạng khác, thiết bị này không tìm và cũng không trả lời các thiết bị của bạn.
 sync_never|Chưa đồng bộ
 sync_last|Đồng bộ lần cuối: %s
 news_sync_desc|Bắt đầu trên một màn hình và xem tiếp trên màn hình khác, qua Wi-Fi của chính bạn. Bật trong Cài đặt.

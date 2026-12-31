@@ -140,6 +140,7 @@
     <string name="privacy">Privatliv</string>
     <string name="outside_art">Hent billeder fra andre websteder</string>
     <string name="outside_art_desc">Plakater og logoer kommer ofte fra andre websteder, som kan se din IP-adresse. Fra: kun billeder fra din udbyders server.</string>
+    <string name="art_load">Indlæs billeder</string>
     <string name="close_session">Afslut session</string>
     <string name="close_session_desc">Stream afbryder forbindelsen. Dit login bliver på dette tv.</string>
     <string name="close_app">Luk appen</string>
@@ -248,6 +249,7 @@
     <string name="sync">Synkroniser mellem enheder</string>
     <string name="sync_desc">Favoritter, lister og hvor du slap, over dit eget Wi-Fi</string>
     <string name="sync_help">Åbn denne skærm på begge enheder på samme Wi-Fi. Profiler med samme login synkroniseres, undtagen M3U-lister. Tv\'et svarer også, når Stream er lukket.</string>
+    <string name="sync_home">Åbn denne skærm én gang på hvert Wi-Fi, hvor du vil synkronisere. På andre leder denne enhed ikke efter dine enheder og svarer dem ikke.</string>
     <string name="sync_never">Ikke synkroniseret endnu</string>
     <string name="sync_last">Sidst synkroniseret: %s</string>
     <string name="news_sync_desc">Start på én skærm og fortsæt på en anden over dit eget Wi-Fi. Slå det til i Indstillinger.</string>

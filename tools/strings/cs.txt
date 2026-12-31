@@ -139,6 +139,7 @@ style_minimal|Minimální
 privacy|Soukromí
 outside_art|Načítat obrázky z jiných webů
 outside_art_desc|Plakáty a loga často pocházejí z jiných webů, které vidí vaši IP adresu. Vypnuto: jen obrázky ze serveru vašeho poskytovatele.
+art_load|Načíst obrázky
 close_session|Ukončit relaci
 close_session_desc|Stream se odpojí. Přihlašovací údaje zůstanou v této televizi.
 close_app|Zavřít aplikaci
@@ -247,6 +248,7 @@ only_player|Stream je jen přehrávač. Přidávejte jen to, na co máte právo 
 sync|Synchronizace mezi zařízeními
 sync_desc|Oblíbené, seznamy a kde jste skončili, přes vaši Wi-Fi
 sync_help|Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se profily se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.
+sync_home|Otevřete tuto obrazovku jednou v každé Wi-Fi, kde chcete synchronizovat. V ostatních toto zařízení vaše zařízení nehledá ani jim neodpovídá.
 sync_never|Zatím nesynchronizováno
 sync_last|Poslední synchronizace: %s
 news_sync_desc|Začněte na jedné obrazovce a pokračujte na jiné přes vlastní Wi-Fi. Zapíná se v Nastavení.

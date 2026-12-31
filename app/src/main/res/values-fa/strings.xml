@@ -140,6 +140,7 @@
     <string name="privacy">حریم خصوصی</string>
     <string name="outside_art">بارگیری تصاویر از سایت‌های دیگر</string>
     <string name="outside_art_desc">پوسترها و نشان‌ها اغلب از سایت‌های دیگر می‌آیند و آن سایت‌ها نشانی IP شما را می‌بینند. خاموش: فقط تصاویر سرور ارائه‌دهنده شما.</string>
+    <string name="art_load">بارگیری تصاویر</string>
     <string name="close_session">بستن نشست</string>
     <string name="close_session_desc">Stream قطع می‌شود. اطلاعات ورود شما روی این تلویزیون می‌ماند.</string>
     <string name="close_app">بستن برنامه</string>
@@ -248,6 +249,7 @@
     <string name="sync">همگام‌سازی بین دستگاه‌ها</string>
     <string name="sync_desc">موارد دلخواه، فهرست‌ها و جایی که ماندید، از طریق Wi-Fi خودتان</string>
     <string name="sync_help">این صفحه را در هر دو دستگاه و روی یک Wi-Fi باز کنید. نمایه‌های دارای ورود یکسان همگام می‌شوند، به‌جز فهرست‌های M3U. تلویزیون حتی وقتی Stream بسته است پاسخ می‌دهد.</string>
+    <string name="sync_home">این صفحه را یک بار در هر Wi-Fi که می‌خواهید در آن همگام‌سازی کنید باز کنید. در شبکه‌های دیگر این دستگاه نه دنبال دستگاه‌های شما می‌گردد و نه به آن‌ها پاسخ می‌دهد.</string>
     <string name="sync_never">هنوز همگام نشده</string>
     <string name="sync_last">آخرین همگام‌سازی: %s</string>
     <string name="news_sync_desc">روی یک صفحه شروع کنید و روی دیگری ادامه دهید، از طریق Wi-Fi خودتان. در تنظیمات روشن کنید.</string>

@@ -140,6 +140,7 @@
     <string name="privacy">Privacy</string>
     <string name="outside_art">Afbeeldingen van andere sites laden</string>
     <string name="outside_art_desc">Posters en logo\'s komen vaak van andere websites, die dan je IP-adres zien. Uit: alleen afbeeldingen van de server van je aanbieder.</string>
+    <string name="art_load">Afbeeldingen laden</string>
     <string name="close_session">Sessie sluiten</string>
     <string name="close_session_desc">Stream verbreekt de verbinding. Je inloggegevens blijven op deze tv.</string>
     <string name="close_app">App sluiten</string>
@@ -248,6 +249,7 @@
     <string name="sync">Synchroniseren tussen apparaten</string>
     <string name="sync_desc">Favorieten, lijsten en waar je gebleven was, via je eigen wifi</string>
     <string name="sync_help">Open dit scherm op beide apparaten, op dezelfde wifi. Profielen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.</string>
+    <string name="sync_home">Open dit scherm één keer op elk wifi-netwerk waar je wilt synchroniseren. Op andere zoekt dit apparaat je apparaten niet en antwoordt het ze ook niet.</string>
     <string name="sync_never">Nog niet gesynchroniseerd</string>
     <string name="sync_last">Laatst gesynchroniseerd: %s</string>
     <string name="news_sync_desc">Begin op het ene scherm en ga verder op het andere, via je eigen wifi. Zet het aan in Instellingen.</string>

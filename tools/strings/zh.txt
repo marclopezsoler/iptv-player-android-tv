@@ -139,6 +139,7 @@ style_minimal|极简
 privacy|隐私
 outside_art|加载其他网站的图片
 outside_art_desc|海报和标志常来自其他网站，这些网站会看到你的 IP 地址。关闭：只显示你的提供商服务器上的图片。
+art_load|加载图片
 close_session|关闭会话
 close_session_desc|Stream 会断开连接。你的登录信息会保留在这台电视上。
 close_app|关闭应用
@@ -247,6 +248,7 @@ only_player|Stream 只是播放器。请只添加您有权观看的内容。
 sync|在设备之间同步
 sync_desc|通过你自己的 Wi-Fi 同步收藏、列表和观看进度
 sync_help|在同一 Wi-Fi 下的两台设备上打开此页面。登录信息相同的配置会同步，M3U 播放列表除外。关闭 Stream 后电视仍会响应。
+sync_home|在每个要同步的 Wi-Fi 上打开一次此屏幕。在其他 Wi-Fi 上，此设备不会查找你的设备，也不会响应它们。
 sync_never|尚未同步
 sync_last|上次同步：%s
 news_sync_desc|在一个屏幕开始，在另一个屏幕继续，通过你自己的 Wi-Fi。可在设置中开启。

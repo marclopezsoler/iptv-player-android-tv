@@ -140,6 +140,7 @@
     <string name="privacy">Pribatutasuna</string>
     <string name="outside_art">Kargatu irudiak beste webgune batzuetatik</string>
     <string name="outside_art_desc">Kartelak eta logotipoak beste webgune batzuetatik etorri ohi dira, eta haiek zure IP helbidea ikusten dute. Desaktibatuta: zure hornitzailearen zerbitzariko irudiak soilik.</string>
+    <string name="art_load">Kargatu irudiak</string>
     <string name="close_session">Itxi saioa</string>
     <string name="close_session_desc">Stream deskonektatu egiten da. Zure sarbide-datuak telebista honetan geratzen dira.</string>
     <string name="close_app">Itxi aplikazioa</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sinkronizatu gailuen artean</string>
     <string name="sync_desc">Gogokoak, zerrendak eta non utzi duzun, zure Wi-Fi sarearen bidez</string>
     <string name="sync_help">Ireki pantaila hau bi gailuetan, Wi-Fi berean. Sarbide bera duten profilak sinkronizatzen dira, M3U zerrendak izan ezik. Telebistak Stream itxita dagoela ere erantzuten du.</string>
+    <string name="sync_home">Ireki pantaila hau behin sinkronizatu nahi duzun Wi-Fi bakoitzean. Besteetan, gailu honek ez ditu zure gailuak bilatzen, ezta haiei erantzuten ere.</string>
     <string name="sync_never">Oraindik sinkronizatu gabe</string>
     <string name="sync_last">Azken sinkronizazioa: %s</string>
     <string name="news_sync_desc">Hasi pantaila batean eta jarraitu beste batean, zure Wi-Fi sarearen bidez. Aktibatu Ezarpenetan.</string>

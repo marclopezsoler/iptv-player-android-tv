@@ -140,6 +140,7 @@
     <string name="privacy">Yksityisyys</string>
     <string name="outside_art">Lataa kuvia muilta sivustoilta</string>
     <string name="outside_art_desc">Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.</string>
+    <string name="art_load">Lataa kuvat</string>
     <string name="close_session">Sulje istunto</string>
     <string name="close_session_desc">Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.</string>
     <string name="close_app">Sulje sovellus</string>
@@ -248,6 +249,7 @@
     <string name="sync">Synkronoi laitteiden välillä</string>
     <string name="sync_desc">Suosikit, listat ja katselukohta oman Wi-Fi-verkkosi kautta</string>
     <string name="sync_help">Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat profiilit synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.</string>
+    <string name="sync_home">Avaa tämä näyttö kerran jokaisessa Wi-Fi-verkossa, jossa haluat synkronoida. Muissa tämä laite ei etsi laitteitasi eikä vastaa niille.</string>
     <string name="sync_never">Ei vielä synkronoitu</string>
     <string name="sync_last">Viimeksi synkronoitu: %s</string>
     <string name="news_sync_desc">Aloita yhdellä näytöllä ja jatka toisella oman Wi-Fi-verkkosi kautta. Ota käyttöön asetuksissa.</string>

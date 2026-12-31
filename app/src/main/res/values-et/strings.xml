@@ -140,6 +140,7 @@
     <string name="privacy">Privaatsus</string>
     <string name="outside_art">Laadi pilte teistelt saitidelt</string>
     <string name="outside_art_desc">Plakatid ja logod tulevad sageli teistelt saitidelt, mis näevad sinu IP-aadressi. Väljas: ainult pildid sinu teenusepakkuja serverist.</string>
+    <string name="art_load">Laadi pildid</string>
     <string name="close_session">Sulge seanss</string>
     <string name="close_session_desc">Stream katkestab ühenduse. Sinu sisselogimisandmed jäävad sellesse telerisse.</string>
     <string name="close_app">Sulge rakendus</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sünkrooni seadmete vahel</string>
     <string name="sync_desc">Lemmikud, loendid ja pooleli jäänud koht sinu enda Wi-Fi kaudu</string>
     <string name="sync_help">Ava see kuva mõlemas seadmes samas Wi-Fi-võrgus. Sünkroonitakse sama sisselogimisega profiilid, välja arvatud M3U-loendid. Teler vastab ka siis, kui Stream on suletud.</string>
+    <string name="sync_home">Ava see ekraan üks kord igas Wi-Fi-võrgus, kus soovid sünkroonida. Teistes võrkudes see seade sinu seadmeid ei otsi ega vasta neile.</string>
     <string name="sync_never">Pole veel sünkroonitud</string>
     <string name="sync_last">Viimati sünkroonitud: %s</string>
     <string name="news_sync_desc">Alusta ühel ekraanil ja jätka teisel oma Wi-Fi kaudu. Lülita sisse Seadetes.</string>

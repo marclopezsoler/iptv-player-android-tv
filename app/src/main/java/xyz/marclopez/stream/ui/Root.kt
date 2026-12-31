@@ -149,7 +149,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
         if (syncs && !app.prefs.closed) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             app.nearby.syncKnown(app.repo.book)
             val done = HashSet<String>()
-            withTimeoutOrNull(30_000) { app.nearby.look { tvs -> for (tv in tvs) if (done.add(tv.id)) app.scope.launch { app.nearby.sync(tv, app.repo.book) } } }
+            if (app.nearby.home()) withTimeoutOrNull(30_000) { app.nearby.look { tvs -> for (tv in tvs) if (done.add(tv.id)) app.scope.launch { app.nearby.sync(tv, app.repo.book) } } }
         }
     }
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
@@ -163,6 +163,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app, LocalIncoming provides incoming) {
             if (Hand.touch) BellPermission(app, nav, profile)
             val hints = rememberHints(app.prefs, nav, newcomer = list.isEmpty(), ready = profile != null && !app.prefs.closed)
+            // One question at a time: after the first tips, and only once there is a picture to miss.
+            val art = stringResource(R.string.outside_art); val artText = stringResource(R.string.outside_art_desc); val artYes = stringResource(R.string.art_load)
+            val askArt = app.prefs.askArt && app.artHeld && app.prefs.tips == "done" && hints.now == null && profile != null && !app.prefs.closed && nav.top.route == Route.Main
+            LaunchedEffect(askArt) { if (askArt) { delay(600); app.prefs.askArt = false; nav.push(Route.Ask(artText, artYes, title = art) { app.prefs.outsideArt = true }) } }
             val rtl = rtl()
             CompositionLocalProvider(LocalHints provides hints) { Box(Modifier.fillMaxSize().background(Ink.ground).onFocusChanged { hints.held = it.hasFocus }.onPreviewKeyEvent { alerts.key(it, rtl) || hints.key(it, rtl) }.then(if (Hand.touch) Modifier.pointerInput(alerts) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); alerts.touched() } } } else Modifier)) {
                 val entry = nav.top

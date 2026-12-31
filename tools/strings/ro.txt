@@ -139,6 +139,7 @@ style_minimal|Minimalist
 privacy|Confidențialitate
 outside_art|Încarcă imagini de pe alte site-uri
 outside_art_desc|Afișele și siglele vin adesea de pe alte site-uri, care vă văd adresa IP. Dezactivat: doar imagini de pe serverul furnizorului dvs.
+art_load|Încarcă imaginile
 close_session|Închide sesiunea
 close_session_desc|Stream se deconectează. Datele tale de conectare rămân pe acest televizor.
 close_app|Închide aplicația
@@ -247,6 +248,7 @@ only_player|Stream este doar un player. Adaugă numai ce ai dreptul să vizionez
 sync|Sincronizare între dispozitive
 sync_desc|Favorite, liste și unde ai rămas, prin propriul Wi-Fi
 sync_help|Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează profilurile cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.
+sync_home|Deschideți acest ecran o dată în fiecare rețea Wi-Fi în care doriți să sincronizați. În celelalte, acest dispozitiv nu vă caută dispozitivele și nici nu le răspunde.
 sync_never|Încă nesincronizat
 sync_last|Ultima sincronizare: %s
 news_sync_desc|Începe pe un ecran și continuă pe altul, prin propriul Wi-Fi. Se activează din Setări.

@@ -139,6 +139,7 @@ style_minimal|Minimal
 privacy|Privacy
 outside_art|Mag-load ng mga larawan mula sa ibang site
 outside_art_desc|Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.
+art_load|I-load ang mga larawan
 close_session|Isara ang session
 close_session_desc|Madidiskonekta ang Stream. Mananatili ang login mo sa TV na ito.
 close_app|Isara ang app
@@ -247,6 +248,7 @@ only_player|Player lang ang Stream. Idagdag lang ang may karapatan kang panoorin
 sync|I-sync ang mga device
 sync_desc|Mga paborito, listahan at kung saan ka huminto, sa sarili mong Wi-Fi
 sync_help|Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga profile na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.
+sync_home|Buksan ang screen na ito nang isang beses sa bawat Wi-Fi kung saan mo gustong mag-sync. Sa iba, hindi hinahanap ng device na ito ang mga device mo at hindi rin ito sumasagot sa kanila.
 sync_never|Hindi pa na-sync
 sync_last|Huling na-sync: %s
 news_sync_desc|Magsimula sa isang screen at ituloy sa iba, sa sarili mong Wi-Fi. I-on ito sa Settings.

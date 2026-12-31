@@ -139,6 +139,7 @@ style_minimal|Minimalis
 privacy|Privasi
 outside_art|Muatkan gambar dari laman lain
 outside_art_desc|Poster dan logo sering datang dari laman web lain, yang dapat melihat alamat IP anda. Mati: hanya gambar dari pelayan penyedia anda.
+art_load|Muatkan gambar
 close_session|Tutup sesi
 close_session_desc|Stream memutuskan sambungan. Butiran log masuk anda kekal pada TV ini.
 close_app|Tutup aplikasi
@@ -247,6 +248,7 @@ only_player|Stream hanyalah pemain media. Tambah hanya apa yang anda berhak tont
 sync|Segerakkan antara peranti
 sync_desc|Kegemaran, senarai dan tempat anda berhenti, melalui Wi-Fi anda sendiri
 sync_help|Buka skrin ini pada kedua-dua peranti, pada Wi-Fi yang sama. Profil dengan log masuk yang sama disegerakkan, kecuali senarai main M3U. TV juga menjawab semasa Stream ditutup.
+sync_home|Buka skrin ini sekali pada setiap Wi-Fi yang anda mahu segerakkan. Pada Wi-Fi lain, peranti ini tidak mencari peranti anda dan tidak menjawabnya.
 sync_never|Belum disegerakkan
 sync_last|Terakhir disegerakkan: %s
 news_sync_desc|Mula di satu skrin dan sambung di skrin lain, melalui Wi-Fi anda sendiri. Hidupkan dalam Tetapan.

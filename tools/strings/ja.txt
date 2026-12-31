@@ -139,6 +139,7 @@ style_minimal|ミニマル
 privacy|プライバシー
 outside_art|他のサイトの画像を読み込む
 outside_art_desc|ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。
+art_load|画像を読み込む
 close_session|セッションを終了
 close_session_desc|Stream は接続を切ります。ログイン情報はこのテレビに残ります。
 close_app|アプリを閉じる
@@ -247,6 +248,7 @@ only_player|Streamは再生専用のアプリです。視聴する権利のあ�
 sync|デバイス間で同期
 sync_desc|お気に入り、リスト、続きの位置を自宅の Wi-Fi で同期
 sync_help|同じ Wi-Fi につないだ両方のデバイスでこの画面を開いてください。同じログインのプロフィールが同期されます（M3U プレイリストを除く）。テレビは Stream を閉じていても応答します。
+sync_home|同期したい Wi-Fi ごとに、この画面を一度開いてください。それ以外の Wi-Fi では、この端末はほかの端末を探さず、応答もしません。
 sync_never|まだ同期していません
 sync_last|前回の同期: %s
 news_sync_desc|ある画面で見始めて、別の画面で続きから。自宅の Wi-Fi を使います。設定でオンにできます。

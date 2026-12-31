@@ -140,6 +140,7 @@
     <string name="privacy">Privatumas</string>
     <string name="outside_art">Įkelti vaizdus iš kitų svetainių</string>
     <string name="outside_art_desc">Plakatai ir logotipai dažnai ateina iš kitų svetainių, kurios mato jūsų IP adresą. Išjungta: tik vaizdai iš jūsų teikėjo serverio.</string>
+    <string name="art_load">Įkelti paveikslėlius</string>
     <string name="close_session">Uždaryti seansą</string>
     <string name="close_session_desc">„Stream“ atsijungia. Prisijungimo duomenys lieka šiame televizoriuje.</string>
     <string name="close_app">Uždaryti programą</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sinchronizuoti įrenginius</string>
     <string name="sync_desc">Mėgstami, sąrašai ir kur sustojote, per jūsų „Wi-Fi“</string>
     <string name="sync_help">Atidarykite šį ekraną abiejuose įrenginiuose, tame pačiame „Wi-Fi“ tinkle. Sinchronizuojami profiliai su tais pačiais prisijungimo duomenimis, išskyrus M3U sąrašus. Televizorius atsako ir tada, kai „Stream“ uždaryta.</string>
+    <string name="sync_home">Atidarykite šį ekraną po kartą kiekviename „Wi-Fi“ tinkle, kuriame norite sinchronizuoti. Kituose šis įrenginys jūsų įrenginių neieško ir jiems neatsako.</string>
     <string name="sync_never">Dar nesinchronizuota</string>
     <string name="sync_last">Paskutinį kartą sinchronizuota: %s</string>
     <string name="news_sync_desc">Pradėkite viename ekrane ir tęskite kitame per savo „Wi-Fi“. Įjungiama Nustatymuose.</string>

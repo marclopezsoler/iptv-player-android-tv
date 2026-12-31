@@ -140,6 +140,7 @@
     <string name="privacy">Privacidade</string>
     <string name="outside_art">Carregar imagens de outros sites</string>
     <string name="outside_art_desc">Os cartazes e logótipos vêm muitas vezes de outros sites, que veem o seu endereço IP. Desativado: só imagens do servidor do seu fornecedor.</string>
+    <string name="art_load">Carregar imagens</string>
     <string name="close_session">Fechar sessão</string>
     <string name="close_session_desc">O Stream desliga-se. Os seus dados de acesso ficam neste televisor.</string>
     <string name="close_app">Fechar a aplicação</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sincronizar entre dispositivos</string>
     <string name="sync_desc">Favoritos, listas e onde ficou, pelo seu próprio Wi-Fi</string>
     <string name="sync_help">Abra este ecrã nos dois dispositivos, no mesmo Wi-Fi. Os perfis com o mesmo acesso são sincronizados, exceto as listas M3U. O televisor também responde com o Stream fechado.</string>
+    <string name="sync_home">Abra este ecrã uma vez em cada Wi-Fi onde quiser sincronizar. Nas outras, este dispositivo não procura os seus nem lhes responde.</string>
     <string name="sync_never">Ainda não sincronizado</string>
     <string name="sync_last">Última sincronização: %s</string>
     <string name="news_sync_desc">Comece num ecrã e continue noutro, pelo seu próprio Wi-Fi. Ative nas Definições.</string>

@@ -139,6 +139,7 @@ style_minimal|Minimāls
 privacy|Privātums
 outside_art|Ielādēt attēlus no citām vietnēm
 outside_art_desc|Plakāti un logotipi bieži nāk no citām vietnēm, kuras redz jūsu IP adresi. Izslēgts: tikai attēli no jūsu pakalpojuma sniedzēja servera.
+art_load|Ielādēt attēlus
 close_session|Aizvērt sesiju
 close_session_desc|Stream atvienojas. Pieteikšanās dati paliek šajā televizorā.
 close_app|Aizvērt lietotni
@@ -247,6 +248,7 @@ only_player|Stream ir tikai atskaņotājs. Pievienojiet tikai to, ko jums ir tie
 sync|Sinhronizēt ierīces
 sync_desc|Izlase, saraksti un vieta, kur apstājāties, jūsu Wi-Fi tīklā
 sync_help|Atveriet šo ekrānu abās ierīcēs, tajā pašā Wi-Fi tīklā. Tiek sinhronizēti profili ar vienādiem pieteikšanās datiem, izņemot M3U sarakstus. Televizors atbild arī tad, kad Stream ir aizvērts.
+sync_home|Atveriet šo ekrānu vienreiz katrā Wi-Fi tīklā, kurā vēlaties sinhronizēt. Citos šī ierīce jūsu ierīces nemeklē un tām neatbild.
 sync_never|Vēl nav sinhronizēts
 sync_last|Pēdējā sinhronizācija: %s
 news_sync_desc|Sāciet vienā ekrānā un turpiniet citā, izmantojot savu Wi-Fi. Ieslēdziet Iestatījumos.

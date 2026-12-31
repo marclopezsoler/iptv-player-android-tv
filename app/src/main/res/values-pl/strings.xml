@@ -140,6 +140,7 @@
     <string name="privacy">Prywatność</string>
     <string name="outside_art">Wczytuj obrazy z innych stron</string>
     <string name="outside_art_desc">Plakaty i logo często pochodzą z innych stron, które widzą wtedy Twój adres IP. Wyłączone: tylko obrazy z serwera Twojego dostawcy.</string>
+    <string name="art_load">Wczytaj obrazy</string>
     <string name="close_session">Zamknij sesję</string>
     <string name="close_session_desc">Stream się rozłącza. Dane logowania zostają na tym telewizorze.</string>
     <string name="close_app">Zamknij aplikację</string>
@@ -248,6 +249,7 @@
     <string name="sync">Synchronizacja między urządzeniami</string>
     <string name="sync_desc">Ulubione, listy i miejsce zatrzymania, przez własne Wi-Fi</string>
     <string name="sync_help">Otwórz ten ekran na obu urządzeniach w tej samej sieci Wi-Fi. Synchronizowane są profile z tym samym logowaniem, oprócz list M3U. Telewizor odpowiada także, gdy Stream jest zamknięty.</string>
+    <string name="sync_home">Otwórz ten ekran raz w każdej sieci Wi-Fi, w której chcesz synchronizować. W innych to urządzenie nie szuka Twoich urządzeń ani im nie odpowiada.</string>
     <string name="sync_never">Jeszcze nie zsynchronizowano</string>
     <string name="sync_last">Ostatnia synchronizacja: %s</string>
     <string name="news_sync_desc">Zacznij na jednym ekranie i kontynuuj na innym przez własne Wi-Fi. Włącz w Ustawieniach.</string>

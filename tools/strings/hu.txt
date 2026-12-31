@@ -139,6 +139,7 @@ style_minimal|Minimalista
 privacy|Adatvédelem
 outside_art|Képek betöltése más webhelyekről
 outside_art_desc|A plakátok és logók gyakran más webhelyekről jönnek, amelyek látják az IP-címedet. Kikapcsolva: csak a szolgáltatód szerveréről származó képek.
+art_load|Képek betöltése
 close_session|Munkamenet bezárása
 close_session_desc|A Stream bontja a kapcsolatot. A belépési adataid ezen a tévén maradnak.
 close_app|Alkalmazás bezárása
@@ -247,6 +248,7 @@ only_player|A Stream csak egy lejátszó. Csak olyat adj hozzá, amit jogosan n�
 sync|Szinkronizálás eszközök között
 sync_desc|Kedvencek, listák és hogy hol tartasz, a saját Wi-Fi-hálózatodon
 sync_help|Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű profilok szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.
+sync_home|Nyissa meg ezt a képernyőt egyszer minden olyan Wi-Fin, ahol szinkronizálni szeretne. Máshol ez az eszköz nem keresi az Ön eszközeit, és nem is válaszol nekik.
 sync_never|Még nincs szinkronizálva
 sync_last|Utolsó szinkronizálás: %s
 news_sync_desc|Kezdd el az egyik képernyőn, és folytasd a másikon, a saját Wi-Fi-hálózatodon. A Beállításokban kapcsolható be.

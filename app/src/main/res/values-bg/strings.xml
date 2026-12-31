@@ -140,6 +140,7 @@
     <string name="privacy">Поверителност</string>
     <string name="outside_art">Зареждане на изображения от други сайтове</string>
     <string name="outside_art_desc">Плакатите и логата често идват от други сайтове, които виждат вашия IP адрес. Изключено: само изображения от сървъра на доставчика ви.</string>
+    <string name="art_load">Зареждане</string>
     <string name="close_session">Затваряне на сесията</string>
     <string name="close_session_desc">Stream прекъсва връзката. Данните за вход остават на този телевизор.</string>
     <string name="close_app">Затваряне на приложението</string>
@@ -248,6 +249,7 @@
     <string name="sync">Синхронизиране между устройства</string>
     <string name="sync_desc">Любими, списъци и докъде сте стигнали, през вашата Wi-Fi мрежа</string>
     <string name="sync_help">Отворете този екран на двете устройства в една и съща Wi-Fi мрежа. Синхронизират се профилите с еднакви данни за вход, без M3U списъците. Телевизорът отговаря и когато Stream е затворен.</string>
+    <string name="sync_home">Отворете този екран веднъж във всяка Wi-Fi мрежа, в която искате да синхронизирате. В другите това устройство нито търси вашите устройства, нито им отговаря.</string>
     <string name="sync_never">Още не е синхронизирано</string>
     <string name="sync_last">Последно синхронизиране: %s</string>
     <string name="news_sync_desc">Започнете на един екран и продължете на друг през вашата Wi-Fi мрежа. Включва се в Настройки.</string>

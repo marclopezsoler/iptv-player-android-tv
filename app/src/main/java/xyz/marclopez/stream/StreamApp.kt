@@ -90,7 +90,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
     }
     val updates by lazy { Updates(this, http) }
-    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets).also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
+    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) { xyz.marclopez.stream.ui.Hand.fingers(this) }.also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
     private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { spoken().getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
     var front by mutableStateOf(false)
@@ -113,7 +113,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     @Synchronized fun listen(who: Any, on: Boolean) {
         if (on) listeners += who else listeners -= who
         if (listeners.isEmpty()) { ears?.cancel(); ears = null }
-        else if (ears?.isActive != true) ears = scope.launch { nearby.serve(xyz.marclopez.stream.ui.Hand.fingers(this@StreamApp), { repo.book.takeIf { !prefs.closed } }) { what, who -> stage?.invoke(what, who) ?: xyz.marclopez.stream.share.Answer.SILENT } }
+        else if (ears?.isActive != true) ears = scope.launch { nearby.homeOrNot().collectLatest { home -> while (home) { nearby.serve(xyz.marclopez.stream.ui.Hand.fingers(this@StreamApp), { repo.book.takeIf { !prefs.closed } }) { what, who -> stage?.invoke(what, who) ?: xyz.marclopez.stream.share.Answer.SILENT }; delay(5000) } } } // it ends only when the network fails it
     }
 
     private var telling: Job? = null
@@ -165,6 +165,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     override fun onCreate() {
         super.onCreate()
+        prefs // before the database, whose absence tells that Stream is new here
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
         open()
         begin { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
@@ -188,10 +189,15 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         }
     }
 
+    /** A picture was left out because it is on another site. */
+    var artHeld by mutableStateOf(false); private set
     private val artRule = Interceptor { chain ->
         val data = chain.request.data
         val elsewhere = prefs.outsideArt
-        if (data is String && !data.startsWith("${Still.SCHEME}://") && !mayLoad(data, elsewhere, if (elsewhere) emptySet() else ownHosts.filterNotNull().first())) ErrorResult(null, chain.request, IOException("not allowed")) else chain.proceed()
+        if (data is String && !data.startsWith("${Still.SCHEME}://") && !mayLoad(data, elsewhere, if (elsewhere) emptySet() else ownHosts.filterNotNull().first())) {
+            if (!elsewhere && mayLoad(data, true, emptySet())) artHeld = true
+            ErrorResult(null, chain.request, IOException("not allowed"))
+        } else chain.proceed()
     }
 
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
@@ -227,9 +233,16 @@ class Prefs(context: Context) {
     private var _shelf by mutableStateOf(store.getBoolean("homeShelf", false))
     /** What was being watched, on the TV's home screen. Off until asked for: other apps can read it there. */
     var homeShelf: Boolean get() = _shelf; set(v) { _shelf = v; store.edit().putBoolean("homeShelf", v).apply() }
-    private var _art by mutableStateOf(store.getBoolean("outsideArt", true))
+    init {
+        // Off for somebody new, who is asked once. Whoever had Stream before keeps what they had.
+        if (!store.contains("outsideArt")) context.getDatabasePath("stream.db").exists().let { old -> store.edit().putBoolean("outsideArt", old).putBoolean("askArt", !old).apply() }
+    }
+    private var _art by mutableStateOf(store.getBoolean("outsideArt", false))
+    private var _askArt by mutableStateOf(store.getBoolean("askArt", false))
+    /** Whether the viewer is still to be asked about [outsideArt]. */
+    var askArt: Boolean get() = _askArt; set(v) { _askArt = v; store.edit().putBoolean("askArt", v).apply() }
     /** Whether posters and logos may come from servers the viewer did not add. */
-    var outsideArt: Boolean get() = _art; set(v) { _art = v; store.edit().putBoolean("outsideArt", v).apply() }
+    var outsideArt: Boolean get() = _art; set(v) { _art = v; askArt = false; store.edit().putBoolean("outsideArt", v).apply() }
     private var _preview by mutableStateOf(store.getBoolean("livePreview", true))
     var livePreview: Boolean get() = _preview; set(v) { _preview = v; store.edit().putBoolean("livePreview", v).apply() }
     private var _arrival by mutableStateOf(xyz.marclopez.stream.ui.Arrival.entries.find { it.name == store.getString("arrival", "") } ?: xyz.marclopez.stream.ui.Arrival.ASK)

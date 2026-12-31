@@ -139,6 +139,7 @@ style_minimal|Minimalistinen
 privacy|Yksityisyys
 outside_art|Lataa kuvia muilta sivustoilta
 outside_art_desc|Julisteet ja logot tulevat usein muilta sivustoilta, jotka näkevät IP-osoitteesi. Pois: vain palveluntarjoajasi palvelimen kuvat.
+art_load|Lataa kuvat
 close_session|Sulje istunto
 close_session_desc|Stream katkaisee yhteyden. Kirjautumistietosi säilyvät tässä televisiossa.
 close_app|Sulje sovellus
@@ -247,6 +248,7 @@ only_player|Stream on vain soitin. Lisää vain sellaista, mitä sinulla on oike
 sync|Synkronoi laitteiden välillä
 sync_desc|Suosikit, listat ja katselukohta oman Wi-Fi-verkkosi kautta
 sync_help|Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat profiilit synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.
+sync_home|Avaa tämä näyttö kerran jokaisessa Wi-Fi-verkossa, jossa haluat synkronoida. Muissa tämä laite ei etsi laitteitasi eikä vastaa niille.
 sync_never|Ei vielä synkronoitu
 sync_last|Viimeksi synkronoitu: %s
 news_sync_desc|Aloita yhdellä näytöllä ja jatka toisella oman Wi-Fi-verkkosi kautta. Ota käyttöön asetuksissa.

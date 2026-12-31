@@ -140,6 +140,7 @@
     <string name="privacy">Persónuvernd</string>
     <string name="outside_art">Sækja myndir af öðrum vefjum</string>
     <string name="outside_art_desc">Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.</string>
+    <string name="art_load">Hlaða myndum</string>
     <string name="close_session">Loka lotu</string>
     <string name="close_session_desc">Stream aftengist. Innskráningin þín verður áfram í þessu sjónvarpi.</string>
     <string name="close_app">Loka forritinu</string>
@@ -248,6 +249,7 @@
     <string name="sync">Samstilla milli tækja</string>
     <string name="sync_desc">Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi</string>
     <string name="sync_help">Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Prófílar með sömu innskráningu eru samstilltir, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.</string>
+    <string name="sync_home">Opnaðu þennan skjá einu sinni á hverju Wi-Fi þar sem þú vilt samstilla. Á öðrum leitar þetta tæki hvorki að tækjunum þínum né svarar þeim.</string>
     <string name="sync_never">Ekki samstillt enn</string>
     <string name="sync_last">Síðast samstillt: %s</string>
     <string name="news_sync_desc">Byrjaðu á einum skjá og haltu áfram á öðrum um þitt eigið Wi-Fi. Kveiktu á því í Stillingum.</string>

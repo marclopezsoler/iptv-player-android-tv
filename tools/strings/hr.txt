@@ -139,6 +139,7 @@ style_minimal|Minimalno
 privacy|Privatnost
 outside_art|Učitaj slike s drugih stranica
 outside_art_desc|Plakati i logotipi često dolaze s drugih stranica, koje tada vide vašu IP adresu. Isključeno: samo slike s poslužitelja vašeg pružatelja.
+art_load|Učitaj slike
 close_session|Zatvori sesiju
 close_session_desc|Stream prekida vezu. Podaci za prijavu ostaju na ovom televizoru.
 close_app|Zatvori aplikaciju
@@ -247,6 +248,7 @@ only_player|Stream je samo reproduktor. Dodajte samo ono što imate pravo gledat
 sync|Sinkronizacija između uređaja
 sync_desc|Favoriti, popisi i gdje ste stali, preko vašeg Wi-Fija
 sync_help|Otvorite ovaj zaslon na oba uređaja, na istom Wi-Fiju. Sinkroniziraju se profili s istom prijavom, osim M3U popisa. Televizor odgovara i kad je Stream zatvoren.
+sync_home|Otvorite ovaj zaslon jednom na svakom Wi-Fiju na kojem želite sinkronizirati. Na ostalima ovaj uređaj ne traži vaše uređaje i ne odgovara im.
 sync_never|Još nije sinkronizirano
 sync_last|Zadnja sinkronizacija: %s
 news_sync_desc|Počnite na jednom zaslonu i nastavite na drugom, preko vlastitog Wi-Fija. Uključuje se u Postavkama.

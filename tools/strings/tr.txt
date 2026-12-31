@@ -139,6 +139,7 @@ style_minimal|Minimal
 privacy|Gizlilik
 outside_art|Diğer sitelerden görsel yükle
 outside_art_desc|Afişler ve logolar çoğu zaman başka sitelerden gelir ve bu siteler IP adresinizi görür. Kapalı: yalnızca sağlayıcınızın sunucusundaki görseller.
+art_load|Resimleri yükle
 close_session|Oturumu kapat
 close_session_desc|Stream bağlantıyı keser. Giriş bilgilerin bu televizyonda kalır.
 close_app|Uygulamayı kapat
@@ -247,6 +248,7 @@ only_player|Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız ola
 sync|Cihazlar arasında eşitle
 sync_desc|Favoriler, listeler ve kaldığın yer, kendi Wi-Fi ağın üzerinden
 sync_help|Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip profiller eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.
+sync_home|Eşitlemek istediğiniz her Wi-Fi ağında bu ekranı bir kez açın. Diğerlerinde bu cihaz ne cihazlarınızı arar ne de onlara yanıt verir.
 sync_never|Henüz eşitlenmedi
 sync_last|Son eşitleme: %s
 news_sync_desc|Bir ekranda başla, diğerinde devam et, kendi Wi-Fi ağın üzerinden. Ayarlar'dan açılır.

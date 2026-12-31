@@ -140,6 +140,7 @@
     <string name="privacy">Integritet</string>
     <string name="outside_art">Läs in bilder från andra webbplatser</string>
     <string name="outside_art_desc">Affischer och logotyper kommer ofta från andra webbplatser, som då ser din IP-adress. Av: bara bilder från din leverantörs server.</string>
+    <string name="art_load">Läs in bilder</string>
     <string name="close_session">Stäng sessionen</string>
     <string name="close_session_desc">Stream kopplar från. Dina inloggningsuppgifter finns kvar på den här tv:n.</string>
     <string name="close_app">Stäng appen</string>
@@ -248,6 +249,7 @@
     <string name="sync">Synka mellan enheter</string>
     <string name="sync_desc">Favoriter, listor och var du slutade, via ditt eget wifi</string>
     <string name="sync_help">Öppna den här skärmen på båda enheterna, på samma wifi. Profiler med samma inloggning synkas, utom M3U-listor. Tv:n svarar även när Stream är stängt.</string>
+    <string name="sync_home">Öppna den här skärmen en gång på varje Wi-Fi där du vill synka. På andra letar enheten inte efter dina enheter och svarar dem inte heller.</string>
     <string name="sync_never">Inte synkat än</string>
     <string name="sync_last">Senast synkat: %s</string>
     <string name="news_sync_desc">Börja på en skärm och fortsätt på en annan, via ditt eget wifi. Slå på det i Inställningar.</string>

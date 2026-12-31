@@ -141,6 +141,7 @@
     <string name="privacy">Privacy</string>
     <string name="outside_art">Load pictures from other sites</string>
     <string name="outside_art_desc">Posters and logos often come from other websites, which then see your IP address. Off: only pictures from your provider\'s server.</string>
+    <string name="art_load">Load pictures</string>
     <string name="close_session">Close session</string>
     <string name="close_session_desc">Stream disconnects. Your login stays on this TV.</string>
     <string name="close_app">Close app</string>
@@ -249,6 +250,7 @@
     <string name="sync">Sync between devices</string>
     <string name="sync_desc">Favourites, lists and where you stopped, over your own Wi-Fi</string>
     <string name="sync_help">Open this screen on both devices, on the same Wi-Fi. Profiles with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.</string>
+    <string name="sync_home">Open this screen once on each Wi-Fi you want to sync on. On any other, this device neither looks for your devices nor answers them.</string>
     <string name="sync_never">Not synced yet</string>
     <string name="sync_last">Last synced: %s</string>
     <string name="news_sync_desc">Start on one screen and continue on another, over your own Wi-Fi. Turn it on in Settings.</string>

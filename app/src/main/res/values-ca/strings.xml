@@ -140,6 +140,7 @@
     <string name="privacy">Privadesa</string>
     <string name="outside_art">Carrega imatges d\'altres webs</string>
     <string name="outside_art_desc">Els cartells i logotips sovint venen d\'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.</string>
+    <string name="art_load">Carrega les imatges</string>
     <string name="close_session">Tanca la sessió</string>
     <string name="close_session_desc">Stream es desconnecta. Les dades d\'accés es queden en aquest televisor.</string>
     <string name="close_app">Tanca l\'app</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sincronitza entre dispositius</string>
     <string name="sync_desc">Preferits, llistes i on ho has deixat, per la teva Wi-Fi</string>
     <string name="sync_help">Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen els perfils amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.</string>
+    <string name="sync_home">Obre aquesta pantalla un cop a cada Wi-Fi on vulguis sincronitzar. A les altres, aquest dispositiu no busca els teus ni els respon.</string>
     <string name="sync_never">Encara no s\'ha sincronitzat</string>
     <string name="sync_last">Última sincronització: %s</string>
     <string name="news_sync_desc">Comença en una pantalla i continua en una altra, per la teva Wi-Fi. Activa-ho a Configuració.</string>

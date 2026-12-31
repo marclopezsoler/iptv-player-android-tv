@@ -140,6 +140,7 @@
     <string name="privacy">الخصوصية</string>
     <string name="outside_art">تحميل الصور من مواقع أخرى</string>
     <string name="outside_art_desc">غالبًا ما تأتي الملصقات والشعارات من مواقع أخرى، فترى هذه المواقع عنوان IP الخاص بك. عند الإيقاف: صور من خادم مزوّدك فقط.</string>
+    <string name="art_load">تحميل الصور</string>
     <string name="close_session">إغلاق الجلسة</string>
     <string name="close_session_desc">يقطع Stream الاتصال، وتبقى بيانات الدخول محفوظة على هذا التلفاز.</string>
     <string name="close_app">إغلاق التطبيق</string>
@@ -248,6 +249,7 @@
     <string name="sync">المزامنة بين الأجهزة</string>
     <string name="sync_desc">المفضلة والقوائم وموضع التوقف، عبر شبكة Wi-Fi لديك</string>
     <string name="sync_help">افتح هذه الشاشة على الجهازين وعلى شبكة Wi-Fi نفسها. تتم مزامنة الملفات الشخصية ذات بيانات الدخول نفسها، باستثناء قوائم M3U. يبقى التلفاز مستجيبًا حتى عند إغلاق Stream.</string>
+    <string name="sync_home">افتح هذه الشاشة مرة واحدة على كل شبكة Wi-Fi تريد المزامنة عليها. على الشبكات الأخرى لا يبحث هذا الجهاز عن أجهزتك ولا يرد عليها.</string>
     <string name="sync_never">لم تتم المزامنة بعد</string>
     <string name="sync_last">آخر مزامنة: %s</string>
     <string name="news_sync_desc">ابدأ على شاشة وأكمل على أخرى عبر شبكة Wi-Fi لديك. فعّلها من الإعدادات.</string>

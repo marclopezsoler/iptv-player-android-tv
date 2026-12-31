@@ -140,6 +140,7 @@
     <string name="privacy">Privacy</string>
     <string name="outside_art">Mag-load ng mga larawan mula sa ibang site</string>
     <string name="outside_art_desc">Madalas galing sa ibang website ang mga poster at logo, at nakikita nila ang iyong IP address. Kapag naka-off: mga larawan lang mula sa server ng iyong provider.</string>
+    <string name="art_load">I-load ang mga larawan</string>
     <string name="close_session">Isara ang session</string>
     <string name="close_session_desc">Madidiskonekta ang Stream. Mananatili ang login mo sa TV na ito.</string>
     <string name="close_app">Isara ang app</string>
@@ -248,6 +249,7 @@
     <string name="sync">I-sync ang mga device</string>
     <string name="sync_desc">Mga paborito, listahan at kung saan ka huminto, sa sarili mong Wi-Fi</string>
     <string name="sync_help">Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga profile na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.</string>
+    <string name="sync_home">Buksan ang screen na ito nang isang beses sa bawat Wi-Fi kung saan mo gustong mag-sync. Sa iba, hindi hinahanap ng device na ito ang mga device mo at hindi rin ito sumasagot sa kanila.</string>
     <string name="sync_never">Hindi pa na-sync</string>
     <string name="sync_last">Huling na-sync: %s</string>
     <string name="news_sync_desc">Magsimula sa isang screen at ituloy sa iba, sa sarili mong Wi-Fi. I-on ito sa Settings.</string>

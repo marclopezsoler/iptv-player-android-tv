@@ -139,6 +139,7 @@ style_minimal|Minimal
 privacy|Privadesa
 outside_art|Carrega imatges d'altres webs
 outside_art_desc|Els cartells i logotips sovint venen d'altres webs, que veuen la teva adreça IP. Desactivat: només imatges del servidor del teu proveïdor.
+art_load|Carrega les imatges
 close_session|Tanca la sessió
 close_session_desc|Stream es desconnecta. Les dades d'accés es queden en aquest televisor.
 close_app|Tanca l'app
@@ -247,6 +248,7 @@ only_player|Stream només és un reproductor. Afegeix només el que tinguis dret
 sync|Sincronitza entre dispositius
 sync_desc|Preferits, llistes i on ho has deixat, per la teva Wi-Fi
 sync_help|Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen els perfils amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.
+sync_home|Obre aquesta pantalla un cop a cada Wi-Fi on vulguis sincronitzar. A les altres, aquest dispositiu no busca els teus ni els respon.
 sync_never|Encara no s'ha sincronitzat
 sync_last|Última sincronització: %s
 news_sync_desc|Comença en una pantalla i continua en una altra, per la teva Wi-Fi. Activa-ho a Configuració.

@@ -140,6 +140,7 @@
     <string name="privacy">プライバシー</string>
     <string name="outside_art">他のサイトの画像を読み込む</string>
     <string name="outside_art_desc">ポスターやロゴは他のサイトから届くことが多く、そのサイトにIPアドレスが見えます。オフ：プロバイダーのサーバーの画像のみ。</string>
+    <string name="art_load">画像を読み込む</string>
     <string name="close_session">セッションを終了</string>
     <string name="close_session_desc">Stream は接続を切ります。ログイン情報はこのテレビに残ります。</string>
     <string name="close_app">アプリを閉じる</string>
@@ -248,6 +249,7 @@
     <string name="sync">デバイス間で同期</string>
     <string name="sync_desc">お気に入り、リスト、続きの位置を自宅の Wi-Fi で同期</string>
     <string name="sync_help">同じ Wi-Fi につないだ両方のデバイスでこの画面を開いてください。同じログインのプロフィールが同期されます（M3U プレイリストを除く）。テレビは Stream を閉じていても応答します。</string>
+    <string name="sync_home">同期したい Wi-Fi ごとに、この画面を一度開いてください。それ以外の Wi-Fi では、この端末はほかの端末を探さず、応答もしません。</string>
     <string name="sync_never">まだ同期していません</string>
     <string name="sync_last">前回の同期: %s</string>
     <string name="news_sync_desc">ある画面で見始めて、別の画面で続きから。自宅の Wi-Fi を使います。設定でオンにできます。</string>

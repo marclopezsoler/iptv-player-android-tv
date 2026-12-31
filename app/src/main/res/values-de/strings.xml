@@ -140,6 +140,7 @@
     <string name="privacy">Datenschutz</string>
     <string name="outside_art">Bilder von anderen Websites laden</string>
     <string name="outside_art_desc">Poster und Logos kommen oft von anderen Websites, die dann deine IP-Adresse sehen. Aus: nur Bilder vom Server deines Anbieters.</string>
+    <string name="art_load">Bilder laden</string>
     <string name="close_session">Sitzung schließen</string>
     <string name="close_session_desc">Stream trennt die Verbindung. Deine Zugangsdaten bleiben auf diesem Fernseher.</string>
     <string name="close_app">App schließen</string>
@@ -248,6 +249,7 @@
     <string name="sync">Zwischen Geräten abgleichen</string>
     <string name="sync_desc">Favoriten, Listen und wo du aufgehört hast, über dein eigenes WLAN</string>
     <string name="sync_help">Öffne diese Seite auf beiden Geräten im selben WLAN. Profile mit denselben Zugangsdaten werden abgeglichen, außer M3U-Listen. Ein Fernseher antwortet auch, wenn Stream geschlossen ist.</string>
+    <string name="sync_home">Öffne diesen Bildschirm einmal in jedem WLAN, in dem du abgleichen möchtest. In anderen sucht dieses Gerät deine Geräte nicht und antwortet ihnen auch nicht.</string>
     <string name="sync_never">Noch nicht abgeglichen</string>
     <string name="sync_last">Zuletzt abgeglichen: %s</string>
     <string name="news_sync_desc">Auf einem Bildschirm anfangen, auf einem anderen weiterschauen, über dein eigenes WLAN. In den Einstellungen einschalten.</string>

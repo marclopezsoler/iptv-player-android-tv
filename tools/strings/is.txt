@@ -139,6 +139,7 @@ style_minimal|Einfalt
 privacy|Persónuvernd
 outside_art|Sækja myndir af öðrum vefjum
 outside_art_desc|Veggspjöld og merki koma oft af öðrum vefjum, sem sjá þá IP-töluna þína. Slökkt: aðeins myndir af þjóni þjónustuveitunnar þinnar.
+art_load|Hlaða myndum
 close_session|Loka lotu
 close_session_desc|Stream aftengist. Innskráningin þín verður áfram í þessu sjónvarpi.
 close_app|Loka forritinu
@@ -247,6 +248,7 @@ only_player|Stream er aðeins spilari. Bættu aðeins við því sem þú hefur 
 sync|Samstilla milli tækja
 sync_desc|Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi
 sync_help|Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Prófílar með sömu innskráningu eru samstilltir, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.
+sync_home|Opnaðu þennan skjá einu sinni á hverju Wi-Fi þar sem þú vilt samstilla. Á öðrum leitar þetta tæki hvorki að tækjunum þínum né svarar þeim.
 sync_never|Ekki samstillt enn
 sync_last|Síðast samstillt: %s
 news_sync_desc|Byrjaðu á einum skjá og haltu áfram á öðrum um þitt eigið Wi-Fi. Kveiktu á því í Stillingum.

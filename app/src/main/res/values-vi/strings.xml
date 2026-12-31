@@ -140,6 +140,7 @@
     <string name="privacy">Quyền riêng tư</string>
     <string name="outside_art">Tải hình ảnh từ trang khác</string>
     <string name="outside_art_desc">Áp phích và logo thường đến từ các trang web khác, và các trang đó thấy địa chỉ IP của bạn. Tắt: chỉ hình ảnh từ máy chủ của nhà cung cấp.</string>
+    <string name="art_load">Tải hình ảnh</string>
     <string name="close_session">Đóng phiên</string>
     <string name="close_session_desc">Stream ngắt kết nối. Thông tin đăng nhập của bạn vẫn ở trên TV này.</string>
     <string name="close_app">Đóng ứng dụng</string>
@@ -248,6 +249,7 @@
     <string name="sync">Đồng bộ giữa các thiết bị</string>
     <string name="sync_desc">Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn</string>
     <string name="sync_help">Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các hồ sơ có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.</string>
+    <string name="sync_home">Mở màn hình này một lần trên mỗi mạng Wi-Fi mà bạn muốn đồng bộ. Trên mạng khác, thiết bị này không tìm và cũng không trả lời các thiết bị của bạn.</string>
     <string name="sync_never">Chưa đồng bộ</string>
     <string name="sync_last">Đồng bộ lần cuối: %s</string>
     <string name="news_sync_desc">Bắt đầu trên một màn hình và xem tiếp trên màn hình khác, qua Wi-Fi của chính bạn. Bật trong Cài đặt.</string>

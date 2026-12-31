@@ -140,6 +140,7 @@
     <string name="privacy">Súkromie</string>
     <string name="outside_art">Načítavať obrázky z iných webov</string>
     <string name="outside_art_desc">Plagáty a logá často pochádzajú z iných webov, ktoré vidia vašu IP adresu. Vypnuté: iba obrázky zo servera vášho poskytovateľa.</string>
+    <string name="art_load">Načítať obrázky</string>
     <string name="close_session">Ukončiť reláciu</string>
     <string name="close_session_desc">Stream sa odpojí. Prihlasovacie údaje zostanú v tomto televízore.</string>
     <string name="close_app">Zavrieť aplikáciu</string>
@@ -248,6 +249,7 @@
     <string name="sync">Synchronizácia medzi zariadeniami</string>
     <string name="sync_desc">Obľúbené, zoznamy a kde ste skončili, cez vašu Wi-Fi</string>
     <string name="sync_help">Otvorte túto obrazovku na oboch zariadeniach v rovnakej Wi-Fi. Synchronizujú sa profily s rovnakým prihlásením, okrem zoznamov M3U. Televízor odpovedá, aj keď je Stream zatvorený.</string>
+    <string name="sync_home">Otvorte túto obrazovku raz v každej Wi-Fi, kde chcete synchronizovať. V ostatných toto zariadenie vaše zariadenia nehľadá ani im neodpovedá.</string>
     <string name="sync_never">Zatiaľ nesynchronizované</string>
     <string name="sync_last">Posledná synchronizácia: %s</string>
     <string name="news_sync_desc">Začnite na jednej obrazovke a pokračujte na inej cez vlastnú Wi-Fi. Zapína sa v Nastaveniach.</string>

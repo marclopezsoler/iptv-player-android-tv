@@ -139,6 +139,7 @@ style_minimal|Minimalistyczny
 privacy|Prywatność
 outside_art|Wczytuj obrazy z innych stron
 outside_art_desc|Plakaty i logo często pochodzą z innych stron, które widzą wtedy Twój adres IP. Wyłączone: tylko obrazy z serwera Twojego dostawcy.
+art_load|Wczytaj obrazy
 close_session|Zamknij sesję
 close_session_desc|Stream się rozłącza. Dane logowania zostają na tym telewizorze.
 close_app|Zamknij aplikację
@@ -247,6 +248,7 @@ only_player|Stream to tylko odtwarzacz. Dodawaj tylko to, do czego oglądania ma
 sync|Synchronizacja między urządzeniami
 sync_desc|Ulubione, listy i miejsce zatrzymania, przez własne Wi-Fi
 sync_help|Otwórz ten ekran na obu urządzeniach w tej samej sieci Wi-Fi. Synchronizowane są profile z tym samym logowaniem, oprócz list M3U. Telewizor odpowiada także, gdy Stream jest zamknięty.
+sync_home|Otwórz ten ekran raz w każdej sieci Wi-Fi, w której chcesz synchronizować. W innych to urządzenie nie szuka Twoich urządzeń ani im nie odpowiada.
 sync_never|Jeszcze nie zsynchronizowano
 sync_last|Ostatnia synchronizacja: %s
 news_sync_desc|Zacznij na jednym ekranie i kontynuuj na innym przez własne Wi-Fi. Włącz w Ustawieniach.

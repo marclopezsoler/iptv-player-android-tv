@@ -140,6 +140,7 @@
     <string name="privacy">Privasi</string>
     <string name="outside_art">Muat gambar dari situs lain</string>
     <string name="outside_art_desc">Poster dan logo sering berasal dari situs lain, yang dapat melihat alamat IP Anda. Nonaktif: hanya gambar dari server penyedia Anda.</string>
+    <string name="art_load">Muat gambar</string>
     <string name="close_session">Tutup sesi</string>
     <string name="close_session_desc">Stream memutus koneksi. Data login Anda tetap ada di TV ini.</string>
     <string name="close_app">Tutup aplikasi</string>
@@ -248,6 +249,7 @@
     <string name="sync">Sinkronkan antarperangkat</string>
     <string name="sync_desc">Favorit, daftar, dan posisi terakhir, lewat Wi-Fi Anda sendiri</string>
     <string name="sync_help">Buka layar ini di kedua perangkat, di Wi-Fi yang sama. Profil dengan login yang sama disinkronkan, kecuali playlist M3U. TV tetap merespons saat Stream ditutup.</string>
+    <string name="sync_home">Buka layar ini sekali di setiap Wi-Fi tempat Anda ingin menyinkronkan. Di Wi-Fi lain, perangkat ini tidak mencari perangkat Anda dan tidak menjawabnya.</string>
     <string name="sync_never">Belum disinkronkan</string>
     <string name="sync_last">Terakhir disinkronkan: %s</string>
     <string name="news_sync_desc">Mulai di satu layar dan lanjutkan di layar lain, lewat Wi-Fi Anda sendiri. Aktifkan di Pengaturan.</string>
