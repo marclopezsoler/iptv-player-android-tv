@@ -103,7 +103,7 @@ Needs Android 9 or later. Developed and tested on a Chromecast with Google TV (H
 Pick one:
 
 - **Type an address on the TV:** install Downloader from Google Play, open it and type `stream.marclopez.xyz/tv`.
-- **Updates:** from version 2.4, Settings has "Check for updates". To be told about new versions without asking, add `https://github.com/marclopezsoler/iptv-player-android-tv` in [Obtainium](https://github.com/ImranR98/Obtainium), an open source app that installs from the source and tells you about new versions.
+- **Updates:** Settings > About has "Check for updates" and, from version 2.14, ["Update by itself"](#updates). Another way is to add `https://github.com/marclopezsoler/iptv-player-android-tv` in [Obtainium](https://github.com/ImranR98/Obtainium), an open source app that installs from the source and tells you about new versions.
 - **Use the file:** download `stream.apk` from [Releases](../../releases/latest) and open it with a file manager on the TV, or from a computer: `adb install stream.apk`
 
 Downloader and Obtainium are made by others, with their own privacy rules. Downloader opens on its maker's website, which has ads and trackers: choose "Reject All" there.
@@ -125,6 +125,17 @@ Open Stream and choose one of five ways in. Add more later in Settings; each one
 - If it does not connect, Stream says why. Check capital letters, the number after the colon, and whether your plan allows more than one device at once.
 
 Stream does not sell or hand out accounts.
+
+## Updates
+
+"Update by itself" in Settings > About is off until you turn it on. Then Stream looks for a new version once a day, over Wi-Fi or cable, and installs it while you are not using it.
+
+- **Never in the middle of something.** Not while Stream is on the screen, nor while another device plays a file from this one. It waits until about a minute after you leave.
+- **Android 12 or later:** Android wants you to allow it once. Press "Let Stream install its updates", right below, and allow it there. Until then Stream only tells you about new versions.
+- **Android 9 to 11:** Android asks before every install, so Stream shows a card at home instead, once per version. The same card appears if there was no chance to install for three days.
+- **Google Play Protect** may want to scan an app it does not know yet. That is between you and Google: no app can answer it for you. If it stops an update, Stream shows the card.
+- After "Close session", Stream makes no connections, so it does not look for updates either.
+- Each device has its own switch. It is neither synced nor exported.
 
 ## The helper
 
@@ -282,7 +293,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | TDTChannels, Free-TV (on GitHub) or Radio Browser | Only if you choose "Free channels", and on refresh | Your IP address and the country you picked |
 | The broadcaster of a channel | When it plays, including the preview while you browse (can be turned off) | Your IP address and the channel. Channels may show their own ads |
 | Sites that host posters and logos | When those pictures are shown. Off in a new installation, which asks once; can be changed in Settings | Your IP address and the picture. Most logos in the Spanish channel list are hosted by Facebook and X |
-| GitHub | Only when you press "Check for updates", and when you then choose to update | Your IP address and the version you download |
+| GitHub | When you press "Check for updates" and choose to update. Once a day, only if you turn on "Update by itself" | Your IP address and the version you download |
 | A computer or NAS at home | Only if you add one of its folders: on refresh, while you play from it, and for its pictures | The device's address inside your network, the login you typed for it, and the files it opens |
 | Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your provider's login or an address |
 | Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
@@ -312,7 +323,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - "Export" holds your logins, so it never leaves the device unencrypted. A file is encrypted with AES-256-GCM and a key made from your password (PBKDF2, 600,000 rounds); any change to it is noticed. Straight to another device, the two compare six digits each time, use a new key once and do not remember each other. A device can be found for this, under a random number and with its name, only while its import screen is open.
 - The helper works on the device alone. What it counts for its hints, and whether you have seen it, is neither synced nor exported.
 - Nobody has to update. Older versions keep playing, and keep pairing and syncing with newer ones: the tests run what 2.5, 2.7 and 2.9.2 really used against the current code.
-- Updates are never looked for on their own. The file has to be signed with the same key as the app you have, and Android asks you before installing it.
+- Updates are never looked for on their own unless you turn on "Update by itself". Either way they come only from our page on GitHub, and the file has to be signed with the same key as the app you have. Android asks you before installing it, except when you turned that on and allowed it.
 - Reminders are kept on the device, and go to your other devices only if you turn on syncing. A notification for something behind the PIN names neither programme nor channel. Adding them to a calendar is off by default. If you turn it on, Android asks you for access to the calendars on the phone. Stream reads their names and accounts to let you choose, looks there for the same event so as not to add it twice, and writes the programme, the channel and the guide's description. If a calendar belongs to an account, such as Google's, that account gets them too, and so does everybody you share it with. Nothing behind the PIN, no adult channels and no hidden categories are written. Removing a reminder before it starts, or turning this off, removes the event. Your last eight searches per profile stay on the device, and "Clear viewing history" also deletes them.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.

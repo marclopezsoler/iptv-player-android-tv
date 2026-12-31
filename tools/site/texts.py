@@ -37,7 +37,8 @@ T["en"] = dict(
  ("Dolby and DTS sound", "Decoded in the app, even if your TV can't do it."),
  ("Smooth motion", "Matches the TV's refresh rate to the video."),
  ("Several profiles", "Keep free channels and your own services side by side. Close the app and stay logged in, or close the session."),
- ("Your categories", "Hide or reorder them. Adult ones start hidden.")],
+ ("Your categories", "Hide or reorder them. Adult ones start hidden."),
+ ('Updates by itself', 'Turn it on once, and new versions install while you are not watching. Off until you do. Some devices still ask before installing.')],
 )
 T["es"] = dict(
  lic="Licencias", stats="Descargas", legal="Aviso legal", news="Novedades", keys="app IPTV para TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canales gratis, TDT online, radio online, guía de TV, EPG, IPTV código abierto",
@@ -76,7 +77,8 @@ T["es"] = dict(
  ("Sonido Dolby y DTS", "Lo decodifica la app, aunque tu tele no pueda."),
  ("Movimiento fluido", "Ajusta la frecuencia de la tele a la del vídeo."),
  ("Varios perfiles", "Ten a mano los canales gratuitos y tus propios servicios. Cierra la app sin salir de tu cuenta, o cierra la sesión."),
- ("Tus categorías", "Ocúltalas o reordénalas. Las de adultos empiezan ocultas.")],
+ ("Tus categorías", "Ocúltalas o reordénalas. Las de adultos empiezan ocultas."),
+ ('Se actualiza sola', 'Actívalo una vez y las versiones nuevas se instalan cuando no estás viendo nada. Hasta entonces está desactivado. Algunos dispositivos siguen preguntando antes de instalar.')],
 )
 T["ca"] = dict(
  lic="Llicències", stats="Descàrregues", legal="Avís legal", news="Novetats", keys="app IPTV per a TV, reproductor IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, reproductor M3U, Xtream Codes, canals gratuïts, TDT en línia, ràdio en línia, guia de TV, EPG, IPTV codi obert",
@@ -115,7 +117,8 @@ T["ca"] = dict(
  ("So Dolby i DTS", "El descodifica l'app, encara que la teva tele no pugui."),
  ("Moviment fluid", "Ajusta la freqüència de la tele a la del vídeo."),
  ("Diversos perfils", "Tingues a mà els canals gratuïts i els teus propis serveis. Tanca l'app sense sortir del compte, o tanca la sessió."),
- ("Les teves categories", "Amaga-les o reordena-les. Les d'adults comencen amagades.")],
+ ("Les teves categories", "Amaga-les o reordena-les. Les d'adults comencen amagades."),
+ ("S'actualitza sola", "Activa-ho un cop i les versions noves s'instal·len quan no estàs mirant res. Fins aleshores està desactivat. Alguns dispositius encara pregunten abans d'instal·lar.")],
 )
 T["fr"] = dict(
  lic="Licences", stats="Téléchargements", legal="Mentions légales", news="Nouveautés", keys="application IPTV pour TV, lecteur IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lecteur M3U, Xtream Codes, chaînes gratuites, radio en ligne, guide TV, EPG, IPTV open source",
@@ -154,7 +157,8 @@ T["fr"] = dict(
  ("Son Dolby et DTS", "Décodé dans l'app, même si votre télé ne sait pas le faire."),
  ("Mouvement fluide", "Accorde la fréquence de la télé à celle de la vidéo."),
  ("Plusieurs profils", "Gardez côte à côte les chaînes gratuites et vos propres services. Fermez l'app en restant connecté, ou fermez la session."),
- ("Vos catégories", "Masquez-les ou réordonnez-les. Celles pour adultes sont masquées au départ.")],
+ ("Vos catégories", "Masquez-les ou réordonnez-les. Celles pour adultes sont masquées au départ."),
+ ('Se met à jour toute seule', "Activez-le une fois, et les nouvelles versions s'installent quand vous ne regardez rien. D'ici là, c'est désactivé. Certains appareils demandent encore avant d'installer.")],
 )
 T["it"] = dict(
  lic="Licenze", stats="Download", legal="Note legali", news="Novità", keys="app IPTV per TV, lettore IPTV, IPTV Android TV, IPTV Google TV, IPTV Chromecast, lettore M3U, Xtream Codes, canali gratuiti, radio online, guida TV, EPG, IPTV open source",
@@ -193,7 +197,8 @@ T["it"] = dict(
  ("Audio Dolby e DTS", "Decodificato nell'app, anche se la tua TV non può farlo."),
  ("Movimento fluido", "Adatta la frequenza della TV a quella del video."),
  ("Più profili", "Tieni insieme i canali gratuiti e i tuoi servizi. Chiudi l'app restando connesso, o chiudi la sessione."),
- ("Le tue categorie", "Nascondile o riordinale. Quelle per adulti sono nascoste all'inizio.")],
+ ("Le tue categorie", "Nascondile o riordinale. Quelle per adulti sono nascoste all'inizio."),
+ ('Si aggiorna da sola', 'Attivalo una volta e le nuove versioni si installano quando non stai guardando. Fino ad allora è disattivato. Alcuni dispositivi chiedono comunque prima di installare.')],
 )
 T["de"] = dict(
  lic="Lizenzen", stats="Downloads", legal="Rechtlicher Hinweis", news="Neuigkeiten", keys="IPTV-App für TV, IPTV-Player, IPTV Android TV, IPTV Google TV, IPTV Chromecast, M3U-Player, Xtream Codes, kostenlose Sender, Internetradio, TV-Programm, EPG, IPTV Open Source",
@@ -232,7 +237,8 @@ T["de"] = dict(
  ("Dolby- und DTS-Ton", "In der App dekodiert, auch wenn dein Fernseher es nicht kann."),
  ("Flüssige Bewegung", "Passt die Bildfrequenz des Fernsehers an das Video an."),
  ("Mehrere Profile", "Freie Sender und deine eigenen Dienste nebeneinander. Schließe die App und bleib angemeldet, oder beende die Sitzung."),
- ("Deine Kategorien", "Ausblenden oder umsortieren. Die für Erwachsene sind anfangs ausgeblendet.")],
+ ("Deine Kategorien", "Ausblenden oder umsortieren. Die für Erwachsene sind anfangs ausgeblendet."),
+ ('Aktualisiert sich selbst', 'Einmal einschalten, und neue Versionen werden installiert, wenn du gerade nichts schaust. Bis dahin ist es aus. Manche Geräte fragen vor dem Installieren trotzdem.')],
 )
 T["zh"] = dict(
  lic="许可证", stats="下载量", legal="法律声明", news="新功能", keys="电视 IPTV 应用, IPTV 播放器, Android TV IPTV, Google TV IPTV, Chromecast IPTV, M3U 播放器, Xtream Codes, 免费电视频道, 网络广播, 节目指南, EPG, 开源 IPTV",
@@ -271,7 +277,8 @@ T["zh"] = dict(
  ("杜比和 DTS 音效", "由应用解码，即使电视本身不支持。"),
  ("流畅画面", "让电视刷新率与视频匹配。"),
  ("多个配置", "免费频道和你自己的服务可同时保留。可以关闭应用并保持登录，也可以关闭会话。"),
- ("你的分类", "可隐藏或重新排序。成人分类默认隐藏。")],
+ ("你的分类", "可隐藏或重新排序。成人分类默认隐藏。"),
+ ('自动更新', '开启一次，新版本就会在你不看的时候安装。开启之前一直是关闭的。有些设备安装前仍会询问。')],
 )
 # The same file runs on TVs, phones and tablets. The page shows the one for the device it is opened on.
 DEVICES = {
