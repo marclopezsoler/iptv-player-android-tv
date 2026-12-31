@@ -346,3 +346,151 @@ move_save|I-save ang file
 move_done|Tapos na. Nakopya na ang lahat.
 move_failed|Hindi gumana. Walang nabago. Subukan ulit.
 move_wrong|Maling password o sira ang file. Walang nabago.
+topic_start|Paglilibot sa app
+h_menu|Ang menu
+h_menu_tv|Pindutin ang Pababa para sa menu. Ibinabalik ka rito ng Back mula saanman.
+h_menu_ph|Nandito sa ibaba ang lahat ng seksyon. Bumabalik sa una ang Back.
+h_holdcard|OK nang matagal sa larawan
+h_holdcard_tv|Tuloy agad sa pag-play ang OK. Pindutin ito nang matagal para buksan ang pahina.
+h_startlast|Magsimula sa huling channel
+h_startlast_tv|I-on ito at magbubukas ang Stream sa huling channel na pinanood mo, gaya ng karaniwang TV.
+h_startlast_ph|I-on ito at magbubukas ang Stream sa huling channel na pinanood mo.
+h_profiles|Higit sa isang source
+h_profiles_tv|Magdagdag ng mga libreng channel, ibang provider o sarili mong pelikula. May profile ang bawat isa, at dito ka lumilipat.
+topic_live|Live TV
+h_zap|Magpalit ng channel
+h_zap_tv|Habang nanonood, Pataas at Pababa ang pampalit ng channel.
+h_zap_ph|I-tap ang larawan, tapos ang Mga Channel, para magpalit nang hindi umaalis.
+h_chlist|Listahan ng channel sa ibabaw ng palabas
+h_chlist_tv|Pindutin ang Kaliwa habang nanonood para sa listahan ng mga channel.
+h_last|Balik sa nakaraang channel
+h_last_tv|Pindutin nang matagal ang OK para magpalipat-lipat sa dalawang channel. Ayos sa dalawang laban.
+h_last_ph|Nagpapalipat-lipat sa dalawang channel. Ayos sa dalawang laban.
+h_station|Pahina ng channel
+h_station_tv|Pindutin nang matagal ang OK sa channel: susunod na palabas, paborito, listahan, i-lock o itago.
+h_station_ph|Pindutin nang matagal ang channel: susunod na palabas, paborito, listahan, i-lock o itago.
+h_pauselive|I-pause ang live TV
+h_pauselive_tv|Pindutin ang OK, tapos i-pause. Puwede ka ring bumalik nang ilang minuto.
+h_pauselive_ph|Puwedeng i-pause ang live TV. Puwede ka ring bumalik nang ilang minuto.
+h_now|Palabas ngayon
+h_now_tv|Lahat ng palabas ngayon, nakaayos sa football, sport, pelikula, balita, pambata at musika.
+h_remind|Gabay at mga paalala
+h_remind_tv|Pindutin ang OK sa palabas mamaya at paaalalahanan kita rito 5 minuto bago magsimula, kung bukas ang Stream. Kapag naka-on ang pag-sync, sasabihan ka rin ng telepono mo, at puwede nitong ilagay sa kalendaryo mo.
+h_remind_ph|I-tap ang palabas mamaya at sasabihan kita 5 minuto bago magsimula, kahit sarado ang Stream. Puwede ko rin itong ilagay sa kalendaryo mo.
+h_catchup|Mga nakaraang palabas
+h_catchup_tv|Hindi mo napanood? May mga channel na nagtatabi ng mga nakaraang palabas. May ganitong button ang mga iyon.
+topic_player|Habang may pine-play
+h_tracks|Audio at mga subtitle
+h_tracks_tv|Sa channel, pindutin ang Kanan; sa pelikula, ang Pababa. Tatandaan ng Stream ang pinili mo para sa pamagat na iyon.
+h_tracks_ph|Isang beses lang pumili. Tatandaan ng Stream ang pinili mo para sa pamagat na iyon.
+h_seek|Umatras at umabante
+h_seek_tv|Sa pelikula, Kaliwa at Kanan ang pang-atras at pang-abante. Pindutin nang matagal para bumilis.
+h_seek_ph|I-tap nang dalawang beses sa kanan para umabante nang 10 segundo, sa kaliwa para umatras.
+h_slide|Liwanag at volume
+h_slide_ph|Mag-slide pataas o pababa: kaliwang gilid para sa liwanag, kanang gilid para sa volume.
+h_lock|I-lock ang screen
+h_lock_ph|I-lock ito bago iabot ang telepono sa bata o bago humiga.
+h_pip|Maliit na lumulutang na window
+h_pip_ph|Umalis sa Stream habang may pine-play at magpapatuloy ito sa maliit na window.
+h_sleep|Sleep timer
+h_sleep_tv|Inaantok na? Nagdaragdag ng oras ang bawat pindot, mula 15 minuto hanggang 2 oras.
+h_sleep_ph|Inaantok na? Nagdaragdag ng oras ang bawat tap, mula 15 minuto hanggang 2 oras.
+h_next|Kailan lalabas ang “Susunod na episode”
+h_next_tv|Mahaba ang credits? Piliin sa bawat serye kung kailan lalabas ang button, hanggang 5 minuto bago matapos.
+topic_multi|Multiview
+h_multi|Hanggang apat nang sabay
+h_multi_tv|Hanggang apat na channel, pelikula o episode nang sabay, kung kaya ng provider mo at ng TV na ito.
+h_multi_ph|Hanggang apat na channel, pelikula o episode nang sabay, kung kaya ng provider mo at ng teleponong ito.
+h_multibig|Pagpalitin, pakinggan, isa lang ang panoorin
+h_multibig_tv|Pumili ng maliit na larawan at pindutin ang OK: palakihin, pakinggan, o ito lang ang panoorin.
+h_multibig_ph|I-tap ang maliit na larawan: palakihin, pakinggan, o ito lang ang panoorin.
+topic_find|Paghahanap
+h_match|Aling channel ang may laban
+h_match_tv|I-type ang koponan. Naghahanap din ito sa gabay, ngayon at sa susunod na tatlong araw. OK para magtakda ng paalala.
+h_match_ph|I-type ang koponan. Naghahanap din ito sa gabay, ngayon at sa susunod na tatlong araw. I-tap para sa paalala.
+h_voice|Maghanap gamit ang boses
+h_voice_tv|Kapag wala pang naka-type, may mikropono rito. Ginagamit nito ang sariling speech app ng TV mo.
+h_voice_ph|I-tap ang mikropono at sabihin ito. Ginagamit nito ang sariling speech app ng telepono mo.
+h_similar|Mga katulad na pamagat at parehong artista
+h_similar_tv|Bumaba sa pahina ng pelikula para sa mga katulad na pamagat at iba pang gawa ng parehong mga tao.
+h_similar_ph|Mag-scroll pababa sa pahina ng pelikula para sa mga katulad na pamagat at iba pang gawa ng parehong mga tao.
+topic_yours|Ayon sa gusto mo
+h_fav|Mga Paborito
+h_fav_tv|Pindutin ang puso. Nauuna ang mga paborito sa Home at sa bawat seksyon.
+h_fav_ph|I-tap ang puso. Nauuna ang mga paborito sa Home at sa bawat seksyon.
+h_lists|Sarili mong mga listahan
+h_lists_tv|Gumawa ng listahan, gaya ng “Biyernes”. Magiging hanay ito sa Home.
+h_cats|Itago at ilipat ang mga kategorya
+h_cats_tv|Masyadong maraming kategorya? Itago ang hindi mo pinapanood at ilipat ang iba.
+h_hide|Itago ang isang channel
+h_hide_tv|Mawawala ito sa mga listahan. Maibabalik ito sa Mga Setting, sa ilalim ng Catalog.
+h_look|Layout at istilo
+h_look_tv|Tatlong layout at tatlong istilo. Subukan mo, walang mawawala.
+h_look_ph|Tatlong istilo. Subukan mo, walang mawawala.
+h_subsize|Wika at laki ng subtitle
+h_subsize_tv|Mahirap basahin mula sa sofa? May tatlong laki, at laging naka-on ang wika mo.
+h_subsize_ph|Tatlong laki, at laging naka-on ang wika mo.
+h_shelf|Sa home screen ng TV
+h_shelf_tv|Ituloy ang pelikula mula mismo sa home screen ng TV, bago pa buksan ang Stream.
+topic_files|Mga file ko
+h_addfiles|I-play ang mga pelikula mo
+h_addfiles_tv|Mula sa computer sa bahay, USB drive o sa TV na ito. Piliin ang Magdagdag ng profile, tapos ang Mga file ko.
+h_addfiles_ph|Mula sa computer sa bahay o sa teleponong ito. Piliin ang Magdagdag ng profile, tapos ang Mga file ko.
+h_sharefiles|I-share sa iba mong device
+h_sharefiles_tv|Magbukas ng folder at piliin ang “I-share sa mga device ko”. Mape-play na rin ang mga ito ng telepono mo.
+h_sharefiles_ph|Magbukas ng folder at piliin ang “I-share sa mga device ko”. Mape-play na ng TV ang mga pelikula ng teleponong ito.
+topic_devices|Magkasamang telepono at TV
+h_send|Magpadala mula telepono papuntang TV
+h_send_tv|Buksan ito nang isang beses at piliin ang “I-play sa TV” sa telepono mo. Mula noon, makakapagpadala na ito ng pelikula rito.
+h_send_ph|Ipinapadala ang pinapanood mo sa Stream sa TV mo.
+h_arrive|Kapag may pine-play na ang TV
+h_arrive_tv|Piliin ang mangyayari kapag may ipinadala ang telepono: magtanong, palitan, o idagdag sa multiview.
+h_sync|Simulan dito, tapusin doon
+h_sync_tv|Buksan ito nang isang beses sa parehong device. Mananatiling pareho ang mga paborito, listahan at kung saan ka huminto.
+h_move|Lumipat sa bagong device
+h_move_tv|Bagong TV? Dinadala roon ng I-export ang mga login, paborito, listahan at history mo. Gawin ito bago i-reset ang luma.
+h_move_ph|Bagong telepono? Dinadala roon ng I-export ang mga login, paborito, listahan at history mo. Gawin ito bago i-reset ang luma.
+h_calendar|Mga paalala sa kalendaryo mo
+h_calendar_tv|Kapag naka-on ang pag-sync, napupunta rin ang mga paalalang itinakda rito sa kalendaryong pinili mo sa Stream sa telepono mo.
+h_calendar_ph|Puwede akong maglagay ng mga paalala sa kalendaryo sa teleponong ito, pati sa kalendaryo ng pamilya.
+topic_private|Pribado at ligtas
+h_pin|PIN lock
+h_pin_tv|May mga bata sa bahay? Nila-lock ng apat na numero ang mga kategorya, pelikula o channel. Huwag kalimutan: walang makakabawi ng PIN.
+h_clear|I-clear ang history ng panonood
+h_clear_tv|Kinakalimutan ang mga pinanood at hinanap mo. Mananatili ang mga paborito.
+h_art|Mga nawawalang poster
+h_art_tv|May kulang na larawan? Baka galing ang mga ito sa ibang site, na makakakita sa address mo. Ikaw ang magpapasya rito.
+topic_trouble|Kapag may problema
+h_busy|“Ginagamit na sa ibang device”
+h_busy_tv|Binibilang ng provider mo ang mga device. Piliin dito ang Isara ang session at makakapag-play na ang isa.
+h_sound|Pelikulang walang tunog
+h_sound_tv|I-on ito at ang Stream na mismo ang magde-decode ng tunog.
+h_rate|Hindi smooth ang galaw
+h_rate_tv|I-on ito para mas smooth ang galaw. Posibleng mag-black ang screen nang saglit sa simula.
+h_refresh|Hindi lumalabas ang mga bagong pelikula
+h_refresh_tv|Hinihingi ulit ang listahan sa provider mo.
+h_remind_tv_alone|Pindutin ang OK sa palabas mamaya at paaalalahanan kita rito 5 minuto bago magsimula, kung bukas ang Stream. I-on ang pag-sync at sasabihan ka rin ng telepono mo.
+h_pin_films|May mga bata sa bahay? Nila-lock ng apat na numero ang mga kategorya o pelikula. Huwag kalimutan: walang makakabawi ng PIN.
+help|Tulong
+help_ball|Ilibot ako, o pumili ng paksa
+hints_on|Mga tip mula sa bola
+hints_on_desc|Paminsan-minsan, isang beses lang ang bawat isa
+hi_title|Hi. Ililibot ba kita?
+hi_text_tv|Isang minuto lang. Puwede kang umalis gamit ang Back.
+hi_text_ph|Isang minuto lang. Puwede kang umalis anumang oras.
+show_me|Ilibot ako
+show_this|Ipakita
+not_now|Huwag muna
+bye_title|Aalis na ako sa menu
+bye_text|Kung kailangan mo ako, nasa Mga Setting ako, sa ilalim ng Tulong.
+ball_menu|Ano ang hinahanap mo?
+your_turn|Ikaw naman
+step_of|%1$d sa %2$d
+step_next|Susunod
+step_done|Tapos na
+keys_live|Pataas at Pababa: channel · Kaliwa: listahan · OK nang matagal: nakaraang channel
+keys_film|Kaliwa at Kanan: gumalaw · Pababa: audio at mga subtitle · OK: i-pause
+whats_new|Ano ang bago
+step_close|Isara
+ball_news|Katulong sa menu
+ball_news_desc|Pindutin ang bola sa tabi ng menu at ililibot ka nito, gamit lang ang mayroon ka. Makikita mo ito kalaunan sa Mga Setting, sa ilalim ng Tulong.

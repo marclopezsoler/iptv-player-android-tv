@@ -346,3 +346,151 @@ move_save|Desa el fitxer
 move_done|Fet. S’ha copiat tot.
 move_failed|No ha funcionat. No s’ha canviat res. Torna-ho a provar.
 move_wrong|Contrasenya incorrecta o fitxer malmès. No s’ha canviat res.
+topic_start|Moure's per l'app
+h_menu|El menú
+h_menu_tv|Prem Avall per anar al menú. Enrere et porta aquí des de qualsevol lloc.
+h_menu_ph|Totes les seccions són aquí baix. Enrere torna a la primera.
+h_holdcard|Mantén premut OK en una imatge
+h_holdcard_tv|OK ho posa directament. Mantén premut OK per obrir-ne la fitxa.
+h_startlast|Comença amb l'últim canal
+h_startlast_tv|Activa-ho i Stream s'obrirà amb l'últim canal que vas veure, com una tele normal.
+h_startlast_ph|Activa-ho i Stream s'obrirà amb l'últim canal que vas veure.
+h_profiles|Més d'una font
+h_profiles_tv|Afegeix canals gratuïts, un altre proveïdor o les teves pel·lícules. Cada font és un perfil, i aquí canvies de l'un a l'altre.
+topic_live|TV en directe
+h_zap|Canviar de canal
+h_zap_tv|Mentre mires la tele, Amunt i Avall canvien de canal.
+h_zap_ph|Toca la imatge i després Canals per canviar sense sortir.
+h_chlist|Llista de canals sobre la imatge
+h_chlist_tv|Prem Esquerra mentre mires un canal per veure la llista.
+h_last|Tornar a l'últim canal
+h_last_tv|Mantén premut OK per saltar entre dos canals. Ideal per a dos partits.
+h_last_ph|Salta entre dos canals. Ideal per a dos partits.
+h_station|Fitxa del canal
+h_station_tv|Mantén premut OK en un canal: què fan després, preferits, llistes, bloquejar o amagar.
+h_station_ph|Mantén premut un canal: què fan després, preferits, llistes, bloquejar o amagar.
+h_pauselive|Pausar el directe
+h_pauselive_tv|Prem OK i després pausa. També pots tirar enrere uns minuts.
+h_pauselive_ph|El directe es pot pausar. També pots tirar enrere uns minuts.
+h_now|Ara a la tele
+h_now_tv|Tot el que fan ara mateix, ordenat en futbol, esports, pel·lícules, notícies, infantil i música.
+h_remind|Guia i recordatoris
+h_remind_tv|Prem OK en un programa posterior i t'avisaré aquí 5 minuts abans, si Stream és obert. Amb la sincronització activada, el mòbil també t'avisa i ho pot posar al calendari.
+h_remind_ph|Toca un programa posterior i t'avisaré 5 minuts abans, fins i tot amb Stream tancat. També ho puc posar al calendari.
+h_catchup|Programes anteriors
+h_catchup_tv|Te l'has perdut? Alguns canals guarden els programes anteriors. Tenen aquest botó.
+topic_player|Mentre es reprodueix
+h_tracks|Àudio i subtítols
+h_tracks_tv|En un canal prem Dreta; en una pel·lícula, Avall. Stream recorda què has triat per a aquell títol.
+h_tracks_ph|Tria-ho un cop. Stream recorda què has triat per a aquell títol.
+h_seek|Avançar i retrocedir
+h_seek_tv|En una pel·lícula, Esquerra i Dreta et mouen endarrere i endavant. Mantén premut per anar més de pressa.
+h_seek_ph|Toca dos cops a la dreta per avançar 10 segons, o a l'esquerra per retrocedir.
+h_slide|Brillantor i volum
+h_slide_ph|Llisca amunt o avall: a l'esquerra, la brillantor; a la dreta, el volum.
+h_lock|Bloca la pantalla
+h_lock_ph|Bloca-la abans de deixar el mòbil a un nen o d'estirar-te.
+h_pip|Finestreta flotant
+h_pip_ph|Surt de Stream mentre es reprodueix alguna cosa i continuarà en una finestra petita.
+h_sleep|Temporitzador
+h_sleep_tv|T'adorms? Cada cop que el prems afegeix temps, de 15 minuts a 2 hores.
+h_sleep_ph|T'adorms? Cada toc afegeix temps, de 15 minuts a 2 hores.
+h_next|Quan surt «Episodi següent»
+h_next_tv|Crèdits llargs? Tria per a cada sèrie quan surt el botó, fins a 5 minuts abans del final.
+topic_multi|Multipantalla
+h_multi|Fins a quatre alhora
+h_multi_tv|Fins a quatre canals, pel·lícules o episodis alhora, si el teu proveïdor i aquesta tele ho permeten.
+h_multi_ph|Fins a quatre canals, pel·lícules o episodis alhora, si el teu proveïdor i aquest mòbil ho permeten.
+h_multibig|Canviar, escoltar, mirar-ne un
+h_multibig_tv|Tria una imatge petita i prem OK: fes-la gran, escolta-la o mira només aquella.
+h_multibig_ph|Toca una imatge petita: fes-la gran, escolta-la o mira només aquella.
+topic_find|Trobar coses
+h_match|Quin canal fa el partit
+h_match_tv|Escriu un equip. La cerca també mira la guia, ara i els tres dies vinents. OK posa un recordatori.
+h_match_ph|Escriu un equip. La cerca també mira la guia, ara i els tres dies vinents. Toca per posar un recordatori.
+h_voice|Cerca per veu
+h_voice_tv|Quan no hi ha res escrit, aquí tens un micròfon. Fa servir l'app de veu de la teva tele.
+h_voice_ph|Toca el micròfon i digues-ho. Fa servir l'app de veu del teu mòbil.
+h_similar|Títols semblants i mateixos actors
+h_similar_tv|Baixa per la fitxa d'una pel·lícula per veure títols semblants i més amb la mateixa gent.
+h_similar_ph|Llisca avall a la fitxa d'una pel·lícula per veure títols semblants i més amb la mateixa gent.
+topic_yours|Al teu gust
+h_fav|Preferits
+h_fav_tv|Prem el cor. Els preferits surten primer a Inici i a cada secció.
+h_fav_ph|Toca el cor. Els preferits surten primer a Inici i a cada secció.
+h_lists|Les teves llistes
+h_lists_tv|Crea una llista, per exemple «Divendres». Serà una fila a Inici.
+h_cats|Amagar i moure categories
+h_cats_tv|Massa categories? Amaga les que no mires mai i mou la resta.
+h_hide|Amagar un canal
+h_hide_tv|Desapareix de les llistes. El recuperes a Configuració, a Catàleg.
+h_look|Vista i estil
+h_look_tv|Tres vistes i tres estils. Prova'ls, no es perd res.
+h_look_ph|Tres estils. Prova'ls, no es perd res.
+h_subsize|Idioma i mida dels subtítols
+h_subsize_tv|Costen de llegir des del sofà? Tres mides, i sempre en el teu idioma.
+h_subsize_ph|Tres mides, i sempre en el teu idioma.
+h_shelf|A la pantalla d'inici del televisor
+h_shelf_tv|Continua una pel·lícula des de la pantalla d'inici del televisor, abans d'obrir Stream.
+topic_files|Els meus fitxers
+h_addfiles|Mira les teves pel·lícules
+h_addfiles_tv|D'un ordinador de casa, una memòria USB o aquesta tele. Tria Afegeix un perfil i després Els meus fitxers.
+h_addfiles_ph|D'un ordinador de casa o d'aquest mòbil. Tria Afegeix un perfil i després Els meus fitxers.
+h_sharefiles|Comparteix-les entre dispositius
+h_sharefiles_tv|Obre una carpeta i tria «Comparteix amb els meus dispositius». Així el mòbil també les reprodueix.
+h_sharefiles_ph|Obre una carpeta i tria «Comparteix amb els meus dispositius». Així la tele reprodueix les pel·lícules d'aquest mòbil.
+topic_devices|Mòbil i tele junts
+h_send|Enviar del mòbil a la tele
+h_send_tv|Obre això un cop i tria «Reprodueix a la tele» al mòbil. A partir d'aleshores, hi envia les pel·lícules.
+h_send_ph|Envia el que estàs mirant a Stream a la tele.
+h_arrive|Quan la tele ja està ocupada
+h_arrive_tv|Tria què passa quan un mòbil envia alguna cosa: preguntar, substituir o afegir-ho a la multipantalla.
+h_sync|Comença aquí, acaba allà
+h_sync_tv|Obre això un cop als dos dispositius. Els preferits, les llistes i el punt on ho vas deixar seran els mateixos.
+h_move|Passar a un dispositiu nou
+h_move_tv|Tele nova? Exporta hi porta els accessos, preferits, llistes i historial. Fes-ho abans de restablir la vella.
+h_move_ph|Mòbil nou? Exporta hi porta els accessos, preferits, llistes i historial. Fes-ho abans de restablir el vell.
+h_calendar|Recordatoris al calendari
+h_calendar_tv|Amb la sincronització activada, els recordatoris que posis aquí també van al calendari que has triat a Stream al mòbil.
+h_calendar_ph|Puc posar recordatoris en un calendari d'aquest mòbil, també en un de familiar.
+topic_private|Privat i segur
+h_pin|Bloqueig amb PIN
+h_pin_tv|Nens a casa? Quatre xifres bloquegen categories, pel·lícules o canals. No les oblidis: ningú pot recuperar un PIN.
+h_clear|Esborra l'historial
+h_clear_tv|Oblida el que has mirat i cercat. Els preferits es queden.
+h_art|Falten cartells
+h_art_tv|Falten imatges? Poden venir d'altres webs, que aleshores veuen la teva adreça. Aquí ho decideixes tu.
+topic_trouble|Quan alguna cosa falla
+h_busy|«En ús en un altre dispositiu»
+h_busy_tv|El teu proveïdor compta els dispositius. Tanca la sessió aquí i l'altre ja podrà reproduir.
+h_sound|Una pel·lícula sense so
+h_sound_tv|Activa-ho i Stream descodificarà el so ell mateix.
+h_rate|El moviment no és fluid
+h_rate_tv|Activa-ho per a un moviment més fluid. La pantalla pot quedar negra un moment al principi.
+h_refresh|No surten pel·lícules noves
+h_refresh_tv|Torna a demanar la llista al teu proveïdor.
+h_remind_tv_alone|Prem OK en un programa posterior i t'avisaré aquí 5 minuts abans, si Stream és obert. Activa la sincronització i el mòbil també t'avisarà.
+h_pin_films|Nens a casa? Quatre xifres bloquegen categories o pel·lícules. No les oblidis: ningú pot recuperar un PIN.
+help|Ajuda
+help_ball|Ensenya-m'ho tot, o tria un tema
+hints_on|Consells de la pilota
+hints_on_desc|De tant en tant, cadascun només un cop
+hi_title|Hola. T'ho ensenyo?
+hi_text_tv|Un minut. Pots sortir amb Enrere.
+hi_text_ph|Un minut. Pots sortir quan vulguis.
+show_me|Ensenya-m'ho tot
+show_this|Mostra-m'ho
+not_now|Ara no
+bye_title|Ara me'n vaig del menú
+bye_text|Si em necessites, soc a Configuració, a Ajuda.
+ball_menu|Què busques?
+your_turn|Et toca a tu
+step_of|%1$d de %2$d
+step_next|Següent
+step_done|Fet
+keys_live|Amunt i Avall: canal · Esquerra: llista · Mantén OK: últim canal
+keys_film|Esquerra i Dreta: moure's · Avall: àudio i subtítols · OK: pausa
+whats_new|Novetats
+step_close|Tanca
+ball_news|Un ajudant al menú
+ball_news_desc|Prem la pilota que hi ha al costat del menú i t'ho ensenyarà tot, només amb el que tens. Després la trobaràs a Configuració, a Ajuda.

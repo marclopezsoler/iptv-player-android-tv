@@ -346,3 +346,151 @@ move_save|Salvesta fail
 move_done|Valmis. Kõik on kopeeritud.
 move_failed|See ei õnnestunud. Midagi ei muudetud. Proovi uuesti.
 move_wrong|Vale parool või rikutud fail. Midagi ei muudetud.
+topic_start|Liikumine
+h_menu|Menüü
+h_menu_tv|Menüü avamiseks vajuta Alla. Tagasi toob su siia igalt poolt.
+h_menu_ph|Kõik jaotised on siin all. Tagasi viib esimesse.
+h_holdcard|Hoia pildil OK-nuppu all
+h_holdcard_tv|OK jätkab sellega kohe. Selle lehe avamiseks hoia OK-nuppu all.
+h_startlast|Alusta viimase kanaliga
+h_startlast_tv|Lülita see sisse ja Stream avaneb viimati vaadatud kanalil, nagu tavaline teler.
+h_startlast_ph|Lülita see sisse ja Stream avaneb viimati vaadatud kanalil.
+h_profiles|Rohkem kui üks allikas
+h_profiles_tv|Lisa tasuta kanalid, teine teenusepakkuja või oma filmid. Igaüks on profiil ja siin saad neid vahetada.
+topic_live|Otse-TV
+h_zap|Vaheta kanalit
+h_zap_tv|Vaatamise ajal vahetavad Üles ja Alla kanalit.
+h_zap_ph|Puuduta pilti ja siis Kanalid, et vahetada ilma lahkumata.
+h_chlist|Kanalite loend pildi peal
+h_chlist_tv|Kanalite loendi nägemiseks vajuta vaatamise ajal Vasakule.
+h_last|Tagasi eelmisele kanalile
+h_last_tv|Hoia OK-nuppu all, et hüpata kahe kanali vahel. Hea, kui on kaks mängu.
+h_last_ph|Hüppab kahe kanali vahel. Hea, kui on kaks mängu.
+h_station|Kanali leht
+h_station_tv|Hoia kanalil OK-nuppu all: mis tuleb järgmisena, lemmikud, loendid, lukustamine või peitmine.
+h_station_ph|Hoia kanalit all: mis tuleb järgmisena, lemmikud, loendid, lukustamine või peitmine.
+h_pauselive|Pane otse-TV pausile
+h_pauselive_tv|Vajuta OK ja siis pausi. Saad ka mõne minuti tagasi minna.
+h_pauselive_ph|Otse-TV saab pausile panna. Saad ka mõne minuti tagasi minna.
+h_now|Praegu teles
+h_now_tv|Kõik, mis praegu käib: jalgpall, sport, filmid, uudised, lastele ja muusika.
+h_remind|Telekava ja meeldetuletused
+h_remind_tv|Vajuta hilisemal saatel OK ja tuletan seda siin 5 minutit varem meelde, kui Stream on avatud. Kui sünkroonimine on sees, annab märku ka telefon ja võib selle su kalendrisse lisada.
+h_remind_ph|Puuduta hilisemat saadet ja annan 5 minutit varem märku, ka siis, kui Stream on suletud. Võin selle ka su kalendrisse lisada.
+h_catchup|Varasemad saated
+h_catchup_tv|Jäi nägemata? Mõni kanal hoiab varasemaid saateid alles. Neil on see nupp.
+topic_player|Esituse ajal
+h_tracks|Heli ja subtiitrid
+h_tracks_tv|Kanalil vajuta Paremale, filmis Alla. Stream jätab su valiku selle pealkirja jaoks meelde.
+h_tracks_ph|Vali üks kord. Stream jätab su valiku selle pealkirja jaoks meelde.
+h_seek|Keri tagasi ja edasi
+h_seek_tv|Filmis kerivad Vasakule ja Paremale. Hoia all, et kiiremini liikuda.
+h_seek_ph|Puuduta kaks korda paremal, et minna 10 sekundit edasi, vasakul, et minna tagasi.
+h_slide|Heledus ja helitugevus
+h_slide_ph|Libista üles või alla: vasak pool muudab heledust, parem pool helitugevust.
+h_lock|Lukusta ekraan
+h_lock_ph|Lukusta see, enne kui annad telefoni lapsele või heidad pikali.
+h_pip|Väike hõljuv aken
+h_pip_ph|Lahku Streamist esituse ajal ja see jätkub väikeses aknas.
+h_sleep|Unetaimer
+h_sleep_tv|Jääd magama? Iga vajutus lisab aega, 15 minutist 2 tunnini.
+h_sleep_ph|Jääd magama? Iga puudutus lisab aega, 15 minutist 2 tunnini.
+h_next|Millal ilmub „Järgmine osa“
+h_next_tv|Pikad lõputiitrid? Vali iga sarja jaoks, millal nupp ilmub, kuni 5 minutit enne lõppu.
+topic_multi|Mitu kanalit
+h_multi|Kuni neli korraga
+h_multi_tv|Kuni neli kanalit, filmi või osa koos, kui sinu teenusepakkuja ja see teler seda võimaldavad.
+h_multi_ph|Kuni neli kanalit, filmi või osa koos, kui sinu teenusepakkuja ja see telefon seda võimaldavad.
+h_multibig|Vaheta, kuula, vaata ühte
+h_multibig_tv|Vali väike pilt ja vajuta OK: tee see suureks, kuula seda või vaata ainult seda.
+h_multibig_ph|Puuduta väikest pilti: tee see suureks, kuula seda või vaata ainult seda.
+topic_find|Otsimine ja leidmine
+h_match|Mis kanalil on mäng
+h_match_tv|Kirjuta meeskonna nimi. Otsing vaatab ka telekava, praegu ja järgmised kolm päeva. OK seab meeldetuletuse.
+h_match_ph|Kirjuta meeskonna nimi. Otsing vaatab ka telekava, praegu ja järgmised kolm päeva. Meeldetuletuseks puuduta.
+h_voice|Häälotsing
+h_voice_tv|Kui midagi pole kirjutatud, on siin mikrofon. See kasutab teleri enda kõnerakendust.
+h_voice_ph|Puuduta mikrofoni ja ütle. See kasutab telefoni enda kõnerakendust.
+h_similar|Sarnased pealkirjad ja samad näitlejad
+h_similar_tv|Liigu filmi lehel alla, et näha sarnaseid pealkirju ja muud samade inimestega.
+h_similar_ph|Keri filmi lehel alla, et näha sarnaseid pealkirju ja muud samade inimestega.
+topic_yours|Tee see enda omaks
+h_fav|Lemmikud
+h_fav_tv|Vajuta südant. Lemmikud on avalehel ja igas jaotises esimesed.
+h_fav_ph|Puuduta südant. Lemmikud on avalehel ja igas jaotises esimesed.
+h_lists|Sinu enda loendid
+h_lists_tv|Tee loend, näiteks „Reede“. Sellest saab rida avalehel.
+h_cats|Peida ja liiguta kategooriaid
+h_cats_tv|Liiga palju kategooriaid? Peida need, mida sa kunagi ei vaata, ja liiguta ülejäänuid.
+h_hide|Peida üks kanal
+h_hide_tv|See kaob loenditest. Tagasi saad selle jaotises Seaded, Kataloogi all.
+h_look|Paigutus ja stiil
+h_look_tv|Kolm paigutust ja kolm stiili. Proovi neid, midagi ei lähe kaduma.
+h_look_ph|Kolm stiili. Proovi neid, midagi ei lähe kaduma.
+h_subsize|Subtiitrite keel ja suurus
+h_subsize_tv|Diivanilt raske lugeda? Kolm suurust ja sinu keel alati sees.
+h_subsize_ph|Kolm suurust ja sinu keel alati sees.
+h_shelf|Teleri avakuval
+h_shelf_tv|Jätka filmi teleri enda avakuvalt, enne Streami avamist.
+topic_files|Minu failid
+h_addfiles|Esita oma filme
+h_addfiles_tv|Kodusest arvutist, USB-kettalt või sellest telerist. Vali Lisa profiil ja siis Minu failid.
+h_addfiles_ph|Kodusest arvutist või sellest telefonist. Vali Lisa profiil ja siis Minu failid.
+h_sharefiles|Jaga neid oma seadmete vahel
+h_sharefiles_tv|Ava kaust ja vali „Jaga minu seadmetega“. Siis saab ka telefon neid esitada.
+h_sharefiles_ph|Ava kaust ja vali „Jaga minu seadmetega“. Siis saab teler esitada selle telefoni filme.
+topic_devices|Telefon ja teler koos
+h_send|Saada telefonist telerisse
+h_send_tv|Ava see üks kord ja vali telefonis „Esita teleris“. Edaspidi saadab see filmid siia.
+h_send_ph|Saadab selle, mida vaatad, sinu teleri Streami.
+h_arrive|Kui teler on juba hõivatud
+h_arrive_tv|Vali, mis juhtub, kui telefon midagi saadab: küsi, asenda või lisa vaatesse „Mitu kanalit“.
+h_sync|Alusta siin, lõpeta seal
+h_sync_tv|Ava see mõlemas seadmes üks kord. Lemmikud, loendid ja pooleli jäänud koht püsivad samad.
+h_move|Koli uude seadmesse
+h_move_tv|Uus teler? Ekspordi viib sinna sisselogimisandmed, lemmikud, loendid ja ajaloo. Tee seda enne vana lähtestamist.
+h_move_ph|Uus telefon? Ekspordi viib sinna sisselogimisandmed, lemmikud, loendid ja ajaloo. Tee seda enne vana lähtestamist.
+h_calendar|Meeldetuletused sinu kalendris
+h_calendar_tv|Kui sünkroonimine on sees, lähevad siin seatud meeldetuletused ka telefoni Streamis valitud kalendrisse.
+h_calendar_ph|Võin lisada meeldetuletused selle telefoni kalendrisse, ka pere omasse.
+topic_private|Privaatne ja turvaline
+h_pin|PIN-lukk
+h_pin_tv|Lapsed kodus? Neli numbrit lukustavad kategooriad, filmid või kanalid. Ära neid unusta: PIN-i ei saa keegi taastada.
+h_clear|Kustuta vaatamisajalugu
+h_clear_tv|Unustab, mida vaatasid ja otsisid. Lemmikud jäävad alles.
+h_art|Puuduvad plakatid
+h_art_tv|Pildid puudu? Need võivad tulla teistelt saitidelt, mis näevad siis sinu aadressi. Siin otsustad sina.
+topic_trouble|Kui midagi on valesti
+h_busy|„Teises seadmes kasutusel“
+h_busy_tv|Sinu teenusepakkuja loeb seadmeid. Vali siin Sulge seanss ja teine saab esitada.
+h_sound|Film ilma helita
+h_sound_tv|Lülita see sisse ja Stream dekodeerib heli ise.
+h_rate|Liikumine pole sujuv
+h_rate_tv|Lülita see sisse, et liikumine oleks sujuvam. Ekraan võib alguses hetkeks mustaks minna.
+h_refresh|Uusi filme ei ilmu
+h_refresh_tv|Küsib teenusepakkujalt loendi uuesti.
+h_remind_tv_alone|Vajuta hilisemal saatel OK ja tuletan seda siin 5 minutit varem meelde, kui Stream on avatud. Lülita sünkroonimine sisse ja märku annab ka telefon.
+h_pin_films|Lapsed kodus? Neli numbrit lukustavad kategooriad või filmid. Ära neid unusta: PIN-i ei saa keegi taastada.
+help|Abi
+help_ball|Tee mulle ringkäik või vali teema
+hints_on|Palli vihjed
+hints_on_desc|Aeg-ajalt, igaüks ainult üks kord
+hi_title|Tere. Kas teen sulle ringkäigu?
+hi_text_tv|Üks minut. Lahkuda saad nupuga Tagasi.
+hi_text_ph|Üks minut. Võid igal ajal lahkuda.
+show_me|Tee ringkäik
+show_this|Näita mulle
+not_now|Mitte praegu
+bye_title|Nüüd lahkun menüüst
+bye_text|Kui mind vajad, olen jaotises Seaded, Abi all.
+ball_menu|Mida otsid?
+your_turn|Sinu kord
+step_of|%1$d/%2$d
+step_next|Edasi
+step_done|Valmis
+keys_live|Üles ja Alla: kanal · Vasakule: loend · Hoia OK all: eelmine kanal
+keys_film|Vasakule ja Paremale: keri · Alla: heli ja subtiitrid · OK: paus
+whats_new|Mis on uut
+step_close|Sulge
+ball_news|Abiline menüüs
+ball_news_desc|Vajuta menüü kõrval olevat palli ja see teeb sulle ringkäigu, ainult selles, mis sul olemas on. Hiljem leiad selle jaotisest Seaded, Abi alt.

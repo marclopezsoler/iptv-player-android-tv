@@ -346,3 +346,151 @@ move_save|Saglabāt failu
 move_done|Gatavs. Viss ir nokopēts.
 move_failed|Neizdevās. Nekas netika mainīts. Mēģiniet vēlreiz.
 move_wrong|Nepareiza parole vai bojāts fails. Nekas netika mainīts.
+topic_start|Kā šeit pārvietoties
+h_menu|Izvēlne
+h_menu_tv|Nospiediet Lejup, lai atvērtu izvēlni. “Atpakaļ” atved šurp no jebkuras vietas.
+h_menu_ph|Visas sadaļas ir šeit, apakšā. “Atpakaļ” atgriež pirmajā.
+h_holdcard|Turiet OK uz attēla
+h_holdcard_tv|OK uzreiz sāk atskaņot. Turiet nospiestu OK, lai atvērtu tā lapu.
+h_startlast|Sākt ar pēdējo kanālu
+h_startlast_tv|Ieslēdziet, un Stream atvērsies ar pēdējo skatīto kanālu, kā parasts televizors.
+h_startlast_ph|Ieslēdziet, un Stream atvērsies ar pēdējo skatīto kanālu.
+h_profiles|Vairāk nekā viens avots
+h_profiles_tv|Pievienojiet bezmaksas kanālus, citu pakalpojuma sniedzēju vai savas filmas. Katrs ir profils, un pārslēdzat tos šeit.
+topic_live|TV tiešraide
+h_zap|Pārslēgt kanālu
+h_zap_tv|Skatoties Augšup un Lejup pārslēdz kanālu.
+h_zap_ph|Pieskarieties attēlam, tad “Kanāli”, lai pārslēgtu, neizejot.
+h_chlist|Kanālu saraksts virs attēla
+h_chlist_tv|Skatoties nospiediet Pa kreisi, lai redzētu kanālu sarakstu.
+h_last|Atpakaļ uz iepriekšējo kanālu
+h_last_tv|Turiet nospiestu OK, lai pārlēktu starp diviem kanāliem. Noder divām spēlēm.
+h_last_ph|Pārlec starp diviem kanāliem. Noder divām spēlēm.
+h_station|Kanāla lapa
+h_station_tv|Turiet OK uz kanāla: kas būs tālāk, izlase, saraksti, bloķēt vai paslēpt.
+h_station_ph|Turiet kanālu: kas būs tālāk, izlase, saraksti, bloķēt vai paslēpt.
+h_pauselive|Apturēt tiešraidi
+h_pauselive_tv|Nospiediet OK, tad pauzi. Varat arī atgriezties dažas minūtes atpakaļ.
+h_pauselive_ph|Tiešraidi var apturēt. Varat arī atgriezties dažas minūtes atpakaļ.
+h_now|Šobrīd TV
+h_now_tv|Viss, ko rāda tieši tagad: futbols, sports, filmas, ziņas, bērniem un mūzika.
+h_remind|TV programma un atgādinājumi
+h_remind_tv|Nospiediet OK uz vēlāka raidījuma, un es šeit atgādināšu 5 minūtes iepriekš, ja Stream ir atvērts. Ja sinhronizācija ir ieslēgta, paziņos arī tālrunis un varēs to ielikt kalendārā.
+h_remind_ph|Pieskarieties vēlākam raidījumam, un es paziņošu 5 minūtes iepriekš, pat ja Stream ir aizvērts. Varu to ielikt arī kalendārā.
+h_catchup|Iepriekšējie raidījumi
+h_catchup_tv|Nokavējāt? Daži kanāli glabā iepriekšējos raidījumus. Tiem ir šī poga.
+topic_player|Atskaņošanas laikā
+h_tracks|Audio un subtitri
+h_tracks_tv|Kanālā nospiediet Pa labi, filmā Lejup. Stream atcerēsies izvēli šim nosaukumam.
+h_tracks_ph|Izvēlieties vienreiz. Stream atcerēsies izvēli šim nosaukumam.
+h_seek|Pārtīt atpakaļ un uz priekšu
+h_seek_tv|Filmā Pa kreisi un Pa labi pārtin. Turiet, lai pārtītu ātrāk.
+h_seek_ph|Divreiz pieskarieties labajā pusē, lai pārtītu 10 sekundes uz priekšu, kreisajā — atpakaļ.
+h_slide|Spilgtums un skaļums
+h_slide_ph|Velciet augšup vai lejup: kreisajā pusē spilgtums, labajā skaļums.
+h_lock|Bloķēt ekrānu
+h_lock_ph|Bloķējiet to, pirms dodat tālruni bērnam vai apguļaties.
+h_pip|Mazs peldošais logs
+h_pip_ph|Izejiet no Stream atskaņošanas laikā, un tā turpināsies mazā logā.
+h_sleep|Miega taimeris
+h_sleep_tv|Iemiegat? Katrs spiediens pievieno laiku, no 15 minūtēm līdz 2 stundām.
+h_sleep_ph|Iemiegat? Katrs pieskāriens pievieno laiku, no 15 minūtēm līdz 2 stundām.
+h_next|Kad parādās “Nākamā sērija”
+h_next_tv|Gari titri? Katram seriālam izvēlieties, kad parādās poga, līdz 5 minūtēm pirms beigām.
+topic_multi|Vairāki kanāli
+h_multi|Līdz četriem vienlaikus
+h_multi_tv|Līdz četriem kanāliem, filmām vai sērijām kopā, ja to spēj pakalpojuma sniedzējs un šis televizors.
+h_multi_ph|Līdz četriem kanāliem, filmām vai sērijām kopā, ja to spēj pakalpojuma sniedzējs un šis tālrunis.
+h_multibig|Mainīt, klausīties, tikai viens
+h_multibig_tv|Izvēlieties mazu attēlu un nospiediet OK: palieliniet, klausieties vai skatieties tikai to.
+h_multibig_ph|Pieskarieties mazam attēlam: palieliniet, klausieties vai skatieties tikai to.
+topic_find|Meklēšana
+h_match|Kurā kanālā ir spēle
+h_match_tv|Ierakstiet komandu. Meklē arī TV programmā, tagad un tuvākajās trīs dienās. OK iestata atgādinājumu.
+h_match_ph|Ierakstiet komandu. Meklē arī TV programmā, tagad un tuvākajās trīs dienās. Pieskarieties, lai iestatītu atgādinājumu.
+h_voice|Meklēt ar balsi
+h_voice_tv|Kamēr nekas nav ierakstīts, šeit gaida mikrofons. Tas izmanto jūsu televizora runas lietotni.
+h_voice_ph|Pieskarieties mikrofonam un pasakiet. Tas izmanto jūsu tālruņa runas lietotni.
+h_similar|Līdzīgi un ar tiem pašiem
+h_similar_tv|Filmas lapā dodieties lejup: tur ir līdzīgi nosaukumi un citi ar tiem pašiem cilvēkiem.
+h_similar_ph|Filmas lapā ritiniet lejup: tur ir līdzīgi nosaukumi un citi ar tiem pašiem cilvēkiem.
+topic_yours|Pēc jūsu gaumes
+h_fav|Izlase
+h_fav_tv|Nospiediet sirdi. Izlase ir pirmā ekrānā “Sākums” un katrā sadaļā.
+h_fav_ph|Pieskarieties sirdij. Izlase ir pirmā ekrānā “Sākums” un katrā sadaļā.
+h_lists|Jūsu saraksti
+h_lists_tv|Izveidojiet sarakstu, piemēram, “Piektdiena”. Tas kļūs par rindu ekrānā “Sākums”.
+h_cats|Slēpt un pārvietot kategorijas
+h_cats_tv|Par daudz kategoriju? Paslēpiet tās, ko neskatāties, un pārējās pārvietojiet.
+h_hide|Paslēpt vienu kanālu
+h_hide_tv|Tas pazudīs no sarakstiem. Atgriezt to var Iestatījumos, sadaļā “Katalogs”.
+h_look|Izkārtojums un stils
+h_look_tv|Trīs izkārtojumi un trīs stili. Izmēģiniet, nekas nepazudīs.
+h_look_ph|Trīs stili. Izmēģiniet, nekas nepazudīs.
+h_subsize|Subtitru valoda un izmērs
+h_subsize_tv|Grūti izlasīt no dīvāna? Trīs izmēri, un jūsu valoda vienmēr ieslēgta.
+h_subsize_ph|Trīs izmēri, un jūsu valoda vienmēr ieslēgta.
+h_shelf|Televizora sākuma ekrānā
+h_shelf_tv|Turpiniet filmu tieši no televizora sākuma ekrāna, vēl neatverot Stream.
+topic_files|Mani faili
+h_addfiles|Atskaņojiet savas filmas
+h_addfiles_tv|No mājas datora, USB zibatmiņas vai šī televizora. Izvēlieties “Pievienot profilu”, tad “Mani faili”.
+h_addfiles_ph|No mājas datora vai šī tālruņa. Izvēlieties “Pievienot profilu”, tad “Mani faili”.
+h_sharefiles|Kopīgot starp savām ierīcēm
+h_sharefiles_tv|Atveriet mapi un izvēlieties “Kopīgot ar manām ierīcēm”. Tad tās atskaņos arī tālrunis.
+h_sharefiles_ph|Atveriet mapi un izvēlieties “Kopīgot ar manām ierīcēm”. Tad televizors atskaņos šī tālruņa filmas.
+topic_devices|Tālrunis un televizors kopā
+h_send|Sūtīt no tālruņa uz televizoru
+h_send_tv|Vienreiz atveriet šo un tālrunī izvēlieties “Atskaņot televizorā”. Turpmāk tas sūtīs filmas šurp.
+h_send_ph|Nosūta to, ko skatāties, uz Stream televizorā.
+h_arrive|Kad televizors jau ir aizņemts
+h_arrive_tv|Izvēlieties, kas notiek, kad tālrunis kaut ko nosūta: jautāt, aizstāt vai pievienot skatam “Vairāki kanāli”.
+h_sync|Sāciet šeit, pabeidziet tur
+h_sync_tv|Vienreiz atveriet šo abās ierīcēs. Izlase, saraksti un vieta, kur apstājāties, būs vienādi.
+h_move|Pāreja uz jaunu ierīci
+h_move_tv|Jauns televizors? “Eksportēt” pārnesīs pieteikšanās datus, izlasi, sarakstus un vēsturi. Dariet to, pirms atiestatāt veco.
+h_move_ph|Jauns tālrunis? “Eksportēt” pārnesīs pieteikšanās datus, izlasi, sarakstus un vēsturi. Dariet to, pirms atiestatāt veco.
+h_calendar|Atgādinājumi jūsu kalendārā
+h_calendar_tv|Ja sinhronizācija ir ieslēgta, šeit iestatītie atgādinājumi nonāk arī kalendārā, ko izvēlējāties tālruņa lietotnē Stream.
+h_calendar_ph|Varu ielikt atgādinājumus šī tālruņa kalendārā, arī ģimenes.
+topic_private|Privāti un droši
+h_pin|PIN slēdzene
+h_pin_tv|Mājās ir bērni? Četri cipari bloķē kategorijas, filmas vai kanālus. Neaizmirstiet tos: PIN neviens nevar atgūt.
+h_clear|Notīrīt skatīšanās vēsturi
+h_clear_tv|Aizmirst, ko skatījāties un meklējāt. Izlase paliek.
+h_art|Trūkst plakātu
+h_art_tv|Trūkst attēlu? Tie var būt no citām vietnēm, kuras tad redz jūsu adresi. Izlemjat šeit.
+topic_trouble|Ja kaut kas nav kārtībā
+h_busy|“Tiek lietots citā ierīcē”
+h_busy_tv|Pakalpojuma sniedzējs skaita ierīces. Izvēlieties šeit “Aizvērt sesiju”, un otra varēs atskaņot.
+h_sound|Filma bez skaņas
+h_sound_tv|Ieslēdziet, un Stream pats dekodēs skaņu.
+h_rate|Kustība nav plūstoša
+h_rate_tv|Ieslēdziet, lai kustība būtu plūstošāka. Sākumā ekrāns uz brīdi var kļūt melns.
+h_refresh|Neparādās jaunās filmas
+h_refresh_tv|Vēlreiz pieprasa sarakstu pakalpojuma sniedzējam.
+h_remind_tv_alone|Nospiediet OK uz vēlāka raidījuma, un es šeit atgādināšu 5 minūtes iepriekš, ja Stream ir atvērts. Ieslēdziet sinhronizāciju, un paziņos arī tālrunis.
+h_pin_films|Mājās ir bērni? Četri cipari bloķē kategorijas vai filmas. Neaizmirstiet tos: PIN neviens nevar atgūt.
+help|Palīdzība
+help_ball|Izrādīt lietotni vai izvēlēties tēmu
+hints_on|Bumbas padomi
+hints_on_desc|Šad tad, katrs tikai vienreiz
+hi_title|Sveiki! Vai izrādīt lietotni?
+hi_text_tv|Viena minūte. Iziet var ar “Atpakaļ”.
+hi_text_ph|Viena minūte. Iziet var jebkurā brīdī.
+show_me|Izrādīt lietotni
+show_this|Parādīt
+not_now|Ne tagad
+bye_title|Tagad pazūdu no izvēlnes
+bye_text|Ja vajadzēs, esmu Iestatījumos, sadaļā “Palīdzība”.
+ball_menu|Ko meklējat?
+your_turn|Jūsu kārta
+step_of|%1$d no %2$d
+step_next|Tālāk
+step_done|Gatavs
+keys_live|Augšup un Lejup: kanāls · Pa kreisi: saraksts · Turēt OK: iepriekšējais kanāls
+keys_film|Pa kreisi un Pa labi: pārtīt · Lejup: audio un subtitri · OK: pauze
+whats_new|Kas jauns
+step_close|Aizvērt
+ball_news|Palīgs izvēlnē
+ball_news_desc|Nospiediet bumbu blakus izvēlnei, un tā visu izrādīs, tikai to, kas jums ir. Vēlāk to atradīsiet Iestatījumos, sadaļā “Palīdzība”.

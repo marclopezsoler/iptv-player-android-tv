@@ -108,7 +108,7 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 
 @Composable private fun tip(icon: ImageVector, title: Int, text: Int) = Tip(icon, stringResource(title), stringResource(text))
 
-@Composable private fun news() = listOf(tip(Ph.Info, R.string.ball_news, R.string.ball_news_desc), tip(Ph.Swap, R.string.move_out, R.string.move_out_desc))
+@Composable private fun news() = listOf(tip(Ph.Info, R.string.ball_news, R.string.ball_news_desc), tip(Ph.Bell, R.string.hints_on, R.string.hints_on_desc))
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {

@@ -346,3 +346,151 @@ move_save|Hifadhi faili
 move_done|Imekamilika. Kila kitu kimenakiliwa.
 move_failed|Haikufaulu. Hakuna kilichobadilishwa. Jaribu tena.
 move_wrong|Nenosiri si sahihi au faili imeharibika. Hakuna kilichobadilishwa.
+topic_start|Kuijua programu
+h_menu|Menyu
+h_menu_tv|Bonyeza Chini kupata menyu. Rudi hukuleta hapa kutoka popote.
+h_menu_ph|Sehemu zote ziko hapa chini. Rudi hukurudisha kwenye ya kwanza.
+h_holdcard|Shikilia OK kwenye picha
+h_holdcard_tv|OK huicheza moja kwa moja. Shikilia OK ili ufungue ukurasa wake badala yake.
+h_startlast|Anza na kituo cha mwisho
+h_startlast_tv|Washa hii na Stream itafunguka kwenye chaneli uliyotazama mwisho, kama TV ya kawaida.
+h_startlast_ph|Washa hii na Stream itafunguka kwenye chaneli uliyotazama mwisho.
+h_profiles|Zaidi ya chanzo kimoja
+h_profiles_tv|Ongeza chaneli zisizolipishwa, mtoa huduma mwingine au filamu zako. Kila kimoja ni wasifu, na unabadilisha hapa.
+topic_live|TV mubashara
+h_zap|Badilisha chaneli
+h_zap_tv|Unapotazama, Juu na Chini hubadilisha chaneli.
+h_zap_ph|Gusa picha, kisha Chaneli, ili ubadilishe bila kutoka.
+h_chlist|Orodha ya chaneli juu ya picha
+h_chlist_tv|Bonyeza Kushoto unapotazama ili uone orodha ya chaneli.
+h_last|Rudi kwenye chaneli iliyopita
+h_last_tv|Shikilia OK ili uruke kati ya chaneli mbili. Nzuri kwa mechi mbili.
+h_last_ph|Huruka kati ya chaneli mbili. Nzuri kwa mechi mbili.
+h_station|Ukurasa wa chaneli
+h_station_tv|Shikilia OK kwenye chaneli: kinachofuata, vipendwa, orodha, kufunga au kuficha.
+h_station_ph|Shikilia chaneli: kinachofuata, vipendwa, orodha, kufunga au kuficha.
+h_pauselive|Sitisha TV mubashara
+h_pauselive_tv|Bonyeza OK, kisha sitisha. Unaweza pia kurudi nyuma dakika chache.
+h_pauselive_ph|TV mubashara inaweza kusitishwa. Unaweza pia kurudi nyuma dakika chache.
+h_now|Sasa kwenye TV
+h_now_tv|Kila kinachoonyeshwa sasa hivi, kwa makundi: kandanda, michezo, filamu, habari, watoto na muziki.
+h_remind|Ratiba na vikumbusho
+h_remind_tv|Bonyeza OK kwenye kipindi cha baadaye nami nitakukumbusha hapa dakika 5 kabla, ikiwa Stream imefunguliwa. Usawazishaji ukiwashwa, simu yako hukuarifu pia, na inaweza kukiweka kwenye kalenda yako.
+h_remind_ph|Gusa kipindi cha baadaye nami nitakuarifu dakika 5 kabla, hata Stream ikiwa imefungwa. Ninaweza pia kukiweka kwenye kalenda yako.
+h_catchup|Vipindi vilivyopita
+h_catchup_tv|Umekikosa? Baadhi ya chaneli huhifadhi vipindi vilivyopita. Zina kitufe hiki.
+topic_player|Kitu kinapocheza
+h_tracks|Sauti na manukuu
+h_tracks_tv|Kwenye chaneli bonyeza Kulia, kwenye filamu bonyeza Chini. Stream hukumbuka chaguo lako kwa kila kimoja.
+h_tracks_ph|Chagua mara moja. Stream hukumbuka chaguo lako kwa filamu au chaneli hiyo.
+h_seek|Ruka nyuma na mbele
+h_seek_tv|Kwenye filamu, Kushoto na Kulia hukupeleka nyuma na mbele. Shikilia ili uende kasi.
+h_seek_ph|Gusa mara mbili upande wa kulia kwenda mbele sekunde 10, wa kushoto kurudi nyuma.
+h_slide|Mwangaza na sauti
+h_slide_ph|Telezesha juu au chini: upande wa kushoto kwa mwangaza, wa kulia kwa sauti.
+h_lock|Funga skrini
+h_lock_ph|Ifunge kabla ya kumpa mtoto simu au kulala chini.
+h_pip|Dirisha dogo linaloelea
+h_pip_ph|Toka kwenye Stream kitu kikicheza nacho kitaendelea kwenye dirisha dogo.
+h_sleep|Kipima muda cha kulala
+h_sleep_tv|Unasinzia? Kila ubonyezaji huongeza muda, kutoka dakika 15 hadi saa 2.
+h_sleep_ph|Unasinzia? Kila mguso huongeza muda, kutoka dakika 15 hadi saa 2.
+h_next|“Kipindi kinachofuata” kionekane lini
+h_next_tv|Majina ya mwisho ni marefu? Chagua kwa kila mfululizo kitufe kionekane lini, hadi dakika 5 kabla ya mwisho.
+topic_multi|Vituo vingi
+h_multi|Hadi vinne kwa pamoja
+h_multi_tv|Hadi chaneli, filamu au vipindi vinne pamoja, ikiwa mtoa huduma wako na TV hii vinaweza.
+h_multi_ph|Hadi chaneli, filamu au vipindi vinne pamoja, ikiwa mtoa huduma wako na simu hii vinaweza.
+h_multibig|Badili, sikiliza, tazama kimoja
+h_multibig_tv|Chagua picha ndogo na ubonyeze OK: ifanye kubwa, isikilize, au uitazame peke yake.
+h_multibig_ph|Gusa picha ndogo: ifanye kubwa, isikilize, au uitazame peke yake.
+topic_find|Kutafuta
+h_match|Mechi iko chaneli gani
+h_match_tv|Andika jina la timu. Utafutaji huangalia pia ratiba, sasa na siku tatu zijazo. OK huweka kikumbusho.
+h_match_ph|Andika jina la timu. Utafutaji huangalia pia ratiba, sasa na siku tatu zijazo. Gusa ili uweke kikumbusho.
+h_voice|Tafuta kwa sauti
+h_voice_tv|Kabla hujaandika chochote, maikrofoni iko hapa. Hutumia programu ya usemi ya TV yako.
+h_voice_ph|Gusa maikrofoni na useme. Hutumia programu ya usemi ya simu yako.
+h_similar|Majina yanayofanana na waigizaji sawa
+h_similar_tv|Shuka chini kwenye ukurasa wa filamu uone majina yanayofanana na kazi nyingine za watu hao.
+h_similar_ph|Sogeza chini kwenye ukurasa wa filamu uone majina yanayofanana na kazi nyingine za watu hao.
+topic_yours|Ifanye iwe yako
+h_fav|Vipendwa
+h_fav_tv|Bonyeza moyo. Vipendwa huja kwanza kwenye Mwanzo na katika kila sehemu.
+h_fav_ph|Gusa moyo. Vipendwa huja kwanza kwenye Mwanzo na katika kila sehemu.
+h_lists|Orodha zako mwenyewe
+h_lists_tv|Unda orodha, kama vile “Ijumaa”. Inakuwa safu kwenye Mwanzo.
+h_cats|Ficha na usogeze aina
+h_cats_tv|Aina ni nyingi mno? Ficha usizotazama kamwe na usogeze zilizobaki.
+h_hide|Ficha chaneli moja
+h_hide_tv|Hutoweka kwenye orodha. Irudishe kwenye Mipangilio, chini ya Katalogi.
+h_look|Mpangilio na mtindo
+h_look_tv|Mipangilio mitatu na mitindo mitatu. Ijaribu, hakuna kinachopotea.
+h_look_ph|Mitindo mitatu. Ijaribu, hakuna kinachopotea.
+h_subsize|Lugha na ukubwa wa manukuu
+h_subsize_tv|Ni vigumu kusoma ukiwa kwenye kochi? Kuna saizi tatu, na lugha yako huwashwa daima.
+h_subsize_ph|Kuna saizi tatu, na lugha yako huwashwa daima.
+h_shelf|Kwenye skrini ya kwanza ya TV
+h_shelf_tv|Endelea na filamu kutoka skrini ya kwanza ya TV yenyewe, kabla ya kufungua Stream.
+topic_files|Faili zangu
+h_addfiles|Cheza filamu zako mwenyewe
+h_addfiles_tv|Kutoka kompyuta ya nyumbani, hifadhi ya USB au TV hii. Chagua Ongeza wasifu, kisha Faili zangu.
+h_addfiles_ph|Kutoka kompyuta ya nyumbani au simu hii. Chagua Ongeza wasifu, kisha Faili zangu.
+h_sharefiles|Zishiriki kati ya vifaa vyako
+h_sharefiles_tv|Fungua folda na uchague “Shiriki na vifaa vyangu”. Kisha simu yako pia huzicheza.
+h_sharefiles_ph|Fungua folda na uchague “Shiriki na vifaa vyangu”. Kisha TV hucheza filamu za simu hii.
+topic_devices|Simu na TV pamoja
+h_send|Tuma kutoka simu hadi TV
+h_send_tv|Fungua hii mara moja na uchague “Cheza kwenye TV” kwenye simu yako. Tangu hapo hutuma filamu hapa.
+h_send_ph|Hutuma unachotazama kwenye Stream ya TV yako.
+h_arrive|TV ikiwa tayari inatumika
+h_arrive_tv|Chagua kinachotokea simu inapotuma kitu: uliza, badilisha, au ongeza kwenye Vituo vingi.
+h_sync|Anza hapa, malizia pale
+h_sync_tv|Fungua hii mara moja kwenye vifaa vyote viwili. Vipendwa, orodha na ulipoishia hubaki sawa.
+h_move|Hamia kwenye kifaa kipya
+h_move_tv|TV mpya? Hamisha nje hupeleka huko taarifa za kuingia, vipendwa, orodha na historia. Fanya hivyo kabla ya kuweka upya ya zamani.
+h_move_ph|Simu mpya? Hamisha nje hupeleka huko taarifa za kuingia, vipendwa, orodha na historia. Fanya hivyo kabla ya kuweka upya ya zamani.
+h_calendar|Vikumbusho kwenye kalenda yako
+h_calendar_tv|Usawazishaji ukiwashwa, vikumbusho unavyoweka hapa huenda pia kwenye kalenda uliyochagua katika Stream ya simu yako.
+h_calendar_ph|Ninaweza kuweka vikumbusho kwenye kalenda ya simu hii, hata ya familia.
+topic_private|Faragha na usalama
+h_pin|Kufuli ya PIN
+h_pin_tv|Kuna watoto nyumbani? Tarakimu nne hufunga aina, filamu au chaneli. Usizisahau: hakuna anayeweza kurejesha PIN.
+h_clear|Futa historia ya kutazama
+h_clear_tv|Husahau ulichotazama na kutafuta. Vipendwa hubaki.
+h_art|Mabango yanayokosekana
+h_art_tv|Picha hazionekani? Huenda zinatoka tovuti nyingine, ambazo huona anwani yako. Unaamua hapa.
+topic_trouble|Kukiwa na tatizo
+h_busy|“Inatumika kwenye kifaa kingine”
+h_busy_tv|Mtoa huduma wako huhesabu vifaa. Chagua Funga kipindi hapa na kifaa kingine kitaweza kucheza.
+h_sound|Filamu isiyo na sauti
+h_sound_tv|Washa hii na Stream itasimbua sauti yenyewe.
+h_rate|Mwendo usio laini
+h_rate_tv|Washa hii upate mwendo laini zaidi. Skrini inaweza kuwa nyeusi kwa muda mfupi mwanzoni.
+h_refresh|Filamu mpya hazionekani
+h_refresh_tv|Huomba orodha tena kwa mtoa huduma wako.
+h_remind_tv_alone|Bonyeza OK kwenye kipindi cha baadaye nami nitakukumbusha hapa dakika 5 kabla, ikiwa Stream imefunguliwa. Washa usawazishaji na simu yako itakuarifu pia.
+h_pin_films|Kuna watoto nyumbani? Tarakimu nne hufunga aina au filamu. Usizisahau: hakuna anayeweza kurejesha PIN.
+help|Msaada
+help_ball|Nitembeze, au chagua mada
+hints_on|Vidokezo vya mpira
+hints_on_desc|Mara kwa mara, kila kimoja mara moja tu
+hi_title|Habari. Nikutembeze?
+hi_text_tv|Dakika moja tu. Unaweza kutoka kwa Rudi.
+hi_text_ph|Dakika moja tu. Unaweza kutoka wakati wowote.
+show_me|Nitembeze
+show_this|Nionyeshe
+not_now|Si sasa
+bye_title|Sasa naondoka kwenye menyu
+bye_text|Ukinihitaji, niko kwenye Mipangilio, chini ya Msaada.
+ball_menu|Unatafuta nini?
+your_turn|Zamu yako
+step_of|%1$d kati ya %2$d
+step_next|Endelea
+step_done|Tayari
+keys_live|Juu na Chini: chaneli · Kushoto: orodha · Shikilia OK: chaneli iliyopita
+keys_film|Kushoto na Kulia: sogeza · Chini: sauti na manukuu · OK: sitisha
+whats_new|Mapya
+step_close|Funga
+ball_news|Msaidizi kwenye menyu
+ball_news_desc|Bonyeza mpira ulio kando ya menyu nao utakutembeza, ukionyesha ulivyo navyo tu. Baadaye utaupata kwenye Mipangilio, chini ya Msaada.

@@ -346,3 +346,151 @@ move_save|Uložiť súbor
 move_done|Hotovo. Všetko bolo skopírované.
 move_failed|Nepodarilo sa to. Nič sa nezmenilo. Skúste to znova.
 move_wrong|Nesprávne heslo alebo poškodený súbor. Nič sa nezmenilo.
+topic_start|Ako sa tu pohybovať
+h_menu|Ponuka
+h_menu_tv|Stlačením Nadol otvoríte ponuku. Späť vás sem vráti odkiaľkoľvek.
+h_menu_ph|Všetky sekcie sú tu dole. Späť vás vráti na prvú.
+h_holdcard|Podržte OK na obrázku
+h_holdcard_tv|OK rovno prehráva. Podržaním OK namiesto toho otvoríte stránku titulu.
+h_startlast|Spustiť s posledným kanálom
+h_startlast_tv|Zapnite to a Stream sa otvorí na naposledy sledovanom kanáli, ako bežný televízor.
+h_startlast_ph|Zapnite to a Stream sa otvorí na naposledy sledovanom kanáli.
+h_profiles|Viac než jeden zdroj
+h_profiles_tv|Pridajte bezplatné kanály, ďalšieho poskytovateľa alebo vlastné filmy. Každý zdroj je profil a prepínate ich tu.
+topic_live|Živé vysielanie
+h_zap|Prepnúť kanál
+h_zap_tv|Pri sledovaní prepínate kanály pomocou Nahor a Nadol.
+h_zap_ph|Ťuknite na obraz a potom na „Kanály“. Prepnete bez odchodu.
+h_chlist|Zoznam kanálov cez obraz
+h_chlist_tv|Pri sledovaní stlačte Doľava a zobrazí sa zoznam kanálov.
+h_last|Späť na predchádzajúci kanál
+h_last_tv|Podržaním OK preskakujete medzi dvoma kanálmi. Hodí sa na dva zápasy.
+h_last_ph|Preskakuje medzi dvoma kanálmi. Hodí sa na dva zápasy.
+h_station|Stránka kanála
+h_station_tv|Podržte OK na kanáli: čo nasleduje, obľúbené, zoznamy, zamknutie alebo skrytie.
+h_station_ph|Podržte kanál: čo nasleduje, obľúbené, zoznamy, zamknutie alebo skrytie.
+h_pauselive|Pozastaviť živé vysielanie
+h_pauselive_tv|Stlačte OK a potom pauzu. Môžete sa aj vrátiť o pár minút späť.
+h_pauselive_ph|Živé vysielanie sa dá pozastaviť. Môžete sa aj vrátiť o pár minút späť.
+h_now|Práve v TV
+h_now_tv|Všetko, čo práve beží, rozdelené na futbal, šport, filmy, správy, deti a hudbu.
+h_remind|Program a pripomienky
+h_remind_tv|Stlačte OK na neskoršej relácii a 5 minút vopred vám ju tu pripomeniem, ak je Stream otvorený. So zapnutou synchronizáciou vás upozorní aj telefón a môže ju pridať do kalendára.
+h_remind_ph|Ťuknite na neskoršiu reláciu a dám vám vedieť 5 minút vopred, aj keď je Stream zatvorený. Môžem ju pridať aj do kalendára.
+h_catchup|Odvysielané relácie
+h_catchup_tv|Niečo vám ušlo? Niektoré kanály uchovávajú odvysielané relácie. Majú toto tlačidlo.
+topic_player|Počas prehrávania
+h_tracks|Zvuk a titulky
+h_tracks_tv|Pri kanáli stlačte Doprava, pri filme Nadol. Stream si voľbu pre daný titul zapamätá.
+h_tracks_ph|Vyberte raz. Stream si voľbu pre daný titul zapamätá.
+h_seek|Posun späť a dopredu
+h_seek_tv|Vo filme sa posúvate pomocou Doľava a Doprava. Podržaním to ide rýchlejšie.
+h_seek_ph|Dvojitým ťuknutím vpravo sa posuniete o 10 sekúnd dopredu, vľavo späť.
+h_slide|Jas a hlasitosť
+h_slide_ph|Potiahnite prstom nahor alebo nadol: vľavo jas, vpravo hlasitosť.
+h_lock|Zamknúť obrazovku
+h_lock_ph|Zamknite ju, skôr než dáte telefón dieťaťu alebo si ľahnete.
+h_pip|Malé plávajúce okno
+h_pip_ph|Keď počas prehrávania odídete zo Stream, pobeží ďalej v malom okne.
+h_sleep|Časovač vypnutia
+h_sleep_tv|Zaspávate? Každé stlačenie pridá čas, od 15 minút do 2 hodín.
+h_sleep_ph|Zaspávate? Každé ťuknutie pridá čas, od 15 minút do 2 hodín.
+h_next|Kedy sa ukáže „Ďalšia epizóda“
+h_next_tv|Dlhé záverečné titulky? Pri každom seriáli zvoľte, kedy sa tlačidlo objaví, až 5 minút pred koncom.
+topic_multi|Viac kanálov
+h_multi|Až štyri naraz
+h_multi_tv|Až štyri kanály, filmy alebo epizódy naraz, ak to zvládne poskytovateľ aj tento televízor.
+h_multi_ph|Až štyri kanály, filmy alebo epizódy naraz, ak to zvládne poskytovateľ aj tento telefón.
+h_multibig|Vymeniť, počúvať, len jeden
+h_multibig_tv|Vyberte malý obraz a stlačte OK: zväčšíte ho, pustíte jeho zvuk alebo ho sledujete samostatne.
+h_multibig_ph|Ťuknite na malý obraz: zväčšíte ho, pustíte jeho zvuk alebo ho sledujete samostatne.
+topic_find|Hľadanie
+h_match|Na ktorom kanáli je zápas
+h_match_tv|Napíšte tím. Hľadá sa aj v programe, teraz a v najbližších troch dňoch. OK nastaví pripomienku.
+h_match_ph|Napíšte tím. Hľadá sa aj v programe, teraz a v najbližších troch dňoch. Ťuknutím nastavíte pripomienku.
+h_voice|Hľadať hlasom
+h_voice_tv|Keď nie je nič napísané, čaká tu mikrofón. Používa hlasovú aplikáciu vášho televízora.
+h_voice_ph|Ťuknite na mikrofón a povedzte to. Používa hlasovú aplikáciu vášho telefónu.
+h_similar|Podobné názvy a rovnakí herci
+h_similar_tv|Na stránke filmu zíďte nadol na podobné názvy a ďalšie tituly s rovnakými ľuďmi.
+h_similar_ph|Na stránke filmu posuňte nadol na podobné názvy a ďalšie tituly s rovnakými ľuďmi.
+topic_yours|Podľa vás
+h_fav|Obľúbené
+h_fav_tv|Stlačte srdce. Obľúbené sú prvé na obrazovke Domov aj v každej sekcii.
+h_fav_ph|Ťuknite na srdce. Obľúbené sú prvé na obrazovke Domov aj v každej sekcii.
+h_lists|Vlastné zoznamy
+h_lists_tv|Vytvorte si zoznam, napríklad „Piatok“. Stane sa radom na obrazovke Domov.
+h_cats|Skryť a presunúť kategórie
+h_cats_tv|Priveľa kategórií? Skryte, čo nikdy nesledujete, a zvyšok si presuňte.
+h_hide|Skryť jeden kanál
+h_hide_tv|Zmizne zo zoznamov. Vrátite ho v Nastaveniach, v časti „Katalóg“.
+h_look|Rozloženie a štýl
+h_look_tv|Tri rozloženia a tri štýly. Vyskúšajte ich, nič sa nestratí.
+h_look_ph|Tri štýly. Vyskúšajte ich, nič sa nestratí.
+h_subsize|Jazyk a veľkosť titulkov
+h_subsize_tv|Zle sa to číta z gauča? Tri veľkosti a váš jazyk vždy zapnutý.
+h_subsize_ph|Tri veľkosti a váš jazyk vždy zapnutý.
+h_shelf|Na domovskej obrazovke televízora
+h_shelf_tv|Pokračujte vo filme priamo z domovskej obrazovky televízora, ešte než otvoríte Stream.
+topic_files|Moje súbory
+h_addfiles|Prehrávajte vlastné filmy
+h_addfiles_tv|Z počítača doma, z USB kľúča alebo z tohto televízora. Zvoľte „Pridať profil“ a potom „Moje súbory“.
+h_addfiles_ph|Z počítača doma alebo z tohto telefónu. Zvoľte „Pridať profil“ a potom „Moje súbory“.
+h_sharefiles|Zdieľať ich medzi zariadeniami
+h_sharefiles_tv|Otvorte priečinok a zvoľte „Zdieľať s mojimi zariadeniami“. Potom ich prehrá aj telefón.
+h_sharefiles_ph|Otvorte priečinok a zvoľte „Zdieľať s mojimi zariadeniami“. Televízor potom prehrá filmy z tohto telefónu.
+topic_devices|Telefón a televízor spolu
+h_send|Poslať z telefónu na televízor
+h_send_tv|Raz toto otvorte a v telefóne zvoľte „Prehrať na televízore“. Odvtedy sem bude posielať filmy.
+h_send_ph|Pošle to, čo sledujete, do Stream na televízore.
+h_arrive|Keď už televízor niečo hrá
+h_arrive_tv|Zvoľte, čo sa stane, keď telefón niečo pošle: opýtať sa, nahradiť alebo pridať do Viac kanálov.
+h_sync|Začnite tu, dokončite tam
+h_sync_tv|Otvorte to raz na oboch zariadeniach. Obľúbené, zoznamy aj miesto, kde ste skončili, zostanú rovnaké.
+h_move|Prechod na nové zariadenie
+h_move_tv|Nový televízor? „Exportovať“ tam prenesie prihlásenia, obľúbené, zoznamy a históriu. Urobte to, skôr než starý resetujete.
+h_move_ph|Nový telefón? „Exportovať“ tam prenesie prihlásenia, obľúbené, zoznamy a históriu. Urobte to, skôr než starý resetujete.
+h_calendar|Pripomienky v kalendári
+h_calendar_tv|So zapnutou synchronizáciou idú pripomienky odtiaľto aj do kalendára, ktorý ste vybrali v Stream v telefóne.
+h_calendar_ph|Môžem pridávať pripomienky do kalendára v tomto telefóne, aj do rodinného.
+topic_private|Súkromie a bezpečie
+h_pin|Zámka PIN
+h_pin_tv|Máte doma deti? Štyri číslice zamknú kategórie, filmy alebo kanály. Nezabudnite ich: PIN nedokáže obnoviť nikto.
+h_clear|Vymazať históriu sledovania
+h_clear_tv|Zabudne, čo ste sledovali a hľadali. Obľúbené zostanú.
+h_art|Chýbajúce plagáty
+h_art_tv|Chýbajú obrázky? Môžu byť z iných webov, ktoré potom vidia vašu adresu. Rozhodnete tu.
+topic_trouble|Keď niečo nefunguje
+h_busy|„Používa sa na inom zariadení“
+h_busy_tv|Poskytovateľ počíta zariadenia. Zvoľte tu „Ukončiť reláciu“ a to druhé môže prehrávať.
+h_sound|Film bez zvuku
+h_sound_tv|Zapnite to a Stream bude zvuk dekódovať sám.
+h_rate|Pohyb nie je plynulý
+h_rate_tv|Zapnite to pre plynulejší pohyb. Obrazovka môže na začiatku na chvíľu sčernieť.
+h_refresh|Nové filmy sa neobjavujú
+h_refresh_tv|Vyžiada si od poskytovateľa zoznam znova.
+h_remind_tv_alone|Stlačte OK na neskoršej relácii a 5 minút vopred vám ju tu pripomeniem, ak je Stream otvorený. Zapnite synchronizáciu a upozorní vás aj telefón.
+h_pin_films|Máte doma deti? Štyri číslice zamknú kategórie alebo filmy. Nezabudnite ich: PIN nedokáže obnoviť nikto.
+help|Pomocník
+help_ball|Previesť aplikáciou alebo vybrať tému
+hints_on|Tipy od lopty
+hints_on_desc|Občas, každý len raz
+hi_title|Ahoj. Mám vás tu previesť?
+hi_text_tv|Jedna minúta. Odísť môžete tlačidlom Späť.
+hi_text_ph|Jedna minúta. Odísť môžete kedykoľvek.
+show_me|Previesť aplikáciou
+show_this|Ukázať
+not_now|Teraz nie
+bye_title|Teraz z ponuky odídem
+bye_text|Ak ma budete potrebovať, som v Nastaveniach, v časti „Pomocník“.
+ball_menu|Čo hľadáte?
+your_turn|Teraz vy
+step_of|%1$d z %2$d
+step_next|Ďalej
+step_done|Hotovo
+keys_live|Nahor a Nadol: kanál · Doľava: zoznam · Podržať OK: predchádzajúci kanál
+keys_film|Doľava a Doprava: posun · Nadol: zvuk a titulky · OK: pauza
+whats_new|Čo je nové
+step_close|Zavrieť
+ball_news|Sprievodca v ponuke
+ball_news_desc|Stlačte loptu vedľa ponuky a prevedie vás aplikáciou, len tým, čo naozaj máte. Neskôr ju nájdete v Nastaveniach, v časti „Pomocník“.

@@ -346,3 +346,151 @@ move_save|Bestand opslaan
 move_done|Klaar. Alles is gekopieerd.
 move_failed|Dat is niet gelukt. Er is niets veranderd. Probeer het opnieuw.
 move_wrong|Verkeerd wachtwoord of beschadigd bestand. Er is niets veranderd.
+topic_start|De weg vinden
+h_menu|Het menu
+h_menu_tv|Druk op Omlaag voor het menu. Terug brengt je overal vandaan hierheen.
+h_menu_ph|Alle onderdelen staan hier onderaan. Terug gaat naar het eerste.
+h_holdcard|OK vasthouden op een afbeelding
+h_holdcard_tv|OK speelt het meteen af. Houd OK ingedrukt om in plaats daarvan de pagina te openen.
+h_startlast|Beginnen met de laatste zender
+h_startlast_tv|Zet dit aan en Stream opent op de zender die je het laatst keek, net als een gewone tv.
+h_startlast_ph|Zet dit aan en Stream opent op de zender die je het laatst keek.
+h_profiles|Meer dan één bron
+h_profiles_tv|Voeg gratis zenders, een andere aanbieder of je eigen films toe. Elk is een profiel, en hier wissel je.
+topic_live|Live tv
+h_zap|Van zender wisselen
+h_zap_tv|Tijdens het kijken wissel je met Omhoog en Omlaag van zender.
+h_zap_ph|Tik op het beeld en dan op Zenders om te wisselen zonder weg te gaan.
+h_chlist|Zenderlijst over het beeld
+h_chlist_tv|Druk tijdens het kijken op Links voor de lijst met zenders.
+h_last|Terug naar de vorige zender
+h_last_tv|Houd OK ingedrukt om tussen twee zenders te springen. Handig bij twee wedstrijden.
+h_last_ph|Springt tussen twee zenders. Handig bij twee wedstrijden.
+h_station|Pagina van de zender
+h_station_tv|Houd OK ingedrukt op een zender: wat er straks komt, favorieten, lijsten, vergrendelen of verbergen.
+h_station_ph|Houd een zender ingedrukt: wat er straks komt, favorieten, lijsten, vergrendelen of verbergen.
+h_pauselive|Live tv pauzeren
+h_pauselive_tv|Druk op OK en dan op pauze. Je kunt ook een paar minuten terug.
+h_pauselive_ph|Live tv kun je pauzeren. Je kunt ook een paar minuten terug.
+h_now|Nu op tv
+h_now_tv|Alles wat er nu op is, verdeeld in voetbal, sport, films, nieuws, kinderen en muziek.
+h_remind|Tv-gids en herinneringen
+h_remind_tv|Druk op OK bij iets wat later komt en ik herinner je hier 5 minuten van tevoren, als Stream open is. Met synchronisatie aan waarschuwt je telefoon je ook, en die kan het in je agenda zetten.
+h_remind_ph|Tik op iets wat later komt en ik waarschuw je 5 minuten van tevoren, ook als Stream gesloten is. Ik kan het ook in je agenda zetten.
+h_catchup|Eerdere programma's
+h_catchup_tv|Gemist? Sommige zenders bewaren eerdere programma's. Die hebben deze knop.
+topic_player|Terwijl er iets speelt
+h_tracks|Audio en ondertiteling
+h_tracks_tv|Druk bij een zender op Rechts, bij een film op Omlaag. Stream onthoudt je keuze voor die titel.
+h_tracks_ph|Kies één keer. Stream onthoudt je keuze voor die titel.
+h_seek|Terug- en vooruitspoelen
+h_seek_tv|In een film spoel je met Links en Rechts. Houd ingedrukt om sneller te gaan.
+h_seek_ph|Tik rechts twee keer om 10 seconden vooruit te gaan, links om terug te gaan.
+h_slide|Helderheid en volume
+h_slide_ph|Veeg omhoog of omlaag: links voor helderheid, rechts voor volume.
+h_lock|Scherm vergrendelen
+h_lock_ph|Vergrendel het voordat je de telefoon aan een kind geeft of gaat liggen.
+h_pip|Klein zwevend venster
+h_pip_ph|Verlaat Stream terwijl er iets speelt en het gaat verder in een klein venster.
+h_sleep|Slaaptimer
+h_sleep_tv|Val je in slaap? Elke druk geeft extra tijd, van 15 minuten tot 2 uur.
+h_sleep_ph|Val je in slaap? Elke tik geeft extra tijd, van 15 minuten tot 2 uur.
+h_next|Wanneer ‘Volgende aflevering’ verschijnt
+h_next_tv|Lange aftiteling? Kies per serie wanneer de knop verschijnt, tot 5 minuten voor het einde.
+topic_multi|Meerdere zenders
+h_multi|Tot vier tegelijk
+h_multi_tv|Tot vier zenders, films of afleveringen samen, als je aanbieder en deze tv dat kunnen.
+h_multi_ph|Tot vier zenders, films of afleveringen samen, als je aanbieder en deze telefoon dat kunnen.
+h_multibig|Wisselen, luisteren, alleen bekijken
+h_multibig_tv|Kies een klein beeld en druk op OK: toon het groot, luister ernaar of bekijk alleen dat.
+h_multibig_ph|Tik op een klein beeld: toon het groot, luister ernaar of bekijk alleen dat.
+topic_find|Dingen vinden
+h_match|Op welke zender is de wedstrijd
+h_match_tv|Typ een team. Zoeken kijkt ook in de tv-gids, nu en in de komende drie dagen. OK zet een herinnering.
+h_match_ph|Typ een team. Zoeken kijkt ook in de tv-gids, nu en in de komende drie dagen. Tik voor een herinnering.
+h_voice|Zoeken met je stem
+h_voice_tv|Als er niets getypt is, staat hier een microfoon klaar. Die gebruikt de spraak-app van je tv.
+h_voice_ph|Tik op de microfoon en zeg het. Die gebruikt de spraak-app van je telefoon.
+h_similar|Vergelijkbare titels en zelfde acteurs
+h_similar_tv|Ga omlaag op de pagina van een film voor vergelijkbare titels en meer met dezelfde mensen.
+h_similar_ph|Scrol omlaag op de pagina van een film voor vergelijkbare titels en meer met dezelfde mensen.
+topic_yours|Zoals jij het wilt
+h_fav|Favorieten
+h_fav_tv|Druk op het hart. Favorieten staan vooraan op Home en in elk onderdeel.
+h_fav_ph|Tik op het hart. Favorieten staan vooraan op Home en in elk onderdeel.
+h_lists|Je eigen lijsten
+h_lists_tv|Maak een lijst, bijvoorbeeld ‘Vrijdag’. Die wordt een rij op Home.
+h_cats|Categorieën verbergen en verplaatsen
+h_cats_tv|Te veel categorieën? Verberg wat je nooit kijkt en verplaats de rest.
+h_hide|Eén zender verbergen
+h_hide_tv|Hij verdwijnt uit de lijsten. Via Instellingen, onder Catalogus, haal je hem terug.
+h_look|Indeling en stijl
+h_look_tv|Drie indelingen en drie stijlen. Probeer ze, er gaat niets verloren.
+h_look_ph|Drie stijlen. Probeer ze, er gaat niets verloren.
+h_subsize|Taal en grootte van ondertiteling
+h_subsize_tv|Slecht te lezen vanaf de bank? Drie groottes, en je eigen taal altijd aan.
+h_subsize_ph|Drie groottes, en je eigen taal altijd aan.
+h_shelf|Op het startscherm van de tv
+h_shelf_tv|Kijk een film verder vanaf het startscherm van de tv, nog voordat je Stream opent.
+topic_files|Mijn bestanden
+h_addfiles|Je eigen films afspelen
+h_addfiles_tv|Van een computer thuis, een USB-stick of deze tv. Kies Profiel toevoegen en dan Mijn bestanden.
+h_addfiles_ph|Van een computer thuis of deze telefoon. Kies Profiel toevoegen en dan Mijn bestanden.
+h_sharefiles|Delen tussen je apparaten
+h_sharefiles_tv|Open een map en kies ‘Delen met mijn apparaten’. Dan speelt je telefoon ze ook af.
+h_sharefiles_ph|Open een map en kies ‘Delen met mijn apparaten’. Dan speelt de tv de films van deze telefoon af.
+topic_devices|Telefoon en tv samen
+h_send|Van de telefoon naar de tv sturen
+h_send_tv|Open dit één keer en kies ‘Afspelen op tv’ op je telefoon. Vanaf dan stuurt die films hierheen.
+h_send_ph|Stuurt wat je kijkt naar Stream op je tv.
+h_arrive|Als de tv al bezig is
+h_arrive_tv|Kies wat er gebeurt als een telefoon iets stuurt: vragen, vervangen of toevoegen aan Meerdere zenders.
+h_sync|Hier beginnen, daar afkijken
+h_sync_tv|Open dit één keer op beide apparaten. Favorieten, lijsten en waar je gebleven was blijven gelijk.
+h_move|Overstappen op een nieuw apparaat
+h_move_tv|Nieuwe tv? Exporteren brengt je inloggegevens, favorieten, lijsten en geschiedenis erheen. Doe het voordat je de oude reset.
+h_move_ph|Nieuwe telefoon? Exporteren brengt je inloggegevens, favorieten, lijsten en geschiedenis erheen. Doe het voordat je de oude reset.
+h_calendar|Herinneringen in je agenda
+h_calendar_tv|Met synchronisatie aan komen herinneringen van hier ook in de agenda die je in Stream op je telefoon hebt gekozen.
+h_calendar_ph|Ik kan herinneringen in een agenda op deze telefoon zetten, ook in een gezinsagenda.
+topic_private|Privé en veilig
+h_pin|Pincodeslot
+h_pin_tv|Kinderen in huis? Vier cijfers vergrendelen categorieën, films of zenders. Vergeet ze niet: niemand kan een pincode herstellen.
+h_clear|Kijkgeschiedenis wissen
+h_clear_tv|Vergeet wat je hebt bekeken en gezocht. Favorieten blijven.
+h_art|Ontbrekende posters
+h_art_tv|Ontbreken er afbeeldingen? Misschien komen ze van andere sites, die dan je adres zien. Jij beslist hier.
+topic_trouble|Als er iets misgaat
+h_busy|‘In gebruik op een ander apparaat’
+h_busy_tv|Je aanbieder telt apparaten. Kies hier Sessie sluiten en het andere kan afspelen.
+h_sound|Een film zonder geluid
+h_sound_tv|Zet dit aan en Stream decodeert het geluid zelf.
+h_rate|Beeld dat niet vloeiend is
+h_rate_tv|Zet dit aan voor vloeiender beeld. Het scherm kan in het begin even zwart worden.
+h_refresh|Nieuwe films verschijnen niet
+h_refresh_tv|Vraagt de lijst opnieuw op bij je aanbieder.
+h_remind_tv_alone|Druk op OK bij iets wat later komt en ik herinner je hier 5 minuten van tevoren, als Stream open is. Zet synchronisatie aan en je telefoon waarschuwt je ook.
+h_pin_films|Kinderen in huis? Vier cijfers vergrendelen categorieën of films. Vergeet ze niet: niemand kan een pincode herstellen.
+help|Hulp
+help_ball|Laat je rondleiden of kies een onderwerp
+hints_on|Tips van de bal
+hints_on_desc|Af en toe, elke tip maar één keer
+hi_title|Hoi. Zal ik je rondleiden?
+hi_text_tv|Eén minuut. Met Terug kun je stoppen.
+hi_text_ph|Eén minuut. Je kunt altijd stoppen.
+show_me|Rondleiding
+show_this|Laat zien
+not_now|Niet nu
+bye_title|Ik ga nu uit het menu
+bye_text|Als je me nodig hebt: ik zit in Instellingen, onder Hulp.
+ball_menu|Wat zoek je?
+your_turn|Jouw beurt
+step_of|%1$d van %2$d
+step_next|Volgende
+step_done|Klaar
+keys_live|Omhoog en Omlaag: zender · Links: lijst · OK ingedrukt houden: vorige zender
+keys_film|Links en Rechts: spoelen · Omlaag: audio en ondertiteling · OK: pauze
+whats_new|Wat is er nieuw
+step_close|Sluiten
+ball_news|Een hulpje in het menu
+ball_news_desc|Druk op de bal naast het menu en hij leidt je rond, met alleen wat jij hebt. Later vind je hem in Instellingen, onder Hulp.

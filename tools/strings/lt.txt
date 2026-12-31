@@ -346,3 +346,151 @@ move_save|Išsaugoti failą
 move_done|Atlikta. Viskas nukopijuota.
 move_failed|Nepavyko. Niekas nepakeista. Bandykite dar kartą.
 move_wrong|Neteisingas slaptažodis arba sugadintas failas. Niekas nepakeista.
+topic_start|Kaip čia judėti
+h_menu|Meniu
+h_menu_tv|Paspauskite Žemyn, kad atidarytumėte meniu. „Atgal“ grąžina čia iš bet kur.
+h_menu_ph|Visos skiltys yra čia, apačioje. „Atgal“ grąžina į pirmąją.
+h_holdcard|Palaikykite OK ant paveikslėlio
+h_holdcard_tv|OK iškart paleidžia. Palaikykite nuspaudę OK, kad atidarytumėte puslapį.
+h_startlast|Pradėti nuo paskutinio kanalo
+h_startlast_tv|Įjunkite, ir „Stream“ atsidarys ties paskutiniu žiūrėtu kanalu, kaip įprastas televizorius.
+h_startlast_ph|Įjunkite, ir „Stream“ atsidarys ties paskutiniu žiūrėtu kanalu.
+h_profiles|Daugiau nei vienas šaltinis
+h_profiles_tv|Pridėkite nemokamų kanalų, kitą teikėją ar savo filmų. Kiekvienas yra profilis, o perjungiate čia.
+topic_live|Tiesioginė TV
+h_zap|Perjungti kanalą
+h_zap_tv|Žiūrint Aukštyn ir Žemyn perjungia kanalą.
+h_zap_ph|Bakstelėkite vaizdą, tada „Kanalai“, ir perjunkite neišeidami.
+h_chlist|Kanalų sąrašas ant vaizdo
+h_chlist_tv|Žiūrėdami paspauskite Kairėn, kad pamatytumėte kanalų sąrašą.
+h_last|Grįžti į ankstesnį kanalą
+h_last_tv|Palaikykite nuspaudę OK, kad peršoktumėte tarp dviejų kanalų. Patogu, kai vyksta dvejos rungtynės.
+h_last_ph|Peršoka tarp dviejų kanalų. Patogu, kai vyksta dvejos rungtynės.
+h_station|Kanalo puslapis
+h_station_tv|Palaikykite OK ant kanalo: kas bus toliau, mėgstami, sąrašai, užrakinti ar slėpti.
+h_station_ph|Palaikykite kanalą: kas bus toliau, mėgstami, sąrašai, užrakinti ar slėpti.
+h_pauselive|Pristabdyti tiesioginę TV
+h_pauselive_tv|Paspauskite OK, tada pauzę. Galite ir grįžti kelias minutes atgal.
+h_pauselive_ph|Tiesioginę TV galima pristabdyti. Galite ir grįžti kelias minutes atgal.
+h_now|Dabar per TV
+h_now_tv|Viskas, kas rodoma dabar: futbolas, sportas, filmai, naujienos, vaikams ir muzika.
+h_remind|TV programa ir priminimai
+h_remind_tv|Paspauskite OK ant vėlesnės laidos, ir čia priminsiu prieš 5 minutes, jei „Stream“ atidaryta. Įjungus sinchronizavimą praneš ir telefonas, jis gali įrašyti ją į kalendorių.
+h_remind_ph|Bakstelėkite vėlesnę laidą, ir pranešiu prieš 5 minutes, net kai „Stream“ uždaryta. Galiu įrašyti ją ir į kalendorių.
+h_catchup|Ankstesnės laidos
+h_catchup_tv|Praleidote? Kai kurie kanalai saugo ankstesnes laidas. Jie turi šį mygtuką.
+topic_player|Kai kas nors leidžiama
+h_tracks|Garsas ir subtitrai
+h_tracks_tv|Žiūrėdami kanalą spauskite Dešinėn, filmą – Žemyn. „Stream“ įsimins pasirinkimą tam įrašui.
+h_tracks_ph|Pasirinkite kartą. „Stream“ įsimins pasirinkimą tam įrašui.
+h_seek|Persukti atgal ir pirmyn
+h_seek_tv|Filme Kairėn ir Dešinėn persuka. Palaikykite, kad suktų greičiau.
+h_seek_ph|Dukart bakstelėkite dešinėje, kad persuktumėte 10 sekundžių pirmyn, kairėje – atgal.
+h_slide|Ryškumas ir garsumas
+h_slide_ph|Braukite aukštyn arba žemyn: kairėje – ryškumas, dešinėje – garsumas.
+h_lock|Užrakinti ekraną
+h_lock_ph|Užrakinkite prieš duodami telefoną vaikui ar atsiguldami.
+h_pip|Mažas slankusis langas
+h_pip_ph|Išeikite iš „Stream“, kai kas nors leidžiama, ir vaizdas liks mažame lange.
+h_sleep|Miego laikmatis
+h_sleep_tv|Užmiegate? Kiekvienas paspaudimas prideda laiko, nuo 15 minučių iki 2 valandų.
+h_sleep_ph|Užmiegate? Kiekvienas bakstelėjimas prideda laiko, nuo 15 minučių iki 2 valandų.
+h_next|Kada pasirodo „Kita serija“
+h_next_tv|Ilgi titrai? Kiekvienam serialui pasirinkite, kada pasirodo mygtukas, iki 5 minučių prieš pabaigą.
+topic_multi|Keli kanalai
+h_multi|Iki keturių vienu metu
+h_multi_tv|Iki keturių kanalų, filmų ar serijų kartu, jei leidžia teikėjas ir šis televizorius.
+h_multi_ph|Iki keturių kanalų, filmų ar serijų kartu, jei leidžia teikėjas ir šis telefonas.
+h_multibig|Sukeisti, klausytis, tik vienas
+h_multibig_tv|Pasirinkite mažą vaizdą ir paspauskite OK: padidinkite, klausykitės arba žiūrėkite tik jį.
+h_multibig_ph|Bakstelėkite mažą vaizdą: padidinkite, klausykitės arba žiūrėkite tik jį.
+topic_find|Paieška
+h_match|Kuris kanalas rodo rungtynes
+h_match_tv|Įveskite komandą. Ieškoma ir TV programoje, dabar ir per artimiausias tris dienas. OK nustato priminimą.
+h_match_ph|Įveskite komandą. Ieškoma ir TV programoje, dabar ir per artimiausias tris dienas. Bakstelėkite, kad nustatytumėte priminimą.
+h_voice|Paieška balsu
+h_voice_tv|Kol nieko neįvesta, čia laukia mikrofonas. Jis naudoja jūsų televizoriaus kalbos programą.
+h_voice_ph|Bakstelėkite mikrofoną ir pasakykite. Jis naudoja jūsų telefono kalbos programą.
+h_similar|Panašūs ir su tais pačiais
+h_similar_tv|Filmo puslapyje leiskitės žemyn: ten panašūs pavadinimai ir kiti su tais pačiais žmonėmis.
+h_similar_ph|Filmo puslapyje slinkite žemyn: ten panašūs pavadinimai ir kiti su tais pačiais žmonėmis.
+topic_yours|Pagal save
+h_fav|Mėgstami
+h_fav_tv|Paspauskite širdelę. Mėgstami rodomi pirmi ekrane „Pradžia“ ir kiekvienoje skiltyje.
+h_fav_ph|Bakstelėkite širdelę. Mėgstami rodomi pirmi ekrane „Pradžia“ ir kiekvienoje skiltyje.
+h_lists|Jūsų sąrašai
+h_lists_tv|Sukurkite sąrašą, pavyzdžiui, „Penktadienis“. Jis taps eilute ekrane „Pradžia“.
+h_cats|Slėpti ir perkelti kategorijas
+h_cats_tv|Per daug kategorijų? Paslėpkite tas, kurių nežiūrite, o kitas perkelkite.
+h_hide|Slėpti vieną kanalą
+h_hide_tv|Jis dings iš sąrašų. Grąžinsite Nustatymuose, dalyje „Katalogas“.
+h_look|Išdėstymas ir stilius
+h_look_tv|Trys išdėstymai ir trys stiliai. Išbandykite, niekas nedings.
+h_look_ph|Trys stiliai. Išbandykite, niekas nedings.
+h_subsize|Subtitrų kalba ir dydis
+h_subsize_tv|Sunku skaityti nuo sofos? Trys dydžiai, o jūsų kalba visada įjungta.
+h_subsize_ph|Trys dydžiai, o jūsų kalba visada įjungta.
+h_shelf|Televizoriaus pradžios ekrane
+h_shelf_tv|Tęskite filmą tiesiai iš televizoriaus pradžios ekrano, dar neatidarę „Stream“.
+topic_files|Mano failai
+h_addfiles|Leiskite savo filmus
+h_addfiles_tv|Iš namų kompiuterio, USB atmintinės ar šio televizoriaus. Pasirinkite „Pridėti profilį“, tada „Mano failai“.
+h_addfiles_ph|Iš namų kompiuterio ar šio telefono. Pasirinkite „Pridėti profilį“, tada „Mano failai“.
+h_sharefiles|Bendrinti tarp savo įrenginių
+h_sharefiles_tv|Atidarykite aplanką ir pasirinkite „Bendrinti su mano įrenginiais“. Tada juos leis ir telefonas.
+h_sharefiles_ph|Atidarykite aplanką ir pasirinkite „Bendrinti su mano įrenginiais“. Tada televizorius leis šio telefono filmus.
+topic_devices|Telefonas ir televizorius kartu
+h_send|Siųsti iš telefono į televizorių
+h_send_tv|Kartą tai atidarykite ir telefone pasirinkite „Leisti televizoriuje“. Nuo tada jis siųs filmus čia.
+h_send_ph|Siunčia tai, ką žiūrite, į „Stream“ televizoriuje.
+h_arrive|Kai televizorius jau užimtas
+h_arrive_tv|Pasirinkite, kas vyksta telefonui ką nors atsiuntus: klausti, pakeisti ar pridėti prie „Keli kanalai“.
+h_sync|Pradėkite čia, baikite ten
+h_sync_tv|Kartą tai atidarykite abiejuose įrenginiuose. Mėgstami, sąrašai ir vieta, kur sustojote, bus vienodi.
+h_move|Persikelti į naują įrenginį
+h_move_tv|Naujas televizorius? „Eksportuoti“ perkels prisijungimus, mėgstamus, sąrašus ir istoriją. Padarykite tai prieš atkurdami senojo gamyklinius nustatymus.
+h_move_ph|Naujas telefonas? „Eksportuoti“ perkels prisijungimus, mėgstamus, sąrašus ir istoriją. Padarykite tai prieš atkurdami senojo gamyklinius nustatymus.
+h_calendar|Priminimai jūsų kalendoriuje
+h_calendar_tv|Įjungus sinchronizavimą, čia nustatyti priminimai patenka ir į kalendorių, pasirinktą telefono „Stream“ programoje.
+h_calendar_ph|Galiu įrašyti priminimus į šio telefono kalendorių, taip pat ir šeimos.
+topic_private|Privatu ir saugu
+h_pin|PIN užraktas
+h_pin_tv|Namuose yra vaikų? Keturi skaitmenys užrakina kategorijas, filmus ar kanalus. Nepamirškite jų: PIN kodo niekas negali atkurti.
+h_clear|Išvalyti žiūrėjimo istoriją
+h_clear_tv|Pamiršta, ką žiūrėjote ir ko ieškojote. Mėgstami lieka.
+h_art|Trūksta plakatų
+h_art_tv|Trūksta paveikslėlių? Jie gali būti iš kitų svetainių, kurios tada mato jūsų adresą. Sprendžiate čia.
+topic_trouble|Kai kas nors negerai
+h_busy|„Naudojama kitame įrenginyje“
+h_busy_tv|Teikėjas skaičiuoja įrenginius. Pasirinkite čia „Uždaryti seansą“, ir galėsite žiūrėti kitame.
+h_sound|Filmas be garso
+h_sound_tv|Įjunkite, ir „Stream“ pati dekoduos garsą.
+h_rate|Judesys nesklandus
+h_rate_tv|Įjunkite, kad judesys būtų sklandesnis. Pradžioje ekranas gali trumpam užtemti.
+h_refresh|Nerodomi nauji filmai
+h_refresh_tv|Iš naujo paprašo teikėjo sąrašo.
+h_remind_tv_alone|Paspauskite OK ant vėlesnės laidos, ir čia priminsiu prieš 5 minutes, jei „Stream“ atidaryta. Įjunkite sinchronizavimą, ir praneš ir telefonas.
+h_pin_films|Namuose yra vaikų? Keturi skaitmenys užrakina kategorijas ar filmus. Nepamirškite jų: PIN kodo niekas negali atkurti.
+help|Pagalba
+help_ball|Aprodyti arba pasirinkti temą
+hints_on|Kamuolio patarimai
+hints_on_desc|Retkarčiais, kiekvienas tik kartą
+hi_title|Sveiki. Gal aprodyti?
+hi_text_tv|Viena minutė. Išeiti galite mygtuku „Atgal“.
+hi_text_ph|Viena minutė. Išeiti galite bet kada.
+show_me|Aprodyti
+show_this|Parodyti
+not_now|Ne dabar
+bye_title|Dabar išeinu iš meniu
+bye_text|Jei prireiks, esu Nustatymuose, dalyje „Pagalba“.
+ball_menu|Ko ieškote?
+your_turn|Jūsų eilė
+step_of|%1$d iš %2$d
+step_next|Toliau
+step_done|Atlikta
+keys_live|Aukštyn ir Žemyn: kanalas · Kairėn: sąrašas · Palaikyti OK: ankstesnis kanalas
+keys_film|Kairėn ir Dešinėn: persukti · Žemyn: garsas ir subtitrai · OK: pauzė
+whats_new|Kas naujo
+step_close|Uždaryti
+ball_news|Pagalbininkas meniu
+ball_news_desc|Paspauskite kamuolį šalia meniu, ir jis viską aprodys, tik tai, ką turite. Vėliau jį rasite Nustatymuose, dalyje „Pagalba“.

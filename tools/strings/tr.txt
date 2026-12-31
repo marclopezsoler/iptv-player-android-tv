@@ -346,3 +346,151 @@ move_save|Dosyayı kaydet
 move_done|Tamam. Her şey kopyalandı.
 move_failed|Olmadı. Hiçbir şey değişmedi. Tekrar deneyin.
 move_wrong|Yanlış parola veya bozuk dosya. Hiçbir şey değişmedi.
+topic_start|Uygulamada gezinme
+h_menu|Menü
+h_menu_tv|Menü için Aşağı tuşuna basın. Geri tuşu sizi her yerden buraya getirir.
+h_menu_ph|Tüm bölümler burada, altta. Geri tuşu ilk bölüme döndürür.
+h_holdcard|Bir resimde OK'i basılı tutun
+h_holdcard_tv|OK onu hemen oynatır. Sayfasını açmak için OK tuşunu basılı tutun.
+h_startlast|Son kanalla başla
+h_startlast_tv|Bunu açın; Stream normal bir TV gibi en son izlediğiniz kanalla açılır.
+h_startlast_ph|Bunu açın; Stream en son izlediğiniz kanalla açılır.
+h_profiles|Birden fazla kaynak
+h_profiles_tv|Ücretsiz kanallar, başka bir sağlayıcı veya kendi filmlerinizi ekleyin. Her biri bir profildir, buradan geçiş yaparsınız.
+topic_live|Canlı TV
+h_zap|Kanal değiştirme
+h_zap_tv|İzlerken Yukarı ve Aşağı tuşları kanalı değiştirir.
+h_zap_ph|Çıkmadan değiştirmek için görüntüye, sonra Kanallar'a dokunun.
+h_chlist|Görüntünün üzerinde kanal listesi
+h_chlist_tv|Kanal listesi için izlerken Sol tuşuna basın.
+h_last|Önceki kanala dön
+h_last_tv|İki kanal arasında geçmek için OK tuşunu basılı tutun. İki maç için ideal.
+h_last_ph|İki kanal arasında geçiş yapar. İki maç için ideal.
+h_station|Kanal sayfası
+h_station_tv|Bir kanalda OK'i basılı tutun: sıradakiler, favoriler, listeler, kilitleme veya gizleme.
+h_station_ph|Bir kanalı basılı tutun: sıradakiler, favoriler, listeler, kilitleme veya gizleme.
+h_pauselive|Canlı TV'yi duraklatma
+h_pauselive_tv|OK'e, sonra duraklata basın. Birkaç dakika geri de gidebilirsiniz.
+h_pauselive_ph|Canlı TV duraklatılabilir. Birkaç dakika geri de gidebilirsiniz.
+h_now|Şimdi TV'de
+h_now_tv|Şu anda yayında olan her şey; futbol, spor, film, haber, çocuk ve müzik olarak ayrılmış.
+h_remind|Yayın akışı ve hatırlatıcılar
+h_remind_tv|Sonraki bir programda OK'e basın; Stream açıksa 5 dakika önce burada hatırlatırım. Eşitleme açıksa telefonunuz da haber verir ve takviminize ekleyebilir.
+h_remind_ph|Sonraki bir programa dokunun; Stream kapalıyken bile 5 dakika önce haber veririm. Takviminize de ekleyebilirim.
+h_catchup|Geçmiş programlar
+h_catchup_tv|Kaçırdınız mı? Bazı kanallar geçmiş programları saklar. Onlarda bu düğme bulunur.
+topic_player|Bir şey oynarken
+h_tracks|Ses ve altyazı
+h_tracks_tv|Kanalda Sağ, filmde Aşağı tuşuna basın. Stream o içerik için seçiminizi hatırlar.
+h_tracks_ph|Bir kez seçin. Stream o içerik için seçiminizi hatırlar.
+h_seek|Geri ve ileri sarma
+h_seek_tv|Filmde Sol ve Sağ tuşları geri ve ileri sarar. Hızlanmak için basılı tutun.
+h_seek_ph|10 saniye ileri gitmek için sağa, geri gitmek için sola iki kez dokunun.
+h_slide|Parlaklık ve ses düzeyi
+h_slide_ph|Yukarı veya aşağı kaydırın: sol taraf parlaklık, sağ taraf ses düzeyi.
+h_lock|Ekranı kilitle
+h_lock_ph|Telefonu bir çocuğa vermeden veya uzanmadan önce kilitleyin.
+h_pip|Küçük kayan pencere
+h_pip_ph|Bir şey oynarken Stream'den çıkın; küçük bir pencerede devam eder.
+h_sleep|Uyku zamanlayıcısı
+h_sleep_tv|Uykunuz mu geldi? Her basış süreyi uzatır, 15 dakikadan 2 saate kadar.
+h_sleep_ph|Uykunuz mu geldi? Her dokunuş süreyi uzatır, 15 dakikadan 2 saate kadar.
+h_next|“Sonraki bölüm” ne zaman çıksın
+h_next_tv|Jenerik uzun mu? Düğmenin ne zaman çıkacağını her dizi için seçin, bitmeden en fazla 5 dakika önce.
+topic_multi|Çoklu görünüm
+h_multi|Aynı anda dörde kadar
+h_multi_tv|Sağlayıcınız ve bu TV destekliyorsa dörde kadar kanal, film veya bölüm bir arada.
+h_multi_ph|Sağlayıcınız ve bu telefon destekliyorsa dörde kadar kanal, film veya bölüm bir arada.
+h_multibig|Değiştir, dinle, tek başına izle
+h_multibig_tv|Küçük bir görüntü seçip OK'e basın: büyütün, sesini dinleyin veya yalnızca onu izleyin.
+h_multibig_ph|Küçük bir görüntüye dokunun: büyütün, sesini dinleyin veya yalnızca onu izleyin.
+topic_find|Aradığını bulma
+h_match|Maç hangi kanalda
+h_match_tv|Bir takım yazın. Arama yayın akışına da bakar, şimdi ve önümüzdeki üç gün. OK hatırlatıcı kurar.
+h_match_ph|Bir takım yazın. Arama yayın akışına da bakar, şimdi ve önümüzdeki üç gün. Hatırlatıcı için dokunun.
+h_voice|Sesle ara
+h_voice_tv|Henüz bir şey yazılmamışken burada bir mikrofon bulunur. TV'nizin kendi konuşma uygulamasını kullanır.
+h_voice_ph|Mikrofona dokunup söyleyin. Telefonunuzun kendi konuşma uygulamasını kullanır.
+h_similar|Benzer adlar ve aynı oyuncular
+h_similar_tv|Benzer adlar ve aynı kişilerin diğer yapımları için film sayfasında aşağı inin.
+h_similar_ph|Benzer adlar ve aynı kişilerin diğer yapımları için film sayfasını aşağı kaydırın.
+topic_yours|Size göre
+h_fav|Favoriler
+h_fav_tv|Kalbe basın. Favoriler Ana Sayfa'da ve her bölümde en başta gelir.
+h_fav_ph|Kalbe dokunun. Favoriler Ana Sayfa'da ve her bölümde en başta gelir.
+h_lists|Kendi listeleriniz
+h_lists_tv|“Cuma” gibi bir liste oluşturun. Ana Sayfa'da bir satır olur.
+h_cats|Kategorileri gizleme ve taşıma
+h_cats_tv|Çok mu kategori var? Hiç izlemediklerinizi gizleyin, kalanları taşıyın.
+h_hide|Tek bir kanalı gizleme
+h_hide_tv|Listelerden kaybolur. Ayarlar'da, Katalog altından geri getirebilirsiniz.
+h_look|Düzen ve stil
+h_look_tv|Üç düzen ve üç stil. Deneyin, hiçbir şey kaybolmaz.
+h_look_ph|Üç stil. Deneyin, hiçbir şey kaybolmaz.
+h_subsize|Altyazı dili ve boyutu
+h_subsize_tv|Koltuktan okumak zor mu? Üç boyut var ve diliniz hep açık.
+h_subsize_ph|Üç boyut var ve diliniz hep açık.
+h_shelf|TV'nin ana ekranında
+h_shelf_tv|Bir filme, Stream'i açmadan TV'nin kendi ana ekranından devam edin.
+topic_files|Dosyalarım
+h_addfiles|Kendi filmlerinizi oynatın
+h_addfiles_tv|Evdeki bir bilgisayardan, USB bellekten veya bu TV'den. Profil ekle'yi, sonra Dosyalarım'ı seçin.
+h_addfiles_ph|Evdeki bir bilgisayardan veya bu telefondan. Profil ekle'yi, sonra Dosyalarım'ı seçin.
+h_sharefiles|Cihazlarınız arasında paylaşın
+h_sharefiles_tv|Bir klasör açıp “Cihazlarımla paylaş”ı seçin. Böylece telefonunuz da onları oynatır.
+h_sharefiles_ph|Bir klasör açıp “Cihazlarımla paylaş”ı seçin. Böylece TV bu telefondaki filmleri oynatır.
+topic_devices|Telefon ve TV birlikte
+h_send|Telefondan TV'ye gönderme
+h_send_tv|Bunu bir kez açın ve telefonunuzda “TV'de oynat”ı seçin. Bundan sonra filmleri buraya gönderir.
+h_send_ph|İzlediğinizi TV'nizdeki Stream'e gönderir.
+h_arrive|TV zaten meşgulse
+h_arrive_tv|Bir telefon bir şey gönderince ne olacağını seçin: sor, değiştir veya çoklu görünüme ekle.
+h_sync|Burada başla, orada bitir
+h_sync_tv|Bunu iki cihazda da bir kez açın. Favoriler, listeler ve kaldığınız yer aynı kalır.
+h_move|Yeni cihaza geçiş
+h_move_tv|Yeni TV mi? Dışa aktar; giriş bilgilerinizi, favorileri, listeleri ve geçmişi oraya taşır. Eskisini sıfırlamadan önce yapın.
+h_move_ph|Yeni telefon mu? Dışa aktar; giriş bilgilerinizi, favorileri, listeleri ve geçmişi oraya taşır. Eskisini sıfırlamadan önce yapın.
+h_calendar|Hatırlatıcılar takviminizde
+h_calendar_tv|Eşitleme açıksa burada kurduğunuz hatırlatıcılar, telefonunuzdaki Stream'de seçtiğiniz takvime de gider.
+h_calendar_ph|Hatırlatıcıları bu telefondaki bir takvime ekleyebilirim, aile takvimi de olur.
+topic_private|Gizli ve güvenli
+h_pin|PIN kilidi
+h_pin_tv|Evde çocuk mu var? Dört rakam kategorileri, filmleri veya kanalları kilitler. Unutmayın: PIN'i kimse kurtaramaz.
+h_clear|Geçmişi temizle
+h_clear_tv|İzlediklerinizi ve aradıklarınızı unutur. Favoriler kalır.
+h_art|Eksik afişler
+h_art_tv|Resimler eksik mi? Başka sitelerden geliyor olabilirler; o siteler de adresinizi görür. Kararı burada siz verirsiniz.
+topic_trouble|Bir sorun olduğunda
+h_busy|“Başka bir cihazda kullanılıyor”
+h_busy_tv|Sağlayıcınız cihazları sayar. Burada Oturumu kapat'ı seçin; diğer cihaz oynatabilir.
+h_sound|Sessiz film
+h_sound_tv|Bunu açın; Stream sesin kodunu kendisi çözer.
+h_rate|Akıcı olmayan hareket
+h_rate_tv|Daha akıcı hareket için bunu açın. Başlangıçta ekran bir an kararabilir.
+h_refresh|Yeni filmler görünmüyor
+h_refresh_tv|Listeyi sağlayıcınızdan yeniden ister.
+h_remind_tv_alone|Sonraki bir programda OK'e basın; Stream açıksa 5 dakika önce burada hatırlatırım. Eşitlemeyi açın, telefonunuz da haber versin.
+h_pin_films|Evde çocuk mu var? Dört rakam kategorileri veya filmleri kilitler. Unutmayın: PIN'i kimse kurtaramaz.
+help|Yardım
+help_ball|Kısa bir tur veya seçeceğiniz bir konu
+hints_on|Topun ipuçları
+hints_on_desc|Ara sıra, her biri yalnızca bir kez
+hi_title|Merhaba. Sizi gezdireyim mi?
+hi_text_tv|Bir dakika sürer. Geri tuşuyla çıkabilirsiniz.
+hi_text_ph|Bir dakika sürer. İstediğiniz an çıkabilirsiniz.
+show_me|Beni gezdir
+show_this|Göster
+not_now|Şimdi değil
+bye_title|Artık menüden ayrılıyorum
+bye_text|Bana ihtiyacınız olursa Ayarlar'da, Yardım altındayım.
+ball_menu|Ne arıyorsunuz?
+your_turn|Sıra sizde
+step_of|%1$d / %2$d
+step_next|İleri
+step_done|Bitti
+keys_live|Yukarı ve Aşağı: kanal · Sol: liste · OK basılı: önceki kanal
+keys_film|Sol ve Sağ: sar · Aşağı: ses ve altyazı · OK: duraklat
+whats_new|Yenilikler
+step_close|Kapat
+ball_news|Menüde bir yardımcı
+ball_news_desc|Menünün yanındaki topa basın, sizi gezdirsin; yalnızca sizde olanları gösterir. Sonra onu Ayarlar'da, Yardım altında bulursunuz.

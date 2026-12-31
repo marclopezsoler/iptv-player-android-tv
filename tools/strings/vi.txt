@@ -346,3 +346,151 @@ move_save|Lưu tệp
 move_done|Xong. Mọi thứ đã được sao chép.
 move_failed|Không thành công. Không có gì thay đổi. Hãy thử lại.
 move_wrong|Sai mật khẩu hoặc tệp bị hỏng. Không có gì thay đổi.
+topic_start|Làm quen
+h_menu|Menu
+h_menu_tv|Nhấn Xuống để mở menu. Ở bất cứ đâu, nhấn Quay lại để về đây.
+h_menu_ph|Mọi mục đều ở dưới này. Quay lại sẽ đưa bạn về mục đầu tiên.
+h_holdcard|Nhấn giữ OK trên một hình
+h_holdcard_tv|Nhấn OK để vào xem ngay. Nhấn giữ OK để mở trang chi tiết.
+h_startlast|Bắt đầu với kênh gần nhất
+h_startlast_tv|Bật mục này, Stream sẽ mở ngay kênh bạn xem lần trước, như TV thông thường.
+h_startlast_ph|Bật mục này, Stream sẽ mở ngay kênh bạn xem lần trước.
+h_profiles|Nhiều nguồn cùng lúc
+h_profiles_tv|Thêm kênh miễn phí, nhà cung cấp khác hoặc phim của bạn. Mỗi nguồn là một hồ sơ, và bạn chuyển ở đây.
+topic_live|Truyền hình trực tiếp
+h_zap|Chuyển kênh
+h_zap_tv|Khi đang xem, nhấn Lên, Xuống để chuyển kênh.
+h_zap_ph|Chạm vào hình rồi chọn Kênh để chuyển mà không cần thoát ra.
+h_chlist|Danh sách kênh trên hình
+h_chlist_tv|Khi đang xem, nhấn Trái để mở danh sách kênh.
+h_last|Về kênh trước
+h_last_tv|Nhấn giữ OK để chuyển qua lại giữa hai kênh. Rất tiện khi xem hai trận.
+h_last_ph|Chuyển qua lại giữa hai kênh. Rất tiện khi xem hai trận.
+h_station|Trang của kênh
+h_station_tv|Nhấn giữ OK trên một kênh: chương trình sắp tới, yêu thích, danh sách, khóa hoặc ẩn.
+h_station_ph|Nhấn giữ một kênh: chương trình sắp tới, yêu thích, danh sách, khóa hoặc ẩn.
+h_pauselive|Tạm dừng truyền hình trực tiếp
+h_pauselive_tv|Nhấn OK rồi chọn tạm dừng. Bạn cũng có thể tua lại vài phút.
+h_pauselive_ph|Kênh trực tiếp cũng tạm dừng được. Bạn còn có thể tua lại vài phút.
+h_now|Đang phát trên TV
+h_now_tv|Mọi thứ đang phát lúc này, chia theo bóng đá, thể thao, phim, tin tức, thiếu nhi và âm nhạc.
+h_remind|Lịch phát sóng và lời nhắc
+h_remind_tv|Nhấn OK ở chương trình phát sau, mình sẽ nhắc bạn tại đây trước 5 phút nếu Stream đang mở. Khi bật đồng bộ, điện thoại cũng báo và có thể thêm vào lịch.
+h_remind_ph|Chạm vào chương trình phát sau, mình sẽ báo trước 5 phút, kể cả khi Stream đã đóng. Mình cũng có thể thêm vào lịch của bạn.
+h_catchup|Xem lại
+h_catchup_tv|Lỡ mất rồi? Một số kênh lưu các chương trình đã phát. Những kênh đó có nút này.
+topic_player|Khi đang phát
+h_tracks|Âm thanh và phụ đề
+h_tracks_tv|Khi xem kênh, nhấn Phải; khi xem phim, nhấn Xuống. Stream nhớ lựa chọn của bạn cho nội dung đó.
+h_tracks_ph|Chỉ cần chọn một lần. Stream nhớ lựa chọn của bạn cho nội dung đó.
+h_seek|Tua lại và tua tới
+h_seek_tv|Khi xem phim, nhấn Trái, Phải để tua. Nhấn giữ để tua nhanh hơn.
+h_seek_ph|Chạm hai lần bên phải để tua tới 10 giây, bên trái để tua lại.
+h_slide|Độ sáng và âm lượng
+h_slide_ph|Vuốt lên hoặc xuống: bên trái chỉnh độ sáng, bên phải chỉnh âm lượng.
+h_lock|Khóa màn hình
+h_lock_ph|Hãy khóa trước khi đưa điện thoại cho trẻ hoặc nằm xuống.
+h_pip|Cửa sổ nổi nhỏ
+h_pip_ph|Rời Stream khi đang phát, nội dung sẽ tiếp tục trong một cửa sổ nhỏ.
+h_sleep|Hẹn giờ tắt
+h_sleep_tv|Buồn ngủ rồi? Mỗi lần nhấn sẽ thêm thời gian, từ 15 phút đến 2 giờ.
+h_sleep_ph|Buồn ngủ rồi? Mỗi lần chạm sẽ thêm thời gian, từ 15 phút đến 2 giờ.
+h_next|Khi nào “Tập tiếp theo” hiện ra
+h_next_tv|Đoạn cuối phim quá dài? Với từng phim bộ, hãy chọn lúc nút hiện ra, sớm nhất là 5 phút trước khi hết.
+topic_multi|Nhiều kênh
+h_multi|Tối đa bốn cùng lúc
+h_multi_tv|Xem cùng lúc tối đa bốn kênh, phim hoặc tập phim, nếu nhà cung cấp và TV này cho phép.
+h_multi_ph|Xem cùng lúc tối đa bốn kênh, phim hoặc tập phim, nếu nhà cung cấp và điện thoại này cho phép.
+h_multibig|Đổi chỗ, nghe, xem riêng
+h_multibig_tv|Chọn một hình nhỏ rồi nhấn OK: phóng to, nghe tiếng hoặc chỉ xem hình đó.
+h_multibig_ph|Chạm vào một hình nhỏ: phóng to, nghe tiếng hoặc chỉ xem hình đó.
+topic_find|Tìm nội dung
+h_match|Kênh nào chiếu trận đấu
+h_match_tv|Nhập tên đội. Tìm kiếm cũng xem trong lịch phát sóng, lúc này và ba ngày tới. Nhấn OK để đặt lời nhắc.
+h_match_ph|Nhập tên đội. Tìm kiếm cũng xem trong lịch phát sóng, lúc này và ba ngày tới. Chạm để đặt lời nhắc.
+h_voice|Tìm kiếm bằng giọng nói
+h_voice_tv|Khi chưa nhập gì, ở đây có micrô. Nó dùng ứng dụng giọng nói của chính TV.
+h_voice_ph|Chạm vào micrô rồi nói. Nó dùng ứng dụng giọng nói của chính điện thoại.
+h_similar|Tên tương tự và cùng diễn viên
+h_similar_tv|Xuống dưới trang của phim để xem các tên tương tự và phim khác của cùng những người đó.
+h_similar_ph|Cuộn xuống trang của phim để xem các tên tương tự và phim khác của cùng những người đó.
+topic_yours|Theo ý bạn
+h_fav|Yêu thích
+h_fav_tv|Nhấn vào trái tim. Mục yêu thích đứng đầu ở Trang chủ và trong mọi mục.
+h_fav_ph|Chạm vào trái tim. Mục yêu thích đứng đầu ở Trang chủ và trong mọi mục.
+h_lists|Danh sách của riêng bạn
+h_lists_tv|Tạo một danh sách, chẳng hạn “Thứ Sáu”. Nó sẽ thành một hàng ở Trang chủ.
+h_cats|Ẩn và chuyển danh mục
+h_cats_tv|Quá nhiều danh mục? Hãy ẩn những gì bạn không xem và sắp xếp phần còn lại.
+h_hide|Ẩn một kênh
+h_hide_tv|Kênh biến mất khỏi các danh sách. Vào Cài đặt, mục Nội dung, để hiện lại.
+h_look|Bố cục và phong cách
+h_look_tv|Ba bố cục và ba phong cách. Cứ thử, không mất gì cả.
+h_look_ph|Ba phong cách. Cứ thử, không mất gì cả.
+h_subsize|Ngôn ngữ và cỡ chữ phụ đề
+h_subsize_tv|Ngồi ở ghế sofa khó đọc? Có ba cỡ chữ, và ngôn ngữ của bạn luôn được bật.
+h_subsize_ph|Có ba cỡ chữ, và ngôn ngữ của bạn luôn được bật.
+h_shelf|Trên màn hình chính của TV
+h_shelf_tv|Xem tiếp phim ngay từ màn hình chính của TV, chưa cần mở Stream.
+topic_files|Tệp của tôi
+h_addfiles|Phát phim của bạn
+h_addfiles_tv|Từ máy tính ở nhà, ổ USB hoặc TV này. Chọn Thêm hồ sơ, rồi Tệp của tôi.
+h_addfiles_ph|Từ máy tính ở nhà hoặc điện thoại này. Chọn Thêm hồ sơ, rồi Tệp của tôi.
+h_sharefiles|Chia sẻ giữa các thiết bị của bạn
+h_sharefiles_tv|Mở một thư mục rồi chọn “Chia sẻ với các thiết bị của tôi”. Khi đó điện thoại cũng phát được.
+h_sharefiles_ph|Mở một thư mục rồi chọn “Chia sẻ với các thiết bị của tôi”. Khi đó TV phát được phim trên điện thoại này.
+topic_devices|Điện thoại và TV cùng nhau
+h_send|Gửi từ điện thoại sang TV
+h_send_tv|Mở mục này một lần và chọn “Phát trên TV” trên điện thoại. Từ đó điện thoại gửi được phim đến đây.
+h_send_ph|Gửi nội dung bạn đang xem đến Stream trên TV.
+h_arrive|Khi TV đang bận phát
+h_arrive_tv|Chọn cách xử lý khi điện thoại gửi nội dung đến: hỏi trước, thay thế hoặc thêm vào Nhiều kênh.
+h_sync|Bắt đầu ở đây, xem nốt ở kia
+h_sync_tv|Mở mục này một lần trên cả hai thiết bị. Mục yêu thích, danh sách và chỗ bạn dừng lại sẽ luôn giống nhau.
+h_move|Chuyển sang thiết bị mới
+h_move_tv|TV mới? Mục Xuất mang thông tin đăng nhập, mục yêu thích, danh sách và lịch sử sang đó. Hãy làm trước khi đặt lại TV cũ.
+h_move_ph|Điện thoại mới? Mục Xuất mang thông tin đăng nhập, mục yêu thích, danh sách và lịch sử sang đó. Hãy làm trước khi đặt lại máy cũ.
+h_calendar|Lời nhắc trong lịch của bạn
+h_calendar_tv|Khi bật đồng bộ, lời nhắc đặt ở đây cũng vào lịch bạn đã chọn trong Stream trên điện thoại.
+h_calendar_ph|Mình có thể thêm lời nhắc vào lịch trên điện thoại này, kể cả lịch gia đình.
+topic_private|Riêng tư và an toàn
+h_pin|Khóa bằng mã PIN
+h_pin_tv|Nhà có trẻ nhỏ? Bốn chữ số khóa danh mục, phim hoặc kênh. Đừng quên mã: không ai khôi phục được mã PIN.
+h_clear|Xóa nhật ký xem
+h_clear_tv|Xóa những gì bạn đã xem và tìm kiếm. Mục yêu thích vẫn còn.
+h_art|Thiếu áp phích
+h_art_tv|Thiếu hình ảnh? Có thể chúng đến từ trang khác, và khi tải, trang đó thấy địa chỉ của bạn. Bạn quyết định ở đây.
+topic_trouble|Khi có trục trặc
+h_busy|“Đang được dùng trên thiết bị khác”
+h_busy_tv|Nhà cung cấp đếm số thiết bị. Chọn Đóng phiên ở đây để thiết bị kia phát được.
+h_sound|Phim không có tiếng
+h_sound_tv|Bật mục này để Stream tự giải mã âm thanh.
+h_rate|Chuyển động không mượt
+h_rate_tv|Bật mục này để chuyển động mượt hơn. Màn hình có thể tối đen giây lát lúc bắt đầu.
+h_refresh|Phim mới không xuất hiện
+h_refresh_tv|Lấy lại danh sách từ nhà cung cấp của bạn.
+h_remind_tv_alone|Nhấn OK ở chương trình phát sau, mình sẽ nhắc bạn tại đây trước 5 phút nếu Stream đang mở. Bật đồng bộ thì điện thoại cũng báo.
+h_pin_films|Nhà có trẻ nhỏ? Bốn chữ số khóa danh mục hoặc phim. Đừng quên mã: không ai khôi phục được mã PIN.
+help|Trợ giúp
+help_ball|Xem hướng dẫn hoặc chọn một chủ đề
+hints_on|Mẹo từ quả bóng
+hints_on_desc|Thỉnh thoảng, mỗi mẹo chỉ một lần
+hi_title|Chào bạn. Mình dẫn bạn đi xem nhé?
+hi_text_tv|Chỉ một phút. Nhấn Quay lại để thoát.
+hi_text_ph|Chỉ một phút. Bạn có thể thoát bất cứ lúc nào.
+show_me|Xem hướng dẫn
+show_this|Xem thử
+not_now|Để sau
+bye_title|Giờ mình rời menu nhé
+bye_text|Khi cần, bạn tìm mình trong Cài đặt, mục Trợ giúp.
+ball_menu|Bạn đang tìm gì?
+your_turn|Đến lượt bạn
+step_of|%1$d/%2$d
+step_next|Tiếp
+step_done|Xong
+keys_live|Lên, Xuống: kênh · Trái: danh sách · Giữ OK: kênh trước
+keys_film|Trái, Phải: tua · Xuống: âm thanh và phụ đề · OK: tạm dừng
+whats_new|Có gì mới
+step_close|Đóng
+ball_news|Trợ thủ trong menu
+ball_news_desc|Nhấn quả bóng cạnh menu, nó sẽ dẫn bạn đi xem, chỉ gồm những gì bạn có. Sau này bạn tìm nó trong Cài đặt, mục Trợ giúp.

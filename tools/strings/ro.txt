@@ -346,3 +346,151 @@ move_save|Salvează fișierul
 move_done|Gata. Totul a fost copiat.
 move_failed|Nu a funcționat. Nu s-a schimbat nimic. Încercați din nou.
 move_wrong|Parolă greșită sau fișier deteriorat. Nu s-a schimbat nimic.
+topic_start|Primii pași
+h_menu|Meniul
+h_menu_tv|Apasă Jos pentru meniu. Înapoi te aduce aici de oriunde.
+h_menu_ph|Toate secțiunile sunt aici jos. Înapoi te duce la prima.
+h_holdcard|Ține apăsat OK pe o imagine
+h_holdcard_tv|OK pornește direct redarea. Ține apăsat OK ca să deschizi în schimb pagina titlului.
+h_startlast|Pornește cu ultimul canal
+h_startlast_tv|Activează și Stream se deschide pe ultimul canal urmărit, ca un televizor obișnuit.
+h_startlast_ph|Activează și Stream se deschide pe ultimul canal urmărit.
+h_profiles|Mai multe surse
+h_profiles_tv|Adaugă canale gratuite, alt furnizor sau filmele tale. Fiecare este un profil, iar de aici treci de la unul la altul.
+topic_live|TV în direct
+h_zap|Schimbă canalul
+h_zap_tv|În timp ce te uiți, Sus și Jos schimbă canalul.
+h_zap_ph|Atinge imaginea, apoi Canale, ca să schimbi fără să ieși.
+h_chlist|Lista de canale peste imagine
+h_chlist_tv|Apasă Stânga în timp ce te uiți pentru lista de canale.
+h_last|Înapoi la canalul anterior
+h_last_tv|Ține apăsat OK ca să sari între două canale. Bun pentru două meciuri.
+h_last_ph|Sare între două canale. Bun pentru două meciuri.
+h_station|Pagina canalului
+h_station_tv|Ține apăsat OK pe un canal: ce urmează, favorite, liste, blocare sau ascundere.
+h_station_ph|Ține apăsat pe un canal: ce urmează, favorite, liste, blocare sau ascundere.
+h_pauselive|Pauză la TV în direct
+h_pauselive_tv|Apasă OK, apoi pauză. Poți da și înapoi câteva minute.
+h_pauselive_ph|Poți pune pauză la TV în direct. Poți da și înapoi câteva minute.
+h_now|Acum la TV
+h_now_tv|Tot ce se difuzează acum, împărțit în fotbal, sport, filme, știri, copii și muzică.
+h_remind|Ghid TV și mementouri
+h_remind_tv|Apasă OK pe ceva ce începe mai târziu și îți amintesc aici cu 5 minute înainte, dacă Stream este deschis. Cu sincronizarea pornită te anunță și telefonul, care îl poate pune în calendar.
+h_remind_ph|Atinge ceva ce începe mai târziu și te anunț cu 5 minute înainte, chiar dacă Stream este închis. Îl pot pune și în calendar.
+h_catchup|Emisiuni anterioare
+h_catchup_tv|Ai pierdut ceva? Unele canale păstrează emisiunile anterioare. Au acest buton.
+topic_player|În timpul redării
+h_tracks|Audio și subtitrări
+h_tracks_tv|La un canal apasă Dreapta, la un film apasă Jos. Stream ține minte alegerea pentru acel titlu.
+h_tracks_ph|Alege o dată. Stream ține minte alegerea pentru acel titlu.
+h_seek|Derulare înapoi și înainte
+h_seek_tv|Într-un film, Stânga și Dreapta derulează. Ține apăsat ca să mergi mai repede.
+h_seek_ph|Atinge de două ori în dreapta ca să sari 10 secunde înainte, în stânga ca să dai înapoi.
+h_slide|Luminozitate și volum
+h_slide_ph|Glisează în sus sau în jos: în stânga luminozitatea, în dreapta volumul.
+h_lock|Blochează ecranul
+h_lock_ph|Blochează-l înainte să dai telefonul unui copil sau să te întinzi.
+h_pip|Fereastră mică plutitoare
+h_pip_ph|Ieși din Stream în timpul redării și ea continuă într-o fereastră mică.
+h_sleep|Temporizator de somn
+h_sleep_tv|Te ia somnul? Fiecare apăsare adaugă timp, de la 15 minute la 2 ore.
+h_sleep_ph|Te ia somnul? Fiecare atingere adaugă timp, de la 15 minute la 2 ore.
+h_next|Când apare „Episodul următor”
+h_next_tv|Generic lung? Alege pentru fiecare serial când apare butonul, cu până la 5 minute înainte de final.
+topic_multi|Mai multe canale
+h_multi|Până la patru deodată
+h_multi_tv|Până la patru canale, filme sau episoade împreună, dacă furnizorul și acest televizor pot.
+h_multi_ph|Până la patru canale, filme sau episoade împreună, dacă furnizorul și acest telefon pot.
+h_multibig|Schimbă, ascultă, vezi doar unul
+h_multibig_tv|Alege o imagine mică și apasă OK: o mărești, o asculți sau o vezi doar pe ea.
+h_multibig_ph|Atinge o imagine mică: o mărești, o asculți sau o vezi doar pe ea.
+topic_find|Cum găsești ceva
+h_match|Pe ce canal e meciul
+h_match_tv|Scrie o echipă. Căutarea se uită și în ghidul TV, acum și în următoarele trei zile. OK setează un memento.
+h_match_ph|Scrie o echipă. Căutarea se uită și în ghidul TV, acum și în următoarele trei zile. Atinge pentru un memento.
+h_voice|Căutare vocală
+h_voice_tv|Cât timp nu ai scris nimic, aici te așteaptă un microfon. Folosește aplicația vocală a televizorului.
+h_voice_ph|Atinge microfonul și vorbește. Folosește aplicația vocală a telefonului.
+h_similar|Titluri asemănătoare și aceiași actori
+h_similar_tv|Coboară pe pagina unui film pentru titluri asemănătoare și altele cu aceiași oameni.
+h_similar_ph|Derulează pagina unui film pentru titluri asemănătoare și altele cu aceiași oameni.
+topic_yours|Pe gustul tău
+h_fav|Favorite
+h_fav_tv|Apasă pe inimă. Favoritele apar primele în Acasă și în fiecare secțiune.
+h_fav_ph|Atinge inima. Favoritele apar primele în Acasă și în fiecare secțiune.
+h_lists|Listele tale
+h_lists_tv|Fă o listă, de exemplu „Vineri”. Devine un rând în Acasă.
+h_cats|Ascunde și mută categorii
+h_cats_tv|Prea multe categorii? Ascunde ce nu urmărești niciodată și mută-le pe celelalte.
+h_hide|Ascunde un canal
+h_hide_tv|Dispare din liste. Îl aduci înapoi din Setări, la Catalog.
+h_look|Dispunere și stil
+h_look_tv|Trei dispuneri și trei stiluri. Încearcă-le, nu se pierde nimic.
+h_look_ph|Trei stiluri. Încearcă-le, nu se pierde nimic.
+h_subsize|Limba și dimensiunea subtitrărilor
+h_subsize_tv|Greu de citit de pe canapea? Trei dimensiuni, iar limba ta mereu activată.
+h_subsize_ph|Trei dimensiuni, iar limba ta mereu activată.
+h_shelf|Pe ecranul de pornire al televizorului
+h_shelf_tv|Continuă un film direct de pe ecranul de pornire al televizorului, înainte să deschizi Stream.
+topic_files|Fișierele mele
+h_addfiles|Redă filmele tale
+h_addfiles_tv|De pe un computer de acasă, un stick USB sau acest televizor. Alege Adaugă un profil, apoi Fișierele mele.
+h_addfiles_ph|De pe un computer de acasă sau de pe acest telefon. Alege Adaugă un profil, apoi Fișierele mele.
+h_sharefiles|Partajează-le între dispozitivele tale
+h_sharefiles_tv|Deschide un dosar și alege „Partajează cu dispozitivele mele”. Apoi le redă și telefonul.
+h_sharefiles_ph|Deschide un dosar și alege „Partajează cu dispozitivele mele”. Apoi televizorul redă filmele de pe acest telefon.
+topic_devices|Telefonul și televizorul împreună
+h_send|Trimite de pe telefon pe televizor
+h_send_tv|Deschide asta o dată și alege „Redă pe televizor” pe telefon. De atunci încolo trimite filmele aici.
+h_send_ph|Trimite ce urmărești la Stream de pe televizor.
+h_arrive|Când televizorul e deja ocupat
+h_arrive_tv|Alege ce se întâmplă când un telefon trimite ceva: întreabă, înlocuiește sau adaugă la Mai multe canale.
+h_sync|Începi aici, termini acolo
+h_sync_tv|Deschide asta o dată pe ambele dispozitive. Favoritele, listele și locul unde ai rămas sunt aceleași.
+h_move|Mutare pe un dispozitiv nou
+h_move_tv|Televizor nou? Exportă duce acolo datele de conectare, favoritele, listele și istoricul. Fă asta înainte să îl resetezi pe cel vechi.
+h_move_ph|Telefon nou? Exportă duce acolo datele de conectare, favoritele, listele și istoricul. Fă asta înainte să îl resetezi pe cel vechi.
+h_calendar|Mementouri în calendarul tău
+h_calendar_tv|Cu sincronizarea pornită, mementourile setate aici ajung și în calendarul ales în Stream pe telefon.
+h_calendar_ph|Pot pune mementouri într-un calendar de pe acest telefon, chiar și unul de familie.
+topic_private|Privat și în siguranță
+h_pin|Blocare cu PIN
+h_pin_tv|Ai copii acasă? Patru cifre blochează categorii, filme sau canale. Nu le uita: nimeni nu poate recupera un PIN.
+h_clear|Șterge istoricul vizionărilor
+h_clear_tv|Uită ce ai urmărit și ce ai căutat. Favoritele rămân.
+h_art|Afișe lipsă
+h_art_tv|Lipsesc imagini? Poate vin de pe alte site-uri, care îți văd atunci adresa. Tu decizi aici.
+topic_trouble|Când ceva nu merge
+h_busy|„Folosit pe alt dispozitiv”
+h_busy_tv|Furnizorul tău numără dispozitivele. Alege Închide sesiunea aici și celălalt poate reda.
+h_sound|Un film fără sunet
+h_sound_tv|Activează și Stream decodează singur sunetul.
+h_rate|Mișcare sacadată
+h_rate_tv|Activează pentru o mișcare mai fluidă. La început ecranul se poate înnegri pentru o clipă.
+h_refresh|Filmele noi nu apar
+h_refresh_tv|Cere din nou lista de la furnizor.
+h_remind_tv_alone|Apasă OK pe ceva ce începe mai târziu și îți amintesc aici cu 5 minute înainte, dacă Stream este deschis. Pornește sincronizarea și te anunță și telefonul.
+h_pin_films|Ai copii acasă? Patru cifre blochează categorii sau filme. Nu le uita: nimeni nu poate recupera un PIN.
+help|Ajutor
+help_ball|Fă un tur sau alege un subiect
+hints_on|Sfaturi de la minge
+hints_on_desc|Din când în când, fiecare o singură dată
+hi_title|Bună. Îți arăt aplicația?
+hi_text_tv|Un minut. Poți ieși cu Înapoi.
+hi_text_ph|Un minut. Poți ieși oricând.
+show_me|Fă un tur
+show_this|Arată-mi
+not_now|Nu acum
+bye_title|Acum plec din meniu
+bye_text|Dacă ai nevoie de mine, sunt în Setări, la Ajutor.
+ball_menu|Ce cauți?
+your_turn|E rândul tău
+step_of|%1$d din %2$d
+step_next|Înainte
+step_done|Gata
+keys_live|Sus și Jos: canal · Stânga: listă · Ține apăsat OK: canalul anterior
+keys_film|Stânga și Dreapta: derulare · Jos: audio și subtitrări · OK: pauză
+whats_new|Noutăți
+step_close|Închide
+ball_news|Un ajutor în meniu
+ball_news_desc|Apasă pe mingea de lângă meniu și îți arată aplicația, doar cu ce ai tu. Mai târziu o găsești în Setări, la Ajutor.

@@ -346,3 +346,151 @@ move_save|Datei speichern
 move_done|Fertig. Alles wurde kopiert.
 move_failed|Das hat nicht geklappt. Es wurde nichts geändert. Versuche es noch einmal.
 move_wrong|Falsches Passwort oder beschädigte Datei. Es wurde nichts geändert.
+topic_start|Zurechtfinden
+h_menu|Das Menü
+h_menu_tv|Drücke Unten für das Menü. Zurück bringt dich von überall hierher.
+h_menu_ph|Alle Bereiche sind hier unten. Zurück führt zum ersten.
+h_holdcard|OK auf einem Bild gedrückt halten
+h_holdcard_tv|OK spielt es direkt ab. Halte OK gedrückt, um stattdessen die Seite dazu zu öffnen.
+h_startlast|Mit dem letzten Sender starten
+h_startlast_tv|Schalte das ein und Stream öffnet sich mit dem zuletzt gesehenen Sender, wie ein normaler Fernseher.
+h_startlast_ph|Schalte das ein und Stream öffnet sich mit dem zuletzt gesehenen Sender.
+h_profiles|Mehr als eine Quelle
+h_profiles_tv|Füge kostenlose Sender, einen weiteren Anbieter oder eigene Filme hinzu. Jedes ist ein Profil, und hier wechselst du.
+topic_live|Live-TV
+h_zap|Sender wechseln
+h_zap_tv|Beim Ansehen wechseln Oben und Unten den Sender.
+h_zap_ph|Tippe auf das Bild, dann auf Sender, und wechsle, ohne rauszugehen.
+h_chlist|Senderliste über dem Bild
+h_chlist_tv|Drücke beim Ansehen Links für die Senderliste.
+h_last|Zurück zum letzten Sender
+h_last_tv|Halte OK gedrückt, um zwischen zwei Sendern zu springen. Gut bei zwei Spielen.
+h_last_ph|Springt zwischen zwei Sendern. Gut bei zwei Spielen.
+h_station|Seite des Senders
+h_station_tv|Halte OK auf einem Sender gedrückt: was danach kommt, Favoriten, Listen, sperren oder ausblenden.
+h_station_ph|Halte einen Sender gedrückt: was danach kommt, Favoriten, Listen, sperren oder ausblenden.
+h_pauselive|Live-TV anhalten
+h_pauselive_tv|Drücke OK, dann Pause. Du kannst auch ein paar Minuten zurückgehen.
+h_pauselive_ph|Live-TV lässt sich anhalten. Du kannst auch ein paar Minuten zurückgehen.
+h_now|Jetzt im TV
+h_now_tv|Alles, was gerade läuft, sortiert nach Fußball, Sport, Filmen, Nachrichten, Kindern und Musik.
+h_remind|Programm und Erinnerungen
+h_remind_tv|Drücke OK auf einer späteren Sendung und ich erinnere dich hier 5 Minuten vorher, wenn Stream geöffnet ist. Mit eingeschaltetem Abgleich meldet sich auch dein Handy und kann sie in deinen Kalender eintragen.
+h_remind_ph|Tippe auf eine spätere Sendung und ich melde mich 5 Minuten vorher, auch wenn Stream geschlossen ist. Ich kann sie auch in deinen Kalender eintragen.
+h_catchup|Vergangene Sendungen
+h_catchup_tv|Verpasst? Manche Sender behalten vergangene Sendungen. Sie haben diese Taste.
+topic_player|Während etwas läuft
+h_tracks|Ton und Untertitel
+h_tracks_tv|Bei einem Sender drücke Rechts, bei einem Film Unten. Stream merkt sich deine Wahl für diesen Titel.
+h_tracks_ph|Wähle einmal. Stream merkt sich deine Wahl für diesen Titel.
+h_seek|Vor- und zurückspringen
+h_seek_tv|In einem Film spulst du mit Links und Rechts. Gedrückt halten geht schneller.
+h_seek_ph|Tippe rechts doppelt, um 10 Sekunden vorzuspringen, links, um zurückzuspringen.
+h_slide|Helligkeit und Lautstärke
+h_slide_ph|Wische nach oben oder unten: links für die Helligkeit, rechts für die Lautstärke.
+h_lock|Bildschirm sperren
+h_lock_ph|Sperre ihn, bevor du das Handy einem Kind gibst oder dich hinlegst.
+h_pip|Kleines schwebendes Fenster
+h_pip_ph|Verlasse Stream, während etwas läuft, und es geht in einem kleinen Fenster weiter.
+h_sleep|Sleeptimer
+h_sleep_tv|Schläfst du ein? Jeder Druck gibt mehr Zeit, von 15 Minuten bis 2 Stunden.
+h_sleep_ph|Schläfst du ein? Jedes Tippen gibt mehr Zeit, von 15 Minuten bis 2 Stunden.
+h_next|Wann „Nächste Folge“ erscheint
+h_next_tv|Langer Abspann? Wähle für jede Serie, wann die Taste erscheint, bis zu 5 Minuten vor dem Ende.
+topic_multi|Mehrere Sender
+h_multi|Bis zu vier gleichzeitig
+h_multi_tv|Bis zu vier Sender, Filme oder Folgen zusammen, wenn dein Anbieter und dieser Fernseher es können.
+h_multi_ph|Bis zu vier Sender, Filme oder Folgen zusammen, wenn dein Anbieter und dieses Handy es können.
+h_multibig|Tauschen, hören, einzeln ansehen
+h_multibig_tv|Wähle ein kleines Bild und drücke OK: groß anzeigen, anhören oder nur dieses ansehen.
+h_multibig_ph|Tippe auf ein kleines Bild: groß anzeigen, anhören oder nur dieses ansehen.
+topic_find|Etwas finden
+h_match|Auf welchem Sender läuft das Spiel
+h_match_tv|Gib eine Mannschaft ein. Die Suche schaut auch ins Programm, jetzt und in den nächsten drei Tagen. OK setzt eine Erinnerung.
+h_match_ph|Gib eine Mannschaft ein. Die Suche schaut auch ins Programm, jetzt und in den nächsten drei Tagen. Tippe für eine Erinnerung.
+h_voice|Sprachsuche
+h_voice_tv|Solange nichts eingegeben ist, wartet hier ein Mikrofon. Es nutzt die Sprach-App deines Fernsehers.
+h_voice_ph|Tippe auf das Mikrofon und sprich. Es nutzt die Sprach-App deines Handys.
+h_similar|Ähnliche Titel und gleiche Besetzung
+h_similar_tv|Geh auf der Seite eines Films nach unten: ähnliche Titel und mehr mit denselben Leuten.
+h_similar_ph|Scrolle auf der Seite eines Films nach unten: ähnliche Titel und mehr mit denselben Leuten.
+topic_yours|So, wie du es magst
+h_fav|Favoriten
+h_fav_tv|Drücke auf das Herz. Favoriten stehen auf Start und in jedem Bereich ganz vorn.
+h_fav_ph|Tippe auf das Herz. Favoriten stehen auf Start und in jedem Bereich ganz vorn.
+h_lists|Deine eigenen Listen
+h_lists_tv|Erstelle eine Liste, zum Beispiel „Freitag“. Sie wird zu einer Reihe auf Start.
+h_cats|Kategorien ausblenden und verschieben
+h_cats_tv|Zu viele Kategorien? Blende aus, was du nie ansiehst, und verschiebe den Rest.
+h_hide|Einen Sender ausblenden
+h_hide_tv|Er verschwindet aus den Listen. In den Einstellungen, unter Katalog, holst du ihn zurück.
+h_look|Ansicht und Stil
+h_look_tv|Drei Ansichten und drei Stile. Probiere sie aus, es geht nichts verloren.
+h_look_ph|Drei Stile. Probiere sie aus, es geht nichts verloren.
+h_subsize|Sprache und Größe der Untertitel
+h_subsize_tv|Vom Sofa schwer zu lesen? Drei Größen, und deine Sprache immer an.
+h_subsize_ph|Drei Größen, und deine Sprache immer an.
+h_shelf|Auf dem Startbildschirm des Fernsehers
+h_shelf_tv|Schau einen Film direkt vom Startbildschirm des Fernsehers weiter, noch bevor du Stream öffnest.
+topic_files|Eigene Dateien
+h_addfiles|Eigene Filme abspielen
+h_addfiles_tv|Von einem Computer zu Hause, einem USB-Stick oder diesem Fernseher. Wähle Profil hinzufügen, dann Eigene Dateien.
+h_addfiles_ph|Von einem Computer zu Hause oder diesem Handy. Wähle Profil hinzufügen, dann Eigene Dateien.
+h_sharefiles|Mit deinen Geräten teilen
+h_sharefiles_tv|Öffne einen Ordner und wähle „Mit meinen Geräten teilen“. Dann spielt auch dein Handy die Filme ab.
+h_sharefiles_ph|Öffne einen Ordner und wähle „Mit meinen Geräten teilen“. Dann spielt der Fernseher die Filme von diesem Handy ab.
+topic_devices|Handy und Fernseher zusammen
+h_send|Vom Handy an den Fernseher senden
+h_send_tv|Öffne das einmal und wähle auf dem Handy „Auf dem TV abspielen“. Von da an sendet es Filme hierher.
+h_send_ph|Sendet, was du gerade siehst, an Stream auf deinem Fernseher.
+h_arrive|Wenn auf dem Fernseher schon etwas läuft
+h_arrive_tv|Wähle, was passiert, wenn ein Handy etwas sendet: fragen, ersetzen oder zu „Mehrere Sender“ hinzufügen.
+h_sync|Hier anfangen, dort zu Ende schauen
+h_sync_tv|Öffne das einmal auf beiden Geräten. Favoriten, Listen und wo du aufgehört hast bleiben gleich.
+h_move|Auf ein neues Gerät umziehen
+h_move_tv|Neuer Fernseher? Exportieren bringt Zugangsdaten, Favoriten, Listen und Verlauf dorthin. Mach das, bevor du den alten zurücksetzt.
+h_move_ph|Neues Handy? Exportieren bringt Zugangsdaten, Favoriten, Listen und Verlauf dorthin. Mach das, bevor du das alte zurücksetzt.
+h_calendar|Erinnerungen in deinem Kalender
+h_calendar_tv|Mit eingeschaltetem Abgleich kommen Erinnerungen von hier auch in den Kalender, den du in Stream auf dem Handy gewählt hast.
+h_calendar_ph|Ich kann Erinnerungen in einen Kalender auf diesem Handy eintragen, auch in einen Familienkalender.
+topic_private|Privat und sicher
+h_pin|PIN-Sperre
+h_pin_tv|Kinder im Haus? Vier Ziffern sperren Kategorien, Filme oder Sender. Vergiss sie nicht: Niemand kann eine PIN wiederherstellen.
+h_clear|Verlauf löschen
+h_clear_tv|Vergisst, was du gesehen und gesucht hast. Favoriten bleiben.
+h_art|Fehlende Poster
+h_art_tv|Fehlen Bilder? Sie kommen vielleicht von anderen Websites, die dann deine Adresse sehen. Hier entscheidest du.
+topic_trouble|Wenn etwas nicht stimmt
+h_busy|„Wird auf einem anderen Gerät verwendet“
+h_busy_tv|Dein Anbieter zählt Geräte. Wähle hier Sitzung schließen, dann kann das andere abspielen.
+h_sound|Ein Film ohne Ton
+h_sound_tv|Schalte das ein und Stream decodiert den Ton selbst.
+h_rate|Ruckelnde Bewegungen
+h_rate_tv|Schalte das für flüssigere Bewegungen ein. Der Bildschirm kann am Anfang kurz schwarz werden.
+h_refresh|Neue Filme erscheinen nicht
+h_refresh_tv|Fragt deinen Anbieter noch einmal nach der Liste.
+h_remind_tv_alone|Drücke OK auf einer späteren Sendung und ich erinnere dich hier 5 Minuten vorher, wenn Stream geöffnet ist. Schalte den Abgleich ein und auch dein Handy meldet sich.
+h_pin_films|Kinder im Haus? Vier Ziffern sperren Kategorien oder Filme. Vergiss sie nicht: Niemand kann eine PIN wiederherstellen.
+help|Hilfe
+help_ball|Lass dich herumführen oder wähle ein Thema
+hints_on|Tipps vom Ball
+hints_on_desc|Ab und zu, jeder nur einmal
+hi_title|Hallo. Soll ich dich herumführen?
+hi_text_tv|Eine Minute. Mit Zurück kannst du aufhören.
+hi_text_ph|Eine Minute. Du kannst jederzeit aufhören.
+show_me|Herumführen
+show_this|Zeig es mir
+not_now|Nicht jetzt
+bye_title|Ich verlasse jetzt das Menü
+bye_text|Wenn du mich brauchst: Ich bin in den Einstellungen, unter Hilfe.
+ball_menu|Was suchst du?
+your_turn|Du bist dran
+step_of|%1$d von %2$d
+step_next|Weiter
+step_done|Fertig
+keys_live|Oben und Unten: Sender · Links: Liste · OK halten: letzter Sender
+keys_film|Links und Rechts: spulen · Unten: Ton und Untertitel · OK: Pause
+whats_new|Neuigkeiten
+step_close|Schließen
+ball_news|Ein Helfer im Menü
+ball_news_desc|Drücke auf den Ball neben dem Menü und er führt dich herum, nur mit dem, was du hast. Später findest du ihn in den Einstellungen, unter Hilfe.

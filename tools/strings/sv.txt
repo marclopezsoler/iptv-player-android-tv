@@ -346,3 +346,151 @@ move_save|Spara filen
 move_done|Klart. Allt har kopierats.
 move_failed|Det gick inte. Inget har ändrats. Försök igen.
 move_wrong|Fel lösenord eller skadad fil. Inget har ändrats.
+topic_start|Hitta runt
+h_menu|Menyn
+h_menu_tv|Tryck på Ned för menyn. Bakåt tar dig hit varifrån du än är.
+h_menu_ph|Alla delar finns här nere. Bakåt går till den första.
+h_holdcard|Håll in OK på en bild
+h_holdcard_tv|OK fortsätter direkt med den. Håll in OK för att öppna dess sida i stället.
+h_startlast|Starta med den senaste kanalen
+h_startlast_tv|Slå på det här så öppnas Stream på kanalen du såg senast, som en vanlig tv.
+h_startlast_ph|Slå på det här så öppnas Stream på kanalen du såg senast.
+h_profiles|Mer än en källa
+h_profiles_tv|Lägg till gratiskanaler, en annan leverantör eller egna filmer. Var och en är en profil, och du byter här.
+topic_live|Live-tv
+h_zap|Byt kanal
+h_zap_tv|Medan du tittar byter Upp och Ned kanal.
+h_zap_ph|Tryck på bilden och sedan på Kanaler för att byta utan att lämna den.
+h_chlist|Kanallista över bilden
+h_chlist_tv|Tryck på Vänster medan du tittar för att se kanallistan.
+h_last|Tillbaka till föregående kanal
+h_last_tv|Håll in OK för att hoppa mellan två kanaler. Bra när det är två matcher.
+h_last_ph|Hoppar mellan två kanaler. Bra när det är två matcher.
+h_station|Kanalens sida
+h_station_tv|Håll in OK på en kanal: vad som kommer sedan, favoriter, listor, lås eller dölj.
+h_station_ph|Håll på en kanal: vad som kommer sedan, favoriter, listor, lås eller dölj.
+h_pauselive|Pausa live-tv
+h_pauselive_tv|Tryck på OK och sedan på paus. Du kan också gå tillbaka några minuter.
+h_pauselive_ph|Live-tv går att pausa. Du kan också gå tillbaka några minuter.
+h_now|På tv nu
+h_now_tv|Allt som visas just nu, sorterat i fotboll, sport, filmer, nyheter, barn och musik.
+h_remind|Tablå och påminnelser
+h_remind_tv|Tryck på OK på något senare så påminner jag dig här 5 minuter innan, om Stream är öppet. Med synkning på säger även telefonen till och kan lägga det i din kalender.
+h_remind_ph|Tryck på något senare så säger jag till 5 minuter innan, även när Stream är stängt. Jag kan lägga det i din kalender också.
+h_catchup|Tidigare program
+h_catchup_tv|Missade du det? Vissa kanaler sparar tidigare program. De har den här knappen.
+topic_player|Medan något spelas
+h_tracks|Ljud och undertexter
+h_tracks_tv|Tryck på Höger på en kanal, på Ned i en film. Stream minns ditt val för den titeln.
+h_tracks_ph|Välj en gång. Stream minns ditt val för den titeln.
+h_seek|Hoppa bakåt och framåt
+h_seek_tv|I en film spolar Vänster och Höger. Håll in för att gå fortare.
+h_seek_ph|Tryck två gånger till höger för att gå framåt 10 sekunder, till vänster för att gå bakåt.
+h_slide|Ljusstyrka och volym
+h_slide_ph|Dra uppåt eller nedåt: vänster sida för ljusstyrka, höger sida för volym.
+h_lock|Lås skärmen
+h_lock_ph|Lås den innan du ger telefonen till ett barn eller lägger dig ned.
+h_pip|Litet flytande fönster
+h_pip_ph|Lämna Stream medan något spelas så fortsätter det i ett litet fönster.
+h_sleep|Insomningstimer
+h_sleep_tv|Håller du på att somna? Varje tryck lägger till tid, från 15 minuter till 2 timmar.
+h_sleep_ph|Håller du på att somna? Varje tryck lägger till tid, från 15 minuter till 2 timmar.
+h_next|När ”Nästa avsnitt” visas
+h_next_tv|Långa eftertexter? Välj för varje serie när knappen visas, upp till 5 minuter före slutet.
+topic_multi|Flera kanaler
+h_multi|Upp till fyra samtidigt
+h_multi_tv|Upp till fyra kanaler, filmer eller avsnitt samtidigt, om din leverantör och den här tv:n klarar det.
+h_multi_ph|Upp till fyra kanaler, filmer eller avsnitt samtidigt, om din leverantör och den här telefonen klarar det.
+h_multibig|Byt, lyssna, titta på en
+h_multibig_tv|Välj en liten bild och tryck på OK: gör den stor, lyssna på den eller titta bara på den.
+h_multibig_ph|Tryck på en liten bild: gör den stor, lyssna på den eller titta bara på den.
+topic_find|Hitta saker
+h_match|Vilken kanal visar matchen
+h_match_tv|Skriv ett lag. Sök letar även i tablån, nu och de närmaste tre dagarna. OK sätter en påminnelse.
+h_match_ph|Skriv ett lag. Sök letar även i tablån, nu och de närmaste tre dagarna. Tryck för en påminnelse.
+h_voice|Röstsökning
+h_voice_tv|När inget är skrivet finns en mikrofon här. Den använder tv:ns egen talapp.
+h_voice_ph|Tryck på mikrofonen och säg det. Den använder telefonens egen talapp.
+h_similar|Liknande titlar och samma skådespelare
+h_similar_tv|Gå nedåt på en films sida för liknande titlar och mer med samma personer.
+h_similar_ph|Bläddra nedåt på en films sida för liknande titlar och mer med samma personer.
+topic_yours|Gör det till ditt
+h_fav|Favoriter
+h_fav_tv|Tryck på hjärtat. Favoriter kommer först på Hem och i varje del.
+h_fav_ph|Tryck på hjärtat. Favoriter kommer först på Hem och i varje del.
+h_lists|Dina egna listor
+h_lists_tv|Gör en lista, till exempel ”Fredag”. Den blir en rad på Hem.
+h_cats|Dölj och flytta kategorier
+h_cats_tv|För många kategorier? Dölj det du aldrig tittar på och flytta resten.
+h_hide|Dölj en kanal
+h_hide_tv|Den försvinner från listorna. I Inställningar, under Katalog, tar du tillbaka den.
+h_look|Layout och stil
+h_look_tv|Tre layouter och tre stilar. Prova dem, inget går förlorat.
+h_look_ph|Tre stilar. Prova dem, inget går förlorat.
+h_subsize|Undertexternas språk och storlek
+h_subsize_tv|Svårt att läsa från soffan? Tre storlekar, och ditt språk alltid på.
+h_subsize_ph|Tre storlekar, och ditt språk alltid på.
+h_shelf|På tv:ns startskärm
+h_shelf_tv|Fortsätt med en film från tv:ns egen startskärm, innan du öppnar Stream.
+topic_files|Mina filer
+h_addfiles|Spela dina egna filmer
+h_addfiles_tv|Från en dator hemma, ett USB-minne eller den här tv:n. Välj Lägg till profil och sedan Mina filer.
+h_addfiles_ph|Från en dator hemma eller den här telefonen. Välj Lägg till profil och sedan Mina filer.
+h_sharefiles|Dela dem mellan dina enheter
+h_sharefiles_tv|Öppna en mapp och välj ”Dela med mina enheter”. Då kan telefonen också spela dem.
+h_sharefiles_ph|Öppna en mapp och välj ”Dela med mina enheter”. Då kan tv:n spela telefonens filmer.
+topic_devices|Telefon och tv tillsammans
+h_send|Skicka från telefonen till tv:n
+h_send_tv|Öppna det här en gång och välj ”Spela på tv:n” på telefonen. Sedan skickar den filmer hit.
+h_send_ph|Skickar det du tittar på till Stream på din tv.
+h_arrive|När tv:n redan är upptagen
+h_arrive_tv|Välj vad som händer när en telefon skickar något: fråga, ersätt eller lägg till i Flera kanaler.
+h_sync|Börja här, sluta där
+h_sync_tv|Öppna det här en gång på båda enheterna. Favoriter, listor och var du slutade hålls lika.
+h_move|Flytta till en ny enhet
+h_move_tv|Ny tv? Exportera tar med inloggningar, favoriter, listor och historik dit. Gör det innan du återställer den gamla.
+h_move_ph|Ny telefon? Exportera tar med inloggningar, favoriter, listor och historik dit. Gör det innan du återställer den gamla.
+h_calendar|Påminnelser i din kalender
+h_calendar_tv|Med synkning på hamnar påminnelser härifrån även i kalendern du valt i Stream på telefonen.
+h_calendar_ph|Jag kan lägga påminnelser i en kalender på den här telefonen, även en familjekalender.
+topic_private|Privat och säkert
+h_pin|PIN-lås
+h_pin_tv|Barn hemma? Fyra siffror låser kategorier, filmer eller kanaler. Glöm dem inte: ingen kan återställa en PIN-kod.
+h_clear|Rensa visningshistorik
+h_clear_tv|Glömmer vad du har sett och sökt efter. Favoriter blir kvar.
+h_art|Affischer som saknas
+h_art_tv|Saknas bilder? De kan komma från andra webbplatser, som då ser din adress. Du bestämmer här.
+topic_trouble|När något är fel
+h_busy|”Används redan på en annan enhet”
+h_busy_tv|Din leverantör räknar enheter. Välj Stäng sessionen här så kan den andra spela.
+h_sound|En film utan ljud
+h_sound_tv|Slå på det här så avkodar Stream ljudet själv.
+h_rate|Rörelser som hackar
+h_rate_tv|Slå på det här för mjukare rörelser. Skärmen kan bli svart ett ögonblick i början.
+h_refresh|Nya filmer visas inte
+h_refresh_tv|Hämtar listan från din leverantör igen.
+h_remind_tv_alone|Tryck på OK på något senare så påminner jag dig här 5 minuter innan, om Stream är öppet. Slå på synkning så säger även telefonen till.
+h_pin_films|Barn hemma? Fyra siffror låser kategorier eller filmer. Glöm dem inte: ingen kan återställa en PIN-kod.
+help|Hjälp
+help_ball|Visa mig runt, eller välj ett ämne
+hints_on|Tips från bollen
+hints_on_desc|Då och då, vart och ett bara en gång
+hi_title|Hej. Ska jag visa dig runt?
+hi_text_tv|En minut. Du kan avsluta med Bakåt.
+hi_text_ph|En minut. Du kan avsluta när som helst.
+show_me|Visa mig runt
+show_this|Visa mig
+not_now|Inte nu
+bye_title|Nu lämnar jag menyn
+bye_text|Om du behöver mig finns jag i Inställningar, under Hjälp.
+ball_menu|Vad letar du efter?
+your_turn|Din tur
+step_of|%1$d av %2$d
+step_next|Nästa
+step_done|Klar
+keys_live|Upp och Ned: kanal · Vänster: lista · Håll in OK: föregående kanal
+keys_film|Vänster och Höger: spola · Ned: ljud och undertexter · OK: paus
+whats_new|Nyheter
+step_close|Stäng
+ball_news|En hjälpreda i menyn
+ball_news_desc|Tryck på bollen bredvid menyn så visar den dig runt, bara bland det du har. Senare finns den i Inställningar, under Hjälp.

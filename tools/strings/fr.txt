@@ -346,3 +346,151 @@ move_save|Enregistrer le fichier
 move_done|Terminé. Tout a été copié.
 move_failed|Cela n’a pas fonctionné. Rien n’a été modifié. Réessayez.
 move_wrong|Mot de passe incorrect ou fichier endommagé. Rien n’a été modifié.
+topic_start|Se repérer
+h_menu|Le menu
+h_menu_tv|Appuyez sur Bas pour le menu. Retour vous ramène ici de partout.
+h_menu_ph|Toutes les sections sont en bas. Retour ramène à la première.
+h_holdcard|Maintenir OK sur une image
+h_holdcard_tv|OK lance directement la lecture. Maintenez OK pour ouvrir plutôt sa page.
+h_startlast|Démarrer sur la dernière chaîne
+h_startlast_tv|Activez ceci et Stream s'ouvre sur la dernière chaîne regardée, comme une télé normale.
+h_startlast_ph|Activez ceci et Stream s'ouvre sur la dernière chaîne regardée.
+h_profiles|Plusieurs sources
+h_profiles_tv|Ajoutez des chaînes gratuites, un autre fournisseur ou vos propres films. Chacun est un profil, et vous en changez ici.
+topic_live|La télé en direct
+h_zap|Changer de chaîne
+h_zap_tv|Pendant que vous regardez, Haut et Bas changent de chaîne.
+h_zap_ph|Touchez l'image, puis Chaînes, pour changer sans quitter.
+h_chlist|La liste des chaînes sur l'image
+h_chlist_tv|Appuyez sur Gauche en regardant pour voir la liste des chaînes.
+h_last|Revenir à la dernière chaîne
+h_last_tv|Maintenez OK pour passer d'une chaîne à l'autre. Pratique pour deux matchs.
+h_last_ph|Passe d'une chaîne à l'autre. Pratique pour deux matchs.
+h_station|Page de la chaîne
+h_station_tv|Maintenez OK sur une chaîne : la suite du programme, favoris, listes, verrouiller ou masquer.
+h_station_ph|Maintenez l'appui sur une chaîne : la suite du programme, favoris, listes, verrouiller ou masquer.
+h_pauselive|Mettre le direct en pause
+h_pauselive_tv|Appuyez sur OK, puis sur pause. Vous pouvez aussi revenir quelques minutes en arrière.
+h_pauselive_ph|Le direct peut être mis en pause. Vous pouvez aussi revenir quelques minutes en arrière.
+h_now|En ce moment
+h_now_tv|Tout ce qui passe maintenant, classé en football, sport, films, infos, jeunesse et musique.
+h_remind|Guide et rappels
+h_remind_tv|Appuyez sur OK sur un programme à venir et je vous le rappelle ici 5 minutes avant, si Stream est ouvert. Avec la synchronisation activée, votre téléphone vous prévient aussi et peut l'ajouter à votre agenda.
+h_remind_ph|Touchez un programme à venir et je vous préviens 5 minutes avant, même quand Stream est fermé. Je peux aussi l'ajouter à votre agenda.
+h_catchup|Programmes passés
+h_catchup_tv|Vous l'avez manqué ? Certaines chaînes gardent les programmes passés. Elles ont ce bouton.
+topic_player|Pendant la lecture
+h_tracks|Audio et sous-titres
+h_tracks_tv|Sur une chaîne, appuyez sur Droite ; dans un film, sur Bas. Stream retient votre choix pour ce titre.
+h_tracks_ph|Choisissez une fois. Stream retient votre choix pour ce titre.
+h_seek|Reculer et avancer
+h_seek_tv|Dans un film, Gauche et Droite servent à se déplacer. Maintenez pour aller plus vite.
+h_seek_ph|Touchez deux fois à droite pour avancer de 10 secondes, à gauche pour reculer.
+h_slide|Luminosité et volume
+h_slide_ph|Glissez vers le haut ou le bas : à gauche la luminosité, à droite le volume.
+h_lock|Verrouiller l'écran
+h_lock_ph|Verrouillez-le avant de confier le téléphone à un enfant ou de vous allonger.
+h_pip|Petite fenêtre flottante
+h_pip_ph|Quittez Stream pendant la lecture et elle continue dans une petite fenêtre.
+h_sleep|Minuterie de veille
+h_sleep_tv|Vous vous endormez ? Chaque appui ajoute du temps, de 15 minutes à 2 heures.
+h_sleep_ph|Vous vous endormez ? Chaque appui ajoute du temps, de 15 minutes à 2 heures.
+h_next|Quand « Épisode suivant » apparaît
+h_next_tv|Le générique est long ? Choisissez pour chaque série quand le bouton apparaît, jusqu'à 5 minutes avant la fin.
+topic_multi|Multi-écran
+h_multi|Jusqu'à quatre à la fois
+h_multi_tv|Jusqu'à quatre chaînes, films ou épisodes ensemble, si votre fournisseur et ce téléviseur le permettent.
+h_multi_ph|Jusqu'à quatre chaînes, films ou épisodes ensemble, si votre fournisseur et ce téléphone le permettent.
+h_multibig|Échanger, écouter, voir en seul
+h_multibig_tv|Choisissez une petite image et appuyez sur OK : mettez-la en grand, écoutez-la ou regardez-la seule.
+h_multibig_ph|Touchez une petite image : mettez-la en grand, écoutez-la ou regardez-la seule.
+topic_find|Trouver quelque chose
+h_match|Quelle chaîne diffuse le match
+h_match_tv|Écrivez une équipe. La recherche regarde aussi dans le guide, maintenant et les trois prochains jours. OK ajoute un rappel.
+h_match_ph|Écrivez une équipe. La recherche regarde aussi dans le guide, maintenant et les trois prochains jours. Touchez pour un rappel.
+h_voice|Recherche vocale
+h_voice_tv|Tant que rien n'est écrit, un micro vous attend ici. Il utilise l'application vocale de votre téléviseur.
+h_voice_ph|Touchez le micro et parlez. Il utilise l'application vocale de votre téléphone.
+h_similar|Titres similaires et mêmes acteurs
+h_similar_tv|Descendez sur la page d'un film pour voir des titres similaires et d'autres avec les mêmes personnes.
+h_similar_ph|Faites défiler la page d'un film pour voir des titres similaires et d'autres avec les mêmes personnes.
+topic_yours|À votre façon
+h_fav|Favoris
+h_fav_tv|Appuyez sur le cœur. Les favoris passent en premier dans Accueil et dans chaque section.
+h_fav_ph|Touchez le cœur. Les favoris passent en premier dans Accueil et dans chaque section.
+h_lists|Vos propres listes
+h_lists_tv|Créez une liste, par exemple « Vendredi ». Elle devient une rangée dans Accueil.
+h_cats|Masquer et déplacer des catégories
+h_cats_tv|Trop de catégories ? Masquez celles que vous ne regardez jamais et déplacez les autres.
+h_hide|Masquer une chaîne
+h_hide_tv|Elle disparaît des listes. Pour la retrouver : Réglages, sous Catalogue.
+h_look|Disposition et style
+h_look_tv|Trois dispositions et trois styles. Essayez-les, rien ne se perd.
+h_look_ph|Trois styles. Essayez-les, rien ne se perd.
+h_subsize|Langue et taille des sous-titres
+h_subsize_tv|Difficiles à lire du canapé ? Trois tailles, et votre langue toujours activée.
+h_subsize_ph|Trois tailles, et votre langue toujours activée.
+h_shelf|Sur l'écran d'accueil du téléviseur
+h_shelf_tv|Reprenez un film depuis l'écran d'accueil du téléviseur, avant même d'ouvrir Stream.
+topic_files|Mes fichiers
+h_addfiles|Lire vos propres films
+h_addfiles_tv|Depuis un ordinateur de la maison, une clé USB ou ce téléviseur. Choisissez Ajouter un profil, puis Mes fichiers.
+h_addfiles_ph|Depuis un ordinateur de la maison ou ce téléphone. Choisissez Ajouter un profil, puis Mes fichiers.
+h_sharefiles|Les partager entre vos appareils
+h_sharefiles_tv|Ouvrez un dossier et choisissez « Partager avec mes appareils ». Votre téléphone peut alors les lire aussi.
+h_sharefiles_ph|Ouvrez un dossier et choisissez « Partager avec mes appareils ». La télé peut alors lire les films de ce téléphone.
+topic_devices|Téléphone et télé ensemble
+h_send|Envoyer du téléphone à la télé
+h_send_tv|Ouvrez ceci une fois et choisissez « Lire sur la télé » sur votre téléphone. Ensuite, il envoie les films ici.
+h_send_ph|Envoie ce que vous regardez à Stream sur votre télé.
+h_arrive|Quand la télé est déjà occupée
+h_arrive_tv|Choisissez ce qui se passe quand un téléphone envoie quelque chose : demander, remplacer ou ajouter au multi-écran.
+h_sync|Commencer ici, finir là-bas
+h_sync_tv|Ouvrez ceci une fois sur les deux appareils. Favoris, listes et reprise de lecture restent identiques.
+h_move|Passer à un nouvel appareil
+h_move_tv|Nouvelle télé ? Exporter y emporte vos identifiants, favoris, listes et historique. Faites-le avant de réinitialiser l'ancienne.
+h_move_ph|Nouveau téléphone ? Exporter y emporte vos identifiants, favoris, listes et historique. Faites-le avant de réinitialiser l'ancien.
+h_calendar|Des rappels dans votre agenda
+h_calendar_tv|Avec la synchronisation activée, les rappels créés ici vont aussi dans l'agenda choisi dans Stream sur votre téléphone.
+h_calendar_ph|Je peux mettre les rappels dans un agenda de ce téléphone, même un agenda familial.
+topic_private|Privé et protégé
+h_pin|Verrouillage par code PIN
+h_pin_tv|Des enfants à la maison ? Quatre chiffres verrouillent des catégories, films ou chaînes. Ne les oubliez pas : personne ne peut récupérer un code PIN.
+h_clear|Effacer l'historique
+h_clear_tv|Oublie ce que vous avez regardé et cherché. Les favoris restent.
+h_art|Affiches manquantes
+h_art_tv|Il manque des images ? Elles viennent peut-être d'autres sites, qui voient alors votre adresse. Vous décidez ici.
+topic_trouble|Quand quelque chose ne va pas
+h_busy|« Utilisé sur un autre appareil »
+h_busy_tv|Votre fournisseur compte les appareils. Choisissez Fermer la session ici et l'autre peut lire.
+h_sound|Un film sans son
+h_sound_tv|Activez ceci et Stream décode lui-même le son.
+h_rate|Des mouvements saccadés
+h_rate_tv|Activez ceci pour des mouvements plus fluides. L'écran peut devenir noir un instant au début.
+h_refresh|Les nouveaux films n'apparaissent pas
+h_refresh_tv|Redemande la liste à votre fournisseur.
+h_remind_tv_alone|Appuyez sur OK sur un programme à venir et je vous le rappelle ici 5 minutes avant, si Stream est ouvert. Activez la synchronisation et votre téléphone vous prévient aussi.
+h_pin_films|Des enfants à la maison ? Quatre chiffres verrouillent des catégories ou des films. Ne les oubliez pas : personne ne peut récupérer un code PIN.
+help|Aide
+help_ball|Faites la visite ou choisissez un sujet
+hints_on|Conseils de la boule
+hints_on_desc|De temps en temps, chacun une seule fois
+hi_title|Bonjour. Je vous fais visiter ?
+hi_text_tv|Une minute. Vous pouvez quitter avec Retour.
+hi_text_ph|Une minute. Vous pouvez quitter à tout moment.
+show_me|Faire la visite
+show_this|Me montrer
+not_now|Pas maintenant
+bye_title|Je quitte le menu
+bye_text|Si vous avez besoin de moi, je suis dans Réglages, sous Aide.
+ball_menu|Que cherchez-vous ?
+your_turn|À vous
+step_of|%1$d sur %2$d
+step_next|Suivant
+step_done|Terminé
+keys_live|Haut et Bas : chaîne · Gauche : liste · Maintenir OK : dernière chaîne
+keys_film|Gauche et Droite : se déplacer · Bas : audio et sous-titres · OK : pause
+whats_new|Nouveautés
+step_close|Fermer
+ball_news|Un guide dans le menu
+ball_news_desc|Appuyez sur la boule à côté du menu et elle vous fait visiter, seulement avec ce que vous avez. Ensuite, elle est dans Réglages, sous Aide.

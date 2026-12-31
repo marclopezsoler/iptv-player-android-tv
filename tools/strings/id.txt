@@ -346,3 +346,151 @@ move_save|Simpan file
 move_done|Selesai. Semuanya telah disalin.
 move_failed|Tidak berhasil. Tidak ada yang berubah. Coba lagi.
 move_wrong|Kata sandi salah atau file rusak. Tidak ada yang berubah.
+topic_start|Mengenal aplikasi
+h_menu|Menu
+h_menu_tv|Tekan Bawah untuk membuka menu. Kembali membawa Anda ke sini dari mana saja.
+h_menu_ph|Semua bagian ada di bawah sini. Kembali membawa Anda ke bagian pertama.
+h_holdcard|Tahan OK pada gambar
+h_holdcard_tv|OK langsung memutarnya. Tahan OK untuk membuka halamannya.
+h_startlast|Mulai dengan saluran terakhir
+h_startlast_tv|Aktifkan ini dan Stream terbuka di saluran yang terakhir Anda tonton, seperti TV biasa.
+h_startlast_ph|Aktifkan ini dan Stream terbuka di saluran yang terakhir Anda tonton.
+h_profiles|Lebih dari satu sumber
+h_profiles_tv|Tambahkan channel gratis, penyedia lain, atau film Anda sendiri. Masing-masing menjadi profil, dan Anda beralih di sini.
+topic_live|TV live
+h_zap|Ganti channel
+h_zap_tv|Saat menonton, Atas dan Bawah mengganti channel.
+h_zap_ph|Ketuk gambar, lalu Channel, untuk mengganti tanpa keluar.
+h_chlist|Daftar channel di atas gambar
+h_chlist_tv|Tekan Kiri saat menonton untuk melihat daftar channel.
+h_last|Kembali ke channel sebelumnya
+h_last_tv|Tahan OK untuk berpindah antara dua channel. Pas untuk dua pertandingan.
+h_last_ph|Berpindah antara dua channel. Pas untuk dua pertandingan.
+h_station|Halaman channel
+h_station_tv|Tahan OK pada channel: acara berikutnya, favorit, daftar, kunci, atau sembunyikan.
+h_station_ph|Tahan sebuah channel: acara berikutnya, favorit, daftar, kunci, atau sembunyikan.
+h_pauselive|Jeda TV live
+h_pauselive_tv|Tekan OK, lalu jeda. Anda juga bisa mundur beberapa menit.
+h_pauselive_ph|TV live bisa dijeda. Anda juga bisa mundur beberapa menit.
+h_now|Sedang tayang
+h_now_tv|Semua yang tayang saat ini, dikelompokkan: sepak bola, olahraga, film, berita, anak, dan musik.
+h_remind|Jadwal dan pengingat
+h_remind_tv|Tekan OK pada acara nanti, dan saya ingatkan di sini 5 menit sebelumnya jika Stream terbuka. Jika sinkronisasi aktif, ponsel Anda juga memberi tahu dan bisa memasukkannya ke kalender.
+h_remind_ph|Ketuk acara nanti, dan saya beri tahu 5 menit sebelumnya, meski Stream ditutup. Saya juga bisa memasukkannya ke kalender Anda.
+h_catchup|Tayangan sebelumnya
+h_catchup_tv|Terlewat? Beberapa channel menyimpan tayangan sebelumnya. Channel itu punya tombol ini.
+topic_player|Saat memutar sesuatu
+h_tracks|Audio dan subtitel
+h_tracks_tv|Di channel tekan Kanan, di film tekan Bawah. Stream mengingat pilihan Anda untuk judul itu.
+h_tracks_ph|Pilih sekali saja. Stream mengingat pilihan Anda untuk judul itu.
+h_seek|Mundur dan maju
+h_seek_tv|Di film, Kiri dan Kanan untuk mundur dan maju. Tahan agar lebih cepat.
+h_seek_ph|Ketuk dua kali di kanan untuk maju 10 detik, di kiri untuk mundur.
+h_slide|Kecerahan dan volume
+h_slide_ph|Geser ke atas atau bawah: sisi kiri untuk kecerahan, sisi kanan untuk volume.
+h_lock|Kunci layar
+h_lock_ph|Kunci sebelum memberikan ponsel ke anak atau berbaring.
+h_pip|Jendela kecil mengambang
+h_pip_ph|Keluar dari Stream saat sesuatu diputar, dan pemutaran berlanjut di jendela kecil.
+h_sleep|Timer tidur
+h_sleep_tv|Mulai mengantuk? Setiap tekanan menambah waktu, dari 15 menit sampai 2 jam.
+h_sleep_ph|Mulai mengantuk? Setiap ketukan menambah waktu, dari 15 menit sampai 2 jam.
+h_next|Kapan “Episode berikutnya” muncul
+h_next_tv|Kredit penutupnya panjang? Pilih untuk tiap serial kapan tombol muncul, hingga 5 menit sebelum selesai.
+topic_multi|Multitampilan
+h_multi|Hingga empat sekaligus
+h_multi_tv|Hingga empat channel, film, atau episode bersamaan, jika penyedia Anda dan TV ini mampu.
+h_multi_ph|Hingga empat channel, film, atau episode bersamaan, jika penyedia Anda dan ponsel ini mampu.
+h_multibig|Tukar, dengarkan, tonton satu saja
+h_multibig_tv|Pilih gambar kecil lalu tekan OK: perbesar, dengarkan, atau tonton itu saja.
+h_multibig_ph|Ketuk gambar kecil: perbesar, dengarkan, atau tonton itu saja.
+topic_find|Mencari tontonan
+h_match|Channel mana yang menayangkan pertandingan
+h_match_tv|Ketik nama tim. Pencarian juga melihat jadwal, sekarang dan tiga hari ke depan. OK memasang pengingat.
+h_match_ph|Ketik nama tim. Pencarian juga melihat jadwal, sekarang dan tiga hari ke depan. Ketuk untuk memasang pengingat.
+h_voice|Telusuri dengan suara
+h_voice_tv|Selama belum ada yang diketik, ada mikrofon di sini. Ini memakai aplikasi suara bawaan TV Anda.
+h_voice_ph|Ketuk mikrofon lalu ucapkan. Ini memakai aplikasi suara bawaan ponsel Anda.
+h_similar|Judul serupa dan aktor yang sama
+h_similar_tv|Turun di halaman film untuk melihat judul serupa dan karya lain dari orang yang sama.
+h_similar_ph|Gulir ke bawah di halaman film untuk melihat judul serupa dan karya lain dari orang yang sama.
+topic_yours|Sesuai selera Anda
+h_fav|Favorit
+h_fav_tv|Tekan ikon hati. Favorit tampil pertama di Beranda dan di setiap bagian.
+h_fav_ph|Ketuk ikon hati. Favorit tampil pertama di Beranda dan di setiap bagian.
+h_lists|Daftar Anda sendiri
+h_lists_tv|Buat daftar, misalnya “Jumat”. Daftar itu menjadi baris di Beranda.
+h_cats|Sembunyikan dan pindahkan kategori
+h_cats_tv|Terlalu banyak kategori? Sembunyikan yang tidak pernah ditonton dan pindahkan sisanya.
+h_hide|Sembunyikan satu channel
+h_hide_tv|Channel itu hilang dari daftar. Kembalikan lewat Setelan, di bagian Katalog.
+h_look|Tata letak dan gaya
+h_look_tv|Tiga tata letak dan tiga gaya. Coba saja, tidak ada yang hilang.
+h_look_ph|Tiga gaya. Coba saja, tidak ada yang hilang.
+h_subsize|Bahasa dan ukuran subtitel
+h_subsize_tv|Sulit dibaca dari sofa? Ada tiga ukuran, dan bahasa Anda selalu aktif.
+h_subsize_ph|Tiga ukuran, dan bahasa Anda selalu aktif.
+h_shelf|Di layar utama TV
+h_shelf_tv|Lanjutkan film langsung dari layar utama TV, sebelum membuka Stream.
+topic_files|File saya
+h_addfiles|Putar film Anda sendiri
+h_addfiles_tv|Dari komputer di rumah, drive USB, atau TV ini. Pilih Tambahkan profil, lalu File saya.
+h_addfiles_ph|Dari komputer di rumah atau ponsel ini. Pilih Tambahkan profil, lalu File saya.
+h_sharefiles|Bagikan antarperangkat Anda
+h_sharefiles_tv|Buka folder lalu pilih “Bagikan ke perangkat saya”. Setelah itu ponsel Anda juga bisa memutarnya.
+h_sharefiles_ph|Buka folder lalu pilih “Bagikan ke perangkat saya”. Setelah itu TV bisa memutar film dari ponsel ini.
+topic_devices|Ponsel dan TV bersama
+h_send|Kirim dari ponsel ke TV
+h_send_tv|Buka ini sekali lalu pilih “Putar di TV” di ponsel. Sejak itu ponsel bisa mengirim film ke sini.
+h_send_ph|Mengirim yang sedang Anda tonton ke Stream di TV.
+h_arrive|Saat TV sedang dipakai
+h_arrive_tv|Pilih yang terjadi saat ponsel mengirim sesuatu: tanya, ganti, atau tambahkan ke multitampilan.
+h_sync|Mulai di sini, selesaikan di sana
+h_sync_tv|Buka ini sekali di kedua perangkat. Favorit, daftar, dan posisi terakhir akan tetap sama.
+h_move|Pindah ke perangkat baru
+h_move_tv|TV baru? Ekspor membawa login, favorit, daftar, dan histori Anda ke sana. Lakukan sebelum mereset yang lama.
+h_move_ph|Ponsel baru? Ekspor membawa login, favorit, daftar, dan histori Anda ke sana. Lakukan sebelum mereset yang lama.
+h_calendar|Pengingat di kalender Anda
+h_calendar_tv|Jika sinkronisasi aktif, pengingat yang dipasang di sini juga masuk ke kalender yang Anda pilih di Stream di ponsel.
+h_calendar_ph|Saya bisa memasukkan pengingat ke kalender di ponsel ini, termasuk kalender keluarga.
+topic_private|Pribadi dan aman
+h_pin|Kunci PIN
+h_pin_tv|Ada anak di rumah? Empat angka mengunci kategori, film, atau channel. Jangan sampai lupa: tidak ada yang bisa memulihkan PIN.
+h_clear|Hapus histori tontonan
+h_clear_tv|Melupakan yang Anda tonton dan cari. Favorit tetap ada.
+h_art|Poster tidak muncul
+h_art_tv|Gambar tidak muncul? Mungkin asalnya dari situs lain, yang lalu dapat melihat alamat Anda. Anda yang menentukan di sini.
+topic_trouble|Saat ada masalah
+h_busy|“Sedang digunakan di perangkat lain”
+h_busy_tv|Penyedia Anda menghitung perangkat. Pilih Tutup sesi di sini, dan perangkat lain bisa memutar.
+h_sound|Film tanpa suara
+h_sound_tv|Aktifkan ini dan Stream mendekode suaranya sendiri.
+h_rate|Gerakan tidak mulus
+h_rate_tv|Aktifkan ini agar gerakan lebih mulus. Layar mungkin menjadi hitam sejenak di awal.
+h_refresh|Film baru tidak muncul
+h_refresh_tv|Meminta lagi daftarnya dari penyedia Anda.
+h_remind_tv_alone|Tekan OK pada acara nanti, dan saya ingatkan di sini 5 menit sebelumnya jika Stream terbuka. Aktifkan sinkronisasi dan ponsel Anda juga memberi tahu.
+h_pin_films|Ada anak di rumah? Empat angka mengunci kategori atau film. Jangan sampai lupa: tidak ada yang bisa memulihkan PIN.
+help|Bantuan
+help_ball|Ajak saya berkeliling, atau pilih topik
+hints_on|Petunjuk dari si bola
+hints_on_desc|Sesekali, masing-masing hanya sekali
+hi_title|Hai. Mau saya ajak berkeliling?
+hi_text_tv|Satu menit saja. Tekan Kembali untuk keluar.
+hi_text_ph|Satu menit saja. Anda bisa keluar kapan saja.
+show_me|Ajak berkeliling
+show_this|Tunjukkan
+not_now|Nanti saja
+bye_title|Saya pamit dari menu
+bye_text|Jika perlu, saya ada di Setelan, di bagian Bantuan.
+ball_menu|Apa yang Anda cari?
+your_turn|Giliran Anda
+step_of|%1$d dari %2$d
+step_next|Berikutnya
+step_done|Selesai
+keys_live|Atas dan Bawah: channel · Kiri: daftar · Tahan OK: channel sebelumnya
+keys_film|Kiri dan Kanan: geser · Bawah: audio dan subtitel · OK: jeda
+whats_new|Yang baru
+step_close|Tutup
+ball_news|Pemandu di menu
+ball_news_desc|Tekan bola di samping menu dan ia mengajak Anda berkeliling, hanya dengan yang Anda punya. Nanti ia ada di Setelan, di bagian Bantuan.

@@ -346,3 +346,151 @@ move_save|Guardar el archivo
 move_done|Listo. Se ha copiado todo.
 move_failed|No ha funcionado. No se ha cambiado nada. Vuelve a intentarlo.
 move_wrong|Contraseña incorrecta o archivo dañado. No se ha cambiado nada.
+topic_start|Moverse por la app
+h_menu|El menú
+h_menu_tv|Pulsa Abajo para ir al menú. Atrás te trae aquí desde cualquier sitio.
+h_menu_ph|Todas las secciones están aquí abajo. Atrás vuelve a la primera.
+h_holdcard|Mantén pulsado OK en una imagen
+h_holdcard_tv|OK lo pone directamente. Mantén pulsado OK para abrir su ficha.
+h_startlast|Empezar con el último canal
+h_startlast_tv|Actívalo y Stream se abrirá en el último canal que viste, como una tele normal.
+h_startlast_ph|Actívalo y Stream se abrirá en el último canal que viste.
+h_profiles|Más de una fuente
+h_profiles_tv|Añade canales gratuitos, otro proveedor o tus propias películas. Cada fuente es un perfil, y aquí cambias de uno a otro.
+topic_live|TV en directo
+h_zap|Cambiar de canal
+h_zap_tv|Mientras ves la tele, Arriba y Abajo cambian de canal.
+h_zap_ph|Toca la imagen y luego Canales para cambiar sin salir.
+h_chlist|Lista de canales sobre la imagen
+h_chlist_tv|Pulsa Izquierda mientras ves un canal para abrir la lista.
+h_last|Volver al último canal
+h_last_tv|Mantén pulsado OK para saltar entre dos canales. Ideal para dos partidos.
+h_last_ph|Salta entre dos canales. Ideal para dos partidos.
+h_station|Ficha del canal
+h_station_tv|Mantén pulsado OK en un canal: qué ponen después, favoritos, listas, bloquear u ocultar.
+h_station_ph|Mantén pulsado un canal: qué ponen después, favoritos, listas, bloquear u ocultar.
+h_pauselive|Pausar el directo
+h_pauselive_tv|Pulsa OK y luego pausa. También puedes retroceder unos minutos.
+h_pauselive_ph|El directo se puede pausar. También puedes retroceder unos minutos.
+h_now|Ahora en la tele
+h_now_tv|Todo lo que ponen ahora mismo, ordenado en fútbol, deportes, películas, noticias, infantil y música.
+h_remind|Guía y recordatorios
+h_remind_tv|Pulsa OK en algo que empiece más tarde y te aviso aquí 5 minutos antes, si Stream está abierto. Con la sincronización activada, tu móvil también te avisa y puede ponerlo en tu calendario.
+h_remind_ph|Toca algo que empiece más tarde y te aviso 5 minutos antes, incluso con Stream cerrado. También puedo ponerlo en tu calendario.
+h_catchup|Programas anteriores
+h_catchup_tv|¿Te lo has perdido? Algunos canales guardan los programas anteriores. Tienen este botón.
+topic_player|Mientras se reproduce
+h_tracks|Audio y subtítulos
+h_tracks_tv|En un canal pulsa Derecha; en una película, Abajo. Stream recuerda lo que eliges para ese título.
+h_tracks_ph|Elige una vez. Stream recuerda lo que eliges para ese título.
+h_seek|Avanzar y retroceder
+h_seek_tv|En una película, Izquierda y Derecha retroceden y avanzan. Mantén pulsado para ir más rápido.
+h_seek_ph|Toca dos veces a la derecha para avanzar 10 segundos, o a la izquierda para retroceder.
+h_slide|Brillo y volumen
+h_slide_ph|Desliza arriba o abajo: a la izquierda, el brillo; a la derecha, el volumen.
+h_lock|Bloquear la pantalla
+h_lock_ph|Bloquéala antes de dejarle el móvil a un niño o de tumbarte.
+h_pip|Ventanita flotante
+h_pip_ph|Sal de Stream mientras se reproduce algo y seguirá en una ventana pequeña.
+h_sleep|Temporizador
+h_sleep_tv|¿Te duermes? Cada pulsación añade tiempo, de 15 minutos a 2 horas.
+h_sleep_ph|¿Te duermes? Cada toque añade tiempo, de 15 minutos a 2 horas.
+h_next|Cuándo sale «Episodio siguiente»
+h_next_tv|¿Créditos largos? Elige para cada serie cuándo sale el botón, hasta 5 minutos antes del final.
+topic_multi|Multipantalla
+h_multi|Hasta cuatro a la vez
+h_multi_tv|Hasta cuatro canales, películas o episodios a la vez, si tu proveedor y esta tele lo permiten.
+h_multi_ph|Hasta cuatro canales, películas o episodios a la vez, si tu proveedor y este móvil lo permiten.
+h_multibig|Cambiar, escuchar, ver solo uno
+h_multibig_tv|Elige una imagen pequeña y pulsa OK: ponla en grande, escúchala o ve solo esa.
+h_multibig_ph|Toca una imagen pequeña: ponla en grande, escúchala o ve solo esa.
+topic_find|Encontrar cosas
+h_match|En qué canal dan el partido
+h_match_tv|Escribe un equipo. La búsqueda también mira la guía, ahora y en los próximos tres días. OK pone un recordatorio.
+h_match_ph|Escribe un equipo. La búsqueda también mira la guía, ahora y en los próximos tres días. Toca para poner un recordatorio.
+h_voice|Buscar por voz
+h_voice_tv|Si no hay nada escrito, aquí tienes un micrófono. Usa la app de voz de tu tele.
+h_voice_ph|Toca el micrófono y dilo. Usa la app de voz de tu móvil.
+h_similar|Títulos parecidos y mismos actores
+h_similar_tv|Baja en la ficha de una película para ver títulos parecidos y más con la misma gente.
+h_similar_ph|Desliza hacia abajo en la ficha de una película para ver títulos parecidos y más con la misma gente.
+topic_yours|A tu gusto
+h_fav|Favoritos
+h_fav_tv|Pulsa el corazón. Los favoritos salen primero en Inicio y en cada sección.
+h_fav_ph|Toca el corazón. Los favoritos salen primero en Inicio y en cada sección.
+h_lists|Tus propias listas
+h_lists_tv|Crea una lista, por ejemplo «Viernes». Será una fila en Inicio.
+h_cats|Ocultar y mover categorías
+h_cats_tv|¿Demasiadas categorías? Oculta las que nunca ves y mueve el resto.
+h_hide|Ocultar un canal
+h_hide_tv|Desaparece de las listas. Lo recuperas en Ajustes, en Catálogo.
+h_look|Vista y estilo
+h_look_tv|Tres vistas y tres estilos. Pruébalos, no se pierde nada.
+h_look_ph|Tres estilos. Pruébalos, no se pierde nada.
+h_subsize|Idioma y tamaño de los subtítulos
+h_subsize_tv|¿Cuesta leerlos desde el sofá? Tres tamaños, y siempre en tu idioma.
+h_subsize_ph|Tres tamaños, y siempre en tu idioma.
+h_shelf|En la pantalla de inicio del televisor
+h_shelf_tv|Sigue con una película desde la pantalla de inicio del televisor, antes de abrir Stream.
+topic_files|Mis archivos
+h_addfiles|Ve tus propias películas
+h_addfiles_tv|De un ordenador de casa, una memoria USB o esta tele. Elige Añadir perfil y luego Mis archivos.
+h_addfiles_ph|De un ordenador de casa o de este móvil. Elige Añadir perfil y luego Mis archivos.
+h_sharefiles|Compártelas entre tus dispositivos
+h_sharefiles_tv|Abre una carpeta y elige «Compartir con mis dispositivos». Así tu móvil también las reproduce.
+h_sharefiles_ph|Abre una carpeta y elige «Compartir con mis dispositivos». Así la tele reproduce las películas de este móvil.
+topic_devices|Móvil y tele juntos
+h_send|Enviar del móvil a la tele
+h_send_tv|Abre esto una vez y elige «Reproducir en la tele» en tu móvil. Desde entonces, envía películas aquí.
+h_send_ph|Envía lo que estás viendo a Stream en tu tele.
+h_arrive|Cuando la tele ya está ocupada
+h_arrive_tv|Elige qué pasa cuando un móvil envía algo: preguntar, sustituir o añadirlo en multipantalla.
+h_sync|Empieza aquí, termina allí
+h_sync_tv|Abre esto una vez en los dos dispositivos. Los favoritos, las listas y el punto donde lo dejaste serán los mismos.
+h_move|Pasar a un dispositivo nuevo
+h_move_tv|¿Tele nueva? Exportar lleva allí tus accesos, favoritos, listas e historial. Hazlo antes de restablecer la vieja.
+h_move_ph|¿Móvil nuevo? Exportar lleva allí tus accesos, favoritos, listas e historial. Hazlo antes de restablecer el viejo.
+h_calendar|Recordatorios en tu calendario
+h_calendar_tv|Con la sincronización activada, los recordatorios que pones aquí también van al calendario que elegiste en Stream en tu móvil.
+h_calendar_ph|Puedo poner recordatorios en un calendario de este móvil, también en uno familiar.
+topic_private|Privado y seguro
+h_pin|Bloqueo con PIN
+h_pin_tv|¿Niños en casa? Cuatro cifras bloquean categorías, películas o canales. No las olvides: nadie puede recuperar un PIN.
+h_clear|Borrar el historial
+h_clear_tv|Olvida lo que has visto y buscado. Los favoritos se quedan.
+h_art|Faltan carteles
+h_art_tv|¿Faltan imágenes? Pueden venir de otras webs, que entonces ven tu dirección. Aquí decides tú.
+topic_trouble|Cuando algo falla
+h_busy|«En uso en otro dispositivo»
+h_busy_tv|Tu proveedor cuenta los dispositivos. Cierra la sesión aquí y el otro ya podrá reproducir.
+h_sound|Una película sin sonido
+h_sound_tv|Actívalo y Stream decodificará el sonido por su cuenta.
+h_rate|El movimiento no es fluido
+h_rate_tv|Actívalo para un movimiento más fluido. La pantalla puede quedarse negra un momento al principio.
+h_refresh|No salen películas nuevas
+h_refresh_tv|Vuelve a pedir la lista a tu proveedor.
+h_remind_tv_alone|Pulsa OK en algo que empiece más tarde y te aviso aquí 5 minutos antes, si Stream está abierto. Activa la sincronización y tu móvil también te avisará.
+h_pin_films|¿Niños en casa? Cuatro cifras bloquean categorías o películas. No las olvides: nadie puede recuperar un PIN.
+help|Ayuda
+help_ball|Enséñame la app o elige un tema
+hints_on|Consejos del balón
+hints_on_desc|De vez en cuando, cada uno solo una vez
+hi_title|Hola. ¿Te enseño la app?
+hi_text_tv|Un minuto. Puedes salir con Atrás.
+hi_text_ph|Un minuto. Puedes salir cuando quieras.
+show_me|Enséñame la app
+show_this|Muéstramelo
+not_now|Ahora no
+bye_title|Ahora me voy del menú
+bye_text|Si me necesitas, estoy en Ajustes, en Ayuda.
+ball_menu|¿Qué buscas?
+your_turn|Te toca
+step_of|%1$d de %2$d
+step_next|Siguiente
+step_done|Listo
+keys_live|Arriba y Abajo: canal · Izquierda: lista · Mantener OK: último canal
+keys_film|Izquierda y Derecha: moverse · Abajo: audio y subtítulos · OK: pausa
+whats_new|Novedades
+step_close|Cerrar
+ball_news|Un ayudante en el menú
+ball_news_desc|Pulsa el balón que hay junto al menú y te enseñará la app, solo con lo que tienes. Después lo encontrarás en Ajustes, en Ayuda.

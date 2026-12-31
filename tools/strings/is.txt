@@ -346,3 +346,151 @@ move_save|Vista skrána
 move_done|Búið. Allt hefur verið afritað.
 move_failed|Það tókst ekki. Engu var breytt. Reyndu aftur.
 move_wrong|Rangt lykilorð eða skemmd skrá. Engu var breytt.
+topic_start|Að rata um
+h_menu|Valmyndin
+h_menu_tv|Ýttu á Niður til að fá valmyndina. Til baka færir þig hingað hvaðan sem er.
+h_menu_ph|Allir hlutar eru hér niðri. Til baka fer í þann fyrsta.
+h_holdcard|Haltu OK inni á mynd
+h_holdcard_tv|OK heldur beint áfram með hana. Haltu OK inni til að opna síðuna í staðinn.
+h_startlast|Byrja á síðustu rás
+h_startlast_tv|Kveiktu á þessu og Stream opnast á rásinni sem þú horfðir síðast á, eins og venjulegt sjónvarp.
+h_startlast_ph|Kveiktu á þessu og Stream opnast á rásinni sem þú horfðir síðast á.
+h_profiles|Fleiri en ein veita
+h_profiles_tv|Bættu við ókeypis rásum, annarri þjónustuveitu eða eigin kvikmyndum. Hvert um sig er prófíll og þú skiptir hér.
+topic_live|Bein útsending
+h_zap|Skipta um rás
+h_zap_tv|Þegar þú horfir skipta Upp og Niður um rás.
+h_zap_ph|Ýttu á myndina og svo á Rásir til að skipta án þess að fara út.
+h_chlist|Rásalisti yfir myndinni
+h_chlist_tv|Ýttu á Vinstri á meðan þú horfir til að fá rásalistann.
+h_last|Aftur á fyrri rás
+h_last_tv|Haltu OK inni til að hoppa á milli tveggja rása. Gott þegar tveir leikir eru í gangi.
+h_last_ph|Hoppar á milli tveggja rása. Gott þegar tveir leikir eru í gangi.
+h_station|Síða rásar
+h_station_tv|Haltu OK inni á rás: hvað er næst, uppáhald, listar, læsa eða fela.
+h_station_ph|Haltu rás inni: hvað er næst, uppáhald, listar, læsa eða fela.
+h_pauselive|Gera hlé á beinni útsendingu
+h_pauselive_tv|Ýttu á OK og svo á hlé. Þú getur líka farið nokkrar mínútur til baka.
+h_pauselive_ph|Hægt er að gera hlé á beinni útsendingu. Þú getur líka farið nokkrar mínútur til baka.
+h_now|Núna í sjónvarpinu
+h_now_tv|Allt sem er í gangi núna, flokkað í fótbolta, íþróttir, kvikmyndir, fréttir, börn og tónlist.
+h_remind|Dagskrá og áminningar
+h_remind_tv|Ýttu á OK á eitthvað síðar og ég minni þig á það hér 5 mínútum áður, ef Stream er opið. Sé kveikt á samstillingu lætur síminn líka vita og getur sett það í dagatalið þitt.
+h_remind_ph|Ýttu á eitthvað síðar og ég læt vita 5 mínútum áður, líka þegar Stream er lokað. Ég get líka sett það í dagatalið þitt.
+h_catchup|Liðnir dagskrárliðir
+h_catchup_tv|Misstirðu af því? Sumar rásir geyma liðna dagskrárliði. Þær eru með þennan hnapp.
+topic_player|Á meðan eitthvað spilast
+h_tracks|Hljóð og skjátextar
+h_tracks_tv|Ýttu á Hægri á rás, á Niður í kvikmynd. Stream man valið þitt fyrir þann titil.
+h_tracks_ph|Veldu einu sinni. Stream man valið þitt fyrir þann titil.
+h_seek|Hoppa fram og til baka
+h_seek_tv|Í kvikmynd spóla Vinstri og Hægri. Haltu inni til að fara hraðar.
+h_seek_ph|Ýttu tvisvar hægra megin til að fara 10 sekúndur áfram, vinstra megin til að fara til baka.
+h_slide|Birtustig og hljóðstyrkur
+h_slide_ph|Strjúktu upp eða niður: vinstra megin fyrir birtustig, hægra megin fyrir hljóðstyrk.
+h_lock|Læsa skjánum
+h_lock_ph|Læstu honum áður en þú réttir barni símann eða leggst út af.
+h_pip|Lítill fljótandi gluggi
+h_pip_ph|Farðu úr Stream á meðan eitthvað spilast og það heldur áfram í litlum glugga.
+h_sleep|Svefntímastillir
+h_sleep_tv|Ertu að sofna? Hver ýting bætir við tíma, frá 15 mínútum upp í 2 klukkustundir.
+h_sleep_ph|Ertu að sofna? Hver ýting bætir við tíma, frá 15 mínútum upp í 2 klukkustundir.
+h_next|Þegar „Næsti þáttur“ birtist
+h_next_tv|Langur kreditlisti? Veldu fyrir hverja þáttaröð hvenær hnappurinn birtist, allt að 5 mínútum fyrir lok.
+topic_multi|Margar rásir
+h_multi|Allt að fjórar í einu
+h_multi_tv|Allt að fjórar rásir, kvikmyndir eða þættir saman, ef þjónustuveitan og þetta sjónvarp ráða við það.
+h_multi_ph|Allt að fjórar rásir, kvikmyndir eða þættir saman, ef þjónustuveitan og þessi sími ráða við það.
+h_multibig|Skipta, hlusta, horfa á eina
+h_multibig_tv|Veldu litla mynd og ýttu á OK: stækkaðu hana, hlustaðu á hana eða horfðu aðeins á hana.
+h_multibig_ph|Ýttu á litla mynd: stækkaðu hana, hlustaðu á hana eða horfðu aðeins á hana.
+topic_find|Að finna efni
+h_match|Á hvaða rás er leikurinn
+h_match_tv|Sláðu inn lið. Leitin skoðar líka dagskrána, núna og næstu þrjá daga. OK stillir áminningu.
+h_match_ph|Sláðu inn lið. Leitin skoðar líka dagskrána, núna og næstu þrjá daga. Ýttu til að fá áminningu.
+h_voice|Raddleit
+h_voice_tv|Þegar ekkert er skrifað er hljóðnemi hér. Hann notar talforrit sjónvarpsins sjálfs.
+h_voice_ph|Ýttu á hljóðnemann og segðu það. Hann notar talforrit símans sjálfs.
+h_similar|Svipaðir titlar og sömu leikarar
+h_similar_tv|Farðu niður á síðu kvikmyndar til að sjá svipaða titla og meira með sama fólki.
+h_similar_ph|Skrunaðu niður á síðu kvikmyndar til að sjá svipaða titla og meira með sama fólki.
+topic_yours|Gerðu það að þínu
+h_fav|Uppáhald
+h_fav_tv|Ýttu á hjartað. Uppáhald kemur fremst á Heim og í hverjum hluta.
+h_fav_ph|Ýttu á hjartað. Uppáhald kemur fremst á Heim og í hverjum hluta.
+h_lists|Þínir eigin listar
+h_lists_tv|Búðu til lista, t.d. „Föstudagur“. Hann verður að röð á Heim.
+h_cats|Fela og færa flokka
+h_cats_tv|Of margir flokkar? Feldu það sem þú horfir aldrei á og færðu hina.
+h_hide|Fela eina rás
+h_hide_tv|Hún hverfur af listunum. Í Stillingar, undir Efnisskrá, færðu hana aftur.
+h_look|Uppröðun og stíll
+h_look_tv|Þrjár uppraðanir og þrír stílar. Prófaðu, ekkert glatast.
+h_look_ph|Þrír stílar. Prófaðu, ekkert glatast.
+h_subsize|Tungumál og stærð skjátexta
+h_subsize_tv|Erfitt að lesa úr sófanum? Þrjár stærðir og tungumálið þitt alltaf á.
+h_subsize_ph|Þrjár stærðir og tungumálið þitt alltaf á.
+h_shelf|Á heimaskjá sjónvarpsins
+h_shelf_tv|Haltu áfram með kvikmynd af heimaskjá sjónvarpsins, áður en þú opnar Stream.
+topic_files|Mínar skrár
+h_addfiles|Spila þínar eigin kvikmyndir
+h_addfiles_tv|Úr tölvu heima, af USB-drifi eða úr þessu sjónvarpi. Veldu Bæta við prófíl og svo Mínar skrár.
+h_addfiles_ph|Úr tölvu heima eða þessum síma. Veldu Bæta við prófíl og svo Mínar skrár.
+h_sharefiles|Deila þeim milli tækjanna þinna
+h_sharefiles_tv|Opnaðu möppu og veldu „Deila með tækjunum mínum“. Þá getur síminn líka spilað þær.
+h_sharefiles_ph|Opnaðu möppu og veldu „Deila með tækjunum mínum“. Þá spilar sjónvarpið kvikmyndir símans.
+topic_devices|Sími og sjónvarp saman
+h_send|Senda úr símanum í sjónvarpið
+h_send_tv|Opnaðu þetta einu sinni og veldu „Spila í sjónvarpinu“ í símanum. Eftir það sendir hann kvikmyndir hingað.
+h_send_ph|Sendir það sem þú horfir á í Stream í sjónvarpinu þínu.
+h_arrive|Þegar sjónvarpið er upptekið
+h_arrive_tv|Veldu hvað gerist þegar sími sendir eitthvað: spyrja, skipta út eða bæta við Margar rásir.
+h_sync|Byrjaðu hér, kláraðu þar
+h_sync_tv|Opnaðu þetta einu sinni í báðum tækjum. Uppáhald, listar og hvar þú hættir haldast eins.
+h_move|Flytja í nýtt tæki
+h_move_tv|Nýtt sjónvarp? Flytja út fer með innskráningar, uppáhald, lista og feril þangað. Gerðu það áður en þú núllstillir það gamla.
+h_move_ph|Nýr sími? Flytja út fer með innskráningar, uppáhald, lista og feril þangað. Gerðu það áður en þú núllstillir þann gamla.
+h_calendar|Áminningar í dagatalinu þínu
+h_calendar_tv|Sé kveikt á samstillingu fara áminningar héðan líka í dagatalið sem þú valdir í Stream í símanum.
+h_calendar_ph|Ég get sett áminningar í dagatal í þessum síma, líka fjölskyldudagatal.
+topic_private|Einkamál og öryggi
+h_pin|PIN-lás
+h_pin_tv|Börn á heimilinu? Fjórir tölustafir læsa flokkum, kvikmyndum eða rásum. Ekki gleyma þeim: enginn getur endurheimt PIN-númer.
+h_clear|Hreinsa áhorfsferil
+h_clear_tv|Gleymir því sem þú horfðir á og leitaðir að. Uppáhald helst.
+h_art|Veggspjöld vantar
+h_art_tv|Vantar myndir? Þær koma stundum af öðrum vefjum, sem sjá þá vistfangið þitt. Þú ræður því hér.
+topic_trouble|Þegar eitthvað er að
+h_busy|„Í notkun í öðru tæki“
+h_busy_tv|Þjónustuveitan þín telur tæki. Veldu Loka lotu hér og þá getur hitt tækið spilað.
+h_sound|Kvikmynd án hljóðs
+h_sound_tv|Kveiktu á þessu og Stream afkóðar hljóðið sjálft.
+h_rate|Hreyfingar sem hökta
+h_rate_tv|Kveiktu á þessu fyrir mýkri hreyfingar. Skjárinn getur orðið svartur í smástund í byrjun.
+h_refresh|Nýjar kvikmyndir birtast ekki
+h_refresh_tv|Biður þjónustuveituna aftur um listann.
+h_remind_tv_alone|Ýttu á OK á eitthvað síðar og ég minni þig á það hér 5 mínútum áður, ef Stream er opið. Kveiktu á samstillingu og síminn lætur líka vita.
+h_pin_films|Börn á heimilinu? Fjórir tölustafir læsa flokkum eða kvikmyndum. Ekki gleyma þeim: enginn getur endurheimt PIN-númer.
+help|Hjálp
+help_ball|Sýndu mér um, eða veldu efni
+hints_on|Ábendingar frá boltanum
+hints_on_desc|Öðru hverju, hver aðeins einu sinni
+hi_title|Hæ. Á ég að sýna þér um?
+hi_text_tv|Ein mínúta. Þú getur hætt með Til baka.
+hi_text_ph|Ein mínúta. Þú getur hætt hvenær sem er.
+show_me|Sýndu mér um
+show_this|Sýndu mér
+not_now|Ekki núna
+bye_title|Nú fer ég úr valmyndinni
+bye_text|Ef þú þarft á mér að halda er ég í Stillingar, undir Hjálp.
+ball_menu|Að hverju ertu að leita?
+your_turn|Þú átt leik
+step_of|%1$d af %2$d
+step_next|Áfram
+step_done|Búið
+keys_live|Upp og Niður: rás · Vinstri: listi · Halda OK inni: fyrri rás
+keys_film|Vinstri og Hægri: spóla · Niður: hljóð og skjátextar · OK: hlé
+whats_new|Nýjungar
+step_close|Loka
+ball_news|Hjálpari í valmyndinni
+ball_news_desc|Ýttu á boltann við hlið valmyndarinnar og hann sýnir þér um, aðeins það sem þú ert með. Síðar finnurðu hann í Stillingar, undir Hjálp.

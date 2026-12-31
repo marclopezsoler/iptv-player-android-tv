@@ -346,3 +346,151 @@ move_save|Fájl mentése
 move_done|Kész. Minden át lett másolva.
 move_failed|Nem sikerült. Semmi sem változott. Próbálja újra.
 move_wrong|Hibás jelszó vagy sérült fájl. Semmi sem változott.
+topic_start|Eligazodás
+h_menu|A menü
+h_menu_tv|A menühöz nyomd meg a Le gombot. A Vissza bárhonnan ide hoz.
+h_menu_ph|Minden rész itt van lent. A Vissza az elsőhöz visz.
+h_holdcard|Tartsd nyomva az OK-t egy képen
+h_holdcard_tv|Az OK rögtön lejátssza. Ha nyomva tartod az OK-t, az oldala nyílik meg.
+h_startlast|Indítás az utolsó csatornával
+h_startlast_tv|Kapcsold be, és a Stream a legutóbb nézett csatornán nyílik meg, mint egy hagyományos tévé.
+h_startlast_ph|Kapcsold be, és a Stream a legutóbb nézett csatornán nyílik meg.
+h_profiles|Több forrás
+h_profiles_tv|Adj hozzá ingyenes csatornákat, másik szolgáltatót vagy saját filmeket. Mindegyik egy profil, és itt válthatsz köztük.
+topic_live|Élő tévé
+h_zap|Csatornaváltás
+h_zap_tv|Nézés közben a Fel és a Le gomb csatornát vált.
+h_zap_ph|Koppints a képre, majd a Csatornák gombra, és kilépés nélkül válthatsz.
+h_chlist|Csatornalista a kép fölött
+h_chlist_tv|Nézés közben nyomd meg a Bal gombot a csatornák listájához.
+h_last|Vissza az előző csatornára
+h_last_tv|Tartsd nyomva az OK-t, és két csatorna között ugrálhatsz. Két meccshez ideális.
+h_last_ph|Két csatorna között ugrál. Két meccshez ideális.
+h_station|A csatorna oldala
+h_station_tv|Tartsd nyomva az OK-t egy csatornán: mi következik, kedvencek, listák, zárolás vagy elrejtés.
+h_station_ph|Tarts lenyomva egy csatornát: mi következik, kedvencek, listák, zárolás vagy elrejtés.
+h_pauselive|Az élő adás megállítása
+h_pauselive_tv|Nyomj OK-t, majd szünetet. Néhány percet vissza is léphetsz.
+h_pauselive_ph|Az élő adás megállítható. Néhány percet vissza is léphetsz.
+h_now|Most a tévében
+h_now_tv|Minden, ami most megy: futball, sport, filmek, hírek, gyerekek és zene szerint rendezve.
+h_remind|Műsorújság és emlékeztetők
+h_remind_tv|Nyomj OK-t egy későbbi műsoron, és 5 perccel előtte itt emlékeztetlek, ha a Stream meg van nyitva. Bekapcsolt szinkronizálással a telefonod is szól, és a naptáradba is beírhatja.
+h_remind_ph|Koppints egy későbbi műsorra, és 5 perccel előtte szólok, akkor is, ha a Stream be van zárva. A naptáradba is beírhatom.
+h_catchup|Korábbi műsorok
+h_catchup_tv|Lemaradtál róla? Egyes csatornák megőrzik a korábbi műsorokat. Ezeknél látod ezt a gombot.
+topic_player|Lejátszás közben
+h_tracks|Hang és feliratok
+h_tracks_tv|Csatornánál a Jobb, filmnél a Le gombot nyomd meg. A Stream megjegyzi, mit választottál az adott címhez.
+h_tracks_ph|Válassz egyszer. A Stream megjegyzi az adott címhez.
+h_seek|Ugrás vissza és előre
+h_seek_tv|Filmben a Bal és a Jobb gombbal léptethetsz. Nyomva tartva gyorsabb.
+h_seek_ph|Koppints duplán jobb oldalt, és 10 másodpercet ugrik előre, bal oldalt pedig vissza.
+h_slide|Fényerő és hangerő
+h_slide_ph|Húzd az ujjad fel vagy le: bal oldalt a fényerő, jobb oldalt a hangerő.
+h_lock|Képernyő zárolása
+h_lock_ph|Zárold, mielőtt gyerek kezébe adod a telefont, vagy lefekszel.
+h_pip|Kis lebegő ablak
+h_pip_ph|Ha lejátszás közben kilépsz a Streamből, egy kis ablakban megy tovább.
+h_sleep|Elalvási időzítő
+h_sleep_tv|Elalszol? Minden gombnyomás időt ad hozzá, 15 perctől 2 óráig.
+h_sleep_ph|Elalszol? Minden koppintás időt ad hozzá, 15 perctől 2 óráig.
+h_next|Mikor jöjjön a „Következő rész”
+h_next_tv|Hosszú a stáblista? Sorozatonként megadhatod, mikor jelenjen meg a gomb, legfeljebb 5 perccel a vége előtt.
+topic_multi|Több csatorna
+h_multi|Akár négy egyszerre
+h_multi_tv|Akár négy csatorna, film vagy rész együtt, ha a szolgáltatód és ez a tévé is bírja.
+h_multi_ph|Akár négy csatorna, film vagy rész együtt, ha a szolgáltatód és ez a telefon is bírja.
+h_multibig|Csere, hang, csak az egyik
+h_multibig_tv|Válassz egy kis képet, és nyomj OK-t: nagyítsd fel, hallgasd, vagy nézd csak azt.
+h_multibig_ph|Koppints egy kis képre: nagyítsd fel, hallgasd, vagy nézd csak azt.
+topic_find|Keresés
+h_match|Melyik csatornán megy a meccs
+h_match_tv|Írj be egy csapatot. A keresés a műsorújságot is nézi, most és a következő három napban. Az OK emlékeztetőt állít be.
+h_match_ph|Írj be egy csapatot. A keresés a műsorújságot is nézi, most és a következő három napban. Koppints az emlékeztetőhöz.
+h_voice|Hangalapú keresés
+h_voice_tv|Amíg nem írsz be semmit, itt vár egy mikrofon. A tévéd saját beszédfelismerőjét használja.
+h_voice_ph|Koppints a mikrofonra, és mondd ki. A telefonod saját beszédfelismerőjét használja.
+h_similar|Hasonló címek, azonos színészek
+h_similar_tv|Egy film oldalán lejjebb hasonló címeket találsz, és továbbiakat ugyanazokkal az emberekkel.
+h_similar_ph|Egy film oldalán lejjebb görgetve hasonló címeket találsz, és továbbiakat ugyanazokkal az emberekkel.
+topic_yours|Szabd magadra
+h_fav|Kedvencek
+h_fav_tv|Nyomd meg a szívet. A kedvencek elöl vannak a Főoldalon és minden részben.
+h_fav_ph|Koppints a szívre. A kedvencek elöl vannak a Főoldalon és minden részben.
+h_lists|Saját listák
+h_lists_tv|Készíts egy listát, például „Péntek” néven. Külön sor lesz a Főoldalon.
+h_cats|Kategóriák elrejtése, rendezése
+h_cats_tv|Túl sok a kategória? Rejtsd el, amit sosem nézel, a többit pedig rendezd át.
+h_hide|Egy csatorna elrejtése
+h_hide_tv|Eltűnik a listákból. A Beállítások „Katalógus” részében visszahozhatod.
+h_look|Elrendezés és stílus
+h_look_tv|Három elrendezés és három stílus. Próbáld ki őket, semmi sem vész el.
+h_look_ph|Három stílus. Próbáld ki őket, semmi sem vész el.
+h_subsize|Felirat nyelve és mérete
+h_subsize_tv|Nehéz elolvasni a kanapéról? Három méret, és a te nyelved mindig bekapcsolva.
+h_subsize_ph|Három méret, és a te nyelved mindig bekapcsolva.
+h_shelf|A tévé kezdőképernyőjén
+h_shelf_tv|Folytass egy filmet a tévé saját kezdőképernyőjéről, még a Stream megnyitása előtt.
+topic_files|Saját fájlok
+h_addfiles|Játszd le a saját filmjeidet
+h_addfiles_tv|Otthoni számítógépről, pendrive-ról vagy erről a tévéről. Válaszd a „Profil hozzáadása”, majd a „Saját fájlok” lehetőséget.
+h_addfiles_ph|Otthoni számítógépről vagy erről a telefonról. Válaszd a „Profil hozzáadása”, majd a „Saját fájlok” lehetőséget.
+h_sharefiles|Megosztás az eszközeid között
+h_sharefiles_tv|Nyiss meg egy mappát, és válaszd ezt: „Megosztás az eszközeimmel”. Így a telefonod is lejátssza őket.
+h_sharefiles_ph|Nyiss meg egy mappát, és válaszd ezt: „Megosztás az eszközeimmel”. Így a tévé lejátssza a telefon filmjeit.
+topic_devices|Telefon és tévé együtt
+h_send|Küldés a telefonról a tévére
+h_send_tv|Nyisd meg ezt egyszer, és a telefonodon válaszd ezt: „Lejátszás a tévén”. Onnantól ide küldi a filmeket.
+h_send_ph|Elküldi, amit nézel, a tévéden lévő Streamre.
+h_arrive|Ha a tévé már foglalt
+h_arrive_tv|Válaszd ki, mi történjen, ha egy telefon küld valamit: kérdezzen, cserélje le, vagy adja a Több csatorna nézethez.
+h_sync|Kezdd itt, fejezd be ott
+h_sync_tv|Nyisd meg ezt egyszer mindkét eszközön. A kedvencek, a listák és az, hogy hol tartasz, mindenhol azonos marad.
+h_move|Költözés új eszközre
+h_move_tv|Új tévé? Az „Exportálás” átviszi a belépéseidet, kedvenceidet, listáidat és előzményeidet. Tedd meg, mielőtt visszaállítod a régit.
+h_move_ph|Új telefon? Az „Exportálás” átviszi a belépéseidet, kedvenceidet, listáidat és előzményeidet. Tedd meg, mielőtt visszaállítod a régit.
+h_calendar|Emlékeztetők a naptáradban
+h_calendar_tv|Bekapcsolt szinkronizálással az itt beállított emlékeztetők abba a naptárba is bekerülnek, amelyet a telefonod Stream appjában választottál.
+h_calendar_ph|Emlékeztetőket írhatok a telefon egyik naptárába, akár egy családiba is.
+topic_private|Privát és biztonságos
+h_pin|PIN-zár
+h_pin_tv|Gyerekek is vannak otthon? Négy számjegy zárolja a kategóriákat, filmeket vagy csatornákat. Ne felejtsd el: a PIN-kódot senki sem tudja visszaállítani.
+h_clear|Előzmények törlése
+h_clear_tv|Elfelejti, mit néztél és mire kerestél. A kedvencek megmaradnak.
+h_art|Hiányzó plakátok
+h_art_tv|Hiányoznak képek? Lehet, hogy más webhelyekről jönnek, amelyek így látják a címedet. Itt te döntesz.
+topic_trouble|Ha valami nem jó
+h_busy|„Már használják egy másik eszközön”
+h_busy_tv|A szolgáltatód számolja az eszközöket. Válaszd itt ezt: „Munkamenet bezárása”, és a másik már lejátszhat.
+h_sound|Film hang nélkül
+h_sound_tv|Kapcsold be, és a Stream maga dekódolja a hangot.
+h_rate|Nem elég sima a mozgás
+h_rate_tv|Kapcsold be a simább mozgáshoz. Az elején a képernyő egy pillanatra elsötétülhet.
+h_refresh|Nem jelennek meg az új filmek
+h_refresh_tv|Újra lekéri a listát a szolgáltatódtól.
+h_remind_tv_alone|Nyomj OK-t egy későbbi műsoron, és 5 perccel előtte itt emlékeztetlek, ha a Stream meg van nyitva. Kapcsold be a szinkronizálást, és a telefonod is szól.
+h_pin_films|Gyerekek is vannak otthon? Négy számjegy zárolja a kategóriákat vagy filmeket. Ne felejtsd el: a PIN-kódot senki sem tudja visszaállítani.
+help|Súgó
+help_ball|Körbevezetés vagy témaválasztás
+hints_on|Tippek a labdától
+hints_on_desc|Néha-néha, mindegyik csak egyszer
+hi_title|Szia! Körbevezesselek?
+hi_text_tv|Egy perc. A Vissza gombbal kiléphetsz.
+hi_text_ph|Egy perc. Bármikor kiléphetsz.
+show_me|Vezess körbe
+show_this|Mutasd
+not_now|Most nem
+bye_title|Most kilépek a menüből
+bye_text|Ha kellek, a Beállításokban vagyok, a „Súgó” résznél.
+ball_menu|Mit keresel?
+your_turn|Te jössz
+step_of|%1$d / %2$d
+step_next|Tovább
+step_done|Kész
+keys_live|Fel és Le: csatorna · Bal: lista · OK nyomva tartva: előző csatorna
+keys_film|Bal és Jobb: léptetés · Le: hang és feliratok · OK: szünet
+whats_new|Újdonságok
+step_close|Bezárás
+ball_news|Segítő a menüben
+ball_news_desc|Nyomd meg a labdát a menü mellett, és körbevezet, csak abban, ami nálad megvan. Később a Beállításokban találod, a „Súgó” résznél.

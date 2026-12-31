@@ -346,3 +346,151 @@ move_save|Shrani datoteko
 move_done|Končano. Vse je kopirano.
 move_failed|Ni uspelo. Nič ni bilo spremenjeno. Poskusite znova.
 move_wrong|Napačno geslo ali poškodovana datoteka. Nič ni bilo spremenjeno.
+topic_start|Prvi koraki
+h_menu|Meni
+h_menu_tv|Pritisnite Dol za meni. Nazaj vas od koder koli vrne sem.
+h_menu_ph|Vsi razdelki so tukaj spodaj. Nazaj vrne na prvega.
+h_holdcard|Pridržite OK na sliki
+h_holdcard_tv|OK takoj nadaljuje ogled. Pridržite OK, da namesto tega odprete stran.
+h_startlast|Začni z zadnjim kanalom
+h_startlast_tv|Vklopite to in Stream se odpre na kanalu, ki ste ga nazadnje gledali, kot običajen televizor.
+h_startlast_ph|Vklopite to in Stream se odpre na kanalu, ki ste ga nazadnje gledali.
+h_profiles|Več kot en vir
+h_profiles_tv|Dodajte brezplačne kanale, drugega ponudnika ali svoje filme. Vsak je profil, tukaj pa preklapljate.
+topic_live|V živo
+h_zap|Menjava kanala
+h_zap_tv|Med gledanjem Gor in Dol menjata kanal.
+h_zap_ph|Dotaknite se slike, nato Kanali, in zamenjajte brez izhoda.
+h_chlist|Seznam kanalov čez sliko
+h_chlist_tv|Med gledanjem pritisnite Levo za seznam kanalov.
+h_last|Nazaj na prejšnji kanal
+h_last_tv|Pridržite OK za preklop med dvema kanaloma. Priročno za dve tekmi.
+h_last_ph|Preklaplja med dvema kanaloma. Priročno za dve tekmi.
+h_station|Stran kanala
+h_station_tv|Pridržite OK na kanalu: kaj sledi, priljubljeno, seznami, zaklep ali skrivanje.
+h_station_ph|Pridržite kanal: kaj sledi, priljubljeno, seznami, zaklep ali skrivanje.
+h_pauselive|Premor v živo
+h_pauselive_tv|Pritisnite OK, nato premor. Lahko greste tudi nekaj minut nazaj.
+h_pauselive_ph|Program v živo lahko ustavite. Lahko greste tudi nekaj minut nazaj.
+h_now|Zdaj na TV
+h_now_tv|Vse, kar je pravkar na sporedu: nogomet, šport, filmi, novice, otroci in glasba.
+h_remind|Spored in opomniki
+h_remind_tv|Pritisnite OK na nečem poznejšem in tukaj vas opomnim 5 minut prej, če je Stream odprt. Z vklopljeno sinhronizacijo vas obvesti tudi telefon in to lahko doda v koledar.
+h_remind_ph|Dotaknite se nečesa poznejšega in obvestim vas 5 minut prej, tudi ko je Stream zaprt. Lahko dodam tudi v koledar.
+h_catchup|Pretekle oddaje
+h_catchup_tv|Ste kaj zamudili? Nekateri kanali hranijo pretekle oddaje. Ti imajo ta gumb.
+topic_player|Med predvajanjem
+h_tracks|Zvok in podnapisi
+h_tracks_tv|Na kanalu pritisnite Desno, v filmu Dol. Stream si zapomni izbiro za ta naslov.
+h_tracks_ph|Izberite enkrat. Stream si zapomni izbiro za ta naslov.
+h_seek|Previjanje nazaj in naprej
+h_seek_tv|V filmu Levo in Desno previjata. Pridržite za hitreje.
+h_seek_ph|Dvakrat se dotaknite desno za 10 sekund naprej, levo za nazaj.
+h_slide|Svetlost in glasnost
+h_slide_ph|Povlecite gor ali dol: levo za svetlost, desno za glasnost.
+h_lock|Zakleni zaslon
+h_lock_ph|Zaklenite ga, preden daste telefon otroku ali se uležete.
+h_pip|Majhno plavajoče okno
+h_pip_ph|Zapustite Stream med predvajanjem in nadaljuje se v majhnem oknu.
+h_sleep|Časovnik za spanje
+h_sleep_tv|Se vam spi? Vsak pritisk doda čas, od 15 minut do 2 ur.
+h_sleep_ph|Se vam spi? Vsak dotik doda čas, od 15 minut do 2 ur.
+h_next|Kdaj se prikaže »Naslednja epizoda«
+h_next_tv|Dolga odjavna špica? Za vsako serijo izberite, kdaj se gumb prikaže, do 5 minut pred koncem.
+topic_multi|Več kanalov
+h_multi|Največ štirje hkrati
+h_multi_tv|Največ štirje kanali, filmi ali epizode skupaj, če ponudnik in ta televizor to zmoreta.
+h_multi_ph|Največ štirje kanali, filmi ali epizode skupaj, če ponudnik in ta telefon to zmoreta.
+h_multibig|Zamenjaj, poslušaj, glej eno
+h_multibig_tv|Izberite majhno sliko in pritisnite OK: povečajte jo, poslušajte ali glejte samo njo.
+h_multibig_ph|Dotaknite se majhne slike: povečajte jo, poslušajte ali glejte samo njo.
+topic_find|Iskanje vsebin
+h_match|Na katerem kanalu je tekma
+h_match_tv|Vnesite ekipo. Iskanje pogleda tudi v spored, zdaj in v naslednjih treh dneh. OK nastavi opomnik.
+h_match_ph|Vnesite ekipo. Iskanje pogleda tudi v spored, zdaj in v naslednjih treh dneh. Dotaknite se za opomnik.
+h_voice|Glasovno iskanje
+h_voice_tv|Dokler ni nič vneseno, tukaj čaka mikrofon. Uporablja aplikacijo za govor vašega televizorja.
+h_voice_ph|Dotaknite se mikrofona in povejte. Uporablja aplikacijo za govor vašega telefona.
+h_similar|Podobni naslovi in isti igralci
+h_similar_tv|Na strani filma pojdite navzdol za podobne naslove in več z istimi ljudmi.
+h_similar_ph|Na strani filma se pomaknite navzdol za podobne naslove in več z istimi ljudmi.
+topic_yours|Po vaši meri
+h_fav|Priljubljeno
+h_fav_tv|Pritisnite srce. Priljubljeno je prvo na zaslonu Domov in v vsakem razdelku.
+h_fav_ph|Dotaknite se srca. Priljubljeno je prvo na zaslonu Domov in v vsakem razdelku.
+h_lists|Vaši seznami
+h_lists_tv|Ustvarite seznam, na primer »Petek«. Postane vrsta na zaslonu Domov.
+h_cats|Skrijte in premaknite kategorije
+h_cats_tv|Preveč kategorij? Skrijte, česar ne gledate, in premaknite ostale.
+h_hide|Skrijte en kanal
+h_hide_tv|Izgine s seznamov. Vrnete ga v Nastavitvah, pod Katalog.
+h_look|Razporeditev in slog
+h_look_tv|Tri razporeditve in trije slogi. Preizkusite jih, nič se ne izgubi.
+h_look_ph|Trije slogi. Preizkusite jih, nič se ne izgubi.
+h_subsize|Jezik in velikost podnapisov
+h_subsize_tv|Se s kavča težko bere? Tri velikosti in vaš jezik vedno vklopljen.
+h_subsize_ph|Tri velikosti in vaš jezik vedno vklopljen.
+h_shelf|Na začetnem zaslonu televizorja
+h_shelf_tv|Nadaljujte film z začetnega zaslona samega televizorja, še preden odprete Stream.
+topic_files|Moje datoteke
+h_addfiles|Predvajajte svoje filme
+h_addfiles_tv|Iz računalnika doma, s ključka USB ali tega televizorja. Izberite Dodaj profil, nato Moje datoteke.
+h_addfiles_ph|Iz računalnika doma ali tega telefona. Izberite Dodaj profil, nato Moje datoteke.
+h_sharefiles|Delite jih med svojimi napravami
+h_sharefiles_tv|Odprite mapo in izberite »Deli z mojimi napravami«. Potem jih predvaja tudi telefon.
+h_sharefiles_ph|Odprite mapo in izberite »Deli z mojimi napravami«. Potem televizor predvaja filme s tega telefona.
+topic_devices|Telefon in televizor skupaj
+h_send|S telefona na televizor
+h_send_tv|Odprite to enkrat in v telefonu izberite »Predvajaj na televizorju«. Odtlej pošilja filme sem.
+h_send_ph|Pošlje, kar gledate, v Stream na vašem televizorju.
+h_arrive|Ko je televizor že zaseden
+h_arrive_tv|Izberite, kaj se zgodi, ko telefon nekaj pošlje: vprašaj, zamenjaj ali dodaj v Več kanalov.
+h_sync|Začnite tukaj, končajte tam
+h_sync_tv|Odprite to enkrat v obeh napravah. Priljubljeno, seznami in kje ste ostali so povsod enaki.
+h_move|Selitev v novo napravo
+h_move_tv|Nov televizor? Izvozi tja prenese vaše prijave, priljubljeno, sezname in zgodovino. Storite to, preden ponastavite starega.
+h_move_ph|Nov telefon? Izvozi tja prenese vaše prijave, priljubljeno, sezname in zgodovino. Storite to, preden ponastavite starega.
+h_calendar|Opomniki v vašem koledarju
+h_calendar_tv|Z vklopljeno sinhronizacijo gredo opomniki od tukaj tudi v koledar, ki ste ga izbrali v Streamu v telefonu.
+h_calendar_ph|Opomnike lahko dodam v koledar v tem telefonu, tudi v družinskega.
+topic_private|Zasebno in varno
+h_pin|Zaklep s PIN-om
+h_pin_tv|Otroci doma? Štiri številke zaklenejo kategorije, filme ali kanale. Ne pozabite jih: PIN-a ne more obnoviti nihče.
+h_clear|Izbriši zgodovino
+h_clear_tv|Pozabi, kaj ste gledali in iskali. Priljubljeno ostane.
+h_art|Manjkajoči plakati
+h_art_tv|Manjkajo slike? Morda prihajajo z drugih spletnih mest, ki potem vidijo vaš naslov. Tukaj odločate vi.
+topic_trouble|Ko gre kaj narobe
+h_busy|»V uporabi v drugi napravi«
+h_busy_tv|Ponudnik šteje naprave. Tukaj izberite Zapri sejo in druga lahko predvaja.
+h_sound|Film brez zvoka
+h_sound_tv|Vklopite to in Stream sam dekodira zvok.
+h_rate|Gibanje ni tekoče
+h_rate_tv|Vklopite to za bolj tekoče gibanje. Zaslon lahko na začetku za trenutek potemni.
+h_refresh|Novi filmi se ne prikažejo
+h_refresh_tv|Ponudnika znova vpraša za seznam.
+h_remind_tv_alone|Pritisnite OK na nečem poznejšem in tukaj vas opomnim 5 minut prej, če je Stream odprt. Vklopite sinhronizacijo in obvesti vas tudi telefon.
+h_pin_films|Otroci doma? Štiri številke zaklenejo kategorije ali filme. Ne pozabite jih: PIN-a ne more obnoviti nihče.
+help|Pomoč
+help_ball|Kratek ogled ali tema po izbiri
+hints_on|Namigi žoge
+hints_on_desc|Tu in tam, vsak samo enkrat
+hi_title|Živjo! Vam razkažem aplikacijo?
+hi_text_tv|Ena minuta. Zapustite lahko s tipko Nazaj.
+hi_text_ph|Ena minuta. Zapustite lahko kadar koli.
+show_me|Razkaži mi
+show_this|Pokaži mi
+not_now|Ne zdaj
+bye_title|Zdaj odhajam iz menija
+bye_text|Če me potrebujete, sem v Nastavitvah, pod Pomoč.
+ball_menu|Kaj iščete?
+your_turn|Vi ste na vrsti
+step_of|%1$d od %2$d
+step_next|Naprej
+step_done|Končano
+keys_live|Gor in Dol: kanal · Levo: seznam · Pridržite OK: prejšnji kanal
+keys_film|Levo in Desno: previjanje · Dol: zvok in podnapisi · OK: premor
+whats_new|Kaj je novega
+step_close|Zapri
+ball_news|Pomočnik v meniju
+ball_news_desc|Pritisnite žogo ob meniju in razkaže vam aplikacijo, samo s tem, kar imate. Pozneje jo najdete v Nastavitvah, pod Pomoč.

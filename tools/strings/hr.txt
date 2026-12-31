@@ -346,3 +346,151 @@ move_save|Spremi datoteku
 move_done|Gotovo. Sve je kopirano.
 move_failed|Nije uspjelo. Ništa nije promijenjeno. Pokušajte ponovno.
 move_wrong|Pogrešna lozinka ili oštećena datoteka. Ništa nije promijenjeno.
+topic_start|Prvi koraci
+h_menu|Izbornik
+h_menu_tv|Pritisnite Dolje za izbornik. Natrag vas odasvud vraća ovamo.
+h_menu_ph|Svi su odjeljci ovdje dolje. Natrag vraća na prvi.
+h_holdcard|Držite OK na slici
+h_holdcard_tv|OK odmah nastavlja gledanje. Držite OK da umjesto toga otvorite stranicu.
+h_startlast|Pokreni sa zadnjim kanalom
+h_startlast_tv|Uključite ovo i Stream se otvara na kanalu koji ste zadnji gledali, kao običan televizor.
+h_startlast_ph|Uključite ovo i Stream se otvara na kanalu koji ste zadnji gledali.
+h_profiles|Više od jednog izvora
+h_profiles_tv|Dodajte besplatne kanale, drugog pružatelja ili vlastite filmove. Svaki je profil, a ovdje ih mijenjate.
+topic_live|Uživo
+h_zap|Promjena kanala
+h_zap_tv|Dok gledate, Gore i Dolje mijenjaju kanal.
+h_zap_ph|Dodirnite sliku, zatim Kanali, da promijenite bez izlaska.
+h_chlist|Popis kanala preko slike
+h_chlist_tv|Dok gledate, pritisnite Lijevo za popis kanala.
+h_last|Natrag na prethodni kanal
+h_last_tv|Držite OK za prebacivanje između dva kanala. Dobro za dvije utakmice.
+h_last_ph|Prebacuje između dva kanala. Dobro za dvije utakmice.
+h_station|Stranica kanala
+h_station_tv|Držite OK na kanalu: što slijedi, favoriti, popisi, zaključavanje ili skrivanje.
+h_station_ph|Zadržite kanal: što slijedi, favoriti, popisi, zaključavanje ili skrivanje.
+h_pauselive|Pauzirajte program uživo
+h_pauselive_tv|Pritisnite OK, zatim pauzu. Možete se i vratiti nekoliko minuta.
+h_pauselive_ph|Program uživo može se pauzirati. Možete se i vratiti nekoliko minuta.
+h_now|Sada na TV-u
+h_now_tv|Sve što je upravo na programu: nogomet, sport, filmovi, vijesti, djeca i glazba.
+h_remind|TV vodič i podsjetnici
+h_remind_tv|Pritisnite OK na nešto kasnije i podsjetit ću vas ovdje 5 minuta prije, ako je Stream otvoren. Uz uključenu sinkronizaciju javlja vam i telefon, a može to staviti i u kalendar.
+h_remind_ph|Dodirnite nešto kasnije i javit ću vam 5 minuta prije, čak i kad je Stream zatvoren. Mogu to staviti i u kalendar.
+h_catchup|Prethodne emisije
+h_catchup_tv|Propustili ste? Neki kanali čuvaju prethodne emisije. Oni imaju ovaj gumb.
+topic_player|Dok nešto gledate
+h_tracks|Zvuk i titlovi
+h_tracks_tv|Na kanalu pritisnite Desno, u filmu Dolje. Stream pamti vaš odabir za taj naslov.
+h_tracks_ph|Odaberite jednom. Stream pamti vaš odabir za taj naslov.
+h_seek|Premotavanje natrag i naprijed
+h_seek_tv|U filmu Lijevo i Desno premotavaju. Držite za brže.
+h_seek_ph|Dodirnite dvaput desno za 10 sekundi naprijed, lijevo za natrag.
+h_slide|Svjetlina i glasnoća
+h_slide_ph|Povucite gore ili dolje: lijevo za svjetlinu, desno za glasnoću.
+h_lock|Zaključaj zaslon
+h_lock_ph|Zaključajte ga prije nego što date telefon djetetu ili legnete.
+h_pip|Mali plutajući prozor
+h_pip_ph|Izađite iz Streama dok se nešto reproducira i nastavlja se u malom prozoru.
+h_sleep|Mjerač za spavanje
+h_sleep_tv|Spava vam se? Svaki pritisak dodaje vrijeme, od 15 minuta do 2 sata.
+h_sleep_ph|Spava vam se? Svaki dodir dodaje vrijeme, od 15 minuta do 2 sata.
+h_next|Kada se pojavljuje „Sljedeća epizoda”
+h_next_tv|Duga odjavna špica? Za svaku seriju odaberite kada se gumb pojavljuje, do 5 minuta prije kraja.
+topic_multi|Više kanala
+h_multi|Do četiri odjednom
+h_multi_tv|Do četiri kanala, filma ili epizode zajedno, ako pružatelj i ovaj televizor mogu.
+h_multi_ph|Do četiri kanala, filma ili epizode zajedno, ako pružatelj i ovaj telefon mogu.
+h_multibig|Zamijeni, slušaj, gledaj jedno
+h_multibig_tv|Odaberite malu sliku i pritisnite OK: povećajte je, slušajte je ili gledajte samo nju.
+h_multibig_ph|Dodirnite malu sliku: povećajte je, slušajte je ili gledajte samo nju.
+topic_find|Pronalaženje
+h_match|Na kojem je kanalu utakmica
+h_match_tv|Upišite momčad. Pretraga gleda i u TV vodič, sada i u sljedeća tri dana. OK postavlja podsjetnik.
+h_match_ph|Upišite momčad. Pretraga gleda i u TV vodič, sada i u sljedeća tri dana. Dodirnite za podsjetnik.
+h_voice|Glasovno pretraživanje
+h_voice_tv|Dok ništa nije upisano, ovdje čeka mikrofon. Koristi aplikaciju za govor vašeg televizora.
+h_voice_ph|Dodirnite mikrofon i recite. Koristi aplikaciju za govor vašeg telefona.
+h_similar|Slični naslovi i isti glumci
+h_similar_tv|Na stranici filma idite dolje za slične naslove i još toga s istim ljudima.
+h_similar_ph|Na stranici filma pomaknite se dolje za slične naslove i još toga s istim ljudima.
+topic_yours|Po vašoj mjeri
+h_fav|Favoriti
+h_fav_tv|Pritisnite srce. Favoriti su prvi na Početnoj i u svakom odjeljku.
+h_fav_ph|Dodirnite srce. Favoriti su prvi na Početnoj i u svakom odjeljku.
+h_lists|Vaši popisi
+h_lists_tv|Napravite popis, na primjer „Petak”. Postaje red na Početnoj.
+h_cats|Sakrijte i premjestite kategorije
+h_cats_tv|Previše kategorija? Sakrijte ono što ne gledate i premjestite ostale.
+h_hide|Sakrijte jedan kanal
+h_hide_tv|Nestaje s popisa. Vraćate ga u Postavkama, pod Katalog.
+h_look|Raspored i stil
+h_look_tv|Tri rasporeda i tri stila. Isprobajte ih, ništa se ne gubi.
+h_look_ph|Tri stila. Isprobajte ih, ništa se ne gubi.
+h_subsize|Jezik i veličina titlova
+h_subsize_tv|Teško se čita s kauča? Tri veličine, i vaš jezik uvijek uključen.
+h_subsize_ph|Tri veličine, i vaš jezik uvijek uključen.
+h_shelf|Na početnom zaslonu televizora
+h_shelf_tv|Nastavite film s početnog zaslona samog televizora, prije otvaranja Streama.
+topic_files|Moje datoteke
+h_addfiles|Gledajte vlastite filmove
+h_addfiles_tv|S računala kod kuće, USB sticka ili ovog televizora. Odaberite Dodaj profil, zatim Moje datoteke.
+h_addfiles_ph|S računala kod kuće ili ovog telefona. Odaberite Dodaj profil, zatim Moje datoteke.
+h_sharefiles|Dijelite ih među svojim uređajima
+h_sharefiles_tv|Otvorite mapu i odaberite „Dijeli s mojim uređajima”. Tada ih reproducira i telefon.
+h_sharefiles_ph|Otvorite mapu i odaberite „Dijeli s mojim uređajima”. Tada TV reproducira filmove s ovog telefona.
+topic_devices|Telefon i TV zajedno
+h_send|S telefona na TV
+h_send_tv|Otvorite ovo jednom i odaberite „Reproduciraj na TV-u” na telefonu. Otad on šalje filmove ovamo.
+h_send_ph|Šalje ono što gledate u Stream na vašem TV-u.
+h_arrive|Kad je TV već zauzet
+h_arrive_tv|Odaberite što se događa kad telefon nešto pošalje: pitaj, zamijeni ili dodaj u Više kanala.
+h_sync|Počnite ovdje, završite ondje
+h_sync_tv|Otvorite ovo jednom na oba uređaja. Favoriti, popisi i gdje ste stali ostaju isti.
+h_move|Prelazak na novi uređaj
+h_move_tv|Novi TV? Izvezi prenosi onamo vaše prijave, favorite, popise i povijest. Učinite to prije nego što resetirate stari.
+h_move_ph|Novi telefon? Izvezi prenosi onamo vaše prijave, favorite, popise i povijest. Učinite to prije nego što resetirate stari.
+h_calendar|Podsjetnici u vašem kalendaru
+h_calendar_tv|Uz uključenu sinkronizaciju, podsjetnici odavde idu i u kalendar koji ste odabrali u Streamu na telefonu.
+h_calendar_ph|Mogu staviti podsjetnike u kalendar na ovom telefonu, i u obiteljski.
+topic_private|Privatno i sigurno
+h_pin|Zaključavanje PIN-om
+h_pin_tv|Djeca kod kuće? Četiri znamenke zaključavaju kategorije, filmove ili kanale. Ne zaboravite ih: nitko ne može vratiti PIN.
+h_clear|Izbriši povijest
+h_clear_tv|Zaboravlja što ste gledali i tražili. Favoriti ostaju.
+h_art|Nedostaju plakati
+h_art_tv|Nedostaju slike? Možda dolaze s drugih stranica, koje tada vide vašu adresu. Ovdje vi odlučujete.
+topic_trouble|Kad nešto nije u redu
+h_busy|„Koristi se na drugom uređaju”
+h_busy_tv|Pružatelj broji uređaje. Ovdje odaberite Zatvori sesiju i drugi može reproducirati.
+h_sound|Film bez zvuka
+h_sound_tv|Uključite ovo i Stream sam dekodira zvuk.
+h_rate|Pokreti nisu glatki
+h_rate_tv|Uključite ovo za glađe pokrete. Zaslon se na početku može nakratko zacrniti.
+h_refresh|Novi filmovi se ne pojavljuju
+h_refresh_tv|Ponovno traži popis od pružatelja.
+h_remind_tv_alone|Pritisnite OK na nešto kasnije i podsjetit ću vas ovdje 5 minuta prije, ako je Stream otvoren. Uključite sinkronizaciju i javit će vam i telefon.
+h_pin_films|Djeca kod kuće? Četiri znamenke zaključavaju kategorije ili filmove. Ne zaboravite ih: nitko ne može vratiti PIN.
+help|Pomoć
+help_ball|Kratki obilazak ili tema po izboru
+hints_on|Savjeti od lopte
+hints_on_desc|Povremeno, svaki samo jednom
+hi_title|Bok! Da vam pokažem što ima?
+hi_text_tv|Jedna minuta. Možete izaći tipkom Natrag.
+hi_text_ph|Jedna minuta. Možete izaći u svakom trenutku.
+show_me|Provedi me
+show_this|Pokaži mi
+not_now|Ne sada
+bye_title|Sada odlazim iz izbornika
+bye_text|Ako me zatrebate, u Postavkama sam, pod Pomoć.
+ball_menu|Što tražite?
+your_turn|Vi ste na redu
+step_of|%1$d od %2$d
+step_next|Dalje
+step_done|Gotovo
+keys_live|Gore i Dolje: kanal · Lijevo: popis · Držite OK: prethodni kanal
+keys_film|Lijevo i Desno: premotavanje · Dolje: zvuk i titlovi · OK: pauza
+whats_new|Što je novo
+step_close|Zatvori
+ball_news|Pomoćnik u izborniku
+ball_news_desc|Pritisnite loptu pokraj izbornika i ona vas vodi, samo kroz ono što imate. Poslije je nalazite u Postavkama, pod Pomoć.

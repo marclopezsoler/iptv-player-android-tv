@@ -346,3 +346,151 @@ move_save|Tallenna tiedosto
 move_done|Valmis. Kaikki on kopioitu.
 move_failed|Se ei onnistunut. Mitään ei muutettu. Yritä uudelleen.
 move_wrong|Väärä salasana tai vioittunut tiedosto. Mitään ei muutettu.
+topic_start|Liikkuminen
+h_menu|Valikko
+h_menu_tv|Avaa valikko painamalla Alas. Takaisin tuo sinut tänne mistä tahansa.
+h_menu_ph|Kaikki osiot ovat täällä alhaalla. Takaisin vie ensimmäiseen.
+h_holdcard|Pidä OK painettuna kuvan kohdalla
+h_holdcard_tv|OK jatkaa siitä suoraan. Pidä OK painettuna, jos haluat avata sen sivun.
+h_startlast|Aloita viimeisimmästä kanavasta
+h_startlast_tv|Ota tämä käyttöön, niin Stream avautuu viimeksi katsomallesi kanavalle kuten tavallinen TV.
+h_startlast_ph|Ota tämä käyttöön, niin Stream avautuu viimeksi katsomallesi kanavalle.
+h_profiles|Useampi kuin yksi lähde
+h_profiles_tv|Lisää ilmaisia kanavia, toinen palveluntarjoaja tai omia elokuvia. Jokainen on profiili, ja vaihdat niitä täällä.
+topic_live|Suora TV
+h_zap|Vaihda kanavaa
+h_zap_tv|Katsellessa Ylös ja Alas vaihtavat kanavaa.
+h_zap_ph|Napauta kuvaa ja sitten Kanavat, niin vaihdat poistumatta.
+h_chlist|Kanavalista kuvan päällä
+h_chlist_tv|Paina katsellessa Vasen, niin näet kanavalistan.
+h_last|Takaisin edelliselle kanavalle
+h_last_tv|Pidä OK painettuna, niin hypit kahden kanavan välillä. Kätevä, kun on kaksi ottelua.
+h_last_ph|Hyppii kahden kanavan välillä. Kätevä, kun on kaksi ottelua.
+h_station|Kanavan sivu
+h_station_tv|Pidä OK painettuna kanavan kohdalla: tulevat ohjelmat, suosikit, listat, lukitus tai piilotus.
+h_station_ph|Paina kanavaa pitkään: tulevat ohjelmat, suosikit, listat, lukitus tai piilotus.
+h_pauselive|Pysäytä suora lähetys
+h_pauselive_tv|Paina OK ja sitten tauko. Voit myös palata muutaman minuutin taaksepäin.
+h_pauselive_ph|Suoran lähetyksen voi pysäyttää. Voit myös palata muutaman minuutin taaksepäin.
+h_now|Nyt TV:ssä
+h_now_tv|Kaikki, mitä juuri nyt tulee: jalkapallo, urheilu, elokuvat, uutiset, lapset ja musiikki.
+h_remind|TV-opas ja muistutukset
+h_remind_tv|Paina OK myöhemmän ohjelman kohdalla, niin muistutan täällä 5 minuuttia ennen, jos Stream on auki. Kun synkronointi on päällä, puhelinkin ilmoittaa ja voi lisätä sen kalenteriisi.
+h_remind_ph|Napauta myöhempää ohjelmaa, niin ilmoitan 5 minuuttia ennen, vaikka Stream olisi suljettu. Voin lisätä sen myös kalenteriisi.
+h_catchup|Menneet ohjelmat
+h_catchup_tv|Jäikö näkemättä? Jotkin kanavat säilyttävät menneet ohjelmat. Niissä on tämä painike.
+topic_player|Toiston aikana
+h_tracks|Ääni ja tekstitys
+h_tracks_tv|Paina kanavalla Oikea, elokuvassa Alas. Stream muistaa valintasi sille ohjelmalle.
+h_tracks_ph|Valitse kerran. Stream muistaa valintasi sille ohjelmalle.
+h_seek|Siirry taakse ja eteen
+h_seek_tv|Elokuvassa Vasen ja Oikea kelaavat. Pidä painettuna, niin kelaus nopeutuu.
+h_seek_ph|Napauta kahdesti oikealta, niin siirryt 10 sekuntia eteenpäin, vasemmalta taaksepäin.
+h_slide|Kirkkaus ja äänenvoimakkuus
+h_slide_ph|Liu'uta ylös tai alas: vasen puoli säätää kirkkautta, oikea äänenvoimakkuutta.
+h_lock|Lukitse näyttö
+h_lock_ph|Lukitse se, ennen kuin annat puhelimen lapselle tai käyt makuulle.
+h_pip|Pieni kelluva ikkuna
+h_pip_ph|Poistu Streamista toiston aikana, niin se jatkuu pienessä ikkunassa.
+h_sleep|Uniajastin
+h_sleep_tv|Nukahtamassa? Jokainen painallus lisää aikaa, 15 minuutista 2 tuntiin.
+h_sleep_ph|Nukahtamassa? Jokainen napautus lisää aikaa, 15 minuutista 2 tuntiin.
+h_next|Milloin ”Seuraava jakso” näkyy
+h_next_tv|Pitkät lopputekstit? Valitse joka sarjalle, milloin painike näkyy, enintään 5 minuuttia ennen loppua.
+topic_multi|Monta kanavaa
+h_multi|Jopa neljä yhtä aikaa
+h_multi_tv|Jopa neljä kanavaa, elokuvaa tai jaksoa yhtä aikaa, jos palveluntarjoajasi ja tämä TV pystyvät siihen.
+h_multi_ph|Jopa neljä kanavaa, elokuvaa tai jaksoa yhtä aikaa, jos palveluntarjoajasi ja tämä puhelin pystyvät siihen.
+h_multibig|Vaihda, kuuntele, katso yhtä
+h_multibig_tv|Valitse pieni kuva ja paina OK: suurenna se, kuuntele sitä tai katso vain sitä.
+h_multibig_ph|Napauta pientä kuvaa: suurenna se, kuuntele sitä tai katso vain sitä.
+topic_find|Löytäminen
+h_match|Miltä kanavalta ottelu tulee
+h_match_tv|Kirjoita joukkue. Haku etsii myös TV-oppaasta, nyt ja seuraavat kolme päivää. OK asettaa muistutuksen.
+h_match_ph|Kirjoita joukkue. Haku etsii myös TV-oppaasta, nyt ja seuraavat kolme päivää. Aseta muistutus napauttamalla.
+h_voice|Puhehaku
+h_voice_tv|Kun mitään ei ole kirjoitettu, täällä on mikrofoni. Se käyttää TV:n omaa puhesovellusta.
+h_voice_ph|Napauta mikrofonia ja sano se. Se käyttää puhelimen omaa puhesovellusta.
+h_similar|Samankaltaisia ja samat näyttelijät
+h_similar_tv|Siirry elokuvan sivulla alas, niin näet samankaltaisia ja lisää samoilta tekijöiltä.
+h_similar_ph|Vieritä elokuvan sivua alas, niin näet samankaltaisia ja lisää samoilta tekijöiltä.
+topic_yours|Tee siitä omasi
+h_fav|Suosikit
+h_fav_tv|Paina sydäntä. Suosikit näkyvät ensimmäisinä etusivulla ja joka osiossa.
+h_fav_ph|Napauta sydäntä. Suosikit näkyvät ensimmäisinä etusivulla ja joka osiossa.
+h_lists|Omat listasi
+h_lists_tv|Tee lista, esimerkiksi ”Perjantai”. Siitä tulee rivi etusivulle.
+h_cats|Piilota ja siirrä luokkia
+h_cats_tv|Liikaa luokkia? Piilota ne, joita et koskaan katso, ja siirrä muita.
+h_hide|Piilota yksi kanava
+h_hide_tv|Se katoaa listoista. Saat sen takaisin: Asetukset, Sisältö.
+h_look|Asettelu ja tyyli
+h_look_tv|Kolme asettelua ja kolme tyyliä. Kokeile, mitään ei katoa.
+h_look_ph|Kolme tyyliä. Kokeile, mitään ei katoa.
+h_subsize|Tekstityksen kieli ja koko
+h_subsize_tv|Vaikea lukea sohvalta? Kolme kokoa, ja oma kielesi aina päällä.
+h_subsize_ph|Kolme kokoa, ja oma kielesi aina päällä.
+h_shelf|TV:n aloitusnäytöllä
+h_shelf_tv|Jatka elokuvaa TV:n omalta aloitusnäytöltä jo ennen Streamin avaamista.
+topic_files|Omat tiedostot
+h_addfiles|Toista omia elokuviasi
+h_addfiles_tv|Kotitietokoneelta, USB-asemalta tai tästä TV:stä. Valitse Lisää profiili ja sitten Omat tiedostot.
+h_addfiles_ph|Kotitietokoneelta tai tästä puhelimesta. Valitse Lisää profiili ja sitten Omat tiedostot.
+h_sharefiles|Jaa ne laitteidesi kesken
+h_sharefiles_tv|Avaa kansio ja valitse ”Jaa laitteilleni”. Sitten puhelinkin voi toistaa ne.
+h_sharefiles_ph|Avaa kansio ja valitse ”Jaa laitteilleni”. Sitten TV voi toistaa tämän puhelimen elokuvat.
+topic_devices|Puhelin ja TV yhdessä
+h_send|Lähetä puhelimesta televisioon
+h_send_tv|Avaa tämä kerran ja valitse puhelimessa ”Toista televisiossa”. Sen jälkeen se lähettää elokuvia tänne.
+h_send_ph|Lähettää katsomasi televisiosi Streamiin.
+h_arrive|Kun TV on jo käytössä
+h_arrive_tv|Valitse, mitä tapahtuu, kun puhelin lähettää jotain: kysy, korvaa tai lisää kohtaan Monta kanavaa.
+h_sync|Aloita täällä, jatka siellä
+h_sync_tv|Avaa tämä kerran molemmissa laitteissa. Suosikit, listat ja katselukohta pysyvät samoina.
+h_move|Siirrä uuteen laitteeseen
+h_move_tv|Uusi TV? Vie siirtää sinne kirjautumistiedot, suosikit, listat ja historian. Tee se ennen kuin nollaat vanhan.
+h_move_ph|Uusi puhelin? Vie siirtää sinne kirjautumistiedot, suosikit, listat ja historian. Tee se ennen kuin nollaat vanhan.
+h_calendar|Muistutukset kalenterissasi
+h_calendar_tv|Kun synkronointi on päällä, täällä asetetut muistutukset menevät myös puhelimen Streamissa valitsemaasi kalenteriin.
+h_calendar_ph|Voin lisätä muistutukset tämän puhelimen kalenteriin, myös perheen yhteiseen.
+topic_private|Yksityisesti ja turvallisesti
+h_pin|PIN-lukitus
+h_pin_tv|Onko kotona lapsia? Neljä numeroa lukitsee luokkia, elokuvia tai kanavia. Älä unohda niitä: kukaan ei voi palauttaa PIN-koodia.
+h_clear|Tyhjennä katseluhistoria
+h_clear_tv|Unohtaa, mitä olet katsonut ja hakenut. Suosikit säilyvät.
+h_art|Puuttuvat julisteet
+h_art_tv|Puuttuuko kuvia? Ne voivat tulla muilta sivustoilta, jotka silloin näkevät osoitteesi. Sinä päätät täällä.
+topic_trouble|Kun jokin on vialla
+h_busy|”Käytössä toisella laitteella”
+h_busy_tv|Palveluntarjoajasi laskee laitteet. Valitse täällä Sulje istunto, niin toinen voi toistaa.
+h_sound|Elokuva ilman ääntä
+h_sound_tv|Ota tämä käyttöön, niin Stream dekoodaa äänen itse.
+h_rate|Liike nykii
+h_rate_tv|Ota tämä käyttöön, niin liike on sulavampaa. Näyttö voi alussa hetkeksi pimentyä.
+h_refresh|Uudet elokuvat eivät näy
+h_refresh_tv|Pyytää listan palveluntarjoajalta uudelleen.
+h_remind_tv_alone|Paina OK myöhemmän ohjelman kohdalla, niin muistutan täällä 5 minuuttia ennen, jos Stream on auki. Ota synkronointi käyttöön, niin puhelinkin ilmoittaa.
+h_pin_films|Onko kotona lapsia? Neljä numeroa lukitsee luokkia tai elokuvia. Älä unohda niitä: kukaan ei voi palauttaa PIN-koodia.
+help|Ohje
+help_ball|Esittele paikat tai valitse aihe
+hints_on|Vinkkejä pallolta
+hints_on_desc|Silloin tällöin, kukin vain kerran
+hi_title|Hei. Näytänkö sinulle paikkoja?
+hi_text_tv|Yksi minuutti. Voit poistua painamalla Takaisin.
+hi_text_ph|Yksi minuutti. Voit lopettaa milloin vain.
+show_me|Esittele paikat
+show_this|Näytä
+not_now|Ei nyt
+bye_title|Poistun nyt valikosta
+bye_text|Jos tarvitset minua, löydät minut: Asetukset, Ohje.
+ball_menu|Mitä etsit?
+your_turn|Sinun vuorosi
+step_of|%1$d/%2$d
+step_next|Seuraava
+step_done|Valmis
+keys_live|Ylös ja Alas: kanava · Vasen: lista · OK pitkään: edellinen kanava
+keys_film|Vasen ja Oikea: kelaus · Alas: ääni ja tekstitys · OK: tauko
+whats_new|Uutta
+step_close|Sulje
+ball_news|Apuri valikossa
+ball_news_desc|Paina valikon vieressä olevaa palloa, niin se esittelee paikat, vain sen mitä sinulla on. Myöhemmin löydät sen: Asetukset, Ohje.

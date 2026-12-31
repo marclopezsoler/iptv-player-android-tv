@@ -346,3 +346,151 @@ move_save|儲存檔案
 move_done|完成。所有內容均已複製。
 move_failed|未成功。沒有任何變更。請再試一次。
 move_wrong|密碼錯誤或檔案已損毀。沒有任何變更。
+topic_start|基本操作
+h_menu|選單
+h_menu_tv|按下鍵開啟選單。在任何地方按返回鍵都能回到這裡。
+h_menu_ph|所有區域都在下方。按返回可回到第一個。
+h_holdcard|在圖片上長按 OK
+h_holdcard_tv|按 OK 會直接繼續。長按 OK 則開啟它的詳細資訊頁面。
+h_startlast|啟動時播放上次的頻道
+h_startlast_tv|開啟後，Stream 一啟動就播放你上次看的頻道，就像一般電視一樣。
+h_startlast_ph|開啟後，Stream 一啟動就播放你上次看的頻道。
+h_profiles|不只一個來源
+h_profiles_tv|可新增免費頻道、其他供應商或你自己的影片。每個來源是一個個人檔案，在這裡切換。
+topic_live|電視直播
+h_zap|轉台
+h_zap_tv|觀看時，按上下鍵轉台。
+h_zap_ph|點一下畫面，再點「頻道」，不用離開就能轉台。
+h_chlist|畫面上的頻道清單
+h_chlist_tv|觀看時按左鍵，開啟頻道清單。
+h_last|回到上一個頻道
+h_last_tv|長按 OK，在兩個頻道之間切換。同時看兩場比賽很方便。
+h_last_ph|在兩個頻道之間切換。同時看兩場比賽很方便。
+h_station|頻道頁面
+h_station_tv|在頻道上長按 OK：查看後續節目、加入最愛或清單、鎖定或隱藏。
+h_station_ph|長按頻道：查看後續節目、加入最愛或清單、鎖定或隱藏。
+h_pauselive|暫停直播
+h_pauselive_tv|按 OK，再選暫停。也可以倒回幾分鐘。
+h_pauselive_ph|直播也能暫停，還可以倒回幾分鐘。
+h_now|現正播出
+h_now_tv|此刻播出的所有節目，依足球、體育、電影、新聞、兒童和音樂分類。
+h_remind|節目表和提醒
+h_remind_tv|在稍後的節目上按 OK，若 Stream 已開啟，我會提前 5 分鐘在這裡提醒你。開啟同步後，手機也會通知你，還能加入日曆。
+h_remind_ph|點一下稍後的節目，我會提前 5 分鐘通知你，即使 Stream 已關閉。我還能把它加入你的日曆。
+h_catchup|節目回看
+h_catchup_tv|錯過了？有些頻道會保留播過的節目，它們有這個按鈕。
+topic_player|播放時
+h_tracks|音訊和字幕
+h_tracks_tv|看頻道時按右鍵，看電影時按下鍵。Stream 會記住你為該內容做的選擇。
+h_tracks_ph|選一次就好。Stream 會記住你為該內容做的選擇。
+h_seek|倒轉和快轉
+h_seek_tv|看電影時，按左右鍵倒轉或快轉。按住不放會更快。
+h_seek_ph|點兩下右側快轉 10 秒，點兩下左側倒轉。
+h_slide|亮度和音量
+h_slide_ph|上下滑動：左側調亮度，右側調音量。
+h_lock|鎖定螢幕
+h_lock_ph|把手機交給孩子或躺下之前，先鎖定螢幕。
+h_pip|浮動小視窗
+h_pip_ph|播放時離開 Stream，內容會在小視窗中繼續播放。
+h_sleep|睡眠定時器
+h_sleep_tv|快睡著了？每按一次就增加時間，從 15 分鐘到 2 小時。
+h_sleep_ph|快睡著了？每點一次就增加時間，從 15 分鐘到 2 小時。
+h_next|「下一集」何時出現
+h_next_tv|片尾太長？可為每部影集設定按鈕出現的時間，最早在結束前 5 分鐘。
+topic_multi|多畫面
+h_multi|最多同時看四個
+h_multi_tv|最多同時播放四個頻道、電影或影集，前提是供應商和這台電視支援。
+h_multi_ph|最多同時播放四個頻道、電影或影集，前提是供應商和這支手機支援。
+h_multibig|切換、聽聲音、單獨看
+h_multibig_tv|選一個小畫面並按 OK：可以放大、聽它的聲音或只看這個。
+h_multibig_ph|點一個小畫面：可以放大、聽它的聲音或只看這個。
+topic_find|尋找內容
+h_match|比賽在哪個頻道
+h_match_tv|輸入球隊名稱。搜尋也會查找節目表，包括現在和未來三天。按 OK 設定提醒。
+h_match_ph|輸入球隊名稱。搜尋也會查找節目表，包括現在和未來三天。點一下設定提醒。
+h_voice|語音搜尋
+h_voice_tv|還沒輸入文字時，這裡有個麥克風。它使用電視內建的語音應用程式。
+h_voice_ph|點麥克風，說出要找的內容。它使用手機內建的語音應用程式。
+h_similar|相似片名和相同演員
+h_similar_tv|在電影頁面往下移動，可看到相似片名和相同演職人員的更多作品。
+h_similar_ph|在電影頁面往下捲動，可看到相似片名和相同演職人員的更多作品。
+topic_yours|依你的喜好設定
+h_fav|我的最愛
+h_fav_tv|按一下愛心。最愛會排在首頁和每個區域的最前面。
+h_fav_ph|點一下愛心。最愛會排在首頁和每個區域的最前面。
+h_lists|你自己的清單
+h_lists_tv|建立一個清單，例如「週五」。它會成為首頁上的一列。
+h_cats|隱藏和移動類別
+h_cats_tv|類別太多？隱藏從來不看的，再調整其餘的順序。
+h_hide|隱藏單一頻道
+h_hide_tv|它會從清單中消失。可在「設定」的「片庫」中恢復。
+h_look|版面配置和風格
+h_look_tv|三種版面配置，三種風格。儘管試，什麼都不會遺失。
+h_look_ph|三種風格。儘管試，什麼都不會遺失。
+h_subsize|字幕語言和大小
+h_subsize_tv|坐在沙發上看不清楚？有三種大小，還可一律顯示你的語言。
+h_subsize_ph|有三種大小，還可一律顯示你的語言。
+h_shelf|在電視主畫面上
+h_shelf_tv|不用先開啟 Stream，直接從電視主畫面繼續看電影。
+topic_files|我的檔案
+h_addfiles|播放你自己的影片
+h_addfiles_tv|來自家中電腦、USB 隨身碟或這台電視。選擇「新增個人檔案」，再選「我的檔案」。
+h_addfiles_ph|來自家中電腦或這支手機。選擇「新增個人檔案」，再選「我的檔案」。
+h_sharefiles|在你的裝置之間分享
+h_sharefiles_tv|開啟一個資料夾，選擇「與我的裝置分享」。這樣手機也能播放。
+h_sharefiles_ph|開啟一個資料夾，選擇「與我的裝置分享」。這樣電視就能播放這支手機裡的影片。
+topic_devices|手機和電視搭配使用
+h_send|從手機傳送到電視
+h_send_tv|開啟這裡一次，並在手機上選擇「在電視上播放」。之後手機就能把影片傳送到這裡。
+h_send_ph|把你正在看的內容傳送到電視上的 Stream。
+h_arrive|電視正在播放時
+h_arrive_tv|選擇手機傳來內容時怎麼辦：先詢問、直接取代，或加入多畫面。
+h_sync|在這裡開始，在那裡看完
+h_sync_tv|在兩台裝置上各開啟這裡一次。最愛、清單和觀看進度就會保持一致。
+h_move|換到新裝置
+h_move_tv|換新電視？「匯出」會把登入資訊、最愛、清單和觀看記錄帶過去。請在重設舊電視之前進行。
+h_move_ph|換新手機？「匯出」會把登入資訊、最愛、清單和觀看記錄帶過去。請在重設舊手機之前進行。
+h_calendar|日曆中的提醒
+h_calendar_tv|開啟同步後，在這裡設定的提醒也會加入你在手機版 Stream 中選擇的日曆。
+h_calendar_ph|我可以把提醒加入這支手機上的日曆，家庭日曆也行。
+topic_private|隱私與安全
+h_pin|PIN 碼鎖
+h_pin_tv|家裡有孩子？用四位數字鎖定類別、電影或頻道。千萬別忘記：PIN 碼誰也無法復原。
+h_clear|清除觀看記錄
+h_clear_tv|清除你看過和搜尋過的內容。最愛會保留。
+h_art|海報缺失
+h_art_tv|圖片沒顯示？它們可能來自其他網站，載入時這些網站會看到你的位址。由你在這裡決定。
+topic_trouble|遇到問題時
+h_busy|「正在另一部裝置上使用」
+h_busy_tv|供應商會限制裝置數量。在這裡關閉連線，另一部裝置就能播放了。
+h_sound|電影沒有聲音
+h_sound_tv|開啟後，由 Stream 自己解碼聲音。
+h_rate|畫面不流暢
+h_rate_tv|開啟後畫面更流暢。開始播放時螢幕可能會黑一下。
+h_refresh|新電影沒有出現
+h_refresh_tv|重新向供應商取得清單。
+h_remind_tv_alone|在稍後的節目上按 OK，若 Stream 已開啟，我會提前 5 分鐘在這裡提醒你。開啟同步後，手機也會通知你。
+h_pin_films|家裡有孩子？用四位數字鎖定類別或電影。千萬別忘記：PIN 碼誰也無法復原。
+help|說明
+help_ball|帶我看看，或選擇一個主題
+hints_on|小球的提示
+hints_on_desc|偶爾出現，每則只顯示一次
+hi_title|你好！要我帶你看看嗎？
+hi_text_tv|只要一分鐘。按返回鍵可隨時離開。
+hi_text_ph|只要一分鐘。你可以隨時離開。
+show_me|帶我看看
+show_this|示範一下
+not_now|暫時不要
+bye_title|我先離開選單了
+bye_text|需要我時，到「設定」的「說明」裡找我。
+ball_menu|你在找什麼？
+your_turn|換你了
+step_of|%1$d / %2$d
+step_next|下一步
+step_done|完成
+keys_live|上下鍵：轉台 · 左鍵：清單 · 長按 OK：上一個頻道
+keys_film|左右鍵：倒轉快轉 · 下鍵：音訊和字幕 · OK：暫停
+whats_new|新功能
+step_close|關閉
+ball_news|選單裡的小幫手
+ball_news_desc|按選單旁邊的小球，它會帶你看看，只介紹你有的功能。之後可在「設定」的「說明」裡找到它。
