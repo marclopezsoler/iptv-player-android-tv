@@ -101,12 +101,22 @@ class Repository(
 
     // ---- Viewers
 
-    /** Empty until somebody was given a name. */
-    val viewers: Flow<List<Viewer>> = dao.viewersFlow().distinctUntilChanged()
+    /** There is always one, the main one, who comes first. Without a name until given one. */
+    val viewers: Flow<List<Viewer>> = dao.viewersFlow().map { it.ifEmpty { listOf(Viewer(0, "")) } }.distinctUntilChanged()
     private val watching = viewers.map { l -> l.minWithOrNull(compareByDescending<Viewer> { it.lastUsed }.thenBy { it.id })?.id ?: 0 }.distinctUntilChanged()
     /** Whether there was room, and nobody else of that name. */
     suspend fun addViewer(name: String): Boolean = (dao.admit(listName(name) ?: return false, clock()) != null).also { if (it) onChange() }
     suspend fun renameViewer(id: Long, name: String): Boolean = dao.renameViewer(id, listName(name) ?: return false).also { if (it) onChange() }
+    /** For another device, see [xyz.marclopez.stream.share.People]. */
+    val people = object : xyz.marclopez.stream.share.People {
+        override suspend fun all() = viewers.first()
+        override suspend fun add(name: String): Long? {
+            val n = listName(name) ?: return null
+            return dao.viewers().find { nameKey(it.name) == nameKey(n) }?.id ?: dao.admit(n, clock())
+        }
+    }
+    /** What was decided with a paired device about who is who. Null while nothing was. */
+    var links: (peer: String) -> Map<Long, String>? = { null }
     suspend fun useViewer(id: Long) = dao.switchTo(id, clock())
     /** With all that is theirs, on this device only. */
     suspend fun deleteViewer(id: Long): Boolean = dao.deleteViewer(id)
@@ -690,24 +700,25 @@ class Repository(
     val book = object : xyz.marclopez.stream.share.Book {
         /** One viewer of one profile, or nobody: some names only say something about this device. */
         private inner class Mine(val own: Long?, val files: Boolean)
-        private suspend fun mine(): Map<String, Mine> {
-            val viewers = dao.viewers()
+        private suspend fun mine(peer: String): Map<String, Mine> {
+            val viewers = dao.viewers(); val links = links(peer)
             return this@Repository.profiles().first().asReversed().flatMap { p ->
-                viewerNames(p.identity(secrets) ?: return@flatMap emptyList(), viewers).map { (name, v) -> name to Mine(v?.let { own(p.id, it) }, p.login == Login.FILES) }
+                val id = p.identity(secrets) ?: return@flatMap emptyList()
+                (if (links == null) viewerNames(id, viewers) else linkedNames(id, viewers.ifEmpty { listOf(Viewer(0, "")) }, links)).map { (name, v) -> name to Mine(v?.let { own(p.id, it) }, p.login == Login.FILES) }
             }.toMap()
         }
         /** Places this device shares, and those it got from [peer]: a name of a film in any other never leaves. */
         private suspend fun common(peer: String) = dao.allPlaces().filter { r -> place(r).peer.let { if (it.isEmpty()) r.shared else it == peer } }.mapTo(HashSet()) { it.id }
         override fun settle(both: Set<String>) = settled(both)
-        override suspend fun profiles(peer: String) = mine().let { all -> if (all.values.any { it.files } && common(peer).isEmpty()) all.filterValues { !it.files } else all }.keys
+        override suspend fun profiles(peer: String) = mine(peer).let { all -> if (all.values.any { it.files } && common(peer).isEmpty()) all.filterValues { !it.files } else all }.keys
         override suspend fun read(profile: String, peer: String): List<Note> {
-            val m = mine()[profile] ?: return emptyList()
+            val m = mine(peer)[profile] ?: return emptyList()
             val now = clock(); dao.forgetReminders(now - LATE)
             val l = dao.notes(m.own ?: return emptyList()).filter { it.what != What.REMINDER || (it.key.substringBefore('|').toLongOrNull() ?: 0) > now }
             return if (m.files) common(peer).let { c -> l.filter { it.place() in c } } else l
         }
         override suspend fun merge(profile: String, notes: List<Note>, peer: String) {
-            val m = mine()[profile] ?: return
+            val m = mine(peer)[profile] ?: return
             val l = if (m.files) common(peer).let { c -> notes.filter { it.place() in c && (it.what != What.PROGRESS || it.text == null || it.text.take(PLACE_ID) == it.place()) } } else notes
             dao.merge(m.own ?: return, l, clock())
         }

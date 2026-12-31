@@ -520,13 +520,20 @@
     <string name="up_news_desc">Daripada muat turun hingga versi baharu, Stream memberitahu apa yang berlaku dan apa seterusnya.</string>
     <string name="who">Siapa yang menonton?</string>
     <string name="viewers">Penonton</string>
-    <string name="viewers_desc">Setiap orang ada kegemaran, senarai, sejarah dan peringatan sendiri. Semasa menyegerak, nama yang sama bermaksud orang yang sama.</string>
+    <string name="viewers_desc">Setiap orang ada kegemaran, senarai, sejarah dan peringatan sendiri. Apabila menyegerak dengan peranti, anda memilih siapa ialah siapa.</string>
     <string name="add_viewer">Tambah penonton</string>
     <string name="viewer_name">Nama</string>
-    <string name="viewer_first">Pertama, nama anda</string>
-    <string name="viewer_first_desc">Apa yang telah ditonton dan disimpan di sini kekal milik anda. Selepas itu, anda tambah orang lain.</string>
     <string name="viewer_taken">Sudah ada orang dengan nama ini di sini.</string>
     <string name="viewer_use">Tukar</string>
     <string name="viewer_now">Menonton</string>
     <string name="delete_viewer">Padam “%s”? Kegemaran, senarai dan sejarahnya juga akan dipadam.</string>
+    <string name="viewer_main">Penonton utama</string>
+    <string name="who_title">Siapa ialah siapa di %s?</string>
+    <string name="who_desc">Pilih orang yang sama pada kedua-dua peranti. Data pada setiap satu kemudian digabungkan pada kedua-duanya, dan ini tidak boleh dibuat asal.</string>
+    <string name="who_none">Tidak disegerakkan</string>
+    <string name="who_add">Tambah di %s</string>
+    <string name="who_add_here">Tambah di sini</string>
+    <string name="who_there">Hanya di %s</string>
+    <string name="who_decide">Pilih</string>
+    <string name="viewer_lock_desc">Penonton juga: hanya PIN membuka kegemaran, senarai dan sejarahnya.</string>
 </resources>

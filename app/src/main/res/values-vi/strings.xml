@@ -520,13 +520,20 @@
     <string name="up_news_desc">Từ lúc tải xuống đến phiên bản mới, Stream cho bạn biết điều gì đang diễn ra và bước tiếp theo.</string>
     <string name="who">Ai đang xem?</string>
     <string name="viewers">Người xem</string>
-    <string name="viewers_desc">Mỗi người có mục yêu thích, danh sách, lịch sử và lời nhắc riêng. Khi đồng bộ, cùng tên nghĩa là cùng một người.</string>
+    <string name="viewers_desc">Mỗi người có mục yêu thích, danh sách, lịch sử và lời nhắc riêng. Khi đồng bộ với một thiết bị, bạn chọn ai là ai.</string>
     <string name="add_viewer">Thêm người xem</string>
     <string name="viewer_name">Tên</string>
-    <string name="viewer_first">Trước tiên, tên của bạn</string>
-    <string name="viewer_first_desc">Những gì đã xem và lưu ở đây đến nay vẫn là của bạn. Sau đó, bạn thêm người kia.</string>
     <string name="viewer_taken">Ở đây đã có người dùng tên này.</string>
     <string name="viewer_use">Chuyển</string>
     <string name="viewer_now">Đang xem</string>
     <string name="delete_viewer">Xóa “%s”? Mục yêu thích, danh sách và lịch sử của người này cũng bị xóa.</string>
+    <string name="viewer_main">Người xem chính</string>
+    <string name="who_title">Ai là ai trên %s?</string>
+    <string name="who_desc">Chọn cùng một người trên cả hai thiết bị. Dữ liệu của người đó sẽ được gộp trên cả hai và không thể hoàn tác.</string>
+    <string name="who_none">Không đồng bộ</string>
+    <string name="who_add">Thêm trên %s</string>
+    <string name="who_add_here">Thêm ở đây</string>
+    <string name="who_there">Chỉ có trên %s</string>
+    <string name="who_decide">Chọn</string>
+    <string name="viewer_lock_desc">Cả người xem: khi đó chỉ mã PIN mới mở được mục yêu thích, danh sách và lịch sử của họ.</string>
 </resources>

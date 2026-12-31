@@ -520,13 +520,20 @@
     <string name="up_news_desc">De la descărcare la noua versiune, Stream îți spune ce se întâmplă și ce urmează.</string>
     <string name="who">Cine se uită?</string>
     <string name="viewers">Spectatori</string>
-    <string name="viewers_desc">Fiecare are propriile favorite, liste, istoric și mementouri. La sincronizare, același nume înseamnă aceeași persoană.</string>
+    <string name="viewers_desc">Fiecare are propriile favorite, liste, istoric și mementouri. Când sincronizezi cu un dispozitiv, alegi cine este cine.</string>
     <string name="add_viewer">Adaugă un spectator</string>
     <string name="viewer_name">Nume</string>
-    <string name="viewer_first">Mai întâi, numele tău</string>
-    <string name="viewer_first_desc">Ce s-a vizionat și s-a salvat aici până acum rămâne al tău. Apoi adaugi cealaltă persoană.</string>
     <string name="viewer_taken">Există deja cineva cu acest nume aici.</string>
     <string name="viewer_use">Schimbă</string>
     <string name="viewer_now">Se uită</string>
     <string name="delete_viewer">Ștergi „%s”? Se șterg și favoritele, listele și istoricul acestei persoane.</string>
+    <string name="viewer_main">Spectator principal</string>
+    <string name="who_title">Cine este cine pe %s?</string>
+    <string name="who_desc">Alege aceeași persoană pe ambele dispozitive. Ce are pe fiecare se reunește apoi pe ambele, iar asta nu se poate anula.</string>
+    <string name="who_none">Nesincronizat</string>
+    <string name="who_add">Adaugă pe %s</string>
+    <string name="who_add_here">Adaugă aici</string>
+    <string name="who_there">Doar pe %s</string>
+    <string name="who_decide">Alege</string>
+    <string name="viewer_lock_desc">Și un spectator: doar PIN-ul îi deschide favoritele, listele și istoricul.</string>
 </resources>

@@ -59,9 +59,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import android.provider.OpenableColumns
 import xyz.marclopez.stream.files.*
+
+/** Screens that show nothing of whoever is watching. */
+private val Route.nobodys get() = this == Route.Who || this == Route.Profiles || this is Route.Pin || this is Route.Login || this is Route.Ask || this is Route.File
 
 @Composable
 fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, opened: MutableState<Boolean>, onExit: () -> Unit) {
@@ -73,8 +77,13 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
     val people by app.repo.viewers.collectAsState(null)
     val viewers = people ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
+    val pins by remember { app.locks.state.map { listOf(it != null) } }.collectAsState(null)
+    val pin = pins?.single() ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
+    /** Whoever is watching is locked, and the PIN was not entered: nothing of theirs is shown. */
+    val barred = pin && list.firstOrNull()?.viewer.let { v -> viewers.any { it.id == v && it.locked } && v !in app.inside }
+    val bar by rememberUpdatedState(barred)
     var notice by app.notice
-    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else if (viewers.size > 1 && chosen.value == null) Route.Who else Route.Main)
+    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else if (barred || viewers.size > 1 && chosen.value == null) Route.Who else Route.Main)
 
     val badFile = stringResource(R.string.err_bad_data)
     val filesName = stringResource(R.string.m3u_file)
@@ -101,6 +110,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
         snapshotFlow { chosen.value }.filterNotNull().collect { link ->
             chosen.value = null
             if (app.prefs.closed) return@collect // choosing a profile comes first
+            if (bar) snapshotFlow { nav.top.route }.first { it != Route.Who && it !is Route.Pin }
             val p = app.repo.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
             val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
             val route = app.repo.dao.resume(item, p.viewer)
@@ -117,7 +127,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             opened.value = false
             if (!app.prefs.startLast || app.prefs.closed) return@collect
             // Whose last channel it is has to be known first.
-            snapshotFlow { nav.top.route }.first { it != Route.Who }
+            snapshotFlow { nav.top.route }.first { it != Route.Who && it !is Route.Pin }
             if (app.prefs.closed || nav.top.route != Route.Main) return@collect
             val p = app.repo.profiles().first().firstOrNull() ?: return@collect
             val item = app.repo.dao.recentChannels(p.own).first().firstNotNullOfOrNull { app.repo.dao.item(p.id, Kind.LIVE, it.key) } ?: return@collect
@@ -125,7 +135,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             if (nav.top.route == Route.Main) nav.push(Route.Channel(item, list))
         }
     }
-    val alerts = rememberAlerts(app, nav, list.firstOrNull())
+    val alerts = rememberAlerts(app, nav, list.firstOrNull().takeIf { !barred })
     // Only a TV can be played on, only while this is on screen, and only once a phone is trusted or being added.
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(owner) { owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { app.front = true; try { awaitCancellation() } finally { app.front = false } } }
@@ -135,7 +145,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     LaunchedEffect(open, owner) {
         if (open) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             if (!Hand.touch) app.stage = { what, who ->
-                val p = if (app.prefs.closed) null else app.repo.profiles().first().firstOrNull()
+                val p = if (app.prefs.closed || bar) null else app.repo.profiles().first().firstOrNull()
                 val route = p?.let { app.find(it, what) }
                 if (route == null) xyz.marclopez.stream.share.Answer.MISSING else app.arrive(nav, alerts, what, who, route)
             }
@@ -168,6 +178,9 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 
     val profile = list.firstOrNull()
+    // Coming back to somebody locked takes the PIN again.
+    LaunchedEffect(profile?.viewer) { profile?.let { p -> app.inside = app.inside.filterTo(HashSet()) { it == p.viewer } } }
+    LaunchedEffect(barred, app.prefs.closed, nav.top.route) { if (barred && !app.prefs.closed && !nav.top.route.nobodys) nav.reset(Route.Who) }
     LaunchedEffect(profile?.id, app.prefs.closed) { profile?.let { app.refresh(it.id) } }
     // Only when the last profile goes. A first login leaves its screen slightly before the new profile shows up here.
     LaunchedEffect(profile == null) { if (profile == null && nav.stack.none { it.route is Route.Login }) nav.reset(Route.Login()) }
@@ -219,8 +232,8 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                     val video = entry.route.video
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = if (Hand.phone && entry.route == Route.Main) Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)) else if (Hand.touch && !video) Modifier.fillMaxSize().safeDrawingPadding() else Modifier.fillMaxSize()) { Returning(Hand.touch && !video && nav.stack.size > 1 && entry.route !is Route.Ask && entry.route !is Route.All && entry.route !is Route.Some && entry.route !is Route.Details) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
-                        else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list, viewers.size > 1)
-                        else if (entry.route is Route.Who) WhoScreen(entry.memory, viewers, profile?.viewer)
+                        else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list, viewers.size > 1 || barred)
+                        else if (entry.route is Route.Who) WhoScreen(entry.memory, viewers, profile?.viewer, pin)
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Export) ExportScreen()
                         else if (entry.route is Route.Import) ImportScreen()
@@ -230,7 +243,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (entry.route is Route.File) CompositionLocalProvider(LocalProfile provides (profile ?: NOBODY)) { LeftToRight { PlayerScreen(entry.route) } }
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route, onExit)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, r.note, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
-                        else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Guarded(entry.route) { Screen(entry, list, leave) } }
+                        else if (profile != null && (!barred || entry.route is Route.Pin)) CompositionLocalProvider(LocalProfile provides profile) { Guarded(entry.route) { Screen(entry, list, leave) } }
                     } }
                 }
                 HelperCard(helper, hints.held, profile)
@@ -283,6 +296,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)
         is Route.ViewerName -> ViewerNameScreen(m, r.editing)
+        is Route.WhoIsWho -> WhoIsWhoScreen(m, r)
         is Route.Remind -> RemindScreen(m, r.reminder)
         Route.Calendars -> CalendarsScreen(m)
         is Route.Station -> StationScreen(m, r)

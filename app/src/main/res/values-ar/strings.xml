@@ -520,13 +520,20 @@
     <string name="up_news_desc">من التنزيل إلى الإصدار الجديد، يخبرك Stream بما يحدث وبما يليه.</string>
     <string name="who">من يشاهد؟</string>
     <string name="viewers">المشاهدون</string>
-    <string name="viewers_desc">لكل شخص مفضلته وقوائمه وسجله وتذكيراته. عند المزامنة، الاسم نفسه يعني الشخص نفسه.</string>
+    <string name="viewers_desc">لكل شخص مفضلته وقوائمه وسجله وتذكيراته. عند المزامنة مع جهاز، تختار من هو من.</string>
     <string name="add_viewer">إضافة مشاهد</string>
     <string name="viewer_name">الاسم</string>
-    <string name="viewer_first">أولاً، اسمك</string>
-    <string name="viewer_first_desc">ما شوهد وحُفظ هنا حتى الآن يبقى لك. بعد ذلك تضيف الشخص الآخر.</string>
     <string name="viewer_taken">يوجد هنا شخص بهذا الاسم.</string>
     <string name="viewer_use">تبديل</string>
     <string name="viewer_now">يشاهد الآن</string>
     <string name="delete_viewer">حذف «%s»؟ ستُحذف أيضًا مفضلته وقوائمه وسجله.</string>
+    <string name="viewer_main">المشاهد الرئيسي</string>
+    <string name="who_title">من هو من على %s؟</string>
+    <string name="who_desc">اختر الشخص نفسه على الجهازين. يُدمج بعدها ما لدى كل منهما على الجهازين، ولا يمكن التراجع عن ذلك.</string>
+    <string name="who_none">بلا مزامنة</string>
+    <string name="who_add">إضافة على %s</string>
+    <string name="who_add_here">إضافة هنا</string>
+    <string name="who_there">على %s فقط</string>
+    <string name="who_decide">اختيار</string>
+    <string name="viewer_lock_desc">والمشاهد أيضًا: لا تُفتح مفضلته وقوائمه وسجله إلا برمز PIN.</string>
 </resources>

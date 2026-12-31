@@ -520,13 +520,20 @@
     <string name="up_news_desc">Des de la baixada fins a la versió nova, Stream et diu què passa i què ve després.</string>
     <string name="who">Qui mira?</string>
     <string name="viewers">Espectadors</string>
-    <string name="viewers_desc">Cadascú té els seus preferits, llistes, historial i recordatoris. En sincronitzar, el mateix nom vol dir la mateixa persona.</string>
+    <string name="viewers_desc">Cadascú té els seus preferits, llistes, historial i recordatoris. Quan sincronitzes amb un dispositiu, tries qui és qui.</string>
     <string name="add_viewer">Afegeix un espectador</string>
     <string name="viewer_name">Nom</string>
-    <string name="viewer_first">Primer, el teu nom</string>
-    <string name="viewer_first_desc">El que s\'ha vist i desat aquí fins ara continua sent teu. Després hi afegeixes l\'altra persona.</string>
     <string name="viewer_taken">Aquí ja hi ha algú amb aquest nom.</string>
     <string name="viewer_use">Canvia</string>
     <string name="viewer_now">Mirant</string>
     <string name="delete_viewer">Vols suprimir «%s»? També se\'n suprimiran els preferits, les llistes i l\'historial.</string>
+    <string name="viewer_main">Espectador principal</string>
+    <string name="who_title">Qui és qui a %s?</string>
+    <string name="who_desc">Tria la mateixa persona als dos dispositius. El que té a cadascun s\'ajunta a tots dos, i això no es pot desfer.</string>
+    <string name="who_none">Sense sincronitzar</string>
+    <string name="who_add">Afegeix a %s</string>
+    <string name="who_add_here">Afegeix aquí</string>
+    <string name="who_there">Només a %s</string>
+    <string name="who_decide">Tria</string>
+    <string name="viewer_lock_desc">També un espectador: només el PIN obre els seus preferits, llistes i historial.</string>
 </resources>

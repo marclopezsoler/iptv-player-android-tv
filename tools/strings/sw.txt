@@ -519,12 +519,19 @@ up_news|Ona kila hatua ya sasisho
 up_news_desc|Kuanzia kupakua hadi toleo jipya, Stream hukuambia kinachoendelea na kinachofuata.
 who|Nani anatazama?
 viewers|Watazamaji
-viewers_desc|Kila mtu ana vipendwa, orodha, historia na vikumbusho vyake. Wakati wa kusawazisha, jina lilelile linamaanisha mtu yuleyule.
+viewers_desc|Kila mtu ana vipendwa, orodha, historia na vikumbusho vyake. Unaposawazisha na kifaa, unachagua nani ni nani.
 add_viewer|Ongeza mtazamaji
 viewer_name|Jina
-viewer_first|Kwanza, jina lako
-viewer_first_desc|Vilivyotazamwa na kuhifadhiwa hapa hadi sasa vitabaki vyako. Kisha utamwongeza mtu mwingine.
 viewer_taken|Tayari kuna mtu mwenye jina hili hapa.
 viewer_use|Badilisha
 viewer_now|Anatazama
 delete_viewer|Ungependa kufuta “%s”? Vipendwa, orodha na historia yake pia vitafutwa.
+viewer_main|Mtazamaji mkuu
+who_title|Nani ni nani kwenye %s?
+who_desc|Chagua mtu yuleyule kwenye vifaa vyote viwili. Alivyo navyo kwenye kila kimoja vitaunganishwa kwenye vyote viwili, na haiwezi kutenduliwa.
+who_none|Haisawazishwi
+who_add|Ongeza kwenye %s
+who_add_here|Ongeza hapa
+who_there|Kwenye %s pekee
+who_decide|Chagua
+viewer_lock_desc|Mtazamaji pia: PIN pekee ndiyo hufungua vipendwa, orodha na historia yake.

@@ -519,12 +519,19 @@ up_news|Suivez chaque étape d'une mise à jour
 up_news_desc|Du téléchargement à la nouvelle version, Stream vous dit ce qui se passe et ce qui suit.
 who|Qui regarde ?
 viewers|Spectateurs
-viewers_desc|Chacun a ses favoris, ses listes, son historique et ses rappels. Lors de la synchronisation, le même nom désigne la même personne.
+viewers_desc|Chacun a ses favoris, ses listes, son historique et ses rappels. Quand vous synchronisez avec un appareil, vous choisissez qui est qui.
 add_viewer|Ajouter un spectateur
 viewer_name|Nom
-viewer_first|D’abord, votre nom
-viewer_first_desc|Ce qui a été regardé et enregistré ici jusqu’à présent reste à vous. Ensuite, vous ajoutez l’autre personne.
 viewer_taken|Quelqu’un porte déjà ce nom ici.
 viewer_use|Changer
 viewer_now|Regarde
 delete_viewer|Supprimer « %s » ? Ses favoris, ses listes et son historique seront aussi supprimés.
+viewer_main|Spectateur principal
+who_title|Qui est qui sur %s ?
+who_desc|Choisissez la même personne sur les deux appareils. Ce qu’elle a sur chacun est alors réuni sur les deux, et c’est irréversible.
+who_none|Non synchronisé
+who_add|Ajouter sur %s
+who_add_here|Ajouter ici
+who_there|Seulement sur %s
+who_decide|Choisir
+viewer_lock_desc|Un spectateur aussi : seul le code PIN ouvre ses favoris, ses listes et son historique.

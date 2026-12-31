@@ -520,13 +520,20 @@
     <string name="up_news_desc">Dal download alla nuova versione, Stream ti dice che cosa succede e che cosa viene dopo.</string>
     <string name="who">Chi sta guardando?</string>
     <string name="viewers">Spettatori</string>
-    <string name="viewers_desc">Ognuno ha i propri preferiti, elenchi, cronologia e promemoria. Durante la sincronizzazione, lo stesso nome indica la stessa persona.</string>
+    <string name="viewers_desc">Ognuno ha i propri preferiti, elenchi, cronologia e promemoria. Quando sincronizzi con un dispositivo, scegli chi è chi.</string>
     <string name="add_viewer">Aggiungi spettatore</string>
     <string name="viewer_name">Nome</string>
-    <string name="viewer_first">Prima, il tuo nome</string>
-    <string name="viewer_first_desc">Ciò che è stato visto e salvato qui finora resta tuo. Poi aggiungi l’altra persona.</string>
     <string name="viewer_taken">Qui c’è già qualcuno con questo nome.</string>
     <string name="viewer_use">Cambia</string>
     <string name="viewer_now">Sta guardando</string>
     <string name="delete_viewer">Eliminare “%s”? Verranno eliminati anche preferiti, elenchi e cronologia.</string>
+    <string name="viewer_main">Spettatore principale</string>
+    <string name="who_title">Chi è chi su %s?</string>
+    <string name="who_desc">Scegli la stessa persona sui due dispositivi. Ciò che ha su ognuno viene unito su entrambi, e non si può annullare.</string>
+    <string name="who_none">Non sincronizzato</string>
+    <string name="who_add">Aggiungi su %s</string>
+    <string name="who_add_here">Aggiungi qui</string>
+    <string name="who_there">Solo su %s</string>
+    <string name="who_decide">Scegli</string>
+    <string name="viewer_lock_desc">Anche uno spettatore: solo il PIN apre i suoi preferiti, elenchi e cronologia.</string>
 </resources>

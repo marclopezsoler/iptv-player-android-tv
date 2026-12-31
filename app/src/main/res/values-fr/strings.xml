@@ -520,13 +520,20 @@
     <string name="up_news_desc">Du téléchargement à la nouvelle version, Stream vous dit ce qui se passe et ce qui suit.</string>
     <string name="who">Qui regarde ?</string>
     <string name="viewers">Spectateurs</string>
-    <string name="viewers_desc">Chacun a ses favoris, ses listes, son historique et ses rappels. Lors de la synchronisation, le même nom désigne la même personne.</string>
+    <string name="viewers_desc">Chacun a ses favoris, ses listes, son historique et ses rappels. Quand vous synchronisez avec un appareil, vous choisissez qui est qui.</string>
     <string name="add_viewer">Ajouter un spectateur</string>
     <string name="viewer_name">Nom</string>
-    <string name="viewer_first">D’abord, votre nom</string>
-    <string name="viewer_first_desc">Ce qui a été regardé et enregistré ici jusqu’à présent reste à vous. Ensuite, vous ajoutez l’autre personne.</string>
     <string name="viewer_taken">Quelqu’un porte déjà ce nom ici.</string>
     <string name="viewer_use">Changer</string>
     <string name="viewer_now">Regarde</string>
     <string name="delete_viewer">Supprimer « %s » ? Ses favoris, ses listes et son historique seront aussi supprimés.</string>
+    <string name="viewer_main">Spectateur principal</string>
+    <string name="who_title">Qui est qui sur %s ?</string>
+    <string name="who_desc">Choisissez la même personne sur les deux appareils. Ce qu’elle a sur chacun est alors réuni sur les deux, et c’est irréversible.</string>
+    <string name="who_none">Non synchronisé</string>
+    <string name="who_add">Ajouter sur %s</string>
+    <string name="who_add_here">Ajouter ici</string>
+    <string name="who_there">Seulement sur %s</string>
+    <string name="who_decide">Choisir</string>
+    <string name="viewer_lock_desc">Un spectateur aussi : seul le code PIN ouvre ses favoris, ses listes et son historique.</string>
 </resources>

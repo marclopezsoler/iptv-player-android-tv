@@ -519,12 +519,19 @@ up_news|看清更新的每一步
 up_news_desc|從下載到新版本，Stream 會告訴你正在發生什麼、接下來是什麼。
 who|誰在觀看？
 viewers|觀眾
-viewers_desc|每個人都有自己的收藏、清單、觀看記錄和提醒。同步時，相同的名字代表同一個人。
+viewers_desc|每個人都有自己的收藏、清單、觀看記錄和提醒。與裝置同步時，由你選擇誰是誰。
 add_viewer|新增觀眾
 viewer_name|名字
-viewer_first|首先，你的名字
-viewer_first_desc|到目前為止在這裡看過和儲存的內容仍歸你所有。之後再新增另一個人。
 viewer_taken|這裡已經有人使用這個名字。
 viewer_use|切換
 viewer_now|正在觀看
 delete_viewer|要刪除「%s」嗎？其收藏、清單和觀看記錄也會一併刪除。
+viewer_main|主要觀眾
+who_title|%s 上誰是誰？
+who_desc|在兩部裝置上選擇同一個人。之後兩邊的內容會在兩部裝置上合併，且無法復原。
+who_none|不同步
+who_add|在 %s 上新增
+who_add_here|在此新增
+who_there|僅在 %s 上
+who_decide|選擇
+viewer_lock_desc|也能鎖定觀眾：之後只有 PIN 碼能打開其收藏、清單和觀看記錄。

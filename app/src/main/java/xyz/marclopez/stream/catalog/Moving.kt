@@ -32,7 +32,7 @@ data class Moved(val version: Int = 1, val profiles: List<MovedProfile> = emptyL
     override fun toString() = "Moved"
 }
 
-@Serializable data class MovedViewer(val id: Long, val name: String, val lastUsed: Long = 0)
+@Serializable data class MovedViewer(val id: Long, val name: String, val lastUsed: Long = 0, val locked: Boolean = false)
 /** What everybody but number 0 has in a profile. Versions before viewers pass over it, and take over number 0 alone. */
 @Serializable class MovedShare(val viewer: Long, val notes: List<Note> = emptyList(), val watched: List<MovedWatch> = emptyList())
 
@@ -54,7 +54,7 @@ data class MovedProfile(
 @Serializable data class MovedPlace(val id: String, val place: Place) { override fun toString() = "MovedPlace" }
 
 /** Packs everything up, and unpacks it elsewhere. Unpacking only ever adds: nothing on the device is removed. */
-class Moving(private val db: Db, private val secrets: Secrets, private val files: File, private val prefs: Prefs, private val filesName: () -> String, private val clock: () -> Long = System::currentTimeMillis) {
+class Moving(private val db: Db, private val secrets: Secrets, private val files: File, private val prefs: Prefs, private val filesName: () -> String, private val mainName: () -> String = { "Main viewer" }, private val clock: () -> Long = System::currentTimeMillis) {
     private val dao = db.dao()
     private fun list(id: Long) = File(files, "playlist-$id.m3u")
     private val json = Json { ignoreUnknownKeys = true }
@@ -64,7 +64,7 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
     suspend fun pack(to: OutputStream) = withContext(Dispatchers.IO) {
         val rows = dao.profileRows().first().map { it.open(secrets) }
         val zip = ZipOutputStream(to)
-        val all = Moved(profiles = rows.mapIndexed { n, p -> describe(p, n) }, settings = settings(), pin = dao.gate()?.let { secrets.show(it.pin) }.orEmpty(), viewers = dao.viewers().map { MovedViewer(it.id, it.name, it.lastUsed) })
+        val all = Moved(profiles = rows.mapIndexed { n, p -> describe(p, n) }, settings = settings(), pin = dao.gate()?.let { secrets.show(it.pin) }.orEmpty(), viewers = dao.viewers().map { MovedViewer(it.id, it.name, it.lastUsed, it.locked) })
         zip.putNextEntry(ZipEntry(DATA)); zip.write(json.encodeToString(Moved.serializer(), all).toByteArray()); zip.closeEntry()
         rows.forEachIndexed { n, p -> if (p.login == Login.FILE) { zip.putNextEntry(ZipEntry("list-$n.m3u")); playlist(p, zip); zip.closeEntry() } }
         zip.finish()
@@ -203,13 +203,20 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
 
     /** Whose number here each viewer in the file gets: that of the same name, or a new one. Without names on one of the two sides, its things go to a single viewer of the other. */
     private suspend fun seat(theirs: List<MovedViewer>, fresh: Boolean): Map<Long, Long> {
-        if (theirs.isEmpty()) return mapOf(0L to dao.viewer())
+        if (theirs.all { it.name.isBlank() }) return mapOf(0L to dao.viewer().also { if (fresh && theirs.any { v -> v.locked }) dao.lockViewer(it, true) })
         val seats = HashMap<Long, Long>()
-        val now = clock(); val nobody = dao.viewers().isEmpty()
-        for (v in theirs.sortedBy { it.id }) {
-            val name = listName(v.name.map { if (it.isISOControl()) ' ' else it }.joinToString("")) ?: continue
-            val id = dao.viewers().find { nameKey(it.name) == nameKey(name) }?.id ?: dao.admit(name, now) ?: continue
+        val now = clock(); val nobody = dao.viewers().all { it.name.isEmpty() }
+        for ((n, v) in theirs.sortedBy { it.id }.withIndex()) {
+            val name = listName(v.name.map { if (it.isISOControl()) ' ' else it }.joinToString(""))
+            val id = when {
+                // The main one here has no name yet, and is alone: the main one there.
+                n == 0 && nobody -> { if (name != null) dao.renameViewer(0, name); 0L }
+                // Two main ones without a name.
+                name == null && dao.viewers().any { it.id == 0L && it.name.isEmpty() } -> 0L
+                else -> (name ?: mainName()).let { x -> dao.viewers().find { nameKey(it.name) == nameKey(x) }?.id ?: dao.admit(x, now) } ?: continue
+            }
             seats[v.id] = id
+            if (v.locked) dao.lockViewer(id, true)
             // A new device goes on with whoever used the old one last.
             if (fresh && nobody) dao.useViewer(id, minOf(v.lastUsed, now))
         }

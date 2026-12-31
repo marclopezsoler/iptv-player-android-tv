@@ -18,10 +18,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,10 +35,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.StreamApp
+import xyz.marclopez.stream.catalog.MOST_VIEWERS
 import xyz.marclopez.stream.catalog.Profile
+import xyz.marclopez.stream.catalog.Viewer
+import xyz.marclopez.stream.catalog.nameKey
 import xyz.marclopez.stream.share.Answer
 import xyz.marclopez.stream.share.Asking
 import xyz.marclopez.stream.share.Handed
+import xyz.marclopez.stream.share.Seat
 import xyz.marclopez.stream.share.Tv
 import xyz.marclopez.stream.source.Kind
 import xyz.marclopez.stream.source.SourceException
@@ -105,9 +113,22 @@ fun SyncScreen(m: ScreenMemory) {
     var chosen by remember { mutableStateOf<Tv?>(null) }
     DisposableEffect(Unit) { nearby.syncing = true; nearby.pairing = !Hand.touch; onDispose { nearby.syncing = false; nearby.pairing = false; nearby.asking?.answer?.complete(false) } }
     val met = remember { HashSet<String>() }
+    val nav = LocalNav.current
+    val here = remember { app.repo.viewers }.collectAsState(null).value
+    /** Who watches on the devices that answered. */
+    val there = remember { mutableStateMapOf<String, List<Seat>>() }
+    // As long as either has several, somebody has to say who is who.
+    fun several(tv: String) = there[tv].orEmpty().size > 1 || here.orEmpty().size > 1
     // Opening this is how the viewer says that this network is one to sync on.
-    LaunchedEffect(Unit) { nearby.look { l -> tvs = l; for (tv in l) if (nearby.trusted.any { it.id == tv.id && it.sync } && met.add(tv.id)) app.scope.launch { nearby.sync(tv, app.repo.book) } } }
-    LaunchedEffect(chosen) { chosen?.let { tv -> if (nearby.pair(tv)) nearby.sync(tv, app.repo.book); chosen = null } }
+    LaunchedEffect(Unit) { nearby.look { l -> tvs = l; for (tv in l) if (nearby.trusted.any { it.id == tv.id && it.sync } && met.add(tv.id)) { app.scope.launch { nearby.sync(tv, app.repo.book) }; if (tv.tells) launch { nearby.seats(tv)?.let { there[tv.id] = it } } } } }
+    LaunchedEffect(chosen) { chosen?.let { tv ->
+        if (nearby.pair(tv)) {
+            if (tv.tells) nearby.seats(tv)?.let { there[tv.id] = it }
+            if (tv.tells && several(tv.id)) there[tv.id]?.let { nav.push(Route.WhoIsWho(tv, it)) }
+            else if (!tv.tells || tv.id in there) { nearby.simple(tv); nearby.sync(tv, app.repo.book) }
+        }
+        chosen = null
+    } }
     val asking = nearby.asking
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Side, vertical = if (Hand.phone) 24.dp else 60.dp)) {
         if (asking != null) Column(Modifier.widthIn(max = 560.dp).glass(28.dp).padding(30.dp)) { SameNumber(remember(asking) { ScreenMemory() }, asking) }
@@ -122,6 +143,11 @@ fun SyncScreen(m: ScreenMemory) {
                         nearby.sync(p, !p.sync)
                         if (!p.sync) tvs.find { it.id == p.id }?.let { tv -> app.scope.launch { nearby.sync(tv, app.repo.book) } }
                     }
+                    val tv = tvs.find { it.id == p.id }; val seats = there[p.id]
+                    if (p.sync && tv != null && seats != null && here != null && (several(p.id) || p.who != null)) {
+                        val names = here.filter { v -> p.who?.get(v.id).let { l -> l != null && seats.any { it.link == l } } }.map { called(it.name) }
+                        Setting(m, "who/${p.id}", stringResource(R.string.viewers), null, if (p.who == null) stringResource(R.string.who_decide) else names.joinToString(", ").ifEmpty { stringResource(R.string.who_none) }, Ph.User) { nav.push(Route.WhoIsWho(tv, seats)) }
+                    }
                 }
                 val known = nearby.trusted.map { it.id }
                 // A phone is never the one asked: adding it starts on the phone.
@@ -130,6 +156,65 @@ fun SyncScreen(m: ScreenMemory) {
             }
         }
     }
+}
+
+/** Who here is who on another device. Nothing is compared between the two before this was answered. */
+@Composable
+fun WhoIsWhoScreen(m: ScreenMemory, r: Route.WhoIsWho) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val scope = rememberCoroutineScope()
+    val here = remember { app.repo.viewers }.kept(m, "here").value ?: return
+    val links = remember { app.nearby.trusted.find { it.id == r.tv.id }?.who.orEmpty() }
+    /** For each one here the number there, [NEW], or nothing. */
+    @Suppress("UNCHECKED_CAST")
+    val picks = remember { m.values.getOrPut("picks") { mutableStateMapOf<Long, String>().apply { putAll(guess(here, r.there, links)) } } as SnapshotStateMap<Long, String> }
+    @Suppress("UNCHECKED_CAST")
+    val bring = remember { m.values.getOrPut("bring") { mutableStateMapOf<Long, Boolean>() } as SnapshotStateMap<Long, Boolean> }
+    var busy by remember { mutableStateOf(false) }
+    var silent by remember { mutableStateOf(false) }
+    val none = stringResource(R.string.who_none); val add = stringResource(R.string.who_add, r.tv.name); val addHere = stringResource(R.string.who_add_here)
+    val names = r.there.associate { it.id.toString() to called(it.name) }
+    val alone = r.there.filter { s -> picks.values.none { it == s.id.toString() } }
+    fun save() {
+        if (busy) return
+        busy = true; silent = false
+        scope.launch {
+            val same = picks.mapNotNull { (v, x) -> x.toLongOrNull()?.let { v to it } }.toMap()
+            val fresh = picks.filterValues { it == NEW }.mapValues { (v, _) -> here.find { it.id == v }?.name.orEmpty() }
+            if (app.nearby.decide(r.tv, same, fresh, alone.filter { bring[it.id] == true })) { app.scope.launch { app.nearby.sync(r.tv, app.repo.book) }; nav.pop() } else silent = true
+            busy = false
+        }
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Side, vertical = if (Hand.phone) 24.dp else 60.dp)) {
+        Text(stringResource(R.string.who_title, r.tv.name), style = Type.display(if (Hand.phone) 32 else 46))
+        Text(stringResource(R.string.who_desc), Modifier.padding(top = 10.dp, bottom = 26.dp).widthIn(max = 640.dp), style = if (Hand.phone) Type.body else Type.row, color = Ink.soft)
+        Column(Modifier.widthIn(max = 640.dp), Arrangement.spacedBy(6.dp)) {
+            for (v in here) {
+                val name = called(v.name); val pick = picks[v.id].orEmpty()
+                Setting(m, "here/${v.id}", name, null, when (pick) { "" -> none; NEW -> add; else -> names[pick] ?: none }, Ph.User) {
+                    val room = r.there.size < MOST_VIEWERS && r.there.none { it.name.isNotEmpty() && nameKey(it.name) == nameKey(v.name) }
+                    val all = names.map { (id, x) -> Option(id, x) } + listOfNotNull(Option(NEW, add).takeIf { room }, Option("", none))
+                    nav.push(Route.Choose(name, all, pick) { x -> if (x.toLongOrNull() != null) picks.filterValues { it == x }.keys.toList().forEach { picks[it] = "" }; picks[v.id] = x })
+                }
+            }
+            for (s in alone) if (here.size < MOST_VIEWERS && here.none { it.name.isNotEmpty() && nameKey(it.name) == nameKey(s.name) }) {
+                Setting(m, "there/${s.id}", called(s.name), stringResource(R.string.who_there, r.tv.name), if (bring[s.id] == true) addHere else none, Ph.User) { bring[s.id] = bring[s.id] != true }
+            }
+        }
+        if (silent) Text(stringResource(R.string.place_away), Modifier.padding(top = 16.dp).widthIn(max = 640.dp), style = Type.body, color = Ink.soft)
+        Row(Modifier.padding(top = 22.dp)) { Pill(m, "save", if (busy) "…" else stringResource(R.string.save), ::save, initial = true) }
+    }
+}
+private const val NEW = "new"
+/** What is offered first: what was decided before, or else the same name, or the two main ones if a name does not tell them apart. */
+internal fun guess(here: List<Viewer>, there: List<Seat>, links: Map<Long, String>): Map<Long, String> {
+    val before = here.mapNotNull { v -> links[v.id]?.let { l -> there.find { it.link == l } }?.let { v.id to it.id.toString() } }.toMap()
+    if (before.isNotEmpty()) return before
+    val named = here.filter { it.name.isNotEmpty() }.mapNotNull { v -> there.find { nameKey(it.name) == nameKey(v.name) }?.let { v.id to it.id.toString() } }.toMap()
+    val a = here.firstOrNull() ?: return named; val b = there.firstOrNull() ?: return named
+    val main = a.id !in named && b.id.toString() !in named.values && (a.name.isEmpty() || b.name.isEmpty())
+    return if (main) named + (a.id to b.id.toString()) else named
 }
 
 /** On a phone, beside the picture: the TVs there are. [onPlaying] once one of them has taken over. */

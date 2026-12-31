@@ -520,13 +520,20 @@
     <string name="up_news_desc">Desde a descarga ata a nova versión, Stream diche que pasa e que vén despois.</string>
     <string name="who">Quen está a ver?</string>
     <string name="viewers">Espectadores</string>
-    <string name="viewers_desc">Cada persoa ten os seus favoritos, listas, historial e recordatorios. Ao sincronizar, o mesmo nome significa a mesma persoa.</string>
+    <string name="viewers_desc">Cada persoa ten os seus favoritos, listas, historial e recordatorios. Ao sincronizar cun dispositivo, elixes quen é quen.</string>
     <string name="add_viewer">Engadir espectador</string>
     <string name="viewer_name">Nome</string>
-    <string name="viewer_first">Primeiro, o teu nome</string>
-    <string name="viewer_first_desc">O que se viu e gardou aquí ata agora segue sendo teu. Despois engades a outra persoa.</string>
     <string name="viewer_taken">Aquí xa hai alguén con ese nome.</string>
     <string name="viewer_use">Cambiar</string>
     <string name="viewer_now">Vendo</string>
     <string name="delete_viewer">Eliminar «%s»? Tamén se eliminarán os seus favoritos, listas e historial.</string>
+    <string name="viewer_main">Espectador principal</string>
+    <string name="who_title">Quen é quen en %s?</string>
+    <string name="who_desc">Elixe a mesma persoa nos dous dispositivos. O que ten en cada un xúntase en ambos, e iso non se pode desfacer.</string>
+    <string name="who_none">Sen sincronizar</string>
+    <string name="who_add">Engadir en %s</string>
+    <string name="who_add_here">Engadir aquí</string>
+    <string name="who_there">Só en %s</string>
+    <string name="who_decide">Elixir</string>
+    <string name="viewer_lock_desc">Tamén a un espectador: só o PIN abre os seus favoritos, listas e historial.</string>
 </resources>

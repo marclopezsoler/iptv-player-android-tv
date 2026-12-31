@@ -520,13 +520,20 @@
     <string name="up_news_desc">Od prenosa do nove različice vam Stream pove, kaj se dogaja in kaj sledi.</string>
     <string name="who">Kdo gleda?</string>
     <string name="viewers">Gledalci</string>
-    <string name="viewers_desc">Vsak ima svoje priljubljene, sezname, zgodovino in opomnike. Pri sinhronizaciji isto ime pomeni isto osebo.</string>
+    <string name="viewers_desc">Vsak ima svoje priljubljene, sezname, zgodovino in opomnike. Pri sinhronizaciji z napravo izberete, kdo je kdo.</string>
     <string name="add_viewer">Dodaj gledalca</string>
     <string name="viewer_name">Ime</string>
-    <string name="viewer_first">Najprej vaše ime</string>
-    <string name="viewer_first_desc">Kar je bilo tu doslej gledano in shranjeno, ostane vaše. Nato dodate drugo osebo.</string>
     <string name="viewer_taken">Nekdo s tem imenom je že tukaj.</string>
     <string name="viewer_use">Preklopi</string>
     <string name="viewer_now">Gleda</string>
     <string name="delete_viewer">Želite izbrisati »%s«? Izbrisani bodo tudi priljubljeni, seznami in zgodovina te osebe.</string>
+    <string name="viewer_main">Glavni gledalec</string>
+    <string name="who_title">Kdo je kdo v napravi %s?</string>
+    <string name="who_desc">V obeh napravah izberite isto osebo. Kar ima v vsaki, se nato združi v obeh in tega ni mogoče razveljaviti.</string>
+    <string name="who_none">Se ne sinhronizira</string>
+    <string name="who_add">Dodaj v %s</string>
+    <string name="who_add_here">Dodaj sem</string>
+    <string name="who_there">Samo v napravi %s</string>
+    <string name="who_decide">Izberi</string>
+    <string name="viewer_lock_desc">Tudi gledalca: njegove priljubljene, sezname in zgodovino potem odpre samo PIN.</string>
 </resources>

@@ -520,13 +520,20 @@
     <string name="up_news_desc">Kuanzia kupakua hadi toleo jipya, Stream hukuambia kinachoendelea na kinachofuata.</string>
     <string name="who">Nani anatazama?</string>
     <string name="viewers">Watazamaji</string>
-    <string name="viewers_desc">Kila mtu ana vipendwa, orodha, historia na vikumbusho vyake. Wakati wa kusawazisha, jina lilelile linamaanisha mtu yuleyule.</string>
+    <string name="viewers_desc">Kila mtu ana vipendwa, orodha, historia na vikumbusho vyake. Unaposawazisha na kifaa, unachagua nani ni nani.</string>
     <string name="add_viewer">Ongeza mtazamaji</string>
     <string name="viewer_name">Jina</string>
-    <string name="viewer_first">Kwanza, jina lako</string>
-    <string name="viewer_first_desc">Vilivyotazamwa na kuhifadhiwa hapa hadi sasa vitabaki vyako. Kisha utamwongeza mtu mwingine.</string>
     <string name="viewer_taken">Tayari kuna mtu mwenye jina hili hapa.</string>
     <string name="viewer_use">Badilisha</string>
     <string name="viewer_now">Anatazama</string>
     <string name="delete_viewer">Ungependa kufuta “%s”? Vipendwa, orodha na historia yake pia vitafutwa.</string>
+    <string name="viewer_main">Mtazamaji mkuu</string>
+    <string name="who_title">Nani ni nani kwenye %s?</string>
+    <string name="who_desc">Chagua mtu yuleyule kwenye vifaa vyote viwili. Alivyo navyo kwenye kila kimoja vitaunganishwa kwenye vyote viwili, na haiwezi kutenduliwa.</string>
+    <string name="who_none">Haisawazishwi</string>
+    <string name="who_add">Ongeza kwenye %s</string>
+    <string name="who_add_here">Ongeza hapa</string>
+    <string name="who_there">Kwenye %s pekee</string>
+    <string name="who_decide">Chagua</string>
+    <string name="viewer_lock_desc">Mtazamaji pia: PIN pekee ndiyo hufungua vipendwa, orodha na historia yake.</string>
 </resources>

@@ -520,13 +520,20 @@
     <string name="up_news_desc">ダウンロードから新しいバージョンまで、今何をしていて次に何があるかを Stream がお知らせします。</string>
     <string name="who">だれが見ますか？</string>
     <string name="viewers">視聴者</string>
-    <string name="viewers_desc">お気に入り、リスト、視聴履歴、リマインダーは人ごとに分かれます。同期では、同じ名前は同じ人として扱われます。</string>
+    <string name="viewers_desc">お気に入り、リスト、視聴履歴、リマインダーは人ごとに分かれます。機器と同期するときに、だれがだれかを選びます。</string>
     <string name="add_viewer">視聴者を追加</string>
     <string name="viewer_name">名前</string>
-    <string name="viewer_first">まず、あなたの名前</string>
-    <string name="viewer_first_desc">これまでここで見たものや保存したものは、あなたのものとして残ります。次に、もう一人を追加します。</string>
     <string name="viewer_taken">この名前の人はすでにいます。</string>
     <string name="viewer_use">切り替え</string>
     <string name="viewer_now">視聴中</string>
     <string name="delete_viewer">「%s」を削除しますか？お気に入り、リスト、視聴履歴も削除されます。</string>
+    <string name="viewer_main">メインの視聴者</string>
+    <string name="who_title">%sではだれがだれですか？</string>
+    <string name="who_desc">両方の機器で同じ人を選んでください。それぞれのデータが両方で統合され、元に戻すことはできません。</string>
+    <string name="who_none">同期しない</string>
+    <string name="who_add">%sに追加</string>
+    <string name="who_add_here">ここに追加</string>
+    <string name="who_there">%sのみ</string>
+    <string name="who_decide">選択</string>
+    <string name="viewer_lock_desc">視聴者もロックできます。その人のお気に入り、リスト、視聴履歴はPINでのみ開きます。</string>
 </resources>

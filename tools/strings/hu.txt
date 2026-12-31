@@ -519,12 +519,19 @@ up_news|Kövesd a frissítés minden lépését
 up_news_desc|A letöltéstől az új verzióig a Stream elmondja, mi történik és mi következik.
 who|Ki nézi?
 viewers|Nézők
-viewers_desc|Mindenkinek saját kedvencei, listái, előzményei és emlékeztetői vannak. Szinkronizáláskor az azonos név ugyanazt a személyt jelenti.
+viewers_desc|Mindenkinek saját kedvencei, listái, előzményei és emlékeztetői vannak. Amikor egy eszközzel szinkronizálsz, te választod ki, ki kicsoda.
 add_viewer|Néző hozzáadása
 viewer_name|Név
-viewer_first|Először a saját neved
-viewer_first_desc|Amit itt eddig megnéztek és elmentettek, a tiéd marad. Ezután adod hozzá a másik személyt.
 viewer_taken|Ilyen nevű néző már van itt.
 viewer_use|Váltás
 viewer_now|Most néz
 delete_viewer|Törlöd ezt: „%s”? A kedvencei, listái és előzményei is törlődnek.
+viewer_main|Fő néző
+who_title|Ki kicsoda itt: %s?
+who_desc|Válaszd ki ugyanazt a személyt mindkét eszközön. Az adatai ezután mindkettőn egyesülnek, és ez nem vonható vissza.
+who_none|Nincs szinkronizálva
+who_add|Hozzáadás itt: %s
+who_add_here|Hozzáadás ide
+who_there|Csak itt: %s
+who_decide|Választás
+viewer_lock_desc|Nézőt is: ekkor csak a PIN nyitja meg a kedvenceit, listáit és előzményeit.

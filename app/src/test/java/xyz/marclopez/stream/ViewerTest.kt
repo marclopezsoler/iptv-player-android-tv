@@ -9,6 +9,9 @@ import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
@@ -22,6 +25,7 @@ import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.share.*
 import xyz.marclopez.stream.source.Credentials
 import xyz.marclopez.stream.source.Kind
+import xyz.marclopez.stream.ui.asks
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -53,7 +57,8 @@ class ViewerTest {
         suspend fun likes(o: Long) = dao.favouriteRows(o).map { it.key }.toSet()
         suspend fun like(o: Long, vararg keys: String) = keys.forEach { repo.toggleFavourite(o, Kind.MOVIE, it) }
         suspend fun watch(o: Long, key: String, minute: Int) = repo.saveProgress(o, Kind.MOVIE, key, key, minute * 60_000L, 100 * 60_000L)
-        suspend fun people(vararg names: String) = names.forEach { assertTrue(it, repo.addViewer(it)) }
+        /** The first is the main viewer, who gets a name. */
+        suspend fun people(vararg names: String) = names.forEachIndexed { n, it -> assertTrue(it, if (n == 0) repo.renameViewer(0, it) else repo.addViewer(it)) }
         suspend fun current() = repo.profiles().first().first()
     }
 
@@ -77,14 +82,26 @@ class ViewerTest {
         d.dao.insertItems(listOf(item(Kind.MOVIE, "1", "c"), item(Kind.MOVIE, "2", "c"), item(Kind.LIVE, "7", "l", "seven"), item(Kind.LIVE, "8", "l", "eight"), item(Kind.LIVE, "9", "l", "nine")))
     }
 
-    @Test fun theFirstNameTakesOverWhatIsThere() = runBlocking {
+    @Test fun thereIsAMainViewerFromTheStartAndAddingMakesASecond() = runBlocking {
         val d = Device("a"); d.like(d.p, "1"); d.watch(d.p, "2", 40)
-        assertEquals(d.p, d.current().own)
-        d.people("Marc", "Sara")
-        assertEquals("Marc goes on watching", d.p, d.current().own); assertEquals(d.p, d.of("Marc"))
-        assertEquals(setOf("1"), d.likes(d.of("Marc"))); assertEquals(emptySet<String>(), d.likes(d.of("Sara")))
+        assertEquals(listOf(Viewer(0, "")), d.repo.viewers.first()); assertEquals(d.p, d.current().own)
+        assertTrue(d.repo.addViewer("Sara"))
+        assertEquals(listOf(0L to "", 1L to "Sara"), d.repo.viewers.first().map { it.id to it.name })
+        assertEquals("the main one goes on watching", d.p, d.current().own)
+        assertEquals(setOf("1"), d.likes(d.p)); assertEquals(emptySet<String>(), d.likes(d.of("Sara")))
         d.repo.useViewer(d.viewer("Sara"))
         assertEquals(d.of("Sara"), d.current().own); assertEquals(d.p, d.current().id)
+        assertTrue(d.repo.renameViewer(0, "Marc")); assertEquals(setOf("1"), d.likes(d.of("Marc")))
+    }
+
+    @Test fun theMainViewerCannotBeDeleted() = runBlocking {
+        val d = Device("a"); d.like(d.p, "1")
+        assertFalse(d.repo.deleteViewer(0)); d.repo.addViewer("Sara"); assertFalse(d.repo.deleteViewer(0))
+        assertEquals(setOf("1"), d.likes(d.p)); assertEquals(2, d.repo.viewers.first().size)
+        assertTrue(d.repo.deleteViewer(1)); assertFalse(d.repo.deleteViewer(0)); assertEquals(listOf(Viewer(0, "")), d.repo.viewers.first().map { it.copy(lastUsed = 0) })
+        // In 2.16 the first could be deleted: then whoever is first now stays.
+        val e = Device("b"); e.people("Marc", "Sara", "Pere"); e.dao.dropViewer(0)
+        assertFalse(e.repo.deleteViewer(e.viewer("Sara"))); assertTrue(e.repo.deleteViewer(e.viewer("Pere")))
     }
 
     @Test fun switchingWorksWithAClockThatWentBack() = runBlocking {
@@ -135,7 +152,7 @@ class ViewerTest {
         val d = Device("a"); d.people("Marc", "Sara")
         assertFalse(d.repo.addViewer(" MARC ")); assertFalse(d.repo.addViewer("  ")); assertFalse(d.repo.renameViewer(d.viewer("Sara"), "marc"))
         assertTrue(d.repo.renameViewer(d.viewer("Sara"), "SARA"))
-        for (n in 3..MOST_VIEWERS) d.people("V$n")
+        for (n in 3..MOST_VIEWERS) assertTrue(d.repo.addViewer("V$n"))
         assertFalse(d.repo.addViewer("One more"))
     }
 
@@ -148,7 +165,7 @@ class ViewerTest {
         assertEquals("the other one goes on", d.p, d.current().own); assertEquals(setOf("2"), d.likes(d.p))
         assertFalse(d.repo.deleteViewer(d.viewer("Marc")))
         // Somebody new begins with nothing, even if a film was still noted down for the one before.
-        d.watch(sara, "1", 50); d.people("Pere"); assertEquals(sara, d.of("Pere")); assertEquals(emptyList<Progress>(), d.dao.progressRows(sara))
+        d.watch(sara, "1", 50); assertTrue(d.repo.addViewer("Pere")); assertEquals(sara, d.of("Pere")); assertEquals(emptyList<Progress>(), d.dao.progressRows(sara))
     }
 
     @Test fun aProfileGoesWithEverybodysThings() = runBlocking {
@@ -221,6 +238,77 @@ class ViewerTest {
         }
     }
 
+    // ---- Who is who
+
+    private fun nearby(d: Device) = Nearby(object : android.content.ContextWrapper(ApplicationProvider.getApplicationContext<Context>()) {
+        override fun getSharedPreferences(n: String, mode: Int) = super.getSharedPreferences("${d.id}-$n", mode)
+    }, PlainSecrets()).also { n -> n.people = { d.repo.people }; n.syncing = true; d.repo.links = { peer -> n.trusted.find { it.id == peer }?.who } }
+
+    /** Two devices that were just paired, over a real connection. */
+    private suspend fun paired(tv: Device, phone: Device, then: suspend (Nearby, Nearby, Tv) -> Unit) = coroutineScope {
+        val a = nearby(tv); val b = nearby(phone); a.pairing = true
+        val serving = launch { a.serve(book = { tv.repo.book }) { _, _ -> Answer.MISSING } }
+        val yes = launch(Dispatchers.Default) { while (true) { a.asking?.answer?.complete(true); b.asking?.answer?.complete(true); delay(20) } }
+        try {
+            var port = 0; withTimeout(5000) { while (port == 0) { port = Nearby::class.java.getDeclaredField("port").apply { isAccessible = true }.getInt(a); delay(20) } }
+            val at = Tv(Nearby::class.java.getDeclaredMethod("getMe").apply { isAccessible = true }.invoke(a).let { (it as Link.Me).id }, "TV", InetAddress.getLoopbackAddress(), port, tells = true)
+            assertTrue(b.pair(at)); withTimeout(5000) { while (a.trusted.isEmpty()) delay(20) }
+            then(a, b, at)
+        } finally { yes.cancel(); serving.cancel() }
+    }
+
+    @Test fun nothingIsSyncedBeforeItIsDecidedWhoIsWho() = runBlocking {
+        val tv = Device("tv1"); tv.repo.addViewer("Sara"); val phone = Device("ph1")
+        tv.like(tv.p, "1"); tv.like(tv.of("Sara"), "2"); phone.like(phone.p, "3")
+        paired(tv, phone) { a, b, at ->
+            assertEquals(Synced.NOTHING, b.sync(at, phone.repo.book)); assertEquals(setOf("3"), phone.likes(phone.p)); assertEquals(setOf("1"), tv.likes(tv.p))
+            val there = b.seats(at)!!; assertEquals(listOf("", "Sara"), there.map { it.name })
+            // The one on the phone is Sara, though it has no name there.
+            assertTrue(b.decide(at, mapOf(0L to there[1].id), emptyMap(), emptyList()))
+            assertEquals(Synced.DONE, b.sync(at, phone.repo.book))
+            assertEquals(setOf("2", "3"), phone.likes(phone.p)); assertEquals(setOf("2", "3"), tv.likes(tv.of("Sara"))); assertEquals("the main one is left alone", setOf("1"), tv.likes(tv.p))
+            assertEquals(b.trusted.single().who!!.values.toList(), a.trusted.single().who!!.values.toList())
+            // Renaming changes nothing between the two.
+            tv.repo.renameViewer(1, "Sara Maria"); later(); phone.like(phone.p, "4"); b.sync(at, phone.repo.book); assertEquals(setOf("2", "3", "4"), tv.likes(own(tv.p, 1)))
+        }
+    }
+
+    @Test fun viewersCanBeAddedOnEitherSide() = runBlocking {
+        val tv = Device("tv2"); tv.repo.addViewer("Sara"); val phone = Device("ph2"); phone.people("Marc", "Pere")
+        tv.like(tv.of("Sara"), "2"); phone.like(phone.p, "3"); phone.like(phone.of("Pere"), "4")
+        paired(tv, phone) { _, b, at ->
+            val sara = b.seats(at)!!.single { it.name == "Sara" }
+            // Marc is added on the TV, Sara on the phone, and Pere stays on the phone alone.
+            assertTrue(b.decide(at, emptyMap(), mapOf(0L to "Marc"), listOf(sara))); b.sync(at, phone.repo.book)
+            assertEquals(listOf("", "Sara", "Marc"), tv.repo.viewers.first().map { it.name }); assertEquals(listOf("Marc", "Pere", "Sara"), phone.repo.viewers.first().map { it.name })
+            assertEquals(setOf("3"), tv.likes(tv.of("Marc"))); assertEquals(setOf("2"), phone.likes(phone.of("Sara"))); assertEquals(emptySet<String>(), tv.likes(tv.p))
+            // Saying the same again, as after a lost answer, adds nobody twice.
+            assertTrue(b.decide(at, emptyMap(), mapOf(0L to "Marc"), listOf(sara))); assertEquals(3, tv.repo.viewers.first().size); assertEquals(3, phone.repo.viewers.first().size)
+        }
+    }
+
+    @Test fun whoeverGetsTheNumberOfADeletedViewerIsSomebodyElse() = runBlocking {
+        val tv = Device("tv3"); tv.repo.addViewer("Sara"); val phone = Device("ph3"); phone.repo.addViewer("Sara")
+        paired(tv, phone) { _, b, at ->
+            assertTrue(b.decide(at, mapOf(0L to 0L, 1L to 1L), emptyMap(), emptyList())); tv.like(tv.of("Sara"), "2"); b.sync(at, phone.repo.book); assertEquals(setOf("2"), phone.likes(phone.of("Sara")))
+            b.unlink(1); phone.repo.deleteViewer(1); phone.repo.addViewer("Pere"); assertEquals(1L, phone.viewer("Pere"))
+            b.sync(at, phone.repo.book); assertEquals(emptySet<String>(), phone.likes(phone.of("Pere"))); assertEquals("nor is anything deleted there", setOf("2"), tv.likes(tv.of("Sara")))
+        }
+    }
+
+    @Test fun oneOnEachNeedsNoAnswer() = runBlocking {
+        val tv = Device("tv4"); val phone = Device("ph4"); tv.like(tv.p, "1"); phone.like(phone.p, "3")
+        paired(tv, phone) { _, b, at -> b.simple(at); assertEquals(Synced.DONE, b.sync(at, phone.repo.book)); assertEquals(setOf("1", "3"), tv.likes(tv.p)); assertEquals(setOf("1", "3"), phone.likes(phone.p)) }
+    }
+
+    @Test fun whatIsOfferedFirst() {
+        val here = listOf(Viewer(0, ""), Viewer(1, "sara")); val there = listOf(Seat(0, "Marc"), Seat(4, "Sara"))
+        val guess = { h: List<Viewer>, t: List<Seat>, l: Map<Long, String> -> xyz.marclopez.stream.ui.guess(h, t, l) }
+        assertEquals(mapOf(1L to "4", 0L to "0"), guess(here, there, emptyMap()))
+        assertEquals("two names are two people", emptyMap<Long, String>(), guess(listOf(Viewer(0, "Pere")), there, emptyMap()))
+        assertEquals("what was decided stays", mapOf(0L to "4"), guess(here, listOf(Seat(0, "Marc"), Seat(4, "Sara", "ab")), mapOf(0L to "ab")))
+    }
+
     // ---- To another device
 
     private suspend fun move(a: Device, b: Device) = b.moving.unpack(ByteArrayInputStream(ByteArrayOutputStream().also { a.moving.pack(it) }.toByteArray()))
@@ -251,7 +339,7 @@ class ViewerTest {
     }
 
     @Test fun aDeletedFirstViewerStaysAway() = runBlocking {
-        val a = Device("a"); a.people("Marc", "Sara"); a.like(a.of("Sara"), "2"); a.repo.hideChannel(a.p, "9", true); a.repo.deleteViewer(a.viewer("Marc"))
+        val a = Device("a"); a.people("Marc", "Sara"); a.like(a.of("Sara"), "2"); a.repo.hideChannel(a.p, "9", true); a.dao.dropViewer(0)
         val b = Device("b", withProfile = false); move(a, b)
         assertEquals(listOf("Sara"), b.dao.viewers().map { it.name }); assertEquals(setOf("2"), b.likes(b.of("Sara")))
         assertEquals(listOf("9"), b.dao.hiddenRows(b.dao.profileIds().single()).map { it.key })
@@ -277,6 +365,61 @@ class ViewerTest {
         old.writableDatabase.execSQL("INSERT INTO Favourite (profileId, kind, `key`, addedAt) VALUES (1, 'MOVIE', '5', 9)"); old.close()
         val d = Db.open(context, PlainSecrets(), name).also { open += it }.dao()
         assertEquals(emptyList<Viewer>(), d.viewers()); assertEquals(0L, d.viewer()); assertEquals(listOf("5"), d.favouriteRows(own(1, d.viewer())).map { it.key })
-        assertEquals(0L, d.admit("Marc", 1)); assertEquals(listOf("5"), d.favouriteRows(own(1, 0)).map { it.key })
+        assertEquals(1L, d.admit("Sara", 1)); assertEquals(listOf("5"), d.favouriteRows(own(1, 0)).map { it.key })
+    }
+
+    @Test fun aMainViewerWithoutANameMovesToo() = runBlocking {
+        val a = Device("a"); a.like(a.p, "1"); a.repo.addViewer("Sara"); a.like(a.of("Sara"), "2")
+        val b = Device("b", withProfile = false); move(a, b)
+        assertEquals(listOf("", "Sara"), b.dao.viewers().map { it.name }); assertEquals(setOf("1"), b.likes(b.dao.profileIds().single())); assertEquals(setOf("2"), b.likes(b.of("Sara")))
+        // Where the main one has a name, it is nobody else's.
+        val c = Device("c"); c.people("Sara"); c.like(c.p, "3"); move(a, c)
+        assertEquals(setOf("2", "3"), c.likes(c.of("Sara"))); assertEquals(setOf("1"), c.likes(c.of("Main viewer")))
+    }
+
+    // ---- Behind the PIN
+
+    @Test fun aLockIsKeptThroughRenamingAndGoesWithTheViewer() = runBlocking {
+        val d = Device("a"); d.dao.lockViewer(0, true)
+        assertTrue("also before anybody has a name", d.repo.viewers.first().single().locked)
+        d.repo.renameViewer(0, "Marc"); d.repo.addViewer("Sara"); assertEquals(listOf(true, false), d.repo.viewers.first().map { it.locked })
+        d.dao.lockViewer(1, true); d.dao.lockViewer(0, false); assertEquals(listOf(false, true), d.repo.viewers.first().map { it.locked })
+        d.repo.deleteViewer(1); d.repo.addViewer("Pere"); assertEquals("the same number, but somebody else", listOf(false, false), d.repo.viewers.first().map { it.locked })
+    }
+
+    @Test fun lettingAnotherDeviceInTakesThePinOnceSomebodyIsLocked() = runBlocking {
+        val d = Device("a"); d.repo.addViewer("Sara"); val locks = Locks(d.dao, PlainSecrets()) { 1_000_000L }
+        suspend fun asks() = d.dao.asks(xyz.marclopez.stream.ui.Route.Sync, d.p)
+        d.dao.lockViewer(1, true); assertFalse("a lock without a PIN holds nothing", asks())
+        locks.set("1234"); assertFalse(asks()); locks.shut(); assertTrue(asks())
+        d.dao.lockViewer(1, false); assertFalse(asks())
+    }
+
+    @Test fun aLockMovesToAnotherDevice() = runBlocking {
+        val a = Device("a"); a.repo.addViewer("Sara"); a.dao.lockViewer(1, true); Locks(a.dao, PlainSecrets()) { 1_000_000L }.set("1234")
+        val b = Device("b", withProfile = false); move(a, b)
+        assertEquals(listOf(false, true), b.dao.viewers().map { it.locked }); assertTrue(b.dao.gate()!!.shut)
+        // The other way nothing is opened.
+        a.dao.lockViewer(1, false); move(a, b); assertEquals(listOf(false, true), b.dao.viewers().map { it.locked })
+    }
+
+    @Test fun viewersOfThePublishedVersionStay() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>(); val name = "old13.db"
+        val schema = kotlinx.serialization.json.Json.parseToJsonElement(java.io.File("schemas/xyz.marclopez.stream.catalog.Db/13.json").readText()).jsonObject["database"]!!.jsonObject
+        val old = androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory().create(androidx.sqlite.db.SupportSQLiteOpenHelper.Configuration.builder(context).name(name).callback(object : androidx.sqlite.db.SupportSQLiteOpenHelper.Callback(13) {
+            override fun onCreate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                for (e in schema["entities"]!!.jsonArray.map { it.jsonObject }) {
+                    val table = e["tableName"]!!.jsonPrimitive.content
+                    db.execSQL(e["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table))
+                    e["indices"]?.jsonArray?.forEach { db.execSQL(it.jsonObject["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table)) }
+                    e["contentSyncTriggers"]?.jsonArray?.forEach { db.execSQL(it.jsonPrimitive.content) }
+                }
+                schema["setupQueries"]!!.jsonArray.forEach { db.execSQL(it.jsonPrimitive.content) }
+            }
+            override fun onUpgrade(db: androidx.sqlite.db.SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+        }).build())
+        old.writableDatabase.execSQL("INSERT INTO Viewer VALUES (0, 'Marc', 5), (1, 'Sara', 9)"); old.close()
+        val d = Db.open(context, PlainSecrets(), name)
+        assertEquals(listOf(Viewer(0, "Marc", 5), Viewer(1, "Sara", 9)), d.dao().viewers()); assertEquals(1L, d.dao().viewer()); d.close()
     }
 }

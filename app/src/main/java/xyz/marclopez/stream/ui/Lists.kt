@@ -141,14 +141,17 @@ fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
     }
 }
 
-/** A name for somebody who watches here. The first one asked for is that of whoever has been watching until now. */
+/** The main viewer has no name until given one. */
+@Composable
+fun called(name: String) = name.ifEmpty { stringResource(R.string.viewer_main) }
+
+/** A name for somebody who watches here. */
 @Composable
 fun ViewerNameScreen(m: ScreenMemory, editing: Viewer?) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val scope = rememberCoroutineScope()
     val viewers = remember { app.repo.viewers }.collectAsState(null).value ?: return
-    val first = remember { editing == null && viewers.isEmpty() }
     var name by remember { mutableStateOf(m.values["name"] as String? ?: editing?.name.orEmpty()) }
     val typeNow = remember { mutableStateOf(editing == null && m.values.put("asked", true) == null) }
     var busy by remember { mutableStateOf(false) }
@@ -160,12 +163,11 @@ fun ViewerNameScreen(m: ScreenMemory, editing: Viewer?) {
         scope.launch {
             val done = if (editing != null) app.repo.renameViewer(editing.id, n) else app.repo.addViewer(n)
             busy = false
-            // With a name for the first, it is the turn of whoever was to be added.
-            if (done) { if (first) nav.replaceTop(Route.ViewerName()) else nav.pop() }
+            if (done) nav.pop()
         }
     }
-    val about = if (taken && !busy) stringResource(R.string.viewer_taken) else stringResource(if (first) R.string.viewer_first_desc else R.string.viewers_desc)
-    Card(editing?.name ?: stringResource(if (first) R.string.viewer_first else R.string.add_viewer), about, 4) {
+    val about = if (taken && !busy) stringResource(R.string.viewer_taken) else stringResource(R.string.viewers_desc)
+    Card(editing?.let { called(it.name) } ?: stringResource(R.string.add_viewer), about, 4) {
         Field(m, "name", "", name, { name = it.take(40); m.values["name"] = name }, initial = true, typeNow = typeNow, hint = stringResource(R.string.viewer_name))
         Row(Modifier.padding(top = 16.dp), Arrangement.spacedBy(10.dp)) { Pill(m, "save", stringResource(R.string.save), ::save, enabled = n != null && !taken) }
     }

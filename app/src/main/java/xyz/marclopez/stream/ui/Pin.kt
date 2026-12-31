@@ -26,6 +26,7 @@ import xyz.marclopez.stream.R
 import xyz.marclopez.stream.StreamApp
 import xyz.marclopez.stream.catalog.CatalogDao
 import xyz.marclopez.stream.catalog.Category
+import xyz.marclopez.stream.catalog.Viewer
 import xyz.marclopez.stream.catalog.Tried.Right
 import xyz.marclopez.stream.catalog.Tried.Wait
 import xyz.marclopez.stream.catalog.Tried.Wrong
@@ -60,8 +61,11 @@ fun Route.holds(profile: Long): List<Held> {
 /** Screens that change what is locked, or name it. */
 val Route.keeper get() = this is Route.Categories || this == Route.Locked || this is Route.Places
 
+/** Screens where another device can be let in on what somebody watches. */
+val Route.pairs get() = this == Route.Sync || this is Route.WhoIsWho
+
 suspend fun CatalogDao.asks(r: Route, profile: Long): Boolean =
-    gate()?.shut == true && (r.keeper || r.holds(profile).any { if (it.category) isCategoryShut(it.profile, it.kind, it.key) else isShut(it.profile, it.kind, it.key) })
+    gate()?.shut == true && (r.keeper || r.pairs && viewers().any { it.locked } || r.holds(profile).any { if (it.category) isCategoryShut(it.profile, it.kind, it.key) else isShut(it.profile, it.kind, it.key) })
 
 /** Shows the screen, or the PIN pad in its place, however the screen was reached. */
 @Composable
@@ -69,7 +73,7 @@ fun Guarded(r: Route, content: @Composable () -> Unit) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val p = LocalProfile.current
-    if (remember(r) { !r.keeper && r.holds(p.id).isEmpty() }) return content()
+    if (remember(r) { !r.keeper && !r.pairs && r.holds(p.id).isEmpty() }) return content()
     val gate by app.gate.collectAsState()
     if (gate?.shut == false) return content()
     val asks by produceState<Boolean?>(null, gate) { value = null; value = app.repo.dao.asks(r, p.id) }
@@ -89,6 +93,8 @@ fun StreamApp.ifOpen(nav: Navigator, then: () -> Unit) {
     scope.launch(Dispatchers.Main) { if (repo.dao.gate()?.shut == true) nav.push(Route.Pin(false, then)) else then() }
 }
 
+/** For somebody who has just entered the PIN, and is not asked again. */
+fun StreamApp.setLock(v: Viewer, on: Boolean) { inside += v.id; scope.launch { repo.dao.lockViewer(v.id, on) } }
 fun StreamApp.setLock(c: Category, on: Boolean) { scope.launch { repo.dao.lock(Lock(c.profileId, c.kind, true, c.remoteId, on)); repo.changed() } }
 fun StreamApp.setLock(i: Item, on: Boolean) { scope.launch { repo.dao.lockTitle(i, on); repo.changed() } }
 

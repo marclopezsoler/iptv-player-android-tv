@@ -520,13 +520,20 @@
     <string name="up_news_desc">ตั้งแต่ดาวน์โหลดจนถึงเวอร์ชันใหม่ Stream บอกคุณว่ากำลังเกิดอะไรขึ้นและต่อไปคืออะไร</string>
     <string name="who">ใครกำลังดู?</string>
     <string name="viewers">ผู้ชม</string>
-    <string name="viewers_desc">แต่ละคนมีรายการโปรด ลิสต์ ประวัติ และการเตือนของตัวเอง เมื่อซิงค์ ชื่อเดียวกันหมายถึงคนเดียวกัน</string>
+    <string name="viewers_desc">แต่ละคนมีรายการโปรด ลิสต์ ประวัติ และการเตือนของตัวเอง เมื่อซิงค์กับอุปกรณ์ คุณเลือกได้ว่าใครเป็นใคร</string>
     <string name="add_viewer">เพิ่มผู้ชม</string>
     <string name="viewer_name">ชื่อ</string>
-    <string name="viewer_first">ก่อนอื่น ชื่อของคุณ</string>
-    <string name="viewer_first_desc">สิ่งที่ดูและบันทึกไว้ที่นี่จนถึงตอนนี้ยังเป็นของคุณ จากนั้นจึงเพิ่มอีกคน</string>
     <string name="viewer_taken">มีคนใช้ชื่อนี้ที่นี่แล้ว</string>
     <string name="viewer_use">สลับ</string>
     <string name="viewer_now">กำลังดู</string>
     <string name="delete_viewer">ลบ “%s” ไหม? รายการโปรด ลิสต์ และประวัติของคนนี้จะถูกลบด้วย</string>
+    <string name="viewer_main">ผู้ชมหลัก</string>
+    <string name="who_title">ใครเป็นใครบน %s?</string>
+    <string name="who_desc">เลือกคนเดียวกันบนทั้งสองอุปกรณ์ จากนั้นข้อมูลของแต่ละเครื่องจะรวมกันบนทั้งสองเครื่อง และย้อนกลับไม่ได้</string>
+    <string name="who_none">ไม่ซิงค์</string>
+    <string name="who_add">เพิ่มบน %s</string>
+    <string name="who_add_here">เพิ่มที่นี่</string>
+    <string name="who_there">เฉพาะบน %s</string>
+    <string name="who_decide">เลือก</string>
+    <string name="viewer_lock_desc">ล็อกผู้ชมได้ด้วย: มีเพียง PIN เท่านั้นที่เปิดรายการโปรด ลิสต์ และประวัติของคนนั้นได้</string>
 </resources>

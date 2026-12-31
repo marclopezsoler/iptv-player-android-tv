@@ -519,12 +519,19 @@ up_news|Lihat setiap langkah kemas kini
 up_news_desc|Daripada muat turun hingga versi baharu, Stream memberitahu apa yang berlaku dan apa seterusnya.
 who|Siapa yang menonton?
 viewers|Penonton
-viewers_desc|Setiap orang ada kegemaran, senarai, sejarah dan peringatan sendiri. Semasa menyegerak, nama yang sama bermaksud orang yang sama.
+viewers_desc|Setiap orang ada kegemaran, senarai, sejarah dan peringatan sendiri. Apabila menyegerak dengan peranti, anda memilih siapa ialah siapa.
 add_viewer|Tambah penonton
 viewer_name|Nama
-viewer_first|Pertama, nama anda
-viewer_first_desc|Apa yang telah ditonton dan disimpan di sini kekal milik anda. Selepas itu, anda tambah orang lain.
 viewer_taken|Sudah ada orang dengan nama ini di sini.
 viewer_use|Tukar
 viewer_now|Menonton
 delete_viewer|Padam “%s”? Kegemaran, senarai dan sejarahnya juga akan dipadam.
+viewer_main|Penonton utama
+who_title|Siapa ialah siapa di %s?
+who_desc|Pilih orang yang sama pada kedua-dua peranti. Data pada setiap satu kemudian digabungkan pada kedua-duanya, dan ini tidak boleh dibuat asal.
+who_none|Tidak disegerakkan
+who_add|Tambah di %s
+who_add_here|Tambah di sini
+who_there|Hanya di %s
+who_decide|Pilih
+viewer_lock_desc|Penonton juga: hanya PIN membuka kegemaran, senarai dan sejarahnya.

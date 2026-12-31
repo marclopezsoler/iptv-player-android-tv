@@ -520,13 +520,20 @@
     <string name="up_news_desc">Nuo atsisiuntimo iki naujos versijos „Stream“ sako, kas vyksta ir kas bus toliau.</string>
     <string name="who">Kas žiūri?</string>
     <string name="viewers">Žiūrovai</string>
-    <string name="viewers_desc">Kiekvienas turi savo mėgstamus, sąrašus, istoriją ir priminimus. Sinchronizuojant tas pats vardas reiškia tą patį žmogų.</string>
+    <string name="viewers_desc">Kiekvienas turi savo mėgstamus, sąrašus, istoriją ir priminimus. Sinchronizuodami su įrenginiu pasirenkate, kas yra kas.</string>
     <string name="add_viewer">Pridėti žiūrovą</string>
     <string name="viewer_name">Vardas</string>
-    <string name="viewer_first">Pirmiausia jūsų vardas</string>
-    <string name="viewer_first_desc">Tai, kas čia iki šiol žiūrėta ir išsaugota, lieka jūsų. Tada pridėsite kitą žmogų.</string>
     <string name="viewer_taken">Čia jau yra žmogus tokiu vardu.</string>
     <string name="viewer_use">Perjungti</string>
     <string name="viewer_now">Žiūri</string>
     <string name="delete_viewer">Ištrinti „%s“? Bus ištrinti ir šio žiūrovo mėgstami, sąrašai bei istorija.</string>
+    <string name="viewer_main">Pagrindinis žiūrovas</string>
+    <string name="who_title">Kas yra kas įrenginyje %s?</string>
+    <string name="who_desc">Abiejuose įrenginiuose pasirinkite tą patį žmogų. Tai, ką jis turi kiekviename, bus sujungta abiejuose, ir to atšaukti negalima.</string>
+    <string name="who_none">Nesinchronizuojama</string>
+    <string name="who_add">Pridėti įrenginyje %s</string>
+    <string name="who_add_here">Pridėti čia</string>
+    <string name="who_there">Tik įrenginyje %s</string>
+    <string name="who_decide">Pasirinkti</string>
+    <string name="viewer_lock_desc">Ir žiūrovą: tada jo mėgstamus, sąrašus ir istoriją atveria tik PIN.</string>
 </resources>

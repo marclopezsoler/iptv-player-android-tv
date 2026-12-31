@@ -519,12 +519,19 @@ up_news|Lihat setiap langkah pembaruan
 up_news_desc|Dari unduhan hingga versi baru, Stream memberi tahu apa yang terjadi dan apa berikutnya.
 who|Siapa yang menonton?
 viewers|Penonton
-viewers_desc|Setiap orang punya favorit, daftar, riwayat, dan pengingat sendiri. Saat sinkronisasi, nama yang sama berarti orang yang sama.
+viewers_desc|Setiap orang punya favorit, daftar, riwayat, dan pengingat sendiri. Saat menyinkronkan dengan perangkat, Anda memilih siapa adalah siapa.
 add_viewer|Tambah penonton
 viewer_name|Nama
-viewer_first|Pertama, nama Anda
-viewer_first_desc|Yang sudah ditonton dan disimpan di sini tetap milik Anda. Setelah itu, Anda menambahkan orang lain.
 viewer_taken|Sudah ada orang dengan nama ini di sini.
 viewer_use|Ganti
 viewer_now|Menonton
 delete_viewer|Hapus “%s”? Favorit, daftar, dan riwayatnya juga akan dihapus.
+viewer_main|Penonton utama
+who_title|Siapa adalah siapa di %s?
+who_desc|Pilih orang yang sama di kedua perangkat. Miliknya di masing-masing lalu digabung di keduanya, dan itu tidak dapat dibatalkan.
+who_none|Tidak disinkronkan
+who_add|Tambahkan di %s
+who_add_here|Tambahkan di sini
+who_there|Hanya di %s
+who_decide|Pilih
+viewer_lock_desc|Penonton juga: hanya PIN yang membuka favorit, daftar, dan riwayatnya.

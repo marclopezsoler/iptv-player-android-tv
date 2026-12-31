@@ -519,12 +519,19 @@ up_news|Sledujte každý krok aktualizace
 up_news_desc|Od stažení po novou verzi vám Stream říká, co se děje a co přijde dál.
 who|Kdo se dívá?
 viewers|Diváci
-viewers_desc|Každý má své oblíbené, seznamy, historii a připomenutí. Při synchronizaci znamená stejné jméno stejného člověka.
+viewers_desc|Každý má své oblíbené, seznamy, historii a připomenutí. Při synchronizaci se zařízením vyberete, kdo je kdo.
 add_viewer|Přidat diváka
 viewer_name|Jméno
-viewer_first|Nejdřív vaše jméno
-viewer_first_desc|Co se tu dosud sledovalo a uložilo, zůstane vaše. Potom přidáte dalšího člověka.
 viewer_taken|Někdo s tímto jménem už tu je.
 viewer_use|Přepnout
 viewer_now|Dívá se
 delete_viewer|Smazat „%s“? Smažou se i oblíbené, seznamy a historie tohoto diváka.
+viewer_main|Hlavní divák
+who_title|Kdo je kdo na zařízení %s?
+who_desc|Vyberte na obou zařízeních stejného člověka. Jeho data se pak na obou spojí a nelze to vrátit.
+who_none|Nesynchronizuje se
+who_add|Přidat na %s
+who_add_here|Přidat sem
+who_there|Jen na zařízení %s
+who_decide|Vybrat
+viewer_lock_desc|I diváka: jeho oblíbené, seznamy a historii pak otevře jen PIN.

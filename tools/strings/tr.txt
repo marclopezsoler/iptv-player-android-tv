@@ -519,12 +519,19 @@ up_news|Güncellemenin her adımını görün
 up_news_desc|İndirmeden yeni sürüme kadar Stream size ne olduğunu ve sırada ne olduğunu söyler.
 who|Kim izliyor?
 viewers|İzleyiciler
-viewers_desc|Herkesin kendi favorileri, listeleri, geçmişi ve hatırlatıcıları vardır. Eşitlerken aynı ad aynı kişi demektir.
+viewers_desc|Herkesin kendi favorileri, listeleri, geçmişi ve hatırlatıcıları vardır. Bir cihazla eşitlerken kimin kim olduğunu siz seçersiniz.
 add_viewer|İzleyici ekle
 viewer_name|Ad
-viewer_first|Önce sizin adınız
-viewer_first_desc|Şimdiye kadar burada izlenen ve kaydedilenler sizin olarak kalır. Ardından diğer kişiyi eklersiniz.
 viewer_taken|Burada bu adda biri zaten var.
 viewer_use|Geç
 viewer_now|İzliyor
 delete_viewer|“%s” silinsin mi? Favorileri, listeleri ve geçmişi de silinir.
+viewer_main|Ana izleyici
+who_title|%s cihazında kim kim?
+who_desc|İki cihazda da aynı kişiyi seçin. Her birindeki bilgileri ikisinde de birleştirilir ve bu geri alınamaz.
+who_none|Eşitlenmiyor
+who_add|%s cihazına ekle
+who_add_here|Buraya ekle
+who_there|Yalnızca %s cihazında
+who_decide|Seç
+viewer_lock_desc|Bir izleyiciyi de: favorilerini, listelerini ve geçmişini o zaman yalnızca PIN açar.

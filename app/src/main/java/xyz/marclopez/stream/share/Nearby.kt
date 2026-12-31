@@ -35,7 +35,7 @@ import java.security.GeneralSecurityException
 import kotlin.coroutines.resume
 
 /** A TV with Stream open on the same network. */
-data class Tv(val id: String, val name: String, val host: InetAddress, val port: Int, /** It only answers for syncing and shared files; nothing can be played on it. */ val phone: Boolean = false, /** It can tell that something is playing on it. */ val asks: Boolean = false)
+data class Tv(val id: String, val name: String, val host: InetAddress, val port: Int, /** It only answers for syncing and shared files; nothing can be played on it. */ val phone: Boolean = false, /** It can tell that something is playing on it. */ val asks: Boolean = false, /** It can say who watches on it. */ val tells: Boolean = false)
 
 /** Phones and TVs find and trust each other here, without anybody in between. */
 class Nearby(private val context: Context, private val secrets: Secrets, /** This device is carried around. */ private val roams: () -> Boolean = { false }) {
@@ -43,6 +43,8 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
     var lender: () -> Lender? = { null }
     /** Nothing more is wanted from a device: what it shared goes. */
     var left: (String) -> Unit = {}
+    /** Who watches here. Null while the session is closed. */
+    var people: () -> People? = { null }
     @Volatile private var port = 0
     private val store = context.getSharedPreferences("nearby", Context.MODE_PRIVATE)
     private val homes by lazy { Homes(store, secrets, roams) { Homes.around(context) } }
@@ -63,6 +65,45 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
     @Synchronized fun forget(p: Paired) { keep(trusted.filterNot { it.id == p.id }); if (trusted.none { it.sync }) homes.forget(); left(p.id) }
     @Synchronized private fun change(id: String, how: (Paired) -> Paired) { if (trusted.any { it.id == id }) keep(trusted.map { if (it.id == id) how(it) else it }) }
     fun sync(p: Paired, on: Boolean) { change(p.id) { it.copy(sync = on) }; if (!on) left(p.id) }
+
+    private val desk = object : Desk {
+        override suspend fun seats(peer: String): List<Seat> {
+            val who = trusted.find { it.id == peer }?.who.orEmpty()
+            return people()?.all().orEmpty().map { Seat(it.id, it.name, who[it.id].orEmpty()) }
+        }
+        override suspend fun decide(peer: String, all: List<Match>): Set<String> {
+            val here = people() ?: return emptySet()
+            val links = LinkedHashMap<Long, String>()
+            // Those that are here first: a new one with the name of one of them is that one, and nobody is two.
+            for (x in all.sortedBy { it.id == null }) {
+                if (!x.link.matches(LINK) || x.link in links.values) continue
+                val id = if (x.id == null) here.add(Link.clean(x.name)) else x.id.takeIf { i -> here.all().any { it.id == i } }
+                if (id != null && id !in links) links[id] = x.link
+            }
+            change(peer) { it.copy(who = links) }
+            return links.values.toSet()
+        }
+    }
+    /** Who watches on [tv], and who of them is somebody here. Null when it did not answer. */
+    suspend fun seats(tv: Tv): List<Seat>? { val p = trusted.find { it.id == tv.id && it.sync } ?: return null; return reach(tv, 15_000) { Link.who(it, me, p) }?.first }
+    /** Nothing has to be decided with [tv]: one viewer on each, or an older version. */
+    fun simple(tv: Tv) = change(tv.id) { it.copy(who = null) }
+    /**
+     * Who is who: [same] are viewers here with the number they have there, [there] those to add there, by name, and [here] those from there
+     * to add here. Everybody else stays on their own device. False when it could not be told; then all is as it was.
+     */
+    suspend fun decide(tv: Tv, same: Map<Long, Long>, there: Map<Long, String>, here: List<Seat>): Boolean = one.withLock {
+        val p = trusted.find { it.id == tv.id && it.sync } ?: return false
+        val mine = same.mapValues { (_, id) -> Match(Link.newId(), id) } + there.mapValues { (_, name) -> Match(Link.newId(), name = name.ifEmpty { me.name }) }
+        val theirs = here.associateWith { Match(Link.newId(), it.id) }
+        val done = reach(tv, 20_000) { Link.who(it, me, p, mine.values + theirs.values) }?.second ?: return false
+        val links = LinkedHashMap(mine.filterValues { it.link in done }.mapValues { it.value.link })
+        for ((seat, x) in theirs) if (x.link in done) people()?.add(seat.name.ifEmpty { tv.name })?.let { if (it !in links) links[it] = x.link }
+        change(tv.id) { it.copy(who = links) }
+        true
+    }
+    /** A viewer is deleted here. Whoever gets the number next is somebody else. */
+    @Synchronized fun unlink(viewer: Long) { if (trusted.any { it.who?.containsKey(viewer) == true }) keep(trusted.map { p -> p.copy(who = p.who?.minus(viewer)) }) }
 
     /** The screen for adding a phone is open. */
     var pairing by mutableStateOf(false)
@@ -86,7 +127,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
             override fun onServiceUnregistered(i: NsdServiceInfo) = Unit
             override fun onUnregistrationFailed(i: NsdServiceInfo, e: Int) = Unit
         }
-        val info = NsdServiceInfo().apply { serviceName = me.id; serviceType = TYPE; port = server.localPort; setAttribute("name", me.name); setAttribute("asks", "1"); if (phone) setAttribute("phone", "1") }
+        val info = NsdServiceInfo().apply { serviceName = me.id; serviceType = TYPE; port = server.localPort; setAttribute("name", me.name); setAttribute("asks", "1"); setAttribute("viewers", "1"); if (phone) setAttribute("phone", "1") }
         port = server.localPort
         val up = runCatching { nsd.registerService(info, NsdManager.PROTOCOL_DNS_SD, sign) }.isSuccess
         val seats = Semaphore(8)
@@ -102,7 +143,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
                             val held = CompletableDeferred<Unit>()
                             var reads = false
                             val sharing = lender()?.let { l -> Link.Sharing(l, port, { p, at -> if (at in 1..65535) change(p.id) { it.copy(host = s.inetAddress.hostAddress.orEmpty(), port = at) } }) { if (!readers.enter()) throw IOException("busy"); reads = true; held.complete(Unit) } }
-                            try { Link.within(s, 90_000, held) { Link.receive(s, me, { id -> trusted.find { it.id == id } }, if (pairing && asking == null) ::ask else null, ::trust, book(), { p -> change(p.id) { it.copy(last = System.currentTimeMillis()) } }, sharing, play) } } finally { if (reads) readers.leave() }
+                            try { Link.within(s, 90_000, held) { Link.receive(s, me, { id -> trusted.find { it.id == id } }, if (pairing && asking == null) ::ask else null, ::trust, book(), { p -> change(p.id) { it.copy(last = System.currentTimeMillis()) } }, sharing, desk, play) } } finally { if (reads) readers.leave() }
                         } catch (e: Exception) { if (e is CancellationException) throw e } finally { s.close(); seats.release() }
                     }
                 }
@@ -141,7 +182,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
             override fun onServiceResolved(r: NsdServiceInfo) {
                 val host = r.host?.takeIf(Link::near)
                 val name = r.attributes["name"]?.let { Link.clean(String(it)) }.orEmpty().ifEmpty { "TV" }
-                if (c.isActive) c.resume(host?.let { Tv(i.serviceName, name, it, r.port, r.attributes["phone"] != null, r.attributes["asks"] != null) })
+                if (c.isActive) c.resume(host?.let { Tv(i.serviceName, name, it, r.port, r.attributes["phone"] != null, r.attributes["asks"] != null, r.attributes["viewers"] != null) })
             }
         }
         if (runCatching { nsd.resolveService(i, r) }.isFailure && c.isActive) c.resume(null)
@@ -220,14 +261,15 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
         val p = reach(tv, 75_000) { Link.pair(it, me, true, ::ask) } ?: return false
         // It has to be the TV that was chosen, or the next hand-over would not find its key.
         if (p.id != tv.id) return false
-        trust(p); return true
+        // Nothing is compared before it is known who is who, see [decide] and [simple].
+        trust(if (syncing) p.copy(who = emptyMap()) else p); return true
     }
 
     private val readers = Readers(context)
     /** Another device is reading a file from this one. */
     val reading get() = readers.any
 
-    private companion object { const val TYPE = "_streamshare._tcp"; const val PORT = 48100 }
+    private companion object { const val TYPE = "_streamshare._tcp"; const val PORT = 48100; val LINK = Regex("[0-9a-f]{16}") }
 }
 
 /** Counts who is reading from this device, and keeps it awake for them. */

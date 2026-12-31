@@ -520,13 +520,20 @@
     <string name="up_news_desc">从下载到新版本，Stream 会告诉你正在发生什么、接下来是什么。</string>
     <string name="who">谁在观看？</string>
     <string name="viewers">观众</string>
-    <string name="viewers_desc">每个人都有自己的收藏、列表、观看记录和提醒。同步时，相同的名字代表同一个人。</string>
+    <string name="viewers_desc">每个人都有自己的收藏、列表、观看记录和提醒。与设备同步时，由你选择谁是谁。</string>
     <string name="add_viewer">添加观众</string>
     <string name="viewer_name">名字</string>
-    <string name="viewer_first">首先，你的名字</string>
-    <string name="viewer_first_desc">到目前为止在这里看过和保存的内容仍归你所有。之后再添加另一个人。</string>
     <string name="viewer_taken">这里已经有人使用这个名字。</string>
     <string name="viewer_use">切换</string>
     <string name="viewer_now">正在观看</string>
     <string name="delete_viewer">要删除“%s”吗？其收藏、列表和观看记录也会一并删除。</string>
+    <string name="viewer_main">主要观众</string>
+    <string name="who_title">%s 上谁是谁？</string>
+    <string name="who_desc">在两台设备上选择同一个人。之后两边的内容会在两台设备上合并，且无法撤销。</string>
+    <string name="who_none">不同步</string>
+    <string name="who_add">在 %s 上添加</string>
+    <string name="who_add_here">在此添加</string>
+    <string name="who_there">仅在 %s 上</string>
+    <string name="who_decide">选择</string>
+    <string name="viewer_lock_desc">也能锁定观众：之后只有 PIN 码能打开其收藏、列表和观看记录。</string>
 </resources>

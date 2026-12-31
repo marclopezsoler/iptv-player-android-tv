@@ -519,12 +519,19 @@ up_news|Fylgstu með hverju skrefi uppfærslu
 up_news_desc|Frá niðurhali að nýju útgáfunni segir Stream þér hvað er að gerast og hvað kemur næst.
 who|Hver er að horfa?
 viewers|Áhorfendur
-viewers_desc|Hver og einn á sín eftirlæti, lista, feril og áminningar. Við samstillingu merkir sama nafn sömu manneskju.
+viewers_desc|Hver og einn á sín eftirlæti, lista, feril og áminningar. Þegar þú samstillir við tæki velurðu hver er hver.
 add_viewer|Bæta við áhorfanda
 viewer_name|Nafn
-viewer_first|Fyrst, nafnið þitt
-viewer_first_desc|Það sem hefur verið horft á og vistað hér hingað til verður áfram þitt. Síðan bætirðu hinum við.
 viewer_taken|Hér er þegar einhver með þetta nafn.
 viewer_use|Skipta
 viewer_now|Horfir
 delete_viewer|Eyða „%s“? Eftirlæti, listum og ferli viðkomandi verður líka eytt.
+viewer_main|Aðaláhorfandi
+who_title|Hver er hver á %s?
+who_desc|Veldu sömu manneskju á báðum tækjum. Það sem hún á á hvoru um sig sameinast þá á báðum og það er ekki hægt að afturkalla.
+who_none|Ekki samstillt
+who_add|Bæta við á %s
+who_add_here|Bæta við hér
+who_there|Aðeins á %s
+who_decide|Velja
+viewer_lock_desc|Líka áhorfanda: þá opnar aðeins PIN-númerið eftirlæti, lista og feril viðkomandi.

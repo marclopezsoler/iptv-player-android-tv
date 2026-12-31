@@ -520,13 +520,20 @@
     <string name="up_news_desc">பதிவிறக்கம் முதல் புதிய பதிப்பு வரை, என்ன நடக்கிறது, அடுத்து என்ன என்பதை Stream சொல்கிறது.</string>
     <string name="who">யார் பார்க்கிறார்கள்?</string>
     <string name="viewers">பார்வையாளர்கள்</string>
-    <string name="viewers_desc">ஒவ்வொருவருக்கும் சொந்த விருப்பங்கள், பட்டியல்கள், வரலாறு, நினைவூட்டல்கள் உண்டு. ஒத்திசைக்கும்போது, ஒரே பெயர் என்றால் ஒரே நபர்.</string>
+    <string name="viewers_desc">ஒவ்வொருவருக்கும் சொந்த விருப்பங்கள், பட்டியல்கள், வரலாறு, நினைவூட்டல்கள் உண்டு. ஒரு சாதனத்துடன் ஒத்திசைக்கும்போது, யார் யார் என்பதை நீங்கள் தேர்ந்தெடுப்பீர்கள்.</string>
     <string name="add_viewer">பார்வையாளரைச் சேர்</string>
     <string name="viewer_name">பெயர்</string>
-    <string name="viewer_first">முதலில், உங்கள் பெயர்</string>
-    <string name="viewer_first_desc">இதுவரை இங்கே பார்த்ததும் சேமித்ததும் உங்களுடையதாகவே இருக்கும். அதன் பிறகு மற்றவரைச் சேர்ப்பீர்கள்.</string>
     <string name="viewer_taken">இந்தப் பெயரில் ஒருவர் ஏற்கனவே இருக்கிறார்.</string>
     <string name="viewer_use">மாற்று</string>
     <string name="viewer_now">பார்க்கிறார்</string>
     <string name="delete_viewer">“%s” ஐ நீக்கவா? அவரது விருப்பங்கள், பட்டியல்கள், வரலாறும் நீக்கப்படும்.</string>
+    <string name="viewer_main">முதன்மைப் பார்வையாளர்</string>
+    <string name="who_title">%s இல் யார் யார்?</string>
+    <string name="who_desc">இரண்டு சாதனங்களிலும் ஒரே நபரைத் தேர்ந்தெடுக்கவும். ஒவ்வொன்றிலும் உள்ளவை இரண்டிலும் இணைக்கப்படும்; இதை மாற்ற முடியாது.</string>
+    <string name="who_none">ஒத்திசைக்கப்படாது</string>
+    <string name="who_add">%s இல் சேர்</string>
+    <string name="who_add_here">இங்கே சேர்</string>
+    <string name="who_there">%s இல் மட்டும்</string>
+    <string name="who_decide">தேர்ந்தெடு</string>
+    <string name="viewer_lock_desc">பார்வையாளரையும்: அவரது விருப்பங்கள், பட்டியல்கள், வரலாறு ஆகியவற்றை PIN மட்டுமே திறக்கும்.</string>
 </resources>

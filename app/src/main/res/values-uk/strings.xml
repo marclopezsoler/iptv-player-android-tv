@@ -520,13 +520,20 @@
     <string name="up_news_desc">Від завантаження до нової версії Stream каже, що відбувається і що буде далі.</string>
     <string name="who">Хто дивиться?</string>
     <string name="viewers">Глядачі</string>
-    <string name="viewers_desc">Кожен має своє вибране, списки, історію та нагадування. Під час синхронізації однакове ім’я означає ту саму людину.</string>
+    <string name="viewers_desc">Кожен має своє вибране, списки, історію та нагадування. Під час синхронізації з пристроєм ви вибираєте, хто є хто.</string>
     <string name="add_viewer">Додати глядача</string>
     <string name="viewer_name">Ім’я</string>
-    <string name="viewer_first">Спочатку ваше ім’я</string>
-    <string name="viewer_first_desc">Усе, що тут досі переглянуто й збережено, залишиться вашим. Потім ви додасте іншу людину.</string>
     <string name="viewer_taken">Тут уже є хтось із таким ім’ям.</string>
     <string name="viewer_use">Перемкнути</string>
     <string name="viewer_now">Дивиться</string>
     <string name="delete_viewer">Видалити «%s»? Вибране, списки та історію цього глядача також буде видалено.</string>
+    <string name="viewer_main">Основний глядач</string>
+    <string name="who_title">Хто є хто на %s?</string>
+    <string name="who_desc">Виберіть ту саму людину на обох пристроях. Її дані об’єднаються на обох, і скасувати це не можна.</string>
+    <string name="who_none">Не синхронізується</string>
+    <string name="who_add">Додати на %s</string>
+    <string name="who_add_here">Додати тут</string>
+    <string name="who_there">Лише на %s</string>
+    <string name="who_decide">Вибрати</string>
+    <string name="viewer_lock_desc">І глядача: тоді його вибране, списки та історію відкриває лише PIN-код.</string>
 </resources>

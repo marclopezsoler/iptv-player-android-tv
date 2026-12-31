@@ -520,13 +520,20 @@
     <string name="up_news_desc">ডাউনলোড থেকে নতুন সংস্করণ পর্যন্ত, কী হচ্ছে আর এরপর কী হবে তা Stream আপনাকে বলে।</string>
     <string name="who">কে দেখছেন?</string>
     <string name="viewers">দর্শক</string>
-    <string name="viewers_desc">প্রত্যেকের নিজের পছন্দ, তালিকা, ইতিহাস ও রিমাইন্ডার থাকে। সিঙ্ক করার সময় একই নাম মানে একই ব্যক্তি।</string>
+    <string name="viewers_desc">প্রত্যেকের নিজের পছন্দ, তালিকা, ইতিহাস ও রিমাইন্ডার থাকে। কোনো ডিভাইসের সঙ্গে সিঙ্ক করার সময় কে কে তা আপনি বেছে নেন।</string>
     <string name="add_viewer">দর্শক যোগ করুন</string>
     <string name="viewer_name">নাম</string>
-    <string name="viewer_first">প্রথমে আপনার নাম</string>
-    <string name="viewer_first_desc">এখানে এ পর্যন্ত যা দেখা ও সংরক্ষণ করা হয়েছে তা আপনারই থাকবে। এরপর অন্যজনকে যোগ করবেন।</string>
     <string name="viewer_taken">এই নামে এখানে আগে থেকেই একজন আছেন।</string>
     <string name="viewer_use">বদলান</string>
     <string name="viewer_now">দেখছেন</string>
     <string name="delete_viewer">“%s” মুছবেন? তাঁর পছন্দ, তালিকা ও ইতিহাসও মুছে যাবে।</string>
+    <string name="viewer_main">প্রধান দর্শক</string>
+    <string name="who_title">%s-এ কে কে?</string>
+    <string name="who_desc">দুই ডিভাইসে একই ব্যক্তিকে বেছে নিন। এরপর দুটির তথ্য দুই জায়গাতেই এক হয়ে যাবে, আর তা ফেরানো যাবে না।</string>
+    <string name="who_none">সিঙ্ক হয় না</string>
+    <string name="who_add">%s-এ যোগ করুন</string>
+    <string name="who_add_here">এখানে যোগ করুন</string>
+    <string name="who_there">শুধু %s-এ</string>
+    <string name="who_decide">বেছে নিন</string>
+    <string name="viewer_lock_desc">দর্শকও: তখন শুধু PIN দিয়েই তাঁর পছন্দ, তালিকা ও ইতিহাস খোলে।</string>
 </resources>

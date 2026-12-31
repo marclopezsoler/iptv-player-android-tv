@@ -519,12 +519,19 @@ up_news|更新の各段階が見えます
 up_news_desc|ダウンロードから新しいバージョンまで、今何をしていて次に何があるかを Stream がお知らせします。
 who|だれが見ますか？
 viewers|視聴者
-viewers_desc|お気に入り、リスト、視聴履歴、リマインダーは人ごとに分かれます。同期では、同じ名前は同じ人として扱われます。
+viewers_desc|お気に入り、リスト、視聴履歴、リマインダーは人ごとに分かれます。機器と同期するときに、だれがだれかを選びます。
 add_viewer|視聴者を追加
 viewer_name|名前
-viewer_first|まず、あなたの名前
-viewer_first_desc|これまでここで見たものや保存したものは、あなたのものとして残ります。次に、もう一人を追加します。
 viewer_taken|この名前の人はすでにいます。
 viewer_use|切り替え
 viewer_now|視聴中
 delete_viewer|「%s」を削除しますか？お気に入り、リスト、視聴履歴も削除されます。
+viewer_main|メインの視聴者
+who_title|%sではだれがだれですか？
+who_desc|両方の機器で同じ人を選んでください。それぞれのデータが両方で統合され、元に戻すことはできません。
+who_none|同期しない
+who_add|%sに追加
+who_add_here|ここに追加
+who_there|%sのみ
+who_decide|選択
+viewer_lock_desc|視聴者もロックできます。その人のお気に入り、リスト、視聴履歴はPINでのみ開きます。

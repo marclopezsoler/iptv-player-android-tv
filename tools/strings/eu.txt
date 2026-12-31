@@ -519,12 +519,19 @@ up_news|Ikusi eguneratze baten urrats guztiak
 up_news_desc|Deskargatik bertsio berrira, Stream-ek zer gertatzen den eta gero zer datorren esaten dizu.
 who|Nor ari da ikusten?
 viewers|Ikusleak
-viewers_desc|Bakoitzak bere gogokoak, zerrendak, historia eta abisuak ditu. Sinkronizatzean, izen berak pertsona bera esan nahi du.
+viewers_desc|Bakoitzak bere gogokoak, zerrendak, historia eta abisuak ditu. Gailu batekin sinkronizatzean, nor nor den aukeratzen duzu.
 add_viewer|Gehitu ikuslea
 viewer_name|Izena
-viewer_first|Lehenik, zure izena
-viewer_first_desc|Orain arte hemen ikusi eta gordetakoa zurea izango da. Gero beste pertsona gehituko duzu.
 viewer_taken|Badago hemen izen hori duen norbait.
 viewer_use|Aldatu
 viewer_now|Ikusten
 delete_viewer|“%s” ezabatu? Haren gogokoak, zerrendak eta historia ere ezabatuko dira.
+viewer_main|Ikusle nagusia
+who_title|Nor da nor %s gailuan?
+who_desc|Aukeratu pertsona bera bi gailuetan. Bakoitzean duena bietan elkartuko da, eta hori ezin da desegin.
+who_none|Sinkronizatu gabe
+who_add|Gehitu %s gailuan
+who_add_here|Gehitu hemen
+who_there|%s gailuan bakarrik
+who_decide|Aukeratu
+viewer_lock_desc|Ikusle bat ere bai: PINak bakarrik irekitzen ditu haren gogokoak, zerrendak eta historia.

@@ -519,12 +519,19 @@ up_news|See every step of an update
 up_news_desc|From the download to the new version, Stream tells you what happens and what comes next.
 who|Who’s watching?
 viewers|Viewers
-viewers_desc|Everyone has their own favourites, lists, history and reminders. When syncing, the same name means the same person.
+viewers_desc|Everyone has their own favourites, lists, history and reminders. When you sync with a device, you choose who is who.
 add_viewer|Add viewer
 viewer_name|Name
-viewer_first|First, your name
-viewer_first_desc|What has been watched and saved here so far stays yours. After that, you add the other person.
 viewer_taken|Somebody here already has this name.
 viewer_use|Switch
 viewer_now|Watching
 delete_viewer|Delete “%s”? Their favourites, lists and history are deleted too.
+viewer_main|Main viewer
+who_title|Who is who on %s?
+who_desc|Choose the same person on both devices. What each has is then joined on both, and that cannot be undone.
+who_none|Not synced
+who_add|Add on %s
+who_add_here|Add here
+who_there|Only on %s
+who_decide|Choose
+viewer_lock_desc|A viewer too: only the PIN then opens their favourites, lists and history.

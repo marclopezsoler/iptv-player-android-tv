@@ -519,12 +519,19 @@ up_news|Volg elke stap van een update
 up_news_desc|Van de download tot de nieuwe versie vertelt Stream je wat er gebeurt en wat er daarna komt.
 who|Wie kijkt er?
 viewers|Kijkers
-viewers_desc|Iedereen heeft eigen favorieten, lijsten, geschiedenis en herinneringen. Bij het synchroniseren betekent dezelfde naam dezelfde persoon.
+viewers_desc|Iedereen heeft eigen favorieten, lijsten, geschiedenis en herinneringen. Als je met een apparaat synchroniseert, kies je wie wie is.
 add_viewer|Kijker toevoegen
 viewer_name|Naam
-viewer_first|Eerst je eigen naam
-viewer_first_desc|Wat hier tot nu toe is bekeken en bewaard, blijft van jou. Daarna voeg je de ander toe.
 viewer_taken|Er is hier al iemand met deze naam.
 viewer_use|Wisselen
 viewer_now|Kijkt nu
 delete_viewer|“%s” verwijderen? De favorieten, lijsten en geschiedenis van deze kijker worden ook verwijderd.
+viewer_main|Hoofdkijker
+who_title|Wie is wie op %s?
+who_desc|Kies dezelfde persoon op beide apparaten. Wat die op elk heeft, wordt dan op beide samengevoegd, en dat kan niet ongedaan worden gemaakt.
+who_none|Niet gesynchroniseerd
+who_add|Toevoegen op %s
+who_add_here|Hier toevoegen
+who_there|Alleen op %s
+who_decide|Kiezen
+viewer_lock_desc|Ook een kijker: alleen de pincode opent dan diens favorieten, lijsten en geschiedenis.

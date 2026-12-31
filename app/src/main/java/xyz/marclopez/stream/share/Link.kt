@@ -1,6 +1,7 @@
 package xyz.marclopez.stream.share
 
 import xyz.marclopez.stream.catalog.Crate
+import xyz.marclopez.stream.catalog.MOST_VIEWERS
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -45,7 +46,8 @@ data class Handed(val kind: String, val key: String, val title: String, val seas
 
 /** A device this one trusts. [id] is what the other calls itself, [key] a secret only the two know. */
 @Serializable
-data class Paired(val id: String, val key: String, val name: String, val sync: Boolean = false, val last: Long = 0, val host: String = "", val port: Int = 0)
+data class Paired(val id: String, val key: String, val name: String, val sync: Boolean = false, val last: Long = 0, val host: String = "", val port: Int = 0,
+    /** Which viewers here are somebody there too, and what the two devices call each. Null until it was decided. */ val who: Map<Long, String>? = null)
 
 /** [BUSY] when something else plays there, [FULL] when nothing can be added to it either, [DECLINED] by whoever sits in front of it. */
 enum class Answer(val code: Int) { MISSING(0), PLAYING(1), /** It only listens for syncing, and Stream is not on its screen. */ SILENT(2), BUSY(3), FULL(4), DECLINED(5), STRANGER(-1) }
@@ -69,6 +71,32 @@ interface Book {
     fun settle(both: Set<String>): Set<String> = both
 }
 
+/** Somebody who watches on the other device. [name] is empty for a main one without any. [link]: see [Paired.who]. */
+@Serializable
+data class Seat(val id: Long, val name: String, val link: String = "")
+
+/** What was decided about one viewer there: [id], or a new one called [name], goes by [link] from now on. */
+@Serializable
+data class Match(val link: String, val id: Long? = null, val name: String = "")
+
+@Serializable
+private class Decided(/** Null to only ask who there is. */ val all: List<Match>? = null)
+@Serializable
+private class Told(val seats: List<Seat>, val done: Set<String> = emptySet())
+
+/** Who watches on this device. */
+interface People {
+    suspend fun all(): List<xyz.marclopez.stream.catalog.Viewer>
+    /** The one of that name, new if there was none. Null when there is no room. */
+    suspend fun add(name: String): Long?
+}
+/** Tells a paired device who watches here, and hears what was decided there. */
+interface Desk {
+    suspend fun seats(peer: String): List<Seat>
+    /** The links that are in use from now on. */
+    suspend fun decide(peer: String, all: List<Match>): Set<String>
+}
+
 @Serializable
 private class Page(val common: Int, val notes: Map<String, List<Note>>)
 
@@ -84,6 +112,7 @@ object Link {
     private const val PLACES = "stream places 1"
     private const val READ = "stream read 1"
     private const val MOVE = "stream move 1"
+    private const val WHO = "stream viewers 1"
     private const val LARGEST = 8192
     /** Packed, and unpacked: years of watching fit, and a broken or hostile device cannot fill the memory. */
     private const val PAGE = 4 shl 20
@@ -272,6 +301,18 @@ object Link {
         return Words.decodeFromString<Offer>(i.page(k, "places 2"))
     }
 
+    /** Who watches on [other], after telling it what was [decided], if anything. Null when the other side has not turned syncing on. */
+    fun who(s: Socket, me: Me, other: Paired, decided: List<Match>? = null): Pair<List<Seat>, Set<String>>? {
+        val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
+        val part = nonce()
+        o.put(WHO.toByteArray()); o.put(me.id.toByteArray()); o.put(part)
+        val theirs = i.take()
+        if (theirs.isEmpty()) return null
+        val k = session(other, part, theirs)
+        o.page(k, "who 1", Words.encodeToString(Decided(decided)))
+        return Words.decodeFromString<Told>(i.page(k, "who 2")).let { t -> t.seats.take(MOST_VIEWERS).map { it.copy(name = clean(it.name)) } to t.done }
+    }
+
     /** To read files of [other]. Null when it does not share. */
     fun wire(s: Socket, me: Me, other: Paired): Lend.Wire? {
         val i = DataInputStream(s.getInputStream().buffered(1 shl 16)); val o = DataOutputStream(s.getOutputStream().buffered(1 shl 16))
@@ -285,7 +326,7 @@ object Link {
     class Sharing(val lender: Lender, val port: Int, val met: (Paired, Int) -> Unit = { _, _ -> }, val hold: () -> Unit = {})
 
     /** On the TV: one visitor. [pairing] is null unless the viewer opened the screen for it. */
-    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, play: suspend (Handed, Paired) -> Answer) {
+    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, desk: Desk? = null, play: suspend (Handed, Paired) -> Answer) {
         val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
         when (String(i.take())) {
             PAIR -> if (pairing != null) pair(s, me, false, pairing)?.let(paired)
@@ -316,6 +357,14 @@ object Link {
                 o.page(k, "places 2", Words.encodeToString(Offer(sharing.port, sharing.lender.offer())))
                 sharing.met(other, theirs.port)
                 sharing.lender.take(other, theirs.places)
+            }
+            WHO -> {
+                val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()
+                if (other == null || desk == null) { o.put(ByteArray(0)); return }
+                val fresh = nonce(); o.put(fresh)
+                val k = session(other, part, fresh)
+                val done = Words.decodeFromString<Decided>(i.page(k, "who 1")).all?.let { desk.decide(other.id, it.take(MOST_VIEWERS)) }.orEmpty()
+                o.page(k, "who 2", Words.encodeToString(Told(desk.seats(other.id), done)))
             }
             READ -> {
                 val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()

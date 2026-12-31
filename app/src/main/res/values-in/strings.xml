@@ -520,13 +520,20 @@
     <string name="up_news_desc">Dari unduhan hingga versi baru, Stream memberi tahu apa yang terjadi dan apa berikutnya.</string>
     <string name="who">Siapa yang menonton?</string>
     <string name="viewers">Penonton</string>
-    <string name="viewers_desc">Setiap orang punya favorit, daftar, riwayat, dan pengingat sendiri. Saat sinkronisasi, nama yang sama berarti orang yang sama.</string>
+    <string name="viewers_desc">Setiap orang punya favorit, daftar, riwayat, dan pengingat sendiri. Saat menyinkronkan dengan perangkat, Anda memilih siapa adalah siapa.</string>
     <string name="add_viewer">Tambah penonton</string>
     <string name="viewer_name">Nama</string>
-    <string name="viewer_first">Pertama, nama Anda</string>
-    <string name="viewer_first_desc">Yang sudah ditonton dan disimpan di sini tetap milik Anda. Setelah itu, Anda menambahkan orang lain.</string>
     <string name="viewer_taken">Sudah ada orang dengan nama ini di sini.</string>
     <string name="viewer_use">Ganti</string>
     <string name="viewer_now">Menonton</string>
     <string name="delete_viewer">Hapus “%s”? Favorit, daftar, dan riwayatnya juga akan dihapus.</string>
+    <string name="viewer_main">Penonton utama</string>
+    <string name="who_title">Siapa adalah siapa di %s?</string>
+    <string name="who_desc">Pilih orang yang sama di kedua perangkat. Miliknya di masing-masing lalu digabung di keduanya, dan itu tidak dapat dibatalkan.</string>
+    <string name="who_none">Tidak disinkronkan</string>
+    <string name="who_add">Tambahkan di %s</string>
+    <string name="who_add_here">Tambahkan di sini</string>
+    <string name="who_there">Hanya di %s</string>
+    <string name="who_decide">Pilih</string>
+    <string name="viewer_lock_desc">Penonton juga: hanya PIN yang membuka favorit, daftar, dan riwayatnya.</string>
 </resources>

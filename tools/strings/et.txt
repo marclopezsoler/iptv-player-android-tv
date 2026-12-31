@@ -519,12 +519,19 @@ up_news|Jälgi uuenduse iga sammu
 up_news_desc|Allalaadimisest uue versioonini ütleb Stream sulle, mis toimub ja mis tuleb järgmiseks.
 who|Kes vaatab?
 viewers|Vaatajad
-viewers_desc|Igaühel on oma lemmikud, loendid, ajalugu ja meeldetuletused. Sünkroonimisel tähendab sama nimi sama inimest.
+viewers_desc|Igaühel on oma lemmikud, loendid, ajalugu ja meeldetuletused. Seadmega sünkroonides valid, kes on kes.
 add_viewer|Lisa vaataja
 viewer_name|Nimi
-viewer_first|Kõigepealt sinu nimi
-viewer_first_desc|Siin seni vaadatu ja salvestatu jääb sinu omaks. Seejärel lisad teise inimese.
 viewer_taken|Selle nimega inimene on siin juba olemas.
 viewer_use|Vaheta
 viewer_now|Vaatab
 delete_viewer|Kas kustutada „%s“? Kustutatakse ka tema lemmikud, loendid ja ajalugu.
+viewer_main|Peamine vaataja
+who_title|Kes on kes seadmes %s?
+who_desc|Vali mõlemas seadmes sama inimene. Tema andmed ühendatakse seejärel mõlemas ja seda ei saa tagasi võtta.
+who_none|Ei sünkroonita
+who_add|Lisa seadmesse %s
+who_add_here|Lisa siia
+who_there|Ainult seadmes %s
+who_decide|Vali
+viewer_lock_desc|Ka vaataja: siis avab tema lemmikud, loendid ja ajaloo ainult PIN.

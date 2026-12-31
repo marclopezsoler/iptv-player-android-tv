@@ -520,13 +520,20 @@
     <string name="up_news_desc">Latauksesta uuteen versioon Stream kertoo, mitä tapahtuu ja mitä seuraavaksi.</string>
     <string name="who">Kuka katsoo?</string>
     <string name="viewers">Katsojat</string>
-    <string name="viewers_desc">Jokaisella on omat suosikit, listat, historia ja muistutukset. Synkronoitaessa sama nimi tarkoittaa samaa henkilöä.</string>
+    <string name="viewers_desc">Jokaisella on omat suosikit, listat, historia ja muistutukset. Kun synkronoit laitteen kanssa, valitset, kuka on kuka.</string>
     <string name="add_viewer">Lisää katsoja</string>
     <string name="viewer_name">Nimi</string>
-    <string name="viewer_first">Ensin oma nimesi</string>
-    <string name="viewer_first_desc">Täällä tähän asti katsottu ja tallennettu pysyy sinun. Sen jälkeen lisäät toisen henkilön.</string>
     <string name="viewer_taken">Täällä on jo joku tämänniminen.</string>
     <string name="viewer_use">Vaihda</string>
     <string name="viewer_now">Katsoo</string>
     <string name="delete_viewer">Poistetaanko ”%s”? Myös hänen suosikkinsa, listansa ja historiansa poistetaan.</string>
+    <string name="viewer_main">Pääkatsoja</string>
+    <string name="who_title">Kuka on kuka laitteella %s?</string>
+    <string name="who_desc">Valitse sama henkilö molemmilla laitteilla. Hänen tietonsa yhdistetään silloin molemmilla, eikä sitä voi kumota.</string>
+    <string name="who_none">Ei synkronoida</string>
+    <string name="who_add">Lisää laitteelle %s</string>
+    <string name="who_add_here">Lisää tähän</string>
+    <string name="who_there">Vain laitteella %s</string>
+    <string name="who_decide">Valitse</string>
+    <string name="viewer_lock_desc">Myös katsoja: silloin vain PIN avaa hänen suosikkinsa, listansa ja historiansa.</string>
 </resources>

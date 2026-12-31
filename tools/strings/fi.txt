@@ -519,12 +519,19 @@ up_news|Seuraa päivityksen jokaista vaihetta
 up_news_desc|Latauksesta uuteen versioon Stream kertoo, mitä tapahtuu ja mitä seuraavaksi.
 who|Kuka katsoo?
 viewers|Katsojat
-viewers_desc|Jokaisella on omat suosikit, listat, historia ja muistutukset. Synkronoitaessa sama nimi tarkoittaa samaa henkilöä.
+viewers_desc|Jokaisella on omat suosikit, listat, historia ja muistutukset. Kun synkronoit laitteen kanssa, valitset, kuka on kuka.
 add_viewer|Lisää katsoja
 viewer_name|Nimi
-viewer_first|Ensin oma nimesi
-viewer_first_desc|Täällä tähän asti katsottu ja tallennettu pysyy sinun. Sen jälkeen lisäät toisen henkilön.
 viewer_taken|Täällä on jo joku tämänniminen.
 viewer_use|Vaihda
 viewer_now|Katsoo
 delete_viewer|Poistetaanko ”%s”? Myös hänen suosikkinsa, listansa ja historiansa poistetaan.
+viewer_main|Pääkatsoja
+who_title|Kuka on kuka laitteella %s?
+who_desc|Valitse sama henkilö molemmilla laitteilla. Hänen tietonsa yhdistetään silloin molemmilla, eikä sitä voi kumota.
+who_none|Ei synkronoida
+who_add|Lisää laitteelle %s
+who_add_here|Lisää tähän
+who_there|Vain laitteella %s
+who_decide|Valitse
+viewer_lock_desc|Myös katsoja: silloin vain PIN avaa hänen suosikkinsa, listansa ja historiansa.

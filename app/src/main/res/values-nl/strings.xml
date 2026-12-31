@@ -520,13 +520,20 @@
     <string name="up_news_desc">Van de download tot de nieuwe versie vertelt Stream je wat er gebeurt en wat er daarna komt.</string>
     <string name="who">Wie kijkt er?</string>
     <string name="viewers">Kijkers</string>
-    <string name="viewers_desc">Iedereen heeft eigen favorieten, lijsten, geschiedenis en herinneringen. Bij het synchroniseren betekent dezelfde naam dezelfde persoon.</string>
+    <string name="viewers_desc">Iedereen heeft eigen favorieten, lijsten, geschiedenis en herinneringen. Als je met een apparaat synchroniseert, kies je wie wie is.</string>
     <string name="add_viewer">Kijker toevoegen</string>
     <string name="viewer_name">Naam</string>
-    <string name="viewer_first">Eerst je eigen naam</string>
-    <string name="viewer_first_desc">Wat hier tot nu toe is bekeken en bewaard, blijft van jou. Daarna voeg je de ander toe.</string>
     <string name="viewer_taken">Er is hier al iemand met deze naam.</string>
     <string name="viewer_use">Wisselen</string>
     <string name="viewer_now">Kijkt nu</string>
     <string name="delete_viewer">“%s” verwijderen? De favorieten, lijsten en geschiedenis van deze kijker worden ook verwijderd.</string>
+    <string name="viewer_main">Hoofdkijker</string>
+    <string name="who_title">Wie is wie op %s?</string>
+    <string name="who_desc">Kies dezelfde persoon op beide apparaten. Wat die op elk heeft, wordt dan op beide samengevoegd, en dat kan niet ongedaan worden gemaakt.</string>
+    <string name="who_none">Niet gesynchroniseerd</string>
+    <string name="who_add">Toevoegen op %s</string>
+    <string name="who_add_here">Hier toevoegen</string>
+    <string name="who_there">Alleen op %s</string>
+    <string name="who_decide">Kiezen</string>
+    <string name="viewer_lock_desc">Ook een kijker: alleen de pincode opent dan diens favorieten, lijsten en geschiedenis.</string>
 </resources>

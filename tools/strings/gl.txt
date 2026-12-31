@@ -519,12 +519,19 @@ up_news|Segue cada paso dunha actualización
 up_news_desc|Desde a descarga ata a nova versión, Stream diche que pasa e que vén despois.
 who|Quen está a ver?
 viewers|Espectadores
-viewers_desc|Cada persoa ten os seus favoritos, listas, historial e recordatorios. Ao sincronizar, o mesmo nome significa a mesma persoa.
+viewers_desc|Cada persoa ten os seus favoritos, listas, historial e recordatorios. Ao sincronizar cun dispositivo, elixes quen é quen.
 add_viewer|Engadir espectador
 viewer_name|Nome
-viewer_first|Primeiro, o teu nome
-viewer_first_desc|O que se viu e gardou aquí ata agora segue sendo teu. Despois engades a outra persoa.
 viewer_taken|Aquí xa hai alguén con ese nome.
 viewer_use|Cambiar
 viewer_now|Vendo
 delete_viewer|Eliminar «%s»? Tamén se eliminarán os seus favoritos, listas e historial.
+viewer_main|Espectador principal
+who_title|Quen é quen en %s?
+who_desc|Elixe a mesma persoa nos dous dispositivos. O que ten en cada un xúntase en ambos, e iso non se pode desfacer.
+who_none|Sen sincronizar
+who_add|Engadir en %s
+who_add_here|Engadir aquí
+who_there|Só en %s
+who_decide|Elixir
+viewer_lock_desc|Tamén a un espectador: só o PIN abre os seus favoritos, listas e historial.

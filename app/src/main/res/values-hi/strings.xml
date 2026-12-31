@@ -520,13 +520,20 @@
     <string name="up_news_desc">डाउनलोड से नए वर्शन तक, Stream बताता है कि क्या हो रहा है और आगे क्या होगा।</string>
     <string name="who">कौन देख रहा है?</string>
     <string name="viewers">दर्शक</string>
-    <string name="viewers_desc">हर किसी के अपने पसंदीदा, सूचियाँ, इतिहास और रिमाइंडर होते हैं। सिंक करते समय एक ही नाम का मतलब एक ही व्यक्ति है।</string>
+    <string name="viewers_desc">हर किसी के अपने पसंदीदा, सूचियाँ, इतिहास और रिमाइंडर होते हैं। किसी डिवाइस से सिंक करते समय आप चुनते हैं कि कौन कौन है।</string>
     <string name="add_viewer">दर्शक जोड़ें</string>
     <string name="viewer_name">नाम</string>
-    <string name="viewer_first">पहले, आपका नाम</string>
-    <string name="viewer_first_desc">यहाँ अब तक जो देखा और सहेजा गया है, वह आपका ही रहेगा। उसके बाद आप दूसरे व्यक्ति को जोड़ेंगे।</string>
     <string name="viewer_taken">इस नाम का कोई यहाँ पहले से है।</string>
     <string name="viewer_use">बदलें</string>
     <string name="viewer_now">देख रहे हैं</string>
     <string name="delete_viewer">“%s” को हटाएँ? उनके पसंदीदा, सूचियाँ और इतिहास भी हट जाएँगे।</string>
+    <string name="viewer_main">मुख्य दर्शक</string>
+    <string name="who_title">%s पर कौन कौन है?</string>
+    <string name="who_desc">दोनों डिवाइस पर एक ही व्यक्ति चुनें। फिर दोनों पर मौजूद उनकी चीज़ें दोनों जगह मिल जाएँगी, और इसे वापस नहीं किया जा सकता।</string>
+    <string name="who_none">सिंक नहीं होता</string>
+    <string name="who_add">%s पर जोड़ें</string>
+    <string name="who_add_here">यहाँ जोड़ें</string>
+    <string name="who_there">केवल %s पर</string>
+    <string name="who_decide">चुनें</string>
+    <string name="viewer_lock_desc">दर्शक को भी: तब केवल PIN से ही उनके पसंदीदा, सूचियाँ और इतिहास खुलते हैं।</string>
 </resources>

@@ -520,13 +520,20 @@
     <string name="up_news_desc">מההורדה ועד הגרסה החדשה, Stream אומר מה קורה ומה בא אחר כך.</string>
     <string name="who">מי צופה?</string>
     <string name="viewers">צופים</string>
-    <string name="viewers_desc">לכל אחד מועדפים, רשימות, היסטוריה ותזכורות משלו. בסנכרון, אותו שם פירושו אותו אדם.</string>
+    <string name="viewers_desc">לכל אחד מועדפים, רשימות, היסטוריה ותזכורות משלו. בסנכרון עם מכשיר בוחרים מי הוא מי.</string>
     <string name="add_viewer">הוספת צופה</string>
     <string name="viewer_name">שם</string>
-    <string name="viewer_first">קודם כול, השם שלך</string>
-    <string name="viewer_first_desc">מה שנצפה ונשמר כאן עד עכשיו נשאר שלך. לאחר מכן אפשר להוסיף את האדם הנוסף.</string>
     <string name="viewer_taken">כבר יש כאן מישהו בשם הזה.</string>
     <string name="viewer_use">החלפה</string>
     <string name="viewer_now">בצפייה</string>
     <string name="delete_viewer">למחוק את ״%s״? גם המועדפים, הרשימות וההיסטוריה של הצופה יימחקו.</string>
+    <string name="viewer_main">הצופה הראשי</string>
+    <string name="who_title">מי הוא מי ב־%s?</string>
+    <string name="who_desc">יש לבחור את אותו אדם בשני המכשירים. מה שיש לו בכל אחד מהם יאוחד בשניהם, ואי אפשר לבטל זאת.</string>
+    <string name="who_none">ללא סנכרון</string>
+    <string name="who_add">הוספה ב־%s</string>
+    <string name="who_add_here">הוספה כאן</string>
+    <string name="who_there">רק ב־%s</string>
+    <string name="who_decide">בחירה</string>
+    <string name="viewer_lock_desc">גם צופה: רק קוד ה־PIN פותח את המועדפים, הרשימות וההיסטוריה שלו.</string>
 </resources>

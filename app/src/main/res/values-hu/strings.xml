@@ -520,13 +520,20 @@
     <string name="up_news_desc">A letöltéstől az új verzióig a Stream elmondja, mi történik és mi következik.</string>
     <string name="who">Ki nézi?</string>
     <string name="viewers">Nézők</string>
-    <string name="viewers_desc">Mindenkinek saját kedvencei, listái, előzményei és emlékeztetői vannak. Szinkronizáláskor az azonos név ugyanazt a személyt jelenti.</string>
+    <string name="viewers_desc">Mindenkinek saját kedvencei, listái, előzményei és emlékeztetői vannak. Amikor egy eszközzel szinkronizálsz, te választod ki, ki kicsoda.</string>
     <string name="add_viewer">Néző hozzáadása</string>
     <string name="viewer_name">Név</string>
-    <string name="viewer_first">Először a saját neved</string>
-    <string name="viewer_first_desc">Amit itt eddig megnéztek és elmentettek, a tiéd marad. Ezután adod hozzá a másik személyt.</string>
     <string name="viewer_taken">Ilyen nevű néző már van itt.</string>
     <string name="viewer_use">Váltás</string>
     <string name="viewer_now">Most néz</string>
     <string name="delete_viewer">Törlöd ezt: „%s”? A kedvencei, listái és előzményei is törlődnek.</string>
+    <string name="viewer_main">Fő néző</string>
+    <string name="who_title">Ki kicsoda itt: %s?</string>
+    <string name="who_desc">Válaszd ki ugyanazt a személyt mindkét eszközön. Az adatai ezután mindkettőn egyesülnek, és ez nem vonható vissza.</string>
+    <string name="who_none">Nincs szinkronizálva</string>
+    <string name="who_add">Hozzáadás itt: %s</string>
+    <string name="who_add_here">Hozzáadás ide</string>
+    <string name="who_there">Csak itt: %s</string>
+    <string name="who_decide">Választás</string>
+    <string name="viewer_lock_desc">Nézőt is: ekkor csak a PIN nyitja meg a kedvenceit, listáit és előzményeit.</string>
 </resources>

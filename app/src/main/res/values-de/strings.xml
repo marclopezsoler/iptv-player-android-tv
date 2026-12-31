@@ -520,13 +520,20 @@
     <string name="up_news_desc">Vom Herunterladen bis zur neuen Version sagt dir Stream, was passiert und was als Nächstes kommt.</string>
     <string name="who">Wer schaut?</string>
     <string name="viewers">Zuschauer</string>
-    <string name="viewers_desc">Alle haben eigene Favoriten, Listen, Verlauf und Erinnerungen. Beim Synchronisieren bedeutet derselbe Name dieselbe Person.</string>
+    <string name="viewers_desc">Alle haben eigene Favoriten, Listen, Verlauf und Erinnerungen. Beim Abgleich mit einem Gerät wählst du, wer wer ist.</string>
     <string name="add_viewer">Zuschauer hinzufügen</string>
     <string name="viewer_name">Name</string>
-    <string name="viewer_first">Zuerst dein Name</string>
-    <string name="viewer_first_desc">Was hier bisher angesehen und gespeichert wurde, bleibt deins. Danach fügst du die andere Person hinzu.</string>
     <string name="viewer_taken">Hier gibt es schon jemanden mit diesem Namen.</string>
     <string name="viewer_use">Wechseln</string>
     <string name="viewer_now">Schaut gerade</string>
     <string name="delete_viewer">„%s“ löschen? Favoriten, Listen und Verlauf dieser Person werden ebenfalls gelöscht.</string>
+    <string name="viewer_main">Hauptzuschauer</string>
+    <string name="who_title">Wer ist wer auf %s?</string>
+    <string name="who_desc">Wähle auf beiden Geräten dieselbe Person. Was sie auf jedem hat, wird dann auf beiden zusammengeführt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="who_none">Kein Abgleich</string>
+    <string name="who_add">Auf %s hinzufügen</string>
+    <string name="who_add_here">Hier hinzufügen</string>
+    <string name="who_there">Nur auf %s</string>
+    <string name="who_decide">Auswählen</string>
+    <string name="viewer_lock_desc">Auch Zuschauer: Ihre Favoriten, Listen und ihren Verlauf öffnet dann nur die PIN.</string>
 </resources>

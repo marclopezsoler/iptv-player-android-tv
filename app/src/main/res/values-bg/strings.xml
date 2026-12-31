@@ -520,13 +520,20 @@
     <string name="up_news_desc">От изтеглянето до новата версия Stream ви казва какво се случва и какво следва.</string>
     <string name="who">Кой гледа?</string>
     <string name="viewers">Зрители</string>
-    <string name="viewers_desc">Всеки има свои любими, списъци, история и напомняния. При синхронизиране еднаквото име означава един и същ човек.</string>
+    <string name="viewers_desc">Всеки има свои любими, списъци, история и напомняния. Когато синхронизирате с устройство, избирате кой кой е.</string>
     <string name="add_viewer">Добавяне на зрител</string>
     <string name="viewer_name">Име</string>
-    <string name="viewer_first">Първо, вашето име</string>
-    <string name="viewer_first_desc">Гледаното и запазеното тук досега остава ваше. След това добавяте другия човек.</string>
     <string name="viewer_taken">Тук вече има човек с това име.</string>
     <string name="viewer_use">Превключване</string>
     <string name="viewer_now">Гледа</string>
     <string name="delete_viewer">Да се изтрие ли „%s“? Изтриват се и любимите, списъците и историята на този човек.</string>
+    <string name="viewer_main">Основен зрител</string>
+    <string name="who_title">Кой кой е на %s?</string>
+    <string name="who_desc">Изберете един и същ човек на двете устройства. След това данните му се обединяват на двете и това не може да се отмени.</string>
+    <string name="who_none">Без синхронизиране</string>
+    <string name="who_add">Добавяне на %s</string>
+    <string name="who_add_here">Добавяне тук</string>
+    <string name="who_there">Само на %s</string>
+    <string name="who_decide">Избор</string>
+    <string name="viewer_lock_desc">И зрител: само PIN кодът отваря неговите любими, списъци и история.</string>
 </resources>

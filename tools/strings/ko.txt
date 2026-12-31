@@ -519,12 +519,19 @@ up_news|업데이트의 모든 단계를 확인하세요
 up_news_desc|다운로드부터 새 버전까지, 지금 무슨 일이 일어나고 다음은 무엇인지 Stream이 알려 줍니다.
 who|누가 시청하나요?
 viewers|시청자
-viewers_desc|즐겨찾기, 목록, 시청 기록, 알림은 사람마다 따로 있습니다. 동기화할 때 이름이 같으면 같은 사람으로 봅니다.
+viewers_desc|즐겨찾기, 목록, 시청 기록, 알림은 사람마다 따로 있습니다. 기기와 동기화할 때 누가 누구인지 선택합니다.
 add_viewer|시청자 추가
 viewer_name|이름
-viewer_first|먼저, 내 이름
-viewer_first_desc|지금까지 여기서 보고 저장한 것은 그대로 내 것으로 남습니다. 그다음 다른 사람을 추가합니다.
 viewer_taken|같은 이름을 쓰는 사람이 이미 있습니다.
 viewer_use|전환
 viewer_now|시청 중
 delete_viewer|“%s”을(를) 삭제할까요? 즐겨찾기, 목록, 시청 기록도 삭제됩니다.
+viewer_main|기본 시청자
+who_title|%s에서 누가 누구인가요?
+who_desc|두 기기에서 같은 사람을 선택하세요. 각 기기에 있던 내용이 양쪽에서 합쳐지며, 되돌릴 수 없습니다.
+who_none|동기화 안 함
+who_add|%s에 추가
+who_add_here|여기에 추가
+who_there|%s에만 있음
+who_decide|선택
+viewer_lock_desc|시청자도 잠글 수 있습니다. 그러면 PIN으로만 그 사람의 즐겨찾기, 목록, 시청 기록이 열립니다.

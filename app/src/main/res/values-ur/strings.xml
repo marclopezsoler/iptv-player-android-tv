@@ -520,13 +520,20 @@
     <string name="up_news_desc">ڈاؤن لوڈ سے نئے ورژن تک، Stream بتاتا ہے کہ کیا ہو رہا ہے اور آگے کیا ہوگا۔</string>
     <string name="who">کون دیکھ رہا ہے؟</string>
     <string name="viewers">ناظرین</string>
-    <string name="viewers_desc">ہر ایک کی اپنی پسندیدہ چیزیں، فہرستیں، سرگزشت اور یاد دہانیاں ہوتی ہیں۔ ہم آہنگی میں ایک ہی نام کا مطلب ایک ہی شخص ہے۔</string>
+    <string name="viewers_desc">ہر ایک کی اپنی پسندیدہ چیزیں، فہرستیں، سرگزشت اور یاد دہانیاں ہوتی ہیں۔ کسی ڈیوائس سے ہم آہنگی کرتے وقت آپ چنتے ہیں کہ کون کون ہے۔</string>
     <string name="add_viewer">ناظر شامل کریں</string>
     <string name="viewer_name">نام</string>
-    <string name="viewer_first">پہلے، آپ کا نام</string>
-    <string name="viewer_first_desc">اب تک یہاں جو دیکھا اور محفوظ کیا گیا وہ آپ ہی کا رہے گا۔ اس کے بعد آپ دوسرے شخص کو شامل کریں گے۔</string>
     <string name="viewer_taken">اس نام کا کوئی شخص یہاں پہلے سے موجود ہے۔</string>
     <string name="viewer_use">بدلیں</string>
     <string name="viewer_now">دیکھ رہے ہیں</string>
     <string name="delete_viewer">”%s“ کو حذف کریں؟ ان کی پسندیدہ چیزیں، فہرستیں اور سرگزشت بھی حذف ہو جائیں گی۔</string>
+    <string name="viewer_main">مرکزی ناظر</string>
+    <string name="who_title">%s پر کون کون ہے؟</string>
+    <string name="who_desc">دونوں ڈیوائسز پر ایک ہی شخص چنیں۔ پھر ہر ایک پر موجود چیزیں دونوں پر یکجا ہو جائیں گی، اور اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="who_none">ہم آہنگ نہیں</string>
+    <string name="who_add">%s پر شامل کریں</string>
+    <string name="who_add_here">یہاں شامل کریں</string>
+    <string name="who_there">صرف %s پر</string>
+    <string name="who_decide">چنیں</string>
+    <string name="viewer_lock_desc">ناظر کو بھی: پھر صرف PIN ہی اس کی پسندیدہ چیزیں، فہرستیں اور سرگزشت کھولتا ہے۔</string>
 </resources>

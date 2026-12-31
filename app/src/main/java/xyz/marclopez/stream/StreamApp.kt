@@ -64,7 +64,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         PlaceType.PEER -> xyz.marclopez.stream.share.PeerStore(id, place.peer, nearby)
     } }) }
     val prefs by lazy { Prefs(this) }
-    val moving by lazy { Moving(db, secrets, filesDir, prefs, { spoken().getString(R.string.my_files) }) }
+    val moving by lazy { Moving(db, secrets, filesDir, prefs, { spoken().getString(R.string.my_files) }, { spoken().getString(R.string.viewer_main) }) }
     val mover by lazy { xyz.marclopez.stream.share.Mover(this, nearby) }
     /** When Android's own window for choosing a file was opened. Going there is not leaving, unless it takes long. */
     var picking = 0L
@@ -81,22 +81,27 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     class GateState(val shut: Boolean)
     /** Null until it has been read. */
     val gate: StateFlow<GateState?> by lazy { locks.state.map { it?.shut == true }.distinctUntilChanged().withIndex().onEach { if (it.index > 0) repo.changed() }.map { GateState(it.value) }.stateIn(scope, SharingStarted.Eagerly, null) }
+    /** Locked viewers whose things may be shown, because the PIN was entered. Forgotten on leaving, and on handing over to somebody else. */
+    var inside by mutableStateOf(emptySet<Long>())
     /** Locks again what the PIN had opened, and goes back to the start: any screen may still show some of it. */
     fun shut(nav: xyz.marclopez.stream.ui.Navigator) {
+        inside = emptySet()
         scope.launch {
             if (repo.dao.gate()?.shut != false) return@launch
             locks.shut()
             withContext(Dispatchers.Main) { current = null; before = null; if (!prefs.closed) nav.reset(Route.Main) }
         }
     }
-    /** Hands over to another viewer. What the PIN had opened is locked again: they may not know it. */
+    /** Hands over to another viewer, for whom the PIN was entered if they are locked. What it had opened is locked again: they may not know it. */
     fun watchAs(viewer: Long) {
+        inside += viewer
         current = null; before = null
         scope.launch { locks.shut(); repo.useViewer(viewer) }
     }
     /** Deletes a viewer with everything that is theirs. */
     fun removeViewer(viewer: Long) { scope.launch {
         if (repo.dao.viewer() == viewer) withContext(Dispatchers.Main) { current = null; before = null }
+        nearby.unlink(viewer)
         if (repo.deleteViewer(viewer)) for (p in repo.dao.profileIds()) prefs.forgetSearches(own(p, viewer))
     } }
     /** Deletes a profile, for all viewers. */
@@ -106,7 +111,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
     }
     val updates by lazy { Updates(this, http).also { it.tried = { v -> prefs.updating = v.orEmpty() } } }
-    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) { xyz.marclopez.stream.ui.Hand.fingers(this) }.also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
+    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) { xyz.marclopez.stream.ui.Hand.fingers(this) }.also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.people = { repo.people.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
     private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { spoken().getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
     var front by mutableStateOf(false)
@@ -184,6 +189,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     /** Ends every connection and makes no new ones until a profile is chosen. The logins stay on the TV. */
     fun closeSession() {
         prefs.closed = true
+        inside = emptySet()
         scans.stop()
         scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
     }
@@ -195,7 +201,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         Updates.tidy(cacheDir) // an update ends the app before it can tidy up
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
         open()
-        begin { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
+        begin { repo.links = { peer -> nearby.trusted.find { it.id == peer }?.who }; repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
         begin { gate }
         begin { Upkeep.settle(this@StreamApp, prefs.autoUpdate); snapshotFlow { front to prefs.closed }.collect { (here, closed) ->
             if (!here && renewLater) { renewLater = false; Upkeep.soon(this@StreamApp, 60_000L) }
@@ -211,7 +217,10 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         val shelf = HomeShelf(this, homeArt)
         begin {
             delay(3000) // the first screen comes first
-            combine(repo.profiles().map { l -> l.firstOrNull()?.let { it.id to it.own } }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
+            // Other apps can read what is there, so nothing of a locked viewer is.
+            combine(repo.profiles().map { l -> l.firstOrNull()?.let { it.id to it.own } }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }, repo.viewers, locks.state.map { it != null }.distinctUntilChanged()) { p, on, all, pin ->
+                p.takeIf { x -> on && !(pin && all.any { it.locked && it.id == viewerOf(x?.second ?: 0) }) }
+            }.distinctUntilChanged()
                 .flatMapLatest { x ->
                     if (x == null) return@flatMapLatest flowOf(emptyList())
                     val (p, own) = x

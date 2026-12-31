@@ -89,14 +89,17 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         },
         Section("viewers", R.string.viewers) {
             for (v in viewers) {
-                Setting(m, "v${v.id}", v.name, null, if (v.id == p.viewer) stringResource(R.string.viewer_now) else "", icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
+                Setting(m, "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.locked).takeIf { pin != null && v.locked }), icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
                 if (seat == v.id) {
                     val first = remember { FocusRequester() }
                     Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (v.id != p.viewer) Pill(m, "watch${v.id}", stringResource(R.string.viewer_use), { app.watchAs(v.id); nav.reset(Route.Main) }, Modifier.focusRequester(first))
+                        if (v.id != p.viewer) Pill(m, "watch${v.id}", stringResource(R.string.viewer_use), { val go = { app.watchAs(v.id); nav.reset(Route.Main) }; if (v.locked) app.ifOpen(nav, go) else go() }, Modifier.focusRequester(first))
                         Pill(m, "name${v.id}", stringResource(R.string.edit), { nav.push(Route.ViewerName(v)) }, if (v.id == p.viewer) Modifier.focusRequester(first) else Modifier)
-                        val ask = stringResource(R.string.delete_viewer, v.name); val yes = stringResource(R.string.delete)
-                        if (viewers.size > 1) Pill(m, "drop${v.id}", yes, { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }, danger = true)
+                        val shut = pin != null && v.locked
+                        Pill(m, "lock${v.id}", stringResource(if (shut) R.string.unlock else R.string.pin_lock_it), { app.withPin(nav) { app.setLock(v, !shut) } })
+                        val ask = stringResource(R.string.delete_viewer, called(v.name)); val yes = stringResource(R.string.delete)
+                        // The main one, who was there first, cannot be deleted.
+                        if (v != viewers.first()) Pill(m, "drop${v.id}", yes, { val go = { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }; if (v.locked) app.ifOpen(nav, go) else go() }, danger = true)
                     }
                 }
             }

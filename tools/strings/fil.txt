@@ -519,12 +519,19 @@ up_news|Makita ang bawat hakbang ng update
 up_news_desc|Mula sa pag-download hanggang sa bagong bersyon, sinasabi ng Stream kung ano ang nangyayari at ano ang susunod.
 who|Sino ang nanonood?
 viewers|Mga manonood
-viewers_desc|May sariling paborito, listahan, history at paalala ang bawat isa. Kapag nagsi-sync, iisang tao ang magkaparehong pangalan.
+viewers_desc|May sariling paborito, listahan, history at paalala ang bawat isa. Kapag nag-sync ka sa isang device, pipiliin mo kung sino ang sino.
 add_viewer|Magdagdag ng manonood
 viewer_name|Pangalan
-viewer_first|Una, ang pangalan mo
-viewer_first_desc|Mananatiling iyo ang mga napanood at na-save dito hanggang ngayon. Pagkatapos, idagdag ang isa pang tao.
 viewer_taken|May ganito nang pangalan dito.
 viewer_use|Lumipat
 viewer_now|Nanonood
 delete_viewer|I-delete ang “%s”? Made-delete rin ang kanyang mga paborito, listahan at history.
+viewer_main|Pangunahing manonood
+who_title|Sino ang sino sa %s?
+who_desc|Piliin ang iisang tao sa dalawang device. Pagsasamahin sa dalawa ang nasa bawat isa, at hindi na ito mababawi.
+who_none|Hindi sini-sync
+who_add|Idagdag sa %s
+who_add_here|Idagdag dito
+who_there|Nasa %s lang
+who_decide|Pumili
+viewer_lock_desc|Pati manonood: PIN lang ang magbubukas sa mga paborito, listahan at history niya.

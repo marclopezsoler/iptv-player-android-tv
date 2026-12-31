@@ -520,13 +520,20 @@
     <string name="up_news_desc">Mula sa pag-download hanggang sa bagong bersyon, sinasabi ng Stream kung ano ang nangyayari at ano ang susunod.</string>
     <string name="who">Sino ang nanonood?</string>
     <string name="viewers">Mga manonood</string>
-    <string name="viewers_desc">May sariling paborito, listahan, history at paalala ang bawat isa. Kapag nagsi-sync, iisang tao ang magkaparehong pangalan.</string>
+    <string name="viewers_desc">May sariling paborito, listahan, history at paalala ang bawat isa. Kapag nag-sync ka sa isang device, pipiliin mo kung sino ang sino.</string>
     <string name="add_viewer">Magdagdag ng manonood</string>
     <string name="viewer_name">Pangalan</string>
-    <string name="viewer_first">Una, ang pangalan mo</string>
-    <string name="viewer_first_desc">Mananatiling iyo ang mga napanood at na-save dito hanggang ngayon. Pagkatapos, idagdag ang isa pang tao.</string>
     <string name="viewer_taken">May ganito nang pangalan dito.</string>
     <string name="viewer_use">Lumipat</string>
     <string name="viewer_now">Nanonood</string>
     <string name="delete_viewer">I-delete ang “%s”? Made-delete rin ang kanyang mga paborito, listahan at history.</string>
+    <string name="viewer_main">Pangunahing manonood</string>
+    <string name="who_title">Sino ang sino sa %s?</string>
+    <string name="who_desc">Piliin ang iisang tao sa dalawang device. Pagsasamahin sa dalawa ang nasa bawat isa, at hindi na ito mababawi.</string>
+    <string name="who_none">Hindi sini-sync</string>
+    <string name="who_add">Idagdag sa %s</string>
+    <string name="who_add_here">Idagdag dito</string>
+    <string name="who_there">Nasa %s lang</string>
+    <string name="who_decide">Pumili</string>
+    <string name="viewer_lock_desc">Pati manonood: PIN lang ang magbubukas sa mga paborito, listahan at history niya.</string>
 </resources>

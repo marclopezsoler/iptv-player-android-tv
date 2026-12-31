@@ -520,13 +520,20 @@
     <string name="up_news_desc">Od stažení po novou verzi vám Stream říká, co se děje a co přijde dál.</string>
     <string name="who">Kdo se dívá?</string>
     <string name="viewers">Diváci</string>
-    <string name="viewers_desc">Každý má své oblíbené, seznamy, historii a připomenutí. Při synchronizaci znamená stejné jméno stejného člověka.</string>
+    <string name="viewers_desc">Každý má své oblíbené, seznamy, historii a připomenutí. Při synchronizaci se zařízením vyberete, kdo je kdo.</string>
     <string name="add_viewer">Přidat diváka</string>
     <string name="viewer_name">Jméno</string>
-    <string name="viewer_first">Nejdřív vaše jméno</string>
-    <string name="viewer_first_desc">Co se tu dosud sledovalo a uložilo, zůstane vaše. Potom přidáte dalšího člověka.</string>
     <string name="viewer_taken">Někdo s tímto jménem už tu je.</string>
     <string name="viewer_use">Přepnout</string>
     <string name="viewer_now">Dívá se</string>
     <string name="delete_viewer">Smazat „%s“? Smažou se i oblíbené, seznamy a historie tohoto diváka.</string>
+    <string name="viewer_main">Hlavní divák</string>
+    <string name="who_title">Kdo je kdo na zařízení %s?</string>
+    <string name="who_desc">Vyberte na obou zařízeních stejného člověka. Jeho data se pak na obou spojí a nelze to vrátit.</string>
+    <string name="who_none">Nesynchronizuje se</string>
+    <string name="who_add">Přidat na %s</string>
+    <string name="who_add_here">Přidat sem</string>
+    <string name="who_there">Jen na zařízení %s</string>
+    <string name="who_decide">Vybrat</string>
+    <string name="viewer_lock_desc">I diváka: jeho oblíbené, seznamy a historii pak otevře jen PIN.</string>
 </resources>

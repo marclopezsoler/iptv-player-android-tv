@@ -63,6 +63,8 @@ sealed interface Route {
     data object Profiles : Route
     /** Who is watching, on a device with several viewers. */
     data object Who : Route
+    /** Who of those [there] on [tv] is who here. */
+    data class WhoIsWho(val tv: xyz.marclopez.stream.share.Tv, val there: List<xyz.marclopez.stream.share.Seat>) : Route
     /** Gives a new viewer a name, or [editing] another one. */
     data class ViewerName(val editing: Viewer? = null) : Route
     data object How : Route

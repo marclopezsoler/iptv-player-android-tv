@@ -520,13 +520,20 @@
     <string name="up_news_desc">Allalaadimisest uue versioonini ütleb Stream sulle, mis toimub ja mis tuleb järgmiseks.</string>
     <string name="who">Kes vaatab?</string>
     <string name="viewers">Vaatajad</string>
-    <string name="viewers_desc">Igaühel on oma lemmikud, loendid, ajalugu ja meeldetuletused. Sünkroonimisel tähendab sama nimi sama inimest.</string>
+    <string name="viewers_desc">Igaühel on oma lemmikud, loendid, ajalugu ja meeldetuletused. Seadmega sünkroonides valid, kes on kes.</string>
     <string name="add_viewer">Lisa vaataja</string>
     <string name="viewer_name">Nimi</string>
-    <string name="viewer_first">Kõigepealt sinu nimi</string>
-    <string name="viewer_first_desc">Siin seni vaadatu ja salvestatu jääb sinu omaks. Seejärel lisad teise inimese.</string>
     <string name="viewer_taken">Selle nimega inimene on siin juba olemas.</string>
     <string name="viewer_use">Vaheta</string>
     <string name="viewer_now">Vaatab</string>
     <string name="delete_viewer">Kas kustutada „%s“? Kustutatakse ka tema lemmikud, loendid ja ajalugu.</string>
+    <string name="viewer_main">Peamine vaataja</string>
+    <string name="who_title">Kes on kes seadmes %s?</string>
+    <string name="who_desc">Vali mõlemas seadmes sama inimene. Tema andmed ühendatakse seejärel mõlemas ja seda ei saa tagasi võtta.</string>
+    <string name="who_none">Ei sünkroonita</string>
+    <string name="who_add">Lisa seadmesse %s</string>
+    <string name="who_add_here">Lisa siia</string>
+    <string name="who_there">Ainult seadmes %s</string>
+    <string name="who_decide">Vali</string>
+    <string name="viewer_lock_desc">Ka vaataja: siis avab tema lemmikud, loendid ja ajaloo ainult PIN.</string>
 </resources>

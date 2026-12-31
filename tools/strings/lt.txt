@@ -519,12 +519,19 @@ up_news|Matykite kiekvieną atnaujinimo žingsnį
 up_news_desc|Nuo atsisiuntimo iki naujos versijos „Stream“ sako, kas vyksta ir kas bus toliau.
 who|Kas žiūri?
 viewers|Žiūrovai
-viewers_desc|Kiekvienas turi savo mėgstamus, sąrašus, istoriją ir priminimus. Sinchronizuojant tas pats vardas reiškia tą patį žmogų.
+viewers_desc|Kiekvienas turi savo mėgstamus, sąrašus, istoriją ir priminimus. Sinchronizuodami su įrenginiu pasirenkate, kas yra kas.
 add_viewer|Pridėti žiūrovą
 viewer_name|Vardas
-viewer_first|Pirmiausia jūsų vardas
-viewer_first_desc|Tai, kas čia iki šiol žiūrėta ir išsaugota, lieka jūsų. Tada pridėsite kitą žmogų.
 viewer_taken|Čia jau yra žmogus tokiu vardu.
 viewer_use|Perjungti
 viewer_now|Žiūri
 delete_viewer|Ištrinti „%s“? Bus ištrinti ir šio žiūrovo mėgstami, sąrašai bei istorija.
+viewer_main|Pagrindinis žiūrovas
+who_title|Kas yra kas įrenginyje %s?
+who_desc|Abiejuose įrenginiuose pasirinkite tą patį žmogų. Tai, ką jis turi kiekviename, bus sujungta abiejuose, ir to atšaukti negalima.
+who_none|Nesinchronizuojama
+who_add|Pridėti įrenginyje %s
+who_add_here|Pridėti čia
+who_there|Tik įrenginyje %s
+who_decide|Pasirinkti
+viewer_lock_desc|Ir žiūrovą: tada jo mėgstamus, sąrašus ir istoriją atveria tik PIN.

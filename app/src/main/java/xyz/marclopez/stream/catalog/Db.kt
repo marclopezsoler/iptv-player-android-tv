@@ -55,7 +55,7 @@ data class Profile(
  * There is no row until somebody gives a name. What was there before belongs to number 0, whose rows carry the plain id of the profile.
  */
 @Entity
-data class Viewer(@PrimaryKey val id: Long, val name: String, val lastUsed: Long = 0)
+data class Viewer(@PrimaryKey val id: Long, val name: String, val lastUsed: Long = 0, /** Only the PIN leads to what is theirs, as long as there is one. */ @ColumnInfo(defaultValue = "0") val locked: Boolean = false)
 
 /** The most viewers a device can have. */
 const val MOST_VIEWERS = 8
@@ -313,6 +313,8 @@ interface CatalogDao {
     @Query("UPDATE Viewer SET lastUsed = MAX(:now, (SELECT MAX(lastUsed) + 1 FROM Viewer)) WHERE id = :id") suspend fun switchTo(id: Long, now: Long)
     @Query("UPDATE Viewer SET name = :name WHERE id = :id") suspend fun nameViewer(id: Long, name: String)
     @Query("DELETE FROM Viewer WHERE id = :id") suspend fun dropViewer(id: Long)
+    @Query("UPDATE Viewer SET locked = :on WHERE id = :id") suspend fun markViewer(id: Long, on: Boolean)
+    @Transaction suspend fun lockViewer(id: Long, on: Boolean) { if (id == 0L && viewers().isEmpty()) saveViewer(Viewer(0, "", locked = on)) else markViewer(id, on) }
     @Query("SELECT id FROM Profile") suspend fun profileIds(): List<Long>
     /** Everybody there may be something of. */
     suspend fun seats(): Set<Long> = viewers().mapTo(linkedSetOf(0L)) { it.id }
@@ -322,23 +324,24 @@ interface CatalogDao {
     @Transaction suspend fun dropOwn(o: Long) {
         dropFavourites(o); dropEntries(o); dropLists(o); dropWatched(o); dropChosen(o); dropLeads(o); dropReminders(o); dropOwnChanges(o); dropProgress(o)
     }
-    /** The first one takes over what is there already. Null if the name is taken or there are too many. */
+    /** One more, beside the main one, who has all there was before and may have no name yet. Null if the name is taken or there are too many. */
     @Transaction suspend fun admit(name: String, now: Long): Long? {
         val all = viewers()
         if (all.size >= MOST_VIEWERS || all.any { nameKey(it.name) == nameKey(name) }) return null
-        if (all.isEmpty()) { saveViewer(Viewer(0, name, now)); return 0 }
-        val id = all.maxOf { it.id } + 1
+        if (all.isEmpty()) saveViewer(Viewer(0, "", now))
+        val id = (all.maxOfOrNull { it.id } ?: 0) + 1
         // Somebody deleted may have had the same number, and a film they left may have been noted down after that.
         for (p in profileIds()) dropOwn(own(p, id))
         saveViewer(Viewer(id, name)); return id
     }
     @Transaction suspend fun renameViewer(id: Long, name: String): Boolean {
         if (viewers().any { it.id != id && nameKey(it.name) == nameKey(name) }) return false
-        nameViewer(id, name); return true
+        if (id == 0L && viewers().isEmpty()) saveViewer(Viewer(0, name)) else nameViewer(id, name)
+        return true
     }
-    /** The last one stays. */
+    /** The main one, who was there first, stays. */
     @Transaction suspend fun deleteViewer(id: Long): Boolean {
-        if (viewers().none { it.id != id }) return false
+        if (id == (viewers().minOfOrNull { it.id } ?: 0L)) return false
         for (p in profileIds()) dropOwn(own(p, id))
         dropViewer(id); return true
     }
@@ -634,7 +637,7 @@ fun noRoom(e: Throwable) = generateSequence(e) { it.cause }.any { it is SQLiteFu
 
 @Database(
     entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class],
-    version = 13,
+    version = 14,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -643,7 +646,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -674,6 +677,10 @@ val addWords = object : Migration(11, 12) {
 /** Nobody has a name yet, so nothing changes until somebody gets one. */
 val addViewers = object : Migration(12, 13) {
     override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("CREATE TABLE IF NOT EXISTS `Viewer` (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `lastUsed` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+}
+
+val addViewerLocks = object : Migration(13, 14) {
+    override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Viewer ADD COLUMN locked INTEGER NOT NULL DEFAULT 0")
 }
 
 val addLocks = object : Migration(7, 8) {

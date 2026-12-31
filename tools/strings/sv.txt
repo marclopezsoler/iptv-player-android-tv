@@ -519,12 +519,19 @@ up_news|Följ varje steg i en uppdatering
 up_news_desc|Från nedladdningen till den nya versionen berättar Stream vad som händer och vad som kommer sedan.
 who|Vem tittar?
 viewers|Tittare
-viewers_desc|Alla har egna favoriter, listor, historik och påminnelser. Vid synkronisering betyder samma namn samma person.
+viewers_desc|Alla har egna favoriter, listor, historik och påminnelser. När du synkroniserar med en enhet väljer du vem som är vem.
 add_viewer|Lägg till tittare
 viewer_name|Namn
-viewer_first|Först ditt namn
-viewer_first_desc|Det som har setts och sparats här hittills förblir ditt. Därefter lägger du till den andra personen.
 viewer_taken|Det finns redan någon med det namnet här.
 viewer_use|Byt
 viewer_now|Tittar
 delete_viewer|Ta bort ”%s”? Personens favoriter, listor och historik tas också bort.
+viewer_main|Huvudtittare
+who_title|Vem är vem på %s?
+who_desc|Välj samma person på båda enheterna. Det personen har på var och en slås då ihop på båda, och det går inte att ångra.
+who_none|Synkas inte
+who_add|Lägg till på %s
+who_add_here|Lägg till här
+who_there|Bara på %s
+who_decide|Välj
+viewer_lock_desc|Även en tittare: då öppnar bara PIN-koden personens favoriter, listor och historik.

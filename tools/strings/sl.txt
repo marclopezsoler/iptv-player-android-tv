@@ -519,12 +519,19 @@ up_news|Spremljajte vsak korak posodobitve
 up_news_desc|Od prenosa do nove različice vam Stream pove, kaj se dogaja in kaj sledi.
 who|Kdo gleda?
 viewers|Gledalci
-viewers_desc|Vsak ima svoje priljubljene, sezname, zgodovino in opomnike. Pri sinhronizaciji isto ime pomeni isto osebo.
+viewers_desc|Vsak ima svoje priljubljene, sezname, zgodovino in opomnike. Pri sinhronizaciji z napravo izberete, kdo je kdo.
 add_viewer|Dodaj gledalca
 viewer_name|Ime
-viewer_first|Najprej vaše ime
-viewer_first_desc|Kar je bilo tu doslej gledano in shranjeno, ostane vaše. Nato dodate drugo osebo.
 viewer_taken|Nekdo s tem imenom je že tukaj.
 viewer_use|Preklopi
 viewer_now|Gleda
 delete_viewer|Želite izbrisati »%s«? Izbrisani bodo tudi priljubljeni, seznami in zgodovina te osebe.
+viewer_main|Glavni gledalec
+who_title|Kdo je kdo v napravi %s?
+who_desc|V obeh napravah izberite isto osebo. Kar ima v vsaki, se nato združi v obeh in tega ni mogoče razveljaviti.
+who_none|Se ne sinhronizira
+who_add|Dodaj v %s
+who_add_here|Dodaj sem
+who_there|Samo v napravi %s
+who_decide|Izberi
+viewer_lock_desc|Tudi gledalca: njegove priljubljene, sezname in zgodovino potem odpre samo PIN.

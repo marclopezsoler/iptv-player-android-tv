@@ -520,13 +520,20 @@
     <string name="up_news_desc">Från nedladdningen till den nya versionen berättar Stream vad som händer och vad som kommer sedan.</string>
     <string name="who">Vem tittar?</string>
     <string name="viewers">Tittare</string>
-    <string name="viewers_desc">Alla har egna favoriter, listor, historik och påminnelser. Vid synkronisering betyder samma namn samma person.</string>
+    <string name="viewers_desc">Alla har egna favoriter, listor, historik och påminnelser. När du synkroniserar med en enhet väljer du vem som är vem.</string>
     <string name="add_viewer">Lägg till tittare</string>
     <string name="viewer_name">Namn</string>
-    <string name="viewer_first">Först ditt namn</string>
-    <string name="viewer_first_desc">Det som har setts och sparats här hittills förblir ditt. Därefter lägger du till den andra personen.</string>
     <string name="viewer_taken">Det finns redan någon med det namnet här.</string>
     <string name="viewer_use">Byt</string>
     <string name="viewer_now">Tittar</string>
     <string name="delete_viewer">Ta bort ”%s”? Personens favoriter, listor och historik tas också bort.</string>
+    <string name="viewer_main">Huvudtittare</string>
+    <string name="who_title">Vem är vem på %s?</string>
+    <string name="who_desc">Välj samma person på båda enheterna. Det personen har på var och en slås då ihop på båda, och det går inte att ångra.</string>
+    <string name="who_none">Synkas inte</string>
+    <string name="who_add">Lägg till på %s</string>
+    <string name="who_add_here">Lägg till här</string>
+    <string name="who_there">Bara på %s</string>
+    <string name="who_decide">Välj</string>
+    <string name="viewer_lock_desc">Även en tittare: då öppnar bara PIN-koden personens favoriter, listor och historik.</string>
 </resources>

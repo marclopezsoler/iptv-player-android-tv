@@ -520,13 +520,20 @@
     <string name="up_news_desc">Fra nedlastingen til den nye versjonen forteller Stream deg hva som skjer og hva som kommer etterpå.</string>
     <string name="who">Hvem ser på?</string>
     <string name="viewers">Seere</string>
-    <string name="viewers_desc">Alle har egne favoritter, lister, historikk og påminnelser. Ved synkronisering betyr samme navn samme person.</string>
+    <string name="viewers_desc">Alle har egne favoritter, lister, historikk og påminnelser. Når du synkroniserer med en enhet, velger du hvem som er hvem.</string>
     <string name="add_viewer">Legg til seer</string>
     <string name="viewer_name">Navn</string>
-    <string name="viewer_first">Først navnet ditt</string>
-    <string name="viewer_first_desc">Det som er sett og lagret her til nå, forblir ditt. Deretter legger du til den andre personen.</string>
     <string name="viewer_taken">Det finnes allerede noen med dette navnet her.</string>
     <string name="viewer_use">Bytt</string>
     <string name="viewer_now">Ser på</string>
     <string name="delete_viewer">Slette «%s»? Favorittene, listene og historikken til personen slettes også.</string>
+    <string name="viewer_main">Hovedseer</string>
+    <string name="who_title">Hvem er hvem på %s?</string>
+    <string name="who_desc">Velg samme person på begge enhetene. Det personen har på hver av dem, slås da sammen på begge, og det kan ikke angres.</string>
+    <string name="who_none">Synkroniseres ikke</string>
+    <string name="who_add">Legg til på %s</string>
+    <string name="who_add_here">Legg til her</string>
+    <string name="who_there">Bare på %s</string>
+    <string name="who_decide">Velg</string>
+    <string name="viewer_lock_desc">Også en seer: da åpner bare PIN-koden favorittene, listene og historikken til personen.</string>
 </resources>

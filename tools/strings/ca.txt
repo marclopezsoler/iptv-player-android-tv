@@ -519,12 +519,19 @@ up_news|Segueix cada pas d'una actualització
 up_news_desc|Des de la baixada fins a la versió nova, Stream et diu què passa i què ve després.
 who|Qui mira?
 viewers|Espectadors
-viewers_desc|Cadascú té els seus preferits, llistes, historial i recordatoris. En sincronitzar, el mateix nom vol dir la mateixa persona.
+viewers_desc|Cadascú té els seus preferits, llistes, historial i recordatoris. Quan sincronitzes amb un dispositiu, tries qui és qui.
 add_viewer|Afegeix un espectador
 viewer_name|Nom
-viewer_first|Primer, el teu nom
-viewer_first_desc|El que s'ha vist i desat aquí fins ara continua sent teu. Després hi afegeixes l'altra persona.
 viewer_taken|Aquí ja hi ha algú amb aquest nom.
 viewer_use|Canvia
 viewer_now|Mirant
 delete_viewer|Vols suprimir «%s»? També se'n suprimiran els preferits, les llistes i l'historial.
+viewer_main|Espectador principal
+who_title|Qui és qui a %s?
+who_desc|Tria la mateixa persona als dos dispositius. El que té a cadascun s'ajunta a tots dos, i això no es pot desfer.
+who_none|Sense sincronitzar
+who_add|Afegeix a %s
+who_add_here|Afegeix aquí
+who_there|Només a %s
+who_decide|Tria
+viewer_lock_desc|També un espectador: només el PIN obre els seus preferits, llistes i historial.
