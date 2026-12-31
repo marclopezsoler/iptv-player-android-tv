@@ -88,7 +88,6 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
         }
         val info = NsdServiceInfo().apply { serviceName = me.id; serviceType = TYPE; port = server.localPort; setAttribute("name", me.name); setAttribute("asks", "1"); if (phone) setAttribute("phone", "1") }
         port = server.localPort
-        val readers = Readers(context)
         val up = runCatching { nsd.registerService(info, NsdManager.PROTOCOL_DNS_SD, sign) }.isSuccess
         val seats = Semaphore(8)
         try {
@@ -224,6 +223,10 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
         trust(p); return true
     }
 
+    private val readers = Readers(context)
+    /** Another device is reading a file from this one. */
+    val reading get() = readers.any
+
     private companion object { const val TYPE = "_streamshare._tcp"; const val PORT = 48100 }
 }
 
@@ -236,6 +239,7 @@ private class Readers(context: Context) {
     private var n = 0
     @Synchronized fun enter(): Boolean { if (n >= MOST) return false; if (n++ == 0) runCatching { awake.acquire(6 * 3600_000L); wifi.acquire() }; return true }
     @Synchronized fun leave() { if (--n == 0) runCatching { awake.release(); wifi.release() } }
+    val any: Boolean @Synchronized get() = n > 0
     /** A film, its subtitles, and pictures for two screens. */
     private companion object { const val MOST = 5 }
 }

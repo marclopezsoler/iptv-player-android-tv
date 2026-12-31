@@ -15,16 +15,19 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.content.pm.PackageInfoCompat
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-/** Asks for a newer version and fetches it. Nothing here runs by itself: each step follows a press. */
+/** Asks for a newer version and fetches it. Each step follows a press, or comes from [Upkeep] once the viewer turned that on. */
 class Updates(private val context: Context, http: OkHttpClient) {
     sealed interface State {
         data object Idle : State
@@ -43,12 +46,20 @@ class Updates(private val context: Context, http: OkHttpClient) {
     /** GitHub sends "latest" on to the page of that version, so the address alone answers the question. [language] is for the news of that version. */
     suspend fun check(language: String) {
         state = State.Asking
-        state = try {
-            val to = withContext(Dispatchers.IO) { http.newBuilder().followRedirects(false).build().newCall(Request.Builder().url("$HOME/latest").head().build()).execute().use { it.header("Location") } }
-            val v = version(to) ?: throw IOException("no version")
-            if (newer(v, installed().versionName.orEmpty())) State.Found(v, withContext(Dispatchers.IO) { brings(v, language) }) else State.Latest
-        } catch (_: IOException) { State.Failed }
+        state = try { ask(language) ?: State.Latest } catch (_: IOException) { State.Failed }
     }
+
+    /** Looks without anybody having asked, and says nothing if it fails. */
+    suspend fun look(language: String): State.Found? = try { ask(language) } catch (_: IOException) { null }
+
+    private suspend fun ask(language: String): State.Found? {
+        val to = withContext(Dispatchers.IO) { http.newBuilder().followRedirects(false).build().newCall(Request.Builder().url("$HOME/latest").head().build()).execute().use { it.header("Location") } }
+        val v = version(to) ?: throw IOException("no version")
+        return if (isNew(v)) found(v, language) else null
+    }
+
+    fun isNew(version: String) = newer(version, installed().versionName.orEmpty())
+    suspend fun found(version: String, language: String) = State.Found(version, withContext(Dispatchers.IO) { brings(version, language) })
 
     /** What the version brings, from a small text file next to it. Older versions have none, and an update never waits for it. */
     private fun brings(version: String, language: String): List<Pair<String, String>> = try {
@@ -65,30 +76,61 @@ class Updates(private val context: Context, http: OkHttpClient) {
         state = State.Fetching(version, 0, found.news)
         try {
             withContext(Dispatchers.IO) {
-                http.newCall(Request.Builder().url("$HOME/download/v$version/stream.apk").build()).execute().use { r ->
-                    val body = r.body
-                    if (!r.isSuccessful || body == null) throw IOException("${r.code}")
-                    val size = body.contentLength()
-                    if (size > LARGEST || context.cacheDir.usableSpace < maxOf(size, 0) * 3 + SPARE) throw IOException("no room")
-                    var done = 0L
-                    file.outputStream().use { o ->
-                        val buffer = ByteArray(64 * 1024); val i = body.byteStream()
-                        while (true) {
-                            ensureActive()
-                            val n = i.read(buffer); if (n < 0) break
-                            done += n
-                            if (done > LARGEST) throw IOException("too large")
-                            o.write(buffer, 0, n)
-                            val percent = if (size > 0) (done * 100 / size).toInt() else 0
-                            if ((state as? State.Fetching)?.percent != percent) state = State.Fetching(version, percent, found.news)
-                        }
-                    }
+                download(version, file) { percent -> if ((state as? State.Fetching)?.percent != percent) state = State.Fetching(version, percent, found.news) }
+                install(file, false) { i ->
+                    if (i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE) != PackageInstaller.STATUS_PENDING_USER_ACTION) return@install true
+                    IntentCompat.getParcelableExtra(i, Intent.EXTRA_INTENT, Intent::class.java)?.let { runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { state = State.Failed } }
+                    false
                 }
-                if (!ours(file)) throw IOException("not ours")
-                install(file)
             }
             state = found
         } catch (_: IOException) { state = State.Failed } finally { file.delete() }
+    }
+
+    /** Whether Android may let Stream replace itself without a question. It can still ask. */
+    val silent get() = Build.VERSION.SDK_INT >= 31 && allowed
+    /** Whether the viewer let Stream install apps, which Android wants even for its own updates. */
+    val allowed get() = context.packageManager.canRequestPackageInstalls()
+
+    enum class Renewed { REFUSED, NOT_NOW, FAILED }
+
+    /** Replaces this app without a question, which ends it: an answer means that it did not happen. Nothing opens on the screen. */
+    suspend fun renew(found: State.Found, free: () -> Boolean): Renewed {
+        if (state is State.Fetching) return Renewed.NOT_NOW
+        val file = File(context.cacheDir, "renew.apk")
+        return try {
+            withContext(Dispatchers.IO) {
+                download(found.version, file) { }
+                if (!free()) return@withContext Renewed.NOT_NOW
+                val answer = CompletableDeferred<Int>()
+                val id = install(file, true) { answer.complete(it.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)); true }
+                val status = withTimeoutOrNull(120_000) { answer.await() }
+                runCatching { context.packageManager.packageInstaller.abandonSession(id) }
+                if (status == null || status == PackageInstaller.STATUS_FAILURE_STORAGE) Renewed.FAILED else Renewed.REFUSED
+            }
+        } catch (_: IOException) { Renewed.FAILED } finally { file.delete() }
+    }
+
+    private suspend fun download(version: String, file: File, onPercent: (Int) -> Unit) {
+        http.newCall(Request.Builder().url("$HOME/download/v$version/stream.apk").build()).execute().use { r ->
+            val body = r.body
+            if (!r.isSuccessful || body == null) throw IOException("${r.code}")
+            val size = body.contentLength()
+            if (size > LARGEST || context.cacheDir.usableSpace < maxOf(size, 0) * 3 + SPARE) throw IOException("no room")
+            var done = 0L
+            file.outputStream().use { o ->
+                val buffer = ByteArray(64 * 1024); val i = body.byteStream()
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val n = i.read(buffer); if (n < 0) break
+                    done += n
+                    if (done > LARGEST) throw IOException("too large")
+                    o.write(buffer, 0, n)
+                    onPercent(if (size > 0) (done * 100 / size).toInt() else 0)
+                }
+            }
+        }
+        if (!ours(file)) throw IOException("not ours")
     }
 
     /** The same app, newer, and signed with the same key. Android checks this again. */
@@ -101,16 +143,18 @@ class Updates(private val context: Context, http: OkHttpClient) {
         return new.packageName == context.packageName && !a.isNullOrEmpty() && a == b && PackageInfoCompat.getLongVersionCode(new) > PackageInfoCompat.getLongVersionCode(now)
     }
 
-    private fun install(file: File) {
+    /** [onAnswer] says whether it was the last one. */
+    private fun install(file: File, quiet: Boolean, onAnswer: (Intent) -> Boolean): Int {
         val installer = context.packageManager.packageInstaller
-        val id = installer.createSession(PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply { setAppPackageName(context.packageName); setSize(file.length()) })
+        val id = installer.createSession(PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+            setAppPackageName(context.packageName); setSize(file.length())
+            if (quiet && Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        })
         val action = "${context.packageName}.INSTALL"
         ContextCompat.registerReceiver(context, object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
                 if (i.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1) != id) return
-                if (i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE) == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                    IntentCompat.getParcelableExtra(i, Intent.EXTRA_INTENT, Intent::class.java)?.let { runCatching { c.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { state = State.Failed } }
-                } else runCatching { c.unregisterReceiver(this) }
+                if (onAnswer(i)) runCatching { c.unregisterReceiver(this) }
             }
         }, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
         installer.openSession(id).use { s ->
@@ -119,6 +163,7 @@ class Updates(private val context: Context, http: OkHttpClient) {
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
             s.commit(PendingIntent.getBroadcast(context, id, Intent(action).setPackage(context.packageName), flags).intentSender)
         }
+        return id
     }
 
     companion object {

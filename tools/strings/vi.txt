@@ -213,6 +213,13 @@ up_to_date|Bạn đang dùng phiên bản mới nhất
 update_to|Cập nhật lên %s
 update_note|Tải xuống từ GitHub và hỏi trước khi cài đặt
 update_failed|Không thể cập nhật. Hãy thử lại sau
+auto_update|Tự cập nhật
+auto_update_note|Kiểm tra mỗi ngày một lần và cài đặt khi bạn không dùng Stream. Thỉnh thoảng Android vẫn có thể hỏi
+auto_update_tell|Kiểm tra mỗi ngày một lần và báo tại đây. Phiên bản Android này luôn hỏi trước khi cài đặt
+auto_allow|Cho phép Stream cài bản cập nhật của mình
+auto_allow_desc|Android cần điều này một lần. Cho đến lúc đó, Stream chỉ báo khi có phiên bản mới
+check_note_on|Hỏi GitHub mỗi ngày một lần và khi bạn nhấn vào đây
+auto_news_desc|Bật trong Cài đặt, mục Giới thiệu. Tính năng này tắt cho đến khi bạn bật.
 your_channels|Kênh của bạn
 my_lists|Danh sách của tôi
 add_to_list|Thêm vào danh sách
@@ -493,5 +500,3 @@ keys_live|Lên, Xuống: kênh · Trái: danh sách · Giữ OK: kênh trước
 keys_film|Trái, Phải: tua · Xuống: âm thanh và phụ đề · OK: tạm dừng
 whats_new|Có gì mới
 step_close|Đóng
-ball_news|Trợ thủ trong menu
-ball_news_desc|Nhấn quả bóng cạnh menu, nó sẽ dẫn bạn đi xem, chỉ gồm những gì bạn có. Sau này bạn tìm nó trong Cài đặt, mục Trợ giúp.

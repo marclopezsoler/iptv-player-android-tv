@@ -214,6 +214,13 @@
     <string name="update_to">به‌روزرسانی به %s</string>
     <string name="update_note">از GitHub بارگیری می‌شود و پیش از نصب اجازه می‌گیرد</string>
     <string name="update_failed">به‌روزرسانی انجام نشد. بعداً دوباره امتحان کنید</string>
+    <string name="auto_update">به‌روزرسانی خودکار</string>
+    <string name="auto_update_note">روزی یک بار بررسی می‌کند و وقتی از Stream استفاده نمی‌کنید نصب می‌کند. شاید Android گاهی باز هم بپرسد</string>
+    <string name="auto_update_tell">روزی یک بار بررسی می‌کند و همین‌جا خبر می‌دهد. این نسخه Android همیشه پیش از نصب می‌پرسد</string>
+    <string name="auto_allow">اجازه به Stream برای نصب به‌روزرسانی‌هایش</string>
+    <string name="auto_allow_desc">Android این را یک بار می‌خواهد. تا آن زمان Stream فقط نسخه‌های تازه را خبر می‌دهد</string>
+    <string name="check_note_on">روزی یک بار و هر وقت اینجا را بزنید از GitHub می‌پرسد</string>
+    <string name="auto_news_desc">در تنظیمات، بخش درباره، روشنش کنید. تا آن زمان خاموش است.</string>
     <string name="your_channels">کانال‌های شما</string>
     <string name="my_lists">فهرست‌های من</string>
     <string name="add_to_list">افزودن به فهرست</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">چپ و راست: عقب و جلو · پایین: صدا و زیرنویس · OK: مکث</string>
     <string name="whats_new">تازه‌ها</string>
     <string name="step_close">بستن</string>
-    <string name="ball_news">یک راهنما در منو</string>
-    <string name="ball_news_desc">توپ کنار منو را بزنید تا همه‌جا را نشانتان دهد، فقط با آنچه دارید. بعداً آن را در تنظیمات، بخش «راهنما» پیدا می‌کنید.</string>
 </resources>

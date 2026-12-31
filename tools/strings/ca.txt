@@ -213,6 +213,13 @@ up_to_date|Tens l'última versió
 update_to|Actualitza a la %s
 update_note|Es baixa de GitHub i et demana permís abans d'instal·lar
 update_failed|No s'ha pogut actualitzar. Torna-ho a provar més tard
+auto_update|Actualitzar-se sola
+auto_update_note|Mira un cop al dia i instal·la quan no fas servir Stream. Android pot preguntar alguna vegada
+auto_update_tell|Mira un cop al dia i t'avisa aquí. Aquesta versió d'Android sempre pregunta abans d'instal·lar
+auto_allow|Deixar que Stream instal·li les seves actualitzacions
+auto_allow_desc|Android ho demana un cop. Fins aleshores, Stream només t'avisa de les versions noves
+check_note_on|Pregunta a GitHub un cop al dia i quan prems aquí
+auto_news_desc|Activa-ho a Configuració, a Quant a. Fins aleshores està desactivat.
 your_channels|Els teus canals
 my_lists|Les meves llistes
 add_to_list|Afegeix a una llista
@@ -493,5 +500,3 @@ keys_live|Amunt i Avall: canal · Esquerra: llista · Mantén OK: últim canal
 keys_film|Esquerra i Dreta: moure's · Avall: àudio i subtítols · OK: pausa
 whats_new|Novetats
 step_close|Tanca
-ball_news|Un ajudant al menú
-ball_news_desc|Prem la pilota que hi ha al costat del menú i t'ho ensenyarà tot, només amb el que tens. Després la trobaràs a Configuració, a Ajuda.

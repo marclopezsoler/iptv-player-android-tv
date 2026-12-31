@@ -213,6 +213,13 @@ up_to_date|Sul on uusim versioon
 update_to|Värskenda versioonile %s
 update_note|Laaditakse alla GitHubist ja küsib enne paigaldamist
 update_failed|Värskendamine ebaõnnestus. Proovi hiljem uuesti
+auto_update|Uuenda ise
+auto_update_note|Vaatab kord päevas ja paigaldab, kui sa Streami ei kasuta. Android võib vahel siiski küsida
+auto_update_tell|Vaatab kord päevas ja annab siin teada. See Androidi versioon küsib alati enne paigaldamist
+auto_allow|Luba Streamil oma uuendusi paigaldada
+auto_allow_desc|Android soovib seda üks kord. Seni annab Stream uutest versioonidest ainult teada
+check_note_on|Küsib GitHubilt kord päevas ja siis, kui siia vajutad
+auto_news_desc|Lülita see sisse seadetes jaotises Teave. Seni on see väljas.
 your_channels|Sinu kanalid
 my_lists|Minu loendid
 add_to_list|Lisa loendisse
@@ -493,5 +500,3 @@ keys_live|Üles ja Alla: kanal · Vasakule: loend · Hoia OK all: eelmine kanal
 keys_film|Vasakule ja Paremale: keri · Alla: heli ja subtiitrid · OK: paus
 whats_new|Mis on uut
 step_close|Sulge
-ball_news|Abiline menüüs
-ball_news_desc|Vajuta menüü kõrval olevat palli ja see teeb sulle ringkäigu, ainult selles, mis sul olemas on. Hiljem leiad selle jaotisest Seaded, Abi alt.

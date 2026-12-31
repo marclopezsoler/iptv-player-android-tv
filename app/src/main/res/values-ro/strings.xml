@@ -214,6 +214,13 @@
     <string name="update_to">Actualizează la %s</string>
     <string name="update_note">Se descarcă de pe GitHub și cere acordul înainte de instalare</string>
     <string name="update_failed">Actualizarea nu a reușit. Încearcă mai târziu</string>
+    <string name="auto_update">Se actualizează singură</string>
+    <string name="auto_update_note">Verifică o dată pe zi și instalează când nu folosești Stream. Android poate întreba uneori</string>
+    <string name="auto_update_tell">Verifică o dată pe zi și te anunță aici. Această versiune de Android întreabă mereu înainte de instalare</string>
+    <string name="auto_allow">Permite ca Stream să își instaleze actualizările</string>
+    <string name="auto_allow_desc">Android cere asta o singură dată. Până atunci, Stream doar te anunță despre versiunile noi</string>
+    <string name="check_note_on">Întreabă GitHub o dată pe zi și când apeși aici</string>
+    <string name="auto_news_desc">Activează în Setări, la Despre. Până atunci este dezactivat.</string>
     <string name="your_channels">Canalele tale</string>
     <string name="my_lists">Listele mele</string>
     <string name="add_to_list">Adaugă într-o listă</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Stânga și Dreapta: derulare · Jos: audio și subtitrări · OK: pauză</string>
     <string name="whats_new">Noutăți</string>
     <string name="step_close">Închide</string>
-    <string name="ball_news">Un ajutor în meniu</string>
-    <string name="ball_news_desc">Apasă pe mingea de lângă meniu și îți arată aplicația, doar cu ce ai tu. Mai târziu o găsești în Setări, la Ajutor.</string>
 </resources>

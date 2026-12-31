@@ -213,6 +213,13 @@ up_to_date|你使用的是最新版本
 update_to|更新至 %s
 update_note|從 GitHub 下載，安裝前會先詢問
 update_failed|無法更新，請稍後再試
+auto_update|自動更新
+auto_update_note|每天檢查一次，在你沒有使用 Stream 時安裝。Android 偶爾仍可能詢問
+auto_update_tell|每天檢查一次，並在這裡告訴你。此版本的 Android 安裝前一定會詢問
+auto_allow|允許 Stream 安裝自己的更新
+auto_allow_desc|Android 只需要一次許可。在那之前，Stream 只會告訴你有新版本
+check_note_on|每天向 GitHub 查詢一次，按這裡時也會查詢
+auto_news_desc|在設定的「關於」中開啟。開啟之前一直是關閉的。
 your_channels|你的頻道
 my_lists|我的清單
 add_to_list|加入清單
@@ -493,5 +500,3 @@ keys_live|上下鍵：轉台 · 左鍵：清單 · 長按 OK：上一個頻道
 keys_film|左右鍵：倒轉快轉 · 下鍵：音訊和字幕 · OK：暫停
 whats_new|新功能
 step_close|關閉
-ball_news|選單裡的小幫手
-ball_news_desc|按選單旁邊的小球，它會帶你看看，只介紹你有的功能。之後可在「設定」的「說明」裡找到它。

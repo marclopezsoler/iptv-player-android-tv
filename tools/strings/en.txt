@@ -213,6 +213,13 @@ up_to_date|You have the latest version
 update_to|Update to %s
 update_note|Downloads it from GitHub and asks before installing
 update_failed|Could not update. Try again later
+auto_update|Update by itself
+auto_update_note|Looks once a day and installs while you are not using Stream. Android may still ask now and then
+auto_update_tell|Looks once a day and tells you here. This version of Android always asks before installing
+auto_allow|Let Stream install its updates
+auto_allow_desc|Android wants this once. Until then, Stream only tells you about new versions
+check_note_on|Asks GitHub once a day, and when you press this
+auto_news_desc|Turn it on in Settings, under About. It stays off until you do.
 your_channels|Your channels
 my_lists|My lists
 add_to_list|Add to a list
@@ -493,5 +500,3 @@ keys_live|Up and Down: channel · Left: list · Hold OK: last channel
 keys_film|Left and Right: move · Down: audio and subtitles · OK: pause
 whats_new|What is new
 step_close|Close
-ball_news|A helper in the menu
-ball_news_desc|Press the ball beside the menu and it shows you around, with only what you have. Later you find it in Settings, under Help.

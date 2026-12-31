@@ -214,6 +214,13 @@
     <string name="update_to">Ažuriraj na %s</string>
     <string name="update_note">Preuzima se s GitHuba i pita prije instalacije</string>
     <string name="update_failed">Ažuriranje nije uspjelo. Pokušajte kasnije</string>
+    <string name="auto_update">Ažuriraj samo</string>
+    <string name="auto_update_note">Provjerava jednom dnevno i instalira kad ne koristiš Stream. Android ipak može ponekad pitati</string>
+    <string name="auto_update_tell">Provjerava jednom dnevno i javlja ovdje. Ova verzija Androida uvijek pita prije instalacije</string>
+    <string name="auto_allow">Dopusti Streamu da instalira svoja ažuriranja</string>
+    <string name="auto_allow_desc">Android to traži jednom. Dotad Stream samo javlja o novim verzijama</string>
+    <string name="check_note_on">Pita GitHub jednom dnevno i kad ovdje pritisneš</string>
+    <string name="auto_news_desc">Uključi u Postavkama, pod O aplikaciji. Dotad je isključeno.</string>
     <string name="your_channels">Vaši kanali</string>
     <string name="my_lists">Moji popisi</string>
     <string name="add_to_list">Dodaj na popis</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Lijevo i Desno: premotavanje · Dolje: zvuk i titlovi · OK: pauza</string>
     <string name="whats_new">Što je novo</string>
     <string name="step_close">Zatvori</string>
-    <string name="ball_news">Pomoćnik u izborniku</string>
-    <string name="ball_news_desc">Pritisnite loptu pokraj izbornika i ona vas vodi, samo kroz ono što imate. Poslije je nalazite u Postavkama, pod Pomoć.</string>
 </resources>

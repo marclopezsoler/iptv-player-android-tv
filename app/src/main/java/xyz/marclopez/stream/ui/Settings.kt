@@ -37,6 +37,10 @@ import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.Profile
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.launch
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import xyz.marclopez.stream.Upkeep
 import java.text.DateFormat
 import java.util.Date
 
@@ -151,10 +155,18 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             fun offer(f: Updates.State.Found) = hints.offer(f) { app.scope.launch { updates.fetch(f) } }
             LaunchedEffect(at) { if (asked && at !is Updates.State.Asking) { asked = false; (at as? Updates.State.Found)?.let(::offer) } }
             Setting(m, "update", when (at) { is Updates.State.Found -> stringResource(R.string.update_to, at.version); is Updates.State.Fetching -> stringResource(R.string.update_to, at.version); Updates.State.Latest -> stringResource(R.string.up_to_date); else -> stringResource(R.string.check_updates) },
-                stringResource(when (at) { is Updates.State.Found, is Updates.State.Fetching -> R.string.update_note; Updates.State.Failed -> R.string.update_failed; else -> R.string.check_note }),
+                stringResource(when (at) { is Updates.State.Found, is Updates.State.Fetching -> R.string.update_note; Updates.State.Failed -> R.string.update_failed; else -> if (prefs.autoUpdate) R.string.check_note_on else R.string.check_note }),
                 when (at) { is Updates.State.Fetching -> "${at.percent} %"; Updates.State.Asking -> "…"; else -> "" }) {
                 // Goes on if this screen is left.
                 when (at) { is Updates.State.Found -> offer(at); is Updates.State.Fetching, Updates.State.Asking -> Unit; else -> app.scope.launch { updates.check(language) }.also { asked = true } }
+            }
+            // Android's own setting may have changed while it was open.
+            val allowed = remember(app.front, prefs.autoUpdate) { updates.allowed }
+            val asks = Build.VERSION.SDK_INT < 31
+            Setting(m, "auto", stringResource(R.string.auto_update), stringResource(if (asks) R.string.auto_update_tell else R.string.auto_update_note), on = prefs.autoUpdate) { prefs.autoUpdate = !prefs.autoUpdate; Upkeep.settle(app, prefs.autoUpdate) }
+            if (prefs.autoUpdate && !asks && !allowed) Setting(m, "allow", stringResource(R.string.auto_allow), stringResource(R.string.auto_allow_desc), "") {
+                fun open(i: Intent) = runCatching { app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+                open(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${app.packageName}"))) || open(Intent(android.provider.Settings.ACTION_SETTINGS))
             }
             Setting(m, "about", stringResource(R.string.about_text, version ?: "") + FILM_CREDIT, null, "") {}
         },

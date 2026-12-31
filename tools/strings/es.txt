@@ -213,6 +213,13 @@ up_to_date|Tienes la última versión
 update_to|Actualizar a la %s
 update_note|Se descarga de GitHub y pide permiso antes de instalar
 update_failed|No se ha podido actualizar. Inténtalo más tarde
+auto_update|Actualizarse sola
+auto_update_note|Mira una vez al día e instala cuando no usas Stream. Android puede preguntar alguna vez
+auto_update_tell|Mira una vez al día y te avisa aquí. Esta versión de Android siempre pregunta antes de instalar
+auto_allow|Dejar que Stream instale sus actualizaciones
+auto_allow_desc|Android lo pide una vez. Hasta entonces, Stream solo te avisa de las versiones nuevas
+check_note_on|Pregunta a GitHub una vez al día y cuando pulsas aquí
+auto_news_desc|Actívalo en Ajustes, en Acerca de. Hasta entonces está desactivado.
 your_channels|Tus canales
 my_lists|Mis listas
 add_to_list|Añadir a una lista
@@ -493,5 +500,3 @@ keys_live|Arriba y Abajo: canal · Izquierda: lista · Mantener OK: último cana
 keys_film|Izquierda y Derecha: moverse · Abajo: audio y subtítulos · OK: pausa
 whats_new|Novedades
 step_close|Cerrar
-ball_news|Un ayudante en el menú
-ball_news_desc|Pulsa el balón que hay junto al menú y te enseñará la app, solo con lo que tienes. Después lo encontrarás en Ajustes, en Ayuda.

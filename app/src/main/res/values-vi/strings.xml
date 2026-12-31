@@ -214,6 +214,13 @@
     <string name="update_to">Cập nhật lên %s</string>
     <string name="update_note">Tải xuống từ GitHub và hỏi trước khi cài đặt</string>
     <string name="update_failed">Không thể cập nhật. Hãy thử lại sau</string>
+    <string name="auto_update">Tự cập nhật</string>
+    <string name="auto_update_note">Kiểm tra mỗi ngày một lần và cài đặt khi bạn không dùng Stream. Thỉnh thoảng Android vẫn có thể hỏi</string>
+    <string name="auto_update_tell">Kiểm tra mỗi ngày một lần và báo tại đây. Phiên bản Android này luôn hỏi trước khi cài đặt</string>
+    <string name="auto_allow">Cho phép Stream cài bản cập nhật của mình</string>
+    <string name="auto_allow_desc">Android cần điều này một lần. Cho đến lúc đó, Stream chỉ báo khi có phiên bản mới</string>
+    <string name="check_note_on">Hỏi GitHub mỗi ngày một lần và khi bạn nhấn vào đây</string>
+    <string name="auto_news_desc">Bật trong Cài đặt, mục Giới thiệu. Tính năng này tắt cho đến khi bạn bật.</string>
     <string name="your_channels">Kênh của bạn</string>
     <string name="my_lists">Danh sách của tôi</string>
     <string name="add_to_list">Thêm vào danh sách</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Trái, Phải: tua · Xuống: âm thanh và phụ đề · OK: tạm dừng</string>
     <string name="whats_new">Có gì mới</string>
     <string name="step_close">Đóng</string>
-    <string name="ball_news">Trợ thủ trong menu</string>
-    <string name="ball_news_desc">Nhấn quả bóng cạnh menu, nó sẽ dẫn bạn đi xem, chỉ gồm những gì bạn có. Sau này bạn tìm nó trong Cài đặt, mục Trợ giúp.</string>
 </resources>

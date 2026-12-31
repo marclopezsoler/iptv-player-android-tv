@@ -213,6 +213,13 @@ up_to_date|Du har den nyeste versjonen
 update_to|Oppdater til %s
 update_note|Lastes ned fra GitHub og spør før installasjon
 update_failed|Kunne ikke oppdatere. Prøv igjen senere
+auto_update|Oppdater av seg selv
+auto_update_note|Ser etter én gang om dagen og installerer når du ikke bruker Stream. Android kan likevel spørre av og til
+auto_update_tell|Ser etter én gang om dagen og sier fra her. Denne versjonen av Android spør alltid før installering
+auto_allow|La Stream installere oppdateringene sine
+auto_allow_desc|Android vil ha dette én gang. Til da sier Stream bare fra om nye versjoner
+check_note_on|Spør GitHub én gang om dagen, og når du trykker her
+auto_news_desc|Slå det på i Innstillinger under Om. Til da er det av.
 your_channels|Dine kanaler
 my_lists|Mine lister
 add_to_list|Legg til i en liste
@@ -493,5 +500,3 @@ keys_live|Opp og Ned: kanal · Venstre: liste · Hold inne OK: forrige kanal
 keys_film|Venstre og Høyre: spol · Ned: lyd og undertekster · OK: pause
 whats_new|Nyheter
 step_close|Lukk
-ball_news|En hjelper i menyen
-ball_news_desc|Trykk på ballen ved siden av menyen, så viser den deg rundt, bare i det du har. Senere finner du den i Innstillinger, under Hjelp.

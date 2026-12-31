@@ -214,6 +214,13 @@
     <string name="update_to">التحديث إلى %s</string>
     <string name="update_note">يتم التنزيل من GitHub ويُطلب إذنك قبل التثبيت</string>
     <string name="update_failed">تعذّر التحديث. حاول مرة أخرى لاحقًا</string>
+    <string name="auto_update">التحديث تلقائيًا</string>
+    <string name="auto_update_note">يبحث مرة في اليوم ويثبّت عندما لا تستخدم Stream. قد يسألك Android أحيانًا</string>
+    <string name="auto_update_tell">يبحث مرة في اليوم ويخبرك هنا. هذا الإصدار من Android يسأل دائمًا قبل التثبيت</string>
+    <string name="auto_allow">السماح لـ Stream بتثبيت تحديثاته</string>
+    <string name="auto_allow_desc">يطلب Android ذلك مرة واحدة. حتى ذلك الحين يخبرك Stream بالإصدارات الجديدة فقط</string>
+    <string name="check_note_on">يسأل GitHub مرة في اليوم، وعندما تضغط هنا</string>
+    <string name="auto_news_desc">فعّله في الإعدادات، ضمن حول التطبيق. يبقى متوقفًا حتى تفعّله.</string>
     <string name="your_channels">قنواتك</string>
     <string name="my_lists">قوائمي</string>
     <string name="add_to_list">إضافة إلى قائمة</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">يسار ويمين: تنقّل · أسفل: الصوت والترجمة · OK: إيقاف مؤقت</string>
     <string name="whats_new">ما الجديد</string>
     <string name="step_close">إغلاق</string>
-    <string name="ball_news">مساعد في القائمة</string>
-    <string name="ball_news_desc">اضغط على الكرة بجانب القائمة لتأخذك في جولة تعرض ما لديك فقط. وتجدها لاحقًا في الإعدادات، ضمن «المساعدة».</string>
 </resources>

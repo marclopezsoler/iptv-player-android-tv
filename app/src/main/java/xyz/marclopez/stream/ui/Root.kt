@@ -47,7 +47,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalConfiguration
 import xyz.marclopez.stream.StreamApp
+import xyz.marclopez.stream.Updates
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.ShelfLink
@@ -181,6 +183,18 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             val tip = app.hint
             val tell = tip != null && profile != null && !app.prefs.closed && nav.top.route == Route.Main && hints.now == null && helper.now == null
             LaunchedEffect(tell) { if (tell) { delay(900); val h = app.repo.dao.has(profile, System.currentTimeMillis()); app.hint = null; helper.tell(tip, h) } }
+            // A newer version that could not be installed without the viewer.
+            val newer = app.prefs.newer?.takeIf { it.tell && !it.told }
+            val offer = newer != null && profile != null && !app.prefs.closed && nav.top.route == Route.Main && hints.now == null && helper.now == null
+            val language = LocalConfiguration.current.locales[0].toLanguageTag()
+            val getting = stringResource(R.string.update_to, newer?.version.orEmpty()); val failed = stringResource(R.string.update_failed)
+            LaunchedEffect(offer) { if (offer) {
+                delay(1200)
+                if (!app.updates.isNew(newer.version)) { app.prefs.newer = null; return@LaunchedEffect }
+                val f = app.updates.found(newer.version, language)
+                app.prefs.newer = newer.copy(told = true)
+                hints.offer(f) { app.notice.value = "$getting…"; app.scope.launch { app.updates.fetch(f); if (app.updates.state == Updates.State.Failed) app.notice.value = failed } }
+            } }
             // One question at a time: after the greeting, and only once there is a picture to miss.
             val art = stringResource(R.string.outside_art); val artText = stringResource(R.string.outside_art_desc); val artYes = stringResource(R.string.art_load)
             val askArt = app.prefs.askArt && app.artHeld && app.prefs.tips == "done" && hints.now == null && helper.now == null && profile != null && !app.prefs.closed && nav.top.route == Route.Main

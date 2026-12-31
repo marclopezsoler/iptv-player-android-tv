@@ -214,6 +214,13 @@
     <string name="update_to">อัปเดตเป็น %s</string>
     <string name="update_note">ดาวน์โหลดจาก GitHub และถามก่อนติดตั้ง</string>
     <string name="update_failed">อัปเดตไม่สำเร็จ ลองอีกครั้งภายหลัง</string>
+    <string name="auto_update">อัปเดตเอง</string>
+    <string name="auto_update_note">ตรวจวันละครั้งและติดตั้งตอนที่คุณไม่ได้ใช้ Stream บางครั้ง Android อาจยังถาม</string>
+    <string name="auto_update_tell">ตรวจวันละครั้งและแจ้งที่นี่ Android เวอร์ชันนี้ถามก่อนติดตั้งเสมอ</string>
+    <string name="auto_allow">ให้ Stream ติดตั้งอัปเดตของตัวเอง</string>
+    <string name="auto_allow_desc">Android ต้องการสิ่งนี้ครั้งเดียว จนกว่าจะอนุญาต Stream จะแค่แจ้งเมื่อมีเวอร์ชันใหม่</string>
+    <string name="check_note_on">ถาม GitHub วันละครั้ง และเมื่อคุณกดที่นี่</string>
+    <string name="auto_news_desc">เปิดได้ในการตั้งค่า ส่วนเกี่ยวกับ จะปิดอยู่จนกว่าคุณจะเปิด</string>
     <string name="your_channels">ช่องของคุณ</string>
     <string name="my_lists">รายการของฉัน</string>
     <string name="add_to_list">เพิ่มในรายการ</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">ซ้าย/ขวา: เลื่อน · ลง: เสียงและคำบรรยาย · OK: หยุดชั่วคราว</string>
     <string name="whats_new">มีอะไรใหม่</string>
     <string name="step_close">ปิด</string>
-    <string name="ball_news">ผู้ช่วยในเมนู</string>
-    <string name="ball_news_desc">กดลูกบอลข้างเมนู แล้วมันจะพาคุณชม เฉพาะสิ่งที่คุณมี ภายหลังหาได้ที่การตั้งค่า ในส่วน “ความช่วยเหลือ”</string>
 </resources>

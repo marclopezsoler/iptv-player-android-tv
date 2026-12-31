@@ -214,6 +214,13 @@
     <string name="update_to">%sにアップデート</string>
     <string name="update_note">GitHubからダウンロードし、インストール前に確認します</string>
     <string name="update_failed">アップデートできませんでした。後でもう一度お試しください</string>
+    <string name="auto_update">自動で更新</string>
+    <string name="auto_update_note">1日1回確認し、Streamを使っていないときにインストールします。Androidがときどき確認を求めることがあります</string>
+    <string name="auto_update_tell">1日1回確認し、ここでお知らせします。このバージョンのAndroidはインストール前に必ず確認します</string>
+    <string name="auto_allow">Streamに更新のインストールを許可</string>
+    <string name="auto_allow_desc">Androidが一度だけ求めます。それまでは新しいバージョンをお知らせするだけです</string>
+    <string name="check_note_on">1日1回と、ここを押したときにGitHubに問い合わせます</string>
+    <string name="auto_news_desc">設定の「このアプリについて」でオンにできます。オンにするまではオフのままです。</string>
     <string name="your_channels">よく見るチャンネル</string>
     <string name="my_lists">マイリスト</string>
     <string name="add_to_list">リストに追加</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">左右：移動 · 下：音声と字幕 · OK：一時停止</string>
     <string name="whats_new">新機能</string>
     <string name="step_close">閉じる</string>
-    <string name="ball_news">メニューに案内役が登場</string>
-    <string name="ball_news_desc">メニューの横のボールを押すと、お使いの環境にあるものだけを案内します。あとからは設定の「ヘルプ」で見つかります。</string>
 </resources>

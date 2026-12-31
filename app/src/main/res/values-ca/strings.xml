@@ -214,6 +214,13 @@
     <string name="update_to">Actualitza a la %s</string>
     <string name="update_note">Es baixa de GitHub i et demana permís abans d\'instal·lar</string>
     <string name="update_failed">No s\'ha pogut actualitzar. Torna-ho a provar més tard</string>
+    <string name="auto_update">Actualitzar-se sola</string>
+    <string name="auto_update_note">Mira un cop al dia i instal·la quan no fas servir Stream. Android pot preguntar alguna vegada</string>
+    <string name="auto_update_tell">Mira un cop al dia i t\'avisa aquí. Aquesta versió d\'Android sempre pregunta abans d\'instal·lar</string>
+    <string name="auto_allow">Deixar que Stream instal·li les seves actualitzacions</string>
+    <string name="auto_allow_desc">Android ho demana un cop. Fins aleshores, Stream només t\'avisa de les versions noves</string>
+    <string name="check_note_on">Pregunta a GitHub un cop al dia i quan prems aquí</string>
+    <string name="auto_news_desc">Activa-ho a Configuració, a Quant a. Fins aleshores està desactivat.</string>
     <string name="your_channels">Els teus canals</string>
     <string name="my_lists">Les meves llistes</string>
     <string name="add_to_list">Afegeix a una llista</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Esquerra i Dreta: moure\'s · Avall: àudio i subtítols · OK: pausa</string>
     <string name="whats_new">Novetats</string>
     <string name="step_close">Tanca</string>
-    <string name="ball_news">Un ajudant al menú</string>
-    <string name="ball_news_desc">Prem la pilota que hi ha al costat del menú i t\'ho ensenyarà tot, només amb el que tens. Després la trobaràs a Configuració, a Ajuda.</string>
 </resources>

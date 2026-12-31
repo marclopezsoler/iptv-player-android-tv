@@ -214,6 +214,13 @@
     <string name="update_to">%s sürümüne güncelle</string>
     <string name="update_note">GitHub\'dan indirilir ve yüklemeden önce sorar</string>
     <string name="update_failed">Güncellenemedi. Daha sonra yeniden deneyin</string>
+    <string name="auto_update">Kendiliğinden güncellensin</string>
+    <string name="auto_update_note">Günde bir kez bakar ve Stream\'i kullanmadığınızda yükler. Android yine de ara sıra sorabilir</string>
+    <string name="auto_update_tell">Günde bir kez bakar ve burada haber verir. Bu Android sürümü yüklemeden önce her zaman sorar</string>
+    <string name="auto_allow">Stream güncellemelerini yükleyebilsin</string>
+    <string name="auto_allow_desc">Android bunu bir kez ister. O zamana kadar Stream yeni sürümleri yalnızca haber verir</string>
+    <string name="check_note_on">GitHub\'a günde bir kez ve buna bastığınızda sorar</string>
+    <string name="auto_news_desc">Ayarlar\'da Hakkında bölümünden açın. Siz açana kadar kapalıdır.</string>
     <string name="your_channels">Kanallarınız</string>
     <string name="my_lists">Listelerim</string>
     <string name="add_to_list">Listeye ekle</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Sol ve Sağ: sar · Aşağı: ses ve altyazı · OK: duraklat</string>
     <string name="whats_new">Yenilikler</string>
     <string name="step_close">Kapat</string>
-    <string name="ball_news">Menüde bir yardımcı</string>
-    <string name="ball_news_desc">Menünün yanındaki topa basın, sizi gezdirsin; yalnızca sizde olanları gösterir. Sonra onu Ayarlar\'da, Yardım altında bulursunuz.</string>
 </resources>

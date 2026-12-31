@@ -213,6 +213,13 @@ up_to_date|Una toleo jipya zaidi
 update_to|Sasisha hadi %s
 update_note|Hupakuliwa kutoka GitHub na huuliza kabla ya kusakinisha
 update_failed|Imeshindwa kusasisha. Jaribu tena baadaye
+auto_update|Jisasishe yenyewe
+auto_update_note|Huangalia mara moja kwa siku na kusakinisha wakati hutumii Stream. Android bado inaweza kuuliza mara chache
+auto_update_tell|Huangalia mara moja kwa siku na kukuambia hapa. Toleo hili la Android huuliza kila mara kabla ya kusakinisha
+auto_allow|Ruhusu Stream isakinishe masasisho yake
+auto_allow_desc|Android huhitaji hili mara moja. Hadi hapo, Stream hukuambia tu kuhusu matoleo mapya
+check_note_on|Huuliza GitHub mara moja kwa siku, na unapobonyeza hapa
+auto_news_desc|Iwashe kwenye Mipangilio, chini ya Kuhusu. Hadi hapo imezimwa.
 your_channels|Chaneli zako
 my_lists|Orodha zangu
 add_to_list|Weka kwenye orodha
@@ -493,5 +500,3 @@ keys_live|Juu na Chini: chaneli · Kushoto: orodha · Shikilia OK: chaneli iliyo
 keys_film|Kushoto na Kulia: sogeza · Chini: sauti na manukuu · OK: sitisha
 whats_new|Mapya
 step_close|Funga
-ball_news|Msaidizi kwenye menyu
-ball_news_desc|Bonyeza mpira ulio kando ya menyu nao utakutembeza, ukionyesha ulivyo navyo tu. Baadaye utaupata kwenye Mipangilio, chini ya Msaada.

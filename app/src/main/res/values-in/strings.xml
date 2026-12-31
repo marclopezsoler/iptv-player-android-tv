@@ -214,6 +214,13 @@
     <string name="update_to">Perbarui ke %s</string>
     <string name="update_note">Diunduh dari GitHub dan meminta izin sebelum memasang</string>
     <string name="update_failed">Gagal memperbarui. Coba lagi nanti</string>
+    <string name="auto_update">Perbarui sendiri</string>
+    <string name="auto_update_note">Memeriksa sekali sehari dan memasang saat Anda tidak memakai Stream. Android kadang masih bisa bertanya</string>
+    <string name="auto_update_tell">Memeriksa sekali sehari dan memberi tahu di sini. Versi Android ini selalu bertanya sebelum memasang</string>
+    <string name="auto_allow">Izinkan Stream memasang pembaruannya</string>
+    <string name="auto_allow_desc">Android memintanya sekali. Sampai saat itu, Stream hanya memberi tahu tentang versi baru</string>
+    <string name="check_note_on">Bertanya ke GitHub sekali sehari, dan saat Anda menekan ini</string>
+    <string name="auto_news_desc">Aktifkan di Pengaturan, di bagian Tentang. Sampai saat itu tetap nonaktif.</string>
     <string name="your_channels">Channel Anda</string>
     <string name="my_lists">Daftar saya</string>
     <string name="add_to_list">Tambahkan ke daftar</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Kiri dan Kanan: geser · Bawah: audio dan subtitel · OK: jeda</string>
     <string name="whats_new">Yang baru</string>
     <string name="step_close">Tutup</string>
-    <string name="ball_news">Pemandu di menu</string>
-    <string name="ball_news_desc">Tekan bola di samping menu dan ia mengajak Anda berkeliling, hanya dengan yang Anda punya. Nanti ia ada di Setelan, di bagian Bantuan.</string>
 </resources>

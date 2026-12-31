@@ -214,6 +214,13 @@
     <string name="update_to">Posodobi na %s</string>
     <string name="update_note">Prenese se z GitHuba in pred namestitvijo vpraša</string>
     <string name="update_failed">Posodobitev ni uspela. Poskusite pozneje</string>
+    <string name="auto_update">Posodabljaj samodejno</string>
+    <string name="auto_update_note">Preveri enkrat na dan in namesti, ko ne uporabljate Streama. Android lahko kdaj vseeno vpraša</string>
+    <string name="auto_update_tell">Preveri enkrat na dan in vas obvesti tukaj. Ta različica Androida pred namestitvijo vedno vpraša</string>
+    <string name="auto_allow">Dovoli Streamu nameščanje posodobitev</string>
+    <string name="auto_allow_desc">Android to zahteva enkrat. Do takrat vas Stream o novih različicah samo obvešča</string>
+    <string name="check_note_on">Vpraša GitHub enkrat na dan in ko pritisnete tukaj</string>
+    <string name="auto_news_desc">Vklopite v Nastavitvah, pod O aplikaciji. Do takrat je izklopljeno.</string>
     <string name="your_channels">Vaši kanali</string>
     <string name="my_lists">Moji seznami</string>
     <string name="add_to_list">Dodaj na seznam</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Levo in Desno: previjanje · Dol: zvok in podnapisi · OK: premor</string>
     <string name="whats_new">Kaj je novega</string>
     <string name="step_close">Zapri</string>
-    <string name="ball_news">Pomočnik v meniju</string>
-    <string name="ball_news_desc">Pritisnite žogo ob meniju in razkaže vam aplikacijo, samo s tem, kar imate. Pozneje jo najdete v Nastavitvah, pod Pomoč.</string>
 </resources>

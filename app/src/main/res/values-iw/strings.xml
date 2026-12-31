@@ -214,6 +214,13 @@
     <string name="update_to">עדכון לגרסה %s</string>
     <string name="update_note">מוריד מ-GitHub ומבקש אישור לפני ההתקנה</string>
     <string name="update_failed">העדכון נכשל. נסו שוב מאוחר יותר</string>
+    <string name="auto_update">עדכון אוטומטי</string>
+    <string name="auto_update_note">בודק פעם ביום ומתקין כשלא משתמשים ב-Stream. ייתכן ש-Android עדיין ישאל מדי פעם</string>
+    <string name="auto_update_tell">בודק פעם ביום ומודיע כאן. גרסת Android זו תמיד שואלת לפני התקנה</string>
+    <string name="auto_allow">לאפשר ל-Stream להתקין את העדכונים שלו</string>
+    <string name="auto_allow_desc">Android מבקש זאת פעם אחת. עד אז Stream רק מודיע על גרסאות חדשות</string>
+    <string name="check_note_on">שואל את GitHub פעם ביום, וכשלוחצים כאן</string>
+    <string name="auto_news_desc">אפשר להפעיל בהגדרות, תחת מידע. עד אז זה כבוי.</string>
     <string name="your_channels">הערוצים שלך</string>
     <string name="my_lists">הרשימות שלי</string>
     <string name="add_to_list">הוספה לרשימה</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">שמאלה וימינה: דילוג · למטה: אודיו וכתוביות · OK: השהיה</string>
     <string name="whats_new">מה חדש</string>
     <string name="step_close">סגירה</string>
-    <string name="ball_news">עוזר בתפריט</string>
-    <string name="ball_news_desc">לחצו על הכדור שליד התפריט והוא יעשה לכם סיור, רק עם מה שיש לכם. אחר כך תמצאו אותו בהגדרות, תחת ״עזרה״.</string>
 </resources>

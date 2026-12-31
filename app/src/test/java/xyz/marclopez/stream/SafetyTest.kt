@@ -66,9 +66,9 @@ class SafetyTest {
         val found = File("src/main/java").walk().filter { it.extension == "kt" }
             .flatMap { Regex("https?://([a-z0-9-]+(?:\\.[a-z0-9-]+)+)").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
         assertEquals(setOf("www.tdtchannels.com", "raw.githubusercontent.com", "all.api.radio-browser.info", "github.com"), found)
-        // GitHub is only for updates, and only after a press.
+        // GitHub is only for updates: after a press, or by itself once that was turned on.
         assertEquals(listOf("Updates.kt"), File("src/main/java").walk().filter { it.extension == "kt" && "https://github.com" in it.readText() }.map { it.name }.toList())
-        assertEquals(listOf("Settings.kt"), File("src/main/java").walk().filter { it.extension == "kt" && Regex("updates\\.(check|fetch)\\(").containsMatchIn(it.readText()) }.map { it.name }.toList())
+        assertEquals(setOf("Settings.kt", "Upkeep.kt", "Root.kt"), File("src/main/java").walk().filter { it.extension == "kt" && Regex("updates\\.(check|look|fetch)\\(").containsMatchIn(it.readText()) }.map { it.name }.toSet())
         assertTrue(File("src/main/java").walk().filter { it.extension == "kt" && "ExoPlayer.Builder(" in it.readText() }.all { "setUsePlatformDiagnostics(false)" in it.readText() })
         val libraries = File("build.gradle.kts").readText()
         for (no in listOf("firebase", "gms", "analytics", "crashlytics", "sentry", "ads", "webkit")) assertFalse(no, Regex("libs\\.[a-z.]*$no").containsMatchIn(libraries))

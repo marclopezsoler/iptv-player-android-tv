@@ -213,6 +213,13 @@ up_to_date|Þú ert með nýjustu útgáfuna
 update_to|Uppfæra í %s
 update_note|Sótt af GitHub og spyr fyrir uppsetningu
 update_failed|Ekki tókst að uppfæra. Reyndu aftur síðar
+auto_update|Uppfærast af sjálfu sér
+auto_update_note|Athugar einu sinni á dag og setur upp þegar þú ert ekki að nota Stream. Android gæti samt spurt stöku sinnum
+auto_update_tell|Athugar einu sinni á dag og lætur vita hér. Þessi útgáfa af Android spyr alltaf fyrir uppsetningu
+auto_allow|Leyfa Stream að setja upp uppfærslur sínar
+auto_allow_desc|Android vill þetta einu sinni. Þangað til segir Stream aðeins frá nýjum útgáfum
+check_note_on|Spyr GitHub einu sinni á dag og þegar þú ýtir hér
+auto_news_desc|Kveiktu á því í stillingum, undir Um forritið. Þangað til er slökkt á því.
 your_channels|Rásirnar þínar
 my_lists|Listarnir mínir
 add_to_list|Bæta á lista
@@ -493,5 +500,3 @@ keys_live|Upp og Niður: rás · Vinstri: listi · Halda OK inni: fyrri rás
 keys_film|Vinstri og Hægri: spóla · Niður: hljóð og skjátextar · OK: hlé
 whats_new|Nýjungar
 step_close|Loka
-ball_news|Hjálpari í valmyndinni
-ball_news_desc|Ýttu á boltann við hlið valmyndarinnar og hann sýnir þér um, aðeins það sem þú ert með. Síðar finnurðu hann í Stillingar, undir Hjálp.

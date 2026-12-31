@@ -213,6 +213,13 @@ up_to_date|Azken bertsioa duzu
 update_to|Eguneratu %s bertsiora
 update_note|GitHubetik deskargatzen da eta instalatu aurretik galdetzen du
 update_failed|Ezin izan da eguneratu. Saiatu berriro geroago
+auto_update|Bere kabuz eguneratu
+auto_update_note|Egunean behin begiratzen du eta Stream erabiltzen ez duzunean instalatzen du. Androidek noizbait galde dezake
+auto_update_tell|Egunean behin begiratzen du eta hemen abisatzen dizu. Android bertsio honek beti galdetzen du instalatu aurretik
+auto_allow|Utzi Stream-i bere eguneraketak instalatzen
+auto_allow_desc|Androidek behin eskatzen du. Ordura arte, Stream-ek bertsio berrien berri baino ez dizu ematen
+check_note_on|GitHub-i egunean behin galdetzen dio, eta hau sakatzean
+auto_news_desc|Aktibatu Ezarpenetan, Honi buruz atalean. Ordura arte desaktibatuta dago.
 your_channels|Zure kanalak
 my_lists|Nire zerrendak
 add_to_list|Gehitu zerrenda batera
@@ -493,5 +500,3 @@ keys_live|Gora eta Behera: kanala · Ezkerrera: zerrenda · OK sakatuta eduki: a
 keys_film|Ezkerrera eta Eskuinera: mugitu · Behera: audioa eta azpitituluak · OK: pausa
 whats_new|Berritasunak
 step_close|Itxi
-ball_news|Laguntzaile bat menuan
-ball_news_desc|Sakatu menuaren ondoko baloia, eta aplikazioa erakutsiko dizu, zuk duzunarekin bakarrik. Gero Ezarpenetan aurkituko duzu, Laguntza atalean.

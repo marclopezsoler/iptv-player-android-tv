@@ -213,6 +213,13 @@ up_to_date|A legújabb verziód van
 update_to|Frissítés erre: %s
 update_note|A GitHubról tölti le, és telepítés előtt megkérdez
 update_failed|Nem sikerült frissíteni. Próbáld újra később
+auto_update|Frissüljön magától
+auto_update_note|Naponta egyszer megnézi, és telepíti, amikor nem használod a Streamet. Az Android néha mégis kérdezhet
+auto_update_tell|Naponta egyszer megnézi, és itt szól. Ez az Android-verzió telepítés előtt mindig kérdez
+auto_allow|A Stream telepíthesse a frissítéseit
+auto_allow_desc|Az Android ezt egyszer kéri. Addig a Stream csak szól az új verziókról
+check_note_on|Naponta egyszer kérdezi a GitHubot, és amikor ezt megnyomod
+auto_news_desc|Kapcsold be a Beállításokban, a Névjegy alatt. Addig ki van kapcsolva.
 your_channels|Csatornáid
 my_lists|Listáim
 add_to_list|Hozzáadás listához
@@ -493,5 +500,3 @@ keys_live|Fel és Le: csatorna · Bal: lista · OK nyomva tartva: előző csator
 keys_film|Bal és Jobb: léptetés · Le: hang és feliratok · OK: szünet
 whats_new|Újdonságok
 step_close|Bezárás
-ball_news|Segítő a menüben
-ball_news_desc|Nyomd meg a labdát a menü mellett, és körbevezet, csak abban, ami nálad megvan. Később a Beállításokban találod, a „Súgó” résznél.

@@ -214,6 +214,13 @@
     <string name="update_to">%s पर अपडेट करें</string>
     <string name="update_note">GitHub से डाउनलोड होता है और इंस्टॉल से पहले पूछता है</string>
     <string name="update_failed">अपडेट नहीं हो सका। बाद में फिर कोशिश करें</string>
+    <string name="auto_update">अपने आप अपडेट</string>
+    <string name="auto_update_note">दिन में एक बार देखता है और जब आप Stream इस्तेमाल नहीं कर रहे हों तब इंस्टॉल करता है। Android कभी-कभी फिर भी पूछ सकता है</string>
+    <string name="auto_update_tell">दिन में एक बार देखता है और यहाँ बताता है। Android का यह वर्शन इंस्टॉल से पहले हमेशा पूछता है</string>
+    <string name="auto_allow">Stream को अपने अपडेट इंस्टॉल करने दें</string>
+    <string name="auto_allow_desc">Android यह एक बार माँगता है। तब तक Stream सिर्फ़ नए वर्शन की सूचना देता है</string>
+    <string name="check_note_on">GitHub से दिन में एक बार और यहाँ दबाने पर पूछता है</string>
+    <string name="auto_news_desc">इसे सेटिंग में, परिचय वाले हिस्से में चालू करें। तब तक यह बंद रहता है।</string>
     <string name="your_channels">आपके चैनल</string>
     <string name="my_lists">मेरी सूचियाँ</string>
     <string name="add_to_list">सूची में जोड़ें</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">बाएँ और दाएँ: आगे-पीछे · नीचे: ऑडियो और सबटाइटल · OK: रोकें</string>
     <string name="whats_new">नया क्या है</string>
     <string name="step_close">बंद करें</string>
-    <string name="ball_news">मेन्यू में एक मददगार</string>
-    <string name="ball_news_desc">मेन्यू के पास वाली गेंद दबाएँ, वह आपको सब दिखाएगी, सिर्फ़ वही जो आपके पास है। बाद में वह सेटिंग में “मदद” में मिलेगी।</string>
 </resources>

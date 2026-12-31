@@ -213,6 +213,13 @@ up_to_date|Turite naujausią versiją
 update_to|Atnaujinti į %s
 update_note|Atsisiunčiama iš „GitHub“ ir klausiama prieš diegiant
 update_failed|Atnaujinti nepavyko. Bandykite vėliau
+auto_update|Atsinaujinti pačiai
+auto_update_note|Tikrina kartą per dieną ir įdiegia, kai nenaudoji Stream. Android kartais vis tiek gali paklausti
+auto_update_tell|Tikrina kartą per dieną ir praneša čia. Ši Android versija visada klausia prieš įdiegdama
+auto_allow|Leisti Stream įdiegti savo naujinius
+auto_allow_desc|Android to prašo vieną kartą. Iki tol Stream tik praneša apie naujas versijas
+check_note_on|Klausia GitHub kartą per dieną ir kai čia paspaudi
+auto_news_desc|Įjunk nustatymuose, skiltyje Apie. Iki tol išjungta.
 your_channels|Jūsų kanalai
 my_lists|Mano sąrašai
 add_to_list|Pridėti į sąrašą
@@ -493,5 +500,3 @@ keys_live|Aukštyn ir Žemyn: kanalas · Kairėn: sąrašas · Palaikyti OK: ank
 keys_film|Kairėn ir Dešinėn: persukti · Žemyn: garsas ir subtitrai · OK: pauzė
 whats_new|Kas naujo
 step_close|Uždaryti
-ball_news|Pagalbininkas meniu
-ball_news_desc|Paspauskite kamuolį šalia meniu, ir jis viską aprodys, tik tai, ką turite. Vėliau jį rasite Nustatymuose, dalyje „Pagalba“.

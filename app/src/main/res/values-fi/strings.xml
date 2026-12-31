@@ -214,6 +214,13 @@
     <string name="update_to">Päivitä versioon %s</string>
     <string name="update_note">Ladataan GitHubista ja kysyy ennen asennusta</string>
     <string name="update_failed">Päivitys epäonnistui. Yritä myöhemmin uudelleen</string>
+    <string name="auto_update">Päivity itsestään</string>
+    <string name="auto_update_note">Katsoo kerran päivässä ja asentaa, kun et käytä Streamia. Android voi silti joskus kysyä</string>
+    <string name="auto_update_tell">Katsoo kerran päivässä ja kertoo täällä. Tämä Android-versio kysyy aina ennen asennusta</string>
+    <string name="auto_allow">Anna Streamin asentaa päivityksensä</string>
+    <string name="auto_allow_desc">Android haluaa tämän kerran. Siihen asti Stream vain kertoo uusista versioista</string>
+    <string name="check_note_on">Kysyy GitHubilta kerran päivässä ja kun painat tästä</string>
+    <string name="auto_news_desc">Ota käyttöön asetusten Tietoja-osiossa. Siihen asti se on pois päältä.</string>
     <string name="your_channels">Omat kanavasi</string>
     <string name="my_lists">Omat listat</string>
     <string name="add_to_list">Lisää listaan</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Vasen ja Oikea: kelaus · Alas: ääni ja tekstitys · OK: tauko</string>
     <string name="whats_new">Uutta</string>
     <string name="step_close">Sulje</string>
-    <string name="ball_news">Apuri valikossa</string>
-    <string name="ball_news_desc">Paina valikon vieressä olevaa palloa, niin se esittelee paikat, vain sen mitä sinulla on. Myöhemmin löydät sen: Asetukset, Ohje.</string>
 </resources>

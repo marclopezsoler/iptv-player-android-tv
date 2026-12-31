@@ -214,6 +214,13 @@
     <string name="update_to">Bijwerken naar %s</string>
     <string name="update_note">Wordt gedownload van GitHub en vraagt het voor de installatie</string>
     <string name="update_failed">Bijwerken is niet gelukt. Probeer het later opnieuw</string>
+    <string name="auto_update">Zelf bijwerken</string>
+    <string name="auto_update_note">Kijkt één keer per dag en installeert als je Stream niet gebruikt. Android kan het soms toch vragen</string>
+    <string name="auto_update_tell">Kijkt één keer per dag en meldt het hier. Deze versie van Android vraagt het altijd voor het installeren</string>
+    <string name="auto_allow">Stream zijn updates laten installeren</string>
+    <string name="auto_allow_desc">Android wil dit één keer. Tot dan meldt Stream nieuwe versies alleen</string>
+    <string name="check_note_on">Vraagt het GitHub één keer per dag, en als je hier drukt</string>
+    <string name="auto_news_desc">Zet het aan in Instellingen, onder Over. Tot dan staat het uit.</string>
     <string name="your_channels">Jouw zenders</string>
     <string name="my_lists">Mijn lijsten</string>
     <string name="add_to_list">Toevoegen aan een lijst</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Links en Rechts: spoelen · Omlaag: audio en ondertiteling · OK: pauze</string>
     <string name="whats_new">Wat is er nieuw</string>
     <string name="step_close">Sluiten</string>
-    <string name="ball_news">Een hulpje in het menu</string>
-    <string name="ball_news_desc">Druk op de bal naast het menu en hij leidt je rond, met alleen wat jij hebt. Later vind je hem in Instellingen, onder Hulp.</string>
 </resources>

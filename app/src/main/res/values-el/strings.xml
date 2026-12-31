@@ -214,6 +214,13 @@
     <string name="update_to">Ενημέρωση στην %s</string>
     <string name="update_note">Λήψη από το GitHub, με ερώτηση πριν από την εγκατάσταση</string>
     <string name="update_failed">Η ενημέρωση απέτυχε. Δοκιμάστε ξανά αργότερα</string>
+    <string name="auto_update">Αυτόματη ενημέρωση</string>
+    <string name="auto_update_note">Ελέγχει μία φορά την ημέρα και εγκαθιστά όταν δεν χρησιμοποιείτε το Stream. Το Android ίσως ρωτήσει κάποιες φορές</string>
+    <string name="auto_update_tell">Ελέγχει μία φορά την ημέρα και σας ενημερώνει εδώ. Αυτή η έκδοση Android ρωτά πάντα πριν από την εγκατάσταση</string>
+    <string name="auto_allow">Να εγκαθιστά το Stream τις ενημερώσεις του</string>
+    <string name="auto_allow_desc">Το Android το ζητά μία φορά. Μέχρι τότε το Stream απλώς σας ενημερώνει για νέες εκδόσεις</string>
+    <string name="check_note_on">Ρωτά το GitHub μία φορά την ημέρα και όταν πατάτε εδώ</string>
+    <string name="auto_news_desc">Ενεργοποιήστε το στις Ρυθμίσεις, στην ενότητα Σχετικά. Μέχρι τότε είναι ανενεργό.</string>
     <string name="your_channels">Τα κανάλια σας</string>
     <string name="my_lists">Οι λίστες μου</string>
     <string name="add_to_list">Προσθήκη σε λίστα</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Αριστερά και Δεξιά: μετακίνηση · Κάτω: ήχος και υπότιτλοι · OK: παύση</string>
     <string name="whats_new">Τι νέο υπάρχει</string>
     <string name="step_close">Κλείσιμο</string>
-    <string name="ball_news">Ένας βοηθός στο μενού</string>
-    <string name="ball_news_desc">Πατήστε την μπάλα δίπλα στο μενού και σας ξεναγεί, μόνο με όσα έχετε. Αργότερα τη βρίσκετε στις Ρυθμίσεις, στο Βοήθεια.</string>
 </resources>

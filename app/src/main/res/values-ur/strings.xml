@@ -214,6 +214,13 @@
     <string name="update_to">%s پر اپ ڈیٹ کریں</string>
     <string name="update_note">GitHub سے ڈاؤن لوڈ ہوتا ہے اور انسٹال سے پہلے پوچھتا ہے</string>
     <string name="update_failed">اپ ڈیٹ نہیں ہو سکا۔ بعد میں دوبارہ کوشش کریں</string>
+    <string name="auto_update">خود بخود اپ ڈیٹ</string>
+    <string name="auto_update_note">دن میں ایک بار دیکھتا ہے اور جب آپ Stream استعمال نہ کر رہے ہوں تب انسٹال کرتا ہے۔ Android پھر بھی کبھی کبھار پوچھ سکتا ہے</string>
+    <string name="auto_update_tell">دن میں ایک بار دیکھتا ہے اور یہاں بتاتا ہے۔ Android کا یہ ورژن انسٹال سے پہلے ہمیشہ پوچھتا ہے</string>
+    <string name="auto_allow">Stream کو اپنی اپ ڈیٹس انسٹال کرنے دیں</string>
+    <string name="auto_allow_desc">Android یہ ایک بار مانگتا ہے۔ تب تک Stream صرف نئے ورژن کی خبر دیتا ہے</string>
+    <string name="check_note_on">GitHub سے دن میں ایک بار اور یہاں دبانے پر پوچھتا ہے</string>
+    <string name="auto_news_desc">اسے ترتیبات میں، تعارف کے تحت آن کریں۔ تب تک یہ بند رہتا ہے۔</string>
     <string name="your_channels">آپ کے چینلز</string>
     <string name="my_lists">میری فہرستیں</string>
     <string name="add_to_list">فہرست میں شامل کریں</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">بائیں اور دائیں: پیچھے، آگے · نیچے: آڈیو اور سب ٹائٹلز · OK: روکیں</string>
     <string name="whats_new">نیا کیا ہے</string>
     <string name="step_close">بند کریں</string>
-    <string name="ball_news">مینو میں ایک مددگار</string>
-    <string name="ball_news_desc">مینو کے ساتھ والی گیند دبائیں تو وہ آپ کو سب دکھاتی ہے، صرف وہی جو آپ کے پاس ہے۔ بعد میں وہ ترتیبات میں ”مدد“ کے تحت ملتی ہے۔</string>
 </resources>

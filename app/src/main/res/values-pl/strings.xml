@@ -214,6 +214,13 @@
     <string name="update_to">Zaktualizuj do %s</string>
     <string name="update_note">Pobiera z GitHuba i pyta przed instalacją</string>
     <string name="update_failed">Nie udało się zaktualizować. Spróbuj później</string>
+    <string name="auto_update">Aktualizuj samodzielnie</string>
+    <string name="auto_update_note">Sprawdza raz dziennie i instaluje, gdy nie używasz Stream. Android może czasem zapytać</string>
+    <string name="auto_update_tell">Sprawdza raz dziennie i informuje tutaj. Ta wersja Androida zawsze pyta przed instalacją</string>
+    <string name="auto_allow">Pozwól Stream instalować aktualizacje</string>
+    <string name="auto_allow_desc">Android wymaga tego raz. Do tego czasu Stream tylko informuje o nowych wersjach</string>
+    <string name="check_note_on">Pyta GitHub raz dziennie i gdy tu naciśniesz</string>
+    <string name="auto_news_desc">Włącz w Ustawieniach, w sekcji Informacje. Do tego czasu jest wyłączone.</string>
     <string name="your_channels">Twoje kanały</string>
     <string name="my_lists">Moje listy</string>
     <string name="add_to_list">Dodaj do listy</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Lewo i Prawo: przewijanie · Dół: dźwięk i napisy · OK: pauza</string>
     <string name="whats_new">Co nowego</string>
     <string name="step_close">Zamknij</string>
-    <string name="ball_news">Pomocnik w menu</string>
-    <string name="ball_news_desc">Naciśnij piłkę obok menu, a oprowadzi Cię, pokazując tylko to, co masz. Później znajdziesz ją w Ustawieniach, w części „Pomoc”.</string>
 </resources>

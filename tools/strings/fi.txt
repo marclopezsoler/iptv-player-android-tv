@@ -213,6 +213,13 @@ up_to_date|Sinulla on uusin versio
 update_to|Päivitä versioon %s
 update_note|Ladataan GitHubista ja kysyy ennen asennusta
 update_failed|Päivitys epäonnistui. Yritä myöhemmin uudelleen
+auto_update|Päivity itsestään
+auto_update_note|Katsoo kerran päivässä ja asentaa, kun et käytä Streamia. Android voi silti joskus kysyä
+auto_update_tell|Katsoo kerran päivässä ja kertoo täällä. Tämä Android-versio kysyy aina ennen asennusta
+auto_allow|Anna Streamin asentaa päivityksensä
+auto_allow_desc|Android haluaa tämän kerran. Siihen asti Stream vain kertoo uusista versioista
+check_note_on|Kysyy GitHubilta kerran päivässä ja kun painat tästä
+auto_news_desc|Ota käyttöön asetusten Tietoja-osiossa. Siihen asti se on pois päältä.
 your_channels|Omat kanavasi
 my_lists|Omat listat
 add_to_list|Lisää listaan
@@ -493,5 +500,3 @@ keys_live|Ylös ja Alas: kanava · Vasen: lista · OK pitkään: edellinen kanav
 keys_film|Vasen ja Oikea: kelaus · Alas: ääni ja tekstitys · OK: tauko
 whats_new|Uutta
 step_close|Sulje
-ball_news|Apuri valikossa
-ball_news_desc|Paina valikon vieressä olevaa palloa, niin se esittelee paikat, vain sen mitä sinulla on. Myöhemmin löydät sen: Asetukset, Ohje.

@@ -213,6 +213,13 @@ up_to_date|Imate najnovejšo različico
 update_to|Posodobi na %s
 update_note|Prenese se z GitHuba in pred namestitvijo vpraša
 update_failed|Posodobitev ni uspela. Poskusite pozneje
+auto_update|Posodabljaj samodejno
+auto_update_note|Preveri enkrat na dan in namesti, ko ne uporabljate Streama. Android lahko kdaj vseeno vpraša
+auto_update_tell|Preveri enkrat na dan in vas obvesti tukaj. Ta različica Androida pred namestitvijo vedno vpraša
+auto_allow|Dovoli Streamu nameščanje posodobitev
+auto_allow_desc|Android to zahteva enkrat. Do takrat vas Stream o novih različicah samo obvešča
+check_note_on|Vpraša GitHub enkrat na dan in ko pritisnete tukaj
+auto_news_desc|Vklopite v Nastavitvah, pod O aplikaciji. Do takrat je izklopljeno.
 your_channels|Vaši kanali
 my_lists|Moji seznami
 add_to_list|Dodaj na seznam
@@ -493,5 +500,3 @@ keys_live|Gor in Dol: kanal · Levo: seznam · Pridržite OK: prejšnji kanal
 keys_film|Levo in Desno: previjanje · Dol: zvok in podnapisi · OK: premor
 whats_new|Kaj je novega
 step_close|Zapri
-ball_news|Pomočnik v meniju
-ball_news_desc|Pritisnite žogo ob meniju in razkaže vam aplikacijo, samo s tem, kar imate. Pozneje jo najdete v Nastavitvah, pod Pomoč.

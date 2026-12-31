@@ -214,6 +214,13 @@
     <string name="update_to">Actualizar á %s</string>
     <string name="update_note">Descárgase de GitHub e pide permiso antes de instalar</string>
     <string name="update_failed">Non se puido actualizar. Téntao máis tarde</string>
+    <string name="auto_update">Actualizarse soa</string>
+    <string name="auto_update_note">Mira unha vez ao día e instala cando non usas Stream. Android pode preguntar algunha vez</string>
+    <string name="auto_update_tell">Mira unha vez ao día e avísate aquí. Esta versión de Android sempre pregunta antes de instalar</string>
+    <string name="auto_allow">Deixar que Stream instale as súas actualizacións</string>
+    <string name="auto_allow_desc">Android pídeo unha vez. Ata entón, Stream só te avisa das versións novas</string>
+    <string name="check_note_on">Pregunta a GitHub unha vez ao día e cando premes aquí</string>
+    <string name="auto_news_desc">Actívao en Axustes, en Acerca de. Ata entón está desactivado.</string>
     <string name="your_channels">As túas canles</string>
     <string name="my_lists">As miñas listas</string>
     <string name="add_to_list">Engadir a unha lista</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Esquerda e Dereita: moverse · Abaixo: audio e subtítulos · OK: pausa</string>
     <string name="whats_new">Novidades</string>
     <string name="step_close">Pechar</string>
-    <string name="ball_news">Un axudante no menú</string>
-    <string name="ball_news_desc">Preme o balón que hai a carón do menú e amosarache a aplicación, só co que tes. Despois atoparalo en Axustes, en Axuda.</string>
 </resources>

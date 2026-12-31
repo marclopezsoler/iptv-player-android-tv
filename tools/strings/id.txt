@@ -213,6 +213,13 @@ up_to_date|Anda memakai versi terbaru
 update_to|Perbarui ke %s
 update_note|Diunduh dari GitHub dan meminta izin sebelum memasang
 update_failed|Gagal memperbarui. Coba lagi nanti
+auto_update|Perbarui sendiri
+auto_update_note|Memeriksa sekali sehari dan memasang saat Anda tidak memakai Stream. Android kadang masih bisa bertanya
+auto_update_tell|Memeriksa sekali sehari dan memberi tahu di sini. Versi Android ini selalu bertanya sebelum memasang
+auto_allow|Izinkan Stream memasang pembaruannya
+auto_allow_desc|Android memintanya sekali. Sampai saat itu, Stream hanya memberi tahu tentang versi baru
+check_note_on|Bertanya ke GitHub sekali sehari, dan saat Anda menekan ini
+auto_news_desc|Aktifkan di Pengaturan, di bagian Tentang. Sampai saat itu tetap nonaktif.
 your_channels|Channel Anda
 my_lists|Daftar saya
 add_to_list|Tambahkan ke daftar
@@ -493,5 +500,3 @@ keys_live|Atas dan Bawah: channel · Kiri: daftar · Tahan OK: channel sebelumny
 keys_film|Kiri dan Kanan: geser · Bawah: audio dan subtitel · OK: jeda
 whats_new|Yang baru
 step_close|Tutup
-ball_news|Pemandu di menu
-ball_news_desc|Tekan bola di samping menu dan ia mengajak Anda berkeliling, hanya dengan yang Anda punya. Nanti ia ada di Setelan, di bagian Bantuan.

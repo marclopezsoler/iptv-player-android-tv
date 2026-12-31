@@ -213,6 +213,13 @@ up_to_date|Ai cea mai nouă versiune
 update_to|Actualizează la %s
 update_note|Se descarcă de pe GitHub și cere acordul înainte de instalare
 update_failed|Actualizarea nu a reușit. Încearcă mai târziu
+auto_update|Se actualizează singură
+auto_update_note|Verifică o dată pe zi și instalează când nu folosești Stream. Android poate întreba uneori
+auto_update_tell|Verifică o dată pe zi și te anunță aici. Această versiune de Android întreabă mereu înainte de instalare
+auto_allow|Permite ca Stream să își instaleze actualizările
+auto_allow_desc|Android cere asta o singură dată. Până atunci, Stream doar te anunță despre versiunile noi
+check_note_on|Întreabă GitHub o dată pe zi și când apeși aici
+auto_news_desc|Activează în Setări, la Despre. Până atunci este dezactivat.
 your_channels|Canalele tale
 my_lists|Listele mele
 add_to_list|Adaugă într-o listă
@@ -493,5 +500,3 @@ keys_live|Sus și Jos: canal · Stânga: listă · Ține apăsat OK: canalul ant
 keys_film|Stânga și Dreapta: derulare · Jos: audio și subtitrări · OK: pauză
 whats_new|Noutăți
 step_close|Închide
-ball_news|Un ajutor în meniu
-ball_news_desc|Apasă pe mingea de lângă meniu și îți arată aplicația, doar cu ce ai tu. Mai târziu o găsești în Setări, la Ajutor.

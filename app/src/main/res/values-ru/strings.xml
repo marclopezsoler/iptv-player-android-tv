@@ -214,6 +214,13 @@
     <string name="update_to">Обновить до %s</string>
     <string name="update_note">Скачивается с GitHub и спрашивает перед установкой</string>
     <string name="update_failed">Не удалось обновить. Попробуйте позже</string>
+    <string name="auto_update">Обновляться автоматически</string>
+    <string name="auto_update_note">Проверяет раз в день и устанавливает, когда вы не пользуетесь Stream. Android иногда всё же может спросить</string>
+    <string name="auto_update_tell">Проверяет раз в день и сообщает здесь. Эта версия Android всегда спрашивает перед установкой</string>
+    <string name="auto_allow">Разрешить Stream устанавливать обновления</string>
+    <string name="auto_allow_desc">Android требует это один раз. До тех пор Stream только сообщает о новых версиях</string>
+    <string name="check_note_on">Спрашивает GitHub раз в день и когда вы нажимаете здесь</string>
+    <string name="auto_news_desc">Включите в настройках, в разделе «О приложении». До тех пор выключено.</string>
     <string name="your_channels">Ваши каналы</string>
     <string name="my_lists">Мои списки</string>
     <string name="add_to_list">Добавить в список</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Влево и вправо: перемотка · Вниз: аудио и субтитры · OK: пауза</string>
     <string name="whats_new">Что нового</string>
     <string name="step_close">Закрыть</string>
-    <string name="ball_news">Помощник в меню</string>
-    <string name="ball_news_desc">Нажмите на мяч рядом с меню, и он всё покажет, только то, что есть у вас. Потом он будет в настройках, в разделе «Помощь».</string>
 </resources>

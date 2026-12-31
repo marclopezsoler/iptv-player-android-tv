@@ -214,6 +214,13 @@
     <string name="update_to">Sasisha hadi %s</string>
     <string name="update_note">Hupakuliwa kutoka GitHub na huuliza kabla ya kusakinisha</string>
     <string name="update_failed">Imeshindwa kusasisha. Jaribu tena baadaye</string>
+    <string name="auto_update">Jisasishe yenyewe</string>
+    <string name="auto_update_note">Huangalia mara moja kwa siku na kusakinisha wakati hutumii Stream. Android bado inaweza kuuliza mara chache</string>
+    <string name="auto_update_tell">Huangalia mara moja kwa siku na kukuambia hapa. Toleo hili la Android huuliza kila mara kabla ya kusakinisha</string>
+    <string name="auto_allow">Ruhusu Stream isakinishe masasisho yake</string>
+    <string name="auto_allow_desc">Android huhitaji hili mara moja. Hadi hapo, Stream hukuambia tu kuhusu matoleo mapya</string>
+    <string name="check_note_on">Huuliza GitHub mara moja kwa siku, na unapobonyeza hapa</string>
+    <string name="auto_news_desc">Iwashe kwenye Mipangilio, chini ya Kuhusu. Hadi hapo imezimwa.</string>
     <string name="your_channels">Chaneli zako</string>
     <string name="my_lists">Orodha zangu</string>
     <string name="add_to_list">Weka kwenye orodha</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Kushoto na Kulia: sogeza · Chini: sauti na manukuu · OK: sitisha</string>
     <string name="whats_new">Mapya</string>
     <string name="step_close">Funga</string>
-    <string name="ball_news">Msaidizi kwenye menyu</string>
-    <string name="ball_news_desc">Bonyeza mpira ulio kando ya menyu nao utakutembeza, ukionyesha ulivyo navyo tu. Baadaye utaupata kwenye Mipangilio, chini ya Msaada.</string>
 </resources>

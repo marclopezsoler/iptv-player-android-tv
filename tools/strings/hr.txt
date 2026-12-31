@@ -213,6 +213,13 @@ up_to_date|Imate najnoviju verziju
 update_to|Ažuriraj na %s
 update_note|Preuzima se s GitHuba i pita prije instalacije
 update_failed|Ažuriranje nije uspjelo. Pokušajte kasnije
+auto_update|Ažuriraj samo
+auto_update_note|Provjerava jednom dnevno i instalira kad ne koristiš Stream. Android ipak može ponekad pitati
+auto_update_tell|Provjerava jednom dnevno i javlja ovdje. Ova verzija Androida uvijek pita prije instalacije
+auto_allow|Dopusti Streamu da instalira svoja ažuriranja
+auto_allow_desc|Android to traži jednom. Dotad Stream samo javlja o novim verzijama
+check_note_on|Pita GitHub jednom dnevno i kad ovdje pritisneš
+auto_news_desc|Uključi u Postavkama, pod O aplikaciji. Dotad je isključeno.
 your_channels|Vaši kanali
 my_lists|Moji popisi
 add_to_list|Dodaj na popis
@@ -493,5 +500,3 @@ keys_live|Gore i Dolje: kanal · Lijevo: popis · Držite OK: prethodni kanal
 keys_film|Lijevo i Desno: premotavanje · Dolje: zvuk i titlovi · OK: pauza
 whats_new|Što je novo
 step_close|Zatvori
-ball_news|Pomoćnik u izborniku
-ball_news_desc|Pritisnite loptu pokraj izbornika i ona vas vodi, samo kroz ono što imate. Poslije je nalazite u Postavkama, pod Pomoć.

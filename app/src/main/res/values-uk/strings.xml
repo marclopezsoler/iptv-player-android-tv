@@ -214,6 +214,13 @@
     <string name="update_to">Оновити до %s</string>
     <string name="update_note">Завантажується з GitHub і запитує перед установленням</string>
     <string name="update_failed">Не вдалося оновити. Спробуйте пізніше</string>
+    <string name="auto_update">Оновлюватися автоматично</string>
+    <string name="auto_update_note">Перевіряє раз на день і встановлює, коли ви не користуєтеся Stream. Android іноді все ж може запитати</string>
+    <string name="auto_update_tell">Перевіряє раз на день і повідомляє тут. Ця версія Android завжди запитує перед встановленням</string>
+    <string name="auto_allow">Дозволити Stream встановлювати оновлення</string>
+    <string name="auto_allow_desc">Android вимагає цього один раз. До того Stream лише повідомляє про нові версії</string>
+    <string name="check_note_on">Запитує GitHub раз на день і коли ви натискаєте тут</string>
+    <string name="auto_news_desc">Увімкніть у налаштуваннях, у розділі «Про застосунок». До того вимкнено.</string>
     <string name="your_channels">Ваші канали</string>
     <string name="my_lists">Мої списки</string>
     <string name="add_to_list">Додати до списку</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Ліворуч і праворуч: перемотування · Вниз: аудіо та субтитри · OK: пауза</string>
     <string name="whats_new">Що нового</string>
     <string name="step_close">Закрити</string>
-    <string name="ball_news">Помічник у меню</string>
-    <string name="ball_news_desc">Натисніть на м’яч біля меню, і він усе покаже, лише те, що є у вас. Потім він буде в налаштуваннях, у розділі «Допомога».</string>
 </resources>

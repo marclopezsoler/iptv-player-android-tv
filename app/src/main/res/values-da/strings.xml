@@ -214,6 +214,13 @@
     <string name="update_to">Opdater til %s</string>
     <string name="update_note">Hentes fra GitHub og spørger før installation</string>
     <string name="update_failed">Opdateringen mislykkedes. Prøv igen senere</string>
+    <string name="auto_update">Opdater af sig selv</string>
+    <string name="auto_update_note">Kigger én gang om dagen og installerer, når du ikke bruger Stream. Android kan stadig spørge en gang imellem</string>
+    <string name="auto_update_tell">Kigger én gang om dagen og siger det her. Denne version af Android spørger altid før installation</string>
+    <string name="auto_allow">Lad Stream installere sine opdateringer</string>
+    <string name="auto_allow_desc">Android vil have dette én gang. Indtil da fortæller Stream kun om nye versioner</string>
+    <string name="check_note_on">Spørger GitHub én gang om dagen, og når du trykker her</string>
+    <string name="auto_news_desc">Slå det til i Indstillinger under Om. Indtil da er det slået fra.</string>
     <string name="your_channels">Dine kanaler</string>
     <string name="my_lists">Mine lister</string>
     <string name="add_to_list">Føj til en liste</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Venstre og Højre: spol · Ned: lyd og undertekster · OK: pause</string>
     <string name="whats_new">Nyheder</string>
     <string name="step_close">Luk</string>
-    <string name="ball_news">En hjælper i menuen</string>
-    <string name="ball_news_desc">Tryk på bolden ved siden af menuen, så viser den dig rundt, kun i det, du har. Senere finder du den i Indstillinger under Hjælp.</string>
 </resources>

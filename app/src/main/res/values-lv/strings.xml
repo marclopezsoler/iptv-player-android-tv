@@ -214,6 +214,13 @@
     <string name="update_to">Atjaunināt uz %s</string>
     <string name="update_note">Lejupielādē no GitHub un jautā pirms instalēšanas</string>
     <string name="update_failed">Neizdevās atjaunināt. Vēlāk mēģiniet vēlreiz</string>
+    <string name="auto_update">Atjaunināties pašai</string>
+    <string name="auto_update_note">Pārbauda reizi dienā un instalē, kad nelieto Stream. Android dažreiz tomēr var pajautāt</string>
+    <string name="auto_update_tell">Pārbauda reizi dienā un paziņo šeit. Šī Android versija vienmēr jautā pirms instalēšanas</string>
+    <string name="auto_allow">Ļaut Stream instalēt savus atjauninājumus</string>
+    <string name="auto_allow_desc">Android to prasa vienreiz. Līdz tam Stream tikai paziņo par jaunām versijām</string>
+    <string name="check_note_on">Jautā GitHub reizi dienā un tad, kad šeit nospied</string>
+    <string name="auto_news_desc">Ieslēdz to iestatījumos, sadaļā Par lietotni. Līdz tam tas ir izslēgts.</string>
     <string name="your_channels">Jūsu kanāli</string>
     <string name="my_lists">Mani saraksti</string>
     <string name="add_to_list">Pievienot sarakstam</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Pa kreisi un Pa labi: pārtīt · Lejup: audio un subtitri · OK: pauze</string>
     <string name="whats_new">Kas jauns</string>
     <string name="step_close">Aizvērt</string>
-    <string name="ball_news">Palīgs izvēlnē</string>
-    <string name="ball_news_desc">Nospiediet bumbu blakus izvēlnei, un tā visu izrādīs, tikai to, kas jums ir. Vēlāk to atradīsiet Iestatījumos, sadaļā “Palīdzība”.</string>
 </resources>

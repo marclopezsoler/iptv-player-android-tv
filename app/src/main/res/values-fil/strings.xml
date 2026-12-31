@@ -214,6 +214,13 @@
     <string name="update_to">Mag-update sa %s</string>
     <string name="update_note">Dina-download mula sa GitHub at nagtatanong bago mag-install</string>
     <string name="update_failed">Hindi na-update. Subukan muli mamaya</string>
+    <string name="auto_update">Kusang mag-update</string>
+    <string name="auto_update_note">Tumitingin isang beses sa isang araw at nag-i-install kapag hindi mo ginagamit ang Stream. Maaari pa ring magtanong ang Android paminsan-minsan</string>
+    <string name="auto_update_tell">Tumitingin isang beses sa isang araw at sinasabi rito. Laging nagtatanong ang bersyong ito ng Android bago mag-install</string>
+    <string name="auto_allow">Hayaan ang Stream na i-install ang mga update nito</string>
+    <string name="auto_allow_desc">Isang beses itong hinihingi ng Android. Hanggang doon, sinasabi lang ng Stream kung may bagong bersyon</string>
+    <string name="check_note_on">Nagtatanong sa GitHub isang beses sa isang araw, at kapag pinindot mo ito</string>
+    <string name="auto_news_desc">I-on ito sa Mga Setting, sa bahaging Tungkol dito. Naka-off ito hanggang i-on mo.</string>
     <string name="your_channels">Mga channel mo</string>
     <string name="my_lists">Mga listahan ko</string>
     <string name="add_to_list">Idagdag sa listahan</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Kaliwa at Kanan: gumalaw · Pababa: audio at mga subtitle · OK: i-pause</string>
     <string name="whats_new">Ano ang bago</string>
     <string name="step_close">Isara</string>
-    <string name="ball_news">Katulong sa menu</string>
-    <string name="ball_news_desc">Pindutin ang bola sa tabi ng menu at ililibot ka nito, gamit lang ang mayroon ka. Makikita mo ito kalaunan sa Mga Setting, sa ilalim ng Tulong.</string>
 </resources>

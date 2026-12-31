@@ -214,6 +214,13 @@
     <string name="update_to">更新到 %s</string>
     <string name="update_note">从 GitHub 下载，安装前会先询问</string>
     <string name="update_failed">无法更新，请稍后再试</string>
+    <string name="auto_update">自动更新</string>
+    <string name="auto_update_note">每天检查一次，在你不使用 Stream 时安装。Android 偶尔仍可能询问</string>
+    <string name="auto_update_tell">每天检查一次，并在这里告诉你。此版本的 Android 安装前总会询问</string>
+    <string name="auto_allow">允许 Stream 安装自己的更新</string>
+    <string name="auto_allow_desc">Android 只需要一次许可。在那之前，Stream 只会告诉你有新版本</string>
+    <string name="check_note_on">每天向 GitHub 查询一次，按这里时也会查询</string>
+    <string name="auto_news_desc">在设置的“关于”中开启。开启之前一直是关闭的。</string>
     <string name="your_channels">您的频道</string>
     <string name="my_lists">我的列表</string>
     <string name="add_to_list">添加到列表</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">左右键：快退快进 · 下键：音频和字幕 · OK：暂停</string>
     <string name="whats_new">新功能</string>
     <string name="step_close">关闭</string>
-    <string name="ball_news">菜单里的小帮手</string>
-    <string name="ball_news_desc">按菜单旁边的小球，它会带你看看，只介绍你有的功能。以后可在“设置”的“帮助”里找到它。</string>
 </resources>

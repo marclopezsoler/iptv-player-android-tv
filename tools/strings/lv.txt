@@ -213,6 +213,13 @@ up_to_date|Jums ir jaunākā versija
 update_to|Atjaunināt uz %s
 update_note|Lejupielādē no GitHub un jautā pirms instalēšanas
 update_failed|Neizdevās atjaunināt. Vēlāk mēģiniet vēlreiz
+auto_update|Atjaunināties pašai
+auto_update_note|Pārbauda reizi dienā un instalē, kad nelieto Stream. Android dažreiz tomēr var pajautāt
+auto_update_tell|Pārbauda reizi dienā un paziņo šeit. Šī Android versija vienmēr jautā pirms instalēšanas
+auto_allow|Ļaut Stream instalēt savus atjauninājumus
+auto_allow_desc|Android to prasa vienreiz. Līdz tam Stream tikai paziņo par jaunām versijām
+check_note_on|Jautā GitHub reizi dienā un tad, kad šeit nospied
+auto_news_desc|Ieslēdz to iestatījumos, sadaļā Par lietotni. Līdz tam tas ir izslēgts.
 your_channels|Jūsu kanāli
 my_lists|Mani saraksti
 add_to_list|Pievienot sarakstam
@@ -493,5 +500,3 @@ keys_live|Augšup un Lejup: kanāls · Pa kreisi: saraksts · Turēt OK: iepriek
 keys_film|Pa kreisi un Pa labi: pārtīt · Lejup: audio un subtitri · OK: pauze
 whats_new|Kas jauns
 step_close|Aizvērt
-ball_news|Palīgs izvēlnē
-ball_news_desc|Nospiediet bumbu blakus izvēlnei, un tā visu izrādīs, tikai to, kas jums ir. Vēlāk to atradīsiet Iestatījumos, sadaļā “Palīdzība”.

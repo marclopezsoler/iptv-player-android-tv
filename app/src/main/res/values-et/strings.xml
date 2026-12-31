@@ -214,6 +214,13 @@
     <string name="update_to">Värskenda versioonile %s</string>
     <string name="update_note">Laaditakse alla GitHubist ja küsib enne paigaldamist</string>
     <string name="update_failed">Värskendamine ebaõnnestus. Proovi hiljem uuesti</string>
+    <string name="auto_update">Uuenda ise</string>
+    <string name="auto_update_note">Vaatab kord päevas ja paigaldab, kui sa Streami ei kasuta. Android võib vahel siiski küsida</string>
+    <string name="auto_update_tell">Vaatab kord päevas ja annab siin teada. See Androidi versioon küsib alati enne paigaldamist</string>
+    <string name="auto_allow">Luba Streamil oma uuendusi paigaldada</string>
+    <string name="auto_allow_desc">Android soovib seda üks kord. Seni annab Stream uutest versioonidest ainult teada</string>
+    <string name="check_note_on">Küsib GitHubilt kord päevas ja siis, kui siia vajutad</string>
+    <string name="auto_news_desc">Lülita see sisse seadetes jaotises Teave. Seni on see väljas.</string>
     <string name="your_channels">Sinu kanalid</string>
     <string name="my_lists">Minu loendid</string>
     <string name="add_to_list">Lisa loendisse</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Vasakule ja Paremale: keri · Alla: heli ja subtiitrid · OK: paus</string>
     <string name="whats_new">Mis on uut</string>
     <string name="step_close">Sulge</string>
-    <string name="ball_news">Abiline menüüs</string>
-    <string name="ball_news_desc">Vajuta menüü kõrval olevat palli ja see teeb sulle ringkäigu, ainult selles, mis sul olemas on. Hiljem leiad selle jaotisest Seaded, Abi alt.</string>
 </resources>

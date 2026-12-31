@@ -214,6 +214,13 @@
     <string name="update_to">Frissítés erre: %s</string>
     <string name="update_note">A GitHubról tölti le, és telepítés előtt megkérdez</string>
     <string name="update_failed">Nem sikerült frissíteni. Próbáld újra később</string>
+    <string name="auto_update">Frissüljön magától</string>
+    <string name="auto_update_note">Naponta egyszer megnézi, és telepíti, amikor nem használod a Streamet. Az Android néha mégis kérdezhet</string>
+    <string name="auto_update_tell">Naponta egyszer megnézi, és itt szól. Ez az Android-verzió telepítés előtt mindig kérdez</string>
+    <string name="auto_allow">A Stream telepíthesse a frissítéseit</string>
+    <string name="auto_allow_desc">Az Android ezt egyszer kéri. Addig a Stream csak szól az új verziókról</string>
+    <string name="check_note_on">Naponta egyszer kérdezi a GitHubot, és amikor ezt megnyomod</string>
+    <string name="auto_news_desc">Kapcsold be a Beállításokban, a Névjegy alatt. Addig ki van kapcsolva.</string>
     <string name="your_channels">Csatornáid</string>
     <string name="my_lists">Listáim</string>
     <string name="add_to_list">Hozzáadás listához</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Bal és Jobb: léptetés · Le: hang és feliratok · OK: szünet</string>
     <string name="whats_new">Újdonságok</string>
     <string name="step_close">Bezárás</string>
-    <string name="ball_news">Segítő a menüben</string>
-    <string name="ball_news_desc">Nyomd meg a labdát a menü mellett, és körbevezet, csak abban, ami nálad megvan. Később a Beállításokban találod, a „Súgó” résznél.</string>
 </resources>

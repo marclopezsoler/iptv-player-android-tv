@@ -213,6 +213,13 @@ up_to_date|Máte najnovšiu verziu
 update_to|Aktualizovať na %s
 update_note|Stiahne sa z GitHubu a pred inštaláciou sa opýta
 update_failed|Aktualizácia zlyhala. Skúste to neskôr
+auto_update|Aktualizovať samo
+auto_update_note|Pozrie sa raz denne a nainštaluje, keď Stream nepoužívate. Android sa predsa môže občas opýtať
+auto_update_tell|Pozrie sa raz denne a dá vedieť tu. Táto verzia Androidu sa pred inštaláciou vždy pýta
+auto_allow|Povoliť Streamu inštalovať svoje aktualizácie
+auto_allow_desc|Android to chce raz. Dovtedy Stream o nových verziách iba informuje
+check_note_on|Pýta sa GitHubu raz denne a keď stlačíte tu
+auto_news_desc|Zapnite v Nastaveniach v časti O aplikácii. Dovtedy je to vypnuté.
 your_channels|Vaše kanály
 my_lists|Moje zoznamy
 add_to_list|Pridať do zoznamu
@@ -493,5 +500,3 @@ keys_live|Nahor a Nadol: kanál · Doľava: zoznam · Podržať OK: predchádzaj
 keys_film|Doľava a Doprava: posun · Nadol: zvuk a titulky · OK: pauza
 whats_new|Čo je nové
 step_close|Zavrieť
-ball_news|Sprievodca v ponuke
-ball_news_desc|Stlačte loptu vedľa ponuky a prevedie vás aplikáciou, len tým, čo naozaj máte. Neskôr ju nájdete v Nastaveniach, v časti „Pomocník“.

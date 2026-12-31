@@ -214,6 +214,13 @@
     <string name="update_to">Kemas kini kepada %s</string>
     <string name="update_note">Dimuat turun dari GitHub dan bertanya sebelum memasang</string>
     <string name="update_failed">Tidak dapat mengemas kini. Cuba lagi nanti</string>
+    <string name="auto_update">Kemas kini sendiri</string>
+    <string name="auto_update_note">Menyemak sekali sehari dan memasang semasa anda tidak menggunakan Stream. Android mungkin masih bertanya sekali-sekala</string>
+    <string name="auto_update_tell">Menyemak sekali sehari dan memberitahu di sini. Versi Android ini sentiasa bertanya sebelum memasang</string>
+    <string name="auto_allow">Benarkan Stream memasang kemas kininya</string>
+    <string name="auto_allow_desc">Android mahukan ini sekali. Sehingga itu, Stream hanya memberitahu tentang versi baharu</string>
+    <string name="check_note_on">Bertanya kepada GitHub sekali sehari, dan apabila anda menekan ini</string>
+    <string name="auto_news_desc">Hidupkan dalam Tetapan, di bawah Perihal. Sehingga itu, ia dimatikan.</string>
     <string name="your_channels">Saluran anda</string>
     <string name="my_lists">Senarai saya</string>
     <string name="add_to_list">Tambah pada senarai</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Kiri dan Kanan: gerak · Bawah: audio dan sari kata · OK: jeda</string>
     <string name="whats_new">Apa yang baharu</string>
     <string name="step_close">Tutup</string>
-    <string name="ball_news">Pembantu dalam menu</string>
-    <string name="ball_news_desc">Tekan bola di sebelah menu dan ia menunjukkan apl ini kepada anda, hanya dengan apa yang anda ada. Nanti ia ada dalam Tetapan, di bawah Bantuan.</string>
 </resources>

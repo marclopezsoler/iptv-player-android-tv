@@ -98,6 +98,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { spoken().getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
     var front by mutableStateOf(false)
+    /** A newer version waits for the viewer to leave. */
+    var renewLater = false
     /** But only as a small window over something else. */
     var small by mutableStateOf(false)
     /** Something shown inside Stream would be noticed. */
@@ -182,6 +184,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         open()
         begin { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
         begin { gate }
+        begin { Upkeep.settle(this@StreamApp, prefs.autoUpdate); snapshotFlow { front }.collect { if (!it && renewLater) { renewLater = false; Upkeep.soon(this@StreamApp, 60_000L) } } }
         // Nothing of this device is shared any more: no reason to stay awake, and the switch for it is gone.
         begin { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
         begin {
@@ -315,6 +318,12 @@ class Prefs(context: Context) {
     private var _news by mutableStateOf(store.getString("news", "")!!)
     /** The last version whose news were shown. */
     var news: String get() = _news; set(v) { _news = v; store.edit().putString("news", v).apply() }
+    private var _autoUpdate by mutableStateOf(store.getBoolean("autoUpdate", false))
+    /** Whether Stream looks for newer versions, and installs them, without being asked. Off until turned on. */
+    var autoUpdate: Boolean get() = _autoUpdate; set(v) { _autoUpdate = v; store.edit().putBoolean("autoUpdate", v).apply(); if (!v) newer = null }
+    private var _newer by mutableStateOf(read<Newer>("newer"))
+    /** The newer version found that way. */
+    var newer: Newer? get() = _newer; set(v) { _newer = v; store.edit().putString("newer", v?.let { Json.encodeToString(it) }).apply() }
     // The ball belongs to this device: none of this is synced or exported.
     private var _ball by mutableStateOf(store.getString("ball", "")!!)
     /** Whether the ball stands in the "menu" or is "gone" from it. Empty before the first start with it. */

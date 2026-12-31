@@ -213,6 +213,13 @@ up_to_date|최신 버전입니다
 update_to|%s 버전으로 업데이트
 update_note|GitHub에서 다운로드하고 설치 전에 확인합니다
 update_failed|업데이트하지 못했습니다. 나중에 다시 시도하세요
+auto_update|자동으로 업데이트
+auto_update_note|하루에 한 번 확인하고 Stream을 사용하지 않을 때 설치합니다. Android가 가끔 물어볼 수 있습니다
+auto_update_tell|하루에 한 번 확인하고 여기에서 알려 줍니다. 이 Android 버전은 설치 전에 항상 물어봅니다
+auto_allow|Stream이 업데이트를 설치하도록 허용
+auto_allow_desc|Android가 한 번 요구합니다. 그전까지 Stream은 새 버전을 알려 주기만 합니다
+check_note_on|하루에 한 번, 그리고 여기를 누를 때 GitHub에 물어봅니다
+auto_news_desc|설정의 정보 항목에서 켜세요. 켜기 전까지는 꺼져 있습니다.
 your_channels|내 채널
 my_lists|내 목록
 add_to_list|목록에 추가
@@ -493,5 +500,3 @@ keys_live|위쪽/아래쪽: 채널 · 왼쪽: 목록 · OK 길게: 이전 채널
 keys_film|왼쪽/오른쪽: 이동 · 아래쪽: 오디오 및 자막 · OK: 일시정지
 whats_new|새로운 기능
 step_close|닫기
-ball_news|메뉴 속 도우미
-ball_news_desc|메뉴 옆의 공을 누르면 내게 있는 기능만 골라 안내합니다. 나중에는 설정의 ‘도움말’에서 찾을 수 있습니다.

@@ -214,6 +214,13 @@
     <string name="update_to">Eguneratu %s bertsiora</string>
     <string name="update_note">GitHubetik deskargatzen da eta instalatu aurretik galdetzen du</string>
     <string name="update_failed">Ezin izan da eguneratu. Saiatu berriro geroago</string>
+    <string name="auto_update">Bere kabuz eguneratu</string>
+    <string name="auto_update_note">Egunean behin begiratzen du eta Stream erabiltzen ez duzunean instalatzen du. Androidek noizbait galde dezake</string>
+    <string name="auto_update_tell">Egunean behin begiratzen du eta hemen abisatzen dizu. Android bertsio honek beti galdetzen du instalatu aurretik</string>
+    <string name="auto_allow">Utzi Stream-i bere eguneraketak instalatzen</string>
+    <string name="auto_allow_desc">Androidek behin eskatzen du. Ordura arte, Stream-ek bertsio berrien berri baino ez dizu ematen</string>
+    <string name="check_note_on">GitHub-i egunean behin galdetzen dio, eta hau sakatzean</string>
+    <string name="auto_news_desc">Aktibatu Ezarpenetan, Honi buruz atalean. Ordura arte desaktibatuta dago.</string>
     <string name="your_channels">Zure kanalak</string>
     <string name="my_lists">Nire zerrendak</string>
     <string name="add_to_list">Gehitu zerrenda batera</string>
@@ -494,6 +501,4 @@
     <string name="keys_film">Ezkerrera eta Eskuinera: mugitu · Behera: audioa eta azpitituluak · OK: pausa</string>
     <string name="whats_new">Berritasunak</string>
     <string name="step_close">Itxi</string>
-    <string name="ball_news">Laguntzaile bat menuan</string>
-    <string name="ball_news_desc">Sakatu menuaren ondoko baloia, eta aplikazioa erakutsiko dizu, zuk duzunarekin bakarrik. Gero Ezarpenetan aurkituko duzu, Laguntza atalean.</string>
 </resources>
