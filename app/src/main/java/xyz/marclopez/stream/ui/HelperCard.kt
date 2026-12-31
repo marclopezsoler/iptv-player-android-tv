@@ -134,11 +134,11 @@ fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
     }
 }
 
-/** Next to [spot], on the side with room for it; without one in the middle, or on a phone near the thumb. */
+/** Next to [spot], on the side with room for it; without one in the middle, or on a phone near the thumb. Held sideways, both its sides stay free: that is where to slide and tap. */
 @Composable
 private fun Beside(spot: Rect?, s: Shown, content: @Composable () -> Unit) = Layout(content, Modifier.fillMaxSize().then(if (Hand.touch) Modifier.safeDrawingPadding() else Modifier)) { all, c ->
     val edge = (if (Hand.phone) 14.dp else 34.dp).roundToPx(); val gap = 26.dp.roundToPx()
-    val card = all.first().measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = if (Hand.phone) c.maxWidth - 2 * edge else 360.dp.roundToPx(), maxHeight = c.maxHeight - 2 * edge))
+    val card = all.first().measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = if (Hand.phone) minOf(c.maxWidth - 2 * edge, 400.dp.roundToPx()) else 360.dp.roundToPx(), maxHeight = c.maxHeight - 2 * edge))
     layout(c.maxWidth, c.maxHeight) {
         val o = coordinates?.boundsInRoot()?.topLeft ?: androidx.compose.ui.geometry.Offset.Zero
         val r = spot?.translate(-o.x, -o.y)
