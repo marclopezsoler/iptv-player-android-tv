@@ -19,7 +19,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
 - A helper in the menu: A ball in 3D glasses beside the menu shows you around on the real screens: it rings the button it means, and waits while you try the hidden keys. Only what your source has, so nothing about live TV if you only have films. Then it leaves the menu and stays in Settings. It asks no server.
 - Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
-- Viewers: Add the people who use the TV, and each has their own favourites, lists, history and reminders. Stream asks who is watching when it opens. Lock any of them with the PIN. When you sync your phone, you choose who is who. A viewer for kids sees only the categories you pick. Logins are shared by all, or only by those you choose.
+- Viewers: Add the people who use the TV, and each has their own favourites, lists, history and reminders. Stream asks who is watching when it opens, or always opens as the one you choose for that device. Lock any of them with the PIN. When you sync your phone, you choose who is who. A viewer for kids sees only the categories you pick. Logins are shared by all, or only by those you choose.
 - Reminders on your phone: A notification 5 minutes before the match, even with Stream closed. Tap Watch and the channel opens. The phone's own alarm does it, with no push service, so your reminders pass through no server. Set it on the phone, or on the TV with syncing on.
 - Reminders in your calendar: Press the bell on your phone and choose: a notification, a calendar such as Google Calendar or a family one, or several at once. The match appears there with its start, end and channel and a notice 10 minutes before. Reminders set on the TV get there too, with syncing on. Remove the reminder before it starts and the event goes with it. No login in Stream. Off until you turn it on, and everyone who can see that calendar sees the events.
 - PIN lock: Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.
@@ -62,7 +62,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.1.0, 2026-12-31, SHA-256 c0d554aa036617b1617177c77c4628ffb244d7fbb5e15fc82dc57bbff0ee2a5f)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.1.1, 2026-12-31, SHA-256 f197bda3d70af239465cd57099b3c383ab02fc4c6f2b12545fe247bb4212f772)
 
 ## How to connect
 
