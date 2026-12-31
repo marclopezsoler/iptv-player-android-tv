@@ -214,7 +214,7 @@ private fun Cross(helper: Helper, modifier: Modifier) {
 }
 
 @Composable
-private fun Rows(helper: Helper, names: List<String>) = Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+private fun Rows(helper: Helper, names: List<String>) = Column(verticalArrangement = Arrangement.spacedBy(if (Hand.touch) 5.dp else 4.dp)) {
     names.forEachIndexed { n, t -> Button(helper, n, t, Modifier.fillMaxWidth(), true) }
 }
 
@@ -226,6 +226,6 @@ private fun Button(helper: Helper, n: Int, text: String, modifier: Modifier, tig
     LaunchedEffect(on) { if (on && !Hand.touch) view.bringIntoView() }
     Box(
         modifier.bringIntoViewRequester(view).clip(CircleShape).background(if (on) Dark else Color(0x73FFFFFF)).pointerInput(n, helper.now) { detectTapGestures { helper.press(n) } }
-            .padding(horizontal = 16.dp, vertical = if (Hand.touch) 12.dp else if (tight) 5.dp else 7.dp),
+            .padding(horizontal = 16.dp, vertical = if (Hand.touch) 12.dp else if (tight) 3.5.dp else 7.dp),
     ) { Text(text, style = Type.label, color = if (on) Color.White else Dark) }
 }
