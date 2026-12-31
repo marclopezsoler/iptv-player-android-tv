@@ -17,6 +17,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Trailers and similar titles: Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.
 - Last channel: Hold OK and jump between two channels. Good for two matches.
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
+- A helper in the menu: A ball in 3D glasses beside the menu shows you around on the real screens: it rings the button it means, and waits while you try the hidden keys. Only what your source has, so nothing about live TV if you only have films. Then it leaves the menu and stays in Settings. It asks no server.
 - Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
 - Reminders on your phone: A notification 5 minutes before the match, even with Stream closed. Tap Watch and the channel opens. The phone's own alarm does it, with no push service, so your reminders pass through no server. Set it on the phone, or on the TV with syncing on.
 - Reminders in your calendar: Press the bell on your phone and choose: a notification, a calendar such as Google Calendar or a family one, or several at once. The match appears there with its start, end and channel and a notice 10 minutes before. Reminders set on the TV get there too, with syncing on. Remove the reminder before it starts and the event goes with it. No login in Stream. Off until you turn it on, and everyone who can see that calendar sees the events.
@@ -59,7 +60,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.12.0, 2026-12-31, SHA-256 545e083cf296a8a6019ba80685c366b9f5367fe434d629dae80722db8003bd99)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.13.0, 2026-12-31, SHA-256 bf1d73b1ae2b4da409aa6eae1d0573459424714b3d8dec96e91399feec7a13ad)
 
 ## How to connect
 
