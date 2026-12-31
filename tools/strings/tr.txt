@@ -500,3 +500,20 @@ keys_live|Yukarı ve Aşağı: kanal · Sol: liste · OK basılı: önceki kanal
 keys_film|Sol ve Sağ: sar · Aşağı: ses ve altyazı · OK: duraklat
 whats_new|Yenilikler
 step_close|Kapat
+up_load|İndirme
+up_size|%1$s / %2$s MB
+up_check|Gerçekten Stream olduğunu denetleme
+up_yes|Android'de onayınız
+up_yes_now|Şimdi Android soracak. Güncellemeyi onaylayın. Tarama da önerirse iki yanıt da uygundur.
+up_update|Güncelle
+up_wait|Android bekleniyor
+up_install|Yükleme
+up_closes|Stream bunun için kendiliğinden kapanır. Sonra ana ekrandan yeniden açın.
+up_stopped|Güncelleme durdu
+up_no_net|Bağlantı yok ya da GitHub yanıt vermiyor.
+up_refused|Siz ya da Android hayır dedi.
+up_still|Hiçbir şey değişmedi. Hâlâ %s sürümündesiniz.
+up_done|Artık %s sürümündesiniz
+up_kept|Her şey bıraktığınız yerde.
+up_news|Güncellemenin her adımını görün
+up_news_desc|İndirmeden yeni sürüme kadar Stream size ne olduğunu ve sırada ne olduğunu söyler.

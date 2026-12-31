@@ -500,3 +500,20 @@ keys_live|Gora eta Behera: kanala · Ezkerrera: zerrenda · OK sakatuta eduki: a
 keys_film|Ezkerrera eta Eskuinera: mugitu · Behera: audioa eta azpitituluak · OK: pausa
 whats_new|Berritasunak
 step_close|Itxi
+up_load|Deskarga
+up_size|%1$s / %2$s MB
+up_check|Benetan Stream dela egiaztatu
+up_yes|Zure baietza Android-en
+up_yes_now|Orain Android-ek galdetuko du. Esan baietz eguneratzeari. Azterketa bat ere eskaintzen badu, bi erantzunek balio dute.
+up_update|Eguneratu
+up_wait|Android-en zain
+up_install|Instalazioa
+up_closes|Stream bera bakarrik itxiko da horretarako. Gero, ireki berriro hasierako pantailatik.
+up_stopped|Eguneratzea gelditu da
+up_no_net|Ez dago konexiorik edo GitHub-ek ez du erantzuten.
+up_refused|Zuk edo Android-ek ezetz esan duzue.
+up_still|Ez da ezer aldatu. Oraindik %s duzu.
+up_done|Orain %s duzu
+up_kept|Dena utzi zenuen lekuan dago.
+up_news|Ikusi eguneratze baten urrats guztiak
+up_news_desc|Deskargatik bertsio berrira, Stream-ek zer gertatzen den eta gero zer datorren esaten dizu.

@@ -501,4 +501,21 @@
     <string name="keys_film">چپ و راست: عقب و جلو · پایین: صدا و زیرنویس · OK: مکث</string>
     <string name="whats_new">تازه‌ها</string>
     <string name="step_close">بستن</string>
+    <string name="up_load">بارگیری</string>
+    <string name="up_size">%1$s از %2$s مگابایت</string>
+    <string name="up_check">بررسی اینکه واقعاً Stream است</string>
+    <string name="up_yes">موافقت شما در Android</string>
+    <string name="up_yes_now">حالا Android می‌پرسد. با به‌روزرسانی موافقت کنید. اگر اسکن هم پیشنهاد کرد، هر دو پاسخ خوب است.</string>
+    <string name="up_update">به‌روزرسانی</string>
+    <string name="up_wait">در انتظار Android</string>
+    <string name="up_install">نصب</string>
+    <string name="up_closes">Stream برای این کار خودش بسته می‌شود. بعد دوباره از صفحهٔ اصلی بازش کنید.</string>
+    <string name="up_stopped">به‌روزرسانی متوقف شد</string>
+    <string name="up_no_net">اتصالی نیست، یا GitHub پاسخ نمی‌دهد.</string>
+    <string name="up_refused">شما یا Android نپذیرفتید.</string>
+    <string name="up_still">چیزی تغییر نکرد. هنوز نسخهٔ %s را دارید.</string>
+    <string name="up_done">اکنون نسخهٔ %s را دارید</string>
+    <string name="up_kept">همه چیز همان‌جاست که گذاشته بودید.</string>
+    <string name="up_news">هر گام به‌روزرسانی را ببینید</string>
+    <string name="up_news_desc">از بارگیری تا نسخهٔ جدید، Stream می‌گوید چه می‌شود و بعدش چیست.</string>
 </resources>

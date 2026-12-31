@@ -500,3 +500,20 @@ keys_live|上下键：换台 · 左键：列表 · 长按 OK：上一个频道
 keys_film|左右键：快退快进 · 下键：音频和字幕 · OK：暂停
 whats_new|新功能
 step_close|关闭
+up_load|下载
+up_size|%1$s / %2$s MB
+up_check|确认确实是 Stream
+up_yes|你在 Android 中的同意
+up_yes_now|接下来 Android 会询问。请同意更新。如果还提示扫描，选哪个都可以。
+up_update|更新
+up_wait|正在等待 Android
+up_install|安装
+up_closes|Stream 会为此自动关闭。之后请从主屏幕重新打开。
+up_stopped|更新已停止
+up_no_net|没有网络连接，或 GitHub 没有响应。
+up_refused|你或 Android 拒绝了。
+up_still|什么都没有改变。你仍在使用 %s。
+up_done|你现在使用的是 %s
+up_kept|一切都在原来的位置。
+up_news|看清更新的每一步
+up_news_desc|从下载到新版本，Stream 会告诉你正在发生什么、接下来是什么。

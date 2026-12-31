@@ -501,4 +501,21 @@
     <string name="keys_film">Sol ve Sağ: sar · Aşağı: ses ve altyazı · OK: duraklat</string>
     <string name="whats_new">Yenilikler</string>
     <string name="step_close">Kapat</string>
+    <string name="up_load">İndirme</string>
+    <string name="up_size">%1$s / %2$s MB</string>
+    <string name="up_check">Gerçekten Stream olduğunu denetleme</string>
+    <string name="up_yes">Android\'de onayınız</string>
+    <string name="up_yes_now">Şimdi Android soracak. Güncellemeyi onaylayın. Tarama da önerirse iki yanıt da uygundur.</string>
+    <string name="up_update">Güncelle</string>
+    <string name="up_wait">Android bekleniyor</string>
+    <string name="up_install">Yükleme</string>
+    <string name="up_closes">Stream bunun için kendiliğinden kapanır. Sonra ana ekrandan yeniden açın.</string>
+    <string name="up_stopped">Güncelleme durdu</string>
+    <string name="up_no_net">Bağlantı yok ya da GitHub yanıt vermiyor.</string>
+    <string name="up_refused">Siz ya da Android hayır dedi.</string>
+    <string name="up_still">Hiçbir şey değişmedi. Hâlâ %s sürümündesiniz.</string>
+    <string name="up_done">Artık %s sürümündesiniz</string>
+    <string name="up_kept">Her şey bıraktığınız yerde.</string>
+    <string name="up_news">Güncellemenin her adımını görün</string>
+    <string name="up_news_desc">İndirmeden yeni sürüme kadar Stream size ne olduğunu ve sırada ne olduğunu söyler.</string>
 </resources>

@@ -500,3 +500,20 @@ keys_live|위쪽/아래쪽: 채널 · 왼쪽: 목록 · OK 길게: 이전 채널
 keys_film|왼쪽/오른쪽: 이동 · 아래쪽: 오디오 및 자막 · OK: 일시정지
 whats_new|새로운 기능
 step_close|닫기
+up_load|다운로드
+up_size|%2$s MB 중 %1$s
+up_check|정말 Stream인지 확인
+up_yes|Android에서 동의
+up_yes_now|이제 Android가 묻습니다. 업데이트에 동의하세요. 검사도 제안하면 어느 쪽을 골라도 됩니다.
+up_update|업데이트
+up_wait|Android를 기다리는 중
+up_install|설치
+up_closes|이를 위해 Stream이 저절로 닫힙니다. 그런 다음 홈 화면에서 다시 여세요.
+up_stopped|업데이트가 멈췄습니다
+up_no_net|연결이 없거나 GitHub가 응답하지 않습니다.
+up_refused|사용자 또는 Android가 거부했습니다.
+up_still|바뀐 것은 없습니다. 아직 %s 버전입니다.
+up_done|이제 %s 버전입니다
+up_kept|모든 것이 그대로 있습니다.
+up_news|업데이트의 모든 단계를 확인하세요
+up_news_desc|다운로드부터 새 버전까지, 지금 무슨 일이 일어나고 다음은 무엇인지 Stream이 알려 줍니다.

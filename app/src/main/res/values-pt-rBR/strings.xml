@@ -501,4 +501,21 @@
     <string name="keys_film">Esquerda e Direita: mover · Para baixo: áudio e legendas · OK: pausa</string>
     <string name="whats_new">Novidades</string>
     <string name="step_close">Fechar</string>
+    <string name="up_load">Download</string>
+    <string name="up_size">%1$s de %2$s MB</string>
+    <string name="up_check">Conferir se é mesmo o Stream</string>
+    <string name="up_yes">O seu sim no Android</string>
+    <string name="up_yes_now">Agora o Android pergunta. Diga sim à atualização. Se ele também oferecer uma verificação, as duas respostas servem.</string>
+    <string name="up_update">Atualizar</string>
+    <string name="up_wait">Aguardando o Android</string>
+    <string name="up_install">Instalação</string>
+    <string name="up_closes">O Stream se fecha sozinho para isso. Depois, abra-o de novo na tela inicial.</string>
+    <string name="up_stopped">A atualização parou</string>
+    <string name="up_no_net">Não há conexão, ou o GitHub não responde.</string>
+    <string name="up_refused">Você ou o Android disse não.</string>
+    <string name="up_still">Nada mudou. Você ainda tem a %s.</string>
+    <string name="up_done">Agora você tem a %s</string>
+    <string name="up_kept">Tudo está onde você deixou.</string>
+    <string name="up_news">Veja cada passo de uma atualização</string>
+    <string name="up_news_desc">Do download à nova versão, o Stream diz o que está acontecendo e o que vem depois.</string>
 </resources>

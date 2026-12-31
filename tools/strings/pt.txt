@@ -500,3 +500,20 @@ keys_live|Cima e Baixo: canal · Esquerda: lista · Manter OK: último canal
 keys_film|Esquerda e Direita: mover · Baixo: áudio e legendas · OK: pausa
 whats_new|Novidades
 step_close|Fechar
+up_load|Transferência
+up_size|%1$s de %2$s MB
+up_check|Confirmar que é mesmo o Stream
+up_yes|O seu sim no Android
+up_yes_now|A seguir, o Android pergunta. Diga que sim à atualização. Se também propuser uma análise, ambas as respostas servem.
+up_update|Atualizar
+up_wait|À espera do Android
+up_install|Instalação
+up_closes|O Stream fecha-se sozinho para isto. Depois, volte a abri-lo no ecrã inicial.
+up_stopped|A atualização parou
+up_no_net|Não há ligação, ou o GitHub não responde.
+up_refused|Você ou o Android disse que não.
+up_still|Nada mudou. Continua a ter a %s.
+up_done|Agora tem a %s
+up_kept|Está tudo onde o deixou.
+up_news|Veja cada passo de uma atualização
+up_news_desc|Da transferência à nova versão, o Stream diz-lhe o que acontece e o que vem a seguir.

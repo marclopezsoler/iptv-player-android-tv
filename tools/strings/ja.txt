@@ -500,3 +500,20 @@ keys_live|上下：チャンネル · 左：一覧 · OK長押し：前のチャ
 keys_film|左右：移動 · 下：音声と字幕 · OK：一時停止
 whats_new|新機能
 step_close|閉じる
+up_load|ダウンロード
+up_size|%1$s / %2$s MB
+up_check|本物の Stream か確認
+up_yes|Android での許可
+up_yes_now|次に Android が確認します。更新を許可してください。スキャンも提案された場合は、どちらを選んでもかまいません。
+up_update|更新
+up_wait|Android を待っています
+up_install|インストール
+up_closes|このため Stream は自動で閉じます。その後、ホーム画面からもう一度開いてください。
+up_stopped|更新が止まりました
+up_no_net|接続がないか、GitHub が応答していません。
+up_refused|あなたか Android が拒否しました。
+up_still|何も変わっていません。今も %s のままです。
+up_done|%s になりました
+up_kept|すべて元のままです。
+up_news|更新の各段階が見えます
+up_news_desc|ダウンロードから新しいバージョンまで、今何をしていて次に何があるかを Stream がお知らせします。

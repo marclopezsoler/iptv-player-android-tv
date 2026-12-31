@@ -501,4 +501,21 @@
     <string name="keys_film">Doľava a Doprava: posun · Nadol: zvuk a titulky · OK: pauza</string>
     <string name="whats_new">Čo je nové</string>
     <string name="step_close">Zavrieť</string>
+    <string name="up_load">Sťahovanie</string>
+    <string name="up_size">%1$s z %2$s MB</string>
+    <string name="up_check">Overenie, že je to naozaj Stream</string>
+    <string name="up_yes">Váš súhlas v Androide</string>
+    <string name="up_yes_now">Teraz sa opýta Android. S aktualizáciou súhlaste. Ak ponúkne aj kontrolu, vyhovujú obe odpovede.</string>
+    <string name="up_update">Aktualizovať</string>
+    <string name="up_wait">Čaká sa na Android</string>
+    <string name="up_install">Inštalácia</string>
+    <string name="up_closes">Stream sa kvôli tomu sám zavrie. Potom ho znova otvorte z domovskej obrazovky.</string>
+    <string name="up_stopped">Aktualizácia sa zastavila</string>
+    <string name="up_no_net">Nie je pripojenie alebo GitHub neodpovedá.</string>
+    <string name="up_refused">Vy alebo Android ste odmietli.</string>
+    <string name="up_still">Nič sa nezmenilo. Stále máte %s.</string>
+    <string name="up_done">Teraz máte %s</string>
+    <string name="up_kept">Všetko je tam, kde ste to nechali.</string>
+    <string name="up_news">Sledujte každý krok aktualizácie</string>
+    <string name="up_news_desc">Od stiahnutia po novú verziu vám Stream hovorí, čo sa deje a čo príde ďalej.</string>
 </resources>

@@ -153,13 +153,13 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             val language = LocalConfiguration.current.locales[0].toLanguageTag()
             // The card opens by itself only as the answer to a press, and only if this is still on screen.
             var asked by remember { mutableStateOf(false) }
-            fun offer(f: Updates.State.Found) = hints.offer(f) { app.scope.launch { updates.fetch(f) } }
+            fun offer(f: Updates.State.Found) = hints.offer(f) { app.scope.launch { updates.fetch(f) }; hints.steps() }
             LaunchedEffect(at) { if (asked && at !is Updates.State.Asking) { asked = false; (at as? Updates.State.Found)?.let(::offer) } }
-            Setting(m, "update", when (at) { is Updates.State.Found -> stringResource(R.string.update_to, at.version); is Updates.State.Fetching -> stringResource(R.string.update_to, at.version); Updates.State.Latest -> stringResource(R.string.up_to_date); else -> stringResource(R.string.check_updates) },
-                stringResource(when (at) { is Updates.State.Found, is Updates.State.Fetching -> R.string.update_note; Updates.State.Failed -> R.string.update_failed; else -> if (prefs.autoUpdate) R.string.check_note_on else R.string.check_note }),
-                when (at) { is Updates.State.Fetching -> "${at.percent} %"; Updates.State.Asking -> "…"; else -> "" }) {
+            Setting(m, "update", when (at) { is Updates.State.Found -> stringResource(R.string.update_to, at.version); is Updates.State.Working -> stringResource(R.string.update_to, at.found.version); is Updates.State.Stopped -> stringResource(R.string.update_to, at.found.version); Updates.State.Latest -> stringResource(R.string.up_to_date); else -> stringResource(R.string.check_updates) },
+                stringResource(when (at) { is Updates.State.Found -> R.string.update_note; is Updates.State.Working -> when (at.step) { Updates.Step.LOAD -> R.string.up_load; Updates.Step.CHECK -> R.string.up_check; Updates.Step.INSTALL -> R.string.up_install; else -> R.string.up_wait }; is Updates.State.Stopped -> R.string.up_stopped; Updates.State.Failed -> R.string.update_failed; else -> if (prefs.autoUpdate) R.string.check_note_on else R.string.check_note }),
+                when (at) { is Updates.State.Working -> if (at.step == Updates.Step.LOAD && at.size > 0) "${at.done * 100 / at.size} %" else ""; Updates.State.Asking -> "…"; else -> "" }) {
                 // Goes on if this screen is left.
-                when (at) { is Updates.State.Found -> offer(at); is Updates.State.Fetching, Updates.State.Asking -> Unit; else -> app.scope.launch { updates.check(language) }.also { asked = true } }
+                when (at) { is Updates.State.Found -> offer(at); is Updates.State.Working, is Updates.State.Stopped -> hints.steps(); Updates.State.Asking -> Unit; else -> app.scope.launch { updates.check(language) }.also { asked = true } }
             }
             // Android's own setting may have changed while it was open.
             var allowed by remember { mutableStateOf(updates.allowed) }

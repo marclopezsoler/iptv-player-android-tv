@@ -500,3 +500,20 @@ keys_live|Üles ja Alla: kanal · Vasakule: loend · Hoia OK all: eelmine kanal
 keys_film|Vasakule ja Paremale: keri · Alla: heli ja subtiitrid · OK: paus
 whats_new|Mis on uut
 step_close|Sulge
+up_load|Allalaadimine
+up_size|%1$s / %2$s MB
+up_check|Kontroll, kas see on tõesti Stream
+up_yes|Sinu nõusolek Androidis
+up_yes_now|Nüüd küsib Android. Nõustu uuendusega. Kui pakutakse ka kontrollimist, sobivad mõlemad vastused.
+up_update|Uuenda
+up_wait|Androidi ootel
+up_install|Paigaldamine
+up_closes|Stream sulgub selleks ise. Ava see pärast uuesti avakuvalt.
+up_stopped|Uuendamine peatus
+up_no_net|Ühendust pole või GitHub ei vasta.
+up_refused|Sina või Android keeldus.
+up_still|Midagi ei muutunud. Sul on endiselt %s.
+up_done|Sul on nüüd %s
+up_kept|Kõik on seal, kuhu sa selle jätsid.
+up_news|Jälgi uuenduse iga sammu
+up_news_desc|Allalaadimisest uue versioonini ütleb Stream sulle, mis toimub ja mis tuleb järgmiseks.

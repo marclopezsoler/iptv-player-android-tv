@@ -500,3 +500,20 @@ keys_live|Juu na Chini: chaneli · Kushoto: orodha · Shikilia OK: chaneli iliyo
 keys_film|Kushoto na Kulia: sogeza · Chini: sauti na manukuu · OK: sitisha
 whats_new|Mapya
 step_close|Funga
+up_load|Kupakua
+up_size|%1$s kati ya MB %2$s
+up_check|Kuhakikisha kuwa ni Stream kweli
+up_yes|Ndiyo yako kwenye Android
+up_yes_now|Sasa Android itauliza. Kubali sasisho. Ikitoa pia uchanganuzi, majibu yote mawili ni sawa.
+up_update|Sasisha
+up_wait|Inasubiri Android
+up_install|Kusakinisha
+up_closes|Stream hujifunga yenyewe kwa ajili ya hili. Kisha ifungue tena kutoka skrini ya kwanza.
+up_stopped|Sasisho limesimama
+up_no_net|Hakuna muunganisho, au GitHub haijibu.
+up_refused|Wewe au Android mmekataa.
+up_still|Hakuna kilichobadilika. Bado una %s.
+up_done|Sasa una %s
+up_kept|Kila kitu kiko ulipokiacha.
+up_news|Ona kila hatua ya sasisho
+up_news_desc|Kuanzia kupakua hadi toleo jipya, Stream hukuambia kinachoendelea na kinachofuata.

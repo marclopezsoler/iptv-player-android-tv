@@ -500,3 +500,20 @@ keys_live|Atas dan Bawah: channel · Kiri: daftar · Tahan OK: channel sebelumny
 keys_film|Kiri dan Kanan: geser · Bawah: audio dan subtitel · OK: jeda
 whats_new|Yang baru
 step_close|Tutup
+up_load|Unduhan
+up_size|%1$s dari %2$s MB
+up_check|Memeriksa bahwa ini memang Stream
+up_yes|Persetujuan Anda di Android
+up_yes_now|Berikutnya Android bertanya. Setujui pembaruannya. Jika ditawari pemindaian juga, kedua jawaban boleh.
+up_update|Perbarui
+up_wait|Menunggu Android
+up_install|Pemasangan
+up_closes|Stream menutup sendiri untuk ini. Setelah itu, buka lagi dari layar utama.
+up_stopped|Pembaruan terhenti
+up_no_net|Tidak ada koneksi, atau GitHub tidak menjawab.
+up_refused|Anda atau Android menolak.
+up_still|Tidak ada yang berubah. Anda masih memakai %s.
+up_done|Anda sekarang memakai %s
+up_kept|Semuanya tetap di tempatnya.
+up_news|Lihat setiap langkah pembaruan
+up_news_desc|Dari unduhan hingga versi baru, Stream memberi tahu apa yang terjadi dan apa berikutnya.

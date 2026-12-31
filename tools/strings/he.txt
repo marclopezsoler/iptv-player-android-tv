@@ -500,3 +500,20 @@ keys_live|למעלה ולמטה: ערוץ · שמאלה: רשימה · לחיצ�
 keys_film|שמאלה וימינה: דילוג · למטה: אודיו וכתוביות · OK: השהיה
 whats_new|מה חדש
 step_close|סגירה
+up_load|הורדה
+up_size|%1$s מתוך %2$s MB
+up_check|בדיקה שזה באמת Stream
+up_yes|האישור שלך ב-Android
+up_yes_now|עכשיו Android ישאל. יש לאשר את העדכון. אם תוצע גם סריקה, שתי התשובות טובות.
+up_update|עדכון
+up_wait|ממתין ל-Android
+up_install|התקנה
+up_closes|Stream נסגר מעצמו לשם כך. לאחר מכן יש לפתוח אותו שוב ממסך הבית.
+up_stopped|העדכון נעצר
+up_no_net|אין חיבור, או ש-GitHub לא עונה.
+up_refused|הבקשה נדחתה על ידך או על ידי Android.
+up_still|שום דבר לא השתנה. עדיין מותקנת גרסה %s.
+up_done|עכשיו מותקנת גרסה %s
+up_kept|הכול נמצא היכן שהיה.
+up_news|לראות כל שלב בעדכון
+up_news_desc|מההורדה ועד הגרסה החדשה, Stream אומר מה קורה ומה בא אחר כך.

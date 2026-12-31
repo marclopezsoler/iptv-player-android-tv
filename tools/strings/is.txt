@@ -500,3 +500,20 @@ keys_live|Upp og Niður: rás · Vinstri: listi · Halda OK inni: fyrri rás
 keys_film|Vinstri og Hægri: spóla · Niður: hljóð og skjátextar · OK: hlé
 whats_new|Nýjungar
 step_close|Loka
+up_load|Niðurhal
+up_size|%1$s af %2$s MB
+up_check|Athuga hvort þetta er örugglega Stream
+up_yes|Já frá þér í Android
+up_yes_now|Nú spyr Android. Segðu já við uppfærslunni. Ef boðið er upp á skönnun líka eru bæði svörin í lagi.
+up_update|Uppfæra
+up_wait|Beðið eftir Android
+up_install|Uppsetning
+up_closes|Stream lokast sjálfkrafa á meðan. Opnaðu það svo aftur af heimaskjánum.
+up_stopped|Uppfærslan stöðvaðist
+up_no_net|Engin tenging, eða GitHub svarar ekki.
+up_refused|Þú eða Android sagðir nei.
+up_still|Ekkert breyttist. Þú ert enn með %s.
+up_done|Þú ert nú með %s
+up_kept|Allt er þar sem þú skildir við það.
+up_news|Fylgstu með hverju skrefi uppfærslu
+up_news_desc|Frá niðurhali að nýju útgáfunni segir Stream þér hvað er að gerast og hvað kemur næst.

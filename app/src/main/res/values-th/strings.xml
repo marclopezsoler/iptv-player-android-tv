@@ -501,4 +501,21 @@
     <string name="keys_film">ซ้าย/ขวา: เลื่อน · ลง: เสียงและคำบรรยาย · OK: หยุดชั่วคราว</string>
     <string name="whats_new">มีอะไรใหม่</string>
     <string name="step_close">ปิด</string>
+    <string name="up_load">ดาวน์โหลด</string>
+    <string name="up_size">%1$s จาก %2$s MB</string>
+    <string name="up_check">ตรวจว่าเป็น Stream จริง</string>
+    <string name="up_yes">การยืนยันของคุณใน Android</string>
+    <string name="up_yes_now">ต่อไป Android จะถาม ให้ตอบตกลงอัปเดต ถ้ามีให้สแกนด้วย จะตอบแบบไหนก็ได้</string>
+    <string name="up_update">อัปเดต</string>
+    <string name="up_wait">กำลังรอ Android</string>
+    <string name="up_install">ติดตั้ง</string>
+    <string name="up_closes">Stream จะปิดเองเพื่อขั้นตอนนี้ จากนั้นเปิดใหม่จากหน้าจอหลัก</string>
+    <string name="up_stopped">การอัปเดตหยุดลง</string>
+    <string name="up_no_net">ไม่มีการเชื่อมต่อ หรือ GitHub ไม่ตอบ</string>
+    <string name="up_refused">คุณหรือ Android ปฏิเสธ</string>
+    <string name="up_still">ไม่มีอะไรเปลี่ยนแปลง คุณยังใช้ %s อยู่</string>
+    <string name="up_done">ตอนนี้คุณใช้ %s แล้ว</string>
+    <string name="up_kept">ทุกอย่างอยู่ที่เดิม</string>
+    <string name="up_news">ดูทุกขั้นตอนของการอัปเดต</string>
+    <string name="up_news_desc">ตั้งแต่ดาวน์โหลดจนถึงเวอร์ชันใหม่ Stream บอกคุณว่ากำลังเกิดอะไรขึ้นและต่อไปคืออะไร</string>
 </resources>

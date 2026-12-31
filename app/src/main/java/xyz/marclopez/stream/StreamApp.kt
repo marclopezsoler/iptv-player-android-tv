@@ -93,7 +93,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     fun searched(profile: Long, text: String, item: Item) {
         if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
     }
-    val updates by lazy { Updates(this, http) }
+    val updates by lazy { Updates(this, http).also { it.tried = { v -> prefs.updating = v.orEmpty() } } }
     val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) { xyz.marclopez.stream.ui.Hand.fingers(this) }.also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
     private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { spoken().getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
@@ -322,6 +322,9 @@ class Prefs(context: Context) {
     private var _news by mutableStateOf(store.getString("news", "")!!)
     /** The last version whose news were shown. */
     var news: String get() = _news; set(v) { _news = v; store.edit().putString("news", v).apply() }
+    private var _updating by mutableStateOf(store.getString("updating", "")!!)
+    /** The version Android was asked to install here. If that is what runs at the next start, the viewer is told. */
+    var updating: String get() = _updating; set(v) { _updating = v; store.edit().putString("updating", v).apply() }
     private var _autoUpdate by mutableStateOf(store.getBoolean("autoUpdate", false))
     /** Whether Stream looks for newer versions, and installs them, without being asked. Off until turned on. */
     var autoUpdate: Boolean get() = _autoUpdate; set(v) { _autoUpdate = v; store.edit().putBoolean("autoUpdate", v).apply(); if (!v) { newer = null; looked = 0 } }

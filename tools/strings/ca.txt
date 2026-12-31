@@ -500,3 +500,20 @@ keys_live|Amunt i Avall: canal · Esquerra: llista · Mantén OK: últim canal
 keys_film|Esquerra i Dreta: moure's · Avall: àudio i subtítols · OK: pausa
 whats_new|Novetats
 step_close|Tanca
+up_load|Baixada
+up_size|%1$s de %2$s MB
+up_check|Comprovar que de debò és Stream
+up_yes|El teu sí a Android
+up_yes_now|Ara pregunta Android. Digues que sí a l'actualització. Si també ofereix una anàlisi, totes dues respostes valen.
+up_update|Actualitza
+up_wait|Esperant Android
+up_install|Instal·lació
+up_closes|Stream es tanca sol per fer això. Després, torna'l a obrir des de la pantalla d'inici.
+up_stopped|L'actualització s'ha aturat
+up_no_net|No hi ha connexió o GitHub no respon.
+up_refused|Tu o Android heu dit que no.
+up_still|No ha canviat res. Encara tens la %s.
+up_done|Ja tens la %s
+up_kept|Tot és on ho vas deixar.
+up_news|Segueix cada pas d'una actualització
+up_news_desc|Des de la baixada fins a la versió nova, Stream et diu què passa i què ve després.

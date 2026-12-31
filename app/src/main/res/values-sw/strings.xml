@@ -501,4 +501,21 @@
     <string name="keys_film">Kushoto na Kulia: sogeza · Chini: sauti na manukuu · OK: sitisha</string>
     <string name="whats_new">Mapya</string>
     <string name="step_close">Funga</string>
+    <string name="up_load">Kupakua</string>
+    <string name="up_size">%1$s kati ya MB %2$s</string>
+    <string name="up_check">Kuhakikisha kuwa ni Stream kweli</string>
+    <string name="up_yes">Ndiyo yako kwenye Android</string>
+    <string name="up_yes_now">Sasa Android itauliza. Kubali sasisho. Ikitoa pia uchanganuzi, majibu yote mawili ni sawa.</string>
+    <string name="up_update">Sasisha</string>
+    <string name="up_wait">Inasubiri Android</string>
+    <string name="up_install">Kusakinisha</string>
+    <string name="up_closes">Stream hujifunga yenyewe kwa ajili ya hili. Kisha ifungue tena kutoka skrini ya kwanza.</string>
+    <string name="up_stopped">Sasisho limesimama</string>
+    <string name="up_no_net">Hakuna muunganisho, au GitHub haijibu.</string>
+    <string name="up_refused">Wewe au Android mmekataa.</string>
+    <string name="up_still">Hakuna kilichobadilika. Bado una %s.</string>
+    <string name="up_done">Sasa una %s</string>
+    <string name="up_kept">Kila kitu kiko ulipokiacha.</string>
+    <string name="up_news">Ona kila hatua ya sasisho</string>
+    <string name="up_news_desc">Kuanzia kupakua hadi toleo jipya, Stream hukuambia kinachoendelea na kinachofuata.</string>
 </resources>

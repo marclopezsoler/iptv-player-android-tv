@@ -500,3 +500,20 @@ keys_live|Lên, Xuống: kênh · Trái: danh sách · Giữ OK: kênh trước
 keys_film|Trái, Phải: tua · Xuống: âm thanh và phụ đề · OK: tạm dừng
 whats_new|Có gì mới
 step_close|Đóng
+up_load|Tải xuống
+up_size|%1$s / %2$s MB
+up_check|Kiểm tra đúng là Stream
+up_yes|Sự đồng ý của bạn trong Android
+up_yes_now|Tiếp theo Android sẽ hỏi. Hãy đồng ý cập nhật. Nếu có đề nghị quét, câu trả lời nào cũng được.
+up_update|Cập nhật
+up_wait|Đang chờ Android
+up_install|Cài đặt
+up_closes|Stream sẽ tự đóng để làm việc này. Sau đó hãy mở lại từ màn hình chính.
+up_stopped|Cập nhật đã dừng
+up_no_net|Không có kết nối, hoặc GitHub không phản hồi.
+up_refused|Bạn hoặc Android đã từ chối.
+up_still|Không có gì thay đổi. Bạn vẫn dùng bản %s.
+up_done|Bạn đang dùng bản %s
+up_kept|Mọi thứ vẫn ở nguyên chỗ cũ.
+up_news|Xem từng bước cập nhật
+up_news_desc|Từ lúc tải xuống đến phiên bản mới, Stream cho bạn biết điều gì đang diễn ra và bước tiếp theo.

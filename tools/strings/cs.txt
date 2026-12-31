@@ -500,3 +500,20 @@ keys_live|Nahoru a Dolů: kanál · Doleva: seznam · Podržet OK: předchozí k
 keys_film|Doleva a Doprava: posun · Dolů: zvuk a titulky · OK: pauza
 whats_new|Co je nového
 step_close|Zavřít
+up_load|Stahování
+up_size|%1$s z %2$s MB
+up_check|Ověření, že je to opravdu Stream
+up_yes|Váš souhlas v Androidu
+up_yes_now|Teď se zeptá Android. S aktualizací souhlaste. Pokud nabídne i kontrolu, vyhovují obě odpovědi.
+up_update|Aktualizovat
+up_wait|Čeká se na Android
+up_install|Instalace
+up_closes|Stream se kvůli tomu sám zavře. Potom ho znovu otevřete z domovské obrazovky.
+up_stopped|Aktualizace se zastavila
+up_no_net|Není připojení, nebo GitHub neodpovídá.
+up_refused|Vy nebo Android jste odmítli.
+up_still|Nic se nezměnilo. Stále máte %s.
+up_done|Teď máte %s
+up_kept|Vše je tam, kde jste to nechali.
+up_news|Sledujte každý krok aktualizace
+up_news_desc|Od stažení po novou verzi vám Stream říká, co se děje a co přijde dál.

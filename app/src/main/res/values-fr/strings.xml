@@ -501,4 +501,21 @@
     <string name="keys_film">Gauche et Droite : se déplacer · Bas : audio et sous-titres · OK : pause</string>
     <string name="whats_new">Nouveautés</string>
     <string name="step_close">Fermer</string>
+    <string name="up_load">Téléchargement</string>
+    <string name="up_size">%1$s sur %2$s Mo</string>
+    <string name="up_check">Vérifier que c\'est bien Stream</string>
+    <string name="up_yes">Votre accord dans Android</string>
+    <string name="up_yes_now">Android va poser une question. Acceptez la mise à jour. S\'il propose aussi une analyse, les deux réponses conviennent.</string>
+    <string name="up_update">Mettre à jour</string>
+    <string name="up_wait">En attente d\'Android</string>
+    <string name="up_install">Installation</string>
+    <string name="up_closes">Stream se ferme tout seul pour cela. Rouvrez-le ensuite depuis l\'écran d\'accueil.</string>
+    <string name="up_stopped">La mise à jour s\'est arrêtée</string>
+    <string name="up_no_net">Pas de connexion, ou GitHub ne répond pas.</string>
+    <string name="up_refused">Vous ou Android avez refusé.</string>
+    <string name="up_still">Rien n\'a changé. Vous avez toujours la %s.</string>
+    <string name="up_done">Vous avez maintenant la %s</string>
+    <string name="up_kept">Tout est là où vous l\'avez laissé.</string>
+    <string name="up_news">Suivez chaque étape d\'une mise à jour</string>
+    <string name="up_news_desc">Du téléchargement à la nouvelle version, Stream vous dit ce qui se passe et ce qui suit.</string>
 </resources>

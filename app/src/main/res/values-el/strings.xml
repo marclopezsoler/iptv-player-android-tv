@@ -501,4 +501,21 @@
     <string name="keys_film">Αριστερά και Δεξιά: μετακίνηση · Κάτω: ήχος και υπότιτλοι · OK: παύση</string>
     <string name="whats_new">Τι νέο υπάρχει</string>
     <string name="step_close">Κλείσιμο</string>
+    <string name="up_load">Λήψη</string>
+    <string name="up_size">%1$s από %2$s MB</string>
+    <string name="up_check">Έλεγχος ότι είναι πράγματι το Stream</string>
+    <string name="up_yes">Το ναι σας στο Android</string>
+    <string name="up_yes_now">Τώρα θα ρωτήσει το Android. Δεχτείτε την ενημέρωση. Αν προτείνει και σάρωση, και οι δύο απαντήσεις είναι εντάξει.</string>
+    <string name="up_update">Ενημέρωση</string>
+    <string name="up_wait">Αναμονή για το Android</string>
+    <string name="up_install">Εγκατάσταση</string>
+    <string name="up_closes">Το Stream κλείνει μόνο του γι\' αυτό. Μετά ανοίξτε το ξανά από την αρχική οθόνη.</string>
+    <string name="up_stopped">Η ενημέρωση σταμάτησε</string>
+    <string name="up_no_net">Δεν υπάρχει σύνδεση ή το GitHub δεν απαντά.</string>
+    <string name="up_refused">Εσείς ή το Android αρνηθήκατε.</string>
+    <string name="up_still">Δεν άλλαξε τίποτα. Έχετε ακόμα την %s.</string>
+    <string name="up_done">Τώρα έχετε την %s</string>
+    <string name="up_kept">Όλα είναι εκεί που τα αφήσατε.</string>
+    <string name="up_news">Δείτε κάθε βήμα μιας ενημέρωσης</string>
+    <string name="up_news_desc">Από τη λήψη έως τη νέα έκδοση, το Stream σας λέει τι συμβαίνει και τι ακολουθεί.</string>
 </resources>

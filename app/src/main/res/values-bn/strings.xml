@@ -501,4 +501,21 @@
     <string name="keys_film">বাঁ ও ডান: সামনে-পিছনে · নিচে: অডিও ও সাবটাইটেল · OK: বিরতি</string>
     <string name="whats_new">নতুন কী</string>
     <string name="step_close">বন্ধ করুন</string>
+    <string name="up_load">ডাউনলোড</string>
+    <string name="up_size">%2$s MB-এর মধ্যে %1$s</string>
+    <string name="up_check">এটি সত্যিই Stream কি না যাচাই</string>
+    <string name="up_yes">Android-এ আপনার সম্মতি</string>
+    <string name="up_yes_now">এবার Android জিজ্ঞেস করবে। আপডেটে হ্যাঁ বলুন। স্ক্যানের কথাও বললে দুটি উত্তরই ঠিক আছে।</string>
+    <string name="up_update">আপডেট করুন</string>
+    <string name="up_wait">Android-এর অপেক্ষায়</string>
+    <string name="up_install">ইনস্টল</string>
+    <string name="up_closes">এর জন্য Stream নিজে থেকেই বন্ধ হয়। তারপর হোম স্ক্রিন থেকে আবার খুলুন।</string>
+    <string name="up_stopped">আপডেট থেমে গেছে</string>
+    <string name="up_no_net">সংযোগ নেই, অথবা GitHub সাড়া দিচ্ছে না।</string>
+    <string name="up_refused">আপনি বা Android না বলেছে।</string>
+    <string name="up_still">কিছুই বদলায়নি। আপনার কাছে এখনও %s আছে।</string>
+    <string name="up_done">এখন আপনার কাছে %s আছে</string>
+    <string name="up_kept">সবকিছু যেখানে রেখেছিলেন সেখানেই আছে।</string>
+    <string name="up_news">আপডেটের প্রতিটি ধাপ দেখুন</string>
+    <string name="up_news_desc">ডাউনলোড থেকে নতুন সংস্করণ পর্যন্ত, কী হচ্ছে আর এরপর কী হবে তা Stream আপনাকে বলে।</string>
 </resources>

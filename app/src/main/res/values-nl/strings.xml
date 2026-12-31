@@ -501,4 +501,21 @@
     <string name="keys_film">Links en Rechts: spoelen · Omlaag: audio en ondertiteling · OK: pauze</string>
     <string name="whats_new">Wat is er nieuw</string>
     <string name="step_close">Sluiten</string>
+    <string name="up_load">Downloaden</string>
+    <string name="up_size">%1$s van %2$s MB</string>
+    <string name="up_check">Controleren of het echt Stream is</string>
+    <string name="up_yes">Jouw ja in Android</string>
+    <string name="up_yes_now">Zo meteen vraagt Android iets. Zeg ja tegen de update. Als er ook een scan wordt aangeboden, zijn beide antwoorden goed.</string>
+    <string name="up_update">Updaten</string>
+    <string name="up_wait">Wachten op Android</string>
+    <string name="up_install">Installeren</string>
+    <string name="up_closes">Stream sluit hiervoor vanzelf. Open het daarna weer vanaf je startscherm.</string>
+    <string name="up_stopped">De update is gestopt</string>
+    <string name="up_no_net">Er is geen verbinding, of GitHub antwoordt niet.</string>
+    <string name="up_refused">Jij of Android zei nee.</string>
+    <string name="up_still">Er is niets veranderd. Je hebt nog steeds %s.</string>
+    <string name="up_done">Je hebt nu %s</string>
+    <string name="up_kept">Alles staat waar je het had gelaten.</string>
+    <string name="up_news">Volg elke stap van een update</string>
+    <string name="up_news_desc">Van de download tot de nieuwe versie vertelt Stream je wat er gebeurt en wat er daarna komt.</string>
 </resources>

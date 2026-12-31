@@ -501,4 +501,21 @@
     <string name="keys_film">Vasakule ja Paremale: keri · Alla: heli ja subtiitrid · OK: paus</string>
     <string name="whats_new">Mis on uut</string>
     <string name="step_close">Sulge</string>
+    <string name="up_load">Allalaadimine</string>
+    <string name="up_size">%1$s / %2$s MB</string>
+    <string name="up_check">Kontroll, kas see on tõesti Stream</string>
+    <string name="up_yes">Sinu nõusolek Androidis</string>
+    <string name="up_yes_now">Nüüd küsib Android. Nõustu uuendusega. Kui pakutakse ka kontrollimist, sobivad mõlemad vastused.</string>
+    <string name="up_update">Uuenda</string>
+    <string name="up_wait">Androidi ootel</string>
+    <string name="up_install">Paigaldamine</string>
+    <string name="up_closes">Stream sulgub selleks ise. Ava see pärast uuesti avakuvalt.</string>
+    <string name="up_stopped">Uuendamine peatus</string>
+    <string name="up_no_net">Ühendust pole või GitHub ei vasta.</string>
+    <string name="up_refused">Sina või Android keeldus.</string>
+    <string name="up_still">Midagi ei muutunud. Sul on endiselt %s.</string>
+    <string name="up_done">Sul on nüüd %s</string>
+    <string name="up_kept">Kõik on seal, kuhu sa selle jätsid.</string>
+    <string name="up_news">Jälgi uuenduse iga sammu</string>
+    <string name="up_news_desc">Allalaadimisest uue versioonini ütleb Stream sulle, mis toimub ja mis tuleb järgmiseks.</string>
 </resources>

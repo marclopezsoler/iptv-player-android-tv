@@ -501,4 +501,21 @@
     <string name="keys_film">Влево и вправо: перемотка · Вниз: аудио и субтитры · OK: пауза</string>
     <string name="whats_new">Что нового</string>
     <string name="step_close">Закрыть</string>
+    <string name="up_load">Загрузка</string>
+    <string name="up_size">%1$s из %2$s МБ</string>
+    <string name="up_check">Проверка, что это действительно Stream</string>
+    <string name="up_yes">Ваше согласие в Android</string>
+    <string name="up_yes_now">Сейчас спросит Android. Согласитесь на обновление. Если он предложит и проверку, подойдёт любой ответ.</string>
+    <string name="up_update">Обновить</string>
+    <string name="up_wait">Ожидание Android</string>
+    <string name="up_install">Установка</string>
+    <string name="up_closes">Для этого Stream закроется сам. Потом снова откройте его с главного экрана.</string>
+    <string name="up_stopped">Обновление остановилось</string>
+    <string name="up_no_net">Нет соединения, или GitHub не отвечает.</string>
+    <string name="up_refused">Вы или Android отказали.</string>
+    <string name="up_still">Ничего не изменилось. У вас по-прежнему %s.</string>
+    <string name="up_done">Теперь у вас %s</string>
+    <string name="up_kept">Всё там, где вы оставили.</string>
+    <string name="up_news">Каждый шаг обновления на виду</string>
+    <string name="up_news_desc">От загрузки до новой версии Stream говорит, что происходит и что будет дальше.</string>
 </resources>

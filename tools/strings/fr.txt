@@ -500,3 +500,20 @@ keys_live|Haut et Bas : chaîne · Gauche : liste · Maintenir OK : dernière ch
 keys_film|Gauche et Droite : se déplacer · Bas : audio et sous-titres · OK : pause
 whats_new|Nouveautés
 step_close|Fermer
+up_load|Téléchargement
+up_size|%1$s sur %2$s Mo
+up_check|Vérifier que c'est bien Stream
+up_yes|Votre accord dans Android
+up_yes_now|Android va poser une question. Acceptez la mise à jour. S'il propose aussi une analyse, les deux réponses conviennent.
+up_update|Mettre à jour
+up_wait|En attente d'Android
+up_install|Installation
+up_closes|Stream se ferme tout seul pour cela. Rouvrez-le ensuite depuis l'écran d'accueil.
+up_stopped|La mise à jour s'est arrêtée
+up_no_net|Pas de connexion, ou GitHub ne répond pas.
+up_refused|Vous ou Android avez refusé.
+up_still|Rien n'a changé. Vous avez toujours la %s.
+up_done|Vous avez maintenant la %s
+up_kept|Tout est là où vous l'avez laissé.
+up_news|Suivez chaque étape d'une mise à jour
+up_news_desc|Du téléchargement à la nouvelle version, Stream vous dit ce qui se passe et ce qui suit.

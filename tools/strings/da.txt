@@ -500,3 +500,20 @@ keys_live|Op og Ned: kanal · Venstre: liste · Hold OK nede: forrige kanal
 keys_film|Venstre og Højre: spol · Ned: lyd og undertekster · OK: pause
 whats_new|Nyheder
 step_close|Luk
+up_load|Download
+up_size|%1$s af %2$s MB
+up_check|Tjek, at det virkelig er Stream
+up_yes|Dit ja i Android
+up_yes_now|Nu spørger Android. Sig ja til opdateringen. Hvis den også tilbyder en scanning, er begge svar fine.
+up_update|Opdater
+up_wait|Venter på Android
+up_install|Installation
+up_closes|Stream lukker af sig selv imens. Åbn den igen fra startskærmen bagefter.
+up_stopped|Opdateringen stoppede
+up_no_net|Der er ingen forbindelse, eller GitHub svarer ikke.
+up_refused|Du eller Android sagde nej.
+up_still|Intet er ændret. Du har stadig %s.
+up_done|Du har nu %s
+up_kept|Alt er, hvor du forlod det.
+up_news|Følg hvert trin i en opdatering
+up_news_desc|Fra download til den nye version fortæller Stream dig, hvad der sker, og hvad der kommer bagefter.

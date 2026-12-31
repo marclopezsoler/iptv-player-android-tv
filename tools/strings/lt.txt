@@ -500,3 +500,20 @@ keys_live|Aukštyn ir Žemyn: kanalas · Kairėn: sąrašas · Palaikyti OK: ank
 keys_film|Kairėn ir Dešinėn: persukti · Žemyn: garsas ir subtitrai · OK: pauzė
 whats_new|Kas naujo
 step_close|Uždaryti
+up_load|Atsisiuntimas
+up_size|%1$s iš %2$s MB
+up_check|Patikra, ar tai tikrai „Stream“
+up_yes|Jūsų sutikimas „Android“
+up_yes_now|Dabar klaus „Android“. Sutikite atnaujinti. Jei siūlys ir nuskaityti, tinka abu atsakymai.
+up_update|Atnaujinti
+up_wait|Laukiama „Android“
+up_install|Diegimas
+up_closes|„Stream“ tam užsidarys pati. Paskui vėl atidarykite ją iš pradžios ekrano.
+up_stopped|Atnaujinimas sustojo
+up_no_net|Nėra ryšio arba „GitHub“ neatsako.
+up_refused|Jūs arba „Android“ atsisakė.
+up_still|Niekas nepasikeitė. Tebeturite %s.
+up_done|Dabar turite %s
+up_kept|Viskas ten, kur palikote.
+up_news|Matykite kiekvieną atnaujinimo žingsnį
+up_news_desc|Nuo atsisiuntimo iki naujos versijos „Stream“ sako, kas vyksta ir kas bus toliau.

@@ -500,3 +500,20 @@ keys_live|Sus și Jos: canal · Stânga: listă · Ține apăsat OK: canalul ant
 keys_film|Stânga și Dreapta: derulare · Jos: audio și subtitrări · OK: pauză
 whats_new|Noutăți
 step_close|Închide
+up_load|Descărcare
+up_size|%1$s din %2$s MB
+up_check|Verificare că este chiar Stream
+up_yes|Acordul tău în Android
+up_yes_now|Urmează întrebarea din Android. Acceptă actualizarea. Dacă propune și o scanare, ambele răspunsuri sunt bune.
+up_update|Actualizează
+up_wait|Se așteaptă Android
+up_install|Instalare
+up_closes|Stream se închide singur pentru asta. Apoi deschide-l din nou din ecranul de pornire.
+up_stopped|Actualizarea s-a oprit
+up_no_net|Nu există conexiune sau GitHub nu răspunde.
+up_refused|Tu sau Android ați refuzat.
+up_still|Nu s-a schimbat nimic. Ai în continuare %s.
+up_done|Acum ai %s
+up_kept|Totul este unde l-ai lăsat.
+up_news|Urmărește fiecare pas al unei actualizări
+up_news_desc|De la descărcare la noua versiune, Stream îți spune ce se întâmplă și ce urmează.

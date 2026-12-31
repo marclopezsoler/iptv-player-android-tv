@@ -87,6 +87,7 @@ class Awake : BroadcastReceiver() {
         if (i.action != Intent.ACTION_BOOT_COMPLETED && i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val app = c.applicationContext as StreamApp
         Ears.settle(app)
+        if (i.action == Intent.ACTION_MY_PACKAGE_REPLACED) xyz.marclopez.stream.Bell.renewed(app)
         val done = goAsync()
         app.scope.launch { try { xyz.marclopez.stream.Bell.ring(app) } finally { done.finish() } }
     }

@@ -501,4 +501,21 @@
     <string name="keys_film">Levo in Desno: previjanje · Dol: zvok in podnapisi · OK: premor</string>
     <string name="whats_new">Kaj je novega</string>
     <string name="step_close">Zapri</string>
+    <string name="up_load">Prenos</string>
+    <string name="up_size">%1$s od %2$s MB</string>
+    <string name="up_check">Preverjanje, ali je to res Stream</string>
+    <string name="up_yes">Vaš da v Androidu</string>
+    <string name="up_yes_now">Zdaj bo vprašal Android. Potrdite posodobitev. Če ponudi tudi pregled, sta oba odgovora v redu.</string>
+    <string name="up_update">Posodobi</string>
+    <string name="up_wait">Čakanje na Android</string>
+    <string name="up_install">Namestitev</string>
+    <string name="up_closes">Stream se za to sam zapre. Nato ga znova odprite z začetnega zaslona.</string>
+    <string name="up_stopped">Posodobitev se je ustavila</string>
+    <string name="up_no_net">Ni povezave ali pa se GitHub ne odziva.</string>
+    <string name="up_refused">Vi ali Android ste zavrnili.</string>
+    <string name="up_still">Nič se ni spremenilo. Še vedno imate %s.</string>
+    <string name="up_done">Zdaj imate %s</string>
+    <string name="up_kept">Vse je tam, kjer ste pustili.</string>
+    <string name="up_news">Spremljajte vsak korak posodobitve</string>
+    <string name="up_news_desc">Od prenosa do nove različice vam Stream pove, kaj se dogaja in kaj sledi.</string>
 </resources>

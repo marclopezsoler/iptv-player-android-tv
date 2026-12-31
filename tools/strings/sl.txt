@@ -500,3 +500,20 @@ keys_live|Gor in Dol: kanal · Levo: seznam · Pridržite OK: prejšnji kanal
 keys_film|Levo in Desno: previjanje · Dol: zvok in podnapisi · OK: premor
 whats_new|Kaj je novega
 step_close|Zapri
+up_load|Prenos
+up_size|%1$s od %2$s MB
+up_check|Preverjanje, ali je to res Stream
+up_yes|Vaš da v Androidu
+up_yes_now|Zdaj bo vprašal Android. Potrdite posodobitev. Če ponudi tudi pregled, sta oba odgovora v redu.
+up_update|Posodobi
+up_wait|Čakanje na Android
+up_install|Namestitev
+up_closes|Stream se za to sam zapre. Nato ga znova odprite z začetnega zaslona.
+up_stopped|Posodobitev se je ustavila
+up_no_net|Ni povezave ali pa se GitHub ne odziva.
+up_refused|Vi ali Android ste zavrnili.
+up_still|Nič se ni spremenilo. Še vedno imate %s.
+up_done|Zdaj imate %s
+up_kept|Vse je tam, kjer ste pustili.
+up_news|Spremljajte vsak korak posodobitve
+up_news_desc|Od prenosa do nove različice vam Stream pove, kaj se dogaja in kaj sledi.

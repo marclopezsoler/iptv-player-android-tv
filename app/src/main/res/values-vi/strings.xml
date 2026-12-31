@@ -501,4 +501,21 @@
     <string name="keys_film">Trái, Phải: tua · Xuống: âm thanh và phụ đề · OK: tạm dừng</string>
     <string name="whats_new">Có gì mới</string>
     <string name="step_close">Đóng</string>
+    <string name="up_load">Tải xuống</string>
+    <string name="up_size">%1$s / %2$s MB</string>
+    <string name="up_check">Kiểm tra đúng là Stream</string>
+    <string name="up_yes">Sự đồng ý của bạn trong Android</string>
+    <string name="up_yes_now">Tiếp theo Android sẽ hỏi. Hãy đồng ý cập nhật. Nếu có đề nghị quét, câu trả lời nào cũng được.</string>
+    <string name="up_update">Cập nhật</string>
+    <string name="up_wait">Đang chờ Android</string>
+    <string name="up_install">Cài đặt</string>
+    <string name="up_closes">Stream sẽ tự đóng để làm việc này. Sau đó hãy mở lại từ màn hình chính.</string>
+    <string name="up_stopped">Cập nhật đã dừng</string>
+    <string name="up_no_net">Không có kết nối, hoặc GitHub không phản hồi.</string>
+    <string name="up_refused">Bạn hoặc Android đã từ chối.</string>
+    <string name="up_still">Không có gì thay đổi. Bạn vẫn dùng bản %s.</string>
+    <string name="up_done">Bạn đang dùng bản %s</string>
+    <string name="up_kept">Mọi thứ vẫn ở nguyên chỗ cũ.</string>
+    <string name="up_news">Xem từng bước cập nhật</string>
+    <string name="up_news_desc">Từ lúc tải xuống đến phiên bản mới, Stream cho bạn biết điều gì đang diễn ra và bước tiếp theo.</string>
 </resources>

@@ -2,6 +2,7 @@ package xyz.marclopez.stream.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -28,16 +29,32 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import xyz.marclopez.stream.Bell
 import xyz.marclopez.stream.Prefs
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.Updates
 
 /** A card shown once over the home screen: what an update brought, or, on request, what the next one brings. Somebody new meets the [Helper] instead. */
-enum class Hint { NEWS, UPDATE }
+enum class Hint { NEWS, UPDATE, STEPS, DONE }
+
+/** What the card of an update under way can be told. The first is the chosen one. */
+enum class StepAnswer { CANCEL, NEXT, NOT_NOW, RETRY, CLOSE }
+fun answers(s: Updates.State): List<StepAnswer> = when {
+    s is Updates.State.Stopped || s is Updates.State.Working && s.late -> listOf(StepAnswer.RETRY, StepAnswer.CLOSE)
+    s is Updates.State.Working && s.step == Updates.Step.LOAD -> listOf(StepAnswer.CANCEL)
+    s is Updates.State.Working && s.step == Updates.Step.YES -> listOf(StepAnswer.NEXT, StepAnswer.NOT_NOW)
+    else -> emptyList()
+}
+
+/** Whether the version the viewer wanted is the one that runs now. */
+fun renewed(wanted: String, installed: String) = wanted.isNotEmpty() && wanted == installed
 
 /** The version whose news the card tells. Change it only together with [news]. */
-const val NEWS = "2.14.0"
+const val NEWS = "2.15.0"
 
 /** What to show, if anything. [tips] is "due" for somebody new, "done" afterwards; [news] is the last version told about. */
 fun hintDue(tips: String, news: String): Hint? = when {
@@ -46,7 +63,7 @@ fun hintDue(tips: String, news: String): Hint? = when {
 }
 
 /** Takes the remote's keys itself while a card is open, so that nothing underneath loses its place. */
-class Hints(private val prefs: Prefs, private val nav: Navigator) {
+class Hints(private val prefs: Prefs, private val nav: Navigator, val updates: Updates? = null, private val scope: CoroutineScope? = null) {
     private var open by mutableStateOf<Hint?>(null)
     /** The newer version on offer, and what "Update" does. */
     var offer: Updates.State.Found? = null; private set
@@ -60,13 +77,41 @@ class Hints(private val prefs: Prefs, private val nav: Navigator) {
     private var shownAt = 0L
     private var swallow: Key? = null
     /** Never over something playing, nor over a question. */
-    val now: Hint? get() = open?.takeIf { nav.stack.lastOrNull()?.route.let { it == Route.Main || it == Route.Settings } }
+    val now: Hint? get() = open?.takeIf { it != Hint.STEPS || updates?.state.let { s -> s is Updates.State.Working || s is Updates.State.Stopped } }?.takeIf { nav.stack.lastOrNull()?.route.let { it == Route.Main || it == Route.Settings } }
 
     fun show(h: Hint) { open = h; more = false; shownAt = System.currentTimeMillis() }
-    fun close() { if (open != Hint.UPDATE) prefs.news = NEWS; open = null }
+    fun close() {
+        when (open) {
+            Hint.NEWS -> prefs.news = NEWS
+            Hint.DONE -> { prefs.news = NEWS; prefs.updating = "" }
+            Hint.STEPS -> when ((updates?.state as? Updates.State.Working)?.step) {
+                // Too short to stop.
+                Updates.Step.CHECK -> return
+                // In Android's hands: it goes on without the card.
+                Updates.Step.ANDROID, Updates.Step.INSTALL -> Unit
+                else -> updates?.drop()
+            }
+            else -> Unit
+        }
+        open = null
+    }
+    /** A touch beside the card, which may be a stray one. */
+    fun outside() { if (open != Hint.STEPS || updates?.state is Updates.State.Stopped) close() }
+    /** The update under way. */
+    fun steps() = show(Hint.STEPS)
+    /** Other answers are on the card now, and OK may have been meant for the ones before. */
+    fun turned() { more = false; shownAt = System.currentTimeMillis() }
+    fun answer(a: StepAnswer?) { when (a) {
+        StepAnswer.NEXT, StepAnswer.RETRY -> { val u = updates; scope?.launch { u?.next() } }
+        null -> Unit
+        else -> close()
+    } }
+    private fun step(n: Int) = answer(updates?.let { answers(it.state) }?.getOrNull(n))
     fun offer(found: Updates.State.Found, onAccept: () -> Unit) { offer = found; accept = onAccept; show(Hint.UPDATE) }
-    fun first() { val go = accept.takeIf { open == Hint.UPDATE }; close(); go?.invoke() }
-    fun second() { val help = open != Hint.UPDATE; close(); if (help) onMore() }
+    fun first() { if (open == Hint.STEPS) return step(0); val go = accept.takeIf { open == Hint.UPDATE }; close(); go?.invoke() }
+    fun second() { if (open == Hint.STEPS) return step(1); if (open == Hint.DONE) return; val help = open != Hint.UPDATE; close(); if (help) onMore() }
+
+    private val two get() = when (now) { Hint.DONE -> false; Hint.STEPS -> updates?.let { answers(it.state).size > 1 } == true; else -> true }
 
     fun key(e: KeyEvent, rtl: Boolean): Boolean {
         if (e.type == KeyEventType.KeyUp) return (swallow == e.key).also { if (it) swallow = null }
@@ -77,8 +122,8 @@ class Hints(private val prefs: Prefs, private val nav: Navigator) {
             // It may have appeared in the very moment OK was pressed for something else.
             ok -> if (System.currentTimeMillis() - shownAt > 600) { if (more) second() else first() }
             e.key == Key.Back || e.key == Key.Escape -> close()
-            e.key == Key.DirectionLeft -> more = rtl
-            e.key == Key.DirectionRight -> more = !rtl
+            e.key == Key.DirectionLeft -> more = rtl && two
+            e.key == Key.DirectionRight -> more = !rtl && two
             e.key == Key.DirectionUp || e.key == Key.DirectionDown || e.key == Key.Tab -> Unit
             else -> return false
         }
@@ -92,15 +137,20 @@ val LocalHints = staticCompositionLocalOf<Hints> { error("hints") }
 
 @Composable
 fun rememberHints(prefs: Prefs, nav: Navigator, newcomer: Boolean, ready: Boolean): Hints {
+    val app = LocalApp.current
     val hints = remember {
         // Somebody who had a profile before this card existed is not new.
         if (prefs.tips.isEmpty()) prefs.tips = if (newcomer) "due" else "done"
-        Hints(prefs, nav)
+        val installed = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
+        if (!renewed(prefs.updating, installed)) prefs.updating = ""
+        Hints(prefs, nav, app.updates, app.scope)
     }
-    val due = hintDue(prefs.tips, prefs.news)
+    // Android may be at work on it right now. Then this is not the new version yet.
+    val fresh = prefs.updating.isNotEmpty() && app.updates.state !is Updates.State.Working
+    val due = if (fresh) Hint.DONE else hintDue(prefs.tips, prefs.news)
     val home = ready && nav.stack.lastOrNull()?.route == Route.Main
     // A moment to arrive, and for a start on the last channel to take over.
-    LaunchedEffect(due, home) { if (due != null && home) { delay(900); hints.show(due) } }
+    LaunchedEffect(due, home) { if (due != null && home) { delay(900); if (due == Hint.DONE) Bell.seen(app); hints.show(due) } }
     return hints
 }
 
@@ -108,7 +158,7 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 
 @Composable private fun tip(icon: ImageVector, title: Int, text: Int) = Tip(icon, stringResource(title), stringResource(text))
 
-@Composable private fun news() = listOf(tip(Ph.Down, R.string.auto_update, R.string.auto_news_desc))
+@Composable private fun news() = listOf(tip(Ph.Down, R.string.up_news, R.string.up_news_desc))
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {
@@ -127,7 +177,7 @@ fun HintCard(hints: Hints) {
     // On a TV the news keep to a corner. What was asked for gets the middle; on a phone everything stays near the thumb.
     val corner = now == Hint.NEWS && !Hand.touch
     Appear(now, modifier = Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().background(if (corner) Brush.horizontalGradient(.4f to Color.Transparent, 1f to Color(0x99000000)) else SolidColor(Color(0x73000000))).pointerInput(now) { detectTapGestures { hints.close() } })
+        Box(Modifier.fillMaxSize().background(if (corner) Brush.horizontalGradient(.4f to Color.Transparent, 1f to Color(0x99000000)) else SolidColor(Color(0x73000000))).pointerInput(now) { detectTapGestures { hints.outside() } })
         val shape = corner(28.dp)
         if (!Hand.touch) Box(Modifier.focusRequester(self).focusable())
         Column(
@@ -140,6 +190,7 @@ fun HintCard(hints: Hints) {
                 .then(if (Look.style == Style.GLASS) Modifier else Modifier.clip(shape).background(Color(0xF2141417))).glass(28.dp)
                 .verticalScroll(rememberScrollState()).padding(if (corner) 20.dp else 26.dp),
         ) {
+            if (now == Hint.STEPS || now == Hint.DONE) return@Column StepsCard(hints, now == Hint.DONE)
             val offer = hints.offer?.takeIf { now == Hint.UPDATE }
             Row(Modifier.padding(bottom = if (corner) 13.dp else 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
                 if (offer == null) Ball(if (corner) 34.dp else 42.dp, tilt = if (rtl()) 9f else -9f)
@@ -153,6 +204,71 @@ fun HintCard(hints: Hints) {
             else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Answer(got, !hints.more, Modifier, hints::first); Answer(more, hints.more, Modifier, hints::second) }
         }
     }
+}
+
+private enum class Mark { TODO, NOW, DONE }
+
+@Composable
+private fun StepLine(mark: Mark, title: String, note: String? = null, below: @Composable () -> Unit = {}) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Box(Modifier.size(24.dp).then(when (mark) { Mark.DONE -> Modifier.clip(CircleShape).background(Color(0xFF34C759)); Mark.TODO -> Modifier.border(2.dp, Color(0x40FFFFFF), CircleShape); Mark.NOW -> Modifier }), Alignment.Center) {
+        if (mark == Mark.DONE) Sign(Ph.Check, null, 15.dp, Color.White) else if (mark == Mark.NOW) Spinner(size = 23.dp)
+    }
+    Column(Modifier.weight(1f)) {
+        Text(title, style = Type.label, color = if (mark == Mark.TODO) Ink.soft else Ink.text)
+        if (note != null) Text(note, Modifier.padding(top = 2.dp), style = Type.small, color = if (mark == Mark.TODO) Ink.soft else Color(0xC7FFFFFF))
+        below()
+    }
+}
+
+/** What Android's window looks like, more or less, with the answer that goes on. */
+@Composable
+private fun AndroidAsks(version: String) = Column(Modifier.padding(top = 10.dp).fillMaxWidth().clip(corner(14.dp)).background(Color(0xFFE9EEF6)).padding(14.dp)) {
+    Text(stringResource(R.string.update_to, version), style = Type.small, color = Color(0xFF1B1B1F))
+    Row(Modifier.padding(top = 8.dp).align(Alignment.End), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+        val blue = Color(0xFF2F4F9E)
+        Text(stringResource(R.string.cancel), style = Type.small, color = blue)
+        Text(stringResource(R.string.up_update), Modifier.border(2.dp, Color(0xFFE0162F), corner(8.dp)).padding(horizontal = 9.dp, vertical = 4.dp), style = Type.small, color = blue)
+    }
+}
+
+/** An update from the press to the new version. Android closes Stream in between, so that is said before. */
+@Composable
+private fun ColumnScope.StepsCard(hints: Hints, done: Boolean) {
+    val app = LocalApp.current; val at = app.updates.state
+    val installed = remember { app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty() }
+    val work = at as? Updates.State.Working; val stopped = at as? Updates.State.Stopped
+    val answers = if (done) emptyList() else answers(at)
+    LaunchedEffect(answers) { hints.turned() }
+    val scope = rememberCoroutineScope()
+    LifecycleResumeEffect(Unit) { scope.launch { app.updates.back() }; onPauseOrDispose { app.updates.left() } }
+    val title = when { done -> stringResource(R.string.up_done, installed); stopped != null -> stringResource(R.string.up_stopped); else -> stringResource(R.string.update_to, work?.found?.version.orEmpty()) }
+    Row(Modifier.padding(bottom = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Ball(42.dp, tilt = if (rtl()) 9f else -9f); Text(title, style = Type.title) }
+    if (stopped != null) {
+        Text(stringResource(when (stopped.why) { Updates.Why.NET -> R.string.up_no_net; Updates.Why.ROOM -> R.string.err_full; Updates.Why.REFUSED -> R.string.up_refused; Updates.Why.BROKEN -> R.string.update_failed }), style = Type.body)
+        Text(stringResource(R.string.up_still, installed), Modifier.padding(top = 6.dp), style = Type.body, color = Color(0xC7FFFFFF))
+    } else Column(verticalArrangement = Arrangement.spacedBy(15.dp)) {
+        val step = if (done) Updates.Step.entries.size else work?.step?.ordinal ?: 0
+        fun mark(from: Updates.Step, to: Updates.Step = from) = when { step > to.ordinal -> Mark.DONE; step < from.ordinal -> Mark.TODO; else -> Mark.NOW }
+        val load = mark(Updates.Step.LOAD); val size = work?.size ?: 0
+        val mb = remember { java.text.NumberFormat.getNumberInstance().apply { minimumFractionDigits = 1; maximumFractionDigits = 1 } }
+        StepLine(load, stringResource(R.string.up_load), if (load == Mark.NOW && size > 0) stringResource(R.string.up_size, mb.format((work?.done ?: 0) / 1e6), mb.format(size / 1e6)) else null) {
+            if (load == Mark.NOW && size > 0) Bar((work?.done ?: 0).toFloat() / size, Modifier.padding(top = 9.dp).fillMaxWidth())
+        }
+        StepLine(mark(Updates.Step.CHECK), stringResource(R.string.up_check))
+        StepLine(mark(Updates.Step.YES, Updates.Step.ANDROID), stringResource(R.string.up_yes), when (work?.step) { Updates.Step.YES -> stringResource(R.string.up_yes_now); Updates.Step.ANDROID -> stringResource(R.string.up_wait); else -> null }) {
+            if (work?.step == Updates.Step.YES) AndroidAsks(work.found.version)
+        }
+        StepLine(mark(Updates.Step.INSTALL), stringResource(R.string.up_install), if (done) null else stringResource(if (work?.late == true) R.string.up_wait else R.string.up_closes))
+    }
+    if (done) {
+        Spacer(Modifier.height(18.dp))
+        if (app.prefs.news != NEWS) Tips(news()) else Text(stringResource(R.string.up_kept), style = Type.body, color = Color(0xC7FFFFFF))
+    }
+    val texts = if (done) listOf(stringResource(R.string.got_it) to hints::first) else answers.map { a -> stringResource(when (a) { StepAnswer.CANCEL -> R.string.cancel; StepAnswer.NEXT -> R.string.step_next; StepAnswer.NOT_NOW -> R.string.not_now; StepAnswer.RETRY -> R.string.retry; StepAnswer.CLOSE -> R.string.step_close }) to { hints.answer(a) } }
+    if (texts.isEmpty()) return
+    Spacer(Modifier.height(24.dp))
+    if (Hand.phone) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { texts.forEachIndexed { n, (t, go) -> Answer(t, n == 0, Modifier.fillMaxWidth(), go) } }
+    else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { texts.forEachIndexed { n, (t, go) -> Answer(t, (n == 1) == hints.more, Modifier, go) } }
 }
 
 /** Never takes the focus, which stays where it was below the card: [Hints.key] knows which one is [chosen]. */

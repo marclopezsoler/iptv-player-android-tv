@@ -501,4 +501,21 @@
     <string name="keys_film">Ezkerrera eta Eskuinera: mugitu · Behera: audioa eta azpitituluak · OK: pausa</string>
     <string name="whats_new">Berritasunak</string>
     <string name="step_close">Itxi</string>
+    <string name="up_load">Deskarga</string>
+    <string name="up_size">%1$s / %2$s MB</string>
+    <string name="up_check">Benetan Stream dela egiaztatu</string>
+    <string name="up_yes">Zure baietza Android-en</string>
+    <string name="up_yes_now">Orain Android-ek galdetuko du. Esan baietz eguneratzeari. Azterketa bat ere eskaintzen badu, bi erantzunek balio dute.</string>
+    <string name="up_update">Eguneratu</string>
+    <string name="up_wait">Android-en zain</string>
+    <string name="up_install">Instalazioa</string>
+    <string name="up_closes">Stream bera bakarrik itxiko da horretarako. Gero, ireki berriro hasierako pantailatik.</string>
+    <string name="up_stopped">Eguneratzea gelditu da</string>
+    <string name="up_no_net">Ez dago konexiorik edo GitHub-ek ez du erantzuten.</string>
+    <string name="up_refused">Zuk edo Android-ek ezetz esan duzue.</string>
+    <string name="up_still">Ez da ezer aldatu. Oraindik %s duzu.</string>
+    <string name="up_done">Orain %s duzu</string>
+    <string name="up_kept">Dena utzi zenuen lekuan dago.</string>
+    <string name="up_news">Ikusi eguneratze baten urrats guztiak</string>
+    <string name="up_news_desc">Deskargatik bertsio berrira, Stream-ek zer gertatzen den eta gero zer datorren esaten dizu.</string>
 </resources>

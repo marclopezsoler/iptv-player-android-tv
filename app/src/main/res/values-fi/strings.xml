@@ -501,4 +501,21 @@
     <string name="keys_film">Vasen ja Oikea: kelaus · Alas: ääni ja tekstitys · OK: tauko</string>
     <string name="whats_new">Uutta</string>
     <string name="step_close">Sulje</string>
+    <string name="up_load">Lataus</string>
+    <string name="up_size">%1$s / %2$s Mt</string>
+    <string name="up_check">Tarkistus, että se on todella Stream</string>
+    <string name="up_yes">Hyväksyntäsi Androidissa</string>
+    <string name="up_yes_now">Seuraavaksi Android kysyy. Hyväksy päivitys. Jos se tarjoaa myös tarkistusta, kumpikin vastaus käy.</string>
+    <string name="up_update">Päivitä</string>
+    <string name="up_wait">Odotetaan Androidia</string>
+    <string name="up_install">Asennus</string>
+    <string name="up_closes">Stream sulkeutuu itsestään tätä varten. Avaa se sitten uudelleen aloitusnäytöstä.</string>
+    <string name="up_stopped">Päivitys pysähtyi</string>
+    <string name="up_no_net">Yhteyttä ei ole, tai GitHub ei vastaa.</string>
+    <string name="up_refused">Sinä tai Android kieltäytyi.</string>
+    <string name="up_still">Mikään ei muuttunut. Sinulla on yhä %s.</string>
+    <string name="up_done">Sinulla on nyt %s</string>
+    <string name="up_kept">Kaikki on siellä, mihin sen jätit.</string>
+    <string name="up_news">Seuraa päivityksen jokaista vaihetta</string>
+    <string name="up_news_desc">Latauksesta uuteen versioon Stream kertoo, mitä tapahtuu ja mitä seuraavaksi.</string>
 </resources>

@@ -501,4 +501,21 @@
     <string name="keys_film">Kiri dan Kanan: gerak · Bawah: audio dan sari kata · OK: jeda</string>
     <string name="whats_new">Apa yang baharu</string>
     <string name="step_close">Tutup</string>
+    <string name="up_load">Muat turun</string>
+    <string name="up_size">%1$s daripada %2$s MB</string>
+    <string name="up_check">Memeriksa bahawa ini memang Stream</string>
+    <string name="up_yes">Persetujuan anda dalam Android</string>
+    <string name="up_yes_now">Seterusnya Android bertanya. Setuju dengan kemas kini. Jika imbasan turut ditawarkan, kedua-dua jawapan boleh.</string>
+    <string name="up_update">Kemas kini</string>
+    <string name="up_wait">Menunggu Android</string>
+    <string name="up_install">Pemasangan</string>
+    <string name="up_closes">Stream tertutup sendiri untuk ini. Kemudian buka semula dari skrin utama.</string>
+    <string name="up_stopped">Kemas kini terhenti</string>
+    <string name="up_no_net">Tiada sambungan, atau GitHub tidak menjawab.</string>
+    <string name="up_refused">Anda atau Android menolak.</string>
+    <string name="up_still">Tiada apa yang berubah. Anda masih menggunakan %s.</string>
+    <string name="up_done">Anda kini menggunakan %s</string>
+    <string name="up_kept">Semuanya di tempat anda tinggalkan.</string>
+    <string name="up_news">Lihat setiap langkah kemas kini</string>
+    <string name="up_news_desc">Daripada muat turun hingga versi baharu, Stream memberitahu apa yang berlaku dan apa seterusnya.</string>
 </resources>

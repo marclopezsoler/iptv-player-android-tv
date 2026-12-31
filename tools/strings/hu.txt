@@ -500,3 +500,20 @@ keys_live|Fel és Le: csatorna · Bal: lista · OK nyomva tartva: előző csator
 keys_film|Bal és Jobb: léptetés · Le: hang és feliratok · OK: szünet
 whats_new|Újdonságok
 step_close|Bezárás
+up_load|Letöltés
+up_size|%1$s / %2$s MB
+up_check|Annak ellenőrzése, hogy tényleg a Stream az
+up_yes|A te igened az Androidban
+up_yes_now|Most az Android kérdez. Fogadd el a frissítést. Ha ellenőrzést is felajánl, mindkét válasz jó.
+up_update|Frissítés
+up_wait|Várakozás az Androidra
+up_install|Telepítés
+up_closes|A Stream ehhez magától bezárul. Utána nyisd meg újra a kezdőképernyőről.
+up_stopped|A frissítés leállt
+up_no_net|Nincs kapcsolat, vagy a GitHub nem válaszol.
+up_refused|Te vagy az Android nemet mondott.
+up_still|Semmi sem változott. Továbbra is a(z) %s van meg.
+up_done|Mostantól a(z) %s van meg
+up_kept|Minden ott van, ahol hagytad.
+up_news|Kövesd a frissítés minden lépését
+up_news_desc|A letöltéstől az új verzióig a Stream elmondja, mi történik és mi következik.

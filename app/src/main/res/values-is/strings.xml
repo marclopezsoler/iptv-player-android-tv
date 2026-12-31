@@ -501,4 +501,21 @@
     <string name="keys_film">Vinstri og Hægri: spóla · Niður: hljóð og skjátextar · OK: hlé</string>
     <string name="whats_new">Nýjungar</string>
     <string name="step_close">Loka</string>
+    <string name="up_load">Niðurhal</string>
+    <string name="up_size">%1$s af %2$s MB</string>
+    <string name="up_check">Athuga hvort þetta er örugglega Stream</string>
+    <string name="up_yes">Já frá þér í Android</string>
+    <string name="up_yes_now">Nú spyr Android. Segðu já við uppfærslunni. Ef boðið er upp á skönnun líka eru bæði svörin í lagi.</string>
+    <string name="up_update">Uppfæra</string>
+    <string name="up_wait">Beðið eftir Android</string>
+    <string name="up_install">Uppsetning</string>
+    <string name="up_closes">Stream lokast sjálfkrafa á meðan. Opnaðu það svo aftur af heimaskjánum.</string>
+    <string name="up_stopped">Uppfærslan stöðvaðist</string>
+    <string name="up_no_net">Engin tenging, eða GitHub svarar ekki.</string>
+    <string name="up_refused">Þú eða Android sagðir nei.</string>
+    <string name="up_still">Ekkert breyttist. Þú ert enn með %s.</string>
+    <string name="up_done">Þú ert nú með %s</string>
+    <string name="up_kept">Allt er þar sem þú skildir við það.</string>
+    <string name="up_news">Fylgstu með hverju skrefi uppfærslu</string>
+    <string name="up_news_desc">Frá niðurhali að nýju útgáfunni segir Stream þér hvað er að gerast og hvað kemur næst.</string>
 </resources>

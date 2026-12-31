@@ -501,4 +501,21 @@
     <string name="keys_film">Stânga și Dreapta: derulare · Jos: audio și subtitrări · OK: pauză</string>
     <string name="whats_new">Noutăți</string>
     <string name="step_close">Închide</string>
+    <string name="up_load">Descărcare</string>
+    <string name="up_size">%1$s din %2$s MB</string>
+    <string name="up_check">Verificare că este chiar Stream</string>
+    <string name="up_yes">Acordul tău în Android</string>
+    <string name="up_yes_now">Urmează întrebarea din Android. Acceptă actualizarea. Dacă propune și o scanare, ambele răspunsuri sunt bune.</string>
+    <string name="up_update">Actualizează</string>
+    <string name="up_wait">Se așteaptă Android</string>
+    <string name="up_install">Instalare</string>
+    <string name="up_closes">Stream se închide singur pentru asta. Apoi deschide-l din nou din ecranul de pornire.</string>
+    <string name="up_stopped">Actualizarea s-a oprit</string>
+    <string name="up_no_net">Nu există conexiune sau GitHub nu răspunde.</string>
+    <string name="up_refused">Tu sau Android ați refuzat.</string>
+    <string name="up_still">Nu s-a schimbat nimic. Ai în continuare %s.</string>
+    <string name="up_done">Acum ai %s</string>
+    <string name="up_kept">Totul este unde l-ai lăsat.</string>
+    <string name="up_news">Urmărește fiecare pas al unei actualizări</string>
+    <string name="up_news_desc">De la descărcare la noua versiune, Stream îți spune ce se întâmplă și ce urmează.</string>
 </resources>

@@ -501,4 +501,21 @@
     <string name="keys_film">Links und Rechts: spulen · Unten: Ton und Untertitel · OK: Pause</string>
     <string name="whats_new">Neuigkeiten</string>
     <string name="step_close">Schließen</string>
+    <string name="up_load">Herunterladen</string>
+    <string name="up_size">%1$s von %2$s MB</string>
+    <string name="up_check">Prüfen, ob es wirklich Stream ist</string>
+    <string name="up_yes">Dein Ja in Android</string>
+    <string name="up_yes_now">Gleich fragt Android. Stimme der Aktualisierung zu. Falls auch ein Scan angeboten wird, passen beide Antworten.</string>
+    <string name="up_update">Aktualisieren</string>
+    <string name="up_wait">Warten auf Android</string>
+    <string name="up_install">Installieren</string>
+    <string name="up_closes">Stream schließt sich dafür von selbst. Öffne es danach wieder über den Startbildschirm.</string>
+    <string name="up_stopped">Die Aktualisierung wurde angehalten</string>
+    <string name="up_no_net">Keine Verbindung, oder GitHub antwortet nicht.</string>
+    <string name="up_refused">Du oder Android habt abgelehnt.</string>
+    <string name="up_still">Nichts hat sich geändert. Du hast weiterhin %s.</string>
+    <string name="up_done">Du hast jetzt %s</string>
+    <string name="up_kept">Alles ist noch da, wo du es gelassen hast.</string>
+    <string name="up_news">Jeder Schritt einer Aktualisierung</string>
+    <string name="up_news_desc">Vom Herunterladen bis zur neuen Version sagt dir Stream, was passiert und was als Nächstes kommt.</string>
 </resources>

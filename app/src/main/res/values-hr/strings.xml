@@ -501,4 +501,21 @@
     <string name="keys_film">Lijevo i Desno: premotavanje · Dolje: zvuk i titlovi · OK: pauza</string>
     <string name="whats_new">Što je novo</string>
     <string name="step_close">Zatvori</string>
+    <string name="up_load">Preuzimanje</string>
+    <string name="up_size">%1$s od %2$s MB</string>
+    <string name="up_check">Provjera je li to doista Stream</string>
+    <string name="up_yes">Vaš pristanak u Androidu</string>
+    <string name="up_yes_now">Sada će pitati Android. Prihvatite ažuriranje. Ako ponudi i skeniranje, oba su odgovora u redu.</string>
+    <string name="up_update">Ažuriraj</string>
+    <string name="up_wait">Čeka se Android</string>
+    <string name="up_install">Instalacija</string>
+    <string name="up_closes">Stream se zbog toga sam zatvara. Zatim ga ponovno otvorite s početnog zaslona.</string>
+    <string name="up_stopped">Ažuriranje je stalo</string>
+    <string name="up_no_net">Nema veze ili GitHub ne odgovara.</string>
+    <string name="up_refused">Vi ili Android ste odbili.</string>
+    <string name="up_still">Ništa se nije promijenilo. I dalje imate %s.</string>
+    <string name="up_done">Sada imate %s</string>
+    <string name="up_kept">Sve je ondje gdje ste ostavili.</string>
+    <string name="up_news">Pratite svaki korak ažuriranja</string>
+    <string name="up_news_desc">Od preuzimanja do nove verzije Stream vam govori što se događa i što slijedi.</string>
 </resources>

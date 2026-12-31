@@ -500,3 +500,20 @@ keys_live|Ylös ja Alas: kanava · Vasen: lista · OK pitkään: edellinen kanav
 keys_film|Vasen ja Oikea: kelaus · Alas: ääni ja tekstitys · OK: tauko
 whats_new|Uutta
 step_close|Sulje
+up_load|Lataus
+up_size|%1$s / %2$s Mt
+up_check|Tarkistus, että se on todella Stream
+up_yes|Hyväksyntäsi Androidissa
+up_yes_now|Seuraavaksi Android kysyy. Hyväksy päivitys. Jos se tarjoaa myös tarkistusta, kumpikin vastaus käy.
+up_update|Päivitä
+up_wait|Odotetaan Androidia
+up_install|Asennus
+up_closes|Stream sulkeutuu itsestään tätä varten. Avaa se sitten uudelleen aloitusnäytöstä.
+up_stopped|Päivitys pysähtyi
+up_no_net|Yhteyttä ei ole, tai GitHub ei vastaa.
+up_refused|Sinä tai Android kieltäytyi.
+up_still|Mikään ei muuttunut. Sinulla on yhä %s.
+up_done|Sinulla on nyt %s
+up_kept|Kaikki on siellä, mihin sen jätit.
+up_news|Seuraa päivityksen jokaista vaihetta
+up_news_desc|Latauksesta uuteen versioon Stream kertoo, mitä tapahtuu ja mitä seuraavaksi.

@@ -501,4 +501,21 @@
     <string name="keys_film">Kairėn ir Dešinėn: persukti · Žemyn: garsas ir subtitrai · OK: pauzė</string>
     <string name="whats_new">Kas naujo</string>
     <string name="step_close">Uždaryti</string>
+    <string name="up_load">Atsisiuntimas</string>
+    <string name="up_size">%1$s iš %2$s MB</string>
+    <string name="up_check">Patikra, ar tai tikrai „Stream“</string>
+    <string name="up_yes">Jūsų sutikimas „Android“</string>
+    <string name="up_yes_now">Dabar klaus „Android“. Sutikite atnaujinti. Jei siūlys ir nuskaityti, tinka abu atsakymai.</string>
+    <string name="up_update">Atnaujinti</string>
+    <string name="up_wait">Laukiama „Android“</string>
+    <string name="up_install">Diegimas</string>
+    <string name="up_closes">„Stream“ tam užsidarys pati. Paskui vėl atidarykite ją iš pradžios ekrano.</string>
+    <string name="up_stopped">Atnaujinimas sustojo</string>
+    <string name="up_no_net">Nėra ryšio arba „GitHub“ neatsako.</string>
+    <string name="up_refused">Jūs arba „Android“ atsisakė.</string>
+    <string name="up_still">Niekas nepasikeitė. Tebeturite %s.</string>
+    <string name="up_done">Dabar turite %s</string>
+    <string name="up_kept">Viskas ten, kur palikote.</string>
+    <string name="up_news">Matykite kiekvieną atnaujinimo žingsnį</string>
+    <string name="up_news_desc">Nuo atsisiuntimo iki naujos versijos „Stream“ sako, kas vyksta ir kas bus toliau.</string>
 </resources>

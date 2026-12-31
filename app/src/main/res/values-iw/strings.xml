@@ -501,4 +501,21 @@
     <string name="keys_film">שמאלה וימינה: דילוג · למטה: אודיו וכתוביות · OK: השהיה</string>
     <string name="whats_new">מה חדש</string>
     <string name="step_close">סגירה</string>
+    <string name="up_load">הורדה</string>
+    <string name="up_size">%1$s מתוך %2$s MB</string>
+    <string name="up_check">בדיקה שזה באמת Stream</string>
+    <string name="up_yes">האישור שלך ב-Android</string>
+    <string name="up_yes_now">עכשיו Android ישאל. יש לאשר את העדכון. אם תוצע גם סריקה, שתי התשובות טובות.</string>
+    <string name="up_update">עדכון</string>
+    <string name="up_wait">ממתין ל-Android</string>
+    <string name="up_install">התקנה</string>
+    <string name="up_closes">Stream נסגר מעצמו לשם כך. לאחר מכן יש לפתוח אותו שוב ממסך הבית.</string>
+    <string name="up_stopped">העדכון נעצר</string>
+    <string name="up_no_net">אין חיבור, או ש-GitHub לא עונה.</string>
+    <string name="up_refused">הבקשה נדחתה על ידך או על ידי Android.</string>
+    <string name="up_still">שום דבר לא השתנה. עדיין מותקנת גרסה %s.</string>
+    <string name="up_done">עכשיו מותקנת גרסה %s</string>
+    <string name="up_kept">הכול נמצא היכן שהיה.</string>
+    <string name="up_news">לראות כל שלב בעדכון</string>
+    <string name="up_news_desc">מההורדה ועד הגרסה החדשה, Stream אומר מה קורה ומה בא אחר כך.</string>
 </resources>

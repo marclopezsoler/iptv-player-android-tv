@@ -501,4 +501,21 @@
     <string name="keys_film">Venstre og Høyre: spol · Ned: lyd og undertekster · OK: pause</string>
     <string name="whats_new">Nyheter</string>
     <string name="step_close">Lukk</string>
+    <string name="up_load">Nedlasting</string>
+    <string name="up_size">%1$s av %2$s MB</string>
+    <string name="up_check">Sjekk at det virkelig er Stream</string>
+    <string name="up_yes">Ditt ja i Android</string>
+    <string name="up_yes_now">Nå spør Android. Si ja til oppdateringen. Hvis den også tilbyr en skanning, er begge svar greie.</string>
+    <string name="up_update">Oppdater</string>
+    <string name="up_wait">Venter på Android</string>
+    <string name="up_install">Installering</string>
+    <string name="up_closes">Stream lukker seg selv for dette. Åpne den igjen fra startskjermen etterpå.</string>
+    <string name="up_stopped">Oppdateringen stoppet</string>
+    <string name="up_no_net">Det er ingen tilkobling, eller GitHub svarer ikke.</string>
+    <string name="up_refused">Du eller Android sa nei.</string>
+    <string name="up_still">Ingenting er endret. Du har fortsatt %s.</string>
+    <string name="up_done">Du har nå %s</string>
+    <string name="up_kept">Alt er der du forlot det.</string>
+    <string name="up_news">Følg hvert steg i en oppdatering</string>
+    <string name="up_news_desc">Fra nedlastingen til den nye versjonen forteller Stream deg hva som skjer og hva som kommer etterpå.</string>
 </resources>

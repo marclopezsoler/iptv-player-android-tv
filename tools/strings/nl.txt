@@ -500,3 +500,20 @@ keys_live|Omhoog en Omlaag: zender · Links: lijst · OK ingedrukt houden: vorig
 keys_film|Links en Rechts: spoelen · Omlaag: audio en ondertiteling · OK: pauze
 whats_new|Wat is er nieuw
 step_close|Sluiten
+up_load|Downloaden
+up_size|%1$s van %2$s MB
+up_check|Controleren of het echt Stream is
+up_yes|Jouw ja in Android
+up_yes_now|Zo meteen vraagt Android iets. Zeg ja tegen de update. Als er ook een scan wordt aangeboden, zijn beide antwoorden goed.
+up_update|Updaten
+up_wait|Wachten op Android
+up_install|Installeren
+up_closes|Stream sluit hiervoor vanzelf. Open het daarna weer vanaf je startscherm.
+up_stopped|De update is gestopt
+up_no_net|Er is geen verbinding, of GitHub antwoordt niet.
+up_refused|Jij of Android zei nee.
+up_still|Er is niets veranderd. Je hebt nog steeds %s.
+up_done|Je hebt nu %s
+up_kept|Alles staat waar je het had gelaten.
+up_news|Volg elke stap van een update
+up_news_desc|Van de download tot de nieuwe versie vertelt Stream je wat er gebeurt en wat er daarna komt.

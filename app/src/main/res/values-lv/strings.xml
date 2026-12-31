@@ -501,4 +501,21 @@
     <string name="keys_film">Pa kreisi un Pa labi: pārtīt · Lejup: audio un subtitri · OK: pauze</string>
     <string name="whats_new">Kas jauns</string>
     <string name="step_close">Aizvērt</string>
+    <string name="up_load">Lejupielāde</string>
+    <string name="up_size">%1$s no %2$s MB</string>
+    <string name="up_check">Pārbaude, vai tas tiešām ir Stream</string>
+    <string name="up_yes">Tava piekrišana Android</string>
+    <string name="up_yes_now">Tagad jautās Android. Piekrīti atjauninājumam. Ja tiek piedāvāta arī skenēšana, der abas atbildes.</string>
+    <string name="up_update">Atjaunināt</string>
+    <string name="up_wait">Gaida Android</string>
+    <string name="up_install">Instalēšana</string>
+    <string name="up_closes">Stream šim nolūkam aizveras pats. Pēc tam atver to vēlreiz no sākuma ekrāna.</string>
+    <string name="up_stopped">Atjaunināšana apstājās</string>
+    <string name="up_no_net">Nav savienojuma, vai GitHub neatbild.</string>
+    <string name="up_refused">Tu vai Android atteica.</string>
+    <string name="up_still">Nekas nav mainījies. Tev joprojām ir %s.</string>
+    <string name="up_done">Tev tagad ir %s</string>
+    <string name="up_kept">Viss ir tur, kur to atstāji.</string>
+    <string name="up_news">Seko katram atjaunināšanas solim</string>
+    <string name="up_news_desc">No lejupielādes līdz jaunajai versijai Stream pasaka, kas notiek un kas būs tālāk.</string>
 </resources>

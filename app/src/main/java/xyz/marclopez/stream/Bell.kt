@@ -101,6 +101,19 @@ class Bell : BroadcastReceiver() {
                 .addAction(0, c.getString(R.string.watch), open).addAction(0, c.getString(R.string.dismiss), dismiss).build())
         }
 
+        private const val UPDATE = "update"
+        /** The viewer started an update, which closed Stream. Android does not let it open again by itself. */
+        fun renewed(app: StreamApp) {
+            val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
+            if (!Hand.fingers(app) || !xyz.marclopez.stream.ui.renewed(app.prefs.updating, version) || !NotificationManagerCompat.from(app).areNotificationsEnabled()) return
+            val c = app.spoken(); val m = app.getSystemService(NotificationManager::class.java)
+            val open = PendingIntent.getActivity(app, 0, app.packageManager.getLaunchIntentForPackage(app.packageName) ?: return, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            m.createNotificationChannel(NotificationChannel(UPDATE, c.getString(R.string.check_updates), NotificationManager.IMPORTANCE_HIGH))
+            m.notify(UPDATE, 0, NotificationCompat.Builder(app, UPDATE).setSmallIcon(R.drawable.ball_sign).setContentTitle(c.getString(R.string.up_done, version)).setContentText(c.getString(R.string.up_kept))
+                .setPriority(NotificationCompat.PRIORITY_HIGH).setAutoCancel(true).setContentIntent(open).build())
+        }
+        fun seen(c: Context) = c.getSystemService(NotificationManager::class.java).cancel(UPDATE, 0)
+
         private fun id(l: ShelfLink) = "${l.profileId}|${l.start}|${l.key}".hashCode()
         /** Its button was pressed, which does not take a message away by itself. */
         fun answered(c: Context, l: ShelfLink) { if (l.start > 0) c.getSystemService(NotificationManager::class.java).cancel(TAG, id(l)) }

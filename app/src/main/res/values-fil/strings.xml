@@ -501,4 +501,21 @@
     <string name="keys_film">Kaliwa at Kanan: gumalaw · Pababa: audio at mga subtitle · OK: i-pause</string>
     <string name="whats_new">Ano ang bago</string>
     <string name="step_close">Isara</string>
+    <string name="up_load">Pag-download</string>
+    <string name="up_size">%1$s sa %2$s MB</string>
+    <string name="up_check">Pagtiyak na Stream nga ito</string>
+    <string name="up_yes">Ang oo mo sa Android</string>
+    <string name="up_yes_now">Susunod na magtatanong ang Android. Pumayag sa update. Kung mag-alok din ito ng scan, ayos ang alinmang sagot.</string>
+    <string name="up_update">I-update</string>
+    <string name="up_wait">Hinihintay ang Android</string>
+    <string name="up_install">Pag-install</string>
+    <string name="up_closes">Kusang magsasara ang Stream para dito. Pagkatapos, buksan itong muli mula sa home screen.</string>
+    <string name="up_stopped">Huminto ang update</string>
+    <string name="up_no_net">Walang koneksyon, o hindi sumasagot ang GitHub.</string>
+    <string name="up_refused">Ikaw o ang Android ay tumanggi.</string>
+    <string name="up_still">Walang nagbago. Nasa iyo pa rin ang %s.</string>
+    <string name="up_done">Nasa iyo na ang %s</string>
+    <string name="up_kept">Nasa dati pa ring lugar ang lahat.</string>
+    <string name="up_news">Makita ang bawat hakbang ng update</string>
+    <string name="up_news_desc">Mula sa pag-download hanggang sa bagong bersyon, sinasabi ng Stream kung ano ang nangyayari at ano ang susunod.</string>
 </resources>

@@ -501,4 +501,21 @@
     <string name="keys_film">Bal és Jobb: léptetés · Le: hang és feliratok · OK: szünet</string>
     <string name="whats_new">Újdonságok</string>
     <string name="step_close">Bezárás</string>
+    <string name="up_load">Letöltés</string>
+    <string name="up_size">%1$s / %2$s MB</string>
+    <string name="up_check">Annak ellenőrzése, hogy tényleg a Stream az</string>
+    <string name="up_yes">A te igened az Androidban</string>
+    <string name="up_yes_now">Most az Android kérdez. Fogadd el a frissítést. Ha ellenőrzést is felajánl, mindkét válasz jó.</string>
+    <string name="up_update">Frissítés</string>
+    <string name="up_wait">Várakozás az Androidra</string>
+    <string name="up_install">Telepítés</string>
+    <string name="up_closes">A Stream ehhez magától bezárul. Utána nyisd meg újra a kezdőképernyőről.</string>
+    <string name="up_stopped">A frissítés leállt</string>
+    <string name="up_no_net">Nincs kapcsolat, vagy a GitHub nem válaszol.</string>
+    <string name="up_refused">Te vagy az Android nemet mondott.</string>
+    <string name="up_still">Semmi sem változott. Továbbra is a(z) %s van meg.</string>
+    <string name="up_done">Mostantól a(z) %s van meg</string>
+    <string name="up_kept">Minden ott van, ahol hagytad.</string>
+    <string name="up_news">Kövesd a frissítés minden lépését</string>
+    <string name="up_news_desc">A letöltéstől az új verzióig a Stream elmondja, mi történik és mi következik.</string>
 </resources>
