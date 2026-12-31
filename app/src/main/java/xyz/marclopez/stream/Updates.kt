@@ -9,6 +9,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -86,8 +87,16 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
     private var file: File? = null
     private var session: Int? = null
     @Volatile private var loading: Call? = null
-    /** Android's window came on top. */
+    /** Android's window was opened, and then came on top. */
+    private var shown = false
     private var away = false
+    /** The card of the update is on the screen. Android opens no window for an app that is not. */
+    private var here = true
+    /** Android's question, for when the viewer is back. */
+    private var question: Intent? = null
+    private var handed = 0L
+    /** At work, so that nothing else may replace this app now. A question nobody answered does not count for ever. */
+    val working get() = (state as? State.Working)?.let { it.step == Step.LOAD || it.step == Step.CHECK || it.step != Step.YES && !it.late && SystemClock.elapsedRealtime() - handed < 600_000 } == true
     /** Told the version just before Android may end this app for it, and null once that will not happen. */
     var tried: (String?) -> Unit = {}
 
@@ -98,16 +107,18 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
     suspend fun fetch(found: State.Found) {
         val mine = synchronized(this) { if (state is State.Working) return; begin(State.Working(found, Step.LOAD)) }
         clear()
-        var ready = false; val apk = File.createTempFile("update", ".apk", context.cacheDir)
+        var ready = false; var made: File? = null
         try {
+            val apk = try { File.createTempFile("update", ".apk", context.cacheDir) } catch (_: IOException) { throw Stop(Why.ROOM) }
+            made = apk
             withContext(Dispatchers.IO) {
-                var shown = -1L
-                download(found.version, apk, { loading = it }) { done, size -> val now = if (size > 0) done * 100 / size else done shr 17; if (now != shown) { shown = now; put(mine, State.Working(found, Step.LOAD, done, size)) } }
+                var told = -1L
+                download(found.version, apk, { loading = it }) { done, size -> val now = if (size > 0) done * 100 / size else done shr 17; if (now != told) { told = now; put(mine, State.Working(found, Step.LOAD, done, size)) } }
                 put(mine, State.Working(found, Step.CHECK))
                 if (!genuine(apk)) throw Stop(Why.BROKEN)
             }
             synchronized(this) { if (mine === run) { file = apk; ready = true; state = State.Working(found, Step.YES) } }
-        } catch (e: IOException) { put(mine, State.Stopped(found, (e as? Stop)?.why ?: Why.NET)) } finally { if (!ready) apk.delete() }
+        } catch (e: IOException) { put(mine, State.Stopped(found, (e as? Stop)?.why ?: Why.NET)) } finally { if (!ready) made?.delete() }
     }
 
     /** Goes on: hands the download to Android, which asks before anything is installed, or tries again what did not work. */
@@ -115,13 +126,15 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
         val now = state; val apk = file?.takeIf { it.exists() }
         when {
             now is State.Stopped && apk == null -> fetch(now.found)
+            // Android may empty the cache at any time.
+            now is State.Working && apk == null && (now.step == Step.YES || now.late) -> { begin(State.Stopped(now.found, Why.NET)); fetch(now.found) }
             now is State.Stopped -> begin(State.Working(now.found, Step.YES))
             now is State.Working && apk != null && (now.step == Step.YES || now.late) -> hand(now.found, apk)
         }
     }
 
     private suspend fun hand(found: State.Found, apk: File) {
-        away = false
+        away = false; shown = false; question = null; handed = SystemClock.elapsedRealtime()
         val mine = begin(State.Working(found, Step.ANDROID))
         abandon(); tried(found.version)
         fun stop(why: Why) { if (put(mine, State.Stopped(found, why))) tried(null) }
@@ -130,7 +143,7 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
                 val id = install(apk, false) { i ->
                     val status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
                     if (status != PackageInstaller.STATUS_PENDING_USER_ACTION) { if (status != PackageInstaller.STATUS_SUCCESS) stop(why(status)); return@install true }
-                    if (mine === run) IntentCompat.getParcelableExtra(i, Intent.EXTRA_INTENT, Intent::class.java)?.let { runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { stop(Why.BROKEN) } }
+                    if (mine === run) IntentCompat.getParcelableExtra(i, Intent.EXTRA_INTENT, Intent::class.java)?.let { if (here) ask(it) else question = it }
                     false
                 }
                 synchronized(this@Updates) { if (mine === run) session = id }
@@ -138,16 +151,25 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
         } catch (_: IOException) { stop(Why.ROOM) } catch (_: RuntimeException) { stop(Why.BROKEN) }
     }
 
-    /** Stream is not in front any more, as when Android asks. */
-    fun left() { if ((state as? State.Working)?.step == Step.ANDROID) away = true }
+    private fun ask(i: Intent) {
+        question = null; shown = true
+        if (runCatching { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isFailure) (state as? State.Working)?.let { begin(State.Stopped(it.found, Why.BROKEN)); tried(null) }
+    }
+
+    /** The card is not in front any more, as when Android asks. */
+    fun left() { here = false; if (shown && (state as? State.Working)?.step == Step.ANDROID) away = true }
 
     /** Back in front: Android has its answer. A "no" is told at once; without one it is at work, and does not say how far. */
     suspend fun back() {
+        here = true
         val now = state as? State.Working ?: return
-        if (now.step != Step.ANDROID || !away) return
+        if (now.step == Step.ANDROID) question?.let { return ask(it) }
+        if (now.late || now.step != Step.INSTALL && (now.step != Step.ANDROID || !away)) return
         val mine = run
-        delay(500)
-        if (!put(mine, State.Working(now.found, Step.INSTALL).takeIf { state === now } ?: return)) return
+        if (now.step == Step.ANDROID) {
+            delay(500)
+            if (!put(mine, State.Working(now.found, Step.INSTALL).takeIf { state === now } ?: return)) return
+        }
         delay(60_000)
         if ((state as? State.Working)?.step == Step.INSTALL) put(mine, State.Working(now.found, Step.INSTALL, late = true))
     }
@@ -159,8 +181,7 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
     }
 
     private fun abandon() { session?.let { runCatching { context.packageManager.packageInstaller.abandonSession(it) } }; session = null }
-    /** Also what an installation left behind, which ends the app before it can tidy up. */
-    private fun clear() { file = null; context.cacheDir.listFiles { f -> f.name.startsWith("update") && f.name.endsWith(".apk") }?.forEach { it.delete() } }
+    private fun clear() { file = null; tidy(context.cacheDir) }
 
     /** Whether Android may let Stream replace itself without a question. It can still ask. */
     val silent get() = Build.VERSION.SDK_INT >= 31 && allowed
@@ -171,7 +192,7 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
 
     /** Replaces this app without a question, which ends it: an answer means that it did not happen. Nothing opens on the screen. Only while [free]. */
     suspend fun renew(version: String, free: () -> Boolean): Renewed {
-        if (state is State.Working) return Renewed.NOT_NOW
+        if (working) return Renewed.NOT_NOW
         val file = File(context.cacheDir, "renew.apk")
         var id: Int? = null
         return try {
@@ -258,6 +279,9 @@ class Updates(private val context: Context, http: OkHttpClient, check: ((File) -
         private const val NOT_NOW = Int.MIN_VALUE
         private const val SPARE = 20L * 1024 * 1024
         private const val NEWS_LARGEST = 64L * 1024
+
+        /** Downloads that were left behind. */
+        fun tidy(cache: File) { cache.listFiles { f -> f.name.startsWith("update") && f.name.endsWith(".apk") }?.forEach { it.delete() } }
 
         fun why(status: Int) = when (status) {
             PackageInstaller.STATUS_FAILURE_STORAGE -> Why.ROOM

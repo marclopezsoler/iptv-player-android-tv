@@ -52,7 +52,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         for (again in listOf(true, false)) try { db.openHelper.writableDatabase; return true } catch (e: android.database.SQLException) {
             if (!noRoom(e)) throw e
             // Pictures can be fetched again, and a little space is enough.
-            if (again) for (n in listOf("rewind", "images", "stills", "update.apk", "renew.apk")) cacheDir.resolve(n).deleteRecursively()
+            if (again) for (n in listOf("rewind", "images", "stills", "renew.apk")) cacheDir.resolve(n).deleteRecursively()
         }
         return false
     }
@@ -180,6 +180,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         prefs // before the database, whose absence tells that Stream is new here
+        Updates.tidy(cacheDir) // an update ends the app before it can tidy up
         scope.launch(Dispatchers.IO) { cacheDir.resolve("rewind").deleteRecursively() }
         open()
         begin { repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }

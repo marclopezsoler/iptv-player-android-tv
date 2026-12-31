@@ -88,7 +88,7 @@ class Hints(private val prefs: Prefs, private val nav: Navigator, val updates: U
                 // Too short to stop.
                 Updates.Step.CHECK -> return
                 // In Android's hands: it goes on without the card.
-                Updates.Step.ANDROID, Updates.Step.INSTALL -> Unit
+                Updates.Step.ANDROID, Updates.Step.INSTALL -> if ((updates?.state as? Updates.State.Working)?.late == true) updates.drop()
                 else -> updates?.drop()
             }
             else -> Unit
@@ -142,7 +142,7 @@ fun rememberHints(prefs: Prefs, nav: Navigator, newcomer: Boolean, ready: Boolea
         // Somebody who had a profile before this card existed is not new.
         if (prefs.tips.isEmpty()) prefs.tips = if (newcomer) "due" else "done"
         val installed = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
-        if (!renewed(prefs.updating, installed)) prefs.updating = ""
+        if (!renewed(prefs.updating, installed) && !app.updates.working) prefs.updating = ""
         Hints(prefs, nav, app.updates, app.scope)
     }
     // Android may be at work on it right now. Then this is not the new version yet.
@@ -241,6 +241,8 @@ private fun ColumnScope.StepsCard(hints: Hints, done: Boolean) {
     val answers = if (done) emptyList() else answers(at)
     LaunchedEffect(answers) { hints.turned() }
     val scope = rememberCoroutineScope()
+    // Its message may have come only after this card.
+    if (done) DisposableEffect(Unit) { onDispose { Bell.seen(app) } }
     LifecycleResumeEffect(Unit) { scope.launch { app.updates.back() }; onPauseOrDispose { app.updates.left() } }
     val title = when { done -> stringResource(R.string.up_done, installed); stopped != null -> stringResource(R.string.up_stopped); else -> stringResource(R.string.update_to, work?.found?.version.orEmpty()) }
     Row(Modifier.padding(bottom = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Ball(42.dp, tilt = if (rtl()) 9f else -9f); Text(title, style = Type.title) }

@@ -71,12 +71,19 @@ class StepsTest {
         u.fetch(found); u.next()
         assertEquals(Step.ANDROID, u.step); assertEquals(listOf<String?>("99.0"), tried)
         val id = context.packageManager.packageInstaller.mySessions.single().sessionId
+        fun android(status: Int) { context.sendBroadcast(Intent("${context.packageName}.INSTALL").setPackage(context.packageName).putExtra(PackageInstaller.EXTRA_SESSION_ID, id).putExtra(PackageInstaller.EXTRA_STATUS, status).putExtra(Intent.EXTRA_INTENT, Intent("android.asks"))); ShadowLooper.idleMainLooper() }
+        val opened = { org.robolectric.Shadows.shadowOf(context).nextStartedActivity?.action }
+        u.left(); android(PackageInstaller.STATUS_PENDING_USER_ACTION); assertNull("nobody is there to be asked", opened())
+        u.back(); assertEquals("android.asks", opened()); assertTrue(u.working)
         // Android's window came and went.
         u.back(); assertEquals("nobody left yet", Step.ANDROID, u.step)
         u.left(); val waiting = launch { u.back() }; delay(900); assertEquals(Step.INSTALL, u.step); waiting.cancel()
-        context.sendBroadcast(Intent("${context.packageName}.INSTALL").setPackage(context.packageName).putExtra(PackageInstaller.EXTRA_SESSION_ID, id).putExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE_ABORTED)); ShadowLooper.idleMainLooper()
+        android(PackageInstaller.STATUS_FAILURE_ABORTED)
         assertEquals(Why.REFUSED, u.why); assertNull(tried.last())
         u.next(); assertEquals(Step.YES, u.step); assertEquals("not downloaded again", 1, asked)
+        left().forEach { it.delete() }; u.next()
+        assertEquals("Android emptied the cache", 2, asked); assertEquals(Step.YES, u.step)
+        assertFalse("waiting for the viewer does not hold up the silent way", u.working)
         u.drop()
     }
 

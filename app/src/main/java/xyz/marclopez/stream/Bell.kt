@@ -105,7 +105,7 @@ class Bell : BroadcastReceiver() {
         /** The viewer started an update, which closed Stream. Not every Android opens it again. */
         fun renewed(app: StreamApp) {
             val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
-            if (!Hand.fingers(app) || !xyz.marclopez.stream.ui.renewed(app.prefs.updating, version) || !NotificationManagerCompat.from(app).areNotificationsEnabled()) return
+            if (app.front || !Hand.fingers(app) || !xyz.marclopez.stream.ui.renewed(app.prefs.updating, version) || !NotificationManagerCompat.from(app).areNotificationsEnabled()) return
             val c = app.spoken(); val m = app.getSystemService(NotificationManager::class.java)
             val open = PendingIntent.getActivity(app, 0, app.packageManager.getLaunchIntentForPackage(app.packageName) ?: return, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             m.createNotificationChannel(NotificationChannel(UPDATE, c.getString(R.string.check_updates), NotificationManager.IMPORTANCE_HIGH))
