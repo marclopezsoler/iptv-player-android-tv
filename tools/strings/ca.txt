@@ -51,7 +51,7 @@ free|Canals gratuïts
 free_desc|TV i ràdio en obert, sense compte
 free_pick|Tria un país
 free_note|Els enllaços provenen de %s i porten a les emissions dels mateixos canals. Pot ser que alguns no funcionin, o només dins del seu país.
-profile_name|Nom del perfil
+profile_name|Nom de la font
 server|Adreça del servidor
 username|Usuari
 password|Contrasenya
@@ -70,11 +70,11 @@ back|Enrere
 cancel|Cancel·la
 delete|Suprimeix
 delete_profile|Vols suprimir «%s»? També se'n suprimiran els preferits i l'historial.
-profiles|Perfils
-add_profile|Afegeix un perfil
+profiles|Fonts
+add_profile|Afegeix una font
 in_use|En ús
 edit|Edita
-switch_to|Fes servir aquest perfil
+switch_to|Fes servir aquesta font
 not_encrypted|Compte xifrat en aquest televisor. La connexió del proveïdor no està xifrada
 encrypted|Compte i connexió xifrats
 account|Compte
@@ -196,7 +196,7 @@ tv_help|Al mòbil, reprodueix alguna cosa i prem «%s». Tots dos han d'estar a 
 same_number|És el mateix número a les dues pantalles?
 matches|Sí, és el mateix
 playing_on|Reproduint a %s
-tv_lacks|La tele no ho ha trobat al seu perfil
+tv_lacks|La tele no ho ha trobat a les seves fonts
 tv_silent|La tele no ha respost
 arrive_title|Si s'envia alguna cosa mentre es reprodueix
 arrive_desc|El televisor pregunta abans de substituir el que es reprodueix, i també ho pot afegir a la multipantalla.
@@ -231,7 +231,7 @@ got_it|Entesos
 only_player|Stream només és un reproductor. Afegeix només el que tinguis dret a veure.
 sync|Sincronitza entre dispositius
 sync_desc|Preferits, llistes i on ho has deixat, per la teva Wi-Fi
-sync_help|Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen els perfils amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.
+sync_help|Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen les fonts amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.
 sync_home|Obre aquesta pantalla un cop a cada Wi-Fi on vulguis sincronitzar. A les altres, aquest dispositiu no busca els teus ni els respon.
 sync_never|Encara no s'ha sincronitzat
 sync_last|Última sincronització: %s
@@ -246,7 +246,7 @@ pin_enter|Escriu el PIN
 pin_different|Els dos PIN són diferents. Torna a començar.
 pin_wrong|PIN incorrecte. Intents restants: %d
 pin_wait|Massa intents incorrectes. Espera %s
-pin_forgotten|Un PIN oblidat no es pot recuperar. Hauries d'esborrar les dades de l'aplicació, i això també elimina els perfils, els preferits i l'historial.
+pin_forgotten|Un PIN oblidat no es pot recuperar. Hauries d'esborrar les dades de l'aplicació, i això també elimina les fonts, els preferits i l'historial.
 pin_change|Canvia el PIN
 pin_off|Desactiva el bloqueig amb PIN
 pin_off_ask|Tot el que està bloquejat quedarà obert a tothom. Les categories amagades continuen amagades, i els bloqueigs tornen si tornes a posar un PIN.
@@ -339,7 +339,7 @@ remind_desc|Prem la campana i tria una notificació, un calendari o més d'un.
 calendar_local|Només en aquest mòbil
 calendar_note|Activa els calendaris que vulguis fer servir. Quan poses un recordatori en aquest mòbil, tries on va. Els que poses a la tele van a tots aquests.
 move_out|Exporta
-move_out_desc|Els teus perfils amb els accessos, preferits, llistes, historial i configuració, per portar-los a un altre dispositiu
+move_out_desc|Les teves fonts amb els accessos, preferits, llistes, historial i configuració, per portar-los a un altre dispositiu
 move_left_out|No inclou: vídeos desats en aquest dispositiu, dispositius emparellats ni calendaris.
 move_in|Importa
 move_in_desc|Porta-ho tot des d’un altre dispositiu o un fitxer
@@ -364,7 +364,7 @@ h_startlast|Comença amb l'últim canal
 h_startlast_tv|Activa-ho i Stream s'obrirà amb l'últim canal que vas veure, com una tele normal.
 h_startlast_ph|Activa-ho i Stream s'obrirà amb l'últim canal que vas veure.
 h_profiles|Més d'una font
-h_profiles_tv|Afegeix canals gratuïts, un altre proveïdor o les teves pel·lícules. Cada font és un perfil, i aquí canvies de l'un a l'altre.
+h_profiles_tv|Afegeix canals gratuïts, un altre proveïdor o les teves pel·lícules. Cadascun és una font, i aquí canvies de l'una a l'altra.
 topic_live|TV en directe
 h_zap|Canviar de canal
 h_zap_tv|Mentre mires la tele, Amunt i Avall canvien de canal.
@@ -442,8 +442,8 @@ h_shelf|A la pantalla d'inici del televisor
 h_shelf_tv|Continua una pel·lícula des de la pantalla d'inici del televisor, abans d'obrir Stream.
 topic_files|Els meus fitxers
 h_addfiles|Mira les teves pel·lícules
-h_addfiles_tv|D'un ordinador de casa, una memòria USB o aquesta tele. Tria Afegeix un perfil i després Els meus fitxers.
-h_addfiles_ph|D'un ordinador de casa o d'aquest mòbil. Tria Afegeix un perfil i després Els meus fitxers.
+h_addfiles_tv|D'un ordinador de casa, una memòria USB o aquesta tele. Tria Afegeix una font i després Els meus fitxers.
+h_addfiles_ph|D'un ordinador de casa o d'aquest mòbil. Tria Afegeix una font i després Els meus fitxers.
 h_sharefiles|Comparteix-les entre dispositius
 h_sharefiles_tv|Obre una carpeta i tria «Comparteix amb els meus dispositius». Així el mòbil també les reprodueix.
 h_sharefiles_ph|Obre una carpeta i tria «Comparteix amb els meus dispositius». Així la tele reprodueix les pel·lícules d'aquest mòbil.
@@ -541,19 +541,19 @@ kids_pick|Què pot veure
 kids_pick_desc|%s només veu les categories activades aquí. Les noves queden desactivades fins que les activis.
 kids_none|Encara no s'ha triat res. Qui tingui el PIN ho pot triar a Configuració > Espectadors.
 kids_lock_ask|Vols bloquejar també els altres espectadors? Sense bloqueig, una criatura hi pot canviar i veure-ho tot.
-for_who|Qui el pot fer servir
+for_who|Qui la pot fer servir
 for_who_desc|«%s» només apareix als espectadors activats aquí. No se suprimeixen els preferits ni l'historial de ningú.
-for_last|%s no té cap altre perfil, així que aquest queda activat.
+for_last|%s no té cap altra font, així que aquesta queda activada.
 only_for|Només %s
 for_nobody|L'ha de tenir com a mínim un espectador.
 kids_news|Un espectador infantil només veu les categories que triïs. A Configuració > Espectadors.
-for_news|Tria quins espectadors tenen cada perfil. A Configuració > Perfils.
+for_news|Fins ara es deien «Perfils». Tria quins espectadors tenen cada font a Configuració > Fonts.
 open_as|Obre Stream com a
 open_as_any|Pregunta-ho cada vegada
 open_as_desc|Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.
 h_openas_tv|Tria't aquí i Stream deixa de preguntar qui mira. Només en aquest dispositiu.
 h_kids_tv|Afegeix aquí el teu fill o filla, tria'l i després «Infantil». Només veurà les categories que triïs.
-h_whose|Un perfil només per a alguns espectadors
-h_whose_tv|Tria un perfil aquí i després «Qui el pot fer servir». Qui estigui desactivat ja no el veu.
+h_whose|Una font només per a alguns espectadors
+h_whose_tv|Tria una font aquí i després «Qui la pot fer servir». Qui estigui desactivat ja no la veu.
 h_who|Qui és qui
 h_who_tv|Diversos espectadors? Obre això als dos dispositius, tria l'altre, després «Espectadors», i relaciona les persones.

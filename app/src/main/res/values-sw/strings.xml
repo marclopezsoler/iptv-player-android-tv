@@ -52,7 +52,7 @@
     <string name="free_desc">TV na redio za bure, bila akaunti</string>
     <string name="free_pick">Chagua nchi</string>
     <string name="free_note">Viungo vinatoka %s na vinaelekeza kwenye mitiririko ya watangazaji wenyewe. Huenda baadhi visifanye kazi, au vifanye kazi ndani ya nchi yao pekee.</string>
-    <string name="profile_name">Jina la wasifu</string>
+    <string name="profile_name">Jina la chanzo</string>
     <string name="server">Anwani ya seva</string>
     <string name="username">Jina la mtumiaji</string>
     <string name="password">Nenosiri</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Ghairi</string>
     <string name="delete">Futa</string>
     <string name="delete_profile">Ungependa kufuta “%s”? Vipendwa na historia yake pia vitafutwa.</string>
-    <string name="profiles">Wasifu</string>
-    <string name="add_profile">Ongeza wasifu</string>
+    <string name="profiles">Vyanzo</string>
+    <string name="add_profile">Ongeza chanzo</string>
     <string name="in_use">Unatumika</string>
     <string name="edit">Badilisha</string>
-    <string name="switch_to">Tumia wasifu huu</string>
+    <string name="switch_to">Tumia chanzo hiki</string>
     <string name="not_encrypted">Akaunti imesimbwa kwenye TV hii. Muunganisho wa mtoa huduma haujasimbwa</string>
     <string name="encrypted">Akaunti na muunganisho vimesimbwa</string>
     <string name="account">Akaunti</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Je, nambari ni ileile kwenye skrini zote mbili?</string>
     <string name="matches">Ndiyo, ni ileile</string>
     <string name="playing_on">Inacheza kwenye %s</string>
-    <string name="tv_lacks">TV haikuipata kwenye wasifu wake</string>
+    <string name="tv_lacks">TV haikuipata kwenye vyanzo vyake</string>
     <string name="tv_silent">TV haikujibu</string>
     <string name="arrive_title">Kitu kikitumwa wakati wa kucheza</string>
     <string name="arrive_desc">TV huuliza kabla ya kubadilisha kinachocheza, na inaweza kukiongeza kwenye Vituo vingi.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream ni kichezaji tu. Ongeza tu kile ulicho na haki ya kutazama.</string>
     <string name="sync">Sawazisha kati ya vifaa</string>
     <string name="sync_desc">Vipendwa, orodha na ulipoishia, kupitia Wi-Fi yako mwenyewe</string>
-    <string name="sync_help">Fungua skrini hii kwenye vifaa vyote viwili, kwenye Wi-Fi moja. Wasifu wenye taarifa sawa za kuingia husawazishwa, isipokuwa orodha za M3U. TV hujibu hata Stream ikiwa imefungwa.</string>
+    <string name="sync_help">Fungua skrini hii kwenye vifaa vyote viwili, kwenye Wi-Fi moja. Vyanzo vyenye taarifa sawa za kuingia husawazishwa, isipokuwa orodha za M3U. TV hujibu hata Stream ikiwa imefungwa.</string>
     <string name="sync_home">Fungua skrini hii mara moja kwenye kila Wi-Fi unayotaka kusawazisha. Kwenye nyingine, kifaa hiki hakitafuti vifaa vyako wala kuvijibu.</string>
     <string name="sync_never">Bado haijasawazishwa</string>
     <string name="sync_last">Ilisawazishwa mwisho: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN hizi mbili hazifanani. Anza tena.</string>
     <string name="pin_wrong">PIN si sahihi. Majaribio yaliyobaki: %d</string>
     <string name="pin_wait">Majaribio mengi yasiyo sahihi. Subiri %s</string>
-    <string name="pin_forgotten">PIN iliyosahaulika haiwezi kurejeshwa. Utalazimika kufuta data ya programu, jambo ambalo pia hufuta wasifu, vipendwa na historia.</string>
+    <string name="pin_forgotten">PIN iliyosahaulika haiwezi kurejeshwa. Utalazimika kufuta data ya programu, jambo ambalo pia hufuta vyanzo, vipendwa na historia.</string>
     <string name="pin_change">Badilisha PIN</string>
     <string name="pin_off">Zima kufuli ya PIN</string>
     <string name="pin_off_ask">Kila kilichofungwa kitakuwa wazi kwa yeyote. Aina zilizofichwa zitabaki zimefichwa, na kufuli zitarudi ukiweka PIN tena.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Kwenye simu hii tu</string>
     <string name="calendar_note">Washa kalenda unazotaka kutumia. Ukiweka kikumbusho kwenye simu hii, unachagua kiende wapi. Vilivyowekwa kwenye TV huenda kwenye zote hizi.</string>
     <string name="move_out">Hamisha nje</string>
-    <string name="move_out_desc">Wasifu wako pamoja na taarifa za kuingia, vipendwa, orodha, historia na mipangilio, ili kuhamishia kifaa kingine</string>
+    <string name="move_out_desc">Vyanzo vyako pamoja na taarifa za kuingia, vipendwa, orodha, historia na mipangilio, ili kuhamishia kifaa kingine</string>
     <string name="move_left_out">Haijumuishi: video zilizo kwenye kifaa hiki, vifaa vilivyooanishwa na kalenda.</string>
     <string name="move_in">Leta ndani</string>
     <string name="move_in_desc">Leta kila kitu kutoka kifaa kingine au faili</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Washa hii na Stream itafunguka kwenye chaneli uliyotazama mwisho, kama TV ya kawaida.</string>
     <string name="h_startlast_ph">Washa hii na Stream itafunguka kwenye chaneli uliyotazama mwisho.</string>
     <string name="h_profiles">Zaidi ya chanzo kimoja</string>
-    <string name="h_profiles_tv">Ongeza chaneli zisizolipishwa, mtoa huduma mwingine au filamu zako. Kila kimoja ni wasifu, na unabadilisha hapa.</string>
+    <string name="h_profiles_tv">Ongeza chaneli zisizolipishwa, mtoa huduma mwingine au filamu zako. Kila kimoja ni chanzo, na unabadilisha hapa.</string>
     <string name="topic_live">TV mubashara</string>
     <string name="h_zap">Badilisha chaneli</string>
     <string name="h_zap_tv">Unapotazama, Juu na Chini hubadilisha chaneli.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Endelea na filamu kutoka skrini ya kwanza ya TV yenyewe, kabla ya kufungua Stream.</string>
     <string name="topic_files">Faili zangu</string>
     <string name="h_addfiles">Cheza filamu zako mwenyewe</string>
-    <string name="h_addfiles_tv">Kutoka kompyuta ya nyumbani, hifadhi ya USB au TV hii. Chagua Ongeza wasifu, kisha Faili zangu.</string>
-    <string name="h_addfiles_ph">Kutoka kompyuta ya nyumbani au simu hii. Chagua Ongeza wasifu, kisha Faili zangu.</string>
+    <string name="h_addfiles_tv">Kutoka kompyuta ya nyumbani, hifadhi ya USB au TV hii. Chagua Ongeza chanzo, kisha Faili zangu.</string>
+    <string name="h_addfiles_ph">Kutoka kompyuta ya nyumbani au simu hii. Chagua Ongeza chanzo, kisha Faili zangu.</string>
     <string name="h_sharefiles">Zishiriki kati ya vifaa vyako</string>
     <string name="h_sharefiles_tv">Fungua folda na uchague “Shiriki na vifaa vyangu”. Kisha simu yako pia huzicheza.</string>
     <string name="h_sharefiles_ph">Fungua folda na uchague “Shiriki na vifaa vyangu”. Kisha TV hucheza filamu za simu hii.</string>
@@ -542,20 +542,20 @@
     <string name="kids_pick_desc">%s huona tu kategoria zilizowashwa hapa. Mpya hubaki zimezimwa hadi uziwashe.</string>
     <string name="kids_none">Hakuna kilichochaguliwa bado. Mwenye PIN anaweza kuchagua katika Mipangilio &gt; Watazamaji.</string>
     <string name="kids_lock_ask">Ufunge watazamaji wengine pia? Bila kufuli, mtoto anaweza kuhamia kwao na kuona kila kitu.</string>
-    <string name="for_who">Nani anaweza kuutumia</string>
+    <string name="for_who">Nani anaweza kukitumia</string>
     <string name="for_who_desc">“%s” huonekana tu kwa watazamaji waliowashwa hapa. Vipendwa na historia ya yeyote havifutwi.</string>
-    <string name="for_last">%s hana wasifu mwingine, kwa hiyo huu unabaki umewashwa.</string>
+    <string name="for_last">%s hana chanzo kingine, kwa hiyo hiki kinabaki kimewashwa.</string>
     <string name="only_for">%s pekee</string>
-    <string name="for_nobody">Angalau mtazamaji mmoja lazima awe nao.</string>
+    <string name="for_nobody">Angalau mtazamaji mmoja lazima awe nacho.</string>
     <string name="kids_news">Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio &gt; Watazamaji.</string>
-    <string name="for_news">Chagua watazamaji walio na kila wasifu. Katika Mipangilio &gt; Wasifu.</string>
+    <string name="for_news">Hadi sasa viliitwa “Wasifu”. Chagua watazamaji walio na kila chanzo katika Mipangilio &gt; Vyanzo.</string>
     <string name="open_as">Fungua Stream kama</string>
     <string name="open_as_any">Uliza kila mara</string>
     <string name="open_as_desc">Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.</string>
     <string name="h_openas_tv">Jichague hapa na Stream itaacha kuuliza nani anatazama. Kwenye kifaa hiki pekee.</string>
     <string name="h_kids_tv">Ongeza mtoto wako hapa, mchague, kisha “Kwa watoto”. Ataona tu kategoria unazochagua.</string>
-    <string name="h_whose">Wasifu kwa baadhi ya watazamaji tu</string>
-    <string name="h_whose_tv">Chagua wasifu hapa, kisha “Nani anaweza kuutumia”. Aliyezimwa hauoni tena.</string>
+    <string name="h_whose">Chanzo kwa baadhi ya watazamaji tu</string>
+    <string name="h_whose_tv">Chagua chanzo hapa, kisha “Nani anaweza kukitumia”. Aliyezimwa hakioni tena.</string>
     <string name="h_who">Nani ni nani</string>
     <string name="h_who_tv">Watazamaji kadhaa? Fungua hii kwenye vifaa vyote viwili, chagua kile kingine, kisha “Watazamaji”, na ulinganishe watu.</string>
 </resources>

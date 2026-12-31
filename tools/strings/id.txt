@@ -51,7 +51,7 @@ free|Channel gratis
 free_desc|TV dan radio gratis, tanpa akun
 free_pick|Pilih negara
 free_note|Link berasal dari %s dan mengarah ke streaming milik stasiun penyiarannya sendiri. Sebagian mungkin tidak berfungsi, atau hanya bisa diputar di negaranya.
-profile_name|Nama profil
+profile_name|Nama sumber
 server|Alamat server
 username|Nama pengguna
 password|Sandi
@@ -70,11 +70,11 @@ back|Kembali
 cancel|Batal
 delete|Hapus
 delete_profile|Hapus “%s”? Favorit dan histori tontonannya juga akan dihapus.
-profiles|Profil
-add_profile|Tambahkan profil
+profiles|Sumber
+add_profile|Tambahkan sumber
 in_use|Sedang digunakan
 edit|Edit
-switch_to|Gunakan profil ini
+switch_to|Gunakan sumber ini
 not_encrypted|Akun dienkripsi di TV ini. Koneksi penyedia tidak dienkripsi
 encrypted|Akun dan koneksi dienkripsi
 account|Akun
@@ -196,7 +196,7 @@ tv_help|Di ponsel, putar sesuatu lalu tekan “%s”. Keduanya harus di Wi-Fi ya
 same_number|Apakah nomornya sama di kedua layar?
 matches|Ya, sama
 playing_on|Diputar di %s
-tv_lacks|TV tidak menemukannya di profilnya
+tv_lacks|TV tidak menemukannya di sumbernya
 tv_silent|TV tidak merespons
 arrive_title|Jika ada kiriman saat memutar
 arrive_desc|TV bertanya sebelum mengganti yang sedang diputar, dan bisa menambahkannya ke multitampilan.
@@ -231,7 +231,7 @@ got_it|Mengerti
 only_player|Stream hanyalah pemutar. Tambahkan hanya yang berhak Anda tonton.
 sync|Sinkronkan antarperangkat
 sync_desc|Favorit, daftar, dan posisi terakhir, lewat Wi-Fi Anda sendiri
-sync_help|Buka layar ini di kedua perangkat, di Wi-Fi yang sama. Profil dengan login yang sama disinkronkan, kecuali playlist M3U. TV tetap merespons saat Stream ditutup.
+sync_help|Buka layar ini di kedua perangkat, di Wi-Fi yang sama. Sumber dengan login yang sama disinkronkan, kecuali playlist M3U. TV tetap merespons saat Stream ditutup.
 sync_home|Buka layar ini sekali di setiap Wi-Fi tempat Anda ingin menyinkronkan. Di Wi-Fi lain, perangkat ini tidak mencari perangkat Anda dan tidak menjawabnya.
 sync_never|Belum disinkronkan
 sync_last|Terakhir disinkronkan: %s
@@ -246,7 +246,7 @@ pin_enter|Masukkan PIN
 pin_different|Kedua PIN berbeda. Mulai lagi.
 pin_wrong|PIN salah. Sisa percobaan: %d
 pin_wait|Terlalu banyak percobaan salah. Tunggu %s
-pin_forgotten|PIN yang terlupa tidak dapat dipulihkan. Anda harus menghapus data aplikasi, yang juga menghapus profil, favorit, dan histori.
+pin_forgotten|PIN yang terlupa tidak dapat dipulihkan. Anda harus menghapus data aplikasi, yang juga menghapus sumber, favorit, dan histori.
 pin_change|Ubah PIN
 pin_off|Nonaktifkan kunci PIN
 pin_off_ask|Semua yang terkunci akan terbuka bagi siapa saja. Kategori tersembunyi tetap tersembunyi, dan kunci akan kembali jika Anda menyetel PIN lagi.
@@ -339,7 +339,7 @@ remind_desc|Tekan lonceng, lalu pilih notifikasi, satu kalender, atau beberapa.
 calendar_local|Hanya di ponsel ini
 calendar_note|Aktifkan kalender yang ingin digunakan. Saat menyetel pengingat di ponsel ini, Anda memilih ke mana pengingat itu masuk. Yang disetel di TV masuk ke semua kalender ini.
 move_out|Ekspor
-move_out_desc|Profil Anda beserta login, favorit, daftar, riwayat, dan pengaturan, untuk dipindahkan ke perangkat lain
+move_out_desc|Sumber Anda beserta login, favorit, daftar, riwayat, dan pengaturan, untuk dipindahkan ke perangkat lain
 move_left_out|Tidak termasuk: video di perangkat ini, perangkat yang disandingkan, dan kalender.
 move_in|Impor
 move_in_desc|Bawa semuanya dari perangkat lain atau dari file
@@ -364,7 +364,7 @@ h_startlast|Mulai dengan saluran terakhir
 h_startlast_tv|Aktifkan ini dan Stream terbuka di saluran yang terakhir Anda tonton, seperti TV biasa.
 h_startlast_ph|Aktifkan ini dan Stream terbuka di saluran yang terakhir Anda tonton.
 h_profiles|Lebih dari satu sumber
-h_profiles_tv|Tambahkan channel gratis, penyedia lain, atau film Anda sendiri. Masing-masing menjadi profil, dan Anda beralih di sini.
+h_profiles_tv|Tambahkan channel gratis, penyedia lain, atau film Anda sendiri. Masing-masing menjadi sumber, dan Anda beralih di sini.
 topic_live|TV live
 h_zap|Ganti channel
 h_zap_tv|Saat menonton, Atas dan Bawah mengganti channel.
@@ -442,8 +442,8 @@ h_shelf|Di layar utama TV
 h_shelf_tv|Lanjutkan film langsung dari layar utama TV, sebelum membuka Stream.
 topic_files|File saya
 h_addfiles|Putar film Anda sendiri
-h_addfiles_tv|Dari komputer di rumah, drive USB, atau TV ini. Pilih Tambahkan profil, lalu File saya.
-h_addfiles_ph|Dari komputer di rumah atau ponsel ini. Pilih Tambahkan profil, lalu File saya.
+h_addfiles_tv|Dari komputer di rumah, drive USB, atau TV ini. Pilih Tambahkan sumber, lalu File saya.
+h_addfiles_ph|Dari komputer di rumah atau ponsel ini. Pilih Tambahkan sumber, lalu File saya.
 h_sharefiles|Bagikan antarperangkat Anda
 h_sharefiles_tv|Buka folder lalu pilih “Bagikan ke perangkat saya”. Setelah itu ponsel Anda juga bisa memutarnya.
 h_sharefiles_ph|Buka folder lalu pilih “Bagikan ke perangkat saya”. Setelah itu TV bisa memutar film dari ponsel ini.
@@ -543,17 +543,17 @@ kids_none|Belum ada yang dipilih. Orang yang tahu PIN bisa memilihnya di Setelan
 kids_lock_ask|Kunci penonton lain juga? Tanpa kunci, anak bisa beralih ke mereka dan melihat semuanya.
 for_who|Siapa yang bisa memakainya
 for_who_desc|“%s” hanya muncul bagi penonton yang diaktifkan di sini. Favorit dan histori siapa pun tidak dihapus.
-for_last|%s tidak punya profil lain, jadi yang ini tetap aktif.
+for_last|%s tidak punya sumber lain, jadi yang ini tetap aktif.
 only_for|Hanya %s
 for_nobody|Setidaknya satu penonton harus memilikinya.
 kids_news|Penonton untuk anak hanya melihat kategori yang Anda pilih. Di Setelan > Penonton.
-for_news|Pilih penonton mana yang memiliki setiap profil. Di Setelan > Profil.
+for_news|Sebelumnya bernama “Profil”. Pilih penonton mana yang memiliki setiap sumber di Setelan > Sumber.
 open_as|Buka Stream sebagai
 open_as_any|Selalu tanyakan
 open_as_desc|Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.
 h_openas_tv|Pilih diri Anda di sini dan Stream tidak lagi bertanya siapa yang menonton. Hanya di perangkat ini.
 h_kids_tv|Tambahkan anak Anda di sini, pilih namanya, lalu “Untuk anak”. Ia hanya melihat kategori yang Anda pilih.
-h_whose|Profil untuk sebagian penonton saja
-h_whose_tv|Pilih profil di sini, lalu “Siapa yang bisa memakainya”. Yang dinonaktifkan tidak melihatnya lagi.
+h_whose|Sumber untuk sebagian penonton saja
+h_whose_tv|Pilih sumber di sini, lalu “Siapa yang bisa memakainya”. Yang dinonaktifkan tidak melihatnya lagi.
 h_who|Siapa itu siapa
 h_who_tv|Ada beberapa penonton? Buka ini di kedua perangkat, pilih perangkat lainnya, lalu “Penonton”, dan cocokkan orangnya.

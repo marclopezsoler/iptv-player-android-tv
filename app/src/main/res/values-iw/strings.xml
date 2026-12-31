@@ -52,7 +52,7 @@
     <string name="free_desc">טלוויזיה ורדיו בחינם, בלי חשבון</string>
     <string name="free_pick">בחירת מדינה</string>
     <string name="free_note">הקישורים מגיעים מ-%s ומובילים לשידורים של הערוצים עצמם. ייתכן שחלקם לא יפעלו, או יפעלו רק במדינה שלהם.</string>
-    <string name="profile_name">שם הפרופיל</string>
+    <string name="profile_name">שם המקור</string>
     <string name="server">כתובת השרת</string>
     <string name="username">שם משתמש</string>
     <string name="password">סיסמה</string>
@@ -71,11 +71,11 @@
     <string name="cancel">ביטול</string>
     <string name="delete">מחיקה</string>
     <string name="delete_profile">למחוק את ״%s״? גם המועדפים והיסטוריית הצפייה יימחקו.</string>
-    <string name="profiles">פרופילים</string>
-    <string name="add_profile">הוספת פרופיל</string>
+    <string name="profiles">מקורות</string>
+    <string name="add_profile">הוספת מקור</string>
     <string name="in_use">בשימוש</string>
     <string name="edit">עריכה</string>
-    <string name="switch_to">שימוש בפרופיל הזה</string>
+    <string name="switch_to">שימוש במקור הזה</string>
     <string name="not_encrypted">החשבון מוצפן בטלוויזיה הזו. החיבור של הספק אינו מוצפן</string>
     <string name="encrypted">החשבון והחיבור מוצפנים</string>
     <string name="account">חשבון</string>
@@ -197,7 +197,7 @@
     <string name="same_number">האם אותו מספר מופיע בשני המסכים?</string>
     <string name="matches">כן, אותו מספר</string>
     <string name="playing_on">מופעל ב-%s</string>
-    <string name="tv_lacks">הטלוויזיה לא מצאה את זה בפרופיל שלה</string>
+    <string name="tv_lacks">הטלוויזיה לא מצאה את זה במקורות שלה</string>
     <string name="tv_silent">הטלוויזיה לא הגיבה</string>
     <string name="arrive_title">אם נשלח משהו בזמן הפעלה</string>
     <string name="arrive_desc">הטלוויזיה שואלת לפני שהיא מחליפה את מה שמוצג, ויכולה להוסיף לריבוי ערוצים.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">‏Stream הוא רק נגן. יש להוסיף רק תוכן שמותר לך לצפות בו.</string>
     <string name="sync">סנכרון בין מכשירים</string>
     <string name="sync_desc">מועדפים, רשימות והמקום שבו עצרת, דרך ה-Wi-Fi שלך</string>
-    <string name="sync_help">יש לפתוח את המסך הזה בשני המכשירים, באותה רשת Wi-Fi. פרופילים עם אותם פרטי כניסה מסונכרנים, מלבד רשימות M3U. הטלוויזיה עונה גם כש-Stream סגור.</string>
+    <string name="sync_help">יש לפתוח את המסך הזה בשני המכשירים, באותה רשת Wi-Fi. מקורות עם אותם פרטי כניסה מסונכרנים, מלבד רשימות M3U. הטלוויזיה עונה גם כש-Stream סגור.</string>
     <string name="sync_home">פתחו את המסך הזה פעם אחת בכל רשת Wi-Fi שבה תרצו לסנכרן. ברשתות אחרות המכשיר הזה לא מחפש את המכשירים שלכם ולא עונה להם.</string>
     <string name="sync_never">עדיין לא סונכרן</string>
     <string name="sync_last">סנכרון אחרון: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">שני הקודים שונים. יש להתחיל מחדש.</string>
     <string name="pin_wrong">קוד PIN שגוי. ניסיונות שנותרו: %d</string>
     <string name="pin_wait">יותר מדי ניסיונות שגויים. יש להמתין %s</string>
-    <string name="pin_forgotten">אי אפשר לשחזר קוד PIN שנשכח. יהיה צורך לנקות את נתוני האפליקציה, וזה מוחק גם את הפרופילים, המועדפים וההיסטוריה.</string>
+    <string name="pin_forgotten">אי אפשר לשחזר קוד PIN שנשכח. יהיה צורך לנקות את נתוני האפליקציה, וזה מוחק גם את המקורות, המועדפים וההיסטוריה.</string>
     <string name="pin_change">שינוי קוד PIN</string>
     <string name="pin_off">כיבוי הנעילה בקוד PIN</string>
     <string name="pin_off_ask">כל מה שנעול יהיה פתוח לכולם. קטגוריות מוסתרות יישארו מוסתרות, והנעילות יחזרו אם יוגדר שוב קוד PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">רק בטלפון הזה</string>
     <string name="calendar_note">מפעילים את היומנים שרוצים להשתמש בהם. כשמגדירים תזכורת בטלפון הזה, בוחרים לאן היא תגיע. תזכורות מהטלוויזיה מגיעות לכולם.</string>
     <string name="move_out">ייצוא</string>
-    <string name="move_out_desc">הפרופילים שלך עם פרטי ההתחברות, מועדפים, רשימות, היסטוריה והגדרות, להעברה למכשיר אחר</string>
+    <string name="move_out_desc">המקורות שלך עם פרטי ההתחברות, מועדפים, רשימות, היסטוריה והגדרות, להעברה למכשיר אחר</string>
     <string name="move_left_out">לא כלול: סרטונים שבמכשיר הזה, מכשירים מותאמים ויומנים.</string>
     <string name="move_in">ייבוא</string>
     <string name="move_in_desc">העבירו הכול ממכשיר אחר או מקובץ</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">הפעילו את זה ו-Stream ייפתח בערוץ האחרון שבו צפיתם, כמו טלוויזיה רגילה.</string>
     <string name="h_startlast_ph">הפעילו את זה ו-Stream ייפתח בערוץ האחרון שבו צפיתם.</string>
     <string name="h_profiles">יותר ממקור אחד</string>
-    <string name="h_profiles_tv">הוסיפו ערוצים בחינם, ספק נוסף או סרטים משלכם. כל אחד הוא פרופיל, וכאן מחליפים ביניהם.</string>
+    <string name="h_profiles_tv">הוסיפו ערוצים בחינם, ספק נוסף או סרטים משלכם. כל אחד הוא מקור, וכאן מחליפים ביניהם.</string>
     <string name="topic_live">שידור חי</string>
     <string name="h_zap">החלפת ערוץ</string>
     <string name="h_zap_tv">בזמן צפייה, למעלה ולמטה מחליפים ערוץ.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">המשיכו סרט ממסך הבית של הטלוויזיה עצמה, עוד לפני שפותחים את Stream.</string>
     <string name="topic_files">הקבצים שלי</string>
     <string name="h_addfiles">הפעלת סרטים משלכם</string>
-    <string name="h_addfiles_tv">ממחשב בבית, מכונן USB או מהטלוויזיה הזו. בחרו ״הוספת פרופיל״ ואז ״הקבצים שלי״.</string>
-    <string name="h_addfiles_ph">ממחשב בבית או מהטלפון הזה. בחרו ״הוספת פרופיל״ ואז ״הקבצים שלי״.</string>
+    <string name="h_addfiles_tv">ממחשב בבית, מכונן USB או מהטלוויזיה הזו. בחרו ״הוספת מקור״ ואז ״הקבצים שלי״.</string>
+    <string name="h_addfiles_ph">ממחשב בבית או מהטלפון הזה. בחרו ״הוספת מקור״ ואז ״הקבצים שלי״.</string>
     <string name="h_sharefiles">שיתוף בין המכשירים שלכם</string>
     <string name="h_sharefiles_tv">פתחו תיקייה ובחרו ״שיתוף עם המכשירים שלי״. כך גם הטלפון יוכל להפעיל אותם.</string>
     <string name="h_sharefiles_ph">פתחו תיקייה ובחרו ״שיתוף עם המכשירים שלי״. כך הטלוויזיה תפעיל את הסרטים מהטלפון הזה.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">לנעול גם את הצופים האחרים? בלי נעילה, ילד יכול לעבור אליהם ולראות הכול.</string>
     <string name="for_who">מי יכול להשתמש</string>
     <string name="for_who_desc">״%s״ מופיע רק לצופים שמופעלים כאן. המועדפים וההיסטוריה של כולם נשמרים.</string>
-    <string name="for_last">אין פרופיל אחר עבור %s, ולכן זה נשאר מופעל.</string>
+    <string name="for_last">אין מקור אחר עבור %s, ולכן זה נשאר מופעל.</string>
     <string name="only_for">רק %s</string>
     <string name="for_nobody">הוא חייב להיות זמין לפחות לצופה אחד.</string>
     <string name="kids_news">צופה לילדים רואה רק את הקטגוריות שבחרתם. תחת הגדרות ‹ צופים.</string>
-    <string name="for_news">בחרו לאילו צופים יש כל פרופיל. תחת הגדרות ‹ פרופילים.</string>
+    <string name="for_news">עד עכשיו השם היה \"פרופילים\". בחרו לאילו צופים יש כל מקור תחת הגדרות ‹ מקורות.</string>
     <string name="open_as">פתיחת Stream בתור</string>
     <string name="open_as_any">לשאול בכל פעם</string>
     <string name="open_as_desc">רק במכשיר הזה. צופה נעול עדיין דורש קוד PIN.</string>
     <string name="h_openas_tv">בחרו את עצמכם כאן ו-Stream יפסיק לשאול מי צופה. רק במכשיר הזה.</string>
     <string name="h_kids_tv">הוסיפו כאן את הילד או הילדה, בחרו בהם ואז \"לילדים\". הם יראו רק את הקטגוריות שתבחרו.</string>
-    <string name="h_whose">פרופיל רק לחלק מהצופים</string>
-    <string name="h_whose_tv">בחרו כאן פרופיל ואז \"מי יכול להשתמש\". מי שכבוי כבר לא רואה אותו.</string>
+    <string name="h_whose">מקור רק לחלק מהצופים</string>
+    <string name="h_whose_tv">בחרו כאן מקור ואז \"מי יכול להשתמש\". מי שכבוי כבר לא רואה אותו.</string>
     <string name="h_who">מי זה מי</string>
     <string name="h_who_tv">כמה צופים? פתחו את זה בשני המכשירים, בחרו את המכשיר השני, אז \"צופים\", והתאימו בין האנשים.</string>
 </resources>

@@ -51,7 +51,7 @@ free|Brezplačni kanali
 free_desc|Prosto dostopna TV in radio, brez računa
 free_pick|Izberite državo
 free_note|Vir povezav: %s. Vodijo do prenosov samih televizijskih in radijskih postaj. Nekatere morda ne delujejo ali pa delujejo samo v svoji državi.
-profile_name|Ime profila
+profile_name|Ime vira
 server|Naslov strežnika
 username|Uporabniško ime
 password|Geslo
@@ -69,12 +69,12 @@ retry|Poskusi znova
 back|Nazaj
 cancel|Prekliči
 delete|Izbriši
-delete_profile|Želite izbrisati »%s«? Izbrisani bodo tudi priljubljene vsebine in zgodovina tega profila.
-profiles|Profili
-add_profile|Dodaj profil
+delete_profile|Želite izbrisati »%s«? Izbrisani bodo tudi priljubljene vsebine in zgodovina tega vira.
+profiles|Viri
+add_profile|Dodaj vir
 in_use|V uporabi
 edit|Uredi
-switch_to|Uporabi ta profil
+switch_to|Uporabi ta vir
 not_encrypted|Račun je na tem televizorju šifriran. Povezava ponudnika ni šifrirana
 encrypted|Račun in povezava sta šifrirana
 account|Račun
@@ -196,7 +196,7 @@ tv_help|V telefonu nekaj predvajajte in pritisnite »%s«. Oba morata biti v ist
 same_number|Je na obeh zaslonih ista številka?
 matches|Da, ista je
 playing_on|Predvaja se na %s
-tv_lacks|Televizor tega ni našel v svojem profilu
+tv_lacks|Televizor tega ni našel v svojih virih
 tv_silent|Televizor ni odgovoril
 arrive_title|Če je med predvajanjem kaj poslano
 arrive_desc|Televizor vpraša, preden zamenja, kar se predvaja, in lahko to doda v Več kanalov.
@@ -231,7 +231,7 @@ got_it|Razumem
 only_player|Stream je samo predvajalnik. Dodajte samo tisto, kar imate pravico gledati.
 sync|Sinhronizacija med napravami
 sync_desc|Priljubljene, seznami in kje ste ostali, prek vašega omrežja Wi-Fi
-sync_help|Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se profili z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.
+sync_help|Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se viri z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.
 sync_home|Odprite ta zaslon enkrat v vsakem omrežju Wi-Fi, kjer želite sinhronizirati. V drugih ta naprava ne išče vaših naprav in jim ne odgovarja.
 sync_never|Še ni sinhronizirano
 sync_last|Zadnja sinhronizacija: %s
@@ -246,7 +246,7 @@ pin_enter|Vnesite PIN
 pin_different|PIN-a se razlikujeta. Začnite znova.
 pin_wrong|Napačen PIN. Preostali poskusi: %d
 pin_wait|Preveč napačnih poskusov. Počakajte %s
-pin_forgotten|Pozabljenega PIN-a ni mogoče obnoviti. Izbrisati bi morali podatke aplikacije, s tem pa tudi profile, priljubljene in zgodovino.
+pin_forgotten|Pozabljenega PIN-a ni mogoče obnoviti. Izbrisati bi morali podatke aplikacije, s tem pa tudi vire, priljubljene in zgodovino.
 pin_change|Spremeni PIN
 pin_off|Izklopi zaklep s PIN-om
 pin_off_ask|Vse zaklenjeno bo dostopno vsakomur. Skrite kategorije ostanejo skrite, zaklepi pa se vrnejo, če znova nastavite PIN.
@@ -339,7 +339,7 @@ remind_desc|Pritisnite zvonec in izberite obvestilo, koledar ali več njih.
 calendar_local|Samo v tem telefonu
 calendar_note|Vklopite koledarje, ki jih želite uporabljati. Ko nastavite opomnik v tem telefonu, izberete, kam gre. Tisti s televizorja gredo v vse te.
 move_out|Izvozi
-move_out_desc|Vaši profili s prijavami, priljubljene, seznami, zgodovina in nastavitve, za prenos v drugo napravo
+move_out_desc|Vaši viri s prijavami, priljubljene, seznami, zgodovina in nastavitve, za prenos v drugo napravo
 move_left_out|Ni vključeno: videi v tej napravi, seznanjene naprave in koledarji.
 move_in|Uvozi
 move_in_desc|Prenesite vse iz druge naprave ali datoteke
@@ -364,7 +364,7 @@ h_startlast|Začni z zadnjim kanalom
 h_startlast_tv|Vklopite to in Stream se odpre na kanalu, ki ste ga nazadnje gledali, kot običajen televizor.
 h_startlast_ph|Vklopite to in Stream se odpre na kanalu, ki ste ga nazadnje gledali.
 h_profiles|Več kot en vir
-h_profiles_tv|Dodajte brezplačne kanale, drugega ponudnika ali svoje filme. Vsak je profil, tukaj pa preklapljate.
+h_profiles_tv|Dodajte brezplačne kanale, drugega ponudnika ali svoje filme. Vsak je vir, tukaj pa preklapljate.
 topic_live|V živo
 h_zap|Menjava kanala
 h_zap_tv|Med gledanjem Gor in Dol menjata kanal.
@@ -442,8 +442,8 @@ h_shelf|Na začetnem zaslonu televizorja
 h_shelf_tv|Nadaljujte film z začetnega zaslona samega televizorja, še preden odprete Stream.
 topic_files|Moje datoteke
 h_addfiles|Predvajajte svoje filme
-h_addfiles_tv|Iz računalnika doma, s ključka USB ali tega televizorja. Izberite Dodaj profil, nato Moje datoteke.
-h_addfiles_ph|Iz računalnika doma ali tega telefona. Izberite Dodaj profil, nato Moje datoteke.
+h_addfiles_tv|Iz računalnika doma, s ključka USB ali tega televizorja. Izberite Dodaj vir, nato Moje datoteke.
+h_addfiles_ph|Iz računalnika doma ali tega telefona. Izberite Dodaj vir, nato Moje datoteke.
 h_sharefiles|Delite jih med svojimi napravami
 h_sharefiles_tv|Odprite mapo in izberite »Deli z mojimi napravami«. Potem jih predvaja tudi telefon.
 h_sharefiles_ph|Odprite mapo in izberite »Deli z mojimi napravami«. Potem televizor predvaja filme s tega telefona.
@@ -543,17 +543,17 @@ kids_none|Nič še ni izbrano. Kdor pozna PIN, lahko izbere v Nastavitve > Gleda
 kids_lock_ask|Zaklenem tudi druge gledalce? Brez zaklepa lahko otrok preklopi nanje in vidi vse.
 for_who|Kdo ga lahko uporablja
 for_who_desc|»%s« se prikaže samo gledalcem, vklopljenim tukaj. Priljubljene vsebine in zgodovina se nikomur ne izbrišejo.
-for_last|%s nima drugega profila, zato ta ostane vklopljen.
+for_last|%s nima drugega vira, zato ta ostane vklopljen.
 only_for|Samo %s
 for_nobody|Imeti ga mora vsaj en gledalec.
 kids_news|Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve > Gledalci.
-for_news|Izberite, kateri gledalci imajo posamezen profil. V Nastavitve > Profili.
+for_news|Doslej so se imenovali »Profili«. Izberite, kateri gledalci imajo posamezen vir, v Nastavitve > Viri.
 open_as|Odpri Stream kot
 open_as_any|Vprašaj vsakič
 open_as_desc|Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.
 h_openas_tv|Izberite tukaj sebe in Stream ne sprašuje več, kdo gleda. Samo v tej napravi.
 h_kids_tv|Dodajte tukaj svojega otroka, izberite ga in nato »Za otroke«. Vidi samo kategorije, ki jih izberete.
-h_whose|Profil samo za nekatere gledalce
-h_whose_tv|Izberite tukaj profil in nato »Kdo ga lahko uporablja«. Kdor je izklopljen, ga ne vidi več.
+h_whose|Vir samo za nekatere gledalce
+h_whose_tv|Izberite tukaj vir in nato »Kdo ga lahko uporablja«. Kdor je izklopljen, ga ne vidi več.
 h_who|Kdo je kdo
 h_who_tv|Več gledalcev? Odprite to v obeh napravah, izberite drugo, nato »Gledalci«, in povežite osebe.

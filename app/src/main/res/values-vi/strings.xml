@@ -52,7 +52,7 @@
     <string name="free_desc">Truyền hình và radio miễn phí, không cần tài khoản</string>
     <string name="free_pick">Chọn quốc gia</string>
     <string name="free_note">Các đường liên kết lấy từ %s và dẫn đến luồng phát của chính các đài. Một số có thể không hoạt động hoặc chỉ xem được tại quốc gia của đài.</string>
-    <string name="profile_name">Tên hồ sơ</string>
+    <string name="profile_name">Tên nguồn</string>
     <string name="server">Địa chỉ máy chủ</string>
     <string name="username">Tên người dùng</string>
     <string name="password">Mật khẩu</string>
@@ -70,12 +70,12 @@
     <string name="back">Quay lại</string>
     <string name="cancel">Hủy</string>
     <string name="delete">Xóa</string>
-    <string name="delete_profile">Xóa “%s”? Mục yêu thích và nhật ký xem của hồ sơ này cũng sẽ bị xóa.</string>
-    <string name="profiles">Hồ sơ</string>
-    <string name="add_profile">Thêm hồ sơ</string>
+    <string name="delete_profile">Xóa “%s”? Mục yêu thích và nhật ký xem của nguồn này cũng sẽ bị xóa.</string>
+    <string name="profiles">Nguồn</string>
+    <string name="add_profile">Thêm nguồn</string>
     <string name="in_use">Đang dùng</string>
     <string name="edit">Chỉnh sửa</string>
-    <string name="switch_to">Dùng hồ sơ này</string>
+    <string name="switch_to">Dùng nguồn này</string>
     <string name="not_encrypted">Tài khoản được mã hóa trên TV này. Kết nối của nhà cung cấp không được mã hóa</string>
     <string name="encrypted">Tài khoản và kết nối được mã hóa</string>
     <string name="account">Tài khoản</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Số trên hai màn hình có giống nhau không?</string>
     <string name="matches">Có, giống nhau</string>
     <string name="playing_on">Đang phát trên %s</string>
-    <string name="tv_lacks">TV không tìm thấy nội dung này trong hồ sơ của nó</string>
+    <string name="tv_lacks">TV không tìm thấy nội dung này trong các nguồn của nó</string>
     <string name="tv_silent">TV không phản hồi</string>
     <string name="arrive_title">Nếu có nội dung gửi đến khi đang phát</string>
     <string name="arrive_desc">TV hỏi trước khi thay nội dung đang phát, và có thể thêm vào Nhiều kênh.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream chỉ là trình phát. Chỉ thêm những gì bạn có quyền xem.</string>
     <string name="sync">Đồng bộ giữa các thiết bị</string>
     <string name="sync_desc">Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn</string>
-    <string name="sync_help">Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các hồ sơ có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.</string>
+    <string name="sync_help">Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các nguồn có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.</string>
     <string name="sync_home">Mở màn hình này một lần trên mỗi mạng Wi-Fi mà bạn muốn đồng bộ. Trên mạng khác, thiết bị này không tìm và cũng không trả lời các thiết bị của bạn.</string>
     <string name="sync_never">Chưa đồng bộ</string>
     <string name="sync_last">Đồng bộ lần cuối: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Hai mã PIN không khớp. Hãy bắt đầu lại.</string>
     <string name="pin_wrong">Sai mã PIN. Số lần thử còn lại: %d</string>
     <string name="pin_wait">Nhập sai quá nhiều lần. Hãy đợi %s</string>
-    <string name="pin_forgotten">Không thể khôi phục mã PIN đã quên. Bạn sẽ phải xóa dữ liệu ứng dụng, việc này cũng xóa hồ sơ, mục yêu thích và nhật ký xem.</string>
+    <string name="pin_forgotten">Không thể khôi phục mã PIN đã quên. Bạn sẽ phải xóa dữ liệu ứng dụng, việc này cũng xóa nguồn, mục yêu thích và nhật ký xem.</string>
     <string name="pin_change">Đổi mã PIN</string>
     <string name="pin_off">Tắt khóa bằng mã PIN</string>
     <string name="pin_off_ask">Mọi thứ đang khóa sẽ mở cho bất kỳ ai. Danh mục đã ẩn vẫn ẩn, và các khóa sẽ trở lại nếu bạn đặt lại mã PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Chỉ trên điện thoại này</string>
     <string name="calendar_note">Bật những lịch bạn muốn dùng. Khi đặt lời nhắc trên điện thoại này, bạn chọn nơi lưu. Lời nhắc đặt trên TV sẽ vào tất cả các lịch này.</string>
     <string name="move_out">Xuất</string>
-    <string name="move_out_desc">Hồ sơ của bạn cùng thông tin đăng nhập, mục yêu thích, danh sách, lịch sử và cài đặt, để chuyển sang thiết bị khác</string>
+    <string name="move_out_desc">Nguồn của bạn cùng thông tin đăng nhập, mục yêu thích, danh sách, lịch sử và cài đặt, để chuyển sang thiết bị khác</string>
     <string name="move_left_out">Không bao gồm: video trên thiết bị này, thiết bị đã ghép nối và lịch.</string>
     <string name="move_in">Nhập</string>
     <string name="move_in_desc">Mang mọi thứ từ thiết bị khác hoặc từ một tệp</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Bật mục này, Stream sẽ mở ngay kênh bạn xem lần trước, như TV thông thường.</string>
     <string name="h_startlast_ph">Bật mục này, Stream sẽ mở ngay kênh bạn xem lần trước.</string>
     <string name="h_profiles">Nhiều nguồn cùng lúc</string>
-    <string name="h_profiles_tv">Thêm kênh miễn phí, nhà cung cấp khác hoặc phim của bạn. Mỗi nguồn là một hồ sơ, và bạn chuyển ở đây.</string>
+    <string name="h_profiles_tv">Thêm kênh miễn phí, nhà cung cấp khác hoặc phim của bạn. Mỗi mục là một nguồn, và bạn chuyển ở đây.</string>
     <string name="topic_live">Truyền hình trực tiếp</string>
     <string name="h_zap">Chuyển kênh</string>
     <string name="h_zap_tv">Khi đang xem, nhấn Lên, Xuống để chuyển kênh.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Xem tiếp phim ngay từ màn hình chính của TV, chưa cần mở Stream.</string>
     <string name="topic_files">Tệp của tôi</string>
     <string name="h_addfiles">Phát phim của bạn</string>
-    <string name="h_addfiles_tv">Từ máy tính ở nhà, ổ USB hoặc TV này. Chọn Thêm hồ sơ, rồi Tệp của tôi.</string>
-    <string name="h_addfiles_ph">Từ máy tính ở nhà hoặc điện thoại này. Chọn Thêm hồ sơ, rồi Tệp của tôi.</string>
+    <string name="h_addfiles_tv">Từ máy tính ở nhà, ổ USB hoặc TV này. Chọn Thêm nguồn, rồi Tệp của tôi.</string>
+    <string name="h_addfiles_ph">Từ máy tính ở nhà hoặc điện thoại này. Chọn Thêm nguồn, rồi Tệp của tôi.</string>
     <string name="h_sharefiles">Chia sẻ giữa các thiết bị của bạn</string>
     <string name="h_sharefiles_tv">Mở một thư mục rồi chọn “Chia sẻ với các thiết bị của tôi”. Khi đó điện thoại cũng phát được.</string>
     <string name="h_sharefiles_ph">Mở một thư mục rồi chọn “Chia sẻ với các thiết bị của tôi”. Khi đó TV phát được phim trên điện thoại này.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Khóa cả những người xem khác? Nếu không khóa, trẻ có thể chuyển sang họ và xem mọi thứ.</string>
     <string name="for_who">Ai có thể dùng</string>
     <string name="for_who_desc">“%s” chỉ hiện với những người xem được bật ở đây. Mục yêu thích và nhật ký xem của mọi người vẫn được giữ.</string>
-    <string name="for_last">%s không có hồ sơ nào khác nên hồ sơ này vẫn bật.</string>
+    <string name="for_last">%s không có nguồn nào khác nên nguồn này vẫn bật.</string>
     <string name="only_for">Chỉ %s</string>
-    <string name="for_nobody">Phải có ít nhất một người xem dùng được hồ sơ này.</string>
+    <string name="for_nobody">Phải có ít nhất một người xem dùng được nguồn này.</string>
     <string name="kids_news">Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt &gt; Người xem.</string>
-    <string name="for_news">Chọn người xem nào có từng hồ sơ. Trong Cài đặt &gt; Hồ sơ.</string>
+    <string name="for_news">Trước đây gọi là “Hồ sơ”. Chọn người xem nào có từng nguồn trong Cài đặt &gt; Nguồn.</string>
     <string name="open_as">Mở Stream với tư cách</string>
     <string name="open_as_any">Hỏi mỗi lần</string>
     <string name="open_as_desc">Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.</string>
     <string name="h_openas_tv">Chọn chính bạn ở đây và Stream sẽ không hỏi ai đang xem nữa. Chỉ trên thiết bị này.</string>
     <string name="h_kids_tv">Thêm con bạn ở đây, chọn tên của bé, rồi chọn “Cho trẻ em”. Bé chỉ thấy các danh mục bạn chọn.</string>
-    <string name="h_whose">Hồ sơ chỉ dành cho một số người xem</string>
-    <string name="h_whose_tv">Chọn một hồ sơ ở đây, rồi chọn “Ai có thể dùng”. Người bị tắt sẽ không còn thấy hồ sơ đó.</string>
+    <string name="h_whose">Nguồn chỉ dành cho một số người xem</string>
+    <string name="h_whose_tv">Chọn một nguồn ở đây, rồi chọn “Ai có thể dùng”. Người bị tắt sẽ không còn thấy nguồn đó.</string>
     <string name="h_who">Ai là ai</string>
     <string name="h_who_tv">Có nhiều người xem? Mở mục này trên cả hai thiết bị, chọn thiết bị kia, rồi “Người xem”, và ghép từng người.</string>
 </resources>

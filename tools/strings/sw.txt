@@ -51,7 +51,7 @@ free|Chaneli zisizolipishwa
 free_desc|TV na redio za bure, bila akaunti
 free_pick|Chagua nchi
 free_note|Viungo vinatoka %s na vinaelekeza kwenye mitiririko ya watangazaji wenyewe. Huenda baadhi visifanye kazi, au vifanye kazi ndani ya nchi yao pekee.
-profile_name|Jina la wasifu
+profile_name|Jina la chanzo
 server|Anwani ya seva
 username|Jina la mtumiaji
 password|Nenosiri
@@ -70,11 +70,11 @@ back|Rudi
 cancel|Ghairi
 delete|Futa
 delete_profile|Ungependa kufuta “%s”? Vipendwa na historia yake pia vitafutwa.
-profiles|Wasifu
-add_profile|Ongeza wasifu
+profiles|Vyanzo
+add_profile|Ongeza chanzo
 in_use|Unatumika
 edit|Badilisha
-switch_to|Tumia wasifu huu
+switch_to|Tumia chanzo hiki
 not_encrypted|Akaunti imesimbwa kwenye TV hii. Muunganisho wa mtoa huduma haujasimbwa
 encrypted|Akaunti na muunganisho vimesimbwa
 account|Akaunti
@@ -196,7 +196,7 @@ tv_help|Kwenye simu, cheza kitu na ubonyeze “%s”. Vyote viwili lazima viwe k
 same_number|Je, nambari ni ileile kwenye skrini zote mbili?
 matches|Ndiyo, ni ileile
 playing_on|Inacheza kwenye %s
-tv_lacks|TV haikuipata kwenye wasifu wake
+tv_lacks|TV haikuipata kwenye vyanzo vyake
 tv_silent|TV haikujibu
 arrive_title|Kitu kikitumwa wakati wa kucheza
 arrive_desc|TV huuliza kabla ya kubadilisha kinachocheza, na inaweza kukiongeza kwenye Vituo vingi.
@@ -231,7 +231,7 @@ got_it|Nimeelewa
 only_player|Stream ni kichezaji tu. Ongeza tu kile ulicho na haki ya kutazama.
 sync|Sawazisha kati ya vifaa
 sync_desc|Vipendwa, orodha na ulipoishia, kupitia Wi-Fi yako mwenyewe
-sync_help|Fungua skrini hii kwenye vifaa vyote viwili, kwenye Wi-Fi moja. Wasifu wenye taarifa sawa za kuingia husawazishwa, isipokuwa orodha za M3U. TV hujibu hata Stream ikiwa imefungwa.
+sync_help|Fungua skrini hii kwenye vifaa vyote viwili, kwenye Wi-Fi moja. Vyanzo vyenye taarifa sawa za kuingia husawazishwa, isipokuwa orodha za M3U. TV hujibu hata Stream ikiwa imefungwa.
 sync_home|Fungua skrini hii mara moja kwenye kila Wi-Fi unayotaka kusawazisha. Kwenye nyingine, kifaa hiki hakitafuti vifaa vyako wala kuvijibu.
 sync_never|Bado haijasawazishwa
 sync_last|Ilisawazishwa mwisho: %s
@@ -246,7 +246,7 @@ pin_enter|Weka PIN yako
 pin_different|PIN hizi mbili hazifanani. Anza tena.
 pin_wrong|PIN si sahihi. Majaribio yaliyobaki: %d
 pin_wait|Majaribio mengi yasiyo sahihi. Subiri %s
-pin_forgotten|PIN iliyosahaulika haiwezi kurejeshwa. Utalazimika kufuta data ya programu, jambo ambalo pia hufuta wasifu, vipendwa na historia.
+pin_forgotten|PIN iliyosahaulika haiwezi kurejeshwa. Utalazimika kufuta data ya programu, jambo ambalo pia hufuta vyanzo, vipendwa na historia.
 pin_change|Badilisha PIN
 pin_off|Zima kufuli ya PIN
 pin_off_ask|Kila kilichofungwa kitakuwa wazi kwa yeyote. Aina zilizofichwa zitabaki zimefichwa, na kufuli zitarudi ukiweka PIN tena.
@@ -339,7 +339,7 @@ remind_desc|Bonyeza kengele uchague arifa, kalenda moja au kadhaa.
 calendar_local|Kwenye simu hii tu
 calendar_note|Washa kalenda unazotaka kutumia. Ukiweka kikumbusho kwenye simu hii, unachagua kiende wapi. Vilivyowekwa kwenye TV huenda kwenye zote hizi.
 move_out|Hamisha nje
-move_out_desc|Wasifu wako pamoja na taarifa za kuingia, vipendwa, orodha, historia na mipangilio, ili kuhamishia kifaa kingine
+move_out_desc|Vyanzo vyako pamoja na taarifa za kuingia, vipendwa, orodha, historia na mipangilio, ili kuhamishia kifaa kingine
 move_left_out|Haijumuishi: video zilizo kwenye kifaa hiki, vifaa vilivyooanishwa na kalenda.
 move_in|Leta ndani
 move_in_desc|Leta kila kitu kutoka kifaa kingine au faili
@@ -364,7 +364,7 @@ h_startlast|Anza na kituo cha mwisho
 h_startlast_tv|Washa hii na Stream itafunguka kwenye chaneli uliyotazama mwisho, kama TV ya kawaida.
 h_startlast_ph|Washa hii na Stream itafunguka kwenye chaneli uliyotazama mwisho.
 h_profiles|Zaidi ya chanzo kimoja
-h_profiles_tv|Ongeza chaneli zisizolipishwa, mtoa huduma mwingine au filamu zako. Kila kimoja ni wasifu, na unabadilisha hapa.
+h_profiles_tv|Ongeza chaneli zisizolipishwa, mtoa huduma mwingine au filamu zako. Kila kimoja ni chanzo, na unabadilisha hapa.
 topic_live|TV mubashara
 h_zap|Badilisha chaneli
 h_zap_tv|Unapotazama, Juu na Chini hubadilisha chaneli.
@@ -442,8 +442,8 @@ h_shelf|Kwenye skrini ya kwanza ya TV
 h_shelf_tv|Endelea na filamu kutoka skrini ya kwanza ya TV yenyewe, kabla ya kufungua Stream.
 topic_files|Faili zangu
 h_addfiles|Cheza filamu zako mwenyewe
-h_addfiles_tv|Kutoka kompyuta ya nyumbani, hifadhi ya USB au TV hii. Chagua Ongeza wasifu, kisha Faili zangu.
-h_addfiles_ph|Kutoka kompyuta ya nyumbani au simu hii. Chagua Ongeza wasifu, kisha Faili zangu.
+h_addfiles_tv|Kutoka kompyuta ya nyumbani, hifadhi ya USB au TV hii. Chagua Ongeza chanzo, kisha Faili zangu.
+h_addfiles_ph|Kutoka kompyuta ya nyumbani au simu hii. Chagua Ongeza chanzo, kisha Faili zangu.
 h_sharefiles|Zishiriki kati ya vifaa vyako
 h_sharefiles_tv|Fungua folda na uchague “Shiriki na vifaa vyangu”. Kisha simu yako pia huzicheza.
 h_sharefiles_ph|Fungua folda na uchague “Shiriki na vifaa vyangu”. Kisha TV hucheza filamu za simu hii.
@@ -541,19 +541,19 @@ kids_pick|Kinachoweza kuonekana
 kids_pick_desc|%s huona tu kategoria zilizowashwa hapa. Mpya hubaki zimezimwa hadi uziwashe.
 kids_none|Hakuna kilichochaguliwa bado. Mwenye PIN anaweza kuchagua katika Mipangilio > Watazamaji.
 kids_lock_ask|Ufunge watazamaji wengine pia? Bila kufuli, mtoto anaweza kuhamia kwao na kuona kila kitu.
-for_who|Nani anaweza kuutumia
+for_who|Nani anaweza kukitumia
 for_who_desc|“%s” huonekana tu kwa watazamaji waliowashwa hapa. Vipendwa na historia ya yeyote havifutwi.
-for_last|%s hana wasifu mwingine, kwa hiyo huu unabaki umewashwa.
+for_last|%s hana chanzo kingine, kwa hiyo hiki kinabaki kimewashwa.
 only_for|%s pekee
-for_nobody|Angalau mtazamaji mmoja lazima awe nao.
+for_nobody|Angalau mtazamaji mmoja lazima awe nacho.
 kids_news|Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio > Watazamaji.
-for_news|Chagua watazamaji walio na kila wasifu. Katika Mipangilio > Wasifu.
+for_news|Hadi sasa viliitwa “Wasifu”. Chagua watazamaji walio na kila chanzo katika Mipangilio > Vyanzo.
 open_as|Fungua Stream kama
 open_as_any|Uliza kila mara
 open_as_desc|Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.
 h_openas_tv|Jichague hapa na Stream itaacha kuuliza nani anatazama. Kwenye kifaa hiki pekee.
 h_kids_tv|Ongeza mtoto wako hapa, mchague, kisha “Kwa watoto”. Ataona tu kategoria unazochagua.
-h_whose|Wasifu kwa baadhi ya watazamaji tu
-h_whose_tv|Chagua wasifu hapa, kisha “Nani anaweza kuutumia”. Aliyezimwa hauoni tena.
+h_whose|Chanzo kwa baadhi ya watazamaji tu
+h_whose_tv|Chagua chanzo hapa, kisha “Nani anaweza kukitumia”. Aliyezimwa hakioni tena.
 h_who|Nani ni nani
 h_who_tv|Watazamaji kadhaa? Fungua hii kwenye vifaa vyote viwili, chagua kile kingine, kisha “Watazamaji”, na ulinganishe watu.

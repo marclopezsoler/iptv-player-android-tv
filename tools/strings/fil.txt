@@ -51,7 +51,7 @@ free|Mga libreng channel
 free_desc|Libreng TV at radyo, walang account
 free_pick|Pumili ng bansa
 free_note|Galing sa %s ang mga link at papunta ang mga ito sa sariling stream ng mga broadcaster. Posibleng hindi gumana ang ilan, o gumana lang sa kanilang bansa.
-profile_name|Pangalan ng profile
+profile_name|Pangalan ng source
 server|Address ng server
 username|Username
 password|Password
@@ -70,11 +70,11 @@ back|Bumalik
 cancel|Kanselahin
 delete|I-delete
 delete_profile|I-delete ang “%s”? Made-delete din ang mga paborito at history nito.
-profiles|Mga Profile
-add_profile|Magdagdag ng profile
+profiles|Mga Source
+add_profile|Magdagdag ng source
 in_use|Ginagamit
 edit|I-edit
-switch_to|Gamitin ang profile na ito
+switch_to|Gamitin ang source na ito
 not_encrypted|Naka-encrypt ang account sa TV na ito. Hindi naka-encrypt ang koneksyon ng provider
 encrypted|Naka-encrypt ang account at koneksyon
 account|Account
@@ -196,7 +196,7 @@ tv_help|Sa telepono, mag-play ng kahit ano at pindutin ang “%s”. Dapat nasa 
 same_number|Pareho ba ang numero sa dalawang screen?
 matches|Oo, pareho
 playing_on|Nagpe-play sa %s
-tv_lacks|Hindi ito nahanap ng TV sa profile nito
+tv_lacks|Hindi ito nahanap ng TV sa mga source nito
 tv_silent|Hindi sumagot ang TV
 arrive_title|Kung may ipinadala habang may pine-play
 arrive_desc|Nagtatanong muna ang TV bago palitan ang pine-play, at puwede itong idagdag sa multiview.
@@ -231,7 +231,7 @@ got_it|Nakuha ko
 only_player|Player lang ang Stream. Idagdag lang ang may karapatan kang panoorin.
 sync|I-sync ang mga device
 sync_desc|Mga paborito, listahan at kung saan ka huminto, sa sarili mong Wi-Fi
-sync_help|Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga profile na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.
+sync_help|Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga source na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.
 sync_home|Buksan ang screen na ito nang isang beses sa bawat Wi-Fi kung saan mo gustong mag-sync. Sa iba, hindi hinahanap ng device na ito ang mga device mo at hindi rin ito sumasagot sa kanila.
 sync_never|Hindi pa na-sync
 sync_last|Huling na-sync: %s
@@ -246,7 +246,7 @@ pin_enter|Ilagay ang iyong PIN
 pin_different|Magkaiba ang dalawang PIN. Magsimula ulit.
 pin_wrong|Maling PIN. Natitirang subok: %d
 pin_wait|Masyadong maraming maling subok. Maghintay ng %s
-pin_forgotten|Hindi na mababawi ang nakalimutang PIN. Kakailanganin mong i-clear ang data ng app, na magbubura rin sa mga profile, paborito at history.
+pin_forgotten|Hindi na mababawi ang nakalimutang PIN. Kakailanganin mong i-clear ang data ng app, na magbubura rin sa mga source, paborito at history.
 pin_change|Palitan ang PIN
 pin_off|I-off ang PIN lock
 pin_off_ask|Mabubuksan ng kahit sino ang lahat ng naka-lock. Mananatiling nakatago ang mga nakatagong kategorya, at babalik ang mga lock kung magtatakda ka ulit ng PIN.
@@ -339,7 +339,7 @@ remind_desc|Pindutin ang kampana at pumili ng abiso, isang kalendaryo o ilan.
 calendar_local|Sa teleponong ito lang
 calendar_note|I-on ang mga kalendaryong gusto mong gamitin. Kapag nagtakda ka ng paalala sa teleponong ito, pipiliin mo kung saan ito mapupunta. Ang mga itinakda sa TV ay napupunta sa lahat ng ito.
 move_out|I-export
-move_out_desc|Ang mga profile mo kasama ang login, paborito, listahan, history at settings, para ilipat sa ibang device
+move_out_desc|Ang mga source mo kasama ang login, paborito, listahan, history at settings, para ilipat sa ibang device
 move_left_out|Hindi kasama: mga video sa device na ito, mga nakapares na device at mga kalendaryo.
 move_in|I-import
 move_in_desc|Kunin ang lahat mula sa ibang device o sa isang file
@@ -364,7 +364,7 @@ h_startlast|Magsimula sa huling channel
 h_startlast_tv|I-on ito at magbubukas ang Stream sa huling channel na pinanood mo, gaya ng karaniwang TV.
 h_startlast_ph|I-on ito at magbubukas ang Stream sa huling channel na pinanood mo.
 h_profiles|Higit sa isang source
-h_profiles_tv|Magdagdag ng mga libreng channel, ibang provider o sarili mong pelikula. May profile ang bawat isa, at dito ka lumilipat.
+h_profiles_tv|Magdagdag ng mga libreng channel, ibang provider o sarili mong pelikula. Isang source ang bawat isa, at dito ka lumilipat.
 topic_live|Live TV
 h_zap|Magpalit ng channel
 h_zap_tv|Habang nanonood, Pataas at Pababa ang pampalit ng channel.
@@ -442,8 +442,8 @@ h_shelf|Sa home screen ng TV
 h_shelf_tv|Ituloy ang pelikula mula mismo sa home screen ng TV, bago pa buksan ang Stream.
 topic_files|Mga file ko
 h_addfiles|I-play ang mga pelikula mo
-h_addfiles_tv|Mula sa computer sa bahay, USB drive o sa TV na ito. Piliin ang Magdagdag ng profile, tapos ang Mga file ko.
-h_addfiles_ph|Mula sa computer sa bahay o sa teleponong ito. Piliin ang Magdagdag ng profile, tapos ang Mga file ko.
+h_addfiles_tv|Mula sa computer sa bahay, USB drive o sa TV na ito. Piliin ang Magdagdag ng source, tapos ang Mga file ko.
+h_addfiles_ph|Mula sa computer sa bahay o sa teleponong ito. Piliin ang Magdagdag ng source, tapos ang Mga file ko.
 h_sharefiles|I-share sa iba mong device
 h_sharefiles_tv|Magbukas ng folder at piliin ang “I-share sa mga device ko”. Mape-play na rin ang mga ito ng telepono mo.
 h_sharefiles_ph|Magbukas ng folder at piliin ang “I-share sa mga device ko”. Mape-play na ng TV ang mga pelikula ng teleponong ito.
@@ -543,17 +543,17 @@ kids_none|Wala pang napili. Makakapili sa Mga Setting > Mga manonood ang may ala
 kids_lock_ask|I-lock din ang ibang manonood? Kung walang lock, puwedeng lumipat sa kanila ang bata at makita ang lahat.
 for_who|Sino ang puwedeng gumamit
 for_who_desc|Lalabas lang ang “%s” sa mga manonood na naka-on dito. Walang made-delete na paborito o history ninuman.
-for_last|Walang ibang profile si %s, kaya mananatiling naka-on ito.
+for_last|Walang ibang source si %s, kaya mananatiling naka-on ito.
 only_for|%s lang
 for_nobody|Dapat mayroon nito ang kahit isang manonood.
 kids_news|Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting > Mga manonood.
-for_news|Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting > Mga Profile.
+for_news|“Mga Profile” ang tawag dito hanggang ngayon. Piliin sa Mga Setting > Mga Source kung sinong mga manonood ang may bawat source.
 open_as|Buksan ang Stream bilang
 open_as_any|Magtanong palagi
 open_as_desc|Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.
 h_openas_tv|Piliin ang sarili mo rito at hindi na magtatanong ang Stream kung sino ang nanonood. Sa device na ito lang.
 h_kids_tv|Idagdag dito ang anak mo, piliin siya, saka ang “Pambata”. Mga kategoryang pinili mo lang ang makikita niya.
-h_whose|Profile para sa ilang manonood lang
-h_whose_tv|Pumili ng profile dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.
+h_whose|Source para sa ilang manonood lang
+h_whose_tv|Pumili ng source dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.
 h_who|Sino ang sino
 h_who_tv|Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.

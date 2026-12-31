@@ -51,7 +51,7 @@ free|Ücretsiz kanallar
 free_desc|Herkese açık TV ve radyo, hesap gerekmez
 free_pick|Ülke seçin
 free_note|Bağlantıların kaynağı: %s. Bağlantılar, yayıncıların kendi yayınlarına gider. Bazıları çalışmayabilir veya yalnızca kendi ülkesinde çalışabilir.
-profile_name|Profil adı
+profile_name|Kaynak adı
 server|Sunucu adresi
 username|Kullanıcı adı
 password|Şifre
@@ -70,11 +70,11 @@ back|Geri
 cancel|İptal
 delete|Sil
 delete_profile|“%s” silinsin mi? Favorileri ve geçmişi de silinir.
-profiles|Profiller
-add_profile|Profil ekle
+profiles|Kaynaklar
+add_profile|Kaynak ekle
 in_use|Kullanımda
 edit|Düzenle
-switch_to|Bu profili kullan
+switch_to|Bu kaynağı kullan
 not_encrypted|Hesap bu televizyonda şifreli. Sağlayıcının bağlantısı şifreli değil
 encrypted|Hesap ve bağlantı şifreli
 account|Hesap
@@ -196,7 +196,7 @@ tv_help|Telefonunuzda bir şey oynatıp “%s” düğmesine basın. İkisi de a
 same_number|İki ekranda da aynı numara mı var?
 matches|Evet, aynı
 playing_on|%s üzerinde oynatılıyor
-tv_lacks|TV bunu profilinde bulamadı
+tv_lacks|TV bunu kaynaklarında bulamadı
 tv_silent|TV yanıt vermedi
 arrive_title|Oynatma sırasında bir şey gönderilirse
 arrive_desc|TV, oynatılanı değiştirmeden önce sorar ve onu çoklu görünüme ekleyebilir.
@@ -231,7 +231,7 @@ got_it|Anladım
 only_player|Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız olanları ekleyin.
 sync|Cihazlar arasında eşitle
 sync_desc|Favoriler, listeler ve kaldığın yer, kendi Wi-Fi ağın üzerinden
-sync_help|Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip profiller eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.
+sync_help|Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip kaynaklar eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.
 sync_home|Eşitlemek istediğiniz her Wi-Fi ağında bu ekranı bir kez açın. Diğerlerinde bu cihaz ne cihazlarınızı arar ne de onlara yanıt verir.
 sync_never|Henüz eşitlenmedi
 sync_last|Son eşitleme: %s
@@ -246,7 +246,7 @@ pin_enter|PIN'inizi girin
 pin_different|İki PIN farklı. Baştan başlayın.
 pin_wrong|Yanlış PIN. Kalan deneme: %d
 pin_wait|Çok fazla yanlış deneme. Bekleyin: %s
-pin_forgotten|Unutulan PIN kurtarılamaz. Uygulamanın verilerini temizlemeniz gerekir; bu, profilleri, favorileri ve geçmişi de siler.
+pin_forgotten|Unutulan PIN kurtarılamaz. Uygulamanın verilerini temizlemeniz gerekir; bu, kaynakları, favorileri ve geçmişi de siler.
 pin_change|PIN'i değiştir
 pin_off|PIN kilidini kapat
 pin_off_ask|Kilitli olan her şey herkese açık olur. Gizli kategoriler gizli kalır; yeniden PIN belirlerseniz kilitler geri gelir.
@@ -339,7 +339,7 @@ remind_desc|Zile basın ve bildirim, bir takvim ya da birkaçını seçin.
 calendar_local|Yalnızca bu telefonda
 calendar_note|Kullanmak istediğiniz takvimleri açın. Bu telefonda hatırlatıcı kurarken nereye gideceğini seçersiniz. TV'de kurulanlar bunların hepsine gider.
 move_out|Dışa aktar
-move_out_desc|Giriş bilgileriyle profilleriniz, favoriler, listeler, geçmiş ve ayarlar; başka bir cihaza taşımak için
+move_out_desc|Giriş bilgileriyle kaynaklarınız, favoriler, listeler, geçmiş ve ayarlar; başka bir cihaza taşımak için
 move_left_out|Dahil değil: bu cihazdaki videolar, eşleştirilmiş cihazlar ve takvimler.
 move_in|İçe aktar
 move_in_desc|Her şeyi başka bir cihazdan veya dosyadan getirin
@@ -364,7 +364,7 @@ h_startlast|Son kanalla başla
 h_startlast_tv|Bunu açın; Stream normal bir TV gibi en son izlediğiniz kanalla açılır.
 h_startlast_ph|Bunu açın; Stream en son izlediğiniz kanalla açılır.
 h_profiles|Birden fazla kaynak
-h_profiles_tv|Ücretsiz kanallar, başka bir sağlayıcı veya kendi filmlerinizi ekleyin. Her biri bir profildir, buradan geçiş yaparsınız.
+h_profiles_tv|Ücretsiz kanallar, başka bir sağlayıcı veya kendi filmlerinizi ekleyin. Her biri bir kaynaktır, buradan geçiş yaparsınız.
 topic_live|Canlı TV
 h_zap|Kanal değiştirme
 h_zap_tv|İzlerken Yukarı ve Aşağı tuşları kanalı değiştirir.
@@ -442,8 +442,8 @@ h_shelf|TV'nin ana ekranında
 h_shelf_tv|Bir filme, Stream'i açmadan TV'nin kendi ana ekranından devam edin.
 topic_files|Dosyalarım
 h_addfiles|Kendi filmlerinizi oynatın
-h_addfiles_tv|Evdeki bir bilgisayardan, USB bellekten veya bu TV'den. Profil ekle'yi, sonra Dosyalarım'ı seçin.
-h_addfiles_ph|Evdeki bir bilgisayardan veya bu telefondan. Profil ekle'yi, sonra Dosyalarım'ı seçin.
+h_addfiles_tv|Evdeki bir bilgisayardan, USB bellekten veya bu TV'den. Kaynak ekle'yi, sonra Dosyalarım'ı seçin.
+h_addfiles_ph|Evdeki bir bilgisayardan veya bu telefondan. Kaynak ekle'yi, sonra Dosyalarım'ı seçin.
 h_sharefiles|Cihazlarınız arasında paylaşın
 h_sharefiles_tv|Bir klasör açıp “Cihazlarımla paylaş”ı seçin. Böylece telefonunuz da onları oynatır.
 h_sharefiles_ph|Bir klasör açıp “Cihazlarımla paylaş”ı seçin. Böylece TV bu telefondaki filmleri oynatır.
@@ -543,17 +543,17 @@ kids_none|Henüz bir şey seçilmedi. PIN'i bilen biri Ayarlar > İzleyiciler b�
 kids_lock_ask|Diğer izleyiciler de kilitlensin mi? Kilit olmazsa bir çocuk onlara geçip her şeyi görebilir.
 for_who|Kimler kullanabilir
 for_who_desc|“%s” yalnızca burada açık olan izleyicilere görünür. Kimsenin favorileri veya geçmişi silinmez.
-for_last|%s için başka profil yok, bu yüzden bu açık kalıyor.
+for_last|%s için başka kaynak yok, bu yüzden bu açık kalıyor.
 only_for|Yalnızca %s
 for_nobody|En az bir izleyicide bulunmalı.
 kids_news|Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar > İzleyiciler.
-for_news|Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar > Profiller.
+for_news|Şimdiye kadarki adı “Profiller” idi. Her kaynağın hangi izleyicilerde olacağını seçin: Ayarlar > Kaynaklar.
 open_as|Stream'i şu izleyiciyle aç
 open_as_any|Her seferinde sor
 open_as_desc|Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.
 h_openas_tv|Burada kendinizi seçin, Stream artık kimin izlediğini sormaz. Yalnızca bu cihazda.
 h_kids_tv|Çocuğunuzu buraya ekleyin, onu ve ardından “Çocuklar için” seçeneğini seçin. Yalnızca seçtiğiniz kategorileri görür.
-h_whose|Yalnızca bazı izleyiciler için profil
-h_whose_tv|Burada bir profil, ardından “Kimler kullanabilir” seçeneğini seçin. Kapalı olan kişi artık onu görmez.
+h_whose|Yalnızca bazı izleyiciler için kaynak
+h_whose_tv|Burada bir kaynak, ardından “Kimler kullanabilir” seçeneğini seçin. Kapalı olan kişi artık onu görmez.
 h_who|Kim kimdir
 h_who_tv|Birden fazla izleyici mi var? Bunu iki cihazda da açın, diğerini, ardından “İzleyiciler” seçeneğini seçin ve kişileri eşleştirin.

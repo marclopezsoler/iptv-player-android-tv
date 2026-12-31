@@ -51,7 +51,7 @@ free|Ilmaiset kanavat
 free_desc|Vapaita TV- ja radiokanavia ilman tiliä
 free_pick|Valitse maa
 free_note|Linkkien lähde on %s, ja ne vievät kanavien omiin lähetyksiin. Osa ei ehkä toimi tai toimii vain omassa maassaan.
-profile_name|Profiilin nimi
+profile_name|Lähteen nimi
 server|Palvelimen osoite
 username|Käyttäjätunnus
 password|Salasana
@@ -70,11 +70,11 @@ back|Takaisin
 cancel|Peruuta
 delete|Poista
 delete_profile|Poistetaanko ”%s”? Myös suosikit ja historia poistetaan.
-profiles|Profiilit
-add_profile|Lisää profiili
+profiles|Lähteet
+add_profile|Lisää lähde
 in_use|Käytössä
 edit|Muokkaa
-switch_to|Käytä tätä profiilia
+switch_to|Käytä tätä lähdettä
 not_encrypted|Tili on salattu tässä televisiossa. Palveluntarjoajan yhteyttä ei ole salattu
 encrypted|Tili ja yhteys salattu
 account|Tili
@@ -196,7 +196,7 @@ tv_help|Toista puhelimessa jotain ja paina ”%s”. Molempien on oltava samassa
 same_number|Onko numero sama molemmilla näytöillä?
 matches|Kyllä, se on sama
 playing_on|Toistetaan laitteella %s
-tv_lacks|Televisio ei löytänyt sitä profiilistaan
+tv_lacks|Televisio ei löytänyt sitä lähteistään
 tv_silent|Televisio ei vastannut
 arrive_title|Jos jotain lähetetään toiston aikana
 arrive_desc|TV kysyy ennen kuin korvaa sen, mitä katsotaan, ja voi lisätä sen kohtaan Monta kanavaa.
@@ -231,7 +231,7 @@ got_it|Selvä
 only_player|Stream on vain soitin. Lisää vain sellaista, mitä sinulla on oikeus katsoa.
 sync|Synkronoi laitteiden välillä
 sync_desc|Suosikit, listat ja katselukohta oman Wi-Fi-verkkosi kautta
-sync_help|Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat profiilit synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.
+sync_help|Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat lähteet synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.
 sync_home|Avaa tämä näyttö kerran jokaisessa Wi-Fi-verkossa, jossa haluat synkronoida. Muissa tämä laite ei etsi laitteitasi eikä vastaa niille.
 sync_never|Ei vielä synkronoitu
 sync_last|Viimeksi synkronoitu: %s
@@ -246,7 +246,7 @@ pin_enter|Anna PIN-koodi
 pin_different|PIN-koodit eivät täsmää. Aloita alusta.
 pin_wrong|Väärä PIN-koodi. Yrityksiä jäljellä: %d
 pin_wait|Liian monta väärää yritystä. Odota %s
-pin_forgotten|Unohtunutta PIN-koodia ei voi palauttaa. Sinun pitäisi tyhjentää sovelluksen tiedot, mikä poistaa myös profiilit, suosikit ja historian.
+pin_forgotten|Unohtunutta PIN-koodia ei voi palauttaa. Sinun pitäisi tyhjentää sovelluksen tiedot, mikä poistaa myös lähteet, suosikit ja historian.
 pin_change|Vaihda PIN-koodi
 pin_off|Poista PIN-lukitus käytöstä
 pin_off_ask|Kaikki lukittu on sen jälkeen avoinna kenelle tahansa. Piilotetut luokat pysyvät piilossa, ja lukitukset palaavat, jos asetat PIN-koodin uudelleen.
@@ -339,7 +339,7 @@ remind_desc|Paina kelloa ja valitse ilmoitus, kalenteri tai useita.
 calendar_local|Vain tässä puhelimessa
 calendar_note|Ota käyttöön haluamasi kalenterit. Kun asetat muistutuksen tässä puhelimessa, valitset minne se menee. Televisiossa asetetut menevät kaikkiin näihin.
 move_out|Vie
-move_out_desc|Profiilisi kirjautumistietoineen, suosikit, listat, historia ja asetukset toiseen laitteeseen siirrettäväksi
+move_out_desc|Lähteesi kirjautumistietoineen, suosikit, listat, historia ja asetukset toiseen laitteeseen siirrettäväksi
 move_left_out|Ei mukana: tämän laitteen videot, laiteparit ja kalenterit.
 move_in|Tuo
 move_in_desc|Tuo kaikki toisesta laitteesta tai tiedostosta
@@ -364,7 +364,7 @@ h_startlast|Aloita viimeisimmästä kanavasta
 h_startlast_tv|Ota tämä käyttöön, niin Stream avautuu viimeksi katsomallesi kanavalle kuten tavallinen TV.
 h_startlast_ph|Ota tämä käyttöön, niin Stream avautuu viimeksi katsomallesi kanavalle.
 h_profiles|Useampi kuin yksi lähde
-h_profiles_tv|Lisää ilmaisia kanavia, toinen palveluntarjoaja tai omia elokuvia. Jokainen on profiili, ja vaihdat niitä täällä.
+h_profiles_tv|Lisää ilmaisia kanavia, toinen palveluntarjoaja tai omia elokuvia. Jokainen on lähde, ja vaihdat niitä täällä.
 topic_live|Suora TV
 h_zap|Vaihda kanavaa
 h_zap_tv|Katsellessa Ylös ja Alas vaihtavat kanavaa.
@@ -442,8 +442,8 @@ h_shelf|TV:n aloitusnäytöllä
 h_shelf_tv|Jatka elokuvaa TV:n omalta aloitusnäytöltä jo ennen Streamin avaamista.
 topic_files|Omat tiedostot
 h_addfiles|Toista omia elokuviasi
-h_addfiles_tv|Kotitietokoneelta, USB-asemalta tai tästä TV:stä. Valitse Lisää profiili ja sitten Omat tiedostot.
-h_addfiles_ph|Kotitietokoneelta tai tästä puhelimesta. Valitse Lisää profiili ja sitten Omat tiedostot.
+h_addfiles_tv|Kotitietokoneelta, USB-asemalta tai tästä TV:stä. Valitse Lisää lähde ja sitten Omat tiedostot.
+h_addfiles_ph|Kotitietokoneelta tai tästä puhelimesta. Valitse Lisää lähde ja sitten Omat tiedostot.
 h_sharefiles|Jaa ne laitteidesi kesken
 h_sharefiles_tv|Avaa kansio ja valitse ”Jaa laitteilleni”. Sitten puhelinkin voi toistaa ne.
 h_sharefiles_ph|Avaa kansio ja valitse ”Jaa laitteilleni”. Sitten TV voi toistaa tämän puhelimen elokuvat.
@@ -543,17 +543,17 @@ kids_none|Mitään ei ole vielä valittu. PIN-koodin tietävä voi valita: Asetu
 kids_lock_ask|Lukitaanko muutkin katsojat? Ilman lukitusta lapsi voi vaihtaa heihin ja nähdä kaiken.
 for_who|Kuka voi käyttää
 for_who_desc|”%s” näkyy vain tässä päälle kytketyille katsojille. Kenenkään suosikkeja tai historiaa ei poisteta.
-for_last|Katsojalla %s ei ole muuta profiilia, joten tämä pysyy päällä.
+for_last|Katsojalla %s ei ole muuta lähdettä, joten tämä pysyy päällä.
 only_for|Vain %s
 for_nobody|Se pitää olla vähintään yhdellä katsojalla.
 kids_news|Lapsille tarkoitettu katsoja näkee vain valitsemasi luokat. Katso Asetukset > Katsojat.
-for_news|Valitse, millä katsojilla kukin profiili on. Katso Asetukset > Profiilit.
+for_news|Nimi oli tähän asti ”Profiilit”. Valitse, millä katsojilla kukin lähde on: Asetukset > Lähteet.
 open_as|Avaa Stream katsojana
 open_as_any|Kysy joka kerta
 open_as_desc|Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.
 h_openas_tv|Valitse tästä itsesi, niin Stream ei enää kysy, kuka katsoo. Vain tällä laitteella.
 h_kids_tv|Lisää lapsesi tähän, valitse hänet ja sitten ”Lapsille”. Hän näkee vain valitsemasi luokat.
-h_whose|Profiili vain joillekin katsojille
-h_whose_tv|Valitse tästä profiili ja sitten ”Kuka voi käyttää”. Se, joka on pois päältä, ei enää näe sitä.
+h_whose|Lähde vain joillekin katsojille
+h_whose_tv|Valitse tästä lähde ja sitten ”Kuka voi käyttää”. Se, joka on pois päältä, ei enää näe sitä.
 h_who|Kuka on kuka
 h_who_tv|Useita katsojia? Avaa tämä molemmilla laitteilla, valitse toinen laite, sitten ”Katsojat”, ja yhdistä henkilöt.

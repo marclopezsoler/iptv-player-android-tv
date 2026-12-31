@@ -52,7 +52,7 @@
     <string name="free_desc">Vrij te ontvangen tv en radio, zonder account</string>
     <string name="free_pick">Kies een land</string>
     <string name="free_note">De links komen van %s en leiden naar de streams van de zenders zelf. Sommige werken misschien niet, of alleen in hun eigen land.</string>
-    <string name="profile_name">Profielnaam</string>
+    <string name="profile_name">Naam van de bron</string>
     <string name="server">Serveradres</string>
     <string name="username">Gebruikersnaam</string>
     <string name="password">Wachtwoord</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Annuleren</string>
     <string name="delete">Verwijderen</string>
     <string name="delete_profile">‘%s’ verwijderen? De favorieten en kijkgeschiedenis worden ook verwijderd.</string>
-    <string name="profiles">Profielen</string>
-    <string name="add_profile">Profiel toevoegen</string>
+    <string name="profiles">Bronnen</string>
+    <string name="add_profile">Bron toevoegen</string>
     <string name="in_use">In gebruik</string>
     <string name="edit">Bewerken</string>
-    <string name="switch_to">Dit profiel gebruiken</string>
+    <string name="switch_to">Deze bron gebruiken</string>
     <string name="not_encrypted">Account versleuteld op deze tv. De verbinding van de aanbieder is niet versleuteld</string>
     <string name="encrypted">Account en verbinding versleuteld</string>
     <string name="account">Account</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Staat op beide schermen hetzelfde nummer?</string>
     <string name="matches">Ja, hetzelfde</string>
     <string name="playing_on">Speelt af op %s</string>
-    <string name="tv_lacks">De tv heeft het niet gevonden in zijn profiel</string>
+    <string name="tv_lacks">De tv heeft het niet gevonden in zijn bronnen</string>
     <string name="tv_silent">De tv heeft niet geantwoord</string>
     <string name="arrive_title">Als er iets wordt gestuurd tijdens het afspelen</string>
     <string name="arrive_desc">De tv vraagt het voordat hij vervangt wat er speelt, en kan het aan Meerdere zenders toevoegen.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream is alleen een speler. Voeg alleen toe wat je mag bekijken.</string>
     <string name="sync">Synchroniseren tussen apparaten</string>
     <string name="sync_desc">Favorieten, lijsten en waar je gebleven was, via je eigen wifi</string>
-    <string name="sync_help">Open dit scherm op beide apparaten, op dezelfde wifi. Profielen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.</string>
+    <string name="sync_help">Open dit scherm op beide apparaten, op dezelfde wifi. Bronnen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.</string>
     <string name="sync_home">Open dit scherm één keer op elk wifi-netwerk waar je wilt synchroniseren. Op andere zoekt dit apparaat je apparaten niet en antwoordt het ze ook niet.</string>
     <string name="sync_never">Nog niet gesynchroniseerd</string>
     <string name="sync_last">Laatst gesynchroniseerd: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">De twee pincodes zijn verschillend. Begin opnieuw.</string>
     <string name="pin_wrong">Onjuiste pincode. Resterende pogingen: %d</string>
     <string name="pin_wait">Te veel onjuiste pogingen. Wacht %s</string>
-    <string name="pin_forgotten">Een vergeten pincode kan niet worden hersteld. Je zou de app-gegevens moeten wissen, en daarmee ook profielen, favorieten en geschiedenis.</string>
+    <string name="pin_forgotten">Een vergeten pincode kan niet worden hersteld. Je zou de app-gegevens moeten wissen, en daarmee ook bronnen, favorieten en geschiedenis.</string>
     <string name="pin_change">Pincode wijzigen</string>
     <string name="pin_off">Pincodeslot uitschakelen</string>
     <string name="pin_off_ask">Alles wat vergrendeld is, wordt voor iedereen toegankelijk. Verborgen categorieën blijven verborgen en de vergrendelingen komen terug als je opnieuw een pincode instelt.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Alleen op deze telefoon</string>
     <string name="calendar_note">Zet de agenda\'s aan die je wilt gebruiken. Bij een herinnering op deze telefoon kies je waar die komt. Herinneringen van de tv komen in al deze agenda\'s.</string>
     <string name="move_out">Exporteren</string>
-    <string name="move_out_desc">Je profielen met inloggegevens, favorieten, lijsten, geschiedenis en instellingen, om mee te nemen naar een ander apparaat</string>
+    <string name="move_out_desc">Je bronnen met inloggegevens, favorieten, lijsten, geschiedenis en instellingen, om mee te nemen naar een ander apparaat</string>
     <string name="move_left_out">Niet inbegrepen: video’s op dit apparaat, gekoppelde apparaten en agenda’s.</string>
     <string name="move_in">Importeren</string>
     <string name="move_in_desc">Haal alles over van een ander apparaat of uit een bestand</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Zet dit aan en Stream opent op de zender die je het laatst keek, net als een gewone tv.</string>
     <string name="h_startlast_ph">Zet dit aan en Stream opent op de zender die je het laatst keek.</string>
     <string name="h_profiles">Meer dan één bron</string>
-    <string name="h_profiles_tv">Voeg gratis zenders, een andere aanbieder of je eigen films toe. Elk is een profiel, en hier wissel je.</string>
+    <string name="h_profiles_tv">Voeg gratis zenders, een andere aanbieder of je eigen films toe. Elk is een bron, en hier wissel je.</string>
     <string name="topic_live">Live tv</string>
     <string name="h_zap">Van zender wisselen</string>
     <string name="h_zap_tv">Tijdens het kijken wissel je met Omhoog en Omlaag van zender.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Kijk een film verder vanaf het startscherm van de tv, nog voordat je Stream opent.</string>
     <string name="topic_files">Mijn bestanden</string>
     <string name="h_addfiles">Je eigen films afspelen</string>
-    <string name="h_addfiles_tv">Van een computer thuis, een USB-stick of deze tv. Kies Profiel toevoegen en dan Mijn bestanden.</string>
-    <string name="h_addfiles_ph">Van een computer thuis of deze telefoon. Kies Profiel toevoegen en dan Mijn bestanden.</string>
+    <string name="h_addfiles_tv">Van een computer thuis, een USB-stick of deze tv. Kies Bron toevoegen en dan Mijn bestanden.</string>
+    <string name="h_addfiles_ph">Van een computer thuis of deze telefoon. Kies Bron toevoegen en dan Mijn bestanden.</string>
     <string name="h_sharefiles">Delen tussen je apparaten</string>
     <string name="h_sharefiles_tv">Open een map en kies ‘Delen met mijn apparaten’. Dan speelt je telefoon ze ook af.</string>
     <string name="h_sharefiles_ph">Open een map en kies ‘Delen met mijn apparaten’. Dan speelt de tv de films van deze telefoon af.</string>
@@ -542,20 +542,20 @@
     <string name="kids_pick_desc">%s ziet alleen de categorieën die hier aanstaan. Nieuwe blijven uit tot je ze aanzet.</string>
     <string name="kids_none">Er is nog niets gekozen. Wie de pincode heeft, kan kiezen in Instellingen &gt; Kijkers.</string>
     <string name="kids_lock_ask">Ook de andere kijkers vergrendelen? Zonder vergrendeling kan een kind naar hen overschakelen en alles zien.</string>
-    <string name="for_who">Wie het kan gebruiken</string>
+    <string name="for_who">Wie hem kan gebruiken</string>
     <string name="for_who_desc">‘%s’ verschijnt alleen bij de kijkers die hier aanstaan. Niemands favorieten of geschiedenis worden verwijderd.</string>
-    <string name="for_last">%s heeft geen ander profiel, dus dit blijft aan.</string>
+    <string name="for_last">%s heeft geen andere bron, dus deze blijft aan.</string>
     <string name="only_for">Alleen %s</string>
-    <string name="for_nobody">Minstens één kijker moet het hebben.</string>
+    <string name="for_nobody">Minstens één kijker moet hem hebben.</string>
     <string name="kids_news">Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen &gt; Kijkers.</string>
-    <string name="for_news">Kies welke kijkers elk profiel hebben. In Instellingen &gt; Profielen.</string>
+    <string name="for_news">Heetten tot nu toe ‘Profielen’. Kies in Instellingen &gt; Bronnen welke kijkers elke bron hebben.</string>
     <string name="open_as">Stream openen als</string>
     <string name="open_as_any">Elke keer vragen</string>
     <string name="open_as_desc">Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.</string>
     <string name="h_openas_tv">Kies hier jezelf en Stream vraagt niet meer wie er kijkt. Alleen op dit apparaat.</string>
     <string name="h_kids_tv">Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet alleen de categorieën die jij kiest.</string>
-    <string name="h_whose">Een profiel voor maar een paar kijkers</string>
-    <string name="h_whose_tv">Kies hier een profiel en dan ‘Wie het kan gebruiken’. Wie uitgeschakeld is, ziet het niet meer.</string>
+    <string name="h_whose">Een bron voor maar een paar kijkers</string>
+    <string name="h_whose_tv">Kies hier een bron en dan ‘Wie hem kan gebruiken’. Wie uitgeschakeld is, ziet hem niet meer.</string>
     <string name="h_who">Wie is wie</string>
     <string name="h_who_tv">Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.</string>
 </resources>

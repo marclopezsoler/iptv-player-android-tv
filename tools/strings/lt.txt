@@ -51,7 +51,7 @@ free|Nemokami kanalai
 free_desc|Nemokama TV ir radijas, be paskyros
 free_pick|Pasirinkite šalį
 free_note|Nuorodų šaltinis – %s, jos veda į pačių transliuotojų srautus. Kai kurios gali neveikti arba veikti tik savo šalyje.
-profile_name|Profilio pavadinimas
+profile_name|Šaltinio pavadinimas
 server|Serverio adresas
 username|Naudotojo vardas
 password|Slaptažodis
@@ -70,11 +70,11 @@ back|Atgal
 cancel|Atšaukti
 delete|Ištrinti
 delete_profile|Ištrinti „%s“? Kartu bus ištrinti jo mėgstami ir istorija.
-profiles|Profiliai
-add_profile|Pridėti profilį
+profiles|Šaltiniai
+add_profile|Pridėti šaltinį
 in_use|Naudojamas
 edit|Redaguoti
-switch_to|Naudoti šį profilį
+switch_to|Naudoti šį šaltinį
 not_encrypted|Paskyra šiame televizoriuje užšifruota. Teikėjo ryšys nešifruotas
 encrypted|Paskyra ir ryšys užšifruoti
 account|Paskyra
@@ -196,7 +196,7 @@ tv_help|Telefone ką nors paleiskite ir paspauskite „%s“. Abu turi būti tam
 same_number|Ar abiejuose ekranuose tas pats skaičius?
 matches|Taip, tas pats
 playing_on|Leidžiama įrenginyje %s
-tv_lacks|Televizorius to nerado savo profilyje
+tv_lacks|Televizorius to nerado savo šaltiniuose
 tv_silent|Televizorius neatsakė
 arrive_title|Jei kas nors atsiunčiama atkuriant
 arrive_desc|Televizorius klausia prieš pakeisdamas tai, kas rodoma, ir gali tai pridėti prie „Keli kanalai“.
@@ -231,7 +231,7 @@ got_it|Supratau
 only_player|„Stream“ yra tik leistuvė. Pridėkite tik tai, ką turite teisę žiūrėti.
 sync|Sinchronizuoti įrenginius
 sync_desc|Mėgstami, sąrašai ir kur sustojote, per jūsų „Wi-Fi“
-sync_help|Atidarykite šį ekraną abiejuose įrenginiuose, tame pačiame „Wi-Fi“ tinkle. Sinchronizuojami profiliai su tais pačiais prisijungimo duomenimis, išskyrus M3U sąrašus. Televizorius atsako ir tada, kai „Stream“ uždaryta.
+sync_help|Atidarykite šį ekraną abiejuose įrenginiuose, tame pačiame „Wi-Fi“ tinkle. Sinchronizuojami šaltiniai su tais pačiais prisijungimo duomenimis, išskyrus M3U sąrašus. Televizorius atsako ir tada, kai „Stream“ uždaryta.
 sync_home|Atidarykite šį ekraną po kartą kiekviename „Wi-Fi“ tinkle, kuriame norite sinchronizuoti. Kituose šis įrenginys jūsų įrenginių neieško ir jiems neatsako.
 sync_never|Dar nesinchronizuota
 sync_last|Paskutinį kartą sinchronizuota: %s
@@ -246,7 +246,7 @@ pin_enter|Įveskite PIN kodą
 pin_different|PIN kodai skiriasi. Pradėkite iš naujo.
 pin_wrong|Neteisingas PIN kodas. Liko bandymų: %d
 pin_wait|Per daug klaidingų bandymų. Palaukite %s
-pin_forgotten|Pamiršto PIN kodo atkurti negalima. Tektų išvalyti programos duomenis, o tai ištrina ir profilius, mėgstamus bei istoriją.
+pin_forgotten|Pamiršto PIN kodo atkurti negalima. Tektų išvalyti programos duomenis, o tai ištrina ir šaltinius, mėgstamus bei istoriją.
 pin_change|Keisti PIN kodą
 pin_off|Išjungti PIN užraktą
 pin_off_ask|Viskas, kas užrakinta, bus prieinama visiems. Paslėptos kategorijos liks paslėptos, o užraktai grįš, jei vėl nustatysite PIN kodą.
@@ -339,7 +339,7 @@ remind_desc|Paspauskite varpelį ir pasirinkite pranešimą, kalendorių arba ke
 calendar_local|Tik šiame telefone
 calendar_note|Įjunkite kalendorius, kuriuos norite naudoti. Nustatydami priminimą šiame telefone, pasirenkate, kur jis pateks. Nustatyti televizoriuje patenka į visus šiuos.
 move_out|Eksportuoti
-move_out_desc|Jūsų profiliai su prisijungimo duomenimis, mėgstami, sąrašai, istorija ir nustatymai perkelti į kitą įrenginį
+move_out_desc|Jūsų šaltiniai su prisijungimo duomenimis, mėgstami, sąrašai, istorija ir nustatymai perkelti į kitą įrenginį
 move_left_out|Neįtraukta: šiame įrenginyje esantys vaizdo įrašai, susieti įrenginiai ir kalendoriai.
 move_in|Importuoti
 move_in_desc|Perkelkite viską iš kito įrenginio arba failo
@@ -364,7 +364,7 @@ h_startlast|Pradėti nuo paskutinio kanalo
 h_startlast_tv|Įjunkite, ir „Stream“ atsidarys ties paskutiniu žiūrėtu kanalu, kaip įprastas televizorius.
 h_startlast_ph|Įjunkite, ir „Stream“ atsidarys ties paskutiniu žiūrėtu kanalu.
 h_profiles|Daugiau nei vienas šaltinis
-h_profiles_tv|Pridėkite nemokamų kanalų, kitą teikėją ar savo filmų. Kiekvienas yra profilis, o perjungiate čia.
+h_profiles_tv|Pridėkite nemokamų kanalų, kitą teikėją ar savo filmų. Kiekvienas yra šaltinis, o perjungiate čia.
 topic_live|Tiesioginė TV
 h_zap|Perjungti kanalą
 h_zap_tv|Žiūrint Aukštyn ir Žemyn perjungia kanalą.
@@ -442,8 +442,8 @@ h_shelf|Televizoriaus pradžios ekrane
 h_shelf_tv|Tęskite filmą tiesiai iš televizoriaus pradžios ekrano, dar neatidarę „Stream“.
 topic_files|Mano failai
 h_addfiles|Leiskite savo filmus
-h_addfiles_tv|Iš namų kompiuterio, USB atmintinės ar šio televizoriaus. Pasirinkite „Pridėti profilį“, tada „Mano failai“.
-h_addfiles_ph|Iš namų kompiuterio ar šio telefono. Pasirinkite „Pridėti profilį“, tada „Mano failai“.
+h_addfiles_tv|Iš namų kompiuterio, USB atmintinės ar šio televizoriaus. Pasirinkite „Pridėti šaltinį“, tada „Mano failai“.
+h_addfiles_ph|Iš namų kompiuterio ar šio telefono. Pasirinkite „Pridėti šaltinį“, tada „Mano failai“.
 h_sharefiles|Bendrinti tarp savo įrenginių
 h_sharefiles_tv|Atidarykite aplanką ir pasirinkite „Bendrinti su mano įrenginiais“. Tada juos leis ir telefonas.
 h_sharefiles_ph|Atidarykite aplanką ir pasirinkite „Bendrinti su mano įrenginiais“. Tada televizorius leis šio telefono filmus.
@@ -543,17 +543,17 @@ kids_none|Dar nieko nepasirinkta. Žinantis PIN kodą gali pasirinkti čia: Nust
 kids_lock_ask|Užrakinti ir kitus žiūrovus? Be užrakto vaikas gali į juos persijungti ir matyti viską.
 for_who|Kas gali naudoti
 for_who_desc|„%s“ rodomas tik čia įjungtiems žiūrovams. Niekieno mėgstami ir istorija neištrinami.
-for_last|%s neturi kito profilio, todėl šis lieka įjungtas.
+for_last|%s neturi kito šaltinio, todėl šis lieka įjungtas.
 only_for|Tik %s
 for_nobody|Jį turi turėti bent vienas žiūrovas.
 kids_news|Vaikams skirtas žiūrovas mato tik jūsų pasirinktas kategorijas. Žr. Nustatymai > Žiūrovai.
-for_news|Pasirinkite, kurie žiūrovai turi kiekvieną profilį. Žr. Nustatymai > Profiliai.
+for_news|Iki šiol vadinosi „Profiliai“. Pasirinkite, kurie žiūrovai turi kiekvieną šaltinį: Nustatymai > Šaltiniai.
 open_as|Atverti „Stream“ kaip
 open_as_any|Klausti kaskart
 open_as_desc|Tik šiame įrenginyje. Užrakintam žiūrovui vis tiek reikia PIN kodo.
 h_openas_tv|Pasirinkite čia save ir „Stream“ nebeklaus, kas žiūri. Tik šiame įrenginyje.
 h_kids_tv|Pridėkite čia savo vaiką, pasirinkite jį, tada „Vaikams“. Jis matys tik jūsų pasirinktas kategorijas.
-h_whose|Profilis tik kai kuriems žiūrovams
-h_whose_tv|Pasirinkite čia profilį, tada „Kas gali naudoti“. Kas išjungtas, jo nebemato.
+h_whose|Šaltinis tik kai kuriems žiūrovams
+h_whose_tv|Pasirinkite čia šaltinį, tada „Kas gali naudoti“. Kas išjungtas, jo nebemato.
 h_who|Kas yra kas
 h_who_tv|Keli žiūrovai? Atverkite tai abiejuose įrenginiuose, pasirinkite kitą, tada „Žiūrovai“, ir susiekite žmones.

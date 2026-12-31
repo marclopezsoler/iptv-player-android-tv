@@ -52,7 +52,7 @@
     <string name="free_desc">無料のテレビとラジオ、アカウント不要</string>
     <string name="free_pick">国を選択</string>
     <string name="free_note">リンクは%sから提供され、各放送局の公式ストリームにつながります。再生できないものや、その国でしか視聴できないものもあります。</string>
-    <string name="profile_name">プロフィール名</string>
+    <string name="profile_name">視聴元の名前</string>
     <string name="server">サーバーアドレス</string>
     <string name="username">ユーザー名</string>
     <string name="password">パスワード</string>
@@ -71,11 +71,11 @@
     <string name="cancel">キャンセル</string>
     <string name="delete">削除</string>
     <string name="delete_profile">「%s」を削除しますか？お気に入りと視聴履歴も削除されます。</string>
-    <string name="profiles">プロフィール</string>
-    <string name="add_profile">プロフィールを追加</string>
+    <string name="profiles">視聴元</string>
+    <string name="add_profile">視聴元を追加</string>
     <string name="in_use">使用中</string>
     <string name="edit">編集</string>
-    <string name="switch_to">このプロフィールを使う</string>
+    <string name="switch_to">この視聴元を使う</string>
     <string name="not_encrypted">アカウントはこのテレビ内で暗号化されています。プロバイダーとの接続は暗号化されていません</string>
     <string name="encrypted">アカウントと接続は暗号化されています</string>
     <string name="account">アカウント</string>
@@ -197,7 +197,7 @@
     <string name="same_number">両方の画面に同じ番号が表示されていますか？</string>
     <string name="matches">はい、同じです</string>
     <string name="playing_on">%sで再生中</string>
-    <string name="tv_lacks">テレビのプロフィールに見つかりませんでした</string>
+    <string name="tv_lacks">テレビの視聴元に見つかりませんでした</string>
     <string name="tv_silent">テレビが応答しませんでした</string>
     <string name="arrive_title">再生中に送られてきたとき</string>
     <string name="arrive_desc">再生中のものを置き換える前にテレビが確認します。マルチ画面への追加もできます。</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Streamは再生専用のアプリです。視聴する権利のあるものだけを追加してください。</string>
     <string name="sync">デバイス間で同期</string>
     <string name="sync_desc">お気に入り、リスト、続きの位置を自宅の Wi-Fi で同期</string>
-    <string name="sync_help">同じ Wi-Fi につないだ両方のデバイスでこの画面を開いてください。同じログインのプロフィールが同期されます（M3U プレイリストを除く）。テレビは Stream を閉じていても応答します。</string>
+    <string name="sync_help">同じ Wi-Fi につないだ両方のデバイスでこの画面を開いてください。同じログインの視聴元が同期されます（M3U プレイリストを除く）。テレビは Stream を閉じていても応答します。</string>
     <string name="sync_home">同期したい Wi-Fi ごとに、この画面を一度開いてください。それ以外の Wi-Fi では、この端末はほかの端末を探さず、応答もしません。</string>
     <string name="sync_never">まだ同期していません</string>
     <string name="sync_last">前回の同期: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">2つのPINが一致しません。最初からやり直してください。</string>
     <string name="pin_wrong">PINが違います。残り回数: %d</string>
     <string name="pin_wait">間違いが多すぎます。%sお待ちください</string>
-    <string name="pin_forgotten">忘れたPINは復元できません。アプリのデータを消去する必要があり、プロフィール、お気に入り、履歴も削除されます。</string>
+    <string name="pin_forgotten">忘れたPINは復元できません。アプリのデータを消去する必要があり、視聴元、お気に入り、履歴も削除されます。</string>
     <string name="pin_change">PINを変更</string>
     <string name="pin_off">PINロックをオフにする</string>
     <string name="pin_off_ask">ロック中のものはすべて誰でも開けるようになります。非表示のカテゴリは非表示のままです。もう一度PINを設定するとロックも元に戻ります。</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">このスマートフォンのみ</string>
     <string name="calendar_note">使いたいカレンダーをオンにします。このスマートフォンでリマインダーを設定するときは、入れる場所を選べます。テレビで設定したものは、ここでオンにしたすべてに入ります。</string>
     <string name="move_out">エクスポート</string>
-    <string name="move_out_desc">ログイン情報を含むプロフィール、お気に入り、リスト、履歴、設定を別の端末に移します</string>
+    <string name="move_out_desc">ログイン情報を含む視聴元、お気に入り、リスト、履歴、設定を別の端末に移します</string>
     <string name="move_left_out">含まれないもの：この端末内の動画、ペアリングした端末、カレンダー。</string>
     <string name="move_in">インポート</string>
     <string name="move_in_desc">別の端末またはファイルからすべてを取り込みます</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">オンにすると、普通のテレビのように、最後に見たチャンネルでStreamが始まります。</string>
     <string name="h_startlast_ph">オンにすると、最後に見たチャンネルでStreamが始まります。</string>
     <string name="h_profiles">複数の視聴元</string>
-    <string name="h_profiles_tv">無料チャンネル、別のプロバイダー、自分の映画を追加できます。それぞれがプロフィールになり、ここで切り替えます。</string>
+    <string name="h_profiles_tv">無料チャンネル、別のプロバイダー、自分の映画を追加できます。それぞれが視聴元になり、ここで切り替えます。</string>
     <string name="topic_live">ライブテレビ</string>
     <string name="h_zap">チャンネルを変える</string>
     <string name="h_zap_tv">視聴中に上下でチャンネルを変えられます。</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Streamを開かなくても、テレビのホーム画面から映画の続きを見られます。</string>
     <string name="topic_files">マイファイル</string>
     <string name="h_addfiles">自分の映画を再生</string>
-    <string name="h_addfiles_tv">自宅のパソコン、USBドライブ、このテレビから。「プロフィールを追加」、「マイファイル」の順に選びます。</string>
-    <string name="h_addfiles_ph">自宅のパソコンやこのスマホから。「プロフィールを追加」、「マイファイル」の順に選びます。</string>
+    <string name="h_addfiles_tv">自宅のパソコン、USBドライブ、このテレビから。「視聴元を追加」、「マイファイル」の順に選びます。</string>
+    <string name="h_addfiles_ph">自宅のパソコンやこのスマホから。「視聴元を追加」、「マイファイル」の順に選びます。</string>
     <string name="h_sharefiles">自分のデバイス間で共有</string>
     <string name="h_sharefiles_tv">フォルダを開いて「自分のデバイスと共有」を選ぶと、スマホでも再生できます。</string>
     <string name="h_sharefiles_ph">フォルダを開いて「自分のデバイスと共有」を選ぶと、このスマホの映画をテレビで再生できます。</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">ほかの視聴者もロックしますか？ロックしないと、子どもが切り替えてすべてを見られます。</string>
     <string name="for_who">使える人</string>
     <string name="for_who_desc">「%s」は、ここでオンにした視聴者にだけ表示されます。お気に入りや視聴履歴は誰のものも削除されません。</string>
-    <string name="for_last">%sさんにはほかのプロフィールがないため、オンのままにします。</string>
+    <string name="for_last">%sさんにはほかの視聴元がないため、オンのままにします。</string>
     <string name="only_for">%sのみ</string>
     <string name="for_nobody">少なくとも1人の視聴者が使える必要があります。</string>
     <string name="kids_news">キッズ用の視聴者には、選んだカテゴリだけが表示されます。「設定 &gt; 視聴者」で設定できます。</string>
-    <string name="for_news">各プロフィールを使える視聴者を選べます。「設定 &gt; プロフィール」で設定できます。</string>
+    <string name="for_news">これまでの「プロフィール」です。各視聴元を使える視聴者は「設定 &gt; 視聴元」で選べます。</string>
     <string name="open_as">起動時の視聴者</string>
     <string name="open_as_any">毎回確認する</string>
     <string name="open_as_desc">この端末のみの設定です。ロックされた視聴者には引き続きPINが必要です。</string>
     <string name="h_openas_tv">ここで自分を選ぶと、Streamは誰が見ているか確認しなくなります。この端末だけの設定です。</string>
     <string name="h_kids_tv">ここでお子さんを追加して選び、「キッズ用にする」を選択します。選んだカテゴリだけが表示されます。</string>
-    <string name="h_whose">一部の視聴者だけのプロフィール</string>
-    <string name="h_whose_tv">ここでプロフィールを選び、「使える人」を選択します。オフにした人には表示されなくなります。</string>
+    <string name="h_whose">一部の視聴者だけの視聴元</string>
+    <string name="h_whose_tv">ここで視聴元を選び、「使える人」を選択します。オフにした人には表示されなくなります。</string>
     <string name="h_who">誰が誰か</string>
     <string name="h_who_tv">視聴者が複数いますか？両方のデバイスでここを開き、相手のデバイス、「視聴者」の順に選んで、同じ人を結び付けます。</string>
 </resources>

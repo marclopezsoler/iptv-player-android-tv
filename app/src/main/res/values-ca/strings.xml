@@ -52,7 +52,7 @@
     <string name="free_desc">TV i ràdio en obert, sense compte</string>
     <string name="free_pick">Tria un país</string>
     <string name="free_note">Els enllaços provenen de %s i porten a les emissions dels mateixos canals. Pot ser que alguns no funcionin, o només dins del seu país.</string>
-    <string name="profile_name">Nom del perfil</string>
+    <string name="profile_name">Nom de la font</string>
     <string name="server">Adreça del servidor</string>
     <string name="username">Usuari</string>
     <string name="password">Contrasenya</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Cancel·la</string>
     <string name="delete">Suprimeix</string>
     <string name="delete_profile">Vols suprimir «%s»? També se\'n suprimiran els preferits i l\'historial.</string>
-    <string name="profiles">Perfils</string>
-    <string name="add_profile">Afegeix un perfil</string>
+    <string name="profiles">Fonts</string>
+    <string name="add_profile">Afegeix una font</string>
     <string name="in_use">En ús</string>
     <string name="edit">Edita</string>
-    <string name="switch_to">Fes servir aquest perfil</string>
+    <string name="switch_to">Fes servir aquesta font</string>
     <string name="not_encrypted">Compte xifrat en aquest televisor. La connexió del proveïdor no està xifrada</string>
     <string name="encrypted">Compte i connexió xifrats</string>
     <string name="account">Compte</string>
@@ -197,7 +197,7 @@
     <string name="same_number">És el mateix número a les dues pantalles?</string>
     <string name="matches">Sí, és el mateix</string>
     <string name="playing_on">Reproduint a %s</string>
-    <string name="tv_lacks">La tele no ho ha trobat al seu perfil</string>
+    <string name="tv_lacks">La tele no ho ha trobat a les seves fonts</string>
     <string name="tv_silent">La tele no ha respost</string>
     <string name="arrive_title">Si s\'envia alguna cosa mentre es reprodueix</string>
     <string name="arrive_desc">El televisor pregunta abans de substituir el que es reprodueix, i també ho pot afegir a la multipantalla.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream només és un reproductor. Afegeix només el que tinguis dret a veure.</string>
     <string name="sync">Sincronitza entre dispositius</string>
     <string name="sync_desc">Preferits, llistes i on ho has deixat, per la teva Wi-Fi</string>
-    <string name="sync_help">Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen els perfils amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.</string>
+    <string name="sync_help">Obre aquesta pantalla als dos dispositius, a la mateixa Wi-Fi. Se sincronitzen les fonts amb el mateix accés, excepte les llistes M3U. El televisor també respon amb Stream tancat.</string>
     <string name="sync_home">Obre aquesta pantalla un cop a cada Wi-Fi on vulguis sincronitzar. A les altres, aquest dispositiu no busca els teus ni els respon.</string>
     <string name="sync_never">Encara no s\'ha sincronitzat</string>
     <string name="sync_last">Última sincronització: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Els dos PIN són diferents. Torna a començar.</string>
     <string name="pin_wrong">PIN incorrecte. Intents restants: %d</string>
     <string name="pin_wait">Massa intents incorrectes. Espera %s</string>
-    <string name="pin_forgotten">Un PIN oblidat no es pot recuperar. Hauries d\'esborrar les dades de l\'aplicació, i això també elimina els perfils, els preferits i l\'historial.</string>
+    <string name="pin_forgotten">Un PIN oblidat no es pot recuperar. Hauries d\'esborrar les dades de l\'aplicació, i això també elimina les fonts, els preferits i l\'historial.</string>
     <string name="pin_change">Canvia el PIN</string>
     <string name="pin_off">Desactiva el bloqueig amb PIN</string>
     <string name="pin_off_ask">Tot el que està bloquejat quedarà obert a tothom. Les categories amagades continuen amagades, i els bloqueigs tornen si tornes a posar un PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Només en aquest mòbil</string>
     <string name="calendar_note">Activa els calendaris que vulguis fer servir. Quan poses un recordatori en aquest mòbil, tries on va. Els que poses a la tele van a tots aquests.</string>
     <string name="move_out">Exporta</string>
-    <string name="move_out_desc">Els teus perfils amb els accessos, preferits, llistes, historial i configuració, per portar-los a un altre dispositiu</string>
+    <string name="move_out_desc">Les teves fonts amb els accessos, preferits, llistes, historial i configuració, per portar-los a un altre dispositiu</string>
     <string name="move_left_out">No inclou: vídeos desats en aquest dispositiu, dispositius emparellats ni calendaris.</string>
     <string name="move_in">Importa</string>
     <string name="move_in_desc">Porta-ho tot des d’un altre dispositiu o un fitxer</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Activa-ho i Stream s\'obrirà amb l\'últim canal que vas veure, com una tele normal.</string>
     <string name="h_startlast_ph">Activa-ho i Stream s\'obrirà amb l\'últim canal que vas veure.</string>
     <string name="h_profiles">Més d\'una font</string>
-    <string name="h_profiles_tv">Afegeix canals gratuïts, un altre proveïdor o les teves pel·lícules. Cada font és un perfil, i aquí canvies de l\'un a l\'altre.</string>
+    <string name="h_profiles_tv">Afegeix canals gratuïts, un altre proveïdor o les teves pel·lícules. Cadascun és una font, i aquí canvies de l\'una a l\'altra.</string>
     <string name="topic_live">TV en directe</string>
     <string name="h_zap">Canviar de canal</string>
     <string name="h_zap_tv">Mentre mires la tele, Amunt i Avall canvien de canal.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Continua una pel·lícula des de la pantalla d\'inici del televisor, abans d\'obrir Stream.</string>
     <string name="topic_files">Els meus fitxers</string>
     <string name="h_addfiles">Mira les teves pel·lícules</string>
-    <string name="h_addfiles_tv">D\'un ordinador de casa, una memòria USB o aquesta tele. Tria Afegeix un perfil i després Els meus fitxers.</string>
-    <string name="h_addfiles_ph">D\'un ordinador de casa o d\'aquest mòbil. Tria Afegeix un perfil i després Els meus fitxers.</string>
+    <string name="h_addfiles_tv">D\'un ordinador de casa, una memòria USB o aquesta tele. Tria Afegeix una font i després Els meus fitxers.</string>
+    <string name="h_addfiles_ph">D\'un ordinador de casa o d\'aquest mòbil. Tria Afegeix una font i després Els meus fitxers.</string>
     <string name="h_sharefiles">Comparteix-les entre dispositius</string>
     <string name="h_sharefiles_tv">Obre una carpeta i tria «Comparteix amb els meus dispositius». Així el mòbil també les reprodueix.</string>
     <string name="h_sharefiles_ph">Obre una carpeta i tria «Comparteix amb els meus dispositius». Així la tele reprodueix les pel·lícules d\'aquest mòbil.</string>
@@ -542,20 +542,20 @@
     <string name="kids_pick_desc">%s només veu les categories activades aquí. Les noves queden desactivades fins que les activis.</string>
     <string name="kids_none">Encara no s\'ha triat res. Qui tingui el PIN ho pot triar a Configuració &gt; Espectadors.</string>
     <string name="kids_lock_ask">Vols bloquejar també els altres espectadors? Sense bloqueig, una criatura hi pot canviar i veure-ho tot.</string>
-    <string name="for_who">Qui el pot fer servir</string>
+    <string name="for_who">Qui la pot fer servir</string>
     <string name="for_who_desc">«%s» només apareix als espectadors activats aquí. No se suprimeixen els preferits ni l\'historial de ningú.</string>
-    <string name="for_last">%s no té cap altre perfil, així que aquest queda activat.</string>
+    <string name="for_last">%s no té cap altra font, així que aquesta queda activada.</string>
     <string name="only_for">Només %s</string>
     <string name="for_nobody">L\'ha de tenir com a mínim un espectador.</string>
     <string name="kids_news">Un espectador infantil només veu les categories que triïs. A Configuració &gt; Espectadors.</string>
-    <string name="for_news">Tria quins espectadors tenen cada perfil. A Configuració &gt; Perfils.</string>
+    <string name="for_news">Fins ara es deien «Perfils». Tria quins espectadors tenen cada font a Configuració &gt; Fonts.</string>
     <string name="open_as">Obre Stream com a</string>
     <string name="open_as_any">Pregunta-ho cada vegada</string>
     <string name="open_as_desc">Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.</string>
     <string name="h_openas_tv">Tria\'t aquí i Stream deixa de preguntar qui mira. Només en aquest dispositiu.</string>
     <string name="h_kids_tv">Afegeix aquí el teu fill o filla, tria\'l i després «Infantil». Només veurà les categories que triïs.</string>
-    <string name="h_whose">Un perfil només per a alguns espectadors</string>
-    <string name="h_whose_tv">Tria un perfil aquí i després «Qui el pot fer servir». Qui estigui desactivat ja no el veu.</string>
+    <string name="h_whose">Una font només per a alguns espectadors</string>
+    <string name="h_whose_tv">Tria una font aquí i després «Qui la pot fer servir». Qui estigui desactivat ja no la veu.</string>
     <string name="h_who">Qui és qui</string>
     <string name="h_who_tv">Diversos espectadors? Obre això als dos dispositius, tria l\'altre, després «Espectadors», i relaciona les persones.</string>
 </resources>

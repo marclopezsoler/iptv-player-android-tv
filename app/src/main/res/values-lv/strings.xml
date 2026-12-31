@@ -52,7 +52,7 @@
     <string name="free_desc">Brīvi pieejama TV un radio, bez konta</string>
     <string name="free_pick">Izvēlieties valsti</string>
     <string name="free_note">Saišu avots ir %s, un tās ved uz pašu raidorganizāciju straumēm. Dažas var nedarboties vai darboties tikai savā valstī.</string>
-    <string name="profile_name">Profila nosaukums</string>
+    <string name="profile_name">Avota nosaukums</string>
     <string name="server">Servera adrese</string>
     <string name="username">Lietotājvārds</string>
     <string name="password">Parole</string>
@@ -70,12 +70,12 @@
     <string name="back">Atpakaļ</string>
     <string name="cancel">Atcelt</string>
     <string name="delete">Dzēst</string>
-    <string name="delete_profile">Vai dzēst „%s”? Tiks dzēsta arī profila izlase un vēsture.</string>
-    <string name="profiles">Profili</string>
-    <string name="add_profile">Pievienot profilu</string>
+    <string name="delete_profile">Vai dzēst „%s”? Tiks dzēsta arī avota izlase un vēsture.</string>
+    <string name="profiles">Avoti</string>
+    <string name="add_profile">Pievienot avotu</string>
     <string name="in_use">Tiek lietots</string>
     <string name="edit">Rediģēt</string>
-    <string name="switch_to">Lietot šo profilu</string>
+    <string name="switch_to">Lietot šo avotu</string>
     <string name="not_encrypted">Konts šajā televizorā ir šifrēts. Pakalpojuma sniedzēja savienojums nav šifrēts</string>
     <string name="encrypted">Konts un savienojums ir šifrēti</string>
     <string name="account">Konts</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Vai abos ekrānos ir viens un tas pats skaitlis?</string>
     <string name="matches">Jā, tas pats</string>
     <string name="playing_on">Atskaņo ierīcē %s</string>
-    <string name="tv_lacks">Televizors to neatrada savā profilā</string>
+    <string name="tv_lacks">Televizors to neatrada savos avotos</string>
     <string name="tv_silent">Televizors neatbildēja</string>
     <string name="arrive_title">Ja atskaņošanas laikā kaut kas tiek nosūtīts</string>
     <string name="arrive_desc">Televizors jautā, pirms aizstāj to, kas tiek rādīts, un var to pievienot skatam “Vairāki kanāli”.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream ir tikai atskaņotājs. Pievienojiet tikai to, ko jums ir tiesības skatīties.</string>
     <string name="sync">Sinhronizēt ierīces</string>
     <string name="sync_desc">Izlase, saraksti un vieta, kur apstājāties, jūsu Wi-Fi tīklā</string>
-    <string name="sync_help">Atveriet šo ekrānu abās ierīcēs, tajā pašā Wi-Fi tīklā. Tiek sinhronizēti profili ar vienādiem pieteikšanās datiem, izņemot M3U sarakstus. Televizors atbild arī tad, kad Stream ir aizvērts.</string>
+    <string name="sync_help">Atveriet šo ekrānu abās ierīcēs, tajā pašā Wi-Fi tīklā. Tiek sinhronizēti avoti ar vienādiem pieteikšanās datiem, izņemot M3U sarakstus. Televizors atbild arī tad, kad Stream ir aizvērts.</string>
     <string name="sync_home">Atveriet šo ekrānu vienreiz katrā Wi-Fi tīklā, kurā vēlaties sinhronizēt. Citos šī ierīce jūsu ierīces nemeklē un tām neatbild.</string>
     <string name="sync_never">Vēl nav sinhronizēts</string>
     <string name="sync_last">Pēdējā sinhronizācija: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Abi PIN kodi atšķiras. Sāciet no jauna.</string>
     <string name="pin_wrong">Nepareizs PIN. Atlikušie mēģinājumi: %d</string>
     <string name="pin_wait">Pārāk daudz nepareizu mēģinājumu. Uzgaidiet %s</string>
-    <string name="pin_forgotten">Aizmirstu PIN nevar atgūt. Būtu jānotīra lietotnes dati, un tas izdzēš arī profilus, izlasi un vēsturi.</string>
+    <string name="pin_forgotten">Aizmirstu PIN nevar atgūt. Būtu jānotīra lietotnes dati, un tas izdzēš arī avotus, izlasi un vēsturi.</string>
     <string name="pin_change">Mainīt PIN</string>
     <string name="pin_off">Izslēgt PIN slēdzeni</string>
     <string name="pin_off_ask">Viss bloķētais būs pieejams ikvienam. Paslēptās kategorijas paliks paslēptas, un bloķējumi atgriezīsies, ja atkal iestatīsiet PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Tikai šajā tālrunī</string>
     <string name="calendar_note">Ieslēdziet kalendārus, kurus vēlaties izmantot. Iestatot atgādinājumu šajā tālrunī, izvēlaties, kur tas nonāk. Televizorā iestatītie nonāk visos šajos.</string>
     <string name="move_out">Eksportēt</string>
-    <string name="move_out_desc">Jūsu profili ar pieteikšanās datiem, izlase, saraksti, vēsture un iestatījumi pārcelšanai uz citu ierīci</string>
+    <string name="move_out_desc">Jūsu avoti ar pieteikšanās datiem, izlase, saraksti, vēsture un iestatījumi pārcelšanai uz citu ierīci</string>
     <string name="move_left_out">Nav iekļauts: video šajā ierīcē, savienotās ierīces un kalendāri.</string>
     <string name="move_in">Importēt</string>
     <string name="move_in_desc">Pārnesiet visu no citas ierīces vai faila</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Ieslēdziet, un Stream atvērsies ar pēdējo skatīto kanālu, kā parasts televizors.</string>
     <string name="h_startlast_ph">Ieslēdziet, un Stream atvērsies ar pēdējo skatīto kanālu.</string>
     <string name="h_profiles">Vairāk nekā viens avots</string>
-    <string name="h_profiles_tv">Pievienojiet bezmaksas kanālus, citu pakalpojuma sniedzēju vai savas filmas. Katrs ir profils, un pārslēdzat tos šeit.</string>
+    <string name="h_profiles_tv">Pievienojiet bezmaksas kanālus, citu pakalpojuma sniedzēju vai savas filmas. Katrs ir avots, un pārslēdzat tos šeit.</string>
     <string name="topic_live">TV tiešraide</string>
     <string name="h_zap">Pārslēgt kanālu</string>
     <string name="h_zap_tv">Skatoties Augšup un Lejup pārslēdz kanālu.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Turpiniet filmu tieši no televizora sākuma ekrāna, vēl neatverot Stream.</string>
     <string name="topic_files">Mani faili</string>
     <string name="h_addfiles">Atskaņojiet savas filmas</string>
-    <string name="h_addfiles_tv">No mājas datora, USB zibatmiņas vai šī televizora. Izvēlieties “Pievienot profilu”, tad “Mani faili”.</string>
-    <string name="h_addfiles_ph">No mājas datora vai šī tālruņa. Izvēlieties “Pievienot profilu”, tad “Mani faili”.</string>
+    <string name="h_addfiles_tv">No mājas datora, USB zibatmiņas vai šī televizora. Izvēlieties “Pievienot avotu”, tad “Mani faili”.</string>
+    <string name="h_addfiles_ph">No mājas datora vai šī tālruņa. Izvēlieties “Pievienot avotu”, tad “Mani faili”.</string>
     <string name="h_sharefiles">Kopīgot starp savām ierīcēm</string>
     <string name="h_sharefiles_tv">Atveriet mapi un izvēlieties “Kopīgot ar manām ierīcēm”. Tad tās atskaņos arī tālrunis.</string>
     <string name="h_sharefiles_ph">Atveriet mapi un izvēlieties “Kopīgot ar manām ierīcēm”. Tad televizors atskaņos šī tālruņa filmas.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Vai bloķēt arī pārējos skatītājus? Bez bloķēšanas bērns var pārslēgties uz tiem un redzēt visu.</string>
     <string name="for_who">Kas to var lietot</string>
     <string name="for_who_desc">„%s” redz tikai šeit ieslēgtie skatītāji. Neviena izlase un vēsture netiek dzēsta.</string>
-    <string name="for_last">Skatītājam %s nav cita profila, tāpēc šis paliek ieslēgts.</string>
+    <string name="for_last">Skatītājam %s nav cita avota, tāpēc šis paliek ieslēgts.</string>
     <string name="only_for">Tikai %s</string>
     <string name="for_nobody">Tam jābūt vismaz vienam skatītājam.</string>
     <string name="kids_news">Bērniem paredzēts skatītājs redz tikai jūsu izvēlētās kategorijas. Skatiet Iestatījumi &gt; Skatītāji.</string>
-    <string name="for_news">Izvēlieties, kuriem skatītājiem ir katrs profils. Skatiet Iestatījumi &gt; Profili.</string>
+    <string name="for_news">Līdz šim saucās “Profili”. Izvēlieties, kuriem skatītājiem ir katrs avots: Iestatījumi &gt; Avoti.</string>
     <string name="open_as">Atvērt Stream kā</string>
     <string name="open_as_any">Jautāt katru reizi</string>
     <string name="open_as_desc">Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.</string>
     <string name="h_openas_tv">Izvēlieties šeit sevi, un Stream vairs nejautās, kas skatās. Tikai šajā ierīcē.</string>
     <string name="h_kids_tv">Pievienojiet šeit savu bērnu, izvēlieties viņu un tad “Bērniem”. Viņš redzēs tikai jūsu izvēlētās kategorijas.</string>
-    <string name="h_whose">Profils tikai dažiem skatītājiem</string>
-    <string name="h_whose_tv">Izvēlieties šeit profilu un tad “Kas to var lietot”. Kas ir izslēgts, to vairs neredz.</string>
+    <string name="h_whose">Avots tikai dažiem skatītājiem</string>
+    <string name="h_whose_tv">Izvēlieties šeit avotu un tad “Kas to var lietot”. Kas ir izslēgts, to vairs neredz.</string>
     <string name="h_who">Kurš ir kurš</string>
     <string name="h_who_tv">Vairāki skatītāji? Atveriet šo abās ierīcēs, izvēlieties otru, tad “Skatītāji”, un savienojiet cilvēkus.</string>
 </resources>

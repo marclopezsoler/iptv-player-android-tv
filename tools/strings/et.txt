@@ -51,7 +51,7 @@ free|Tasuta kanalid
 free_desc|Vabalt vaadatav TV ja raadio, ilma kontota
 free_pick|Vali riik
 free_note|Linkide allikas on %s ja need viivad ringhäälingute endi voogudeni. Mõni ei pruugi töötada või töötab ainult oma riigis.
-profile_name|Profiili nimi
+profile_name|Allika nimi
 server|Serveri aadress
 username|Kasutajanimi
 password|Parool
@@ -70,11 +70,11 @@ back|Tagasi
 cancel|Tühista
 delete|Kustuta
 delete_profile|Kas kustutada „%s“? Kustutatakse ka selle lemmikud ja ajalugu.
-profiles|Profiilid
-add_profile|Lisa profiil
+profiles|Allikad
+add_profile|Lisa allikas
 in_use|Kasutusel
 edit|Muuda
-switch_to|Kasuta seda profiili
+switch_to|Kasuta seda allikat
 not_encrypted|Konto on selles teleris krüpteeritud. Teenusepakkuja ühendus ei ole krüpteeritud
 encrypted|Konto ja ühendus on krüpteeritud
 account|Konto
@@ -196,7 +196,7 @@ tv_help|Esita telefonis midagi ja vajuta „%s“. Mõlemad peavad olema samas W
 same_number|Kas mõlemal ekraanil on sama number?
 matches|Jah, sama
 playing_on|Esitatakse seadmes %s
-tv_lacks|Teler ei leidnud seda oma profiilist
+tv_lacks|Teler ei leidnud seda oma allikatest
 tv_silent|Teler ei vastanud
 arrive_title|Kui esituse ajal midagi saadetakse
 arrive_desc|Teler küsib enne käimasoleva asendamist ja võib selle lisada vaatesse „Mitu kanalit“.
@@ -231,7 +231,7 @@ got_it|Selge
 only_player|Stream on ainult pleier. Lisa ainult seda, mida sul on õigus vaadata.
 sync|Sünkrooni seadmete vahel
 sync_desc|Lemmikud, loendid ja pooleli jäänud koht sinu enda Wi-Fi kaudu
-sync_help|Ava see kuva mõlemas seadmes samas Wi-Fi-võrgus. Sünkroonitakse sama sisselogimisega profiilid, välja arvatud M3U-loendid. Teler vastab ka siis, kui Stream on suletud.
+sync_help|Ava see kuva mõlemas seadmes samas Wi-Fi-võrgus. Sünkroonitakse sama sisselogimisega allikad, välja arvatud M3U-loendid. Teler vastab ka siis, kui Stream on suletud.
 sync_home|Ava see ekraan üks kord igas Wi-Fi-võrgus, kus soovid sünkroonida. Teistes võrkudes see seade sinu seadmeid ei otsi ega vasta neile.
 sync_never|Pole veel sünkroonitud
 sync_last|Viimati sünkroonitud: %s
@@ -246,7 +246,7 @@ pin_enter|Sisesta PIN
 pin_different|PIN-koodid on erinevad. Alusta uuesti.
 pin_wrong|Vale PIN. Katseid jäänud: %d
 pin_wait|Liiga palju valesid katseid. Oota %s
-pin_forgotten|Unustatud PIN-i ei saa taastada. Peaksid kustutama rakenduse andmed ning koos nendega profiilid, lemmikud ja ajaloo.
+pin_forgotten|Unustatud PIN-i ei saa taastada. Peaksid kustutama rakenduse andmed ning koos nendega allikad, lemmikud ja ajaloo.
 pin_change|Muuda PIN-i
 pin_off|Lülita PIN-lukk välja
 pin_off_ask|Kõik lukustatu on siis kõigile avatud. Peidetud kategooriad jäävad peidetuks ja lukud tulevad tagasi, kui määrad uuesti PIN-i.
@@ -339,7 +339,7 @@ remind_desc|Vajuta kella ja vali teavitus, kalender või mitu.
 calendar_local|Ainult selles telefonis
 calendar_note|Lülita sisse kalendrid, mida soovid kasutada. Selles telefonis meeldetuletust seades valid, kuhu see läheb. Teleris seatud lähevad kõigisse neisse.
 move_out|Ekspordi
-move_out_desc|Sinu profiilid sisselogimisandmetega, lemmikud, loendid, ajalugu ja seaded teise seadmesse viimiseks
+move_out_desc|Sinu allikad sisselogimisandmetega, lemmikud, loendid, ajalugu ja seaded teise seadmesse viimiseks
 move_left_out|Ei sisalda: selles seadmes olevaid videoid, seotud seadmeid ega kalendreid.
 move_in|Impordi
 move_in_desc|Too kõik üle teisest seadmest või failist
@@ -364,7 +364,7 @@ h_startlast|Alusta viimase kanaliga
 h_startlast_tv|Lülita see sisse ja Stream avaneb viimati vaadatud kanalil, nagu tavaline teler.
 h_startlast_ph|Lülita see sisse ja Stream avaneb viimati vaadatud kanalil.
 h_profiles|Rohkem kui üks allikas
-h_profiles_tv|Lisa tasuta kanalid, teine teenusepakkuja või oma filmid. Igaüks on profiil ja siin saad neid vahetada.
+h_profiles_tv|Lisa tasuta kanalid, teine teenusepakkuja või oma filmid. Igaüks on allikas ja siin saad neid vahetada.
 topic_live|Otse-TV
 h_zap|Vaheta kanalit
 h_zap_tv|Vaatamise ajal vahetavad Üles ja Alla kanalit.
@@ -442,8 +442,8 @@ h_shelf|Teleri avakuval
 h_shelf_tv|Jätka filmi teleri enda avakuvalt, enne Streami avamist.
 topic_files|Minu failid
 h_addfiles|Esita oma filme
-h_addfiles_tv|Kodusest arvutist, USB-kettalt või sellest telerist. Vali Lisa profiil ja siis Minu failid.
-h_addfiles_ph|Kodusest arvutist või sellest telefonist. Vali Lisa profiil ja siis Minu failid.
+h_addfiles_tv|Kodusest arvutist, USB-kettalt või sellest telerist. Vali Lisa allikas ja siis Minu failid.
+h_addfiles_ph|Kodusest arvutist või sellest telefonist. Vali Lisa allikas ja siis Minu failid.
 h_sharefiles|Jaga neid oma seadmete vahel
 h_sharefiles_tv|Ava kaust ja vali „Jaga minu seadmetega“. Siis saab ka telefon neid esitada.
 h_sharefiles_ph|Ava kaust ja vali „Jaga minu seadmetega“. Siis saab teler esitada selle telefoni filme.
@@ -543,17 +543,17 @@ kids_none|Midagi pole veel valitud. PIN-i teadja saab valida: Seaded > Vaatajad.
 kids_lock_ask|Kas lukustada ka teised vaatajad? Ilma lukuta saab laps nende peale lülituda ja kõike näha.
 for_who|Kes saab kasutada
 for_who_desc|„%s“ on näha ainult siin sisse lülitatud vaatajatele. Kellegi lemmikuid ega ajalugu ei kustutata.
-for_last|Vaatajal %s pole teist profiili, seega jääb see sisse.
+for_last|Vaatajal %s pole teist allikat, seega jääb see sisse.
 only_for|Ainult %s
 for_nobody|See peab olema vähemalt ühel vaatajal.
 kids_news|Lastele mõeldud vaataja näeb ainult sinu valitud kategooriaid. Vaata: Seaded > Vaatajad.
-for_news|Vali, millistel vaatajatel iga profiil on. Vaata: Seaded > Profiilid.
+for_news|Seni oli nimi „Profiilid“. Vali, millistel vaatajatel iga allikas on: Seaded > Allikad.
 open_as|Ava Stream vaatajana
 open_as_any|Küsi iga kord
 open_as_desc|Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.
 h_openas_tv|Vali siin iseennast ja Stream ei küsi enam, kes vaatab. Ainult selles seadmes.
 h_kids_tv|Lisa siia oma laps, vali ta ja seejärel „Lastele“. Ta näeb ainult sinu valitud kategooriaid.
-h_whose|Profiil ainult mõnele vaatajale
-h_whose_tv|Vali siin profiil ja seejärel „Kes saab kasutada“. Kes on välja lülitatud, see seda enam ei näe.
+h_whose|Allikas ainult mõnele vaatajale
+h_whose_tv|Vali siin allikas ja seejärel „Kes saab kasutada“. Kes on välja lülitatud, see seda enam ei näe.
 h_who|Kes on kes
 h_who_tv|Mitu vaatajat? Ava see mõlemas seadmes, vali teine seade, seejärel „Vaatajad“, ja vii inimesed kokku.

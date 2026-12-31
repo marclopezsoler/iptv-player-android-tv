@@ -52,7 +52,7 @@
     <string name="free_desc">Volně dostupná televize a rádia, bez účtu</string>
     <string name="free_pick">Vyberte zemi</string>
     <string name="free_note">Odkazy pocházejí z %s a vedou na streamy samotných vysílatelů. Některé nemusí fungovat nebo fungují jen ve své zemi.</string>
-    <string name="profile_name">Název profilu</string>
+    <string name="profile_name">Název zdroje</string>
     <string name="server">Adresa serveru</string>
     <string name="username">Uživatelské jméno</string>
     <string name="password">Heslo</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Zrušit</string>
     <string name="delete">Smazat</string>
     <string name="delete_profile">Smazat „%s“? Smažou se i oblíbené položky a historie.</string>
-    <string name="profiles">Profily</string>
-    <string name="add_profile">Přidat profil</string>
+    <string name="profiles">Zdroje</string>
+    <string name="add_profile">Přidat zdroj</string>
     <string name="in_use">Používá se</string>
     <string name="edit">Upravit</string>
-    <string name="switch_to">Použít tento profil</string>
+    <string name="switch_to">Použít tento zdroj</string>
     <string name="not_encrypted">Účet je v této televizi zašifrovaný. Připojení poskytovatele šifrované není</string>
     <string name="encrypted">Účet i připojení jsou šifrované</string>
     <string name="account">Účet</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Je na obou obrazovkách stejné číslo?</string>
     <string name="matches">Ano, je stejné</string>
     <string name="playing_on">Přehrává se na %s</string>
-    <string name="tv_lacks">Televize to ve svém profilu nenašla</string>
+    <string name="tv_lacks">Televize to ve svých zdrojích nenašla</string>
     <string name="tv_silent">Televize neodpověděla</string>
     <string name="arrive_title">Když něco přijde během přehrávání</string>
     <string name="arrive_desc">Televize se zeptá, než nahradí to, co běží, a může to přidat do Více kanálů.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream je jen přehrávač. Přidávejte jen to, na co máte právo se dívat.</string>
     <string name="sync">Synchronizace mezi zařízeními</string>
     <string name="sync_desc">Oblíbené, seznamy a kde jste skončili, přes vaši Wi-Fi</string>
-    <string name="sync_help">Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se profily se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.</string>
+    <string name="sync_help">Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se zdroje se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.</string>
     <string name="sync_home">Otevřete tuto obrazovku jednou v každé Wi-Fi, kde chcete synchronizovat. V ostatních toto zařízení vaše zařízení nehledá ani jim neodpovídá.</string>
     <string name="sync_never">Zatím nesynchronizováno</string>
     <string name="sync_last">Poslední synchronizace: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Zadané PINy se liší. Začněte znovu.</string>
     <string name="pin_wrong">Nesprávný PIN. Zbývá pokusů: %d</string>
     <string name="pin_wait">Příliš mnoho chybných pokusů. Počkejte %s</string>
-    <string name="pin_forgotten">Zapomenutý PIN nelze obnovit. Museli byste vymazat data aplikace, čímž se smažou i profily, oblíbené a historie.</string>
+    <string name="pin_forgotten">Zapomenutý PIN nelze obnovit. Museli byste vymazat data aplikace, čímž se smažou i zdroje, oblíbené a historie.</string>
     <string name="pin_change">Změnit PIN</string>
     <string name="pin_off">Vypnout zámek PIN</string>
     <string name="pin_off_ask">Vše zamčené bude přístupné komukoli. Skryté kategorie zůstanou skryté a zámky se vrátí, když znovu nastavíte PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Jen v tomto telefonu</string>
     <string name="calendar_note">Zapněte kalendáře, které chcete používat. Při nastavení připomenutí v tomto telefonu vyberete, kam půjde. Ta z televize jdou do všech těchto.</string>
     <string name="move_out">Exportovat</string>
-    <string name="move_out_desc">Vaše profily s přihlášením, oblíbené, seznamy, historie a nastavení, k přenesení na jiné zařízení</string>
+    <string name="move_out_desc">Vaše zdroje s přihlášením, oblíbené, seznamy, historie a nastavení, k přenesení na jiné zařízení</string>
     <string name="move_left_out">Bez: videí uložených v tomto zařízení, spárovaných zařízení a kalendářů.</string>
     <string name="move_in">Importovat</string>
     <string name="move_in_desc">Přeneste vše z jiného zařízení nebo ze souboru</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Zapněte to a Stream se otevře na naposledy sledovaném kanálu, jako běžná televize.</string>
     <string name="h_startlast_ph">Zapněte to a Stream se otevře na naposledy sledovaném kanálu.</string>
     <string name="h_profiles">Více než jeden zdroj</string>
-    <string name="h_profiles_tv">Přidejte kanály zdarma, dalšího poskytovatele nebo vlastní filmy. Každý zdroj je profil a přepínáte je tady.</string>
+    <string name="h_profiles_tv">Přidejte kanály zdarma, dalšího poskytovatele nebo vlastní filmy. Každý je samostatný zdroj a přepínáte je tady.</string>
     <string name="topic_live">Živé vysílání</string>
     <string name="h_zap">Přepnout kanál</string>
     <string name="h_zap_tv">Při sledování přepínáte kanály pomocí Nahoru a Dolů.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Pokračujte ve filmu přímo z domovské obrazovky televize, ještě než otevřete Stream.</string>
     <string name="topic_files">Moje soubory</string>
     <string name="h_addfiles">Přehrávejte vlastní filmy</string>
-    <string name="h_addfiles_tv">Z počítače doma, z USB disku nebo z této televize. Zvolte „Přidat profil“ a pak „Moje soubory“.</string>
-    <string name="h_addfiles_ph">Z počítače doma nebo z tohoto telefonu. Zvolte „Přidat profil“ a pak „Moje soubory“.</string>
+    <string name="h_addfiles_tv">Z počítače doma, z USB disku nebo z této televize. Zvolte „Přidat zdroj“ a pak „Moje soubory“.</string>
+    <string name="h_addfiles_ph">Z počítače doma nebo z tohoto telefonu. Zvolte „Přidat zdroj“ a pak „Moje soubory“.</string>
     <string name="h_sharefiles">Sdílet je mezi zařízeními</string>
     <string name="h_sharefiles_tv">Otevřete složku a zvolte „Sdílet s mými zařízeními“. Pak je přehraje i telefon.</string>
     <string name="h_sharefiles_ph">Otevřete složku a zvolte „Sdílet s mými zařízeními“. Televize pak přehraje filmy z tohoto telefonu.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Zamknout i ostatní diváky? Bez zámku na ně dítě může přepnout a vidět všechno.</string>
     <string name="for_who">Kdo ho může používat</string>
     <string name="for_who_desc">„%s“ se zobrazí jen divákům zapnutým zde. Nikomu se nesmažou oblíbené položky ani historie.</string>
-    <string name="for_last">%s nemá jiný profil, proto tento zůstává zapnutý.</string>
+    <string name="for_last">%s nemá jiný zdroj, proto tento zůstává zapnutý.</string>
     <string name="only_for">Jen %s</string>
     <string name="for_nobody">Musí ho mít aspoň jeden divák.</string>
     <string name="kids_news">Dětský divák vidí jen kategorie, které vyberete. V Nastavení &gt; Diváci.</string>
-    <string name="for_news">Vyberte, kteří diváci mají který profil. V Nastavení &gt; Profily.</string>
+    <string name="for_news">Dosud se jmenovaly „Profily“. Vyberte, kteří diváci mají který zdroj, v Nastavení &gt; Zdroje.</string>
     <string name="open_as">Otevřít Stream jako</string>
     <string name="open_as_any">Pokaždé se zeptat</string>
     <string name="open_as_desc">Jen na tomto zařízení. Zamčený divák stále vyžaduje PIN.</string>
     <string name="h_openas_tv">Vyberte zde sebe a Stream se přestane ptát, kdo se dívá. Jen na tomto zařízení.</string>
     <string name="h_kids_tv">Přidejte zde své dítě, vyberte ho a pak „Pro děti“. Uvidí jen kategorie, které zvolíte.</string>
-    <string name="h_whose">Profil jen pro některé diváky</string>
-    <string name="h_whose_tv">Vyberte zde profil a pak „Kdo ho může používat“. Kdo je vypnutý, už ho neuvidí.</string>
+    <string name="h_whose">Zdroj jen pro některé diváky</string>
+    <string name="h_whose_tv">Vyberte zde zdroj a pak „Kdo ho může používat“. Kdo je vypnutý, už ho neuvidí.</string>
     <string name="h_who">Kdo je kdo</string>
     <string name="h_who_tv">Více diváků? Otevřete toto na obou zařízeních, vyberte to druhé, pak „Diváci“ a spárujte osoby.</string>
 </resources>

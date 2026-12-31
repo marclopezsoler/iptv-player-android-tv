@@ -52,7 +52,7 @@
     <string name="free_desc">Prosto dostopna TV in radio, brez računa</string>
     <string name="free_pick">Izberite državo</string>
     <string name="free_note">Vir povezav: %s. Vodijo do prenosov samih televizijskih in radijskih postaj. Nekatere morda ne delujejo ali pa delujejo samo v svoji državi.</string>
-    <string name="profile_name">Ime profila</string>
+    <string name="profile_name">Ime vira</string>
     <string name="server">Naslov strežnika</string>
     <string name="username">Uporabniško ime</string>
     <string name="password">Geslo</string>
@@ -70,12 +70,12 @@
     <string name="back">Nazaj</string>
     <string name="cancel">Prekliči</string>
     <string name="delete">Izbriši</string>
-    <string name="delete_profile">Želite izbrisati »%s«? Izbrisani bodo tudi priljubljene vsebine in zgodovina tega profila.</string>
-    <string name="profiles">Profili</string>
-    <string name="add_profile">Dodaj profil</string>
+    <string name="delete_profile">Želite izbrisati »%s«? Izbrisani bodo tudi priljubljene vsebine in zgodovina tega vira.</string>
+    <string name="profiles">Viri</string>
+    <string name="add_profile">Dodaj vir</string>
     <string name="in_use">V uporabi</string>
     <string name="edit">Uredi</string>
-    <string name="switch_to">Uporabi ta profil</string>
+    <string name="switch_to">Uporabi ta vir</string>
     <string name="not_encrypted">Račun je na tem televizorju šifriran. Povezava ponudnika ni šifrirana</string>
     <string name="encrypted">Račun in povezava sta šifrirana</string>
     <string name="account">Račun</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Je na obeh zaslonih ista številka?</string>
     <string name="matches">Da, ista je</string>
     <string name="playing_on">Predvaja se na %s</string>
-    <string name="tv_lacks">Televizor tega ni našel v svojem profilu</string>
+    <string name="tv_lacks">Televizor tega ni našel v svojih virih</string>
     <string name="tv_silent">Televizor ni odgovoril</string>
     <string name="arrive_title">Če je med predvajanjem kaj poslano</string>
     <string name="arrive_desc">Televizor vpraša, preden zamenja, kar se predvaja, in lahko to doda v Več kanalov.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream je samo predvajalnik. Dodajte samo tisto, kar imate pravico gledati.</string>
     <string name="sync">Sinhronizacija med napravami</string>
     <string name="sync_desc">Priljubljene, seznami in kje ste ostali, prek vašega omrežja Wi-Fi</string>
-    <string name="sync_help">Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se profili z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.</string>
+    <string name="sync_help">Odprite ta zaslon na obeh napravah v istem omrežju Wi-Fi. Sinhronizirajo se viri z enako prijavo, razen seznamov M3U. Televizor odgovarja tudi, ko je Stream zaprt.</string>
     <string name="sync_home">Odprite ta zaslon enkrat v vsakem omrežju Wi-Fi, kjer želite sinhronizirati. V drugih ta naprava ne išče vaših naprav in jim ne odgovarja.</string>
     <string name="sync_never">Še ni sinhronizirano</string>
     <string name="sync_last">Zadnja sinhronizacija: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN-a se razlikujeta. Začnite znova.</string>
     <string name="pin_wrong">Napačen PIN. Preostali poskusi: %d</string>
     <string name="pin_wait">Preveč napačnih poskusov. Počakajte %s</string>
-    <string name="pin_forgotten">Pozabljenega PIN-a ni mogoče obnoviti. Izbrisati bi morali podatke aplikacije, s tem pa tudi profile, priljubljene in zgodovino.</string>
+    <string name="pin_forgotten">Pozabljenega PIN-a ni mogoče obnoviti. Izbrisati bi morali podatke aplikacije, s tem pa tudi vire, priljubljene in zgodovino.</string>
     <string name="pin_change">Spremeni PIN</string>
     <string name="pin_off">Izklopi zaklep s PIN-om</string>
     <string name="pin_off_ask">Vse zaklenjeno bo dostopno vsakomur. Skrite kategorije ostanejo skrite, zaklepi pa se vrnejo, če znova nastavite PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Samo v tem telefonu</string>
     <string name="calendar_note">Vklopite koledarje, ki jih želite uporabljati. Ko nastavite opomnik v tem telefonu, izberete, kam gre. Tisti s televizorja gredo v vse te.</string>
     <string name="move_out">Izvozi</string>
-    <string name="move_out_desc">Vaši profili s prijavami, priljubljene, seznami, zgodovina in nastavitve, za prenos v drugo napravo</string>
+    <string name="move_out_desc">Vaši viri s prijavami, priljubljene, seznami, zgodovina in nastavitve, za prenos v drugo napravo</string>
     <string name="move_left_out">Ni vključeno: videi v tej napravi, seznanjene naprave in koledarji.</string>
     <string name="move_in">Uvozi</string>
     <string name="move_in_desc">Prenesite vse iz druge naprave ali datoteke</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Vklopite to in Stream se odpre na kanalu, ki ste ga nazadnje gledali, kot običajen televizor.</string>
     <string name="h_startlast_ph">Vklopite to in Stream se odpre na kanalu, ki ste ga nazadnje gledali.</string>
     <string name="h_profiles">Več kot en vir</string>
-    <string name="h_profiles_tv">Dodajte brezplačne kanale, drugega ponudnika ali svoje filme. Vsak je profil, tukaj pa preklapljate.</string>
+    <string name="h_profiles_tv">Dodajte brezplačne kanale, drugega ponudnika ali svoje filme. Vsak je vir, tukaj pa preklapljate.</string>
     <string name="topic_live">V živo</string>
     <string name="h_zap">Menjava kanala</string>
     <string name="h_zap_tv">Med gledanjem Gor in Dol menjata kanal.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Nadaljujte film z začetnega zaslona samega televizorja, še preden odprete Stream.</string>
     <string name="topic_files">Moje datoteke</string>
     <string name="h_addfiles">Predvajajte svoje filme</string>
-    <string name="h_addfiles_tv">Iz računalnika doma, s ključka USB ali tega televizorja. Izberite Dodaj profil, nato Moje datoteke.</string>
-    <string name="h_addfiles_ph">Iz računalnika doma ali tega telefona. Izberite Dodaj profil, nato Moje datoteke.</string>
+    <string name="h_addfiles_tv">Iz računalnika doma, s ključka USB ali tega televizorja. Izberite Dodaj vir, nato Moje datoteke.</string>
+    <string name="h_addfiles_ph">Iz računalnika doma ali tega telefona. Izberite Dodaj vir, nato Moje datoteke.</string>
     <string name="h_sharefiles">Delite jih med svojimi napravami</string>
     <string name="h_sharefiles_tv">Odprite mapo in izberite »Deli z mojimi napravami«. Potem jih predvaja tudi telefon.</string>
     <string name="h_sharefiles_ph">Odprite mapo in izberite »Deli z mojimi napravami«. Potem televizor predvaja filme s tega telefona.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Zaklenem tudi druge gledalce? Brez zaklepa lahko otrok preklopi nanje in vidi vse.</string>
     <string name="for_who">Kdo ga lahko uporablja</string>
     <string name="for_who_desc">»%s« se prikaže samo gledalcem, vklopljenim tukaj. Priljubljene vsebine in zgodovina se nikomur ne izbrišejo.</string>
-    <string name="for_last">%s nima drugega profila, zato ta ostane vklopljen.</string>
+    <string name="for_last">%s nima drugega vira, zato ta ostane vklopljen.</string>
     <string name="only_for">Samo %s</string>
     <string name="for_nobody">Imeti ga mora vsaj en gledalec.</string>
     <string name="kids_news">Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve &gt; Gledalci.</string>
-    <string name="for_news">Izberite, kateri gledalci imajo posamezen profil. V Nastavitve &gt; Profili.</string>
+    <string name="for_news">Doslej so se imenovali »Profili«. Izberite, kateri gledalci imajo posamezen vir, v Nastavitve &gt; Viri.</string>
     <string name="open_as">Odpri Stream kot</string>
     <string name="open_as_any">Vprašaj vsakič</string>
     <string name="open_as_desc">Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.</string>
     <string name="h_openas_tv">Izberite tukaj sebe in Stream ne sprašuje več, kdo gleda. Samo v tej napravi.</string>
     <string name="h_kids_tv">Dodajte tukaj svojega otroka, izberite ga in nato »Za otroke«. Vidi samo kategorije, ki jih izberete.</string>
-    <string name="h_whose">Profil samo za nekatere gledalce</string>
-    <string name="h_whose_tv">Izberite tukaj profil in nato »Kdo ga lahko uporablja«. Kdor je izklopljen, ga ne vidi več.</string>
+    <string name="h_whose">Vir samo za nekatere gledalce</string>
+    <string name="h_whose_tv">Izberite tukaj vir in nato »Kdo ga lahko uporablja«. Kdor je izklopljen, ga ne vidi več.</string>
     <string name="h_who">Kdo je kdo</string>
     <string name="h_who_tv">Več gledalcev? Odprite to v obeh napravah, izberite drugo, nato »Gledalci«, in povežite osebe.</string>
 </resources>

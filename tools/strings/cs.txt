@@ -51,7 +51,7 @@ free|Kanály zdarma
 free_desc|Volně dostupná televize a rádia, bez účtu
 free_pick|Vyberte zemi
 free_note|Odkazy pocházejí z %s a vedou na streamy samotných vysílatelů. Některé nemusí fungovat nebo fungují jen ve své zemi.
-profile_name|Název profilu
+profile_name|Název zdroje
 server|Adresa serveru
 username|Uživatelské jméno
 password|Heslo
@@ -70,11 +70,11 @@ back|Zpět
 cancel|Zrušit
 delete|Smazat
 delete_profile|Smazat „%s“? Smažou se i oblíbené položky a historie.
-profiles|Profily
-add_profile|Přidat profil
+profiles|Zdroje
+add_profile|Přidat zdroj
 in_use|Používá se
 edit|Upravit
-switch_to|Použít tento profil
+switch_to|Použít tento zdroj
 not_encrypted|Účet je v této televizi zašifrovaný. Připojení poskytovatele šifrované není
 encrypted|Účet i připojení jsou šifrované
 account|Účet
@@ -196,7 +196,7 @@ tv_help|V telefonu něco spusťte a stiskněte „%s“. Obě zařízení musí 
 same_number|Je na obou obrazovkách stejné číslo?
 matches|Ano, je stejné
 playing_on|Přehrává se na %s
-tv_lacks|Televize to ve svém profilu nenašla
+tv_lacks|Televize to ve svých zdrojích nenašla
 tv_silent|Televize neodpověděla
 arrive_title|Když něco přijde během přehrávání
 arrive_desc|Televize se zeptá, než nahradí to, co běží, a může to přidat do Více kanálů.
@@ -231,7 +231,7 @@ got_it|Rozumím
 only_player|Stream je jen přehrávač. Přidávejte jen to, na co máte právo se dívat.
 sync|Synchronizace mezi zařízeními
 sync_desc|Oblíbené, seznamy a kde jste skončili, přes vaši Wi-Fi
-sync_help|Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se profily se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.
+sync_help|Otevřete tuto obrazovku na obou zařízeních ve stejné Wi-Fi. Synchronizují se zdroje se stejným přihlášením, kromě seznamů M3U. Televize odpovídá, i když je Stream zavřený.
 sync_home|Otevřete tuto obrazovku jednou v každé Wi-Fi, kde chcete synchronizovat. V ostatních toto zařízení vaše zařízení nehledá ani jim neodpovídá.
 sync_never|Zatím nesynchronizováno
 sync_last|Poslední synchronizace: %s
@@ -246,7 +246,7 @@ pin_enter|Zadejte PIN
 pin_different|Zadané PINy se liší. Začněte znovu.
 pin_wrong|Nesprávný PIN. Zbývá pokusů: %d
 pin_wait|Příliš mnoho chybných pokusů. Počkejte %s
-pin_forgotten|Zapomenutý PIN nelze obnovit. Museli byste vymazat data aplikace, čímž se smažou i profily, oblíbené a historie.
+pin_forgotten|Zapomenutý PIN nelze obnovit. Museli byste vymazat data aplikace, čímž se smažou i zdroje, oblíbené a historie.
 pin_change|Změnit PIN
 pin_off|Vypnout zámek PIN
 pin_off_ask|Vše zamčené bude přístupné komukoli. Skryté kategorie zůstanou skryté a zámky se vrátí, když znovu nastavíte PIN.
@@ -339,7 +339,7 @@ remind_desc|Stiskněte zvonek a vyberte oznámení, kalendář nebo několik.
 calendar_local|Jen v tomto telefonu
 calendar_note|Zapněte kalendáře, které chcete používat. Při nastavení připomenutí v tomto telefonu vyberete, kam půjde. Ta z televize jdou do všech těchto.
 move_out|Exportovat
-move_out_desc|Vaše profily s přihlášením, oblíbené, seznamy, historie a nastavení, k přenesení na jiné zařízení
+move_out_desc|Vaše zdroje s přihlášením, oblíbené, seznamy, historie a nastavení, k přenesení na jiné zařízení
 move_left_out|Bez: videí uložených v tomto zařízení, spárovaných zařízení a kalendářů.
 move_in|Importovat
 move_in_desc|Přeneste vše z jiného zařízení nebo ze souboru
@@ -364,7 +364,7 @@ h_startlast|Spustit s posledním kanálem
 h_startlast_tv|Zapněte to a Stream se otevře na naposledy sledovaném kanálu, jako běžná televize.
 h_startlast_ph|Zapněte to a Stream se otevře na naposledy sledovaném kanálu.
 h_profiles|Více než jeden zdroj
-h_profiles_tv|Přidejte kanály zdarma, dalšího poskytovatele nebo vlastní filmy. Každý zdroj je profil a přepínáte je tady.
+h_profiles_tv|Přidejte kanály zdarma, dalšího poskytovatele nebo vlastní filmy. Každý je samostatný zdroj a přepínáte je tady.
 topic_live|Živé vysílání
 h_zap|Přepnout kanál
 h_zap_tv|Při sledování přepínáte kanály pomocí Nahoru a Dolů.
@@ -442,8 +442,8 @@ h_shelf|Na domovské obrazovce televize
 h_shelf_tv|Pokračujte ve filmu přímo z domovské obrazovky televize, ještě než otevřete Stream.
 topic_files|Moje soubory
 h_addfiles|Přehrávejte vlastní filmy
-h_addfiles_tv|Z počítače doma, z USB disku nebo z této televize. Zvolte „Přidat profil“ a pak „Moje soubory“.
-h_addfiles_ph|Z počítače doma nebo z tohoto telefonu. Zvolte „Přidat profil“ a pak „Moje soubory“.
+h_addfiles_tv|Z počítače doma, z USB disku nebo z této televize. Zvolte „Přidat zdroj“ a pak „Moje soubory“.
+h_addfiles_ph|Z počítače doma nebo z tohoto telefonu. Zvolte „Přidat zdroj“ a pak „Moje soubory“.
 h_sharefiles|Sdílet je mezi zařízeními
 h_sharefiles_tv|Otevřete složku a zvolte „Sdílet s mými zařízeními“. Pak je přehraje i telefon.
 h_sharefiles_ph|Otevřete složku a zvolte „Sdílet s mými zařízeními“. Televize pak přehraje filmy z tohoto telefonu.
@@ -543,17 +543,17 @@ kids_none|Zatím není nic vybráno. Kdo zná PIN, může vybrat v Nastavení > 
 kids_lock_ask|Zamknout i ostatní diváky? Bez zámku na ně dítě může přepnout a vidět všechno.
 for_who|Kdo ho může používat
 for_who_desc|„%s“ se zobrazí jen divákům zapnutým zde. Nikomu se nesmažou oblíbené položky ani historie.
-for_last|%s nemá jiný profil, proto tento zůstává zapnutý.
+for_last|%s nemá jiný zdroj, proto tento zůstává zapnutý.
 only_for|Jen %s
 for_nobody|Musí ho mít aspoň jeden divák.
 kids_news|Dětský divák vidí jen kategorie, které vyberete. V Nastavení > Diváci.
-for_news|Vyberte, kteří diváci mají který profil. V Nastavení > Profily.
+for_news|Dosud se jmenovaly „Profily“. Vyberte, kteří diváci mají který zdroj, v Nastavení > Zdroje.
 open_as|Otevřít Stream jako
 open_as_any|Pokaždé se zeptat
 open_as_desc|Jen na tomto zařízení. Zamčený divák stále vyžaduje PIN.
 h_openas_tv|Vyberte zde sebe a Stream se přestane ptát, kdo se dívá. Jen na tomto zařízení.
 h_kids_tv|Přidejte zde své dítě, vyberte ho a pak „Pro děti“. Uvidí jen kategorie, které zvolíte.
-h_whose|Profil jen pro některé diváky
-h_whose_tv|Vyberte zde profil a pak „Kdo ho může používat“. Kdo je vypnutý, už ho neuvidí.
+h_whose|Zdroj jen pro některé diváky
+h_whose_tv|Vyberte zde zdroj a pak „Kdo ho může používat“. Kdo je vypnutý, už ho neuvidí.
 h_who|Kdo je kdo
 h_who_tv|Více diváků? Otevřete toto na obou zařízeních, vyberte to druhé, pak „Diváci“ a spárujte osoby.

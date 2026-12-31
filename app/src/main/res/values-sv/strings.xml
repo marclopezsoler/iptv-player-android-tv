@@ -52,7 +52,7 @@
     <string name="free_desc">Fri tv och radio, utan konto</string>
     <string name="free_pick">Välj land</string>
     <string name="free_note">Länkarna kommer från %s och leder till kanalernas egna sändningar. Vissa kanske inte fungerar, eller bara i det egna landet.</string>
-    <string name="profile_name">Profilnamn</string>
+    <string name="profile_name">Källans namn</string>
     <string name="server">Serveradress</string>
     <string name="username">Användarnamn</string>
     <string name="password">Lösenord</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Avbryt</string>
     <string name="delete">Ta bort</string>
     <string name="delete_profile">Vill du ta bort ”%s”? Favoriter och historik tas också bort.</string>
-    <string name="profiles">Profiler</string>
-    <string name="add_profile">Lägg till profil</string>
+    <string name="profiles">Källor</string>
+    <string name="add_profile">Lägg till källa</string>
     <string name="in_use">Används</string>
     <string name="edit">Redigera</string>
-    <string name="switch_to">Använd den här profilen</string>
+    <string name="switch_to">Använd den här källan</string>
     <string name="not_encrypted">Kontot är krypterat på den här tv:n. Leverantörens anslutning är inte krypterad</string>
     <string name="encrypted">Konto och anslutning krypterade</string>
     <string name="account">Konto</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Är det samma nummer på båda skärmarna?</string>
     <string name="matches">Ja, det är samma</string>
     <string name="playing_on">Spelas på %s</string>
-    <string name="tv_lacks">Tv:n hittade det inte i sin profil</string>
+    <string name="tv_lacks">Tv:n hittade det inte i sina källor</string>
     <string name="tv_silent">Tv:n svarade inte</string>
     <string name="arrive_title">Om något skickas under uppspelning</string>
     <string name="arrive_desc">TV:n frågar innan den ersätter det som visas och kan lägga till det i Flera kanaler.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream är bara en spelare. Lägg bara till det du har rätt att titta på.</string>
     <string name="sync">Synka mellan enheter</string>
     <string name="sync_desc">Favoriter, listor och var du slutade, via ditt eget wifi</string>
-    <string name="sync_help">Öppna den här skärmen på båda enheterna, på samma wifi. Profiler med samma inloggning synkas, utom M3U-listor. Tv:n svarar även när Stream är stängt.</string>
+    <string name="sync_help">Öppna den här skärmen på båda enheterna, på samma wifi. Källor med samma inloggning synkas, utom M3U-listor. Tv:n svarar även när Stream är stängt.</string>
     <string name="sync_home">Öppna den här skärmen en gång på varje Wi-Fi där du vill synka. På andra letar enheten inte efter dina enheter och svarar dem inte heller.</string>
     <string name="sync_never">Inte synkat än</string>
     <string name="sync_last">Senast synkat: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN-koderna är olika. Börja om.</string>
     <string name="pin_wrong">Fel PIN-kod. Försök kvar: %d</string>
     <string name="pin_wait">För många felaktiga försök. Vänta %s</string>
-    <string name="pin_forgotten">En glömd PIN-kod kan inte återställas. Du skulle behöva rensa appens data, vilket även raderar profiler, favoriter och historik.</string>
+    <string name="pin_forgotten">En glömd PIN-kod kan inte återställas. Du skulle behöva rensa appens data, vilket även raderar källor, favoriter och historik.</string>
     <string name="pin_change">Byt PIN-kod</string>
     <string name="pin_off">Stäng av PIN-lås</string>
     <string name="pin_off_ask">Allt som är låst blir öppet för alla. Dolda kategorier förblir dolda, och låsen kommer tillbaka om du väljer en PIN-kod igen.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Bara på den här telefonen</string>
     <string name="calendar_note">Slå på kalendrarna du vill använda. När du skapar en påminnelse på den här telefonen väljer du var den hamnar. De från tv:n hamnar i alla dessa.</string>
     <string name="move_out">Exportera</string>
-    <string name="move_out_desc">Dina profiler med inloggningar, favoriter, listor, historik och inställningar, för att flytta till en annan enhet</string>
+    <string name="move_out_desc">Dina källor med inloggningar, favoriter, listor, historik och inställningar, för att flytta till en annan enhet</string>
     <string name="move_left_out">Ingår inte: videor på den här enheten, parkopplade enheter och kalendrar.</string>
     <string name="move_in">Importera</string>
     <string name="move_in_desc">Hämta allt från en annan enhet eller en fil</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Slå på det här så öppnas Stream på kanalen du såg senast, som en vanlig tv.</string>
     <string name="h_startlast_ph">Slå på det här så öppnas Stream på kanalen du såg senast.</string>
     <string name="h_profiles">Mer än en källa</string>
-    <string name="h_profiles_tv">Lägg till gratiskanaler, en annan leverantör eller egna filmer. Var och en är en profil, och du byter här.</string>
+    <string name="h_profiles_tv">Lägg till gratiskanaler, en annan leverantör eller egna filmer. Var och en är en källa, och du byter här.</string>
     <string name="topic_live">Live-tv</string>
     <string name="h_zap">Byt kanal</string>
     <string name="h_zap_tv">Medan du tittar byter Upp och Ned kanal.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Fortsätt med en film från tv:ns egen startskärm, innan du öppnar Stream.</string>
     <string name="topic_files">Mina filer</string>
     <string name="h_addfiles">Spela dina egna filmer</string>
-    <string name="h_addfiles_tv">Från en dator hemma, ett USB-minne eller den här tv:n. Välj Lägg till profil och sedan Mina filer.</string>
-    <string name="h_addfiles_ph">Från en dator hemma eller den här telefonen. Välj Lägg till profil och sedan Mina filer.</string>
+    <string name="h_addfiles_tv">Från en dator hemma, ett USB-minne eller den här tv:n. Välj Lägg till källa och sedan Mina filer.</string>
+    <string name="h_addfiles_ph">Från en dator hemma eller den här telefonen. Välj Lägg till källa och sedan Mina filer.</string>
     <string name="h_sharefiles">Dela dem mellan dina enheter</string>
     <string name="h_sharefiles_tv">Öppna en mapp och välj ”Dela med mina enheter”. Då kan telefonen också spela dem.</string>
     <string name="h_sharefiles_ph">Öppna en mapp och välj ”Dela med mina enheter”. Då kan tv:n spela telefonens filmer.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Vill du låsa de andra tittarna också? Utan lås kan ett barn byta till dem och se allt.</string>
     <string name="for_who">Vem som kan använda den</string>
     <string name="for_who_desc">”%s” visas bara för tittarna som är på här. Ingens favoriter eller historik tas bort.</string>
-    <string name="for_last">%s har ingen annan profil, så den här förblir på.</string>
+    <string name="for_last">%s har ingen annan källa, så den här förblir på.</string>
     <string name="only_for">Bara %s</string>
     <string name="for_nobody">Minst en tittare måste ha den.</string>
     <string name="kids_news">En tittare för barn ser bara kategorierna du väljer. I Inställningar &gt; Tittare.</string>
-    <string name="for_news">Välj vilka tittare som har varje profil. I Inställningar &gt; Profiler.</string>
+    <string name="for_news">Hette tidigare ”Profiler”. Välj vilka tittare som har varje källa i Inställningar &gt; Källor.</string>
     <string name="open_as">Öppna Stream som</string>
     <string name="open_as_any">Fråga varje gång</string>
     <string name="open_as_desc">Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.</string>
     <string name="h_openas_tv">Välj dig själv här så slutar Stream fråga vem som tittar. Bara på den här enheten.</string>
     <string name="h_kids_tv">Lägg till ditt barn här, välj det och sedan ”För barn”. Det ser bara kategorierna du väljer.</string>
-    <string name="h_whose">En profil bara för vissa tittare</string>
-    <string name="h_whose_tv">Välj en profil här och sedan ”Vem som kan använda den”. Den som är avstängd ser den inte längre.</string>
+    <string name="h_whose">En källa bara för vissa tittare</string>
+    <string name="h_whose_tv">Välj en källa här och sedan ”Vem som kan använda den”. Den som är avstängd ser den inte längre.</string>
     <string name="h_who">Vem är vem</string>
     <string name="h_who_tv">Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.</string>
 </resources>

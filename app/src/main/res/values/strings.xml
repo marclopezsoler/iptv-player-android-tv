@@ -53,7 +53,7 @@
     <string name="free_desc">Free TV and radio, no account</string>
     <string name="free_pick">Choose a country</string>
     <string name="free_note">The links come from %s and lead to the broadcasters\' own streams. Some may not work, or only inside their country.</string>
-    <string name="profile_name">Profile name</string>
+    <string name="profile_name">Source name</string>
     <string name="server">Server address</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
@@ -72,11 +72,11 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="delete_profile">Delete “%s”? Its favourites and history are deleted too.</string>
-    <string name="profiles">Profiles</string>
-    <string name="add_profile">Add profile</string>
+    <string name="profiles">Sources</string>
+    <string name="add_profile">Add source</string>
     <string name="in_use">In use</string>
     <string name="edit">Edit</string>
-    <string name="switch_to">Use this profile</string>
+    <string name="switch_to">Use this source</string>
     <string name="not_encrypted">Account encrypted on this TV. The provider\'s connection is not encrypted</string>
     <string name="encrypted">Account and connection encrypted</string>
     <string name="account">Account</string>
@@ -198,7 +198,7 @@
     <string name="same_number">Is it the same number on both screens?</string>
     <string name="matches">Yes, it is the same</string>
     <string name="playing_on">Playing on %s</string>
-    <string name="tv_lacks">The TV did not find it in its profile</string>
+    <string name="tv_lacks">The TV did not find it in its sources</string>
     <string name="tv_silent">The TV did not answer</string>
     <string name="arrive_title">If something is sent while playing</string>
     <string name="arrive_desc">The TV asks before replacing what is on, and can add it to multiview.</string>
@@ -233,7 +233,7 @@
     <string name="only_player">Stream is only a player. Add only what you have the right to watch.</string>
     <string name="sync">Sync between devices</string>
     <string name="sync_desc">Favourites, lists and where you stopped, over your own Wi-Fi</string>
-    <string name="sync_help">Open this screen on both devices, on the same Wi-Fi. Profiles with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.</string>
+    <string name="sync_help">Open this screen on both devices, on the same Wi-Fi. Sources with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.</string>
     <string name="sync_home">Open this screen once on each Wi-Fi you want to sync on. On any other, this device neither looks for your devices nor answers them.</string>
     <string name="sync_never">Not synced yet</string>
     <string name="sync_last">Last synced: %s</string>
@@ -248,7 +248,7 @@
     <string name="pin_different">The two PINs are different. Start again.</string>
     <string name="pin_wrong">Wrong PIN. Tries left: %d</string>
     <string name="pin_wait">Too many wrong tries. Wait %s</string>
-    <string name="pin_forgotten">A forgotten PIN cannot be recovered. You would have to clear the app’s data, which also deletes profiles, favourites and history.</string>
+    <string name="pin_forgotten">A forgotten PIN cannot be recovered. You would have to clear the app’s data, which also deletes sources, favourites and history.</string>
     <string name="pin_change">Change PIN</string>
     <string name="pin_off">Turn off PIN lock</string>
     <string name="pin_off_ask">Everything locked will be open to anyone. Hidden categories stay hidden, and the locks return if you set a PIN again.</string>
@@ -341,7 +341,7 @@
     <string name="calendar_local">Only on this phone</string>
     <string name="calendar_note">Turn on the calendars you want to use. When you set a reminder on this phone, you choose where it goes. Those set on the TV go to all of these.</string>
     <string name="move_out">Export</string>
-    <string name="move_out_desc">Your profiles with their logins, favourites, lists, history and settings, to move to another device</string>
+    <string name="move_out_desc">Your sources with their logins, favourites, lists, history and settings, to move to another device</string>
     <string name="move_left_out">Not included: videos stored on this device, paired devices and calendars.</string>
     <string name="move_in">Import</string>
     <string name="move_in_desc">Bring everything over from another device or a file</string>
@@ -366,7 +366,7 @@
     <string name="h_startlast_tv">Turn this on and Stream opens on the channel you watched last, like a normal TV.</string>
     <string name="h_startlast_ph">Turn this on and Stream opens on the channel you watched last.</string>
     <string name="h_profiles">More than one source</string>
-    <string name="h_profiles_tv">Add free channels, another provider or your own films. Each is a profile, and you switch here.</string>
+    <string name="h_profiles_tv">Add free channels, another provider or your own films. Each is a source, and you switch here.</string>
     <string name="topic_live">Live TV</string>
     <string name="h_zap">Change channel</string>
     <string name="h_zap_tv">While watching, Up and Down change channel.</string>
@@ -444,8 +444,8 @@
     <string name="h_shelf_tv">Go on with a film from the TV\'s own home screen, before opening Stream.</string>
     <string name="topic_files">My files</string>
     <string name="h_addfiles">Play your own films</string>
-    <string name="h_addfiles_tv">From a computer at home, a USB drive or this TV. Choose Add profile, then My files.</string>
-    <string name="h_addfiles_ph">From a computer at home or this phone. Choose Add profile, then My files.</string>
+    <string name="h_addfiles_tv">From a computer at home, a USB drive or this TV. Choose Add source, then My files.</string>
+    <string name="h_addfiles_ph">From a computer at home or this phone. Choose Add source, then My files.</string>
     <string name="h_sharefiles">Share them between your devices</string>
     <string name="h_sharefiles_tv">Open a folder and choose “Share with my devices”. Then your phone plays them too.</string>
     <string name="h_sharefiles_ph">Open a folder and choose “Share with my devices”. Then the TV plays this phone\'s films.</string>
@@ -545,18 +545,18 @@
     <string name="kids_lock_ask">Lock the other viewers too? Without a lock, a child can switch to them and see everything.</string>
     <string name="for_who">Who can use it</string>
     <string name="for_who_desc">“%s” shows up only for the viewers switched on here. Nobody’s favourites or history are deleted.</string>
-    <string name="for_last">%s has no other profile, so this one stays on.</string>
+    <string name="for_last">%s has no other source, so this one stays on.</string>
     <string name="only_for">Only %s</string>
     <string name="for_nobody">At least one viewer has to have it.</string>
     <string name="kids_news">A viewer for kids sees only the categories you choose. In Settings &gt; Viewers.</string>
-    <string name="for_news">Choose which viewers have each one. In Settings &gt; Profiles.</string>
+    <string name="for_news">Called “Profiles” until now. Choose which viewers have each one in Settings &gt; Sources.</string>
     <string name="open_as">Open Stream as</string>
     <string name="open_as_any">Ask every time</string>
     <string name="open_as_desc">On this device only. A locked viewer still needs the PIN.</string>
     <string name="h_openas_tv">Choose yourself here and Stream stops asking who is watching. Only on this device.</string>
     <string name="h_kids_tv">Add your child here, choose them, then “For kids”. They see only the categories you pick.</string>
-    <string name="h_whose">A profile for some viewers only</string>
-    <string name="h_whose_tv">Choose a profile here, then “Who can use it”. Whoever is switched off no longer sees it.</string>
+    <string name="h_whose">A source for some viewers only</string>
+    <string name="h_whose_tv">Choose a source here, then “Who can use it”. Whoever is switched off no longer sees it.</string>
     <string name="h_who">Who is who</string>
     <string name="h_who_tv">Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.</string>
 </resources>

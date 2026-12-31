@@ -52,7 +52,7 @@
     <string name="free_desc">تلویزیون و رادیوی رایگان، بدون حساب</string>
     <string name="free_pick">انتخاب کشور</string>
     <string name="free_note">لینک‌ها از %s می‌آیند و به پخش خود شبکه‌ها می‌رسند. ممکن است بعضی کار نکنند یا فقط در کشور خودشان کار کنند.</string>
-    <string name="profile_name">نام نمایه</string>
+    <string name="profile_name">نام منبع</string>
     <string name="server">نشانی سرور</string>
     <string name="username">نام کاربری</string>
     <string name="password">گذرواژه</string>
@@ -71,11 +71,11 @@
     <string name="cancel">لغو</string>
     <string name="delete">حذف</string>
     <string name="delete_profile">«%s» حذف شود؟ علاقه‌مندی‌ها و سابقهٔ تماشای آن هم حذف می‌شود.</string>
-    <string name="profiles">نمایه‌ها</string>
-    <string name="add_profile">افزودن نمایه</string>
+    <string name="profiles">منابع</string>
+    <string name="add_profile">افزودن منبع</string>
     <string name="in_use">در حال استفاده</string>
     <string name="edit">ویرایش</string>
-    <string name="switch_to">استفاده از این نمایه</string>
+    <string name="switch_to">استفاده از این منبع</string>
     <string name="not_encrypted">حساب در این تلویزیون رمزگذاری شده است. اتصال ارائه‌دهنده رمزگذاری نشده است</string>
     <string name="encrypted">حساب و اتصال رمزگذاری شده‌اند</string>
     <string name="account">حساب</string>
@@ -197,7 +197,7 @@
     <string name="same_number">آیا شماره در هر دو صفحه یکی است؟</string>
     <string name="matches">بله، یکی است</string>
     <string name="playing_on">در حال پخش در %s</string>
-    <string name="tv_lacks">تلویزیون آن را در نمایه‌اش پیدا نکرد</string>
+    <string name="tv_lacks">تلویزیون آن را در منابعش پیدا نکرد</string>
     <string name="tv_silent">تلویزیون پاسخ نداد</string>
     <string name="arrive_title">اگر هنگام پخش چیزی فرستاده شود</string>
     <string name="arrive_desc">تلویزیون پیش از جایگزینی برنامهٔ در حال پخش می‌پرسد و می‌تواند آن را به «چند کانال همزمان» اضافه کند.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">‏Stream فقط یک پخش‌کننده است. فقط چیزی را اضافه کنید که حق تماشای آن را دارید.</string>
     <string name="sync">همگام‌سازی بین دستگاه‌ها</string>
     <string name="sync_desc">موارد دلخواه، فهرست‌ها و جایی که ماندید، از طریق Wi-Fi خودتان</string>
-    <string name="sync_help">این صفحه را در هر دو دستگاه و روی یک Wi-Fi باز کنید. نمایه‌های دارای ورود یکسان همگام می‌شوند، به‌جز فهرست‌های M3U. تلویزیون حتی وقتی Stream بسته است پاسخ می‌دهد.</string>
+    <string name="sync_help">این صفحه را در هر دو دستگاه و روی یک Wi-Fi باز کنید. منابع دارای ورود یکسان همگام می‌شوند، به‌جز فهرست‌های M3U. تلویزیون حتی وقتی Stream بسته است پاسخ می‌دهد.</string>
     <string name="sync_home">این صفحه را یک بار در هر Wi-Fi که می‌خواهید در آن همگام‌سازی کنید باز کنید. در شبکه‌های دیگر این دستگاه نه دنبال دستگاه‌های شما می‌گردد و نه به آن‌ها پاسخ می‌دهد.</string>
     <string name="sync_never">هنوز همگام نشده</string>
     <string name="sync_last">آخرین همگام‌سازی: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">دو پین یکسان نیستند. از نو شروع کنید.</string>
     <string name="pin_wrong">پین اشتباه است. تلاش‌های باقی‌مانده: %d</string>
     <string name="pin_wait">تلاش‌های اشتباه زیاد بود. %s صبر کنید</string>
-    <string name="pin_forgotten">پین فراموش‌شده قابل بازیابی نیست. باید داده‌های برنامه را پاک کنید که نمایه‌ها، علاقه‌مندی‌ها و سابقه را هم حذف می‌کند.</string>
+    <string name="pin_forgotten">پین فراموش‌شده قابل بازیابی نیست. باید داده‌های برنامه را پاک کنید که منابع، علاقه‌مندی‌ها و سابقه را هم حذف می‌کند.</string>
     <string name="pin_change">تغییر پین</string>
     <string name="pin_off">خاموش کردن قفل با پین</string>
     <string name="pin_off_ask">هر چه قفل است برای همه باز می‌شود. دسته‌های پنهان، پنهان می‌مانند و اگر دوباره پین بگذارید قفل‌ها برمی‌گردند.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">فقط در این گوشی</string>
     <string name="calendar_note">تقویم‌هایی را که می‌خواهید روشن کنید. هنگام تنظیم یادآور در این گوشی، انتخاب می‌کنید کجا برود. یادآورهای تلویزیون به همهٔ این‌ها می‌روند.</string>
     <string name="move_out">خروجی گرفتن</string>
-    <string name="move_out_desc">نمایه‌های شما با اطلاعات ورود، موارد دلخواه، فهرست‌ها، سابقه و تنظیمات، برای انتقال به دستگاهی دیگر</string>
+    <string name="move_out_desc">منابع شما با اطلاعات ورود، موارد دلخواه، فهرست‌ها، سابقه و تنظیمات، برای انتقال به دستگاهی دیگر</string>
     <string name="move_left_out">شامل نمی‌شود: ویدیوهای این دستگاه، دستگاه‌های جفت‌شده و تقویم‌ها.</string>
     <string name="move_in">وارد کردن</string>
     <string name="move_in_desc">همه چیز را از دستگاهی دیگر یا یک فایل بیاورید</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">این را روشن کنید تا Stream مثل یک تلویزیون معمولی با آخرین کانالی که دیدید باز شود.</string>
     <string name="h_startlast_ph">این را روشن کنید تا Stream با آخرین کانالی که دیدید باز شود.</string>
     <string name="h_profiles">بیش از یک منبع</string>
-    <string name="h_profiles_tv">کانال‌های رایگان، ارائه‌دهنده‌ای دیگر یا فیلم‌های خودتان را اضافه کنید. هر کدام یک نمایه است و اینجا عوضش می‌کنید.</string>
+    <string name="h_profiles_tv">کانال‌های رایگان، ارائه‌دهنده‌ای دیگر یا فیلم‌های خودتان را اضافه کنید. هر کدام یک منبع است و اینجا عوضش می‌کنید.</string>
     <string name="topic_live">پخش زنده</string>
     <string name="h_zap">عوض کردن کانال</string>
     <string name="h_zap_tv">هنگام تماشا، بالا و پایین کانال را عوض می‌کند.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">فیلم را از صفحهٔ اصلی خود تلویزیون ادامه دهید، پیش از باز کردن Stream.</string>
     <string name="topic_files">پرونده‌های من</string>
     <string name="h_addfiles">پخش فیلم‌های خودتان</string>
-    <string name="h_addfiles_tv">از رایانه‌ای در خانه، حافظهٔ USB یا این تلویزیون. «افزودن نمایه» و بعد «پرونده‌های من» را انتخاب کنید.</string>
-    <string name="h_addfiles_ph">از رایانه‌ای در خانه یا این گوشی. «افزودن نمایه» و بعد «پرونده‌های من» را انتخاب کنید.</string>
+    <string name="h_addfiles_tv">از رایانه‌ای در خانه، حافظهٔ USB یا این تلویزیون. «افزودن منبع» و بعد «پرونده‌های من» را انتخاب کنید.</string>
+    <string name="h_addfiles_ph">از رایانه‌ای در خانه یا این گوشی. «افزودن منبع» و بعد «پرونده‌های من» را انتخاب کنید.</string>
     <string name="h_sharefiles">هم‌رسانی بین دستگاه‌هایتان</string>
     <string name="h_sharefiles_tv">پوشه‌ای را باز کنید و «هم‌رسانی با دستگاه‌های من» را انتخاب کنید. آن‌وقت گوشی هم پخششان می‌کند.</string>
     <string name="h_sharefiles_ph">پوشه‌ای را باز کنید و «هم‌رسانی با دستگاه‌های من» را انتخاب کنید. آن‌وقت تلویزیون فیلم‌های این گوشی را پخش می‌کند.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">بیننده‌های دیگر هم قفل شوند؟ بدون قفل، کودک می‌تواند به آن‌ها برود و همه چیز را ببیند.</string>
     <string name="for_who">چه کسی می‌تواند استفاده کند</string>
     <string name="for_who_desc">«%s» فقط به بیننده‌هایی نشان داده می‌شود که اینجا روشن شده‌اند. علاقه‌مندی‌ها و سابقهٔ هیچ‌کس حذف نمی‌شود.</string>
-    <string name="for_last">%s نمایهٔ دیگری ندارد، پس این روشن می‌ماند.</string>
+    <string name="for_last">%s منبع دیگری ندارد، پس این روشن می‌ماند.</string>
     <string name="only_for">فقط %s</string>
     <string name="for_nobody">دست‌کم یک بیننده باید آن را داشته باشد.</string>
     <string name="kids_news">بینندهٔ ویژهٔ کودکان فقط دسته‌هایی را می‌بیند که شما انتخاب می‌کنید. در تنظیمات ‹ بیننده‌ها.</string>
-    <string name="for_news">انتخاب کنید هر نمایه برای کدام بیننده‌ها باشد. در تنظیمات ‹ نمایه‌ها.</string>
+    <string name="for_news">تا امروز نامش «نمایه‌ها» بود. در تنظیمات ‹ منابع انتخاب کنید هر منبع برای کدام بیننده‌ها باشد.</string>
     <string name="open_as">باز کردن Stream به‌عنوان</string>
     <string name="open_as_any">هر بار پرسیده شود</string>
     <string name="open_as_desc">فقط در این دستگاه. بینندهٔ قفل‌شده همچنان به پین نیاز دارد.</string>
     <string name="h_openas_tv">اینجا خودتان را انتخاب کنید تا Stream دیگر نپرسد چه کسی تماشا می‌کند. فقط در این دستگاه.</string>
     <string name="h_kids_tv">فرزندتان را اینجا اضافه کنید، او را انتخاب کنید و سپس «برای کودکان». فقط دسته‌هایی را می‌بیند که شما انتخاب کنید.</string>
-    <string name="h_whose">نمایه‌ای فقط برای بعضی بیننده‌ها</string>
-    <string name="h_whose_tv">اینجا یک نمایه و سپس «چه کسی می‌تواند استفاده کند» را انتخاب کنید. هر کس خاموش باشد دیگر آن را نمی‌بیند.</string>
+    <string name="h_whose">منبعی فقط برای بعضی بیننده‌ها</string>
+    <string name="h_whose_tv">اینجا یک منبع و سپس «چه کسی می‌تواند استفاده کند» را انتخاب کنید. هر کس خاموش باشد دیگر آن را نمی‌بیند.</string>
     <string name="h_who">چه کسی کیست</string>
     <string name="h_who_tv">چند بیننده دارید؟ این را در هر دو دستگاه باز کنید، دستگاه دیگر و سپس «بیننده‌ها» را انتخاب کنید و افراد را با هم تطبیق دهید.</string>
 </resources>

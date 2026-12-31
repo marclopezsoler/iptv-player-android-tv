@@ -52,7 +52,7 @@
     <string name="free_desc">Nyílt tévé- és rádióadók, fiók nélkül</string>
     <string name="free_pick">Válassz országot</string>
     <string name="free_note">A linkek forrása: %s. Közvetlenül a műsorszolgáltatók adásaihoz vezetnek. Előfordulhat, hogy némelyik nem működik, vagy csak a saját országában.</string>
-    <string name="profile_name">Profilnév</string>
+    <string name="profile_name">Forrás neve</string>
     <string name="server">Szerver címe</string>
     <string name="username">Felhasználónév</string>
     <string name="password">Jelszó</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Mégse</string>
     <string name="delete">Törlés</string>
     <string name="delete_profile">Törlöd ezt: „%s”? A kedvencei és az előzményei is törlődnek.</string>
-    <string name="profiles">Profilok</string>
-    <string name="add_profile">Profil hozzáadása</string>
+    <string name="profiles">Források</string>
+    <string name="add_profile">Forrás hozzáadása</string>
     <string name="in_use">Használatban</string>
     <string name="edit">Szerkesztés</string>
-    <string name="switch_to">Profil használata</string>
+    <string name="switch_to">Forrás használata</string>
     <string name="not_encrypted">A fiók titkosítva van ezen a tévén. A szolgáltató kapcsolata nem titkosított</string>
     <string name="encrypted">A fiók és a kapcsolat titkosított</string>
     <string name="account">Fiók</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Ugyanaz a szám látható mindkét képernyőn?</string>
     <string name="matches">Igen, ugyanaz</string>
     <string name="playing_on">Lejátszás itt: %s</string>
-    <string name="tv_lacks">A tévé nem találta a profiljában</string>
+    <string name="tv_lacks">A tévé nem találta a forrásaiban</string>
     <string name="tv_silent">A tévé nem válaszolt</string>
     <string name="arrive_title">Ha lejátszás közben érkezik valami</string>
     <string name="arrive_desc">A tévé kérdez, mielőtt lecserélné, ami megy, és hozzá is adhatja a Több csatorna nézethez.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">A Stream csak egy lejátszó. Csak olyat adj hozzá, amit jogosan nézhetsz.</string>
     <string name="sync">Szinkronizálás eszközök között</string>
     <string name="sync_desc">Kedvencek, listák és hogy hol tartasz, a saját Wi-Fi-hálózatodon</string>
-    <string name="sync_help">Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű profilok szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.</string>
+    <string name="sync_help">Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű források szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.</string>
     <string name="sync_home">Nyissa meg ezt a képernyőt egyszer minden olyan Wi-Fin, ahol szinkronizálni szeretne. Máshol ez az eszköz nem keresi az Ön eszközeit, és nem is válaszol nekik.</string>
     <string name="sync_never">Még nincs szinkronizálva</string>
     <string name="sync_last">Utolsó szinkronizálás: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">A két PIN-kód eltér. Kezdd újra.</string>
     <string name="pin_wrong">Hibás PIN-kód. Hátralévő próbálkozások: %d</string>
     <string name="pin_wait">Túl sok hibás próbálkozás. Várj: %s</string>
-    <string name="pin_forgotten">Az elfelejtett PIN-kód nem állítható vissza. Törölnöd kellene az alkalmazás adatait, amivel a profilok, a kedvencek és az előzmények is törlődnek.</string>
+    <string name="pin_forgotten">Az elfelejtett PIN-kód nem állítható vissza. Törölnöd kellene az alkalmazás adatait, amivel a források, a kedvencek és az előzmények is törlődnek.</string>
     <string name="pin_change">PIN-kód módosítása</string>
     <string name="pin_off">PIN-zár kikapcsolása</string>
     <string name="pin_off_ask">Minden zárolt tartalom bárki számára elérhető lesz. A rejtett kategóriák rejtve maradnak, a zárolások pedig visszatérnek, ha újra beállítasz PIN-kódot.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Csak ezen a telefonon</string>
     <string name="calendar_note">Kapcsold be a használni kívánt naptárakat. Ha ezen a telefonon állítasz be emlékeztetőt, kiválasztod, hová kerüljön. A tévén beállítottak mindegyikbe bekerülnek.</string>
     <string name="move_out">Exportálás</string>
-    <string name="move_out_desc">Profiljai a bejelentkezési adatokkal, kedvencek, listák, előzmények és beállítások, másik eszközre költöztetéshez</string>
+    <string name="move_out_desc">Forrásai a bejelentkezési adatokkal, kedvencek, listák, előzmények és beállítások, másik eszközre költöztetéshez</string>
     <string name="move_left_out">Nem tartalmazza: az ezen az eszközön tárolt videókat, a párosított eszközöket és a naptárakat.</string>
     <string name="move_in">Importálás</string>
     <string name="move_in_desc">Hozzon át mindent egy másik eszközről vagy fájlból</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Kapcsold be, és a Stream a legutóbb nézett csatornán nyílik meg, mint egy hagyományos tévé.</string>
     <string name="h_startlast_ph">Kapcsold be, és a Stream a legutóbb nézett csatornán nyílik meg.</string>
     <string name="h_profiles">Több forrás</string>
-    <string name="h_profiles_tv">Adj hozzá ingyenes csatornákat, másik szolgáltatót vagy saját filmeket. Mindegyik egy profil, és itt válthatsz köztük.</string>
+    <string name="h_profiles_tv">Adj hozzá ingyenes csatornákat, másik szolgáltatót vagy saját filmeket. Mindegyik egy forrás, és itt válthatsz köztük.</string>
     <string name="topic_live">Élő tévé</string>
     <string name="h_zap">Csatornaváltás</string>
     <string name="h_zap_tv">Nézés közben a Fel és a Le gomb csatornát vált.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Folytass egy filmet a tévé saját kezdőképernyőjéről, még a Stream megnyitása előtt.</string>
     <string name="topic_files">Saját fájlok</string>
     <string name="h_addfiles">Játszd le a saját filmjeidet</string>
-    <string name="h_addfiles_tv">Otthoni számítógépről, pendrive-ról vagy erről a tévéről. Válaszd a „Profil hozzáadása”, majd a „Saját fájlok” lehetőséget.</string>
-    <string name="h_addfiles_ph">Otthoni számítógépről vagy erről a telefonról. Válaszd a „Profil hozzáadása”, majd a „Saját fájlok” lehetőséget.</string>
+    <string name="h_addfiles_tv">Otthoni számítógépről, pendrive-ról vagy erről a tévéről. Válaszd a „Forrás hozzáadása”, majd a „Saját fájlok” lehetőséget.</string>
+    <string name="h_addfiles_ph">Otthoni számítógépről vagy erről a telefonról. Válaszd a „Forrás hozzáadása”, majd a „Saját fájlok” lehetőséget.</string>
     <string name="h_sharefiles">Megosztás az eszközeid között</string>
     <string name="h_sharefiles_tv">Nyiss meg egy mappát, és válaszd ezt: „Megosztás az eszközeimmel”. Így a telefonod is lejátssza őket.</string>
     <string name="h_sharefiles_ph">Nyiss meg egy mappát, és válaszd ezt: „Megosztás az eszközeimmel”. Így a tévé lejátssza a telefon filmjeit.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">A többi nézőt is zárolod? Zárolás nélkül egy gyerek átválthat rájuk, és mindent láthat.</string>
     <string name="for_who">Ki használhatja</string>
     <string name="for_who_desc">„%s” csak az itt bekapcsolt nézőknél jelenik meg. Senkinek a kedvencei és előzményei nem törlődnek.</string>
-    <string name="for_last">Nincs másik profilja: %s. Ezért ez bekapcsolva marad.</string>
+    <string name="for_last">Nincs másik forrása: %s. Ezért ez bekapcsolva marad.</string>
     <string name="only_for">Csak %s</string>
     <string name="for_nobody">Legalább egy nézőnél meg kell maradnia.</string>
     <string name="kids_news">A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások &gt; Nézők.</string>
-    <string name="for_news">Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások &gt; Profilok.</string>
+    <string name="for_news">Eddig „Profilok” volt a nevük. Válaszd ki, melyik forrás melyik nézőké, itt: Beállítások &gt; Források.</string>
     <string name="open_as">Stream megnyitása mint</string>
     <string name="open_as_any">Kérdezze meg mindig</string>
     <string name="open_as_desc">Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.</string>
     <string name="h_openas_tv">Válaszd ki itt magadat, és a Stream nem kérdezi többé, ki nézi. Csak ezen az eszközön.</string>
     <string name="h_kids_tv">Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csak az általad kiválasztott kategóriákat látja.</string>
-    <string name="h_whose">Profil csak néhány nézőnek</string>
-    <string name="h_whose_tv">Válassz itt egy profilt, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.</string>
+    <string name="h_whose">Forrás csak néhány nézőnek</string>
+    <string name="h_whose_tv">Válassz itt egy forrást, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.</string>
     <string name="h_who">Ki kicsoda</string>
     <string name="h_who_tv">Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.</string>
 </resources>

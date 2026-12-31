@@ -52,7 +52,7 @@
     <string name="free_desc">Открытое ТВ и радио, без аккаунта</string>
     <string name="free_pick">Выберите страну</string>
     <string name="free_note">Источник ссылок: %s. Они ведут на трансляции самих телеканалов и радиостанций. Некоторые могут не работать или быть доступны только в своей стране.</string>
-    <string name="profile_name">Имя профиля</string>
+    <string name="profile_name">Название источника</string>
     <string name="server">Адрес сервера</string>
     <string name="username">Имя пользователя</string>
     <string name="password">Пароль</string>
@@ -70,12 +70,12 @@
     <string name="back">Назад</string>
     <string name="cancel">Отмена</string>
     <string name="delete">Удалить</string>
-    <string name="delete_profile">Удалить «%s»? Избранное и история этого профиля тоже будут удалены.</string>
-    <string name="profiles">Профили</string>
-    <string name="add_profile">Добавить профиль</string>
+    <string name="delete_profile">Удалить «%s»? Избранное и история этого источника тоже будут удалены.</string>
+    <string name="profiles">Источники</string>
+    <string name="add_profile">Добавить источник</string>
     <string name="in_use">Используется</string>
     <string name="edit">Изменить</string>
-    <string name="switch_to">Выбрать этот профиль</string>
+    <string name="switch_to">Выбрать этот источник</string>
     <string name="not_encrypted">Учётная запись зашифрована на этом телевизоре. Соединение провайдера не зашифровано</string>
     <string name="encrypted">Учётная запись и соединение зашифрованы</string>
     <string name="account">Аккаунт</string>
@@ -197,7 +197,7 @@
     <string name="same_number">На обоих экранах одинаковое число?</string>
     <string name="matches">Да, одинаковое</string>
     <string name="playing_on">Воспроизводится на %s</string>
-    <string name="tv_lacks">Телевизор не нашёл это в своём профиле</string>
+    <string name="tv_lacks">Телевизор не нашёл это в своих источниках</string>
     <string name="tv_silent">Телевизор не ответил</string>
     <string name="arrive_title">Если что-то прислали во время просмотра</string>
     <string name="arrive_desc">Телевизор спрашивает, прежде чем заменить то, что идёт, и может добавить это в мультиэкран.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream — это только плеер. Добавляйте только то, что имеете право смотреть.</string>
     <string name="sync">Синхронизация между устройствами</string>
     <string name="sync_desc">Избранное, списки и место остановки через вашу сеть Wi-Fi</string>
-    <string name="sync_help">Откройте этот экран на обоих устройствах в одной сети Wi-Fi. Синхронизируются профили с одинаковыми данными для входа, кроме списков M3U. Телевизор отвечает, даже когда Stream закрыт.</string>
+    <string name="sync_help">Откройте этот экран на обоих устройствах в одной сети Wi-Fi. Синхронизируются источники с одинаковыми данными для входа, кроме списков M3U. Телевизор отвечает, даже когда Stream закрыт.</string>
     <string name="sync_home">Откройте этот экран один раз в каждой сети Wi-Fi, где нужна синхронизация. В других сетях это устройство не ищет ваши устройства и не отвечает им.</string>
     <string name="sync_never">Ещё не синхронизировано</string>
     <string name="sync_last">Последняя синхронизация: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN-коды не совпадают. Начните заново.</string>
     <string name="pin_wrong">Неверный PIN-код. Осталось попыток: %d</string>
     <string name="pin_wait">Слишком много неверных попыток. Подождите %s</string>
-    <string name="pin_forgotten">Забытый PIN-код нельзя восстановить. Придётся стереть данные приложения, а с ними удалятся профили, избранное и история.</string>
+    <string name="pin_forgotten">Забытый PIN-код нельзя восстановить. Придётся стереть данные приложения, а с ними удалятся источники, избранное и история.</string>
     <string name="pin_change">Изменить PIN-код</string>
     <string name="pin_off">Отключить блокировку PIN-кодом</string>
     <string name="pin_off_ask">Всё заблокированное станет доступно любому. Скрытые категории останутся скрытыми, а блокировки вернутся, если снова задать PIN-код.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Только на этом телефоне</string>
     <string name="calendar_note">Включите календари, которые хотите использовать. Создавая напоминание на этом телефоне, вы выбираете, куда оно попадёт. Напоминания с телевизора попадают во все эти календари.</string>
     <string name="move_out">Экспорт</string>
-    <string name="move_out_desc">Ваши профили с данными для входа, избранное, списки, история и настройки для переноса на другое устройство</string>
+    <string name="move_out_desc">Ваши источники с данными для входа, избранное, списки, история и настройки для переноса на другое устройство</string>
     <string name="move_left_out">Не входят: видео на этом устройстве, связанные устройства и календари.</string>
     <string name="move_in">Импорт</string>
     <string name="move_in_desc">Перенесите всё с другого устройства или из файла</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Включите, и Stream откроется на последнем канале, который вы смотрели, как обычный телевизор.</string>
     <string name="h_startlast_ph">Включите, и Stream откроется на последнем канале, который вы смотрели.</string>
     <string name="h_profiles">Несколько источников</string>
-    <string name="h_profiles_tv">Добавьте бесплатные каналы, другого провайдера или свои фильмы. Каждый источник — это профиль, переключаются они здесь.</string>
+    <string name="h_profiles_tv">Добавьте бесплатные каналы, другого провайдера или свои фильмы. Каждый из них — отдельный источник, переключаются они здесь.</string>
     <string name="topic_live">Эфир</string>
     <string name="h_zap">Переключение каналов</string>
     <string name="h_zap_tv">Во время просмотра «Вверх» и «Вниз» переключают каналы.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Продолжайте фильм прямо с главного экрана телевизора, ещё не открыв Stream.</string>
     <string name="topic_files">Мои файлы</string>
     <string name="h_addfiles">Смотрите свои фильмы</string>
-    <string name="h_addfiles_tv">С домашнего компьютера, USB-накопителя или этого телевизора. Выберите «Добавить профиль», затем «Мои файлы».</string>
-    <string name="h_addfiles_ph">С домашнего компьютера или этого телефона. Выберите «Добавить профиль», затем «Мои файлы».</string>
+    <string name="h_addfiles_tv">С домашнего компьютера, USB-накопителя или этого телевизора. Выберите «Добавить источник», затем «Мои файлы».</string>
+    <string name="h_addfiles_ph">С домашнего компьютера или этого телефона. Выберите «Добавить источник», затем «Мои файлы».</string>
     <string name="h_sharefiles">Поделитесь ими между устройствами</string>
     <string name="h_sharefiles_tv">Откройте папку и выберите «Поделиться с моими устройствами». Тогда их покажет и телефон.</string>
     <string name="h_sharefiles_ph">Откройте папку и выберите «Поделиться с моими устройствами». Тогда телевизор покажет фильмы с этого телефона.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Заблокировать и других зрителей? Без блокировки ребёнок может переключиться на них и увидеть всё.</string>
     <string name="for_who">Кому доступен</string>
     <string name="for_who_desc">«%s» виден только включённым здесь зрителям. Ничьё избранное и история не удаляются.</string>
-    <string name="for_last">Другого профиля нет: %s. Поэтому этот остаётся включённым.</string>
+    <string name="for_last">Другого источника нет: %s. Поэтому этот остаётся включённым.</string>
     <string name="only_for">Только %s</string>
     <string name="for_nobody">Он должен быть хотя бы у одного зрителя.</string>
     <string name="kids_news">Детский зритель видит только выбранные вами категории. В разделе «Настройки &gt; Зрители».</string>
-    <string name="for_news">Выберите, каким зрителям доступен каждый профиль. В разделе «Настройки &gt; Профили».</string>
+    <string name="for_news">Раньше раздел назывался «Профили». Выберите, каким зрителям доступен каждый источник, в разделе «Настройки &gt; Источники».</string>
     <string name="open_as">Открывать Stream как</string>
     <string name="open_as_any">Спрашивать каждый раз</string>
     <string name="open_as_desc">Только на этом устройстве. Для заблокированного зрителя PIN-код всё равно нужен.</string>
     <string name="h_openas_tv">Выберите здесь себя, и Stream перестанет спрашивать, кто смотрит. Только на этом устройстве.</string>
     <string name="h_kids_tv">Добавьте здесь ребёнка, выберите его, затем «Для детей». Он увидит только выбранные вами категории.</string>
-    <string name="h_whose">Профиль только для некоторых зрителей</string>
-    <string name="h_whose_tv">Выберите здесь профиль, затем «Кому доступен». Кто отключён, больше его не видит.</string>
+    <string name="h_whose">Источник только для некоторых зрителей</string>
+    <string name="h_whose_tv">Выберите здесь источник, затем «Кому доступен». Кто отключён, больше его не видит.</string>
     <string name="h_who">Кто есть кто</string>
     <string name="h_who_tv">Несколько зрителей? Откройте это на обоих устройствах, выберите другое, затем «Зрители» и сопоставьте людей.</string>
 </resources>

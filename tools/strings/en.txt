@@ -51,7 +51,7 @@ free|Free channels
 free_desc|Free TV and radio, no account
 free_pick|Choose a country
 free_note|The links come from %s and lead to the broadcasters' own streams. Some may not work, or only inside their country.
-profile_name|Profile name
+profile_name|Source name
 server|Server address
 username|Username
 password|Password
@@ -70,11 +70,11 @@ back|Back
 cancel|Cancel
 delete|Delete
 delete_profile|Delete “%s”? Its favourites and history are deleted too.
-profiles|Profiles
-add_profile|Add profile
+profiles|Sources
+add_profile|Add source
 in_use|In use
 edit|Edit
-switch_to|Use this profile
+switch_to|Use this source
 not_encrypted|Account encrypted on this TV. The provider's connection is not encrypted
 encrypted|Account and connection encrypted
 account|Account
@@ -196,7 +196,7 @@ tv_help|On your phone, play something and press “%s”. Both must be on the sa
 same_number|Is it the same number on both screens?
 matches|Yes, it is the same
 playing_on|Playing on %s
-tv_lacks|The TV did not find it in its profile
+tv_lacks|The TV did not find it in its sources
 tv_silent|The TV did not answer
 arrive_title|If something is sent while playing
 arrive_desc|The TV asks before replacing what is on, and can add it to multiview.
@@ -231,7 +231,7 @@ got_it|Got it
 only_player|Stream is only a player. Add only what you have the right to watch.
 sync|Sync between devices
 sync_desc|Favourites, lists and where you stopped, over your own Wi-Fi
-sync_help|Open this screen on both devices, on the same Wi-Fi. Profiles with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.
+sync_help|Open this screen on both devices, on the same Wi-Fi. Sources with the same login are kept alike, except M3U playlists. A TV also listens while Stream is closed.
 sync_home|Open this screen once on each Wi-Fi you want to sync on. On any other, this device neither looks for your devices nor answers them.
 sync_never|Not synced yet
 sync_last|Last synced: %s
@@ -246,7 +246,7 @@ pin_enter|Enter your PIN
 pin_different|The two PINs are different. Start again.
 pin_wrong|Wrong PIN. Tries left: %d
 pin_wait|Too many wrong tries. Wait %s
-pin_forgotten|A forgotten PIN cannot be recovered. You would have to clear the app’s data, which also deletes profiles, favourites and history.
+pin_forgotten|A forgotten PIN cannot be recovered. You would have to clear the app’s data, which also deletes sources, favourites and history.
 pin_change|Change PIN
 pin_off|Turn off PIN lock
 pin_off_ask|Everything locked will be open to anyone. Hidden categories stay hidden, and the locks return if you set a PIN again.
@@ -339,7 +339,7 @@ remind_desc|Press the bell and choose a notification, a calendar or several of t
 calendar_local|Only on this phone
 calendar_note|Turn on the calendars you want to use. When you set a reminder on this phone, you choose where it goes. Those set on the TV go to all of these.
 move_out|Export
-move_out_desc|Your profiles with their logins, favourites, lists, history and settings, to move to another device
+move_out_desc|Your sources with their logins, favourites, lists, history and settings, to move to another device
 move_left_out|Not included: videos stored on this device, paired devices and calendars.
 move_in|Import
 move_in_desc|Bring everything over from another device or a file
@@ -364,7 +364,7 @@ h_startlast|Start with the last channel
 h_startlast_tv|Turn this on and Stream opens on the channel you watched last, like a normal TV.
 h_startlast_ph|Turn this on and Stream opens on the channel you watched last.
 h_profiles|More than one source
-h_profiles_tv|Add free channels, another provider or your own films. Each is a profile, and you switch here.
+h_profiles_tv|Add free channels, another provider or your own films. Each is a source, and you switch here.
 topic_live|Live TV
 h_zap|Change channel
 h_zap_tv|While watching, Up and Down change channel.
@@ -442,8 +442,8 @@ h_shelf|On the TV's home screen
 h_shelf_tv|Go on with a film from the TV's own home screen, before opening Stream.
 topic_files|My files
 h_addfiles|Play your own films
-h_addfiles_tv|From a computer at home, a USB drive or this TV. Choose Add profile, then My files.
-h_addfiles_ph|From a computer at home or this phone. Choose Add profile, then My files.
+h_addfiles_tv|From a computer at home, a USB drive or this TV. Choose Add source, then My files.
+h_addfiles_ph|From a computer at home or this phone. Choose Add source, then My files.
 h_sharefiles|Share them between your devices
 h_sharefiles_tv|Open a folder and choose “Share with my devices”. Then your phone plays them too.
 h_sharefiles_ph|Open a folder and choose “Share with my devices”. Then the TV plays this phone's films.
@@ -543,17 +543,17 @@ kids_none|Nothing chosen yet. Somebody with the PIN can choose it in Settings > 
 kids_lock_ask|Lock the other viewers too? Without a lock, a child can switch to them and see everything.
 for_who|Who can use it
 for_who_desc|“%s” shows up only for the viewers switched on here. Nobody’s favourites or history are deleted.
-for_last|%s has no other profile, so this one stays on.
+for_last|%s has no other source, so this one stays on.
 only_for|Only %s
 for_nobody|At least one viewer has to have it.
 kids_news|A viewer for kids sees only the categories you choose. In Settings > Viewers.
-for_news|Choose which viewers have each one. In Settings > Profiles.
+for_news|Called “Profiles” until now. Choose which viewers have each one in Settings > Sources.
 open_as|Open Stream as
 open_as_any|Ask every time
 open_as_desc|On this device only. A locked viewer still needs the PIN.
 h_openas_tv|Choose yourself here and Stream stops asking who is watching. Only on this device.
 h_kids_tv|Add your child here, choose them, then “For kids”. They see only the categories you pick.
-h_whose|A profile for some viewers only
-h_whose_tv|Choose a profile here, then “Who can use it”. Whoever is switched off no longer sees it.
+h_whose|A source for some viewers only
+h_whose_tv|Choose a source here, then “Who can use it”. Whoever is switched off no longer sees it.
 h_who|Who is who
 h_who_tv|Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.

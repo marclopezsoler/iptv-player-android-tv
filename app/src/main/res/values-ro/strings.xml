@@ -52,7 +52,7 @@
     <string name="free_desc">TV și radio cu acces liber, fără cont</string>
     <string name="free_pick">Alege o țară</string>
     <string name="free_note">Linkurile provin de la %s și duc direct la transmisiunile posturilor. Este posibil ca unele să nu funcționeze sau să meargă doar în țara lor.</string>
-    <string name="profile_name">Numele profilului</string>
+    <string name="profile_name">Numele sursei</string>
     <string name="server">Adresa serverului</string>
     <string name="username">Nume de utilizator</string>
     <string name="password">Parolă</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Anulează</string>
     <string name="delete">Șterge</string>
     <string name="delete_profile">Ștergi „%s”? Se vor șterge și favoritele și istoricul.</string>
-    <string name="profiles">Profiluri</string>
-    <string name="add_profile">Adaugă un profil</string>
+    <string name="profiles">Surse</string>
+    <string name="add_profile">Adaugă o sursă</string>
     <string name="in_use">În uz</string>
     <string name="edit">Editează</string>
-    <string name="switch_to">Folosește acest profil</string>
+    <string name="switch_to">Folosește această sursă</string>
     <string name="not_encrypted">Contul este criptat pe acest televizor. Conexiunea furnizorului nu este criptată</string>
     <string name="encrypted">Cont și conexiune criptate</string>
     <string name="account">Cont</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Este același număr pe ambele ecrane?</string>
     <string name="matches">Da, este același</string>
     <string name="playing_on">Se redă pe %s</string>
-    <string name="tv_lacks">Televizorul nu l-a găsit în profilul său</string>
+    <string name="tv_lacks">Televizorul nu l-a găsit în sursele sale</string>
     <string name="tv_silent">Televizorul nu a răspuns</string>
     <string name="arrive_title">Dacă se trimite ceva în timpul redării</string>
     <string name="arrive_desc">Televizorul întreabă înainte de a înlocui ce rulează și poate adăuga la Mai multe canale.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream este doar un player. Adaugă numai ce ai dreptul să vizionezi.</string>
     <string name="sync">Sincronizare între dispozitive</string>
     <string name="sync_desc">Favorite, liste și unde ai rămas, prin propriul Wi-Fi</string>
-    <string name="sync_help">Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează profilurile cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.</string>
+    <string name="sync_help">Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează sursele cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.</string>
     <string name="sync_home">Deschideți acest ecran o dată în fiecare rețea Wi-Fi în care doriți să sincronizați. În celelalte, acest dispozitiv nu vă caută dispozitivele și nici nu le răspunde.</string>
     <string name="sync_never">Încă nesincronizat</string>
     <string name="sync_last">Ultima sincronizare: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Cele două PIN-uri sunt diferite. Ia-o de la capăt.</string>
     <string name="pin_wrong">PIN greșit. Încercări rămase: %d</string>
     <string name="pin_wait">Prea multe încercări greșite. Așteaptă %s</string>
-    <string name="pin_forgotten">Un PIN uitat nu poate fi recuperat. Ar trebui să ștergi datele aplicației, ceea ce șterge și profilurile, favoritele și istoricul.</string>
+    <string name="pin_forgotten">Un PIN uitat nu poate fi recuperat. Ar trebui să ștergi datele aplicației, ceea ce șterge și sursele, favoritele și istoricul.</string>
     <string name="pin_change">Schimbă PIN-ul</string>
     <string name="pin_off">Dezactivează blocarea cu PIN</string>
     <string name="pin_off_ask">Tot ce este blocat va fi deschis oricui. Categoriile ascunse rămân ascunse, iar blocările revin dacă setezi din nou un PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Doar pe acest telefon</string>
     <string name="calendar_note">Activează calendarele pe care vrei să le folosești. Când setezi un memento pe acest telefon, alegi unde ajunge. Cele de pe televizor ajung în toate acestea.</string>
     <string name="move_out">Exportă</string>
-    <string name="move_out_desc">Profilurile dvs. cu datele de conectare, favorite, liste, istoric și setări, pentru a le muta pe alt dispozitiv</string>
+    <string name="move_out_desc">Sursele dvs. cu datele de conectare, favorite, liste, istoric și setări, pentru a le muta pe alt dispozitiv</string>
     <string name="move_left_out">Nu sunt incluse: videoclipurile de pe acest dispozitiv, dispozitivele asociate și calendarele.</string>
     <string name="move_in">Importă</string>
     <string name="move_in_desc">Aduceți totul de pe alt dispozitiv sau dintr-un fișier</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Activează și Stream se deschide pe ultimul canal urmărit, ca un televizor obișnuit.</string>
     <string name="h_startlast_ph">Activează și Stream se deschide pe ultimul canal urmărit.</string>
     <string name="h_profiles">Mai multe surse</string>
-    <string name="h_profiles_tv">Adaugă canale gratuite, alt furnizor sau filmele tale. Fiecare este un profil, iar de aici treci de la unul la altul.</string>
+    <string name="h_profiles_tv">Adaugă canale gratuite, alt furnizor sau filmele tale. Fiecare este o sursă, iar de aici treci de la una la alta.</string>
     <string name="topic_live">TV în direct</string>
     <string name="h_zap">Schimbă canalul</string>
     <string name="h_zap_tv">În timp ce te uiți, Sus și Jos schimbă canalul.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Continuă un film direct de pe ecranul de pornire al televizorului, înainte să deschizi Stream.</string>
     <string name="topic_files">Fișierele mele</string>
     <string name="h_addfiles">Redă filmele tale</string>
-    <string name="h_addfiles_tv">De pe un computer de acasă, un stick USB sau acest televizor. Alege Adaugă un profil, apoi Fișierele mele.</string>
-    <string name="h_addfiles_ph">De pe un computer de acasă sau de pe acest telefon. Alege Adaugă un profil, apoi Fișierele mele.</string>
+    <string name="h_addfiles_tv">De pe un computer de acasă, un stick USB sau acest televizor. Alege Adaugă o sursă, apoi Fișierele mele.</string>
+    <string name="h_addfiles_ph">De pe un computer de acasă sau de pe acest telefon. Alege Adaugă o sursă, apoi Fișierele mele.</string>
     <string name="h_sharefiles">Partajează-le între dispozitivele tale</string>
     <string name="h_sharefiles_tv">Deschide un dosar și alege „Partajează cu dispozitivele mele”. Apoi le redă și telefonul.</string>
     <string name="h_sharefiles_ph">Deschide un dosar și alege „Partajează cu dispozitivele mele”. Apoi televizorul redă filmele de pe acest telefon.</string>
@@ -542,20 +542,20 @@
     <string name="kids_pick_desc">%s vede doar categoriile activate aici. Cele noi rămân dezactivate până le activezi.</string>
     <string name="kids_none">Nu s-a ales nimic încă. Cine are PIN-ul poate alege în Setări &gt; Spectatori.</string>
     <string name="kids_lock_ask">Blochezi și ceilalți spectatori? Fără blocare, un copil poate trece la ei și poate vedea totul.</string>
-    <string name="for_who">Cine îl poate folosi</string>
+    <string name="for_who">Cine o poate folosi</string>
     <string name="for_who_desc">„%s” apare doar spectatorilor activați aici. Favoritele și istoricul nimănui nu se șterg.</string>
-    <string name="for_last">%s nu are alt profil, așa că acesta rămâne activat.</string>
+    <string name="for_last">%s nu are altă sursă, așa că aceasta rămâne activată.</string>
     <string name="only_for">Doar %s</string>
-    <string name="for_nobody">Cel puțin un spectator trebuie să îl aibă.</string>
+    <string name="for_nobody">Cel puțin un spectator trebuie să o aibă.</string>
     <string name="kids_news">Un spectator pentru copii vede doar categoriile alese de tine. În Setări &gt; Spectatori.</string>
-    <string name="for_news">Alege ce spectatori au fiecare profil. În Setări &gt; Profiluri.</string>
+    <string name="for_news">Până acum se numeau „Profiluri”. Alege ce spectatori au fiecare sursă în Setări &gt; Surse.</string>
     <string name="open_as">Deschide Stream ca</string>
     <string name="open_as_any">Întreabă de fiecare dată</string>
     <string name="open_as_desc">Doar pe acest dispozitiv. Un spectator blocat cere în continuare PIN-ul.</string>
     <string name="h_openas_tv">Alege-te aici și Stream nu mai întreabă cine se uită. Doar pe acest dispozitiv.</string>
     <string name="h_kids_tv">Adaugă-ți copilul aici, alege-l, apoi „Pentru copii”. Vede doar categoriile alese de tine.</string>
-    <string name="h_whose">Un profil doar pentru unii spectatori</string>
-    <string name="h_whose_tv">Alege un profil aici, apoi „Cine îl poate folosi”. Cine este dezactivat nu îl mai vede.</string>
+    <string name="h_whose">O sursă doar pentru unii spectatori</string>
+    <string name="h_whose_tv">Alege o sursă aici, apoi „Cine o poate folosi”. Cine este dezactivat nu o mai vede.</string>
     <string name="h_who">Cine este cine</string>
     <string name="h_who_tv">Mai mulți spectatori? Deschide asta pe ambele dispozitive, alege-l pe celălalt, apoi „Spectatori”, și asociază persoanele.</string>
 </resources>

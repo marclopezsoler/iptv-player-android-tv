@@ -51,7 +51,7 @@ free|Gratis zenders
 free_desc|Vrij te ontvangen tv en radio, zonder account
 free_pick|Kies een land
 free_note|De links komen van %s en leiden naar de streams van de zenders zelf. Sommige werken misschien niet, of alleen in hun eigen land.
-profile_name|Profielnaam
+profile_name|Naam van de bron
 server|Serveradres
 username|Gebruikersnaam
 password|Wachtwoord
@@ -70,11 +70,11 @@ back|Terug
 cancel|Annuleren
 delete|Verwijderen
 delete_profile|‘%s’ verwijderen? De favorieten en kijkgeschiedenis worden ook verwijderd.
-profiles|Profielen
-add_profile|Profiel toevoegen
+profiles|Bronnen
+add_profile|Bron toevoegen
 in_use|In gebruik
 edit|Bewerken
-switch_to|Dit profiel gebruiken
+switch_to|Deze bron gebruiken
 not_encrypted|Account versleuteld op deze tv. De verbinding van de aanbieder is niet versleuteld
 encrypted|Account en verbinding versleuteld
 account|Account
@@ -196,7 +196,7 @@ tv_help|Speel iets af op je telefoon en druk op ‘%s’. Beide moeten op dezelf
 same_number|Staat op beide schermen hetzelfde nummer?
 matches|Ja, hetzelfde
 playing_on|Speelt af op %s
-tv_lacks|De tv heeft het niet gevonden in zijn profiel
+tv_lacks|De tv heeft het niet gevonden in zijn bronnen
 tv_silent|De tv heeft niet geantwoord
 arrive_title|Als er iets wordt gestuurd tijdens het afspelen
 arrive_desc|De tv vraagt het voordat hij vervangt wat er speelt, en kan het aan Meerdere zenders toevoegen.
@@ -231,7 +231,7 @@ got_it|Begrepen
 only_player|Stream is alleen een speler. Voeg alleen toe wat je mag bekijken.
 sync|Synchroniseren tussen apparaten
 sync_desc|Favorieten, lijsten en waar je gebleven was, via je eigen wifi
-sync_help|Open dit scherm op beide apparaten, op dezelfde wifi. Profielen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.
+sync_help|Open dit scherm op beide apparaten, op dezelfde wifi. Bronnen met dezelfde inloggegevens worden gesynchroniseerd, behalve M3U-lijsten. De tv antwoordt ook als Stream gesloten is.
 sync_home|Open dit scherm één keer op elk wifi-netwerk waar je wilt synchroniseren. Op andere zoekt dit apparaat je apparaten niet en antwoordt het ze ook niet.
 sync_never|Nog niet gesynchroniseerd
 sync_last|Laatst gesynchroniseerd: %s
@@ -246,7 +246,7 @@ pin_enter|Voer je pincode in
 pin_different|De twee pincodes zijn verschillend. Begin opnieuw.
 pin_wrong|Onjuiste pincode. Resterende pogingen: %d
 pin_wait|Te veel onjuiste pogingen. Wacht %s
-pin_forgotten|Een vergeten pincode kan niet worden hersteld. Je zou de app-gegevens moeten wissen, en daarmee ook profielen, favorieten en geschiedenis.
+pin_forgotten|Een vergeten pincode kan niet worden hersteld. Je zou de app-gegevens moeten wissen, en daarmee ook bronnen, favorieten en geschiedenis.
 pin_change|Pincode wijzigen
 pin_off|Pincodeslot uitschakelen
 pin_off_ask|Alles wat vergrendeld is, wordt voor iedereen toegankelijk. Verborgen categorieën blijven verborgen en de vergrendelingen komen terug als je opnieuw een pincode instelt.
@@ -339,7 +339,7 @@ remind_desc|Druk op de bel en kies een melding, een agenda of meerdere.
 calendar_local|Alleen op deze telefoon
 calendar_note|Zet de agenda's aan die je wilt gebruiken. Bij een herinnering op deze telefoon kies je waar die komt. Herinneringen van de tv komen in al deze agenda's.
 move_out|Exporteren
-move_out_desc|Je profielen met inloggegevens, favorieten, lijsten, geschiedenis en instellingen, om mee te nemen naar een ander apparaat
+move_out_desc|Je bronnen met inloggegevens, favorieten, lijsten, geschiedenis en instellingen, om mee te nemen naar een ander apparaat
 move_left_out|Niet inbegrepen: video’s op dit apparaat, gekoppelde apparaten en agenda’s.
 move_in|Importeren
 move_in_desc|Haal alles over van een ander apparaat of uit een bestand
@@ -364,7 +364,7 @@ h_startlast|Beginnen met de laatste zender
 h_startlast_tv|Zet dit aan en Stream opent op de zender die je het laatst keek, net als een gewone tv.
 h_startlast_ph|Zet dit aan en Stream opent op de zender die je het laatst keek.
 h_profiles|Meer dan één bron
-h_profiles_tv|Voeg gratis zenders, een andere aanbieder of je eigen films toe. Elk is een profiel, en hier wissel je.
+h_profiles_tv|Voeg gratis zenders, een andere aanbieder of je eigen films toe. Elk is een bron, en hier wissel je.
 topic_live|Live tv
 h_zap|Van zender wisselen
 h_zap_tv|Tijdens het kijken wissel je met Omhoog en Omlaag van zender.
@@ -442,8 +442,8 @@ h_shelf|Op het startscherm van de tv
 h_shelf_tv|Kijk een film verder vanaf het startscherm van de tv, nog voordat je Stream opent.
 topic_files|Mijn bestanden
 h_addfiles|Je eigen films afspelen
-h_addfiles_tv|Van een computer thuis, een USB-stick of deze tv. Kies Profiel toevoegen en dan Mijn bestanden.
-h_addfiles_ph|Van een computer thuis of deze telefoon. Kies Profiel toevoegen en dan Mijn bestanden.
+h_addfiles_tv|Van een computer thuis, een USB-stick of deze tv. Kies Bron toevoegen en dan Mijn bestanden.
+h_addfiles_ph|Van een computer thuis of deze telefoon. Kies Bron toevoegen en dan Mijn bestanden.
 h_sharefiles|Delen tussen je apparaten
 h_sharefiles_tv|Open een map en kies ‘Delen met mijn apparaten’. Dan speelt je telefoon ze ook af.
 h_sharefiles_ph|Open een map en kies ‘Delen met mijn apparaten’. Dan speelt de tv de films van deze telefoon af.
@@ -541,19 +541,19 @@ kids_pick|Wat zichtbaar is
 kids_pick_desc|%s ziet alleen de categorieën die hier aanstaan. Nieuwe blijven uit tot je ze aanzet.
 kids_none|Er is nog niets gekozen. Wie de pincode heeft, kan kiezen in Instellingen > Kijkers.
 kids_lock_ask|Ook de andere kijkers vergrendelen? Zonder vergrendeling kan een kind naar hen overschakelen en alles zien.
-for_who|Wie het kan gebruiken
+for_who|Wie hem kan gebruiken
 for_who_desc|‘%s’ verschijnt alleen bij de kijkers die hier aanstaan. Niemands favorieten of geschiedenis worden verwijderd.
-for_last|%s heeft geen ander profiel, dus dit blijft aan.
+for_last|%s heeft geen andere bron, dus deze blijft aan.
 only_for|Alleen %s
-for_nobody|Minstens één kijker moet het hebben.
+for_nobody|Minstens één kijker moet hem hebben.
 kids_news|Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen > Kijkers.
-for_news|Kies welke kijkers elk profiel hebben. In Instellingen > Profielen.
+for_news|Heetten tot nu toe ‘Profielen’. Kies in Instellingen > Bronnen welke kijkers elke bron hebben.
 open_as|Stream openen als
 open_as_any|Elke keer vragen
 open_as_desc|Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.
 h_openas_tv|Kies hier jezelf en Stream vraagt niet meer wie er kijkt. Alleen op dit apparaat.
 h_kids_tv|Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet alleen de categorieën die jij kiest.
-h_whose|Een profiel voor maar een paar kijkers
-h_whose_tv|Kies hier een profiel en dan ‘Wie het kan gebruiken’. Wie uitgeschakeld is, ziet het niet meer.
+h_whose|Een bron voor maar een paar kijkers
+h_whose_tv|Kies hier een bron en dan ‘Wie hem kan gebruiken’. Wie uitgeschakeld is, ziet hem niet meer.
 h_who|Wie is wie
 h_who_tv|Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.

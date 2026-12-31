@@ -51,7 +51,7 @@ free|Canale gratuite
 free_desc|TV și radio cu acces liber, fără cont
 free_pick|Alege o țară
 free_note|Linkurile provin de la %s și duc direct la transmisiunile posturilor. Este posibil ca unele să nu funcționeze sau să meargă doar în țara lor.
-profile_name|Numele profilului
+profile_name|Numele sursei
 server|Adresa serverului
 username|Nume de utilizator
 password|Parolă
@@ -70,11 +70,11 @@ back|Înapoi
 cancel|Anulează
 delete|Șterge
 delete_profile|Ștergi „%s”? Se vor șterge și favoritele și istoricul.
-profiles|Profiluri
-add_profile|Adaugă un profil
+profiles|Surse
+add_profile|Adaugă o sursă
 in_use|În uz
 edit|Editează
-switch_to|Folosește acest profil
+switch_to|Folosește această sursă
 not_encrypted|Contul este criptat pe acest televizor. Conexiunea furnizorului nu este criptată
 encrypted|Cont și conexiune criptate
 account|Cont
@@ -196,7 +196,7 @@ tv_help|Pe telefon, redă ceva și apasă „%s”. Ambele trebuie să fie în a
 same_number|Este același număr pe ambele ecrane?
 matches|Da, este același
 playing_on|Se redă pe %s
-tv_lacks|Televizorul nu l-a găsit în profilul său
+tv_lacks|Televizorul nu l-a găsit în sursele sale
 tv_silent|Televizorul nu a răspuns
 arrive_title|Dacă se trimite ceva în timpul redării
 arrive_desc|Televizorul întreabă înainte de a înlocui ce rulează și poate adăuga la Mai multe canale.
@@ -231,7 +231,7 @@ got_it|Am înțeles
 only_player|Stream este doar un player. Adaugă numai ce ai dreptul să vizionezi.
 sync|Sincronizare între dispozitive
 sync_desc|Favorite, liste și unde ai rămas, prin propriul Wi-Fi
-sync_help|Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează profilurile cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.
+sync_help|Deschide acest ecran pe ambele dispozitive, în aceeași rețea Wi-Fi. Se sincronizează sursele cu aceleași date de conectare, cu excepția listelor M3U. Televizorul răspunde și când Stream este închis.
 sync_home|Deschideți acest ecran o dată în fiecare rețea Wi-Fi în care doriți să sincronizați. În celelalte, acest dispozitiv nu vă caută dispozitivele și nici nu le răspunde.
 sync_never|Încă nesincronizat
 sync_last|Ultima sincronizare: %s
@@ -246,7 +246,7 @@ pin_enter|Introdu PIN-ul
 pin_different|Cele două PIN-uri sunt diferite. Ia-o de la capăt.
 pin_wrong|PIN greșit. Încercări rămase: %d
 pin_wait|Prea multe încercări greșite. Așteaptă %s
-pin_forgotten|Un PIN uitat nu poate fi recuperat. Ar trebui să ștergi datele aplicației, ceea ce șterge și profilurile, favoritele și istoricul.
+pin_forgotten|Un PIN uitat nu poate fi recuperat. Ar trebui să ștergi datele aplicației, ceea ce șterge și sursele, favoritele și istoricul.
 pin_change|Schimbă PIN-ul
 pin_off|Dezactivează blocarea cu PIN
 pin_off_ask|Tot ce este blocat va fi deschis oricui. Categoriile ascunse rămân ascunse, iar blocările revin dacă setezi din nou un PIN.
@@ -339,7 +339,7 @@ remind_desc|Apasă pe clopoțel și alege o notificare, un calendar sau mai mult
 calendar_local|Doar pe acest telefon
 calendar_note|Activează calendarele pe care vrei să le folosești. Când setezi un memento pe acest telefon, alegi unde ajunge. Cele de pe televizor ajung în toate acestea.
 move_out|Exportă
-move_out_desc|Profilurile dvs. cu datele de conectare, favorite, liste, istoric și setări, pentru a le muta pe alt dispozitiv
+move_out_desc|Sursele dvs. cu datele de conectare, favorite, liste, istoric și setări, pentru a le muta pe alt dispozitiv
 move_left_out|Nu sunt incluse: videoclipurile de pe acest dispozitiv, dispozitivele asociate și calendarele.
 move_in|Importă
 move_in_desc|Aduceți totul de pe alt dispozitiv sau dintr-un fișier
@@ -364,7 +364,7 @@ h_startlast|Pornește cu ultimul canal
 h_startlast_tv|Activează și Stream se deschide pe ultimul canal urmărit, ca un televizor obișnuit.
 h_startlast_ph|Activează și Stream se deschide pe ultimul canal urmărit.
 h_profiles|Mai multe surse
-h_profiles_tv|Adaugă canale gratuite, alt furnizor sau filmele tale. Fiecare este un profil, iar de aici treci de la unul la altul.
+h_profiles_tv|Adaugă canale gratuite, alt furnizor sau filmele tale. Fiecare este o sursă, iar de aici treci de la una la alta.
 topic_live|TV în direct
 h_zap|Schimbă canalul
 h_zap_tv|În timp ce te uiți, Sus și Jos schimbă canalul.
@@ -442,8 +442,8 @@ h_shelf|Pe ecranul de pornire al televizorului
 h_shelf_tv|Continuă un film direct de pe ecranul de pornire al televizorului, înainte să deschizi Stream.
 topic_files|Fișierele mele
 h_addfiles|Redă filmele tale
-h_addfiles_tv|De pe un computer de acasă, un stick USB sau acest televizor. Alege Adaugă un profil, apoi Fișierele mele.
-h_addfiles_ph|De pe un computer de acasă sau de pe acest telefon. Alege Adaugă un profil, apoi Fișierele mele.
+h_addfiles_tv|De pe un computer de acasă, un stick USB sau acest televizor. Alege Adaugă o sursă, apoi Fișierele mele.
+h_addfiles_ph|De pe un computer de acasă sau de pe acest telefon. Alege Adaugă o sursă, apoi Fișierele mele.
 h_sharefiles|Partajează-le între dispozitivele tale
 h_sharefiles_tv|Deschide un dosar și alege „Partajează cu dispozitivele mele”. Apoi le redă și telefonul.
 h_sharefiles_ph|Deschide un dosar și alege „Partajează cu dispozitivele mele”. Apoi televizorul redă filmele de pe acest telefon.
@@ -541,19 +541,19 @@ kids_pick|Ce poate vedea
 kids_pick_desc|%s vede doar categoriile activate aici. Cele noi rămân dezactivate până le activezi.
 kids_none|Nu s-a ales nimic încă. Cine are PIN-ul poate alege în Setări > Spectatori.
 kids_lock_ask|Blochezi și ceilalți spectatori? Fără blocare, un copil poate trece la ei și poate vedea totul.
-for_who|Cine îl poate folosi
+for_who|Cine o poate folosi
 for_who_desc|„%s” apare doar spectatorilor activați aici. Favoritele și istoricul nimănui nu se șterg.
-for_last|%s nu are alt profil, așa că acesta rămâne activat.
+for_last|%s nu are altă sursă, așa că aceasta rămâne activată.
 only_for|Doar %s
-for_nobody|Cel puțin un spectator trebuie să îl aibă.
+for_nobody|Cel puțin un spectator trebuie să o aibă.
 kids_news|Un spectator pentru copii vede doar categoriile alese de tine. În Setări > Spectatori.
-for_news|Alege ce spectatori au fiecare profil. În Setări > Profiluri.
+for_news|Până acum se numeau „Profiluri”. Alege ce spectatori au fiecare sursă în Setări > Surse.
 open_as|Deschide Stream ca
 open_as_any|Întreabă de fiecare dată
 open_as_desc|Doar pe acest dispozitiv. Un spectator blocat cere în continuare PIN-ul.
 h_openas_tv|Alege-te aici și Stream nu mai întreabă cine se uită. Doar pe acest dispozitiv.
 h_kids_tv|Adaugă-ți copilul aici, alege-l, apoi „Pentru copii”. Vede doar categoriile alese de tine.
-h_whose|Un profil doar pentru unii spectatori
-h_whose_tv|Alege un profil aici, apoi „Cine îl poate folosi”. Cine este dezactivat nu îl mai vede.
+h_whose|O sursă doar pentru unii spectatori
+h_whose_tv|Alege o sursă aici, apoi „Cine o poate folosi”. Cine este dezactivat nu o mai vede.
 h_who|Cine este cine
 h_who_tv|Mai mulți spectatori? Deschide asta pe ambele dispozitive, alege-l pe celălalt, apoi „Spectatori”, și asociază persoanele.

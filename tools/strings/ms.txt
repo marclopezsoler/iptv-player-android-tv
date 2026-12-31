@@ -51,7 +51,7 @@ free|Saluran percuma
 free_desc|TV dan radio percuma, tanpa akaun
 free_pick|Pilih negara
 free_note|Pautan diperoleh daripada %s dan menghala ke strim penyiar itu sendiri. Sesetengahnya mungkin tidak berfungsi, atau hanya boleh ditonton di negara asalnya.
-profile_name|Nama profil
+profile_name|Nama sumber
 server|Alamat pelayan
 username|Nama pengguna
 password|Kata laluan
@@ -70,11 +70,11 @@ back|Kembali
 cancel|Batal
 delete|Padam
 delete_profile|Padamkan “%s”? Kegemaran dan sejarah tontonannya turut dipadamkan.
-profiles|Profil
-add_profile|Tambah profil
+profiles|Sumber
+add_profile|Tambah sumber
 in_use|Sedang digunakan
 edit|Edit
-switch_to|Gunakan profil ini
+switch_to|Gunakan sumber ini
 not_encrypted|Akaun disulitkan pada TV ini. Sambungan penyedia tidak disulitkan
 encrypted|Akaun dan sambungan disulitkan
 account|Akaun
@@ -196,7 +196,7 @@ tv_help|Pada telefon, mainkan sesuatu dan tekan “%s”. Kedua-duanya mesti ber
 same_number|Adakah nombornya sama pada kedua-dua skrin?
 matches|Ya, sama
 playing_on|Dimainkan di %s
-tv_lacks|TV tidak menemukannya dalam profilnya
+tv_lacks|TV tidak menemukannya dalam sumbernya
 tv_silent|TV tidak menjawab
 arrive_title|Jika sesuatu dihantar semasa main balik
 arrive_desc|TV bertanya sebelum menggantikan apa yang dimainkan, dan boleh menambahnya pada berbilang paparan.
@@ -231,7 +231,7 @@ got_it|Faham
 only_player|Stream hanyalah pemain media. Tambah hanya apa yang anda berhak tonton.
 sync|Segerakkan antara peranti
 sync_desc|Kegemaran, senarai dan tempat anda berhenti, melalui Wi-Fi anda sendiri
-sync_help|Buka skrin ini pada kedua-dua peranti, pada Wi-Fi yang sama. Profil dengan log masuk yang sama disegerakkan, kecuali senarai main M3U. TV juga menjawab semasa Stream ditutup.
+sync_help|Buka skrin ini pada kedua-dua peranti, pada Wi-Fi yang sama. Sumber dengan log masuk yang sama disegerakkan, kecuali senarai main M3U. TV juga menjawab semasa Stream ditutup.
 sync_home|Buka skrin ini sekali pada setiap Wi-Fi yang anda mahu segerakkan. Pada Wi-Fi lain, peranti ini tidak mencari peranti anda dan tidak menjawabnya.
 sync_never|Belum disegerakkan
 sync_last|Terakhir disegerakkan: %s
@@ -246,7 +246,7 @@ pin_enter|Masukkan PIN anda
 pin_different|Kedua-dua PIN berbeza. Mulakan semula.
 pin_wrong|PIN salah. Baki percubaan: %d
 pin_wait|Terlalu banyak percubaan salah. Tunggu %s
-pin_forgotten|PIN yang dilupakan tidak boleh dipulihkan. Anda perlu mengosongkan data aplikasi, yang turut memadamkan profil, kegemaran dan sejarah.
+pin_forgotten|PIN yang dilupakan tidak boleh dipulihkan. Anda perlu mengosongkan data aplikasi, yang turut memadamkan sumber, kegemaran dan sejarah.
 pin_change|Tukar PIN
 pin_off|Matikan kunci PIN
 pin_off_ask|Semua yang dikunci akan terbuka kepada sesiapa sahaja. Kategori tersembunyi kekal tersembunyi, dan kunci akan kembali jika anda menetapkan PIN semula.
@@ -339,7 +339,7 @@ remind_desc|Tekan loceng dan pilih pemberitahuan, satu kalendar atau beberapa.
 calendar_local|Hanya pada telefon ini
 calendar_note|Hidupkan kalendar yang anda mahu gunakan. Apabila menetapkan peringatan pada telefon ini, anda memilih ke mana ia pergi. Yang ditetapkan pada TV masuk ke semua kalendar ini.
 move_out|Eksport
-move_out_desc|Profil anda dengan log masuk, kegemaran, senarai, sejarah dan tetapan, untuk dipindahkan ke peranti lain
+move_out_desc|Sumber anda dengan log masuk, kegemaran, senarai, sejarah dan tetapan, untuk dipindahkan ke peranti lain
 move_left_out|Tidak termasuk: video pada peranti ini, peranti berpasangan dan kalendar.
 move_in|Import
 move_in_desc|Bawa semuanya dari peranti lain atau fail
@@ -364,7 +364,7 @@ h_startlast|Mula dengan saluran terakhir
 h_startlast_tv|Hidupkan ini dan Stream dibuka pada saluran terakhir yang anda tonton, seperti TV biasa.
 h_startlast_ph|Hidupkan ini dan Stream dibuka pada saluran terakhir yang anda tonton.
 h_profiles|Lebih daripada satu sumber
-h_profiles_tv|Tambah saluran percuma, pembekal lain atau filem anda sendiri. Setiap satu ialah profil, dan anda bertukar di sini.
+h_profiles_tv|Tambah saluran percuma, pembekal lain atau filem anda sendiri. Setiap satu ialah sumber, dan anda bertukar di sini.
 topic_live|TV langsung
 h_zap|Tukar saluran
 h_zap_tv|Semasa menonton, Atas dan Bawah menukar saluran.
@@ -442,8 +442,8 @@ h_shelf|Pada skrin utama TV
 h_shelf_tv|Sambung filem terus dari skrin utama TV, sebelum membuka Stream.
 topic_files|Fail saya
 h_addfiles|Mainkan filem anda sendiri
-h_addfiles_tv|Daripada komputer di rumah, pemacu USB atau TV ini. Pilih Tambah profil, kemudian Fail saya.
-h_addfiles_ph|Daripada komputer di rumah atau telefon ini. Pilih Tambah profil, kemudian Fail saya.
+h_addfiles_tv|Daripada komputer di rumah, pemacu USB atau TV ini. Pilih Tambah sumber, kemudian Fail saya.
+h_addfiles_ph|Daripada komputer di rumah atau telefon ini. Pilih Tambah sumber, kemudian Fail saya.
 h_sharefiles|Kongsi antara peranti anda
 h_sharefiles_tv|Buka folder dan pilih “Kongsi dengan peranti saya”. Selepas itu telefon anda juga boleh memainkannya.
 h_sharefiles_ph|Buka folder dan pilih “Kongsi dengan peranti saya”. Selepas itu TV boleh memainkan filem telefon ini.
@@ -543,17 +543,17 @@ kids_none|Belum ada yang dipilih. Sesiapa yang tahu PIN boleh memilihnya di Teta
 kids_lock_ask|Kunci penonton lain juga? Tanpa kunci, kanak-kanak boleh bertukar kepada mereka dan melihat semuanya.
 for_who|Siapa boleh menggunakannya
 for_who_desc|“%s” hanya muncul kepada penonton yang dihidupkan di sini. Kegemaran dan sejarah sesiapa pun tidak dipadamkan.
-for_last|%s tiada profil lain, jadi yang ini kekal dihidupkan.
+for_last|%s tiada sumber lain, jadi yang ini kekal dihidupkan.
 only_for|Hanya %s
 for_nobody|Sekurang-kurangnya seorang penonton mesti memilikinya.
 kids_news|Penonton untuk kanak-kanak hanya melihat kategori yang anda pilih. Di Tetapan > Penonton.
-for_news|Pilih penonton yang mempunyai setiap profil. Di Tetapan > Profil.
+for_news|Dahulu dipanggil “Profil”. Pilih penonton yang mempunyai setiap sumber di Tetapan > Sumber.
 open_as|Buka Stream sebagai
 open_as_any|Tanya setiap kali
 open_as_desc|Pada peranti ini sahaja. Penonton yang dikunci masih memerlukan PIN.
 h_openas_tv|Pilih diri anda di sini dan Stream tidak lagi bertanya siapa yang menonton. Pada peranti ini sahaja.
 h_kids_tv|Tambah anak anda di sini, pilih namanya, kemudian “Untuk kanak-kanak”. Dia hanya melihat kategori yang anda pilih.
-h_whose|Profil untuk sesetengah penonton sahaja
-h_whose_tv|Pilih profil di sini, kemudian “Siapa boleh menggunakannya”. Sesiapa yang dimatikan tidak lagi melihatnya.
+h_whose|Sumber untuk sesetengah penonton sahaja
+h_whose_tv|Pilih sumber di sini, kemudian “Siapa boleh menggunakannya”. Sesiapa yang dimatikan tidak lagi melihatnya.
 h_who|Siapa ialah siapa
 h_who_tv|Beberapa penonton? Buka ini pada kedua-dua peranti, pilih yang satu lagi, kemudian “Penonton”, dan padankan orangnya.

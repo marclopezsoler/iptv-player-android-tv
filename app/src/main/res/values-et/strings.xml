@@ -52,7 +52,7 @@
     <string name="free_desc">Vabalt vaadatav TV ja raadio, ilma kontota</string>
     <string name="free_pick">Vali riik</string>
     <string name="free_note">Linkide allikas on %s ja need viivad ringhäälingute endi voogudeni. Mõni ei pruugi töötada või töötab ainult oma riigis.</string>
-    <string name="profile_name">Profiili nimi</string>
+    <string name="profile_name">Allika nimi</string>
     <string name="server">Serveri aadress</string>
     <string name="username">Kasutajanimi</string>
     <string name="password">Parool</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Tühista</string>
     <string name="delete">Kustuta</string>
     <string name="delete_profile">Kas kustutada „%s“? Kustutatakse ka selle lemmikud ja ajalugu.</string>
-    <string name="profiles">Profiilid</string>
-    <string name="add_profile">Lisa profiil</string>
+    <string name="profiles">Allikad</string>
+    <string name="add_profile">Lisa allikas</string>
     <string name="in_use">Kasutusel</string>
     <string name="edit">Muuda</string>
-    <string name="switch_to">Kasuta seda profiili</string>
+    <string name="switch_to">Kasuta seda allikat</string>
     <string name="not_encrypted">Konto on selles teleris krüpteeritud. Teenusepakkuja ühendus ei ole krüpteeritud</string>
     <string name="encrypted">Konto ja ühendus on krüpteeritud</string>
     <string name="account">Konto</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Kas mõlemal ekraanil on sama number?</string>
     <string name="matches">Jah, sama</string>
     <string name="playing_on">Esitatakse seadmes %s</string>
-    <string name="tv_lacks">Teler ei leidnud seda oma profiilist</string>
+    <string name="tv_lacks">Teler ei leidnud seda oma allikatest</string>
     <string name="tv_silent">Teler ei vastanud</string>
     <string name="arrive_title">Kui esituse ajal midagi saadetakse</string>
     <string name="arrive_desc">Teler küsib enne käimasoleva asendamist ja võib selle lisada vaatesse „Mitu kanalit“.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream on ainult pleier. Lisa ainult seda, mida sul on õigus vaadata.</string>
     <string name="sync">Sünkrooni seadmete vahel</string>
     <string name="sync_desc">Lemmikud, loendid ja pooleli jäänud koht sinu enda Wi-Fi kaudu</string>
-    <string name="sync_help">Ava see kuva mõlemas seadmes samas Wi-Fi-võrgus. Sünkroonitakse sama sisselogimisega profiilid, välja arvatud M3U-loendid. Teler vastab ka siis, kui Stream on suletud.</string>
+    <string name="sync_help">Ava see kuva mõlemas seadmes samas Wi-Fi-võrgus. Sünkroonitakse sama sisselogimisega allikad, välja arvatud M3U-loendid. Teler vastab ka siis, kui Stream on suletud.</string>
     <string name="sync_home">Ava see ekraan üks kord igas Wi-Fi-võrgus, kus soovid sünkroonida. Teistes võrkudes see seade sinu seadmeid ei otsi ega vasta neile.</string>
     <string name="sync_never">Pole veel sünkroonitud</string>
     <string name="sync_last">Viimati sünkroonitud: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN-koodid on erinevad. Alusta uuesti.</string>
     <string name="pin_wrong">Vale PIN. Katseid jäänud: %d</string>
     <string name="pin_wait">Liiga palju valesid katseid. Oota %s</string>
-    <string name="pin_forgotten">Unustatud PIN-i ei saa taastada. Peaksid kustutama rakenduse andmed ning koos nendega profiilid, lemmikud ja ajaloo.</string>
+    <string name="pin_forgotten">Unustatud PIN-i ei saa taastada. Peaksid kustutama rakenduse andmed ning koos nendega allikad, lemmikud ja ajaloo.</string>
     <string name="pin_change">Muuda PIN-i</string>
     <string name="pin_off">Lülita PIN-lukk välja</string>
     <string name="pin_off_ask">Kõik lukustatu on siis kõigile avatud. Peidetud kategooriad jäävad peidetuks ja lukud tulevad tagasi, kui määrad uuesti PIN-i.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Ainult selles telefonis</string>
     <string name="calendar_note">Lülita sisse kalendrid, mida soovid kasutada. Selles telefonis meeldetuletust seades valid, kuhu see läheb. Teleris seatud lähevad kõigisse neisse.</string>
     <string name="move_out">Ekspordi</string>
-    <string name="move_out_desc">Sinu profiilid sisselogimisandmetega, lemmikud, loendid, ajalugu ja seaded teise seadmesse viimiseks</string>
+    <string name="move_out_desc">Sinu allikad sisselogimisandmetega, lemmikud, loendid, ajalugu ja seaded teise seadmesse viimiseks</string>
     <string name="move_left_out">Ei sisalda: selles seadmes olevaid videoid, seotud seadmeid ega kalendreid.</string>
     <string name="move_in">Impordi</string>
     <string name="move_in_desc">Too kõik üle teisest seadmest või failist</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Lülita see sisse ja Stream avaneb viimati vaadatud kanalil, nagu tavaline teler.</string>
     <string name="h_startlast_ph">Lülita see sisse ja Stream avaneb viimati vaadatud kanalil.</string>
     <string name="h_profiles">Rohkem kui üks allikas</string>
-    <string name="h_profiles_tv">Lisa tasuta kanalid, teine teenusepakkuja või oma filmid. Igaüks on profiil ja siin saad neid vahetada.</string>
+    <string name="h_profiles_tv">Lisa tasuta kanalid, teine teenusepakkuja või oma filmid. Igaüks on allikas ja siin saad neid vahetada.</string>
     <string name="topic_live">Otse-TV</string>
     <string name="h_zap">Vaheta kanalit</string>
     <string name="h_zap_tv">Vaatamise ajal vahetavad Üles ja Alla kanalit.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Jätka filmi teleri enda avakuvalt, enne Streami avamist.</string>
     <string name="topic_files">Minu failid</string>
     <string name="h_addfiles">Esita oma filme</string>
-    <string name="h_addfiles_tv">Kodusest arvutist, USB-kettalt või sellest telerist. Vali Lisa profiil ja siis Minu failid.</string>
-    <string name="h_addfiles_ph">Kodusest arvutist või sellest telefonist. Vali Lisa profiil ja siis Minu failid.</string>
+    <string name="h_addfiles_tv">Kodusest arvutist, USB-kettalt või sellest telerist. Vali Lisa allikas ja siis Minu failid.</string>
+    <string name="h_addfiles_ph">Kodusest arvutist või sellest telefonist. Vali Lisa allikas ja siis Minu failid.</string>
     <string name="h_sharefiles">Jaga neid oma seadmete vahel</string>
     <string name="h_sharefiles_tv">Ava kaust ja vali „Jaga minu seadmetega“. Siis saab ka telefon neid esitada.</string>
     <string name="h_sharefiles_ph">Ava kaust ja vali „Jaga minu seadmetega“. Siis saab teler esitada selle telefoni filme.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Kas lukustada ka teised vaatajad? Ilma lukuta saab laps nende peale lülituda ja kõike näha.</string>
     <string name="for_who">Kes saab kasutada</string>
     <string name="for_who_desc">„%s“ on näha ainult siin sisse lülitatud vaatajatele. Kellegi lemmikuid ega ajalugu ei kustutata.</string>
-    <string name="for_last">Vaatajal %s pole teist profiili, seega jääb see sisse.</string>
+    <string name="for_last">Vaatajal %s pole teist allikat, seega jääb see sisse.</string>
     <string name="only_for">Ainult %s</string>
     <string name="for_nobody">See peab olema vähemalt ühel vaatajal.</string>
     <string name="kids_news">Lastele mõeldud vaataja näeb ainult sinu valitud kategooriaid. Vaata: Seaded &gt; Vaatajad.</string>
-    <string name="for_news">Vali, millistel vaatajatel iga profiil on. Vaata: Seaded &gt; Profiilid.</string>
+    <string name="for_news">Seni oli nimi „Profiilid“. Vali, millistel vaatajatel iga allikas on: Seaded &gt; Allikad.</string>
     <string name="open_as">Ava Stream vaatajana</string>
     <string name="open_as_any">Küsi iga kord</string>
     <string name="open_as_desc">Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.</string>
     <string name="h_openas_tv">Vali siin iseennast ja Stream ei küsi enam, kes vaatab. Ainult selles seadmes.</string>
     <string name="h_kids_tv">Lisa siia oma laps, vali ta ja seejärel „Lastele“. Ta näeb ainult sinu valitud kategooriaid.</string>
-    <string name="h_whose">Profiil ainult mõnele vaatajale</string>
-    <string name="h_whose_tv">Vali siin profiil ja seejärel „Kes saab kasutada“. Kes on välja lülitatud, see seda enam ei näe.</string>
+    <string name="h_whose">Allikas ainult mõnele vaatajale</string>
+    <string name="h_whose_tv">Vali siin allikas ja seejärel „Kes saab kasutada“. Kes on välja lülitatud, see seda enam ei näe.</string>
     <string name="h_who">Kes on kes</string>
     <string name="h_who_tv">Mitu vaatajat? Ava see mõlemas seadmes, vali teine seade, seejärel „Vaatajad“, ja vii inimesed kokku.</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="free_desc">تلفزيون وراديو مجاني، بدون حساب</string>
     <string name="free_pick">اختيار البلد</string>
     <string name="free_note">مصدر الروابط هو %s، وهي تؤدي إلى بث القنوات نفسها. قد لا يعمل بعضها، أو قد يعمل داخل بلده فقط.</string>
-    <string name="profile_name">اسم الملف الشخصي</string>
+    <string name="profile_name">اسم المصدر</string>
     <string name="server">عنوان الخادم</string>
     <string name="username">اسم المستخدم</string>
     <string name="password">كلمة المرور</string>
@@ -71,11 +71,11 @@
     <string name="cancel">إلغاء</string>
     <string name="delete">حذف</string>
     <string name="delete_profile">هل تريد حذف «%s»؟ ستُحذف أيضًا المفضلة وسجل المشاهدة.</string>
-    <string name="profiles">الملفات الشخصية</string>
-    <string name="add_profile">إضافة ملف شخصي</string>
+    <string name="profiles">المصادر</string>
+    <string name="add_profile">إضافة مصدر</string>
     <string name="in_use">قيد الاستخدام</string>
     <string name="edit">تعديل</string>
-    <string name="switch_to">استخدام هذا الملف الشخصي</string>
+    <string name="switch_to">استخدام هذا المصدر</string>
     <string name="not_encrypted">الحساب مشفّر على هذا التلفاز. اتصال مزوّد الخدمة غير مشفّر</string>
     <string name="encrypted">الحساب والاتصال مشفّران</string>
     <string name="account">الحساب</string>
@@ -197,7 +197,7 @@
     <string name="same_number">هل يظهر الرقم نفسه على الشاشتين؟</string>
     <string name="matches">نعم، هو نفسه</string>
     <string name="playing_on">يتم التشغيل على %s</string>
-    <string name="tv_lacks">لم يعثر عليه التلفاز في ملفه الشخصي</string>
+    <string name="tv_lacks">لم يعثر عليه التلفاز في مصادره</string>
     <string name="tv_silent">لم يستجب التلفاز</string>
     <string name="arrive_title">إذا أُرسل شيء أثناء التشغيل</string>
     <string name="arrive_desc">يسأل التلفزيون قبل أن يحل محل ما يُعرض، ويمكنه إضافته إلى العرض المتعدد.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">‏Stream مجرد مشغّل. أضف فقط ما يحق لك مشاهدته.</string>
     <string name="sync">المزامنة بين الأجهزة</string>
     <string name="sync_desc">المفضلة والقوائم وموضع التوقف، عبر شبكة Wi-Fi لديك</string>
-    <string name="sync_help">افتح هذه الشاشة على الجهازين وعلى شبكة Wi-Fi نفسها. تتم مزامنة الملفات الشخصية ذات بيانات الدخول نفسها، باستثناء قوائم M3U. يبقى التلفاز مستجيبًا حتى عند إغلاق Stream.</string>
+    <string name="sync_help">افتح هذه الشاشة على الجهازين وعلى شبكة Wi-Fi نفسها. تتم مزامنة المصادر ذات بيانات الدخول نفسها، باستثناء قوائم M3U. يبقى التلفاز مستجيبًا حتى عند إغلاق Stream.</string>
     <string name="sync_home">افتح هذه الشاشة مرة واحدة على كل شبكة Wi-Fi تريد المزامنة عليها. على الشبكات الأخرى لا يبحث هذا الجهاز عن أجهزتك ولا يرد عليها.</string>
     <string name="sync_never">لم تتم المزامنة بعد</string>
     <string name="sync_last">آخر مزامنة: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">الرمزان غير متطابقين. ابدأ من جديد.</string>
     <string name="pin_wrong">رمز PIN خاطئ. المحاولات المتبقية: %d</string>
     <string name="pin_wait">محاولات خاطئة كثيرة. انتظر %s</string>
-    <string name="pin_forgotten">لا يمكن استرداد رمز PIN المنسي. سيكون عليك محو بيانات التطبيق، وهذا يحذف أيضًا الملفات الشخصية والمفضلة وسجل المشاهدة.</string>
+    <string name="pin_forgotten">لا يمكن استرداد رمز PIN المنسي. سيكون عليك محو بيانات التطبيق، وهذا يحذف أيضًا المصادر والمفضلة وسجل المشاهدة.</string>
     <string name="pin_change">تغيير رمز PIN</string>
     <string name="pin_off">إيقاف قفل PIN</string>
     <string name="pin_off_ask">سيصبح كل ما هو مقفل متاحًا للجميع. تبقى الفئات المخفية مخفية، وتعود الأقفال إذا عيّنت رمز PIN من جديد.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">على هذا الهاتف فقط</string>
     <string name="calendar_note">فعّل التقاويم التي تريد استخدامها. عند ضبط تذكير على هذا الهاتف تختار أين يذهب. أما المضبوطة على التلفاز فتذهب إليها كلها.</string>
     <string name="move_out">تصدير</string>
-    <string name="move_out_desc">ملفاتك الشخصية مع بيانات الدخول والمفضلة والقوائم والسجل والإعدادات، لنقلها إلى جهاز آخر</string>
+    <string name="move_out_desc">مصادرك مع بيانات الدخول والمفضلة والقوائم والسجل والإعدادات، لنقلها إلى جهاز آخر</string>
     <string name="move_left_out">غير مشمول: الفيديوهات المخزنة على هذا الجهاز والأجهزة المقترنة والتقاويم.</string>
     <string name="move_in">استيراد</string>
     <string name="move_in_desc">انقل كل شيء من جهاز آخر أو من ملف</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">فعّل هذا ليفتح Stream على آخر قناة شاهدتها، مثل أي تلفاز عادي.</string>
     <string name="h_startlast_ph">فعّل هذا ليفتح Stream على آخر قناة شاهدتها.</string>
     <string name="h_profiles">أكثر من مصدر</string>
-    <string name="h_profiles_tv">أضف قنوات مجانية أو مزوّدًا آخر أو أفلامك. لكل منها ملف شخصي، والتبديل بينها من هنا.</string>
+    <string name="h_profiles_tv">أضف قنوات مجانية أو مزوّدًا آخر أو أفلامك. كل منها مصدر، والتبديل بينها من هنا.</string>
     <string name="topic_live">البث المباشر</string>
     <string name="h_zap">تغيير القناة</string>
     <string name="h_zap_tv">أثناء المشاهدة، زرّا الأعلى والأسفل يغيّران القناة.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">أكمل فيلمًا من الشاشة الرئيسية للتلفاز نفسه، قبل فتح Stream.</string>
     <string name="topic_files">ملفاتي</string>
     <string name="h_addfiles">تشغيل أفلامك</string>
-    <string name="h_addfiles_tv">من حاسوب في المنزل أو وحدة USB أو هذا التلفاز. اختر «إضافة ملف شخصي» ثم «ملفاتي».</string>
-    <string name="h_addfiles_ph">من حاسوب في المنزل أو من هذا الهاتف. اختر «إضافة ملف شخصي» ثم «ملفاتي».</string>
+    <string name="h_addfiles_tv">من حاسوب في المنزل أو وحدة USB أو هذا التلفاز. اختر «إضافة مصدر» ثم «ملفاتي».</string>
+    <string name="h_addfiles_ph">من حاسوب في المنزل أو من هذا الهاتف. اختر «إضافة مصدر» ثم «ملفاتي».</string>
     <string name="h_sharefiles">مشاركتها بين أجهزتك</string>
     <string name="h_sharefiles_tv">افتح مجلدًا واختر «المشاركة مع أجهزتي». عندها يشغّلها هاتفك أيضًا.</string>
     <string name="h_sharefiles_ph">افتح مجلدًا واختر «المشاركة مع أجهزتي». عندها يشغّل التلفاز أفلام هذا الهاتف.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">هل تريد قفل المشاهدين الآخرين أيضًا؟ من دون قفل يمكن للطفل الانتقال إليهم ورؤية كل شيء.</string>
     <string name="for_who">من يمكنه استخدامه</string>
     <string name="for_who_desc">لا يظهر «%s» إلا للمشاهدين المفعّلين هنا. لا تُحذف مفضلة أحد ولا سجله.</string>
-    <string name="for_last">لا يوجد ملف شخصي آخر لدى %s، لذا يبقى هذا مفعّلًا.</string>
+    <string name="for_last">لا يوجد مصدر آخر لدى %s، لذا يبقى هذا مفعّلًا.</string>
     <string name="only_for">فقط %s</string>
     <string name="for_nobody">يجب أن يكون متاحًا لمشاهد واحد على الأقل.</string>
     <string name="kids_news">مشاهد مخصص للأطفال لا يرى إلا الفئات التي تختارها. في الإعدادات ‹ المشاهدون.</string>
-    <string name="for_news">اختر المشاهدين الذين يتاح لهم كل ملف. في الإعدادات ‹ الملفات الشخصية.</string>
+    <string name="for_news">كان الاسم حتى الآن «الملفات الشخصية». اختر المشاهدين الذين يتاح لهم كل مصدر في الإعدادات ‹ المصادر.</string>
     <string name="open_as">فتح Stream باسم</string>
     <string name="open_as_any">السؤال في كل مرة</string>
     <string name="open_as_desc">على هذا الجهاز فقط. يبقى المشاهد المقفل بحاجة إلى رمز PIN.</string>
     <string name="h_openas_tv">اختر نفسك هنا فيتوقف Stream عن السؤال عمّن يشاهد. على هذا الجهاز فقط.</string>
     <string name="h_kids_tv">أضف طفلك هنا، ثم اختره واختر «للأطفال». لن يرى إلا الفئات التي تختارها.</string>
-    <string name="h_whose">ملف لبعض المشاهدين فقط</string>
-    <string name="h_whose_tv">اختر ملفًا شخصيًا هنا، ثم «من يمكنه استخدامه». من توقفه لن يراه بعد ذلك.</string>
+    <string name="h_whose">مصدر لبعض المشاهدين فقط</string>
+    <string name="h_whose_tv">اختر مصدرًا هنا، ثم «من يمكنه استخدامه». من توقفه لن يراه بعد ذلك.</string>
     <string name="h_who">من هو من</string>
     <string name="h_who_tv">عدة مشاهدين؟ افتح هذا على الجهازين، واختر الجهاز الآخر ثم «المشاهدون»، وطابق الأشخاص.</string>
 </resources>

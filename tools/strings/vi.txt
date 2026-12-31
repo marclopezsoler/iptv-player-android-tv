@@ -51,7 +51,7 @@ free|Kênh miễn phí
 free_desc|Truyền hình và radio miễn phí, không cần tài khoản
 free_pick|Chọn quốc gia
 free_note|Các đường liên kết lấy từ %s và dẫn đến luồng phát của chính các đài. Một số có thể không hoạt động hoặc chỉ xem được tại quốc gia của đài.
-profile_name|Tên hồ sơ
+profile_name|Tên nguồn
 server|Địa chỉ máy chủ
 username|Tên người dùng
 password|Mật khẩu
@@ -69,12 +69,12 @@ retry|Thử lại
 back|Quay lại
 cancel|Hủy
 delete|Xóa
-delete_profile|Xóa “%s”? Mục yêu thích và nhật ký xem của hồ sơ này cũng sẽ bị xóa.
-profiles|Hồ sơ
-add_profile|Thêm hồ sơ
+delete_profile|Xóa “%s”? Mục yêu thích và nhật ký xem của nguồn này cũng sẽ bị xóa.
+profiles|Nguồn
+add_profile|Thêm nguồn
 in_use|Đang dùng
 edit|Chỉnh sửa
-switch_to|Dùng hồ sơ này
+switch_to|Dùng nguồn này
 not_encrypted|Tài khoản được mã hóa trên TV này. Kết nối của nhà cung cấp không được mã hóa
 encrypted|Tài khoản và kết nối được mã hóa
 account|Tài khoản
@@ -196,7 +196,7 @@ tv_help|Trên điện thoại, phát nội dung nào đó rồi nhấn “%s”.
 same_number|Số trên hai màn hình có giống nhau không?
 matches|Có, giống nhau
 playing_on|Đang phát trên %s
-tv_lacks|TV không tìm thấy nội dung này trong hồ sơ của nó
+tv_lacks|TV không tìm thấy nội dung này trong các nguồn của nó
 tv_silent|TV không phản hồi
 arrive_title|Nếu có nội dung gửi đến khi đang phát
 arrive_desc|TV hỏi trước khi thay nội dung đang phát, và có thể thêm vào Nhiều kênh.
@@ -231,7 +231,7 @@ got_it|Đã hiểu
 only_player|Stream chỉ là trình phát. Chỉ thêm những gì bạn có quyền xem.
 sync|Đồng bộ giữa các thiết bị
 sync_desc|Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn
-sync_help|Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các hồ sơ có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.
+sync_help|Mở màn hình này trên cả hai thiết bị, cùng một mạng Wi-Fi. Các nguồn có cùng thông tin đăng nhập được đồng bộ, trừ danh sách M3U. TV vẫn trả lời khi Stream đã đóng.
 sync_home|Mở màn hình này một lần trên mỗi mạng Wi-Fi mà bạn muốn đồng bộ. Trên mạng khác, thiết bị này không tìm và cũng không trả lời các thiết bị của bạn.
 sync_never|Chưa đồng bộ
 sync_last|Đồng bộ lần cuối: %s
@@ -246,7 +246,7 @@ pin_enter|Nhập mã PIN
 pin_different|Hai mã PIN không khớp. Hãy bắt đầu lại.
 pin_wrong|Sai mã PIN. Số lần thử còn lại: %d
 pin_wait|Nhập sai quá nhiều lần. Hãy đợi %s
-pin_forgotten|Không thể khôi phục mã PIN đã quên. Bạn sẽ phải xóa dữ liệu ứng dụng, việc này cũng xóa hồ sơ, mục yêu thích và nhật ký xem.
+pin_forgotten|Không thể khôi phục mã PIN đã quên. Bạn sẽ phải xóa dữ liệu ứng dụng, việc này cũng xóa nguồn, mục yêu thích và nhật ký xem.
 pin_change|Đổi mã PIN
 pin_off|Tắt khóa bằng mã PIN
 pin_off_ask|Mọi thứ đang khóa sẽ mở cho bất kỳ ai. Danh mục đã ẩn vẫn ẩn, và các khóa sẽ trở lại nếu bạn đặt lại mã PIN.
@@ -339,7 +339,7 @@ remind_desc|Nhấn chuông rồi chọn thông báo, một lịch hoặc nhiều
 calendar_local|Chỉ trên điện thoại này
 calendar_note|Bật những lịch bạn muốn dùng. Khi đặt lời nhắc trên điện thoại này, bạn chọn nơi lưu. Lời nhắc đặt trên TV sẽ vào tất cả các lịch này.
 move_out|Xuất
-move_out_desc|Hồ sơ của bạn cùng thông tin đăng nhập, mục yêu thích, danh sách, lịch sử và cài đặt, để chuyển sang thiết bị khác
+move_out_desc|Nguồn của bạn cùng thông tin đăng nhập, mục yêu thích, danh sách, lịch sử và cài đặt, để chuyển sang thiết bị khác
 move_left_out|Không bao gồm: video trên thiết bị này, thiết bị đã ghép nối và lịch.
 move_in|Nhập
 move_in_desc|Mang mọi thứ từ thiết bị khác hoặc từ một tệp
@@ -364,7 +364,7 @@ h_startlast|Bắt đầu với kênh gần nhất
 h_startlast_tv|Bật mục này, Stream sẽ mở ngay kênh bạn xem lần trước, như TV thông thường.
 h_startlast_ph|Bật mục này, Stream sẽ mở ngay kênh bạn xem lần trước.
 h_profiles|Nhiều nguồn cùng lúc
-h_profiles_tv|Thêm kênh miễn phí, nhà cung cấp khác hoặc phim của bạn. Mỗi nguồn là một hồ sơ, và bạn chuyển ở đây.
+h_profiles_tv|Thêm kênh miễn phí, nhà cung cấp khác hoặc phim của bạn. Mỗi mục là một nguồn, và bạn chuyển ở đây.
 topic_live|Truyền hình trực tiếp
 h_zap|Chuyển kênh
 h_zap_tv|Khi đang xem, nhấn Lên, Xuống để chuyển kênh.
@@ -442,8 +442,8 @@ h_shelf|Trên màn hình chính của TV
 h_shelf_tv|Xem tiếp phim ngay từ màn hình chính của TV, chưa cần mở Stream.
 topic_files|Tệp của tôi
 h_addfiles|Phát phim của bạn
-h_addfiles_tv|Từ máy tính ở nhà, ổ USB hoặc TV này. Chọn Thêm hồ sơ, rồi Tệp của tôi.
-h_addfiles_ph|Từ máy tính ở nhà hoặc điện thoại này. Chọn Thêm hồ sơ, rồi Tệp của tôi.
+h_addfiles_tv|Từ máy tính ở nhà, ổ USB hoặc TV này. Chọn Thêm nguồn, rồi Tệp của tôi.
+h_addfiles_ph|Từ máy tính ở nhà hoặc điện thoại này. Chọn Thêm nguồn, rồi Tệp của tôi.
 h_sharefiles|Chia sẻ giữa các thiết bị của bạn
 h_sharefiles_tv|Mở một thư mục rồi chọn “Chia sẻ với các thiết bị của tôi”. Khi đó điện thoại cũng phát được.
 h_sharefiles_ph|Mở một thư mục rồi chọn “Chia sẻ với các thiết bị của tôi”. Khi đó TV phát được phim trên điện thoại này.
@@ -543,17 +543,17 @@ kids_none|Chưa chọn gì. Người có mã PIN có thể chọn trong Cài đ�
 kids_lock_ask|Khóa cả những người xem khác? Nếu không khóa, trẻ có thể chuyển sang họ và xem mọi thứ.
 for_who|Ai có thể dùng
 for_who_desc|“%s” chỉ hiện với những người xem được bật ở đây. Mục yêu thích và nhật ký xem của mọi người vẫn được giữ.
-for_last|%s không có hồ sơ nào khác nên hồ sơ này vẫn bật.
+for_last|%s không có nguồn nào khác nên nguồn này vẫn bật.
 only_for|Chỉ %s
-for_nobody|Phải có ít nhất một người xem dùng được hồ sơ này.
+for_nobody|Phải có ít nhất một người xem dùng được nguồn này.
 kids_news|Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt > Người xem.
-for_news|Chọn người xem nào có từng hồ sơ. Trong Cài đặt > Hồ sơ.
+for_news|Trước đây gọi là “Hồ sơ”. Chọn người xem nào có từng nguồn trong Cài đặt > Nguồn.
 open_as|Mở Stream với tư cách
 open_as_any|Hỏi mỗi lần
 open_as_desc|Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.
 h_openas_tv|Chọn chính bạn ở đây và Stream sẽ không hỏi ai đang xem nữa. Chỉ trên thiết bị này.
 h_kids_tv|Thêm con bạn ở đây, chọn tên của bé, rồi chọn “Cho trẻ em”. Bé chỉ thấy các danh mục bạn chọn.
-h_whose|Hồ sơ chỉ dành cho một số người xem
-h_whose_tv|Chọn một hồ sơ ở đây, rồi chọn “Ai có thể dùng”. Người bị tắt sẽ không còn thấy hồ sơ đó.
+h_whose|Nguồn chỉ dành cho một số người xem
+h_whose_tv|Chọn một nguồn ở đây, rồi chọn “Ai có thể dùng”. Người bị tắt sẽ không còn thấy nguồn đó.
 h_who|Ai là ai
 h_who_tv|Có nhiều người xem? Mở mục này trên cả hai thiết bị, chọn thiết bị kia, rồi “Người xem”, và ghép từng người.

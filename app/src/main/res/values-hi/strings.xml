@@ -52,7 +52,7 @@
     <string name="free_desc">मुफ़्त टीवी और रेडियो, बिना खाते के</string>
     <string name="free_pick">देश चुनें</string>
     <string name="free_note">ये लिंक %s से लिए गए हैं और सीधे चैनलों की अपनी स्ट्रीम पर ले जाते हैं। हो सकता है कि कुछ न चलें या सिर्फ़ अपने देश में चलें।</string>
-    <string name="profile_name">प्रोफ़ाइल का नाम</string>
+    <string name="profile_name">स्रोत का नाम</string>
     <string name="server">सर्वर का पता</string>
     <string name="username">यूज़रनेम</string>
     <string name="password">पासवर्ड</string>
@@ -71,11 +71,11 @@
     <string name="cancel">रद्द करें</string>
     <string name="delete">मिटाएं</string>
     <string name="delete_profile">“%s” को मिटाएं? इसके पसंदीदा और देखने का इतिहास भी मिट जाएगा।</string>
-    <string name="profiles">प्रोफ़ाइल</string>
-    <string name="add_profile">प्रोफ़ाइल जोड़ें</string>
+    <string name="profiles">स्रोत</string>
+    <string name="add_profile">स्रोत जोड़ें</string>
     <string name="in_use">इस्तेमाल में है</string>
     <string name="edit">बदलाव करें</string>
-    <string name="switch_to">यह प्रोफ़ाइल इस्तेमाल करें</string>
+    <string name="switch_to">यह स्रोत इस्तेमाल करें</string>
     <string name="not_encrypted">खाता इस टीवी पर एन्क्रिप्ट है। प्रदाता का कनेक्शन एन्क्रिप्ट नहीं है</string>
     <string name="encrypted">खाता और कनेक्शन एन्क्रिप्ट हैं</string>
     <string name="account">खाता</string>
@@ -197,7 +197,7 @@
     <string name="same_number">क्या दोनों स्क्रीन पर एक ही नंबर है?</string>
     <string name="matches">हाँ, एक ही है</string>
     <string name="playing_on">%s पर चल रहा है</string>
-    <string name="tv_lacks">टीवी को यह अपनी प्रोफ़ाइल में नहीं मिला</string>
+    <string name="tv_lacks">टीवी को यह अपने स्रोतों में नहीं मिला</string>
     <string name="tv_silent">टीवी ने जवाब नहीं दिया</string>
     <string name="arrive_title">चलते समय कुछ भेजा जाए तो</string>
     <string name="arrive_desc">जो चल रहा है उसे बदलने से पहले टीवी पूछता है, और उसे मल्टीव्यू में जोड़ सकता है।</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream सिर्फ़ एक प्लेयर है। वही जोड़ें जिसे देखने का आपको अधिकार है।</string>
     <string name="sync">डिवाइसों के बीच सिंक</string>
     <string name="sync_desc">पसंदीदा, सूचियाँ और जहाँ आप रुके थे, आपके अपने Wi-Fi से</string>
-    <string name="sync_help">एक ही Wi-Fi पर दोनों डिवाइस में यह स्क्रीन खोलें। एक जैसे लॉगिन वाली प्रोफ़ाइल सिंक होती हैं, M3U प्लेलिस्ट को छोड़कर। Stream बंद होने पर भी टीवी जवाब देता है।</string>
+    <string name="sync_help">एक ही Wi-Fi पर दोनों डिवाइस में यह स्क्रीन खोलें। एक जैसे लॉगिन वाले स्रोत सिंक होते हैं, M3U प्लेलिस्ट को छोड़कर। Stream बंद होने पर भी टीवी जवाब देता है।</string>
     <string name="sync_home">जिस-जिस Wi-Fi पर सिंक करना है, वहाँ यह स्क्रीन एक बार खोलें। बाकी पर यह डिवाइस न आपके डिवाइस खोजता है, न उन्हें जवाब देता है।</string>
     <string name="sync_never">अभी तक सिंक नहीं हुआ</string>
     <string name="sync_last">पिछला सिंक: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">दोनों पिन अलग हैं। फिर से शुरू करें।</string>
     <string name="pin_wrong">गलत पिन। बची हुई कोशिशें: %d</string>
     <string name="pin_wait">बहुत सारी गलत कोशिशें हुईं। %s इंतज़ार करें</string>
-    <string name="pin_forgotten">भूला हुआ पिन वापस नहीं मिल सकता। आपको ऐप्लिकेशन का डेटा मिटाना होगा, जिससे प्रोफ़ाइल, पसंदीदा और इतिहास भी मिट जाएंगे।</string>
+    <string name="pin_forgotten">भूला हुआ पिन वापस नहीं मिल सकता। आपको ऐप्लिकेशन का डेटा मिटाना होगा, जिससे स्रोत, पसंदीदा और इतिहास भी मिट जाएंगे।</string>
     <string name="pin_change">पिन बदलें</string>
     <string name="pin_off">पिन लॉक बंद करें</string>
     <string name="pin_off_ask">लॉक की गई हर चीज़ सबके लिए खुल जाएगी। छिपी हुई कैटगरी छिपी रहेंगी और दोबारा पिन सेट करने पर लॉक लौट आएंगे।</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">सिर्फ़ इस फ़ोन पर</string>
     <string name="calendar_note">जो कैलेंडर इस्तेमाल करने हैं उन्हें चालू करें। इस फ़ोन पर रिमाइंडर लगाते समय आप चुनते हैं कि वह कहाँ जाए। टीवी पर लगाए गए इन सभी में जाते हैं।</string>
     <string name="move_out">एक्सपोर्ट</string>
-    <string name="move_out_desc">आपके प्रोफ़ाइल लॉगिन के साथ, पसंदीदा, सूचियाँ, इतिहास और सेटिंग, दूसरे डिवाइस पर ले जाने के लिए</string>
+    <string name="move_out_desc">आपके स्रोत लॉगिन के साथ, पसंदीदा, सूचियाँ, इतिहास और सेटिंग, दूसरे डिवाइस पर ले जाने के लिए</string>
     <string name="move_left_out">शामिल नहीं: इस डिवाइस के वीडियो, जोड़े गए डिवाइस और कैलेंडर।</string>
     <string name="move_in">इंपोर्ट</string>
     <string name="move_in_desc">सब कुछ दूसरे डिवाइस या फ़ाइल से ले आएँ</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">इसे चालू करें और Stream आम टीवी की तरह उसी चैनल पर खुलेगा जो आपने आखिर में देखा था।</string>
     <string name="h_startlast_ph">इसे चालू करें और Stream उसी चैनल पर खुलेगा जो आपने आखिर में देखा था।</string>
     <string name="h_profiles">एक से ज़्यादा स्रोत</string>
-    <string name="h_profiles_tv">मुफ़्त चैनल, दूसरा प्रदाता या अपनी फ़िल्में जोड़ें। हर एक की अलग प्रोफ़ाइल होती है, जिसे आप यहाँ बदलते हैं।</string>
+    <string name="h_profiles_tv">मुफ़्त चैनल, दूसरा प्रदाता या अपनी फ़िल्में जोड़ें। हर एक अलग स्रोत होता है, जिसे आप यहाँ बदलते हैं।</string>
     <string name="topic_live">लाइव टीवी</string>
     <string name="h_zap">चैनल बदलें</string>
     <string name="h_zap_tv">देखते समय ऊपर और नीचे बटन से चैनल बदलता है।</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Stream खोलने से पहले, सीधे टीवी की होम स्क्रीन से फ़िल्म जारी रखें।</string>
     <string name="topic_files">मेरी फ़ाइलें</string>
     <string name="h_addfiles">अपनी फ़िल्में चलाएँ</string>
-    <string name="h_addfiles_tv">घर के कंप्यूटर, USB ड्राइव या इस टीवी से। “प्रोफ़ाइल जोड़ें” चुनें, फिर “मेरी फ़ाइलें”।</string>
-    <string name="h_addfiles_ph">घर के कंप्यूटर या इस फ़ोन से। “प्रोफ़ाइल जोड़ें” चुनें, फिर “मेरी फ़ाइलें”।</string>
+    <string name="h_addfiles_tv">घर के कंप्यूटर, USB ड्राइव या इस टीवी से। “स्रोत जोड़ें” चुनें, फिर “मेरी फ़ाइलें”।</string>
+    <string name="h_addfiles_ph">घर के कंप्यूटर या इस फ़ोन से। “स्रोत जोड़ें” चुनें, फिर “मेरी फ़ाइलें”।</string>
     <string name="h_sharefiles">इन्हें अपने डिवाइसों में शेयर करें</string>
     <string name="h_sharefiles_tv">कोई फ़ोल्डर खोलें और “मेरे डिवाइसों के साथ शेयर करें” चुनें। फिर आपका फ़ोन भी उन्हें चला सकेगा।</string>
     <string name="h_sharefiles_ph">कोई फ़ोल्डर खोलें और “मेरे डिवाइसों के साथ शेयर करें” चुनें। फिर टीवी इस फ़ोन की फ़िल्में चला सकेगा।</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">बाकी दर्शकों को भी लॉक करें? लॉक के बिना बच्चा उन पर जाकर सब कुछ देख सकता है।</string>
     <string name="for_who">कौन इस्तेमाल कर सकता है</string>
     <string name="for_who_desc">“%s” केवल यहाँ चालू किए गए दर्शकों को दिखता है। किसी के पसंदीदा या इतिहास नहीं मिटते।</string>
-    <string name="for_last">%s के पास कोई और प्रोफ़ाइल नहीं है, इसलिए यह चालू रहेगी।</string>
+    <string name="for_last">%s के पास कोई और स्रोत नहीं है, इसलिए यह चालू रहेगा।</string>
     <string name="only_for">केवल %s</string>
-    <string name="for_nobody">यह कम से कम एक दर्शक के पास होनी चाहिए।</string>
+    <string name="for_nobody">यह कम से कम एक दर्शक के पास होना चाहिए।</string>
     <string name="kids_news">बच्चों वाले दर्शक को केवल आपकी चुनी हुई श्रेणियाँ दिखती हैं। सेटिंग &gt; दर्शक में।</string>
-    <string name="for_news">चुनें कि कौन-सी प्रोफ़ाइल किन दर्शकों के पास हो। सेटिंग &gt; प्रोफ़ाइल में।</string>
+    <string name="for_news">अब तक इसका नाम “प्रोफ़ाइल” था। सेटिंग &gt; स्रोत में चुनें कि कौन-सा स्रोत किन दर्शकों के पास हो।</string>
     <string name="open_as">Stream इस दर्शक के साथ खोलें</string>
     <string name="open_as_any">हर बार पूछें</string>
     <string name="open_as_desc">केवल इस डिवाइस पर। लॉक किए गए दर्शक के लिए पिन फिर भी चाहिए।</string>
     <string name="h_openas_tv">यहाँ खुद को चुनें, फिर Stream नहीं पूछेगा कि कौन देख रहा है। केवल इस डिवाइस पर।</string>
     <string name="h_kids_tv">अपने बच्चे को यहाँ जोड़ें, उसे चुनें, फिर “बच्चों के लिए”। उसे केवल आपकी चुनी हुई श्रेणियाँ दिखेंगी।</string>
-    <string name="h_whose">केवल कुछ दर्शकों के लिए प्रोफ़ाइल</string>
-    <string name="h_whose_tv">यहाँ कोई प्रोफ़ाइल चुनें, फिर “कौन इस्तेमाल कर सकता है”। जो बंद है, उसे यह अब नहीं दिखेगी।</string>
+    <string name="h_whose">केवल कुछ दर्शकों के लिए स्रोत</string>
+    <string name="h_whose_tv">यहाँ कोई स्रोत चुनें, फिर “कौन इस्तेमाल कर सकता है”। जो बंद है, उसे यह अब नहीं दिखेगा।</string>
     <string name="h_who">कौन कौन है</string>
     <string name="h_who_tv">कई दर्शक हैं? इसे दोनों डिवाइस पर खोलें, दूसरा डिवाइस चुनें, फिर “दर्शक”, और लोगों का मिलान करें।</string>
 </resources>

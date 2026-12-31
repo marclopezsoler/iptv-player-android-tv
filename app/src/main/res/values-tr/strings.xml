@@ -52,7 +52,7 @@
     <string name="free_desc">Herkese açık TV ve radyo, hesap gerekmez</string>
     <string name="free_pick">Ülke seçin</string>
     <string name="free_note">Bağlantıların kaynağı: %s. Bağlantılar, yayıncıların kendi yayınlarına gider. Bazıları çalışmayabilir veya yalnızca kendi ülkesinde çalışabilir.</string>
-    <string name="profile_name">Profil adı</string>
+    <string name="profile_name">Kaynak adı</string>
     <string name="server">Sunucu adresi</string>
     <string name="username">Kullanıcı adı</string>
     <string name="password">Şifre</string>
@@ -71,11 +71,11 @@
     <string name="cancel">İptal</string>
     <string name="delete">Sil</string>
     <string name="delete_profile">“%s” silinsin mi? Favorileri ve geçmişi de silinir.</string>
-    <string name="profiles">Profiller</string>
-    <string name="add_profile">Profil ekle</string>
+    <string name="profiles">Kaynaklar</string>
+    <string name="add_profile">Kaynak ekle</string>
     <string name="in_use">Kullanımda</string>
     <string name="edit">Düzenle</string>
-    <string name="switch_to">Bu profili kullan</string>
+    <string name="switch_to">Bu kaynağı kullan</string>
     <string name="not_encrypted">Hesap bu televizyonda şifreli. Sağlayıcının bağlantısı şifreli değil</string>
     <string name="encrypted">Hesap ve bağlantı şifreli</string>
     <string name="account">Hesap</string>
@@ -197,7 +197,7 @@
     <string name="same_number">İki ekranda da aynı numara mı var?</string>
     <string name="matches">Evet, aynı</string>
     <string name="playing_on">%s üzerinde oynatılıyor</string>
-    <string name="tv_lacks">TV bunu profilinde bulamadı</string>
+    <string name="tv_lacks">TV bunu kaynaklarında bulamadı</string>
     <string name="tv_silent">TV yanıt vermedi</string>
     <string name="arrive_title">Oynatma sırasında bir şey gönderilirse</string>
     <string name="arrive_desc">TV, oynatılanı değiştirmeden önce sorar ve onu çoklu görünüme ekleyebilir.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız olanları ekleyin.</string>
     <string name="sync">Cihazlar arasında eşitle</string>
     <string name="sync_desc">Favoriler, listeler ve kaldığın yer, kendi Wi-Fi ağın üzerinden</string>
-    <string name="sync_help">Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip profiller eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.</string>
+    <string name="sync_help">Bu ekranı aynı Wi-Fi ağındaki iki cihazda da aç. Aynı giriş bilgilerine sahip kaynaklar eşitlenir, M3U listeleri hariç. Televizyon, Stream kapalıyken de yanıt verir.</string>
     <string name="sync_home">Eşitlemek istediğiniz her Wi-Fi ağında bu ekranı bir kez açın. Diğerlerinde bu cihaz ne cihazlarınızı arar ne de onlara yanıt verir.</string>
     <string name="sync_never">Henüz eşitlenmedi</string>
     <string name="sync_last">Son eşitleme: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">İki PIN farklı. Baştan başlayın.</string>
     <string name="pin_wrong">Yanlış PIN. Kalan deneme: %d</string>
     <string name="pin_wait">Çok fazla yanlış deneme. Bekleyin: %s</string>
-    <string name="pin_forgotten">Unutulan PIN kurtarılamaz. Uygulamanın verilerini temizlemeniz gerekir; bu, profilleri, favorileri ve geçmişi de siler.</string>
+    <string name="pin_forgotten">Unutulan PIN kurtarılamaz. Uygulamanın verilerini temizlemeniz gerekir; bu, kaynakları, favorileri ve geçmişi de siler.</string>
     <string name="pin_change">PIN\'i değiştir</string>
     <string name="pin_off">PIN kilidini kapat</string>
     <string name="pin_off_ask">Kilitli olan her şey herkese açık olur. Gizli kategoriler gizli kalır; yeniden PIN belirlerseniz kilitler geri gelir.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Yalnızca bu telefonda</string>
     <string name="calendar_note">Kullanmak istediğiniz takvimleri açın. Bu telefonda hatırlatıcı kurarken nereye gideceğini seçersiniz. TV\'de kurulanlar bunların hepsine gider.</string>
     <string name="move_out">Dışa aktar</string>
-    <string name="move_out_desc">Giriş bilgileriyle profilleriniz, favoriler, listeler, geçmiş ve ayarlar; başka bir cihaza taşımak için</string>
+    <string name="move_out_desc">Giriş bilgileriyle kaynaklarınız, favoriler, listeler, geçmiş ve ayarlar; başka bir cihaza taşımak için</string>
     <string name="move_left_out">Dahil değil: bu cihazdaki videolar, eşleştirilmiş cihazlar ve takvimler.</string>
     <string name="move_in">İçe aktar</string>
     <string name="move_in_desc">Her şeyi başka bir cihazdan veya dosyadan getirin</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Bunu açın; Stream normal bir TV gibi en son izlediğiniz kanalla açılır.</string>
     <string name="h_startlast_ph">Bunu açın; Stream en son izlediğiniz kanalla açılır.</string>
     <string name="h_profiles">Birden fazla kaynak</string>
-    <string name="h_profiles_tv">Ücretsiz kanallar, başka bir sağlayıcı veya kendi filmlerinizi ekleyin. Her biri bir profildir, buradan geçiş yaparsınız.</string>
+    <string name="h_profiles_tv">Ücretsiz kanallar, başka bir sağlayıcı veya kendi filmlerinizi ekleyin. Her biri bir kaynaktır, buradan geçiş yaparsınız.</string>
     <string name="topic_live">Canlı TV</string>
     <string name="h_zap">Kanal değiştirme</string>
     <string name="h_zap_tv">İzlerken Yukarı ve Aşağı tuşları kanalı değiştirir.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Bir filme, Stream\'i açmadan TV\'nin kendi ana ekranından devam edin.</string>
     <string name="topic_files">Dosyalarım</string>
     <string name="h_addfiles">Kendi filmlerinizi oynatın</string>
-    <string name="h_addfiles_tv">Evdeki bir bilgisayardan, USB bellekten veya bu TV\'den. Profil ekle\'yi, sonra Dosyalarım\'ı seçin.</string>
-    <string name="h_addfiles_ph">Evdeki bir bilgisayardan veya bu telefondan. Profil ekle\'yi, sonra Dosyalarım\'ı seçin.</string>
+    <string name="h_addfiles_tv">Evdeki bir bilgisayardan, USB bellekten veya bu TV\'den. Kaynak ekle\'yi, sonra Dosyalarım\'ı seçin.</string>
+    <string name="h_addfiles_ph">Evdeki bir bilgisayardan veya bu telefondan. Kaynak ekle\'yi, sonra Dosyalarım\'ı seçin.</string>
     <string name="h_sharefiles">Cihazlarınız arasında paylaşın</string>
     <string name="h_sharefiles_tv">Bir klasör açıp “Cihazlarımla paylaş”ı seçin. Böylece telefonunuz da onları oynatır.</string>
     <string name="h_sharefiles_ph">Bir klasör açıp “Cihazlarımla paylaş”ı seçin. Böylece TV bu telefondaki filmleri oynatır.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Diğer izleyiciler de kilitlensin mi? Kilit olmazsa bir çocuk onlara geçip her şeyi görebilir.</string>
     <string name="for_who">Kimler kullanabilir</string>
     <string name="for_who_desc">“%s” yalnızca burada açık olan izleyicilere görünür. Kimsenin favorileri veya geçmişi silinmez.</string>
-    <string name="for_last">%s için başka profil yok, bu yüzden bu açık kalıyor.</string>
+    <string name="for_last">%s için başka kaynak yok, bu yüzden bu açık kalıyor.</string>
     <string name="only_for">Yalnızca %s</string>
     <string name="for_nobody">En az bir izleyicide bulunmalı.</string>
     <string name="kids_news">Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar &gt; İzleyiciler.</string>
-    <string name="for_news">Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar &gt; Profiller.</string>
+    <string name="for_news">Şimdiye kadarki adı “Profiller” idi. Her kaynağın hangi izleyicilerde olacağını seçin: Ayarlar &gt; Kaynaklar.</string>
     <string name="open_as">Stream\'i şu izleyiciyle aç</string>
     <string name="open_as_any">Her seferinde sor</string>
     <string name="open_as_desc">Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.</string>
     <string name="h_openas_tv">Burada kendinizi seçin, Stream artık kimin izlediğini sormaz. Yalnızca bu cihazda.</string>
     <string name="h_kids_tv">Çocuğunuzu buraya ekleyin, onu ve ardından “Çocuklar için” seçeneğini seçin. Yalnızca seçtiğiniz kategorileri görür.</string>
-    <string name="h_whose">Yalnızca bazı izleyiciler için profil</string>
-    <string name="h_whose_tv">Burada bir profil, ardından “Kimler kullanabilir” seçeneğini seçin. Kapalı olan kişi artık onu görmez.</string>
+    <string name="h_whose">Yalnızca bazı izleyiciler için kaynak</string>
+    <string name="h_whose_tv">Burada bir kaynak, ardından “Kimler kullanabilir” seçeneğini seçin. Kapalı olan kişi artık onu görmez.</string>
     <string name="h_who">Kim kimdir</string>
     <string name="h_who_tv">Birden fazla izleyici mi var? Bunu iki cihazda da açın, diğerini, ardından “İzleyiciler” seçeneğini seçin ve kişileri eşleştirin.</string>
 </resources>

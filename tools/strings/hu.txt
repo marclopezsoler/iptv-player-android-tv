@@ -51,7 +51,7 @@ free|Ingyenes csatornák
 free_desc|Nyílt tévé- és rádióadók, fiók nélkül
 free_pick|Válassz országot
 free_note|A linkek forrása: %s. Közvetlenül a műsorszolgáltatók adásaihoz vezetnek. Előfordulhat, hogy némelyik nem működik, vagy csak a saját országában.
-profile_name|Profilnév
+profile_name|Forrás neve
 server|Szerver címe
 username|Felhasználónév
 password|Jelszó
@@ -70,11 +70,11 @@ back|Vissza
 cancel|Mégse
 delete|Törlés
 delete_profile|Törlöd ezt: „%s”? A kedvencei és az előzményei is törlődnek.
-profiles|Profilok
-add_profile|Profil hozzáadása
+profiles|Források
+add_profile|Forrás hozzáadása
 in_use|Használatban
 edit|Szerkesztés
-switch_to|Profil használata
+switch_to|Forrás használata
 not_encrypted|A fiók titkosítva van ezen a tévén. A szolgáltató kapcsolata nem titkosított
 encrypted|A fiók és a kapcsolat titkosított
 account|Fiók
@@ -196,7 +196,7 @@ tv_help|A telefonon indíts el valamit, és nyomd meg ezt: „%s”. Mindkettőn
 same_number|Ugyanaz a szám látható mindkét képernyőn?
 matches|Igen, ugyanaz
 playing_on|Lejátszás itt: %s
-tv_lacks|A tévé nem találta a profiljában
+tv_lacks|A tévé nem találta a forrásaiban
 tv_silent|A tévé nem válaszolt
 arrive_title|Ha lejátszás közben érkezik valami
 arrive_desc|A tévé kérdez, mielőtt lecserélné, ami megy, és hozzá is adhatja a Több csatorna nézethez.
@@ -231,7 +231,7 @@ got_it|Értem
 only_player|A Stream csak egy lejátszó. Csak olyat adj hozzá, amit jogosan nézhetsz.
 sync|Szinkronizálás eszközök között
 sync_desc|Kedvencek, listák és hogy hol tartasz, a saját Wi-Fi-hálózatodon
-sync_help|Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű profilok szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.
+sync_help|Nyisd meg ezt a képernyőt mindkét eszközön, ugyanazon a Wi-Fin. Az azonos belépésű források szinkronizálódnak, az M3U-listák nem. A tévé akkor is válaszol, ha a Stream be van zárva.
 sync_home|Nyissa meg ezt a képernyőt egyszer minden olyan Wi-Fin, ahol szinkronizálni szeretne. Máshol ez az eszköz nem keresi az Ön eszközeit, és nem is válaszol nekik.
 sync_never|Még nincs szinkronizálva
 sync_last|Utolsó szinkronizálás: %s
@@ -246,7 +246,7 @@ pin_enter|Add meg a PIN-kódot
 pin_different|A két PIN-kód eltér. Kezdd újra.
 pin_wrong|Hibás PIN-kód. Hátralévő próbálkozások: %d
 pin_wait|Túl sok hibás próbálkozás. Várj: %s
-pin_forgotten|Az elfelejtett PIN-kód nem állítható vissza. Törölnöd kellene az alkalmazás adatait, amivel a profilok, a kedvencek és az előzmények is törlődnek.
+pin_forgotten|Az elfelejtett PIN-kód nem állítható vissza. Törölnöd kellene az alkalmazás adatait, amivel a források, a kedvencek és az előzmények is törlődnek.
 pin_change|PIN-kód módosítása
 pin_off|PIN-zár kikapcsolása
 pin_off_ask|Minden zárolt tartalom bárki számára elérhető lesz. A rejtett kategóriák rejtve maradnak, a zárolások pedig visszatérnek, ha újra beállítasz PIN-kódot.
@@ -339,7 +339,7 @@ remind_desc|Nyomd meg a csengőt, és válassz értesítést, egy vagy több nap
 calendar_local|Csak ezen a telefonon
 calendar_note|Kapcsold be a használni kívánt naptárakat. Ha ezen a telefonon állítasz be emlékeztetőt, kiválasztod, hová kerüljön. A tévén beállítottak mindegyikbe bekerülnek.
 move_out|Exportálás
-move_out_desc|Profiljai a bejelentkezési adatokkal, kedvencek, listák, előzmények és beállítások, másik eszközre költöztetéshez
+move_out_desc|Forrásai a bejelentkezési adatokkal, kedvencek, listák, előzmények és beállítások, másik eszközre költöztetéshez
 move_left_out|Nem tartalmazza: az ezen az eszközön tárolt videókat, a párosított eszközöket és a naptárakat.
 move_in|Importálás
 move_in_desc|Hozzon át mindent egy másik eszközről vagy fájlból
@@ -364,7 +364,7 @@ h_startlast|Indítás az utolsó csatornával
 h_startlast_tv|Kapcsold be, és a Stream a legutóbb nézett csatornán nyílik meg, mint egy hagyományos tévé.
 h_startlast_ph|Kapcsold be, és a Stream a legutóbb nézett csatornán nyílik meg.
 h_profiles|Több forrás
-h_profiles_tv|Adj hozzá ingyenes csatornákat, másik szolgáltatót vagy saját filmeket. Mindegyik egy profil, és itt válthatsz köztük.
+h_profiles_tv|Adj hozzá ingyenes csatornákat, másik szolgáltatót vagy saját filmeket. Mindegyik egy forrás, és itt válthatsz köztük.
 topic_live|Élő tévé
 h_zap|Csatornaváltás
 h_zap_tv|Nézés közben a Fel és a Le gomb csatornát vált.
@@ -442,8 +442,8 @@ h_shelf|A tévé kezdőképernyőjén
 h_shelf_tv|Folytass egy filmet a tévé saját kezdőképernyőjéről, még a Stream megnyitása előtt.
 topic_files|Saját fájlok
 h_addfiles|Játszd le a saját filmjeidet
-h_addfiles_tv|Otthoni számítógépről, pendrive-ról vagy erről a tévéről. Válaszd a „Profil hozzáadása”, majd a „Saját fájlok” lehetőséget.
-h_addfiles_ph|Otthoni számítógépről vagy erről a telefonról. Válaszd a „Profil hozzáadása”, majd a „Saját fájlok” lehetőséget.
+h_addfiles_tv|Otthoni számítógépről, pendrive-ról vagy erről a tévéről. Válaszd a „Forrás hozzáadása”, majd a „Saját fájlok” lehetőséget.
+h_addfiles_ph|Otthoni számítógépről vagy erről a telefonról. Válaszd a „Forrás hozzáadása”, majd a „Saját fájlok” lehetőséget.
 h_sharefiles|Megosztás az eszközeid között
 h_sharefiles_tv|Nyiss meg egy mappát, és válaszd ezt: „Megosztás az eszközeimmel”. Így a telefonod is lejátssza őket.
 h_sharefiles_ph|Nyiss meg egy mappát, és válaszd ezt: „Megosztás az eszközeimmel”. Így a tévé lejátssza a telefon filmjeit.
@@ -543,17 +543,17 @@ kids_none|Még nincs semmi kiválasztva. Aki tudja a PIN-kódot, itt választhat
 kids_lock_ask|A többi nézőt is zárolod? Zárolás nélkül egy gyerek átválthat rájuk, és mindent láthat.
 for_who|Ki használhatja
 for_who_desc|„%s” csak az itt bekapcsolt nézőknél jelenik meg. Senkinek a kedvencei és előzményei nem törlődnek.
-for_last|Nincs másik profilja: %s. Ezért ez bekapcsolva marad.
+for_last|Nincs másik forrása: %s. Ezért ez bekapcsolva marad.
 only_for|Csak %s
 for_nobody|Legalább egy nézőnél meg kell maradnia.
 kids_news|A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások > Nézők.
-for_news|Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások > Profilok.
+for_news|Eddig „Profilok” volt a nevük. Válaszd ki, melyik forrás melyik nézőké, itt: Beállítások > Források.
 open_as|Stream megnyitása mint
 open_as_any|Kérdezze meg mindig
 open_as_desc|Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.
 h_openas_tv|Válaszd ki itt magadat, és a Stream nem kérdezi többé, ki nézi. Csak ezen az eszközön.
 h_kids_tv|Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csak az általad kiválasztott kategóriákat látja.
-h_whose|Profil csak néhány nézőnek
-h_whose_tv|Válassz itt egy profilt, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.
+h_whose|Forrás csak néhány nézőnek
+h_whose_tv|Válassz itt egy forrást, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.
 h_who|Ki kicsoda
 h_who_tv|Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.

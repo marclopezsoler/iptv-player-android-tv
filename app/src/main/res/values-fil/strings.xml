@@ -52,7 +52,7 @@
     <string name="free_desc">Libreng TV at radyo, walang account</string>
     <string name="free_pick">Pumili ng bansa</string>
     <string name="free_note">Galing sa %s ang mga link at papunta ang mga ito sa sariling stream ng mga broadcaster. Posibleng hindi gumana ang ilan, o gumana lang sa kanilang bansa.</string>
-    <string name="profile_name">Pangalan ng profile</string>
+    <string name="profile_name">Pangalan ng source</string>
     <string name="server">Address ng server</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Kanselahin</string>
     <string name="delete">I-delete</string>
     <string name="delete_profile">I-delete ang “%s”? Made-delete din ang mga paborito at history nito.</string>
-    <string name="profiles">Mga Profile</string>
-    <string name="add_profile">Magdagdag ng profile</string>
+    <string name="profiles">Mga Source</string>
+    <string name="add_profile">Magdagdag ng source</string>
     <string name="in_use">Ginagamit</string>
     <string name="edit">I-edit</string>
-    <string name="switch_to">Gamitin ang profile na ito</string>
+    <string name="switch_to">Gamitin ang source na ito</string>
     <string name="not_encrypted">Naka-encrypt ang account sa TV na ito. Hindi naka-encrypt ang koneksyon ng provider</string>
     <string name="encrypted">Naka-encrypt ang account at koneksyon</string>
     <string name="account">Account</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Pareho ba ang numero sa dalawang screen?</string>
     <string name="matches">Oo, pareho</string>
     <string name="playing_on">Nagpe-play sa %s</string>
-    <string name="tv_lacks">Hindi ito nahanap ng TV sa profile nito</string>
+    <string name="tv_lacks">Hindi ito nahanap ng TV sa mga source nito</string>
     <string name="tv_silent">Hindi sumagot ang TV</string>
     <string name="arrive_title">Kung may ipinadala habang may pine-play</string>
     <string name="arrive_desc">Nagtatanong muna ang TV bago palitan ang pine-play, at puwede itong idagdag sa multiview.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Player lang ang Stream. Idagdag lang ang may karapatan kang panoorin.</string>
     <string name="sync">I-sync ang mga device</string>
     <string name="sync_desc">Mga paborito, listahan at kung saan ka huminto, sa sarili mong Wi-Fi</string>
-    <string name="sync_help">Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga profile na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.</string>
+    <string name="sync_help">Buksan ang screen na ito sa parehong device, sa iisang Wi-Fi. Sini-sync ang mga source na may parehong login, maliban sa mga M3U playlist. Sumasagot din ang TV kahit sarado ang Stream.</string>
     <string name="sync_home">Buksan ang screen na ito nang isang beses sa bawat Wi-Fi kung saan mo gustong mag-sync. Sa iba, hindi hinahanap ng device na ito ang mga device mo at hindi rin ito sumasagot sa kanila.</string>
     <string name="sync_never">Hindi pa na-sync</string>
     <string name="sync_last">Huling na-sync: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Magkaiba ang dalawang PIN. Magsimula ulit.</string>
     <string name="pin_wrong">Maling PIN. Natitirang subok: %d</string>
     <string name="pin_wait">Masyadong maraming maling subok. Maghintay ng %s</string>
-    <string name="pin_forgotten">Hindi na mababawi ang nakalimutang PIN. Kakailanganin mong i-clear ang data ng app, na magbubura rin sa mga profile, paborito at history.</string>
+    <string name="pin_forgotten">Hindi na mababawi ang nakalimutang PIN. Kakailanganin mong i-clear ang data ng app, na magbubura rin sa mga source, paborito at history.</string>
     <string name="pin_change">Palitan ang PIN</string>
     <string name="pin_off">I-off ang PIN lock</string>
     <string name="pin_off_ask">Mabubuksan ng kahit sino ang lahat ng naka-lock. Mananatiling nakatago ang mga nakatagong kategorya, at babalik ang mga lock kung magtatakda ka ulit ng PIN.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Sa teleponong ito lang</string>
     <string name="calendar_note">I-on ang mga kalendaryong gusto mong gamitin. Kapag nagtakda ka ng paalala sa teleponong ito, pipiliin mo kung saan ito mapupunta. Ang mga itinakda sa TV ay napupunta sa lahat ng ito.</string>
     <string name="move_out">I-export</string>
-    <string name="move_out_desc">Ang mga profile mo kasama ang login, paborito, listahan, history at settings, para ilipat sa ibang device</string>
+    <string name="move_out_desc">Ang mga source mo kasama ang login, paborito, listahan, history at settings, para ilipat sa ibang device</string>
     <string name="move_left_out">Hindi kasama: mga video sa device na ito, mga nakapares na device at mga kalendaryo.</string>
     <string name="move_in">I-import</string>
     <string name="move_in_desc">Kunin ang lahat mula sa ibang device o sa isang file</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">I-on ito at magbubukas ang Stream sa huling channel na pinanood mo, gaya ng karaniwang TV.</string>
     <string name="h_startlast_ph">I-on ito at magbubukas ang Stream sa huling channel na pinanood mo.</string>
     <string name="h_profiles">Higit sa isang source</string>
-    <string name="h_profiles_tv">Magdagdag ng mga libreng channel, ibang provider o sarili mong pelikula. May profile ang bawat isa, at dito ka lumilipat.</string>
+    <string name="h_profiles_tv">Magdagdag ng mga libreng channel, ibang provider o sarili mong pelikula. Isang source ang bawat isa, at dito ka lumilipat.</string>
     <string name="topic_live">Live TV</string>
     <string name="h_zap">Magpalit ng channel</string>
     <string name="h_zap_tv">Habang nanonood, Pataas at Pababa ang pampalit ng channel.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Ituloy ang pelikula mula mismo sa home screen ng TV, bago pa buksan ang Stream.</string>
     <string name="topic_files">Mga file ko</string>
     <string name="h_addfiles">I-play ang mga pelikula mo</string>
-    <string name="h_addfiles_tv">Mula sa computer sa bahay, USB drive o sa TV na ito. Piliin ang Magdagdag ng profile, tapos ang Mga file ko.</string>
-    <string name="h_addfiles_ph">Mula sa computer sa bahay o sa teleponong ito. Piliin ang Magdagdag ng profile, tapos ang Mga file ko.</string>
+    <string name="h_addfiles_tv">Mula sa computer sa bahay, USB drive o sa TV na ito. Piliin ang Magdagdag ng source, tapos ang Mga file ko.</string>
+    <string name="h_addfiles_ph">Mula sa computer sa bahay o sa teleponong ito. Piliin ang Magdagdag ng source, tapos ang Mga file ko.</string>
     <string name="h_sharefiles">I-share sa iba mong device</string>
     <string name="h_sharefiles_tv">Magbukas ng folder at piliin ang “I-share sa mga device ko”. Mape-play na rin ang mga ito ng telepono mo.</string>
     <string name="h_sharefiles_ph">Magbukas ng folder at piliin ang “I-share sa mga device ko”. Mape-play na ng TV ang mga pelikula ng teleponong ito.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">I-lock din ang ibang manonood? Kung walang lock, puwedeng lumipat sa kanila ang bata at makita ang lahat.</string>
     <string name="for_who">Sino ang puwedeng gumamit</string>
     <string name="for_who_desc">Lalabas lang ang “%s” sa mga manonood na naka-on dito. Walang made-delete na paborito o history ninuman.</string>
-    <string name="for_last">Walang ibang profile si %s, kaya mananatiling naka-on ito.</string>
+    <string name="for_last">Walang ibang source si %s, kaya mananatiling naka-on ito.</string>
     <string name="only_for">%s lang</string>
     <string name="for_nobody">Dapat mayroon nito ang kahit isang manonood.</string>
     <string name="kids_news">Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting &gt; Mga manonood.</string>
-    <string name="for_news">Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting &gt; Mga Profile.</string>
+    <string name="for_news">“Mga Profile” ang tawag dito hanggang ngayon. Piliin sa Mga Setting &gt; Mga Source kung sinong mga manonood ang may bawat source.</string>
     <string name="open_as">Buksan ang Stream bilang</string>
     <string name="open_as_any">Magtanong palagi</string>
     <string name="open_as_desc">Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.</string>
     <string name="h_openas_tv">Piliin ang sarili mo rito at hindi na magtatanong ang Stream kung sino ang nanonood. Sa device na ito lang.</string>
     <string name="h_kids_tv">Idagdag dito ang anak mo, piliin siya, saka ang “Pambata”. Mga kategoryang pinili mo lang ang makikita niya.</string>
-    <string name="h_whose">Profile para sa ilang manonood lang</string>
-    <string name="h_whose_tv">Pumili ng profile dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.</string>
+    <string name="h_whose">Source para sa ilang manonood lang</string>
+    <string name="h_whose_tv">Pumili ng source dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.</string>
     <string name="h_who">Sino ang sino</string>
     <string name="h_who_tv">Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.</string>
 </resources>

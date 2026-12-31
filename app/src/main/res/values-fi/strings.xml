@@ -52,7 +52,7 @@
     <string name="free_desc">Vapaita TV- ja radiokanavia ilman tiliä</string>
     <string name="free_pick">Valitse maa</string>
     <string name="free_note">Linkkien lähde on %s, ja ne vievät kanavien omiin lähetyksiin. Osa ei ehkä toimi tai toimii vain omassa maassaan.</string>
-    <string name="profile_name">Profiilin nimi</string>
+    <string name="profile_name">Lähteen nimi</string>
     <string name="server">Palvelimen osoite</string>
     <string name="username">Käyttäjätunnus</string>
     <string name="password">Salasana</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Peruuta</string>
     <string name="delete">Poista</string>
     <string name="delete_profile">Poistetaanko ”%s”? Myös suosikit ja historia poistetaan.</string>
-    <string name="profiles">Profiilit</string>
-    <string name="add_profile">Lisää profiili</string>
+    <string name="profiles">Lähteet</string>
+    <string name="add_profile">Lisää lähde</string>
     <string name="in_use">Käytössä</string>
     <string name="edit">Muokkaa</string>
-    <string name="switch_to">Käytä tätä profiilia</string>
+    <string name="switch_to">Käytä tätä lähdettä</string>
     <string name="not_encrypted">Tili on salattu tässä televisiossa. Palveluntarjoajan yhteyttä ei ole salattu</string>
     <string name="encrypted">Tili ja yhteys salattu</string>
     <string name="account">Tili</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Onko numero sama molemmilla näytöillä?</string>
     <string name="matches">Kyllä, se on sama</string>
     <string name="playing_on">Toistetaan laitteella %s</string>
-    <string name="tv_lacks">Televisio ei löytänyt sitä profiilistaan</string>
+    <string name="tv_lacks">Televisio ei löytänyt sitä lähteistään</string>
     <string name="tv_silent">Televisio ei vastannut</string>
     <string name="arrive_title">Jos jotain lähetetään toiston aikana</string>
     <string name="arrive_desc">TV kysyy ennen kuin korvaa sen, mitä katsotaan, ja voi lisätä sen kohtaan Monta kanavaa.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream on vain soitin. Lisää vain sellaista, mitä sinulla on oikeus katsoa.</string>
     <string name="sync">Synkronoi laitteiden välillä</string>
     <string name="sync_desc">Suosikit, listat ja katselukohta oman Wi-Fi-verkkosi kautta</string>
-    <string name="sync_help">Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat profiilit synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.</string>
+    <string name="sync_help">Avaa tämä näkymä molemmissa laitteissa samassa Wi-Fi-verkossa. Samoilla tunnuksilla olevat lähteet synkronoidaan, paitsi M3U-listat. Televisio vastaa myös Streamin ollessa suljettuna.</string>
     <string name="sync_home">Avaa tämä näyttö kerran jokaisessa Wi-Fi-verkossa, jossa haluat synkronoida. Muissa tämä laite ei etsi laitteitasi eikä vastaa niille.</string>
     <string name="sync_never">Ei vielä synkronoitu</string>
     <string name="sync_last">Viimeksi synkronoitu: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN-koodit eivät täsmää. Aloita alusta.</string>
     <string name="pin_wrong">Väärä PIN-koodi. Yrityksiä jäljellä: %d</string>
     <string name="pin_wait">Liian monta väärää yritystä. Odota %s</string>
-    <string name="pin_forgotten">Unohtunutta PIN-koodia ei voi palauttaa. Sinun pitäisi tyhjentää sovelluksen tiedot, mikä poistaa myös profiilit, suosikit ja historian.</string>
+    <string name="pin_forgotten">Unohtunutta PIN-koodia ei voi palauttaa. Sinun pitäisi tyhjentää sovelluksen tiedot, mikä poistaa myös lähteet, suosikit ja historian.</string>
     <string name="pin_change">Vaihda PIN-koodi</string>
     <string name="pin_off">Poista PIN-lukitus käytöstä</string>
     <string name="pin_off_ask">Kaikki lukittu on sen jälkeen avoinna kenelle tahansa. Piilotetut luokat pysyvät piilossa, ja lukitukset palaavat, jos asetat PIN-koodin uudelleen.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Vain tässä puhelimessa</string>
     <string name="calendar_note">Ota käyttöön haluamasi kalenterit. Kun asetat muistutuksen tässä puhelimessa, valitset minne se menee. Televisiossa asetetut menevät kaikkiin näihin.</string>
     <string name="move_out">Vie</string>
-    <string name="move_out_desc">Profiilisi kirjautumistietoineen, suosikit, listat, historia ja asetukset toiseen laitteeseen siirrettäväksi</string>
+    <string name="move_out_desc">Lähteesi kirjautumistietoineen, suosikit, listat, historia ja asetukset toiseen laitteeseen siirrettäväksi</string>
     <string name="move_left_out">Ei mukana: tämän laitteen videot, laiteparit ja kalenterit.</string>
     <string name="move_in">Tuo</string>
     <string name="move_in_desc">Tuo kaikki toisesta laitteesta tai tiedostosta</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Ota tämä käyttöön, niin Stream avautuu viimeksi katsomallesi kanavalle kuten tavallinen TV.</string>
     <string name="h_startlast_ph">Ota tämä käyttöön, niin Stream avautuu viimeksi katsomallesi kanavalle.</string>
     <string name="h_profiles">Useampi kuin yksi lähde</string>
-    <string name="h_profiles_tv">Lisää ilmaisia kanavia, toinen palveluntarjoaja tai omia elokuvia. Jokainen on profiili, ja vaihdat niitä täällä.</string>
+    <string name="h_profiles_tv">Lisää ilmaisia kanavia, toinen palveluntarjoaja tai omia elokuvia. Jokainen on lähde, ja vaihdat niitä täällä.</string>
     <string name="topic_live">Suora TV</string>
     <string name="h_zap">Vaihda kanavaa</string>
     <string name="h_zap_tv">Katsellessa Ylös ja Alas vaihtavat kanavaa.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Jatka elokuvaa TV:n omalta aloitusnäytöltä jo ennen Streamin avaamista.</string>
     <string name="topic_files">Omat tiedostot</string>
     <string name="h_addfiles">Toista omia elokuviasi</string>
-    <string name="h_addfiles_tv">Kotitietokoneelta, USB-asemalta tai tästä TV:stä. Valitse Lisää profiili ja sitten Omat tiedostot.</string>
-    <string name="h_addfiles_ph">Kotitietokoneelta tai tästä puhelimesta. Valitse Lisää profiili ja sitten Omat tiedostot.</string>
+    <string name="h_addfiles_tv">Kotitietokoneelta, USB-asemalta tai tästä TV:stä. Valitse Lisää lähde ja sitten Omat tiedostot.</string>
+    <string name="h_addfiles_ph">Kotitietokoneelta tai tästä puhelimesta. Valitse Lisää lähde ja sitten Omat tiedostot.</string>
     <string name="h_sharefiles">Jaa ne laitteidesi kesken</string>
     <string name="h_sharefiles_tv">Avaa kansio ja valitse ”Jaa laitteilleni”. Sitten puhelinkin voi toistaa ne.</string>
     <string name="h_sharefiles_ph">Avaa kansio ja valitse ”Jaa laitteilleni”. Sitten TV voi toistaa tämän puhelimen elokuvat.</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">Lukitaanko muutkin katsojat? Ilman lukitusta lapsi voi vaihtaa heihin ja nähdä kaiken.</string>
     <string name="for_who">Kuka voi käyttää</string>
     <string name="for_who_desc">”%s” näkyy vain tässä päälle kytketyille katsojille. Kenenkään suosikkeja tai historiaa ei poisteta.</string>
-    <string name="for_last">Katsojalla %s ei ole muuta profiilia, joten tämä pysyy päällä.</string>
+    <string name="for_last">Katsojalla %s ei ole muuta lähdettä, joten tämä pysyy päällä.</string>
     <string name="only_for">Vain %s</string>
     <string name="for_nobody">Se pitää olla vähintään yhdellä katsojalla.</string>
     <string name="kids_news">Lapsille tarkoitettu katsoja näkee vain valitsemasi luokat. Katso Asetukset &gt; Katsojat.</string>
-    <string name="for_news">Valitse, millä katsojilla kukin profiili on. Katso Asetukset &gt; Profiilit.</string>
+    <string name="for_news">Nimi oli tähän asti ”Profiilit”. Valitse, millä katsojilla kukin lähde on: Asetukset &gt; Lähteet.</string>
     <string name="open_as">Avaa Stream katsojana</string>
     <string name="open_as_any">Kysy joka kerta</string>
     <string name="open_as_desc">Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.</string>
     <string name="h_openas_tv">Valitse tästä itsesi, niin Stream ei enää kysy, kuka katsoo. Vain tällä laitteella.</string>
     <string name="h_kids_tv">Lisää lapsesi tähän, valitse hänet ja sitten ”Lapsille”. Hän näkee vain valitsemasi luokat.</string>
-    <string name="h_whose">Profiili vain joillekin katsojille</string>
-    <string name="h_whose_tv">Valitse tästä profiili ja sitten ”Kuka voi käyttää”. Se, joka on pois päältä, ei enää näe sitä.</string>
+    <string name="h_whose">Lähde vain joillekin katsojille</string>
+    <string name="h_whose_tv">Valitse tästä lähde ja sitten ”Kuka voi käyttää”. Se, joka on pois päältä, ei enää näe sitä.</string>
     <string name="h_who">Kuka on kuka</string>
     <string name="h_who_tv">Useita katsojia? Avaa tämä molemmilla laitteilla, valitse toinen laite, sitten ”Katsojat”, ja yhdistä henkilöt.</string>
 </resources>

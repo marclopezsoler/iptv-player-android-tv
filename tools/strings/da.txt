@@ -51,7 +51,7 @@ free|Gratis kanaler
 free_desc|Frit tilgængeligt tv og radio, uden konto
 free_pick|Vælg et land
 free_note|Linkene kommer fra %s og fører til kanalernes egne streams. Nogle virker måske ikke, eller kun i deres eget land.
-profile_name|Profilnavn
+profile_name|Kildens navn
 server|Serveradresse
 username|Brugernavn
 password|Adgangskode
@@ -70,11 +70,11 @@ back|Tilbage
 cancel|Annuller
 delete|Slet
 delete_profile|Vil du slette ”%s”? Favoritter og historik slettes også.
-profiles|Profiler
-add_profile|Tilføj profil
+profiles|Kilder
+add_profile|Tilføj kilde
 in_use|I brug
 edit|Rediger
-switch_to|Brug denne profil
+switch_to|Brug denne kilde
 not_encrypted|Kontoen er krypteret på dette tv. Udbyderens forbindelse er ikke krypteret
 encrypted|Konto og forbindelse krypteret
 account|Konto
@@ -196,7 +196,7 @@ tv_help|Afspil noget på telefonen, og tryk på “%s”. Begge skal være på s
 same_number|Er det samme nummer på begge skærme?
 matches|Ja, det er det samme
 playing_on|Afspiller på %s
-tv_lacks|Tv'et fandt det ikke i sin profil
+tv_lacks|Tv'et fandt det ikke i sine kilder
 tv_silent|Tv'et svarede ikke
 arrive_title|Hvis noget sendes under afspilning
 arrive_desc|TV'et spørger, før det erstatter det, der kører, og kan føje det til Flere kanaler.
@@ -231,7 +231,7 @@ got_it|Forstået
 only_player|Stream er kun en afspiller. Tilføj kun det, du har ret til at se.
 sync|Synkroniser mellem enheder
 sync_desc|Favoritter, lister og hvor du slap, over dit eget Wi-Fi
-sync_help|Åbn denne skærm på begge enheder på samme Wi-Fi. Profiler med samme login synkroniseres, undtagen M3U-lister. Tv'et svarer også, når Stream er lukket.
+sync_help|Åbn denne skærm på begge enheder på samme Wi-Fi. Kilder med samme login synkroniseres, undtagen M3U-lister. Tv'et svarer også, når Stream er lukket.
 sync_home|Åbn denne skærm én gang på hvert Wi-Fi, hvor du vil synkronisere. På andre leder denne enhed ikke efter dine enheder og svarer dem ikke.
 sync_never|Ikke synkroniseret endnu
 sync_last|Sidst synkroniseret: %s
@@ -246,7 +246,7 @@ pin_enter|Indtast din PIN-kode
 pin_different|De to PIN-koder er forskellige. Start forfra.
 pin_wrong|Forkert PIN-kode. Forsøg tilbage: %d
 pin_wait|For mange forkerte forsøg. Vent %s
-pin_forgotten|En glemt PIN-kode kan ikke gendannes. Du skal i så fald rydde appens data, hvilket også sletter profiler, favoritter og historik.
+pin_forgotten|En glemt PIN-kode kan ikke gendannes. Du skal i så fald rydde appens data, hvilket også sletter kilder, favoritter og historik.
 pin_change|Skift PIN-kode
 pin_off|Slå PIN-lås fra
 pin_off_ask|Alt låst bliver åbent for alle. Skjulte kategorier forbliver skjult, og låsene vender tilbage, hvis du vælger en PIN-kode igen.
@@ -339,7 +339,7 @@ remind_desc|Tryk på klokken, og vælg en besked, en kalender eller flere.
 calendar_local|Kun på denne telefon
 calendar_note|Slå de kalendere til, du vil bruge. Når du laver en påmindelse på denne telefon, vælger du, hvor den skal hen. Dem fra tv'et kommer i alle disse.
 move_out|Eksportér
-move_out_desc|Dine profiler med login, favoritter, lister, historik og indstillinger, så du kan flytte dem til en anden enhed
+move_out_desc|Dine kilder med login, favoritter, lister, historik og indstillinger, så du kan flytte dem til en anden enhed
 move_left_out|Ikke med: videoer på denne enhed, parrede enheder og kalendere.
 move_in|Importér
 move_in_desc|Hent alt fra en anden enhed eller en fil
@@ -364,7 +364,7 @@ h_startlast|Start med den seneste kanal
 h_startlast_tv|Slå det til, så åbner Stream på den kanal, du så sidst, som et almindeligt tv.
 h_startlast_ph|Slå det til, så åbner Stream på den kanal, du så sidst.
 h_profiles|Mere end én kilde
-h_profiles_tv|Tilføj gratis kanaler, en anden udbyder eller dine egne film. Hver er en profil, og du skifter her.
+h_profiles_tv|Tilføj gratis kanaler, en anden udbyder eller dine egne film. Hver er en kilde, og du skifter her.
 topic_live|Live-tv
 h_zap|Skift kanal
 h_zap_tv|Mens du ser, skifter Op og Ned kanal.
@@ -442,8 +442,8 @@ h_shelf|På tv'ets startskærm
 h_shelf_tv|Se videre på en film fra tv'ets egen startskærm, før du åbner Stream.
 topic_files|Mine filer
 h_addfiles|Afspil dine egne film
-h_addfiles_tv|Fra en computer derhjemme, et USB-drev eller dette tv. Vælg Tilføj profil og så Mine filer.
-h_addfiles_ph|Fra en computer derhjemme eller denne telefon. Vælg Tilføj profil og så Mine filer.
+h_addfiles_tv|Fra en computer derhjemme, et USB-drev eller dette tv. Vælg Tilføj kilde og så Mine filer.
+h_addfiles_ph|Fra en computer derhjemme eller denne telefon. Vælg Tilføj kilde og så Mine filer.
 h_sharefiles|Del dem mellem dine enheder
 h_sharefiles_tv|Åbn en mappe, og vælg ”Del med mine enheder”. Så kan telefonen også afspille dem.
 h_sharefiles_ph|Åbn en mappe, og vælg ”Del med mine enheder”. Så kan tv'et afspille telefonens film.
@@ -543,17 +543,17 @@ kids_none|Intet er valgt endnu. En, der kender pinkoden, kan vælge i Indstillin
 kids_lock_ask|Vil du også låse de andre seere? Uden lås kan et barn skifte til dem og se alt.
 for_who|Hvem kan bruge den
 for_who_desc|”%s” vises kun for de seere, der er slået til her. Ingens favoritter eller historik slettes.
-for_last|%s har ingen anden profil, så denne forbliver slået til.
+for_last|%s har ingen anden kilde, så denne forbliver slået til.
 only_for|Kun %s
 for_nobody|Mindst én seer skal have den.
 kids_news|En seer til børn ser kun de kategorier, du vælger. I Indstillinger > Seere.
-for_news|Vælg, hvilke seere der har hver profil. I Indstillinger > Profiler.
+for_news|Hed indtil nu “Profiler”. Vælg, hvilke seere der har hver kilde, i Indstillinger > Kilder.
 open_as|Åbn Stream som
 open_as_any|Spørg hver gang
 open_as_desc|Kun på denne enhed. En låst seer kræver stadig pinkoden.
 h_openas_tv|Vælg dig selv her, så holder Stream op med at spørge, hvem der ser. Kun på denne enhed.
 h_kids_tv|Tilføj dit barn her, vælg barnet og derefter “Til børn”. Det ser kun de kategorier, du vælger.
-h_whose|En profil kun til nogle seere
-h_whose_tv|Vælg en profil her og derefter “Hvem kan bruge den”. Den, der er slået fra, ser den ikke længere.
+h_whose|En kilde kun til nogle seere
+h_whose_tv|Vælg en kilde her og derefter “Hvem kan bruge den”. Den, der er slået fra, ser den ikke længere.
 h_who|Hvem er hvem
 h_who_tv|Flere seere? Åbn dette på begge enheder, vælg den anden, derefter “Seere”, og par personerne.

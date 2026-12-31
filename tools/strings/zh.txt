@@ -51,7 +51,7 @@ free|免费频道
 free_desc|免费电视和广播，无需账号
 free_pick|选择国家/地区
 free_note|链接来自 %s，指向各电视台和电台自己的直播源。部分链接可能无法播放，或仅限所在国家/地区观看。
-profile_name|配置文件名称
+profile_name|来源名称
 server|服务器地址
 username|用户名
 password|密码
@@ -70,11 +70,11 @@ back|返回
 cancel|取消
 delete|删除
 delete_profile|要删除“%s”吗？其收藏和观看记录也会一并删除。
-profiles|配置文件
-add_profile|添加配置文件
+profiles|来源
+add_profile|添加来源
 in_use|使用中
 edit|编辑
-switch_to|使用此配置文件
+switch_to|使用此来源
 not_encrypted|账户已在此电视上加密。提供商的连接未加密
 encrypted|账户和连接均已加密
 account|账号
@@ -196,7 +196,7 @@ tv_help|在手机上播放任意内容，然后按“%s”。两台设备必须�
 same_number|两个屏幕上的数字相同吗？
 matches|是，相同
 playing_on|正在 %s 上播放
-tv_lacks|电视在其配置中找不到此内容
+tv_lacks|电视在其来源中找不到此内容
 tv_silent|电视没有响应
 arrive_title|播放时收到其他设备发来的内容
 arrive_desc|电视在替换正在播放的内容前会先询问，也可以将其添加到多画面。
@@ -231,7 +231,7 @@ got_it|知道了
 only_player|Stream 只是播放器。请只添加您有权观看的内容。
 sync|在设备之间同步
 sync_desc|通过你自己的 Wi-Fi 同步收藏、列表和观看进度
-sync_help|在同一 Wi-Fi 下的两台设备上打开此页面。登录信息相同的配置会同步，M3U 播放列表除外。关闭 Stream 后电视仍会响应。
+sync_help|在同一 Wi-Fi 下的两台设备上打开此页面。登录信息相同的来源会同步，M3U 播放列表除外。关闭 Stream 后电视仍会响应。
 sync_home|在每个要同步的 Wi-Fi 上打开一次此屏幕。在其他 Wi-Fi 上，此设备不会查找你的设备，也不会响应它们。
 sync_never|尚未同步
 sync_last|上次同步：%s
@@ -246,7 +246,7 @@ pin_enter|输入 PIN 码
 pin_different|两次输入的 PIN 码不同，请重新开始。
 pin_wrong|PIN 码错误。剩余次数：%d
 pin_wait|错误次数过多，请等待 %s
-pin_forgotten|忘记的 PIN 码无法找回。您需要清除应用数据，这也会删除个人资料、收藏和观看记录。
+pin_forgotten|忘记的 PIN 码无法找回。您需要清除应用数据，这也会删除来源、收藏和观看记录。
 pin_change|更改 PIN 码
 pin_off|关闭 PIN 码锁
 pin_off_ask|所有已锁定的内容将对任何人开放。隐藏的分类仍会隐藏；重新设置 PIN 码后，锁定会恢复。
@@ -339,7 +339,7 @@ remind_desc|按铃铛，选择通知、一个或多个日历。
 calendar_local|仅在此手机上
 calendar_note|打开要使用的日历。在此手机上设置提醒时，你可以选择放到哪里。在电视上设置的提醒会加入所有这些日历。
 move_out|导出
-move_out_desc|包含登录信息的个人资料、收藏、列表、历史记录和设置，用于转移到另一台设备
+move_out_desc|包含登录信息的来源、收藏、列表、历史记录和设置，用于转移到另一台设备
 move_left_out|不包括：此设备上的视频、已配对的设备和日历。
 move_in|导入
 move_in_desc|从另一台设备或文件中取回所有内容
@@ -364,7 +364,7 @@ h_startlast|启动时播放上次的频道
 h_startlast_tv|开启后，Stream 一打开就播放你上次看的频道，就像普通电视一样。
 h_startlast_ph|开启后，Stream 一打开就播放你上次看的频道。
 h_profiles|不止一个来源
-h_profiles_tv|可添加免费频道、其他服务商或你自己的影片。每个来源是一个配置文件，在这里切换。
+h_profiles_tv|可添加免费频道、其他服务商或你自己的影片。每一项都是一个来源，在这里切换。
 topic_live|电视直播
 h_zap|换台
 h_zap_tv|观看时，按上下键换台。
@@ -442,8 +442,8 @@ h_shelf|在电视主屏幕上
 h_shelf_tv|不用先打开 Stream，直接从电视主屏幕继续看电影。
 topic_files|我的文件
 h_addfiles|播放你自己的影片
-h_addfiles_tv|来自家中电脑、U 盘或这台电视。选择“添加配置文件”，再选“我的文件”。
-h_addfiles_ph|来自家中电脑或这部手机。选择“添加配置文件”，再选“我的文件”。
+h_addfiles_tv|来自家中电脑、U 盘或这台电视。选择“添加来源”，再选“我的文件”。
+h_addfiles_ph|来自家中电脑或这部手机。选择“添加来源”，再选“我的文件”。
 h_sharefiles|在你的设备之间共享
 h_sharefiles_tv|打开一个文件夹，选择“与我的设备共享”。这样手机也能播放。
 h_sharefiles_ph|打开一个文件夹，选择“与我的设备共享”。这样电视就能播放这部手机里的影片。
@@ -543,17 +543,17 @@ kids_none|尚未选择任何内容。知道 PIN 码的人可以在“设置 > �
 kids_lock_ask|也要锁定其他观众吗？如果不锁定，儿童可以切换过去并看到所有内容。
 for_who|谁可以使用
 for_who_desc|“%s”只对在此处打开的观众显示。任何人的收藏和观看记录都不会被删除。
-for_last|%s 没有其他配置文件，因此此项保持打开。
+for_last|%s 没有其他来源，因此此项保持打开。
 only_for|仅限 %s
 for_nobody|至少要有一位观众可以使用。
 kids_news|儿童观众只能看到您选择的分类。请前往“设置 > 观众”。
-for_news|选择每个配置文件给哪些观众使用。请前往“设置 > 配置文件”。
+for_news|以前叫“配置文件”。请在“设置 > 来源”中选择每个来源给哪些观众使用。
 open_as|打开 Stream 时的观众
 open_as_any|每次询问
 open_as_desc|仅限此设备。已锁定的观众仍需输入 PIN 码。
 h_openas_tv|在这里选择自己，Stream 就不再询问谁在观看。仅限此设备。
 h_kids_tv|在这里添加孩子，选择孩子，再选“设为儿童观众”。孩子只能看到你选择的分类。
-h_whose|只给部分观众的配置文件
-h_whose_tv|在这里选择一个配置文件，再选“谁可以使用”。被关闭的人将不再看到它。
+h_whose|只给部分观众的来源
+h_whose_tv|在这里选择一个来源，再选“谁可以使用”。被关闭的人将不再看到它。
 h_who|谁是谁
 h_who_tv|有多位观众？在两台设备上打开这里，选择另一台，再选“观众”，然后把各人对应起来。

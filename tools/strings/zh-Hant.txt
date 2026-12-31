@@ -51,7 +51,7 @@ free|免費頻道
 free_desc|免費電視和廣播，免帳號
 free_pick|選擇國家/地區
 free_note|連結來自 %s，指向各電視台和電台自己的串流。部分連結可能無法播放，或僅限當地觀看。
-profile_name|個人檔案名稱
+profile_name|來源名稱
 server|伺服器位址
 username|使用者名稱
 password|密碼
@@ -70,11 +70,11 @@ back|返回
 cancel|取消
 delete|刪除
 delete_profile|要刪除「%s」嗎？其最愛項目和觀看記錄也會一併刪除。
-profiles|個人檔案
-add_profile|新增個人檔案
+profiles|來源
+add_profile|新增來源
 in_use|使用中
 edit|編輯
-switch_to|使用這個個人檔案
+switch_to|使用這個來源
 not_encrypted|帳戶已在此電視上加密。供應商的連線未加密
 encrypted|帳戶與連線皆已加密
 account|帳號
@@ -196,7 +196,7 @@ tv_help|在手機上播放任何內容，然後按「%s」。兩部裝置必須�
 same_number|兩個螢幕上的號碼相同嗎？
 matches|是，相同
 playing_on|正在 %s 上播放
-tv_lacks|電視在其設定檔中找不到此內容
+tv_lacks|電視在其來源中找不到此內容
 tv_silent|電視沒有回應
 arrive_title|播放時收到其他裝置傳來的內容
 arrive_desc|電視在取代目前播放的內容前會先詢問，也可以把它加入多畫面。
@@ -231,7 +231,7 @@ got_it|知道了
 only_player|Stream 只是播放器。請只加入你有權觀看的內容。
 sync|在裝置之間同步
 sync_desc|透過你自己的 Wi-Fi 同步收藏、清單和觀看進度
-sync_help|在同一 Wi-Fi 下的兩台裝置上開啟此畫面。登入資料相同的設定檔會同步，M3U 播放清單除外。關閉 Stream 後電視仍會回應。
+sync_help|在同一 Wi-Fi 下的兩台裝置上開啟此畫面。登入資料相同的來源會同步，M3U 播放清單除外。關閉 Stream 後電視仍會回應。
 sync_home|在每個要同步的 Wi-Fi 上開啟一次此畫面。在其他 Wi-Fi 上，此裝置不會尋找你的裝置，也不會回應它們。
 sync_never|尚未同步
 sync_last|上次同步：%s
@@ -246,7 +246,7 @@ pin_enter|輸入 PIN 碼
 pin_different|兩次輸入的 PIN 碼不同，請重新開始。
 pin_wrong|PIN 碼錯誤。剩餘次數：%d
 pin_wait|錯誤次數過多，請等待 %s
-pin_forgotten|忘記的 PIN 碼無法復原。您必須清除應用程式資料，這也會刪除個人檔案、收藏和觀看記錄。
+pin_forgotten|忘記的 PIN 碼無法復原。您必須清除應用程式資料，這也會刪除來源、收藏和觀看記錄。
 pin_change|變更 PIN 碼
 pin_off|關閉 PIN 碼鎖
 pin_off_ask|所有已鎖定的內容將對任何人開放。隱藏的類別仍會隱藏；重新設定 PIN 碼後，鎖定會恢復。
@@ -339,7 +339,7 @@ remind_desc|按鈴鐺，選擇通知、一個或多個日曆。
 calendar_local|僅在這支手機上
 calendar_note|開啟要使用的日曆。在這支手機上設定提醒時，你可以選擇放到哪裡。在電視上設定的提醒會加入所有這些日曆。
 move_out|匯出
-move_out_desc|包含登入資訊的個人檔案、最愛、清單、紀錄和設定，用於轉移到另一部裝置
+move_out_desc|包含登入資訊的來源、最愛、清單、紀錄和設定，用於轉移到另一部裝置
 move_left_out|不包括：此裝置上的影片、已配對的裝置和行事曆。
 move_in|匯入
 move_in_desc|從另一部裝置或檔案取回所有內容
@@ -364,7 +364,7 @@ h_startlast|啟動時播放上次的頻道
 h_startlast_tv|開啟後，Stream 一啟動就播放你上次看的頻道，就像一般電視一樣。
 h_startlast_ph|開啟後，Stream 一啟動就播放你上次看的頻道。
 h_profiles|不只一個來源
-h_profiles_tv|可新增免費頻道、其他供應商或你自己的影片。每個來源是一個個人檔案，在這裡切換。
+h_profiles_tv|可新增免費頻道、其他供應商或你自己的影片。每一項都是一個來源，在這裡切換。
 topic_live|電視直播
 h_zap|轉台
 h_zap_tv|觀看時，按上下鍵轉台。
@@ -442,8 +442,8 @@ h_shelf|在電視主畫面上
 h_shelf_tv|不用先開啟 Stream，直接從電視主畫面繼續看電影。
 topic_files|我的檔案
 h_addfiles|播放你自己的影片
-h_addfiles_tv|來自家中電腦、USB 隨身碟或這台電視。選擇「新增個人檔案」，再選「我的檔案」。
-h_addfiles_ph|來自家中電腦或這支手機。選擇「新增個人檔案」，再選「我的檔案」。
+h_addfiles_tv|來自家中電腦、USB 隨身碟或這台電視。選擇「新增來源」，再選「我的檔案」。
+h_addfiles_ph|來自家中電腦或這支手機。選擇「新增來源」，再選「我的檔案」。
 h_sharefiles|在你的裝置之間分享
 h_sharefiles_tv|開啟一個資料夾，選擇「與我的裝置分享」。這樣手機也能播放。
 h_sharefiles_ph|開啟一個資料夾，選擇「與我的裝置分享」。這樣電視就能播放這支手機裡的影片。
@@ -543,17 +543,17 @@ kids_none|尚未選擇任何內容。知道 PIN 碼的人可以在「設定 > �
 kids_lock_ask|也要鎖定其他觀眾嗎？如果不鎖定，兒童可以切換過去並看到所有內容。
 for_who|誰可以使用
 for_who_desc|「%s」只會顯示給在此開啟的觀眾。任何人的收藏和觀看記錄都不會被刪除。
-for_last|%s 沒有其他個人檔案，因此這個保持開啟。
+for_last|%s 沒有其他來源，因此這個保持開啟。
 only_for|僅限 %s
 for_nobody|至少要有一位觀眾可以使用。
 kids_news|兒童觀眾只能看到您選擇的分類。請前往「設定 > 觀眾」。
-for_news|選擇每個個人檔案給哪些觀眾使用。請前往「設定 > 個人檔案」。
+for_news|以前叫「個人檔案」。請在「設定 > 來源」選擇每個來源給哪些觀眾使用。
 open_as|開啟 Stream 時的觀眾
 open_as_any|每次詢問
 open_as_desc|僅限此裝置。已鎖定的觀眾仍需輸入 PIN 碼。
 h_openas_tv|在這裡選擇自己，Stream 就不再詢問誰在觀看。僅限此裝置。
 h_kids_tv|在這裡新增孩子，選擇孩子，再選「設為兒童觀眾」。孩子只能看到您選擇的分類。
-h_whose|只給部分觀眾的個人檔案
-h_whose_tv|在這裡選擇個人檔案，再選「誰可以使用」。關閉的人將不再看到它。
+h_whose|只給部分觀眾的來源
+h_whose_tv|在這裡選擇來源，再選「誰可以使用」。關閉的人將不再看到它。
 h_who|誰是誰
 h_who_tv|有多位觀眾？在兩部裝置上打開這裡，選擇另一部，再選「觀眾」，然後配對各人。

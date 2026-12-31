@@ -51,7 +51,7 @@ free|Ókeypis rásir
 free_desc|Opið sjónvarp og útvarp, án reiknings
 free_pick|Veldu land
 free_note|Tenglarnir koma frá %s og vísa á streymi stöðvanna sjálfra. Sumir virka hugsanlega ekki, eða aðeins í heimalandinu.
-profile_name|Heiti prófíls
+profile_name|Heiti veitu
 server|Vistfang þjóns
 username|Notandanafn
 password|Lykilorð
@@ -70,11 +70,11 @@ back|Til baka
 cancel|Hætta við
 delete|Eyða
 delete_profile|Eyða „%s“? Uppáhaldi og áhorfsferli verður líka eytt.
-profiles|Prófílar
-add_profile|Bæta við prófíl
+profiles|Veitur
+add_profile|Bæta við veitu
 in_use|Í notkun
 edit|Breyta
-switch_to|Nota þennan prófíl
+switch_to|Nota þessa veitu
 not_encrypted|Reikningurinn er dulkóðaður í þessu sjónvarpi. Tenging þjónustuveitunnar er ódulkóðuð
 encrypted|Reikningur og tenging dulkóðuð
 account|Reikningur
@@ -196,7 +196,7 @@ tv_help|Spilaðu eitthvað í símanum og ýttu á „%s“. Bæði tækin þurf
 same_number|Er sama númer á báðum skjám?
 matches|Já, það er eins
 playing_on|Spilast í %s
-tv_lacks|Sjónvarpið fann þetta ekki í prófílnum sínum
+tv_lacks|Sjónvarpið fann þetta ekki í veitunum sínum
 tv_silent|Sjónvarpið svaraði ekki
 arrive_title|Ef eitthvað er sent meðan á spilun stendur
 arrive_desc|Sjónvarpið spyr áður en það skiptir út því sem er í gangi og getur bætt því við Margar rásir.
@@ -231,7 +231,7 @@ got_it|Skilið
 only_player|Stream er aðeins spilari. Bættu aðeins við því sem þú hefur rétt til að horfa á.
 sync|Samstilla milli tækja
 sync_desc|Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi
-sync_help|Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Prófílar með sömu innskráningu eru samstilltir, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.
+sync_help|Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Veitur með sömu innskráningu eru samstilltar, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.
 sync_home|Opnaðu þennan skjá einu sinni á hverju Wi-Fi þar sem þú vilt samstilla. Á öðrum leitar þetta tæki hvorki að tækjunum þínum né svarar þeim.
 sync_never|Ekki samstillt enn
 sync_last|Síðast samstillt: %s
@@ -246,7 +246,7 @@ pin_enter|Sláðu inn PIN-númerið
 pin_different|PIN-númerin eru ekki eins. Byrjaðu aftur.
 pin_wrong|Rangt PIN-númer. Tilraunir eftir: %d
 pin_wait|Of margar rangar tilraunir. Bíddu í %s
-pin_forgotten|Ekki er hægt að endurheimta gleymt PIN-númer. Þú þyrftir að hreinsa gögn forritsins, en það eyðir líka prófílum, uppáhaldi og ferli.
+pin_forgotten|Ekki er hægt að endurheimta gleymt PIN-númer. Þú þyrftir að hreinsa gögn forritsins, en það eyðir líka veitum, uppáhaldi og ferli.
 pin_change|Breyta PIN-númeri
 pin_off|Slökkva á PIN-lás
 pin_off_ask|Allt sem er læst verður opið öllum. Faldir flokkar verða áfram faldir og lásarnir koma aftur ef þú velur PIN-númer á ný.
@@ -339,7 +339,7 @@ remind_desc|Ýttu á bjölluna og veldu tilkynningu, dagatal eða fleiri.
 calendar_local|Aðeins í þessum síma
 calendar_note|Kveiktu á dagatölunum sem þú vilt nota. Þegar þú býrð til áminningu í þessum síma velurðu hvert hún fer. Þær úr sjónvarpinu fara í öll þessi.
 move_out|Flytja út
-move_out_desc|Prófílarnir þínir með innskráningum, uppáhaldi, listum, sögu og stillingum, til að flytja í annað tæki
+move_out_desc|Veiturnar þínar með innskráningum, uppáhaldi, listum, sögu og stillingum, til að flytja í annað tæki
 move_left_out|Ekki með: myndbönd í þessu tæki, pöruð tæki og dagatöl.
 move_in|Flytja inn
 move_in_desc|Sæktu allt úr öðru tæki eða skrá
@@ -364,7 +364,7 @@ h_startlast|Byrja á síðustu rás
 h_startlast_tv|Kveiktu á þessu og Stream opnast á rásinni sem þú horfðir síðast á, eins og venjulegt sjónvarp.
 h_startlast_ph|Kveiktu á þessu og Stream opnast á rásinni sem þú horfðir síðast á.
 h_profiles|Fleiri en ein veita
-h_profiles_tv|Bættu við ókeypis rásum, annarri þjónustuveitu eða eigin kvikmyndum. Hvert um sig er prófíll og þú skiptir hér.
+h_profiles_tv|Bættu við ókeypis rásum, annarri þjónustuveitu eða eigin kvikmyndum. Hvert um sig er veita og þú skiptir hér.
 topic_live|Bein útsending
 h_zap|Skipta um rás
 h_zap_tv|Þegar þú horfir skipta Upp og Niður um rás.
@@ -442,8 +442,8 @@ h_shelf|Á heimaskjá sjónvarpsins
 h_shelf_tv|Haltu áfram með kvikmynd af heimaskjá sjónvarpsins, áður en þú opnar Stream.
 topic_files|Mínar skrár
 h_addfiles|Spila þínar eigin kvikmyndir
-h_addfiles_tv|Úr tölvu heima, af USB-drifi eða úr þessu sjónvarpi. Veldu Bæta við prófíl og svo Mínar skrár.
-h_addfiles_ph|Úr tölvu heima eða þessum síma. Veldu Bæta við prófíl og svo Mínar skrár.
+h_addfiles_tv|Úr tölvu heima, af USB-drifi eða úr þessu sjónvarpi. Veldu Bæta við veitu og svo Mínar skrár.
+h_addfiles_ph|Úr tölvu heima eða þessum síma. Veldu Bæta við veitu og svo Mínar skrár.
 h_sharefiles|Deila þeim milli tækjanna þinna
 h_sharefiles_tv|Opnaðu möppu og veldu „Deila með tækjunum mínum“. Þá getur síminn líka spilað þær.
 h_sharefiles_ph|Opnaðu möppu og veldu „Deila með tækjunum mínum“. Þá spilar sjónvarpið kvikmyndir símans.
@@ -541,19 +541,19 @@ kids_pick|Hvað má sjá
 kids_pick_desc|%s sér aðeins flokka sem kveikt er á hér. Slökkt er á nýjum þar til þú kveikir á þeim.
 kids_none|Ekkert hefur verið valið enn. Sá sem veit PIN-númerið getur valið í Stillingar > Áhorfendur.
 kids_lock_ask|Læsa hinum áhorfendunum líka? Án læsingar getur barn skipt yfir á þá og séð allt.
-for_who|Hver má nota hann
+for_who|Hver má nota hana
 for_who_desc|„%s“ birtist aðeins áhorfendum sem kveikt er á hér. Eftirlæti og ferli er ekki eytt hjá neinum.
-for_last|%s er ekki með annan prófíl, svo áfram er kveikt á þessum.
+for_last|%s er ekki með aðra veitu, svo áfram er kveikt á þessari.
 only_for|Aðeins %s
-for_nobody|Að minnsta kosti einn áhorfandi þarf að hafa hann.
+for_nobody|Að minnsta kosti einn áhorfandi þarf að hafa hana.
 kids_news|Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar > Áhorfendur.
-for_news|Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar > Prófílar.
+for_news|Hét áður „Prófílar“. Veldu hvaða áhorfendur hafa hverja veitu í Stillingar > Veitur.
 open_as|Opna Stream sem
 open_as_any|Spyrja í hvert sinn
 open_as_desc|Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.
 h_openas_tv|Veldu þig hér og Stream hættir að spyrja hver er að horfa. Aðeins í þessu tæki.
 h_kids_tv|Bættu barninu þínu við hér, veldu það og síðan „Fyrir börn“. Það sér aðeins flokkana sem þú velur.
-h_whose|Prófíll aðeins fyrir suma áhorfendur
-h_whose_tv|Veldu prófíl hér og síðan „Hver má nota hann“. Sá sem slökkt er á sér hann ekki lengur.
+h_whose|Veita aðeins fyrir suma áhorfendur
+h_whose_tv|Veldu veitu hér og síðan „Hver má nota hana“. Sá sem slökkt er á sér hana ekki lengur.
 h_who|Hver er hver
 h_who_tv|Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.

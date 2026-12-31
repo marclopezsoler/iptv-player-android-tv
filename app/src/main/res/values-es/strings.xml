@@ -52,7 +52,7 @@
     <string name="free_desc">TV y radio en abierto, sin cuenta</string>
     <string name="free_pick">Elige un país</string>
     <string name="free_note">Los enlaces provienen de %s y llevan a las emisiones de los propios canales. Puede que algunos no funcionen, o solo dentro de su país.</string>
-    <string name="profile_name">Nombre del perfil</string>
+    <string name="profile_name">Nombre de la fuente</string>
     <string name="server">Dirección del servidor</string>
     <string name="username">Usuario</string>
     <string name="password">Contraseña</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Cancelar</string>
     <string name="delete">Eliminar</string>
     <string name="delete_profile">¿Eliminar «%s»? También se eliminarán sus favoritos y su historial.</string>
-    <string name="profiles">Perfiles</string>
-    <string name="add_profile">Añadir perfil</string>
+    <string name="profiles">Fuentes</string>
+    <string name="add_profile">Añadir fuente</string>
     <string name="in_use">En uso</string>
     <string name="edit">Editar</string>
-    <string name="switch_to">Usar este perfil</string>
+    <string name="switch_to">Usar esta fuente</string>
     <string name="not_encrypted">Cuenta cifrada en este televisor. La conexión del proveedor no está cifrada</string>
     <string name="encrypted">Cuenta y conexión cifradas</string>
     <string name="account">Cuenta</string>
@@ -197,7 +197,7 @@
     <string name="same_number">¿Es el mismo número en las dos pantallas?</string>
     <string name="matches">Sí, es el mismo</string>
     <string name="playing_on">Reproduciendo en %s</string>
-    <string name="tv_lacks">La tele no lo ha encontrado en su perfil</string>
+    <string name="tv_lacks">La tele no lo ha encontrado en sus fuentes</string>
     <string name="tv_silent">La tele no ha respondido</string>
     <string name="arrive_title">Si se envía algo mientras se reproduce</string>
     <string name="arrive_desc">La tele pregunta antes de sustituir lo que se está viendo, y puede añadirlo a la multipantalla.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream es solo un reproductor. Añade solo lo que tengas derecho a ver.</string>
     <string name="sync">Sincronizar entre dispositivos</string>
     <string name="sync_desc">Favoritos, listas y dónde lo dejaste, por tu propia wifi</string>
-    <string name="sync_help">Abre esta pantalla en los dos dispositivos, en la misma wifi. Se sincronizan los perfiles con el mismo acceso, excepto las listas M3U. El televisor también responde con Stream cerrado.</string>
+    <string name="sync_help">Abre esta pantalla en los dos dispositivos, en la misma wifi. Se sincronizan las fuentes con el mismo acceso, excepto las listas M3U. El televisor también responde con Stream cerrado.</string>
     <string name="sync_home">Abre esta pantalla una vez en cada Wi-Fi donde quieras sincronizar. En las demás, este dispositivo no busca los tuyos ni les responde.</string>
     <string name="sync_never">Aún sin sincronizar</string>
     <string name="sync_last">Última sincronización: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">Los dos PIN no coinciden. Empieza de nuevo.</string>
     <string name="pin_wrong">PIN incorrecto. Intentos restantes: %d</string>
     <string name="pin_wait">Demasiados intentos fallidos. Espera %s</string>
-    <string name="pin_forgotten">Un PIN olvidado no se puede recuperar. Tendrías que borrar los datos de la aplicación, y eso también elimina los perfiles, los favoritos y el historial.</string>
+    <string name="pin_forgotten">Un PIN olvidado no se puede recuperar. Tendrías que borrar los datos de la aplicación, y eso también elimina las fuentes, los favoritos y el historial.</string>
     <string name="pin_change">Cambiar PIN</string>
     <string name="pin_off">Desactivar el bloqueo con PIN</string>
     <string name="pin_off_ask">Todo lo bloqueado quedará abierto para cualquiera. Las categorías ocultas siguen ocultas, y los bloqueos vuelven si pones un PIN de nuevo.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Solo en este móvil</string>
     <string name="calendar_note">Activa los calendarios que quieras usar. Al poner un recordatorio en este móvil, eliges dónde va. Los que pones en la tele van a todos estos.</string>
     <string name="move_out">Exportar</string>
-    <string name="move_out_desc">Tus perfiles con sus accesos, favoritos, listas, historial y ajustes, para llevarlos a otro dispositivo</string>
+    <string name="move_out_desc">Tus fuentes con sus accesos, favoritos, listas, historial y ajustes, para llevarlos a otro dispositivo</string>
     <string name="move_left_out">No incluye: vídeos guardados en este dispositivo, dispositivos emparejados ni calendarios.</string>
     <string name="move_in">Importar</string>
     <string name="move_in_desc">Trae todo desde otro dispositivo o un archivo</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Actívalo y Stream se abrirá en el último canal que viste, como una tele normal.</string>
     <string name="h_startlast_ph">Actívalo y Stream se abrirá en el último canal que viste.</string>
     <string name="h_profiles">Más de una fuente</string>
-    <string name="h_profiles_tv">Añade canales gratuitos, otro proveedor o tus propias películas. Cada fuente es un perfil, y aquí cambias de uno a otro.</string>
+    <string name="h_profiles_tv">Añade canales gratuitos, otro proveedor o tus propias películas. Cada uno es una fuente, y aquí cambias de una a otra.</string>
     <string name="topic_live">TV en directo</string>
     <string name="h_zap">Cambiar de canal</string>
     <string name="h_zap_tv">Mientras ves la tele, Arriba y Abajo cambian de canal.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Sigue con una película desde la pantalla de inicio del televisor, antes de abrir Stream.</string>
     <string name="topic_files">Mis archivos</string>
     <string name="h_addfiles">Ve tus propias películas</string>
-    <string name="h_addfiles_tv">De un ordenador de casa, una memoria USB o esta tele. Elige Añadir perfil y luego Mis archivos.</string>
-    <string name="h_addfiles_ph">De un ordenador de casa o de este móvil. Elige Añadir perfil y luego Mis archivos.</string>
+    <string name="h_addfiles_tv">De un ordenador de casa, una memoria USB o esta tele. Elige Añadir fuente y luego Mis archivos.</string>
+    <string name="h_addfiles_ph">De un ordenador de casa o de este móvil. Elige Añadir fuente y luego Mis archivos.</string>
     <string name="h_sharefiles">Compártelas entre tus dispositivos</string>
     <string name="h_sharefiles_tv">Abre una carpeta y elige «Compartir con mis dispositivos». Así tu móvil también las reproduce.</string>
     <string name="h_sharefiles_ph">Abre una carpeta y elige «Compartir con mis dispositivos». Así la tele reproduce las películas de este móvil.</string>
@@ -542,20 +542,20 @@
     <string name="kids_pick_desc">%s solo ve las categorías activadas aquí. Las nuevas quedan desactivadas hasta que las actives.</string>
     <string name="kids_none">Todavía no se ha elegido nada. Quien tenga el PIN puede elegirlo en Ajustes &gt; Espectadores.</string>
     <string name="kids_lock_ask">¿Bloquear también a los demás espectadores? Sin bloqueo, un niño puede cambiar a ellos y verlo todo.</string>
-    <string name="for_who">Quién puede usarlo</string>
+    <string name="for_who">Quién puede usarla</string>
     <string name="for_who_desc">«%s» solo aparece a los espectadores activados aquí. No se eliminan los favoritos ni el historial de nadie.</string>
-    <string name="for_last">%s no tiene otro perfil, así que este sigue activado.</string>
+    <string name="for_last">%s no tiene otra fuente, así que esta sigue activada.</string>
     <string name="only_for">Solo %s</string>
-    <string name="for_nobody">Debe tenerlo al menos un espectador.</string>
+    <string name="for_nobody">Debe tenerla al menos un espectador.</string>
     <string name="kids_news">Un espectador infantil solo ve las categorías que elijas. En Ajustes &gt; Espectadores.</string>
-    <string name="for_news">Elige qué espectadores tienen cada perfil. En Ajustes &gt; Perfiles.</string>
+    <string name="for_news">Hasta ahora se llamaban «Perfiles». Elige qué espectadores tienen cada fuente en Ajustes &gt; Fuentes.</string>
     <string name="open_as">Abrir Stream como</string>
     <string name="open_as_any">Preguntar siempre</string>
     <string name="open_as_desc">Solo en este dispositivo. Un espectador bloqueado sigue pidiendo el PIN.</string>
     <string name="h_openas_tv">Elígete aquí y Stream deja de preguntar quién está viendo. Solo en este dispositivo.</string>
     <string name="h_kids_tv">Añade aquí a tu hijo o hija, elige su nombre y después «Infantil». Solo verá las categorías que elijas.</string>
-    <string name="h_whose">Un perfil solo para algunos espectadores</string>
-    <string name="h_whose_tv">Elige un perfil aquí y después «Quién puede usarlo». Quien esté desactivado deja de verlo.</string>
+    <string name="h_whose">Una fuente solo para algunos espectadores</string>
+    <string name="h_whose_tv">Elige una fuente aquí y después «Quién puede usarla». Quien esté desactivado deja de verla.</string>
     <string name="h_who">Quién es quién</string>
     <string name="h_who_tv">¿Varios espectadores? Abre esto en los dos dispositivos, elige el otro, después «Espectadores», y empareja a las personas.</string>
 </resources>

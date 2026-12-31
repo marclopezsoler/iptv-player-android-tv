@@ -52,7 +52,7 @@
     <string name="free_desc">مفت TV اور ریڈیو، اکاؤنٹ کے بغیر</string>
     <string name="free_pick">ملک منتخب کریں</string>
     <string name="free_note">یہ لنکس %s سے لیے گئے ہیں اور نشریاتی اداروں کی اپنی اسٹریمز پر لے جاتے ہیں۔ ممکن ہے کچھ نہ چلیں، یا صرف اپنے ملک میں چلیں۔</string>
-    <string name="profile_name">پروفائل کا نام</string>
+    <string name="profile_name">ذریعے کا نام</string>
     <string name="server">سرور کا پتہ</string>
     <string name="username">صارف نام</string>
     <string name="password">پاس ورڈ</string>
@@ -71,11 +71,11 @@
     <string name="cancel">منسوخ کریں</string>
     <string name="delete">حذف کریں</string>
     <string name="delete_profile">”%s“ کو حذف کریں؟ اس کے پسندیدہ اور دیکھنے کی سرگزشت بھی حذف ہو جائے گی۔</string>
-    <string name="profiles">پروفائلز</string>
-    <string name="add_profile">پروفائل شامل کریں</string>
+    <string name="profiles">ذرائع</string>
+    <string name="add_profile">ذریعہ شامل کریں</string>
     <string name="in_use">زیر استعمال</string>
     <string name="edit">ترمیم کریں</string>
-    <string name="switch_to">یہ پروفائل استعمال کریں</string>
+    <string name="switch_to">یہ ذریعہ استعمال کریں</string>
     <string name="not_encrypted">اکاؤنٹ اس ٹی وی پر انکرپٹڈ ہے۔ فراہم کنندہ کا کنکشن انکرپٹڈ نہیں ہے</string>
     <string name="encrypted">اکاؤنٹ اور کنکشن انکرپٹڈ ہیں</string>
     <string name="account">اکاؤنٹ</string>
@@ -197,7 +197,7 @@
     <string name="same_number">کیا دونوں اسکرینوں پر ایک ہی نمبر ہے؟</string>
     <string name="matches">ہاں، ایک ہی ہے</string>
     <string name="playing_on">%s پر چل رہا ہے</string>
-    <string name="tv_lacks">ٹی وی کو یہ اپنی پروفائل میں نہیں ملا</string>
+    <string name="tv_lacks">ٹی وی کو یہ اپنے ذرائع میں نہیں ملا</string>
     <string name="tv_silent">ٹی وی نے جواب نہیں دیا</string>
     <string name="arrive_title">چلنے کے دوران کچھ بھیجا جائے تو</string>
     <string name="arrive_desc">ٹی وی چلتی چیز کو بدلنے سے پہلے پوچھتا ہے، اور اسے ملٹی ویو میں شامل کر سکتا ہے۔</string>
@@ -232,7 +232,7 @@
     <string name="only_player">‏Stream صرف ایک پلیئر ہے۔ صرف وہی شامل کریں جسے دیکھنے کا آپ کو حق ہے۔</string>
     <string name="sync">آلات کے درمیان مطابقت پذیری</string>
     <string name="sync_desc">پسندیدہ، فہرستیں اور جہاں آپ رکے تھے، آپ کے اپنے Wi-Fi پر</string>
-    <string name="sync_help">ایک ہی Wi-Fi پر دونوں آلات میں یہ اسکرین کھولیں۔ ایک جیسے لاگ اِن والے پروفائل ہم آہنگ ہوتے ہیں، سوائے M3U فہرستوں کے۔ Stream بند ہونے پر بھی ٹی وی جواب دیتا ہے۔</string>
+    <string name="sync_help">ایک ہی Wi-Fi پر دونوں آلات میں یہ اسکرین کھولیں۔ ایک جیسے لاگ اِن والے ذرائع ہم آہنگ ہوتے ہیں، سوائے M3U فہرستوں کے۔ Stream بند ہونے پر بھی ٹی وی جواب دیتا ہے۔</string>
     <string name="sync_home">جس جس Wi-Fi پر مطابقت پذیری چاہیے، وہاں یہ اسکرین ایک بار کھولیں۔ باقی پر یہ ڈیوائس نہ آپ کی ڈیوائسز تلاش کرتی ہے نہ انہیں جواب دیتی ہے۔</string>
     <string name="sync_never">ابھی تک ہم آہنگ نہیں ہوا</string>
     <string name="sync_last">آخری مطابقت پذیری: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">دونوں پن مختلف ہیں۔ دوبارہ شروع کریں۔</string>
     <string name="pin_wrong">غلط پن۔ باقی کوششیں: %d</string>
     <string name="pin_wait">بہت زیادہ غلط کوششیں۔ %s انتظار کریں</string>
-    <string name="pin_forgotten">بھولا ہوا پن واپس نہیں مل سکتا۔ آپ کو ایپ کا ڈیٹا صاف کرنا ہوگا، جس سے پروفائلز، پسندیدہ اور سرگزشت بھی حذف ہو جائیں گے۔</string>
+    <string name="pin_forgotten">بھولا ہوا پن واپس نہیں مل سکتا۔ آپ کو ایپ کا ڈیٹا صاف کرنا ہوگا، جس سے ذرائع، پسندیدہ اور سرگزشت بھی حذف ہو جائیں گے۔</string>
     <string name="pin_change">پن تبدیل کریں</string>
     <string name="pin_off">پن لاک بند کریں</string>
     <string name="pin_off_ask">لاک کی ہوئی ہر چیز سب کے لیے کھل جائے گی۔ چھپے ہوئے زمرے چھپے رہیں گے، اور دوبارہ پن لگانے پر لاک واپس آ جائیں گے۔</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">صرف اس فون پر</string>
     <string name="calendar_note">جو کیلنڈر استعمال کرنے ہیں انہیں آن کریں۔ اس فون پر یاد دہانی لگاتے وقت آپ چنتے ہیں کہ وہ کہاں جائے۔ TV پر لگائی گئی ان سب میں جاتی ہیں۔</string>
     <string name="move_out">ایکسپورٹ</string>
-    <string name="move_out_desc">آپ کے پروفائل لاگ ان کے ساتھ، پسندیدہ، فہرستیں، سرگزشت اور ترتیبات، کسی اور ڈیوائس پر لے جانے کے لیے</string>
+    <string name="move_out_desc">آپ کے ذرائع لاگ ان کے ساتھ، پسندیدہ، فہرستیں، سرگزشت اور ترتیبات، کسی اور ڈیوائس پر لے جانے کے لیے</string>
     <string name="move_left_out">شامل نہیں: اس ڈیوائس پر موجود ویڈیوز، جوڑی گئی ڈیوائسز اور کیلنڈر۔</string>
     <string name="move_in">امپورٹ</string>
     <string name="move_in_desc">سب کچھ کسی اور ڈیوائس یا فائل سے لے آئیں</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">اسے آن کریں تو Stream عام ٹی وی کی طرح آپ کے آخری دیکھے ہوئے چینل پر کھلتا ہے۔</string>
     <string name="h_startlast_ph">اسے آن کریں تو Stream آپ کے آخری دیکھے ہوئے چینل پر کھلتا ہے۔</string>
     <string name="h_profiles">ایک سے زیادہ ذرائع</string>
-    <string name="h_profiles_tv">مفت چینلز، کوئی اور فراہم کنندہ یا اپنی فلمیں شامل کریں۔ ہر ایک الگ پروفائل ہے، اور آپ یہاں بدلتے ہیں۔</string>
+    <string name="h_profiles_tv">مفت چینلز، کوئی اور فراہم کنندہ یا اپنی فلمیں شامل کریں۔ ہر ایک الگ ذریعہ ہے، اور آپ یہاں بدلتے ہیں۔</string>
     <string name="topic_live">لائیو ٹی وی</string>
     <string name="h_zap">چینل بدلیں</string>
     <string name="h_zap_tv">دیکھتے وقت اوپر اور نیچے کے بٹن چینل بدلتے ہیں۔</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">کوئی فلم Stream کھولنے سے پہلے، ٹی وی کی اپنی ہوم اسکرین سے جاری رکھیں۔</string>
     <string name="topic_files">میری فائلیں</string>
     <string name="h_addfiles">اپنی فلمیں چلائیں</string>
-    <string name="h_addfiles_tv">گھر کے کمپیوٹر، USB ڈرائیو یا اس ٹی وی سے۔ ”پروفائل شامل کریں“، پھر ”میری فائلیں“ منتخب کریں۔</string>
-    <string name="h_addfiles_ph">گھر کے کمپیوٹر یا اس فون سے۔ ”پروفائل شامل کریں“، پھر ”میری فائلیں“ منتخب کریں۔</string>
+    <string name="h_addfiles_tv">گھر کے کمپیوٹر، USB ڈرائیو یا اس ٹی وی سے۔ ”ذریعہ شامل کریں“، پھر ”میری فائلیں“ منتخب کریں۔</string>
+    <string name="h_addfiles_ph">گھر کے کمپیوٹر یا اس فون سے۔ ”ذریعہ شامل کریں“، پھر ”میری فائلیں“ منتخب کریں۔</string>
     <string name="h_sharefiles">اپنے آلات کے درمیان شیئر کریں</string>
     <string name="h_sharefiles_tv">فولڈر کھولیں اور ”میرے آلات کے ساتھ شیئر کریں“ منتخب کریں۔ پھر آپ کا فون بھی انہیں چلاتا ہے۔</string>
     <string name="h_sharefiles_ph">فولڈر کھولیں اور ”میرے آلات کے ساتھ شیئر کریں“ منتخب کریں۔ پھر ٹی وی اس فون کی فلمیں چلاتا ہے۔</string>
@@ -544,18 +544,18 @@
     <string name="kids_lock_ask">دوسرے ناظرین کو بھی لاک کریں؟ لاک کے بغیر بچہ ان پر جا کر سب کچھ دیکھ سکتا ہے۔</string>
     <string name="for_who">کون استعمال کر سکتا ہے</string>
     <string name="for_who_desc">”%s“ صرف یہاں آن کیے گئے ناظرین کو نظر آتا ہے۔ کسی کی پسندیدہ چیزیں یا سرگزشت حذف نہیں ہوتی۔</string>
-    <string name="for_last">%s کے پاس کوئی اور پروفائل نہیں، اس لیے یہ آن رہے گا۔</string>
+    <string name="for_last">%s کے پاس کوئی اور ذریعہ نہیں، اس لیے یہ آن رہے گا۔</string>
     <string name="only_for">صرف %s</string>
     <string name="for_nobody">یہ کم از کم ایک ناظر کے پاس ہونا ضروری ہے۔</string>
     <string name="kids_news">بچوں والے ناظر کو صرف آپ کے منتخب کردہ زمرے نظر آتے ہیں۔ ترتیبات ‹ ناظرین میں۔</string>
-    <string name="for_news">منتخب کریں کہ ہر پروفائل کن ناظرین کے پاس ہو۔ ترتیبات ‹ پروفائلز میں۔</string>
+    <string name="for_news">اب تک نام “پروفائلز” تھا۔ ترتیبات ‹ ذرائع میں منتخب کریں کہ ہر ذریعہ کن ناظرین کے پاس ہو۔</string>
     <string name="open_as">Stream اس ناظر کے طور پر کھولیں</string>
     <string name="open_as_any">ہر بار پوچھیں</string>
     <string name="open_as_desc">صرف اس آلے پر۔ لاک شدہ ناظر کے لیے پن پھر بھی درکار ہے۔</string>
     <string name="h_openas_tv">یہاں خود کو منتخب کریں تو Stream یہ پوچھنا چھوڑ دے گا کہ کون دیکھ رہا ہے۔ صرف اس آلے پر۔</string>
     <string name="h_kids_tv">اپنے بچے کو یہاں شامل کریں، اسے منتخب کریں، پھر “بچوں کے لیے”۔ اسے صرف آپ کے منتخب کردہ زمرے نظر آئیں گے۔</string>
-    <string name="h_whose">صرف کچھ ناظرین کے لیے پروفائل</string>
-    <string name="h_whose_tv">یہاں ایک پروفائل منتخب کریں، پھر “کون استعمال کر سکتا ہے”۔ جو بند ہو اسے یہ مزید نظر نہیں آئے گا۔</string>
+    <string name="h_whose">صرف کچھ ناظرین کے لیے ذریعہ</string>
+    <string name="h_whose_tv">یہاں ایک ذریعہ منتخب کریں، پھر “کون استعمال کر سکتا ہے”۔ جو بند ہو اسے یہ مزید نظر نہیں آئے گا۔</string>
     <string name="h_who">کون کون ہے</string>
     <string name="h_who_tv">کئی ناظرین ہیں؟ اسے دونوں آلات پر کھولیں، دوسرا آلہ منتخب کریں، پھر “ناظرین”، اور لوگوں کو ملائیں۔</string>
 </resources>

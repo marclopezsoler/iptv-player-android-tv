@@ -51,7 +51,7 @@ free|Darmowe kanały
 free_desc|TV i radio bez opłat i bez konta
 free_pick|Wybierz kraj
 free_note|Linki pochodzą z %s i prowadzą do transmisji samych nadawców. Niektóre mogą nie działać lub działać tylko w swoim kraju.
-profile_name|Nazwa profilu
+profile_name|Nazwa źródła
 server|Adres serwera
 username|Nazwa użytkownika
 password|Hasło
@@ -69,12 +69,12 @@ retry|Spróbuj ponownie
 back|Wstecz
 cancel|Anuluj
 delete|Usuń
-delete_profile|Usunąć „%s”? Ulubione i historia tego profilu też zostaną usunięte.
-profiles|Profile
-add_profile|Dodaj profil
+delete_profile|Usunąć „%s”? Ulubione i historia tego źródła też zostaną usunięte.
+profiles|Źródła
+add_profile|Dodaj źródło
 in_use|W użyciu
 edit|Edytuj
-switch_to|Użyj tego profilu
+switch_to|Użyj tego źródła
 not_encrypted|Konto zaszyfrowane na tym telewizorze. Połączenie dostawcy nie jest szyfrowane
 encrypted|Konto i połączenie zaszyfrowane
 account|Konto
@@ -196,7 +196,7 @@ tv_help|Na telefonie włącz coś i naciśnij „%s”. Oba urządzenia muszą b
 same_number|Czy na obu ekranach jest ten sam numer?
 matches|Tak, ten sam
 playing_on|Odtwarzanie na %s
-tv_lacks|Telewizor nie znalazł tego w swoim profilu
+tv_lacks|Telewizor nie znalazł tego w swoich źródłach
 tv_silent|Telewizor nie odpowiedział
 arrive_title|Gdy coś zostanie wysłane podczas odtwarzania
 arrive_desc|Telewizor pyta, zanim zastąpi to, co leci, i może dodać to do „Wiele kanałów”.
@@ -231,7 +231,7 @@ got_it|Rozumiem
 only_player|Stream to tylko odtwarzacz. Dodawaj tylko to, do czego oglądania masz prawo.
 sync|Synchronizacja między urządzeniami
 sync_desc|Ulubione, listy i miejsce zatrzymania, przez własne Wi-Fi
-sync_help|Otwórz ten ekran na obu urządzeniach w tej samej sieci Wi-Fi. Synchronizowane są profile z tym samym logowaniem, oprócz list M3U. Telewizor odpowiada także, gdy Stream jest zamknięty.
+sync_help|Otwórz ten ekran na obu urządzeniach w tej samej sieci Wi-Fi. Synchronizowane są źródła z tym samym logowaniem, oprócz list M3U. Telewizor odpowiada także, gdy Stream jest zamknięty.
 sync_home|Otwórz ten ekran raz w każdej sieci Wi-Fi, w której chcesz synchronizować. W innych to urządzenie nie szuka Twoich urządzeń ani im nie odpowiada.
 sync_never|Jeszcze nie zsynchronizowano
 sync_last|Ostatnia synchronizacja: %s
@@ -246,7 +246,7 @@ pin_enter|Wpisz PIN
 pin_different|Podane kody PIN się różnią. Zacznij od nowa.
 pin_wrong|Błędny PIN. Pozostało prób: %d
 pin_wait|Zbyt wiele błędnych prób. Odczekaj %s
-pin_forgotten|Zapomnianego kodu PIN nie da się odzyskać. Trzeba by wyczyścić dane aplikacji, co usuwa też profile, ulubione i historię.
+pin_forgotten|Zapomnianego kodu PIN nie da się odzyskać. Trzeba by wyczyścić dane aplikacji, co usuwa też źródła, ulubione i historię.
 pin_change|Zmień PIN
 pin_off|Wyłącz blokadę PIN
 pin_off_ask|Wszystko, co zablokowane, będzie dostępne dla każdego. Ukryte kategorie pozostaną ukryte, a blokady wrócą, gdy znów ustawisz PIN.
@@ -339,7 +339,7 @@ remind_desc|Naciśnij dzwonek i wybierz powiadomienie, kalendarz lub kilka.
 calendar_local|Tylko na tym telefonie
 calendar_note|Włącz kalendarze, których chcesz używać. Ustawiając przypomnienie na tym telefonie, wybierasz, gdzie trafi. Te z telewizora trafiają do wszystkich tych kalendarzy.
 move_out|Eksportuj
-move_out_desc|Twoje profile z danymi logowania, ulubione, listy, historia i ustawienia, do przeniesienia na inne urządzenie
+move_out_desc|Twoje źródła z danymi logowania, ulubione, listy, historia i ustawienia, do przeniesienia na inne urządzenie
 move_left_out|Bez: filmów zapisanych na tym urządzeniu, sparowanych urządzeń i kalendarzy.
 move_in|Importuj
 move_in_desc|Przenieś wszystko z innego urządzenia lub z pliku
@@ -364,7 +364,7 @@ h_startlast|Zaczynaj od ostatniego kanału
 h_startlast_tv|Włącz to, a Stream otworzy się na ostatnio oglądanym kanale, jak zwykły telewizor.
 h_startlast_ph|Włącz to, a Stream otworzy się na ostatnio oglądanym kanale.
 h_profiles|Więcej niż jedno źródło
-h_profiles_tv|Dodaj darmowe kanały, innego dostawcę lub własne filmy. Każde to osobny profil, a przełączasz je tutaj.
+h_profiles_tv|Dodaj darmowe kanały, innego dostawcę lub własne filmy. Każde to osobne źródło, a przełączasz je tutaj.
 topic_live|Telewizja na żywo
 h_zap|Zmiana kanału
 h_zap_tv|Podczas oglądania Góra i Dół zmieniają kanał.
@@ -442,8 +442,8 @@ h_shelf|Na ekranie głównym telewizora
 h_shelf_tv|Wróć do filmu prosto z ekranu głównego telewizora, bez otwierania Stream.
 topic_files|Moje pliki
 h_addfiles|Odtwarzaj własne filmy
-h_addfiles_tv|Z komputera w domu, pendrive’a lub tego telewizora. Wybierz „Dodaj profil”, a potem „Moje pliki”.
-h_addfiles_ph|Z komputera w domu lub tego telefonu. Wybierz „Dodaj profil”, a potem „Moje pliki”.
+h_addfiles_tv|Z komputera w domu, pendrive’a lub tego telewizora. Wybierz „Dodaj źródło”, a potem „Moje pliki”.
+h_addfiles_ph|Z komputera w domu lub tego telefonu. Wybierz „Dodaj źródło”, a potem „Moje pliki”.
 h_sharefiles|Udostępnij je swoim urządzeniom
 h_sharefiles_tv|Otwórz folder i wybierz „Udostępnij moim urządzeniom”. Wtedy odtworzy je też telefon.
 h_sharefiles_ph|Otwórz folder i wybierz „Udostępnij moim urządzeniom”. Wtedy telewizor odtworzy filmy z tego telefonu.
@@ -543,17 +543,17 @@ kids_none|Nic jeszcze nie wybrano. Osoba znająca PIN może wybrać w Ustawienia
 kids_lock_ask|Zablokować też pozostałych widzów? Bez blokady dziecko może się na nich przełączyć i zobaczyć wszystko.
 for_who|Kto może go używać
 for_who_desc|„%s” widzą tylko widzowie włączeni tutaj. Niczyje ulubione ani historia nie są usuwane.
-for_last|%s nie ma innego profilu, więc ten pozostaje włączony.
+for_last|%s nie ma innego źródła, więc to pozostaje włączone.
 only_for|Tylko %s
-for_nobody|Musi go mieć co najmniej jeden widz.
+for_nobody|Musi je mieć co najmniej jeden widz.
 kids_news|Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia > Widzowie.
-for_news|Wybierz, którzy widzowie mają dany profil. W Ustawienia > Profile.
+for_news|Do tej pory nazywały się „Profile”. Wybierz, którzy widzowie mają dane źródło, w Ustawienia > Źródła.
 open_as|Otwieraj Stream jako
 open_as_any|Pytaj za każdym razem
 open_as_desc|Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.
 h_openas_tv|Wybierz tu siebie, a Stream przestanie pytać, kto ogląda. Tylko na tym urządzeniu.
 h_kids_tv|Dodaj tu swoje dziecko, wybierz je, a potem „Dla dzieci”. Zobaczy tylko wybrane przez ciebie kategorie.
-h_whose|Profil tylko dla niektórych widzów
-h_whose_tv|Wybierz tu profil, a potem „Kto może go używać”. Kto jest wyłączony, już go nie widzi.
+h_whose|Źródło tylko dla niektórych widzów
+h_whose_tv|Wybierz tu źródło, a potem „Kto może go używać”. Kto jest wyłączony, już go nie widzi.
 h_who|Kto jest kim
 h_who_tv|Kilku widzów? Otwórz to na obu urządzeniach, wybierz drugie, potem „Widzowie”, i dopasuj osoby.

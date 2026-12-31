@@ -51,7 +51,7 @@ free|Doako kanalak
 free_desc|Telebista eta irrati irekiak, konturik gabe
 free_pick|Aukeratu herrialde bat
 free_note|Estekak %s iturritik datoz eta kanalen beren emisioetara daramate. Baliteke batzuek ez funtzionatzea, edo beren herrialdean soilik funtzionatzea.
-profile_name|Profilaren izena
+profile_name|Iturriaren izena
 server|Zerbitzariaren helbidea
 username|Erabiltzailea
 password|Pasahitza
@@ -70,11 +70,11 @@ back|Atzera
 cancel|Utzi
 delete|Ezabatu
 delete_profile|«%s» ezabatu nahi duzu? Haren gogokoak eta historia ere ezabatuko dira.
-profiles|Profilak
-add_profile|Gehitu profila
+profiles|Iturriak
+add_profile|Gehitu iturria
 in_use|Erabiltzen
 edit|Editatu
-switch_to|Erabili profil hau
+switch_to|Erabili iturri hau
 not_encrypted|Kontua zifratuta dago telebista honetan. Hornitzailearen konexioa ez dago zifratuta
 encrypted|Kontua eta konexioa zifratuta
 account|Kontua
@@ -196,7 +196,7 @@ tv_help|Mugikorrean, erreproduzitu zerbait eta sakatu «%s». Biek Wi-Fi berean 
 same_number|Zenbaki bera al da bi pantailetan?
 matches|Bai, bera da
 playing_on|%s gailuan erreproduzitzen
-tv_lacks|Telebistak ez du bere profilean aurkitu
+tv_lacks|Telebistak ez du bere iturrietan aurkitu
 tv_silent|Telebistak ez du erantzun
 arrive_title|Erreproduzitzean zerbait bidaltzen bada
 arrive_desc|Telebistak galdetu egiten du ikusten ari dena ordeztu aurretik, eta pantaila anitzera gehi dezake.
@@ -231,7 +231,7 @@ got_it|Ulertuta
 only_player|Stream erreproduzigailu bat baino ez da. Gehitu ikusteko eskubidea duzuna bakarrik.
 sync|Sinkronizatu gailuen artean
 sync_desc|Gogokoak, zerrendak eta non utzi duzun, zure Wi-Fi sarearen bidez
-sync_help|Ireki pantaila hau bi gailuetan, Wi-Fi berean. Sarbide bera duten profilak sinkronizatzen dira, M3U zerrendak izan ezik. Telebistak Stream itxita dagoela ere erantzuten du.
+sync_help|Ireki pantaila hau bi gailuetan, Wi-Fi berean. Sarbide bera duten iturriak sinkronizatzen dira, M3U zerrendak izan ezik. Telebistak Stream itxita dagoela ere erantzuten du.
 sync_home|Ireki pantaila hau behin sinkronizatu nahi duzun Wi-Fi bakoitzean. Besteetan, gailu honek ez ditu zure gailuak bilatzen, ezta haiei erantzuten ere.
 sync_never|Oraindik sinkronizatu gabe
 sync_last|Azken sinkronizazioa: %s
@@ -246,7 +246,7 @@ pin_enter|Idatzi zure PINa
 pin_different|Bi PINak desberdinak dira. Hasi berriro.
 pin_wrong|PIN okerra. Geratzen diren saiakerak: %d
 pin_wait|Saiakera oker gehiegi. Itxaron %s
-pin_forgotten|Ahaztutako PINa ezin da berreskuratu. Aplikazioaren datuak garbitu beharko zenituzke, eta horrek profilak, gogokoak eta historia ere ezabatzen ditu.
+pin_forgotten|Ahaztutako PINa ezin da berreskuratu. Aplikazioaren datuak garbitu beharko zenituzke, eta horrek iturriak, gogokoak eta historia ere ezabatzen ditu.
 pin_change|Aldatu PINa
 pin_off|Desaktibatu PIN bidezko blokeoa
 pin_off_ask|Blokeatutako guztia edonorentzat irekita geratuko da. Ezkutuko kategoriek ezkutuan jarraituko dute, eta blokeoak itzuliko dira berriro PINa jartzen baduzu.
@@ -339,7 +339,7 @@ remind_desc|Sakatu kanpaia eta aukeratu jakinarazpena, egutegi bat edo batzuk.
 calendar_local|Mugikor honetan bakarrik
 calendar_note|Aktibatu erabili nahi dituzun egutegiak. Mugikor honetan gogorarazpen bat jartzean, nora doan aukeratzen duzu. Telebistan jarritakoak hauetara guztietara doaz.
 move_out|Esportatu
-move_out_desc|Zure profilak saio-hasierekin, gogokoekin, zerrendekin, historiarekin eta ezarpenekin, beste gailu batera eramateko
+move_out_desc|Zure iturriak saio-hasierekin, gogokoekin, zerrendekin, historiarekin eta ezarpenekin, beste gailu batera eramateko
 move_left_out|Ez dira sartzen: gailu honetan gordetako bideoak, parekatutako gailuak eta egutegiak.
 move_in|Inportatu
 move_in_desc|Ekarri dena beste gailu batetik edo fitxategi batetik
@@ -364,7 +364,7 @@ h_startlast|Hasi azken kanalarekin
 h_startlast_tv|Aktibatu, eta Stream ikusi zenuen azken kanalean irekiko da, telebista arrunt bat bezala.
 h_startlast_ph|Aktibatu, eta Stream ikusi zenuen azken kanalean irekiko da.
 h_profiles|Iturri bat baino gehiago
-h_profiles_tv|Gehitu doako kanalak, beste hornitzaile bat edo zure filmak. Bakoitza profil bat da, eta hemen aldatzen duzu batetik bestera.
+h_profiles_tv|Gehitu doako kanalak, beste hornitzaile bat edo zure filmak. Bakoitza iturri bat da, eta hemen aldatzen duzu batetik bestera.
 topic_live|Zuzeneko telebista
 h_zap|Kanalez aldatu
 h_zap_tv|Ikusten ari zarela, Gora eta Behera botoiek kanala aldatzen dute.
@@ -442,8 +442,8 @@ h_shelf|Telebistaren hasierako pantailan
 h_shelf_tv|Jarraitu film bat telebistaren hasierako pantailatik, Stream ireki aurretik.
 topic_files|Nire fitxategiak
 h_addfiles|Ikusi zure filmak
-h_addfiles_tv|Etxeko ordenagailu batetik, USB memoria batetik edo telebista honetatik. Aukeratu Gehitu profila, eta gero Nire fitxategiak.
-h_addfiles_ph|Etxeko ordenagailu batetik edo mugikor honetatik. Aukeratu Gehitu profila, eta gero Nire fitxategiak.
+h_addfiles_tv|Etxeko ordenagailu batetik, USB memoria batetik edo telebista honetatik. Aukeratu Gehitu iturria, eta gero Nire fitxategiak.
+h_addfiles_ph|Etxeko ordenagailu batetik edo mugikor honetatik. Aukeratu Gehitu iturria, eta gero Nire fitxategiak.
 h_sharefiles|Partekatu zure gailuen artean
 h_sharefiles_tv|Ireki karpeta bat eta aukeratu «Partekatu nire gailuekin». Orduan mugikorrak ere erreproduzituko ditu.
 h_sharefiles_ph|Ireki karpeta bat eta aukeratu «Partekatu nire gailuekin». Orduan telebistak mugikor honetako filmak erreproduzituko ditu.
@@ -543,17 +543,17 @@ kids_none|Oraindik ez da ezer aukeratu. PINa duenak hemen aukera dezake: Ezarpen
 kids_lock_ask|Beste ikusleak ere blokeatu? Blokeorik gabe, haur bat haiengana alda daiteke eta dena ikusi.
 for_who|Nork erabil dezakeen
 for_who_desc|«%s» hemen aktibatutako ikusleei bakarrik agertzen zaie. Ez da inoren gogokorik edo historiarik ezabatzen.
-for_last|%s ikusleak ez du beste profilik, eta hau aktibatuta geratzen da.
+for_last|%s ikusleak ez du beste iturririk, eta hau aktibatuta geratzen da.
 only_for|%s bakarrik
 for_nobody|Gutxienez ikusle batek izan behar du.
 kids_news|Haurrentzako ikusle batek zuk aukeratutako kategoriak bakarrik ikusten ditu. Hemen: Ezarpenak > Ikusleak.
-for_news|Aukeratu zein ikuslek duten profil bakoitza. Hemen: Ezarpenak > Profilak.
+for_news|Orain arte «Profilak» zuten izena. Aukeratu zein ikuslek duten iturri bakoitza hemen: Ezarpenak > Iturriak.
 open_as|Ireki Stream honela
 open_as_any|Galdetu beti
 open_as_desc|Gailu honetan bakarrik. Blokeatutako ikusle batek PINa behar du oraindik.
 h_openas_tv|Aukeratu zeure burua hemen, eta Stream-ek ez du gehiago galdetuko nor ari den ikusten. Gailu honetan bakarrik.
 h_kids_tv|Gehitu hemen zure umea, aukeratu eta gero «Haurrentzat». Zuk aukeratutako kategoriak bakarrik ikusiko ditu.
-h_whose|Ikusle batzuentzako profila bakarrik
-h_whose_tv|Aukeratu profil bat hemen eta gero «Nork erabil dezakeen». Desaktibatuta dagoenak ez du gehiago ikusiko.
+h_whose|Ikusle batzuentzako iturria bakarrik
+h_whose_tv|Aukeratu iturri bat hemen eta gero «Nork erabil dezakeen». Desaktibatuta dagoenak ez du gehiago ikusiko.
 h_who|Nor da nor
 h_who_tv|Hainbat ikusle? Ireki hau bi gailuetan, aukeratu bestea, gero «Ikusleak», eta lotu pertsonak.

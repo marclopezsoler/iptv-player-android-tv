@@ -51,7 +51,7 @@ free|Besplatni kanali
 free_desc|Slobodni TV i radio, bez računa
 free_pick|Odaberite zemlju
 free_note|Izvor poveznica: %s. Vode do prijenosa samih TV i radijskih postaja. Neke možda neće raditi ili rade samo u svojoj zemlji.
-profile_name|Naziv profila
+profile_name|Naziv izvora
 server|Adresa poslužitelja
 username|Korisničko ime
 password|Lozinka
@@ -69,12 +69,12 @@ retry|Pokušaj ponovno
 back|Natrag
 cancel|Odustani
 delete|Izbriši
-delete_profile|Izbrisati „%s”? Brišu se i favoriti i povijest ovog profila.
-profiles|Profili
-add_profile|Dodaj profil
+delete_profile|Izbrisati „%s”? Brišu se i favoriti i povijest ovog izvora.
+profiles|Izvori
+add_profile|Dodaj izvor
 in_use|U upotrebi
 edit|Uredi
-switch_to|Koristi ovaj profil
+switch_to|Koristi ovaj izvor
 not_encrypted|Račun je šifriran na ovom televizoru. Veza davatelja usluge nije šifrirana
 encrypted|Račun i veza su šifrirani
 account|Račun
@@ -196,7 +196,7 @@ tv_help|Na mobitelu nešto pokrenite i pritisnite „%s”. Oba uređaja moraju 
 same_number|Je li broj isti na oba zaslona?
 matches|Da, isti je
 playing_on|Reproducira se na %s
-tv_lacks|TV to nije pronašao u svojem profilu
+tv_lacks|TV to nije pronašao u svojim izvorima
 tv_silent|TV nije odgovorio
 arrive_title|Ako se nešto pošalje tijekom reprodukcije
 arrive_desc|TV pita prije nego što zamijeni ono što se gleda i može to dodati u Više kanala.
@@ -231,7 +231,7 @@ got_it|Razumijem
 only_player|Stream je samo reproduktor. Dodajte samo ono što imate pravo gledati.
 sync|Sinkronizacija između uređaja
 sync_desc|Favoriti, popisi i gdje ste stali, preko vašeg Wi-Fija
-sync_help|Otvorite ovaj zaslon na oba uređaja, na istom Wi-Fiju. Sinkroniziraju se profili s istom prijavom, osim M3U popisa. Televizor odgovara i kad je Stream zatvoren.
+sync_help|Otvorite ovaj zaslon na oba uređaja, na istom Wi-Fiju. Sinkroniziraju se izvori s istom prijavom, osim M3U popisa. Televizor odgovara i kad je Stream zatvoren.
 sync_home|Otvorite ovaj zaslon jednom na svakom Wi-Fiju na kojem želite sinkronizirati. Na ostalima ovaj uređaj ne traži vaše uređaje i ne odgovara im.
 sync_never|Još nije sinkronizirano
 sync_last|Zadnja sinkronizacija: %s
@@ -246,7 +246,7 @@ pin_enter|Upišite svoj PIN
 pin_different|PIN-ovi se razlikuju. Počnite ispočetka.
 pin_wrong|Pogrešan PIN. Preostalo pokušaja: %d
 pin_wait|Previše pogrešnih pokušaja. Pričekajte %s
-pin_forgotten|Zaboravljeni PIN ne može se vratiti. Morali biste izbrisati podatke aplikacije, čime se brišu i profili, favoriti i povijest.
+pin_forgotten|Zaboravljeni PIN ne može se vratiti. Morali biste izbrisati podatke aplikacije, čime se brišu i izvori, favoriti i povijest.
 pin_change|Promijeni PIN
 pin_off|Isključi zaključavanje PIN-om
 pin_off_ask|Sve zaključano bit će dostupno svima. Skrivene kategorije ostaju skrivene, a zaključavanja se vraćaju ako ponovno postavite PIN.
@@ -339,7 +339,7 @@ remind_desc|Pritisni zvono i odaberi obavijest, kalendar ili više njih.
 calendar_local|Samo na ovom telefonu
 calendar_note|Uključi kalendare koje želiš koristiti. Kad postaviš podsjetnik na ovom telefonu, biraš kamo ide. Oni s televizora idu u sve ove.
 move_out|Izvezi
-move_out_desc|Vaši profili s prijavama, favoriti, popisi, povijest i postavke, za prijenos na drugi uređaj
+move_out_desc|Vaši izvori s prijavama, favoriti, popisi, povijest i postavke, za prijenos na drugi uređaj
 move_left_out|Nije uključeno: videozapisi na ovom uređaju, upareni uređaji i kalendari.
 move_in|Uvezi
 move_in_desc|Prenesite sve s drugog uređaja ili iz datoteke
@@ -364,7 +364,7 @@ h_startlast|Pokreni sa zadnjim kanalom
 h_startlast_tv|Uključite ovo i Stream se otvara na kanalu koji ste zadnji gledali, kao običan televizor.
 h_startlast_ph|Uključite ovo i Stream se otvara na kanalu koji ste zadnji gledali.
 h_profiles|Više od jednog izvora
-h_profiles_tv|Dodajte besplatne kanale, drugog pružatelja ili vlastite filmove. Svaki je profil, a ovdje ih mijenjate.
+h_profiles_tv|Dodajte besplatne kanale, drugog pružatelja ili vlastite filmove. Svaki je izvor, a ovdje ih mijenjate.
 topic_live|Uživo
 h_zap|Promjena kanala
 h_zap_tv|Dok gledate, Gore i Dolje mijenjaju kanal.
@@ -442,8 +442,8 @@ h_shelf|Na početnom zaslonu televizora
 h_shelf_tv|Nastavite film s početnog zaslona samog televizora, prije otvaranja Streama.
 topic_files|Moje datoteke
 h_addfiles|Gledajte vlastite filmove
-h_addfiles_tv|S računala kod kuće, USB sticka ili ovog televizora. Odaberite Dodaj profil, zatim Moje datoteke.
-h_addfiles_ph|S računala kod kuće ili ovog telefona. Odaberite Dodaj profil, zatim Moje datoteke.
+h_addfiles_tv|S računala kod kuće, USB sticka ili ovog televizora. Odaberite Dodaj izvor, zatim Moje datoteke.
+h_addfiles_ph|S računala kod kuće ili ovog telefona. Odaberite Dodaj izvor, zatim Moje datoteke.
 h_sharefiles|Dijelite ih među svojim uređajima
 h_sharefiles_tv|Otvorite mapu i odaberite „Dijeli s mojim uređajima”. Tada ih reproducira i telefon.
 h_sharefiles_ph|Otvorite mapu i odaberite „Dijeli s mojim uređajima”. Tada TV reproducira filmove s ovog telefona.
@@ -543,17 +543,17 @@ kids_none|Još ništa nije odabrano. Tko zna PIN, može odabrati u Postavke > Gl
 kids_lock_ask|Zaključati i ostale gledatelje? Bez zaključavanja dijete se može prebaciti na njih i vidjeti sve.
 for_who|Tko ga može koristiti
 for_who_desc|„%s” se prikazuje samo gledateljima uključenima ovdje. Ničiji favoriti ni povijest ne brišu se.
-for_last|%s nema drugi profil, pa ovaj ostaje uključen.
+for_last|%s nema drugi izvor, pa ovaj ostaje uključen.
 only_for|Samo %s
 for_nobody|Mora ga imati barem jedan gledatelj.
 kids_news|Gledatelj za djecu vidi samo kategorije koje odaberete. U Postavke > Gledatelji.
-for_news|Odaberite koji gledatelji imaju koji profil. U Postavke > Profili.
+for_news|Dosad su se zvali „Profili”. Odaberite koji gledatelji imaju koji izvor u Postavke > Izvori.
 open_as|Otvori Stream kao
 open_as_any|Pitaj svaki put
 open_as_desc|Samo na ovom uređaju. Zaključani gledatelj i dalje traži PIN.
 h_openas_tv|Odaberite ovdje sebe i Stream više ne pita tko gleda. Samo na ovom uređaju.
 h_kids_tv|Dodajte ovdje svoje dijete, odaberite ga, a zatim „Za djecu”. Vidi samo kategorije koje odaberete.
-h_whose|Profil samo za neke gledatelje
-h_whose_tv|Odaberite ovdje profil, a zatim „Tko ga može koristiti”. Tko je isključen, više ga ne vidi.
+h_whose|Izvor samo za neke gledatelje
+h_whose_tv|Odaberite ovdje izvor, a zatim „Tko ga može koristiti”. Tko je isključen, više ga ne vidi.
 h_who|Tko je tko
 h_who_tv|Više gledatelja? Otvorite ovo na oba uređaja, odaberite drugi, zatim „Gledatelji”, i povežite osobe.

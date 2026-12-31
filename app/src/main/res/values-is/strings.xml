@@ -52,7 +52,7 @@
     <string name="free_desc">Opið sjónvarp og útvarp, án reiknings</string>
     <string name="free_pick">Veldu land</string>
     <string name="free_note">Tenglarnir koma frá %s og vísa á streymi stöðvanna sjálfra. Sumir virka hugsanlega ekki, eða aðeins í heimalandinu.</string>
-    <string name="profile_name">Heiti prófíls</string>
+    <string name="profile_name">Heiti veitu</string>
     <string name="server">Vistfang þjóns</string>
     <string name="username">Notandanafn</string>
     <string name="password">Lykilorð</string>
@@ -71,11 +71,11 @@
     <string name="cancel">Hætta við</string>
     <string name="delete">Eyða</string>
     <string name="delete_profile">Eyða „%s“? Uppáhaldi og áhorfsferli verður líka eytt.</string>
-    <string name="profiles">Prófílar</string>
-    <string name="add_profile">Bæta við prófíl</string>
+    <string name="profiles">Veitur</string>
+    <string name="add_profile">Bæta við veitu</string>
     <string name="in_use">Í notkun</string>
     <string name="edit">Breyta</string>
-    <string name="switch_to">Nota þennan prófíl</string>
+    <string name="switch_to">Nota þessa veitu</string>
     <string name="not_encrypted">Reikningurinn er dulkóðaður í þessu sjónvarpi. Tenging þjónustuveitunnar er ódulkóðuð</string>
     <string name="encrypted">Reikningur og tenging dulkóðuð</string>
     <string name="account">Reikningur</string>
@@ -197,7 +197,7 @@
     <string name="same_number">Er sama númer á báðum skjám?</string>
     <string name="matches">Já, það er eins</string>
     <string name="playing_on">Spilast í %s</string>
-    <string name="tv_lacks">Sjónvarpið fann þetta ekki í prófílnum sínum</string>
+    <string name="tv_lacks">Sjónvarpið fann þetta ekki í veitunum sínum</string>
     <string name="tv_silent">Sjónvarpið svaraði ekki</string>
     <string name="arrive_title">Ef eitthvað er sent meðan á spilun stendur</string>
     <string name="arrive_desc">Sjónvarpið spyr áður en það skiptir út því sem er í gangi og getur bætt því við Margar rásir.</string>
@@ -232,7 +232,7 @@
     <string name="only_player">Stream er aðeins spilari. Bættu aðeins við því sem þú hefur rétt til að horfa á.</string>
     <string name="sync">Samstilla milli tækja</string>
     <string name="sync_desc">Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi</string>
-    <string name="sync_help">Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Prófílar með sömu innskráningu eru samstilltir, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.</string>
+    <string name="sync_help">Opnaðu þennan skjá í báðum tækjum á sama Wi-Fi. Veitur með sömu innskráningu eru samstilltar, nema M3U-listar. Sjónvarpið svarar líka þegar Stream er lokað.</string>
     <string name="sync_home">Opnaðu þennan skjá einu sinni á hverju Wi-Fi þar sem þú vilt samstilla. Á öðrum leitar þetta tæki hvorki að tækjunum þínum né svarar þeim.</string>
     <string name="sync_never">Ekki samstillt enn</string>
     <string name="sync_last">Síðast samstillt: %s</string>
@@ -247,7 +247,7 @@
     <string name="pin_different">PIN-númerin eru ekki eins. Byrjaðu aftur.</string>
     <string name="pin_wrong">Rangt PIN-númer. Tilraunir eftir: %d</string>
     <string name="pin_wait">Of margar rangar tilraunir. Bíddu í %s</string>
-    <string name="pin_forgotten">Ekki er hægt að endurheimta gleymt PIN-númer. Þú þyrftir að hreinsa gögn forritsins, en það eyðir líka prófílum, uppáhaldi og ferli.</string>
+    <string name="pin_forgotten">Ekki er hægt að endurheimta gleymt PIN-númer. Þú þyrftir að hreinsa gögn forritsins, en það eyðir líka veitum, uppáhaldi og ferli.</string>
     <string name="pin_change">Breyta PIN-númeri</string>
     <string name="pin_off">Slökkva á PIN-lás</string>
     <string name="pin_off_ask">Allt sem er læst verður opið öllum. Faldir flokkar verða áfram faldir og lásarnir koma aftur ef þú velur PIN-númer á ný.</string>
@@ -340,7 +340,7 @@
     <string name="calendar_local">Aðeins í þessum síma</string>
     <string name="calendar_note">Kveiktu á dagatölunum sem þú vilt nota. Þegar þú býrð til áminningu í þessum síma velurðu hvert hún fer. Þær úr sjónvarpinu fara í öll þessi.</string>
     <string name="move_out">Flytja út</string>
-    <string name="move_out_desc">Prófílarnir þínir með innskráningum, uppáhaldi, listum, sögu og stillingum, til að flytja í annað tæki</string>
+    <string name="move_out_desc">Veiturnar þínar með innskráningum, uppáhaldi, listum, sögu og stillingum, til að flytja í annað tæki</string>
     <string name="move_left_out">Ekki með: myndbönd í þessu tæki, pöruð tæki og dagatöl.</string>
     <string name="move_in">Flytja inn</string>
     <string name="move_in_desc">Sæktu allt úr öðru tæki eða skrá</string>
@@ -365,7 +365,7 @@
     <string name="h_startlast_tv">Kveiktu á þessu og Stream opnast á rásinni sem þú horfðir síðast á, eins og venjulegt sjónvarp.</string>
     <string name="h_startlast_ph">Kveiktu á þessu og Stream opnast á rásinni sem þú horfðir síðast á.</string>
     <string name="h_profiles">Fleiri en ein veita</string>
-    <string name="h_profiles_tv">Bættu við ókeypis rásum, annarri þjónustuveitu eða eigin kvikmyndum. Hvert um sig er prófíll og þú skiptir hér.</string>
+    <string name="h_profiles_tv">Bættu við ókeypis rásum, annarri þjónustuveitu eða eigin kvikmyndum. Hvert um sig er veita og þú skiptir hér.</string>
     <string name="topic_live">Bein útsending</string>
     <string name="h_zap">Skipta um rás</string>
     <string name="h_zap_tv">Þegar þú horfir skipta Upp og Niður um rás.</string>
@@ -443,8 +443,8 @@
     <string name="h_shelf_tv">Haltu áfram með kvikmynd af heimaskjá sjónvarpsins, áður en þú opnar Stream.</string>
     <string name="topic_files">Mínar skrár</string>
     <string name="h_addfiles">Spila þínar eigin kvikmyndir</string>
-    <string name="h_addfiles_tv">Úr tölvu heima, af USB-drifi eða úr þessu sjónvarpi. Veldu Bæta við prófíl og svo Mínar skrár.</string>
-    <string name="h_addfiles_ph">Úr tölvu heima eða þessum síma. Veldu Bæta við prófíl og svo Mínar skrár.</string>
+    <string name="h_addfiles_tv">Úr tölvu heima, af USB-drifi eða úr þessu sjónvarpi. Veldu Bæta við veitu og svo Mínar skrár.</string>
+    <string name="h_addfiles_ph">Úr tölvu heima eða þessum síma. Veldu Bæta við veitu og svo Mínar skrár.</string>
     <string name="h_sharefiles">Deila þeim milli tækjanna þinna</string>
     <string name="h_sharefiles_tv">Opnaðu möppu og veldu „Deila með tækjunum mínum“. Þá getur síminn líka spilað þær.</string>
     <string name="h_sharefiles_ph">Opnaðu möppu og veldu „Deila með tækjunum mínum“. Þá spilar sjónvarpið kvikmyndir símans.</string>
@@ -542,20 +542,20 @@
     <string name="kids_pick_desc">%s sér aðeins flokka sem kveikt er á hér. Slökkt er á nýjum þar til þú kveikir á þeim.</string>
     <string name="kids_none">Ekkert hefur verið valið enn. Sá sem veit PIN-númerið getur valið í Stillingar &gt; Áhorfendur.</string>
     <string name="kids_lock_ask">Læsa hinum áhorfendunum líka? Án læsingar getur barn skipt yfir á þá og séð allt.</string>
-    <string name="for_who">Hver má nota hann</string>
+    <string name="for_who">Hver má nota hana</string>
     <string name="for_who_desc">„%s“ birtist aðeins áhorfendum sem kveikt er á hér. Eftirlæti og ferli er ekki eytt hjá neinum.</string>
-    <string name="for_last">%s er ekki með annan prófíl, svo áfram er kveikt á þessum.</string>
+    <string name="for_last">%s er ekki með aðra veitu, svo áfram er kveikt á þessari.</string>
     <string name="only_for">Aðeins %s</string>
-    <string name="for_nobody">Að minnsta kosti einn áhorfandi þarf að hafa hann.</string>
+    <string name="for_nobody">Að minnsta kosti einn áhorfandi þarf að hafa hana.</string>
     <string name="kids_news">Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar &gt; Áhorfendur.</string>
-    <string name="for_news">Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar &gt; Prófílar.</string>
+    <string name="for_news">Hét áður „Prófílar“. Veldu hvaða áhorfendur hafa hverja veitu í Stillingar &gt; Veitur.</string>
     <string name="open_as">Opna Stream sem</string>
     <string name="open_as_any">Spyrja í hvert sinn</string>
     <string name="open_as_desc">Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.</string>
     <string name="h_openas_tv">Veldu þig hér og Stream hættir að spyrja hver er að horfa. Aðeins í þessu tæki.</string>
     <string name="h_kids_tv">Bættu barninu þínu við hér, veldu það og síðan „Fyrir börn“. Það sér aðeins flokkana sem þú velur.</string>
-    <string name="h_whose">Prófíll aðeins fyrir suma áhorfendur</string>
-    <string name="h_whose_tv">Veldu prófíl hér og síðan „Hver má nota hann“. Sá sem slökkt er á sér hann ekki lengur.</string>
+    <string name="h_whose">Veita aðeins fyrir suma áhorfendur</string>
+    <string name="h_whose_tv">Veldu veitu hér og síðan „Hver má nota hana“. Sá sem slökkt er á sér hana ekki lengur.</string>
     <string name="h_who">Hver er hver</string>
     <string name="h_who_tv">Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.</string>
 </resources>
