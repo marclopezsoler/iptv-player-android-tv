@@ -82,14 +82,15 @@ private fun Choose(onPick: (Login) -> Unit) {
     val nav = LocalNav.current
     Host({
             Text(stringResource(R.string.welcome), style = Type.display(if (Hand.phone) 38 else 46))
-            Text(stringResource(R.string.choose_login), Modifier.padding(top = 4.dp, bottom = 20.dp), style = Type.row, color = Ink.soft)
+            // A TV has just enough height for all of it, down to the last line.
+            Text(stringResource(R.string.choose_login), Modifier.padding(top = 4.dp, bottom = if (Hand.phone) 20.dp else 10.dp), style = Type.row, color = Ink.soft)
             Way(m, "free", Ph.World, R.string.free, R.string.free_desc, true) { onPick(Login.FREE) }
             Way(m, "x", Ph.Server, R.string.xtream, R.string.xtream_desc) { onPick(Login.XTREAM) }
             Way(m, "l", Ph.Link, R.string.m3u_link, R.string.m3u_link_desc) { onPick(Login.LINK) }
             Way(m, "f", Ph.File, R.string.m3u_file, if (Hand.touch) null else R.string.m3u_file_desc) { onPick(Login.FILE) }
             val app = LocalApp.current
             Way(m, "files", Ph.Folder, R.string.my_files, R.string.my_files_desc) { app.ifOpen(nav) { nav.push(Route.AddPlace()) } }
-            Way(m, "move", Ph.Swap, R.string.move_in, R.string.move_in_desc) { app.ifOpen(nav) { nav.push(Route.Import) } }
+            Way(m, "move", Ph.Swap, R.string.move_in, if (Hand.touch) R.string.move_in_desc else null) { app.ifOpen(nav) { nav.push(Route.Import) } }
             Way(m, "how", Ph.Qr, R.string.how, null, onClick = rememberHow())
             Way(m, "language", Ph.Language, null, null, onClick = rememberLanguageChoice())
             Text(stringResource(R.string.only_player), Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp), style = Type.small, color = Ink.soft)
