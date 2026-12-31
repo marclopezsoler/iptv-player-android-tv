@@ -347,6 +347,11 @@ interface CatalogDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertItems(l: List<Item>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertEpisodes(l: List<Episode>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertCategories(l: List<Category>)
+    /** Whether there is anything to see: not hidden, not locked. */
+    @Query("SELECT EXISTS (SELECT 1 $VISIBLE)") suspend fun any(p: Long, kind: Kind): Boolean
+    @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND i.archiveDays > 0)") suspend fun anyPast(p: Long, kind: Kind): Boolean
+    /** Whether any channel to be seen has a guide that goes on after [now]. */
+    @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now)))") suspend fun anyComing(p: Long, kind: Kind, now: Long): Boolean
     @Query("SELECT COUNT(*) FROM Item WHERE profileId = :p AND kind = :kind") suspend fun count(p: Long, kind: Kind): Int
     @Query("DELETE FROM Item WHERE profileId = :p AND kind = :kind") suspend fun deleteItems(p: Long, kind: Kind)
     @Query("UPDATE Item SET profileId = :p WHERE profileId = -:p AND kind = :kind") suspend fun publishItems(p: Long, kind: Kind)

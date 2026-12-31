@@ -374,3 +374,147 @@ move_save|Save the file
 move_done|Done. Everything has been copied.
 move_failed|That did not work. Nothing was changed. Try again.
 move_wrong|Wrong password, or the file is damaged. Nothing was changed.
+topic_start|Getting around
+h_menu|The menu
+h_menu_tv|Press Down for the menu. Back brings you here from anywhere.
+h_menu_ph|Every section is down here. Back returns to the first one.
+h_holdcard|Hold OK on a picture
+h_holdcard_tv|OK goes straight on with it. Hold OK to open its page instead.
+h_startlast|Start with the last channel
+h_startlast_tv|Turn this on and Stream opens on the channel you watched last, like a normal TV.
+h_startlast_ph|Turn this on and Stream opens on the channel you watched last.
+h_profiles|More than one source
+h_profiles_tv|Add free channels, another provider or your own films. Each is a profile, and you switch here.
+topic_live|Live TV
+h_zap|Change channel
+h_zap_tv|While watching, Up and Down change channel.
+h_zap_ph|Tap the picture, then Channels, to change without leaving.
+h_chlist|Channel list over the picture
+h_chlist_tv|Press Left while watching for the list of channels.
+h_last|Back to the last channel
+h_last_tv|Hold OK to jump between two channels. Good for two matches.
+h_last_ph|Jumps between two channels. Good for two matches.
+h_station|Channel page
+h_station_tv|Hold OK on a channel: what comes next, favourites, lists, lock or hide.
+h_station_ph|Hold a channel: what comes next, favourites, lists, lock or hide.
+h_pauselive|Pause live TV
+h_pauselive_tv|Press OK, then pause. You can go back a few minutes too.
+h_pauselive_ph|Live TV can be paused. You can go back a few minutes too.
+h_now|Now on TV
+h_now_tv|Everything on right now, sorted into football, sport, films, news, kids and music.
+h_remind|Guide and reminders
+h_remind_tv|Press OK on something later and I remind you here 5 minutes before, if Stream is open. With sync on, your phone tells you too, and can put it in your calendar.
+h_remind_ph|Tap something later and I tell you 5 minutes before, even with Stream closed. I can put it in your calendar too.
+h_catchup|Past programmes
+h_catchup_tv|Missed it? Some channels keep past programmes. They have this button.
+topic_player|While something plays
+h_tracks|Audio and subtitles
+h_tracks_tv|On a channel press Right, in a film press Down. Stream remembers your choice for that title.
+h_tracks_ph|Pick once. Stream remembers your choice for that title.
+h_seek|Skip back and forward
+h_seek_tv|In a film, Left and Right move through it. Hold to go faster.
+h_seek_ph|Tap twice on the right to go forward 10 seconds, on the left to go back.
+h_slide|Brightness and volume
+h_slide_ph|Slide up or down: left side for brightness, right side for volume.
+h_lock|Lock the screen
+h_lock_ph|Lock it before you hand the phone to a child or lie down.
+h_pip|Small floating window
+h_pip_ph|Leave Stream while something plays and it goes on in a small window.
+h_sleep|Sleep timer
+h_sleep_tv|Falling asleep? Each press adds time, from 15 minutes to 2 hours.
+h_sleep_ph|Falling asleep? Each tap adds time, from 15 minutes to 2 hours.
+h_next|When “Next episode” appears
+h_next_tv|Long credits? Choose for each series when the button appears, up to 5 minutes before the end.
+topic_multi|Multiview
+h_multi|Up to four at once
+h_multi_tv|Up to four channels, films or episodes together, if your provider and this TV can.
+h_multi_ph|Up to four channels, films or episodes together, if your provider and this phone can.
+h_multibig|Swap, listen, watch alone
+h_multibig_tv|Pick a small picture and press OK: make it big, hear it, or watch it alone.
+h_multibig_ph|Tap a small picture: make it big, hear it, or watch it alone.
+topic_find|Finding things
+h_match|Which channel has the match
+h_match_tv|Type a team. Search also looks in the guide, now and in the next three days. OK sets a reminder.
+h_match_ph|Type a team. Search also looks in the guide, now and in the next three days. Tap for a reminder.
+h_voice|Search by voice
+h_voice_tv|With nothing typed, a microphone waits here. It uses your TV's own speech app.
+h_voice_ph|Tap the microphone and say it. It uses your phone's own speech app.
+h_similar|Similar titles and same actors
+h_similar_tv|Go down on a film's page for similar titles and more with the same people.
+h_similar_ph|Scroll down on a film's page for similar titles and more with the same people.
+topic_yours|Making it yours
+h_fav|Favourites
+h_fav_tv|Press the heart. Favourites come first on Home and in every section.
+h_fav_ph|Tap the heart. Favourites come first on Home and in every section.
+h_lists|Your own lists
+h_lists_tv|Make a list, such as “Friday”. It becomes a row on Home.
+h_cats|Hide and move categories
+h_cats_tv|Too many categories? Hide what you never watch and move the rest.
+h_hide|Hide one channel
+h_hide_tv|It disappears from the lists. Settings, under Catalogue, brings it back.
+h_look|Layout and style
+h_look_tv|Three layouts and three styles. Try them, nothing gets lost.
+h_look_ph|Three styles. Try them, nothing gets lost.
+h_subsize|Subtitle language and size
+h_subsize_tv|Hard to read from the sofa? Three sizes, and your language always on.
+h_subsize_ph|Three sizes, and your language always on.
+h_shelf|On the TV's home screen
+h_shelf_tv|Go on with a film from the TV's own home screen, before opening Stream.
+topic_files|My files
+h_addfiles|Play your own films
+h_addfiles_tv|From a computer at home, a USB drive or this TV. Choose Add profile, then My files.
+h_addfiles_ph|From a computer at home or this phone. Choose Add profile, then My files.
+h_sharefiles|Share them between your devices
+h_sharefiles_tv|Open a folder and choose “Share with my devices”. Then your phone plays them too.
+h_sharefiles_ph|Open a folder and choose “Share with my devices”. Then the TV plays this phone's films.
+topic_devices|Phone and TV together
+h_send|Send from the phone to the TV
+h_send_tv|Open this once and choose “Play on TV” on your phone. From then on it sends films here.
+h_send_ph|Sends what you are watching to Stream on your TV.
+h_arrive|When the TV is already busy
+h_arrive_tv|Choose what happens when a phone sends something: ask, replace, or add it in multiview.
+h_sync|Start here, finish there
+h_sync_tv|Open this on both devices once. Favourites, lists and where you stopped stay the same.
+h_move|Move to a new device
+h_move_tv|New TV? Export takes your logins, favourites, lists and history there. Do it before you reset the old one.
+h_move_ph|New phone? Export takes your logins, favourites, lists and history there. Do it before you reset the old one.
+h_calendar|Reminders in your calendar
+h_calendar_tv|With sync on, reminders you set here also go to the calendar you chose in Stream on your phone.
+h_calendar_ph|I can put reminders in a calendar on this phone, also a family one.
+topic_private|Private and safe
+h_pin|PIN lock
+h_pin_tv|Children at home? Four digits lock categories, films or channels. Don't forget them: nobody can recover a PIN.
+h_clear|Clear viewing history
+h_clear_tv|Forgets what you watched and searched. Favourites stay.
+h_art|Missing posters
+h_art_tv|Pictures missing? They may come from other sites, which then see your address. You decide here.
+topic_trouble|When something is wrong
+h_busy|“In use on another device”
+h_busy_tv|Your provider counts devices. Close session here and the other one is free to play.
+h_sound|A film without sound
+h_sound_tv|Turn this on and Stream decodes the sound itself.
+h_rate|Motion that is not smooth
+h_rate_tv|Turn this on for smoother motion. The screen may go black for a moment at the start.
+h_refresh|New films do not appear
+h_refresh_tv|Asks your provider for the list again.
+h_remind_tv_alone|Press OK on something later and I remind you here 5 minutes before, if Stream is open. Turn on sync and your phone tells you too.
+h_pin_films|Children at home? Four digits lock categories or films. Don't forget them: nobody can recover a PIN.
+help|Help
+help_ball|Show me around, or choose a topic
+hints_on|Hints from the ball
+hints_on_desc|Now and then, each one only once
+hi_title|Hi. Shall I show you around?
+hi_text_tv|One minute. You can leave with Back.
+hi_text_ph|One minute. You can leave at any time.
+show_me|Show me around
+show_this|Show me
+not_now|Not now
+bye_title|I leave the menu now
+bye_text|If you need me, I am in Settings, under Help.
+ball_menu|What are you looking for?
+your_turn|Your turn
+step_of|%1$d of %2$d
+step_next|Next
+step_done|Done
+keys_live|Up and Down: channel · Left: list · Hold OK: last channel
+keys_film|Left and Right: move · Down: audio and subtitles · OK: pause

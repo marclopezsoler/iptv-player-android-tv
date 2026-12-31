@@ -1,0 +1,114 @@
+package xyz.marclopez.stream.ui
+
+import xyz.marclopez.stream.R
+import xyz.marclopez.stream.catalog.*
+import xyz.marclopez.stream.source.Kind
+import xyz.marclopez.stream.ui.Try.*
+import xyz.marclopez.stream.ui.Need.*
+
+/** What a profile must have for a help to make sense. */
+enum class Need { ANY, CHANNELS, TITLES, SERIES, GUIDE, PAST, FILES, SYNC, XTREAM, SOURCE }
+
+/** What there is to see right now: nothing hidden, nothing behind the PIN. */
+data class Has(val channels: Boolean, val films: Boolean, val series: Boolean, val guide: Boolean, val past: Boolean, val login: Login)
+
+operator fun Has.contains(n: Need): Boolean = when (n) {
+    ANY -> true
+    CHANNELS -> channels
+    TITLES -> films || series
+    SERIES -> series
+    GUIDE -> channels && guide
+    PAST -> channels && past
+    Need.FILES -> login == Login.FILES
+    SYNC -> login != Login.LINK && login != Login.FILE
+    XTREAM -> login == Login.XTREAM
+    SOURCE -> login != Login.FILES
+}
+
+/** From the catalogue on the device; nobody is asked. */
+suspend fun CatalogDao.has(p: Profile, now: Long): Has {
+    val channels = any(p.id, Kind.LIVE)
+    return Has(channels, any(p.id, Kind.MOVIE), any(p.id, Kind.SERIES), channels && anyComing(p.id, Kind.LIVE, now), channels && p.login == Login.XTREAM && anyPast(p.id, Kind.LIVE), p.login)
+}
+
+/** Where a help is shown. */
+enum class Spot { MAIN, SETTINGS, LIVE, GUIDE, NOW, STATION, TITLE, SEARCH, MULTI, PLAY_LIVE, PLAY_FILM }
+
+/** What the viewer is asked to try. */
+enum class Try { NONE, HOLD, UP_DOWN, LEFT, RIGHT, SLIDE, TWICE }
+
+/** The first card or channel of a screen, whatever its name. */
+const val FIRST = "@first"
+/** The whole menu. */
+const val MENU = "@menu"
+
+/** [key] names the button to point at; without it there is only the card. [section] is one of the settings. */
+class Pointer(val text: Int, val at: Spot, val key: String? = null, val section: String? = null, val act: Try = NONE)
+
+class Help(val id: String, val topic: String, val title: Int, val tv: Pointer?, val phone: Pointer?, val need: Need = ANY, val tour: (Has) -> Boolean = { false })
+
+private val always = { _: Has -> true }
+/** The same place on both. */
+private fun set(id: String, topic: String, title: Int, tv: Int, phone: Int, section: String, key: String, need: Need = ANY, tour: (Has) -> Boolean = { false }) =
+    Help(id, topic, title, Pointer(tv, Spot.SETTINGS, key, section), Pointer(phone, Spot.SETTINGS, key, section), need, tour)
+
+/** Everything the ball can explain, in the order of the tour. */
+val HELPS: List<Help> = listOf(
+    Help("menu", "start", R.string.h_menu, Pointer(R.string.h_menu_tv, Spot.MAIN, MENU), Pointer(R.string.h_menu_ph, Spot.MAIN, MENU), tour = always),
+    Help("holdcard", "start", R.string.h_holdcard, Pointer(R.string.h_holdcard_tv, Spot.MAIN, FIRST, act = HOLD), null, TITLES, tour = { !it.channels }),
+    set("startlast", "start", R.string.h_startlast, R.string.h_startlast_tv, R.string.h_startlast_ph, "playback", "startLast", CHANNELS),
+    set("profiles", "start", R.string.h_profiles, R.string.h_profiles_tv, R.string.h_profiles_tv, "profiles", "add"),
+
+    Help("zap", "live", R.string.h_zap, Pointer(R.string.h_zap_tv, Spot.PLAY_LIVE, act = UP_DOWN), Pointer(R.string.h_zap_ph, Spot.PLAY_LIVE, "channels"), CHANNELS, always),
+    Help("chlist", "live", R.string.h_chlist, Pointer(R.string.h_chlist_tv, Spot.PLAY_LIVE, act = LEFT), null, CHANNELS),
+    Help("last", "live", R.string.h_last, Pointer(R.string.h_last_tv, Spot.PLAY_LIVE, act = HOLD), Pointer(R.string.h_last_ph, Spot.PLAY_LIVE, "last"), CHANNELS, always),
+    Help("station", "live", R.string.h_station, Pointer(R.string.h_station_tv, Spot.LIVE, FIRST, act = HOLD), Pointer(R.string.h_station_ph, Spot.LIVE, FIRST, act = HOLD), CHANNELS, always),
+    Help("pauselive", "live", R.string.h_pauselive, Pointer(R.string.h_pauselive_tv, Spot.PLAY_LIVE, "toggle"), Pointer(R.string.h_pauselive_ph, Spot.PLAY_LIVE, "toggle"), CHANNELS),
+    Help("now", "live", R.string.h_now, Pointer(R.string.h_now_tv, Spot.NOW, FIRST), Pointer(R.string.h_now_tv, Spot.NOW, FIRST), GUIDE),
+    Help("remind", "live", R.string.h_remind, Pointer(R.string.h_remind_tv, Spot.GUIDE, FIRST), Pointer(R.string.h_remind_ph, Spot.GUIDE, FIRST), GUIDE, always),
+    Help("catchup", "live", R.string.h_catchup, Pointer(R.string.h_catchup_tv, Spot.STATION, "past"), Pointer(R.string.h_catchup_tv, Spot.STATION, "past"), PAST),
+
+    Help("tracks", "player", R.string.h_tracks, Pointer(R.string.h_tracks_tv, Spot.PLAY_FILM, "tracks"), Pointer(R.string.h_tracks_ph, Spot.PLAY_FILM, "tracks")),
+    Help("seek", "player", R.string.h_seek, Pointer(R.string.h_seek_tv, Spot.PLAY_FILM, act = RIGHT), Pointer(R.string.h_seek_ph, Spot.PLAY_FILM, act = TWICE), TITLES),
+    Help("slide", "player", R.string.h_slide, null, Pointer(R.string.h_slide_ph, Spot.PLAY_FILM, act = SLIDE), tour = always),
+    Help("lock", "player", R.string.h_lock, null, Pointer(R.string.h_lock_ph, Spot.PLAY_FILM, "lock")),
+    Help("pip", "player", R.string.h_pip, null, Pointer(R.string.h_pip_ph, Spot.PLAY_FILM)),
+    Help("sleep", "player", R.string.h_sleep, Pointer(R.string.h_sleep_tv, Spot.PLAY_FILM, "sleep"), Pointer(R.string.h_sleep_ph, Spot.PLAY_FILM, "sleep")),
+    Help("next", "player", R.string.h_next, Pointer(R.string.h_next_tv, Spot.TITLE, "lead"), Pointer(R.string.h_next_tv, Spot.TITLE, "lead"), SERIES),
+
+    Help("multi", "multi", R.string.h_multi, Pointer(R.string.h_multi_tv, Spot.PLAY_LIVE, "multi"), Pointer(R.string.h_multi_ph, Spot.PLAY_LIVE, "multi")),
+    Help("multibig", "multi", R.string.h_multibig, Pointer(R.string.h_multibig_tv, Spot.MULTI), Pointer(R.string.h_multibig_ph, Spot.MULTI)),
+
+    Help("match", "find", R.string.h_match, Pointer(R.string.h_match_tv, Spot.SEARCH, "field"), Pointer(R.string.h_match_ph, Spot.SEARCH, "field"), GUIDE, always),
+    Help("voice", "find", R.string.h_voice, Pointer(R.string.h_voice_tv, Spot.SEARCH, "end"), Pointer(R.string.h_voice_ph, Spot.SEARCH, "end")),
+    Help("similar", "find", R.string.h_similar, Pointer(R.string.h_similar_tv, Spot.TITLE), Pointer(R.string.h_similar_ph, Spot.TITLE), TITLES),
+
+    Help("fav", "yours", R.string.h_fav, Pointer(R.string.h_fav_tv, Spot.TITLE, "fav"), Pointer(R.string.h_fav_ph, Spot.TITLE, "fav")),
+    Help("lists", "yours", R.string.h_lists, Pointer(R.string.h_lists_tv, Spot.TITLE, "lists"), Pointer(R.string.h_lists_tv, Spot.TITLE, "lists")),
+    set("cats", "yours", R.string.h_cats, R.string.h_cats_tv, R.string.h_cats_tv, "catalogue", FIRST),
+    Help("hide", "yours", R.string.h_hide, Pointer(R.string.h_hide_tv, Spot.STATION, "hide"), Pointer(R.string.h_hide_tv, Spot.STATION, "hide"), CHANNELS),
+    Help("look", "yours", R.string.h_look, Pointer(R.string.h_look_tv, Spot.SETTINGS, "view", "look"), Pointer(R.string.h_look_ph, Spot.SETTINGS, "style", "look"), tour = always),
+    set("subsize", "yours", R.string.h_subsize, R.string.h_subsize_tv, R.string.h_subsize_ph, "playback", "size"),
+    Help("shelf", "yours", R.string.h_shelf, Pointer(R.string.h_shelf_tv, Spot.SETTINGS, "shelf", "privacy"), null),
+
+    set("addfiles", "files", R.string.h_addfiles, R.string.h_addfiles_tv, R.string.h_addfiles_ph, "profiles", "add"),
+    set("sharefiles", "files", R.string.h_sharefiles, R.string.h_sharefiles_tv, R.string.h_sharefiles_ph, "catalogue", "places", Need.FILES),
+
+    Help("send", "devices", R.string.h_send, Pointer(R.string.h_send_tv, Spot.SETTINGS, "phones", "playback"), Pointer(R.string.h_send_ph, Spot.PLAY_FILM, "share"), tour = always),
+    Help("arrive", "devices", R.string.h_arrive, Pointer(R.string.h_arrive_tv, Spot.SETTINGS, "arrival", "playback"), null),
+    set("sync", "devices", R.string.h_sync, R.string.h_sync_tv, R.string.h_sync_tv, "playback", "sync", SYNC),
+    set("move", "devices", R.string.h_move, R.string.h_move_tv, R.string.h_move_ph, "profiles", "export"),
+    Help("calendar", "devices", R.string.h_calendar, Pointer(R.string.h_calendar_tv, Spot.SETTINGS, "sync", "playback"), Pointer(R.string.h_calendar_ph, Spot.SETTINGS, "calendar", "playback"), GUIDE),
+
+    set("pin", "private", R.string.h_pin, R.string.h_pin_tv, R.string.h_pin_tv, "privacy", "pin"),
+    set("clear", "private", R.string.h_clear, R.string.h_clear_tv, R.string.h_clear_tv, "privacy", "clear"),
+    set("art", "private", R.string.h_art, R.string.h_art_tv, R.string.h_art_tv, "privacy", "art"),
+
+    set("busy", "trouble", R.string.h_busy, R.string.h_busy_tv, R.string.h_busy_tv, "profiles", "close", XTREAM),
+    set("sound", "trouble", R.string.h_sound, R.string.h_sound_tv, R.string.h_sound_tv, "playback", "decode"),
+    Help("rate", "trouble", R.string.h_rate, Pointer(R.string.h_rate_tv, Spot.SETTINGS, "rate", "playback"), null),
+    set("refresh", "trouble", R.string.h_refresh, R.string.h_refresh_tv, R.string.h_refresh_tv, "catalogue", "refresh", SOURCE),
+)
+
+fun helps(has: Has, touch: Boolean): List<Help> = HELPS.filter { it.need in has && (if (touch) it.phone else it.tv) != null }
+fun tour(has: Has, touch: Boolean): List<Help> = helps(has, touch).filter { it.tour(has) }
