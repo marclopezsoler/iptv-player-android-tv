@@ -39,7 +39,7 @@ for l, t in T.items():
     v["alternates"] = "\n".join(f'<link rel="alternate" hreflang="{"zh-Hans" if x == "zh" else x}" href="{url(x)}">' for x in T) + f'\n<link rel="alternate" hreflang="x-default" href="{url("en")}">'
     v["languages"] = " ".join(f'<a href="{"/" if x == "en" else f"/{x}/"}" lang="{x}" hreflang="{x}" data-lang="{x}"{" aria-current=page" if x == l else ""}>{NAMES[x]}</a>' for x in T)
     v["ld"] = json.dumps({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Stream", "description": t["desc"], "url": url(l), "inLanguage": l, "keywords": t["keys"], "alternateName": "Stream IPTV player", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 9+, Android TV 9+, Google TV",
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": True, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": APK, "sameAs": REPO, "image": SITE + "/site/share.jpg", "screenshot": [f"{SITE}/images/{x}.jpg" for x in ("home", "live", "guide", "films")],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "isAccessibleForFree": True, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": APK, "sameAs": REPO, "image": SITE + "/site/share.jpg?2", "screenshot": [f"{SITE}/images/{x}.jpg" for x in ("home", "live", "guide", "films")],
         "author": {"@type": "Person", "name": "Marc López", "url": "https://marclopez.xyz"}}, ensure_ascii=False)
     v.update(base="/" if l == "en" else f"/{l}/", url=url(l), htmllang="zh-Hans" if l == "zh" else l, code_=l, repo=REPO, apk=APK, version=VERSION, date=DATE, sha=SHA, langs=json.dumps(list(T)))
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], page)

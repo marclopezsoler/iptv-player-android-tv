@@ -1,9 +1,9 @@
 # The character and its film for the app. Run: python3 tools/lens_app.py app/src/main/res/drawable-nodpi/lens.webp 55
 import os, subprocess, sys, numpy as np
 from PIL import Image
-root=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","").replace("\\","/"); W,H=586,172; FPS=12
+root=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","").replace("\\","/"); W,H=586,186; FPS=12
 hero=Image.open(root+"docs/site/hero.webp").convert("RGBA")
-base=np.asarray(hero.convert("RGB").crop((202,497,1300,819)).resize((W,H),Image.LANCZOS)).astype(np.float32)
+base=np.asarray(hero.convert("RGB").crop((169,453,1331,822)).resize((W,H),Image.LANCZOS)).astype(np.float32)
 mask=Image.open(root+"docs/site/lens.webp").convert("RGBA").getchannel("A").resize((W,H),Image.LANCZOS)
 raw=subprocess.run(["ffmpeg","-v","error","-i",root+"docs/site/lens.mp4","-vf",f"fps={FPS},scale={W}:{H}:in_color_matrix=bt709","-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True,check=True).stdout
 fr=np.frombuffer(raw,np.uint8).reshape(-1,H,W,3).astype(np.float32); out=[]

@@ -1,4 +1,4 @@
-<img src="docs/site/icon.png" width="96" alt="Stream logo: a white plush ball in red and blue 3D glasses">
+<img src="docs/site/icon.png" width="96" alt="Stream logo: a white ball in red and blue 3D glasses">
 
 # Stream
 

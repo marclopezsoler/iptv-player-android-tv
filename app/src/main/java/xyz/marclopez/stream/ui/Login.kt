@@ -152,7 +152,7 @@ fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>) {
     }, if (Hand.phone) Modifier.padding(horizontal = Side) else Modifier.verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp), Arrangement.Top)
 }
 
-/** The plush ball, with a film playing on its glasses. The film stays off when the TV has animations turned off. */
+/** The ball, with a film playing on its glasses. The film stays off when the TV has animations turned off. */
 @Composable
 private fun Character(modifier: Modifier) = Box(modifier) {
     Image(painterResource(R.drawable.ball), null, Modifier.fillMaxSize())
@@ -164,7 +164,7 @@ private fun Character(modifier: Modifier) = Box(modifier) {
         film?.let { f ->
             DisposableEffect(f) { f.start(); onDispose { f.stop() } }
             // Where the lenses are in the picture of the ball
-            AndroidView({ ImageView(it).apply { scaleType = ImageView.ScaleType.FIT_XY; isFocusable = false; setImageDrawable(f) } }, Modifier.offset(53.9.dp, 132.5.dp).size(292.8.dp, 85.9.dp))
+            AndroidView({ ImageView(it).apply { scaleType = ImageView.ScaleType.FIT_XY; isFocusable = false; setImageDrawable(f) } }, Modifier.offset(45.1.dp, 120.8.dp).size(309.9.dp, 98.4.dp))
         }
     }
 }
