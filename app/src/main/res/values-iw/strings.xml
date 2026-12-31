@@ -360,4 +360,19 @@
     <string name="remind_desc">לוחצים על הפעמון ובוחרים התראה, יומן אחד או כמה.</string>
     <string name="calendar_local">רק בטלפון הזה</string>
     <string name="calendar_note">מפעילים את היומנים שרוצים להשתמש בהם. כשמגדירים תזכורת בטלפון הזה, בוחרים לאן היא תגיע. תזכורות מהטלוויזיה מגיעות לכולם.</string>
+    <string name="move_out">ייצוא</string>
+    <string name="move_out_desc">הפרופילים שלך עם פרטי ההתחברות, מועדפים, רשימות, היסטוריה והגדרות, להעברה למכשיר אחר</string>
+    <string name="move_left_out">לא כלול: סרטונים שבמכשיר הזה, מכשירים מותאמים ויומנים.</string>
+    <string name="move_in">ייבוא</string>
+    <string name="move_in_desc">העבירו הכול ממכשיר אחר או מקובץ</string>
+    <string name="move_device">עם מכשיר אחר</string>
+    <string name="move_file">עם קובץ</string>
+    <string name="move_send_help">במכשיר השני, פתחו את Stream ובחרו %1$s &gt; %2$s. שניהם חייבים להיות באותה רשת Wi-Fi.</string>
+    <string name="move_take_help">במכשיר הישן, פתחו %1$s &gt; %2$s &gt; %3$s. שניהם חייבים להיות באותה רשת Wi-Fi.</string>
+    <string name="move_password_desc">הקובץ מכיל את פרטי ההתחברות שלכם ומוצפן בסיסמה הזאת. השתמשו ב-8 תווים לפחות ורשמו אותה: בלעדיה אף אחד לא יכול לפתוח את הקובץ, גם לא אתם.</string>
+    <string name="move_again">חזרו על הסיסמה</string>
+    <string name="move_save">שמירת הקובץ</string>
+    <string name="move_done">בוצע. הכול הועתק.</string>
+    <string name="move_failed">זה לא הצליח. שום דבר לא השתנה. נסו שוב.</string>
+    <string name="move_wrong">סיסמה שגויה או קובץ פגום. שום דבר לא השתנה.</string>
 </resources>

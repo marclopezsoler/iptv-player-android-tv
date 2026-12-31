@@ -360,4 +360,19 @@
     <string name="remind_desc">Tryk på klokken, og vælg en besked, en kalender eller flere.</string>
     <string name="calendar_local">Kun på denne telefon</string>
     <string name="calendar_note">Slå de kalendere til, du vil bruge. Når du laver en påmindelse på denne telefon, vælger du, hvor den skal hen. Dem fra tv\'et kommer i alle disse.</string>
+    <string name="move_out">Eksportér</string>
+    <string name="move_out_desc">Dine profiler med login, favoritter, lister, historik og indstillinger, så du kan flytte dem til en anden enhed</string>
+    <string name="move_left_out">Ikke med: videoer på denne enhed, parrede enheder og kalendere.</string>
+    <string name="move_in">Importér</string>
+    <string name="move_in_desc">Hent alt fra en anden enhed eller en fil</string>
+    <string name="move_device">Med en anden enhed</string>
+    <string name="move_file">Med en fil</string>
+    <string name="move_send_help">Åbn Stream på den anden enhed, og vælg %1$s &gt; %2$s. Begge skal være på samme Wi-Fi.</string>
+    <string name="move_take_help">Åbn %1$s &gt; %2$s &gt; %3$s på den gamle enhed. Begge skal være på samme Wi-Fi.</string>
+    <string name="move_password_desc">Filen indeholder dine login og krypteres med denne adgangskode. Brug mindst 8 tegn, og skriv den ned: Uden den kan ingen åbne filen, heller ikke dig.</string>
+    <string name="move_again">Gentag adgangskoden</string>
+    <string name="move_save">Gem filen</string>
+    <string name="move_done">Færdig. Alt er kopieret.</string>
+    <string name="move_failed">Det lykkedes ikke. Intet blev ændret. Prøv igen.</string>
+    <string name="move_wrong">Forkert adgangskode eller beskadiget fil. Intet blev ændret.</string>
 </resources>

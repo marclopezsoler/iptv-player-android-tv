@@ -64,7 +64,7 @@ suspend fun StreamApp.find(p: Profile, h: Handed): Route? {
 }
 
 @Composable
-private fun SameNumber(m: ScreenMemory, a: Asking) {
+internal fun SameNumber(m: ScreenMemory, a: Asking) {
     Text(a.name, style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     LeftToRight { Text(a.number.take(3) + " " + a.number.drop(3), Modifier.padding(vertical = 4.dp), style = Type.display(if (Hand.phone) 38 else 64).copy(letterSpacing = 2.sp)) }
     Text(stringResource(R.string.same_number), Modifier.padding(bottom = 16.dp), style = Type.row)

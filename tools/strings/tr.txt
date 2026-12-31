@@ -359,3 +359,18 @@ remind_phone|Bu telefonda bildirim
 remind_desc|Zile basın ve bildirim, bir takvim ya da birkaçını seçin.
 calendar_local|Yalnızca bu telefonda
 calendar_note|Kullanmak istediğiniz takvimleri açın. Bu telefonda hatırlatıcı kurarken nereye gideceğini seçersiniz. TV'de kurulanlar bunların hepsine gider.
+move_out|Dışa aktar
+move_out_desc|Giriş bilgileriyle profilleriniz, favoriler, listeler, geçmiş ve ayarlar; başka bir cihaza taşımak için
+move_left_out|Dahil değil: bu cihazdaki videolar, eşleştirilmiş cihazlar ve takvimler.
+move_in|İçe aktar
+move_in_desc|Her şeyi başka bir cihazdan veya dosyadan getirin
+move_device|Başka bir cihazla
+move_file|Bir dosyayla
+move_send_help|Diğer cihazda Stream’i açın ve %1$s > %2$s seçin. İkisi de aynı Wi-Fi ağında olmalı.
+move_take_help|Eski cihazda %1$s > %2$s > %3$s bölümünü açın. İkisi de aynı Wi-Fi ağında olmalı.
+move_password_desc|Dosya giriş bilgilerinizi içerir ve bu parolayla şifrelenir. En az 8 karakter kullanın ve bir yere yazın: o olmadan dosyayı kimse açamaz, siz bile.
+move_again|Parolayı tekrarlayın
+move_save|Dosyayı kaydet
+move_done|Tamam. Her şey kopyalandı.
+move_failed|Olmadı. Hiçbir şey değişmedi. Tekrar deneyin.
+move_wrong|Yanlış parola veya bozuk dosya. Hiçbir şey değişmedi.

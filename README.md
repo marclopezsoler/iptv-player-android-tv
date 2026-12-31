@@ -58,6 +58,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 ## Features
 
 - **Sync between devices**: start a film on one screen and continue on another. Favourites, lists, history and where you stopped are kept alike over your own Wi-Fi, with no server and no account. Off by default; [how to turn it on](#sync-between-devices)
+- **Export and import**: take everything to a new device before you get rid of the old one: profiles with their logins, favourites, lists, history and settings. Straight over your Wi-Fi, or as a file encrypted with your password; [how](#move-to-another-device)
 - **My files**: play your own films and series from a computer or NAS at home, from the phone or TV itself, or from a USB drive, and share them between your devices; [how to set it up](#my-files)
 - **PIN lock**: choose what needs a PIN, from a whole category to a single film, series or channel. One PIN opens everything, and leaving the app locks it again. Off by default; [how it works](#pin-lock)
 - **Favourites on every screen**: Films, Series and Live each start with their own
@@ -122,6 +123,24 @@ Open Stream and choose one of five ways in. Add more later in Settings; each one
 - If it does not connect, Stream says why. Check capital letters, the number after the colon, and whether your plan allows more than one device at once.
 
 Stream does not sell or hand out accounts.
+
+## Move to another device
+
+Straight from one device to the other, with both on the same Wi-Fi:
+
+1. On the new device, open Stream and choose Import > With another device. It is on the first screen, and in Settings.
+2. On the old one, open Settings > Export > With another device and choose the new one.
+3. Compare the six digits and confirm on both.
+
+Or with a file: Settings > Export > With a file. Choose a password of at least 8 characters and where to save the file, such as Downloads or a USB stick. On the new device, choose Import > With a file. Some TVs have no window for choosing files; there, only the first way is offered.
+
+- **Write the password down.** Without it nobody can open the file, and we cannot help: there is no other key.
+- Included: profiles with their logins, playlists, favourites, lists, history, where you stopped, reminders, category order, locks, the PIN and settings.
+- Not included: films stored on the device itself, paired devices, calendars and the language. The catalogue loads again from your provider.
+- With a PIN, exporting asks for it first. On a device without one, the PIN comes along, so what was locked stays locked.
+- Importing adds and never removes. If the same account is already there, the two are joined.
+- Both devices need Stream 2.12.0 or later.
+- The old device keeps everything. Before you sell it or give it away, reset it, or delete the app's data.
 
 ## Sync between devices
 
@@ -275,6 +294,7 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
 - "Play on TV" goes straight from your phone to your TV, with nobody in between. The first time, you compare six digits on both screens; after that everything sent is encrypted. The TV can be found by other devices in your network, by its name, only while its pairing screen is open, or while Stream is open once you have paired a phone. You can remove a phone in Settings.
 - "Sync between devices" is off until you pair two devices for it, with the same six digits and the same encryption, and there is no server in between. Only profiles with the same provider and user name are synced, so everybody who uses that login shares one history. M3U playlists are not synced. While it is on, a TV keeps a small part of Stream running after you close the app, to answer your other devices, and a phone looks for your TVs about every 15 minutes, only while it is on a Wi-Fi where it has synced before. On any other it neither looks for your devices nor answers them, unless you open the sync screen or "Play on TV" there. A network is recognised by its router's address, its range and its domain, because Android tells the name of a Wi-Fi only to apps that may know your location. Another network with the same three cannot be told apart. "Close session" stops it from answering.
+- "Export" holds your logins, so it never leaves the device unencrypted. A file is encrypted with AES-256-GCM and a key made from your password (PBKDF2, 600,000 rounds); any change to it is noticed. Straight to another device, the two compare six digits each time, use a new key once and do not remember each other. A device can be found for this, under a random number and with its name, only while its import screen is open.
 - Nobody has to update. Older versions keep playing, and keep pairing and syncing with newer ones: the tests run what 2.5, 2.7 and 2.9.2 really used against the current code.
 - Updates are never looked for on their own. The file has to be signed with the same key as the app you have, and Android asks you before installing it.
 - Reminders are kept on the device, and go to your other devices only if you turn on syncing. A notification for something behind the PIN names neither programme nor channel. Adding them to a calendar is off by default. If you turn it on, Android asks you for access to the calendars on the phone. Stream reads their names and accounts to let you choose, looks there for the same event so as not to add it twice, and writes the programme, the channel and the guide's description. If a calendar belongs to an account, such as Google's, that account gets them too, and so does everybody you share it with. Nothing behind the PIN, no adult channels and no hidden categories are written. Removing a reminder before it starts, or turning this off, removes the event. Your last eight searches per profile stay on the device, and "Clear viewing history" also deletes them.

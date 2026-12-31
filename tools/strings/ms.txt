@@ -359,3 +359,18 @@ remind_phone|Pemberitahuan pada telefon ini
 remind_desc|Tekan loceng dan pilih pemberitahuan, satu kalendar atau beberapa.
 calendar_local|Hanya pada telefon ini
 calendar_note|Hidupkan kalendar yang anda mahu gunakan. Apabila menetapkan peringatan pada telefon ini, anda memilih ke mana ia pergi. Yang ditetapkan pada TV masuk ke semua kalendar ini.
+move_out|Eksport
+move_out_desc|Profil anda dengan log masuk, kegemaran, senarai, sejarah dan tetapan, untuk dipindahkan ke peranti lain
+move_left_out|Tidak termasuk: video pada peranti ini, peranti berpasangan dan kalendar.
+move_in|Import
+move_in_desc|Bawa semuanya dari peranti lain atau fail
+move_device|Dengan peranti lain
+move_file|Dengan fail
+move_send_help|Pada peranti lain, buka Stream dan pilih %1$s > %2$s. Kedua-duanya mesti berada pada Wi-Fi yang sama.
+move_take_help|Pada peranti lama, buka %1$s > %2$s > %3$s. Kedua-duanya mesti berada pada Wi-Fi yang sama.
+move_password_desc|Fail ini mengandungi log masuk anda dan disulitkan dengan kata laluan ini. Gunakan sekurang-kurangnya 8 aksara dan tuliskannya: tanpanya tiada sesiapa boleh membuka fail ini, termasuk anda.
+move_again|Ulang kata laluan
+move_save|Simpan fail
+move_done|Selesai. Semuanya telah disalin.
+move_failed|Tidak berjaya. Tiada apa-apa berubah. Cuba lagi.
+move_wrong|Kata laluan salah atau fail rosak. Tiada apa-apa berubah.

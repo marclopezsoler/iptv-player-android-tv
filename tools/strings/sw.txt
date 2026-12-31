@@ -359,3 +359,18 @@ remind_phone|Arifa kwenye simu hii
 remind_desc|Bonyeza kengele uchague arifa, kalenda moja au kadhaa.
 calendar_local|Kwenye simu hii tu
 calendar_note|Washa kalenda unazotaka kutumia. Ukiweka kikumbusho kwenye simu hii, unachagua kiende wapi. Vilivyowekwa kwenye TV huenda kwenye zote hizi.
+move_out|Hamisha nje
+move_out_desc|Wasifu wako pamoja na taarifa za kuingia, vipendwa, orodha, historia na mipangilio, ili kuhamishia kifaa kingine
+move_left_out|Haijumuishi: video zilizo kwenye kifaa hiki, vifaa vilivyooanishwa na kalenda.
+move_in|Leta ndani
+move_in_desc|Leta kila kitu kutoka kifaa kingine au faili
+move_device|Kwa kifaa kingine
+move_file|Kwa faili
+move_send_help|Kwenye kifaa kingine, fungua Stream na uchague %1$s > %2$s. Vyote viwili lazima viwe kwenye Wi-Fi moja.
+move_take_help|Kwenye kifaa cha zamani, fungua %1$s > %2$s > %3$s. Vyote viwili lazima viwe kwenye Wi-Fi moja.
+move_password_desc|Faili ina taarifa zako za kuingia na imesimbwa kwa nenosiri hili. Tumia angalau herufi 8 na uliandike: bila hilo hakuna anayeweza kufungua faili, hata wewe.
+move_again|Rudia nenosiri
+move_save|Hifadhi faili
+move_done|Imekamilika. Kila kitu kimenakiliwa.
+move_failed|Haikufaulu. Hakuna kilichobadilishwa. Jaribu tena.
+move_wrong|Nenosiri si sahihi au faili imeharibika. Hakuna kilichobadilishwa.

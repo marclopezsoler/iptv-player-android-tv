@@ -1,5 +1,6 @@
 package xyz.marclopez.stream.share
 
+import xyz.marclopez.stream.catalog.Crate
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -80,6 +81,7 @@ object Link {
     private const val SYNC = "stream sync 1"
     private const val PLACES = "stream places 1"
     private const val READ = "stream read 1"
+    private const val MOVE = "stream move 1"
     private const val LARGEST = 8192
     /** Packed, and unpacked: years of watching fit, and a broken or hostile device cannot fill the memory. */
     private const val PAGE = 4 shl 20
@@ -156,6 +158,37 @@ object Link {
         if (b.size < 28) throw GeneralSecurityException("too short")
         init(Cipher.DECRYPT_MODE, k, GCMParameterSpec(128, b, 0, 12)); updateAAD(way.toByteArray()); doFinal(b, 12, b.size - 12)
     }
+
+    /**
+     * Hands over everything: the two compare the six digits, and the key they then have is used for this and nothing else.
+     * True once the other side has read it to the end and put it away.
+     */
+    suspend fun give(s: Socket, me: Me, confirm: suspend (String, String) -> Boolean, pack: suspend (java.io.OutputStream) -> Unit): Boolean {
+        val p = pair(s, me, true, confirm) ?: return false
+        val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
+        val part = nonce()
+        o.put(part); val k = session(p, part, i.take())
+        val out = s.getOutputStream().buffered(1 shl 16)
+        withContext(Dispatchers.IO) { Crate.write(out, crate(k), MOVE.toByteArray()) { to -> kotlinx.coroutines.runBlocking { pack(to) } } }
+        out.flush()
+        // It may have a large playlist to write down first.
+        s.soTimeout = 5 * 60_000
+        return open(k, "moved", i.take()).contentEquals(byteArrayOf(1))
+    }
+
+    /** The other end of [give]. Null when the sides did not agree. */
+    suspend fun take(s: Socket, me: Me, confirm: suspend (String, String) -> Boolean, unpack: suspend (java.io.InputStream) -> Unit): Boolean? {
+        val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
+        if (String(i.take()) != PAIR) return null
+        val p = pair(s, me, false, confirm) ?: return null
+        val part = i.take(); val mine = nonce()
+        o.put(mine); val k = session(p, part, mine)
+        s.soTimeout = 60_000
+        unpack(Crate.read(s.getInputStream(), crate(k), MOVE.toByteArray()))
+        o.put(seal(k, "moved", byteArrayOf(1)))
+        return true
+    }
+    private fun crate(k: SecretKeySpec) = SecretKeySpec(mac(k.encoded, "crate".toByteArray()), "AES")
 
     /** From the phone. */
     fun send(s: Socket, me: Me, tv: Paired, what: Handed): Answer {

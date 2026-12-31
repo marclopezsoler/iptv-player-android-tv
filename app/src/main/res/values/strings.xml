@@ -361,4 +361,19 @@
     <string name="remind_desc">Press the bell and choose a notification, a calendar or several of them.</string>
     <string name="calendar_local">Only on this phone</string>
     <string name="calendar_note">Turn on the calendars you want to use. When you set a reminder on this phone, you choose where it goes. Those set on the TV go to all of these.</string>
+    <string name="move_out">Export</string>
+    <string name="move_out_desc">Your profiles with their logins, favourites, lists, history and settings, to move to another device</string>
+    <string name="move_left_out">Not included: videos stored on this device, paired devices and calendars.</string>
+    <string name="move_in">Import</string>
+    <string name="move_in_desc">Bring everything over from another device or a file</string>
+    <string name="move_device">With another device</string>
+    <string name="move_file">With a file</string>
+    <string name="move_send_help">On the other device, open Stream and choose %1$s &gt; %2$s. Both must be on the same Wi-Fi.</string>
+    <string name="move_take_help">On the old device, open %1$s &gt; %2$s &gt; %3$s. Both must be on the same Wi-Fi.</string>
+    <string name="move_password_desc">The file holds your logins and is encrypted with this password. Use at least 8 characters and write it down: without it nobody can open the file, not even you.</string>
+    <string name="move_again">Repeat the password</string>
+    <string name="move_save">Save the file</string>
+    <string name="move_done">Done. Everything has been copied.</string>
+    <string name="move_failed">That did not work. Nothing was changed. Try again.</string>
+    <string name="move_wrong">Wrong password, or the file is damaged. Nothing was changed.</string>
 </resources>

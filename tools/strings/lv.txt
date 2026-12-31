@@ -359,3 +359,18 @@ remind_phone|Paziņojums šajā tālrunī
 remind_desc|Nospiediet zvaniņu un izvēlieties paziņojumu, kalendāru vai vairākus.
 calendar_local|Tikai šajā tālrunī
 calendar_note|Ieslēdziet kalendārus, kurus vēlaties izmantot. Iestatot atgādinājumu šajā tālrunī, izvēlaties, kur tas nonāk. Televizorā iestatītie nonāk visos šajos.
+move_out|Eksportēt
+move_out_desc|Jūsu profili ar pieteikšanās datiem, izlase, saraksti, vēsture un iestatījumi pārcelšanai uz citu ierīci
+move_left_out|Nav iekļauts: video šajā ierīcē, savienotās ierīces un kalendāri.
+move_in|Importēt
+move_in_desc|Pārnesiet visu no citas ierīces vai faila
+move_device|Ar citu ierīci
+move_file|Ar failu
+move_send_help|Otrā ierīcē atveriet Stream un izvēlieties %1$s > %2$s. Abām jābūt vienā Wi-Fi tīklā.
+move_take_help|Vecajā ierīcē atveriet %1$s > %2$s > %3$s. Abām jābūt vienā Wi-Fi tīklā.
+move_password_desc|Failā ir jūsu pieteikšanās dati, un tas tiek šifrēts ar šo paroli. Izmantojiet vismaz 8 rakstzīmes un pierakstiet to: bez tās failu nevar atvērt neviens, pat ne jūs.
+move_again|Atkārtojiet paroli
+move_save|Saglabāt failu
+move_done|Gatavs. Viss ir nokopēts.
+move_failed|Neizdevās. Nekas netika mainīts. Mēģiniet vēlreiz.
+move_wrong|Nepareiza parole vai bojāts fails. Nekas netika mainīts.

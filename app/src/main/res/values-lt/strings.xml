@@ -360,4 +360,19 @@
     <string name="remind_desc">Paspauskite varpelį ir pasirinkite pranešimą, kalendorių arba kelis.</string>
     <string name="calendar_local">Tik šiame telefone</string>
     <string name="calendar_note">Įjunkite kalendorius, kuriuos norite naudoti. Nustatydami priminimą šiame telefone, pasirenkate, kur jis pateks. Nustatyti televizoriuje patenka į visus šiuos.</string>
+    <string name="move_out">Eksportuoti</string>
+    <string name="move_out_desc">Jūsų profiliai su prisijungimo duomenimis, mėgstami, sąrašai, istorija ir nustatymai perkelti į kitą įrenginį</string>
+    <string name="move_left_out">Neįtraukta: šiame įrenginyje esantys vaizdo įrašai, susieti įrenginiai ir kalendoriai.</string>
+    <string name="move_in">Importuoti</string>
+    <string name="move_in_desc">Perkelkite viską iš kito įrenginio arba failo</string>
+    <string name="move_device">Su kitu įrenginiu</string>
+    <string name="move_file">Su failu</string>
+    <string name="move_send_help">Kitame įrenginyje atidarykite „Stream“ ir pasirinkite %1$s &gt; %2$s. Abu turi būti tame pačiame „Wi-Fi“ tinkle.</string>
+    <string name="move_take_help">Senajame įrenginyje atidarykite %1$s &gt; %2$s &gt; %3$s. Abu turi būti tame pačiame „Wi-Fi“ tinkle.</string>
+    <string name="move_password_desc">Faile yra jūsų prisijungimo duomenys, jis šifruojamas šiuo slaptažodžiu. Naudokite bent 8 simbolius ir užsirašykite: be jo failo negalės atidaryti niekas, net jūs.</string>
+    <string name="move_again">Pakartokite slaptažodį</string>
+    <string name="move_save">Išsaugoti failą</string>
+    <string name="move_done">Atlikta. Viskas nukopijuota.</string>
+    <string name="move_failed">Nepavyko. Niekas nepakeista. Bandykite dar kartą.</string>
+    <string name="move_wrong">Neteisingas slaptažodis arba sugadintas failas. Niekas nepakeista.</string>
 </resources>

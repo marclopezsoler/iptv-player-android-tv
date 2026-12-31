@@ -360,4 +360,19 @@
     <string name="remind_desc">Tekan lonceng, lalu pilih notifikasi, satu kalender, atau beberapa.</string>
     <string name="calendar_local">Hanya di ponsel ini</string>
     <string name="calendar_note">Aktifkan kalender yang ingin digunakan. Saat menyetel pengingat di ponsel ini, Anda memilih ke mana pengingat itu masuk. Yang disetel di TV masuk ke semua kalender ini.</string>
+    <string name="move_out">Ekspor</string>
+    <string name="move_out_desc">Profil Anda beserta login, favorit, daftar, riwayat, dan pengaturan, untuk dipindahkan ke perangkat lain</string>
+    <string name="move_left_out">Tidak termasuk: video di perangkat ini, perangkat yang disandingkan, dan kalender.</string>
+    <string name="move_in">Impor</string>
+    <string name="move_in_desc">Bawa semuanya dari perangkat lain atau dari file</string>
+    <string name="move_device">Dengan perangkat lain</string>
+    <string name="move_file">Dengan file</string>
+    <string name="move_send_help">Di perangkat lain, buka Stream lalu pilih %1$s &gt; %2$s. Keduanya harus berada di Wi-Fi yang sama.</string>
+    <string name="move_take_help">Di perangkat lama, buka %1$s &gt; %2$s &gt; %3$s. Keduanya harus berada di Wi-Fi yang sama.</string>
+    <string name="move_password_desc">File ini berisi login Anda dan dienkripsi dengan kata sandi ini. Gunakan minimal 8 karakter dan catat: tanpanya tidak ada yang bisa membuka file, termasuk Anda.</string>
+    <string name="move_again">Ulangi kata sandi</string>
+    <string name="move_save">Simpan file</string>
+    <string name="move_done">Selesai. Semuanya telah disalin.</string>
+    <string name="move_failed">Tidak berhasil. Tidak ada yang berubah. Coba lagi.</string>
+    <string name="move_wrong">Kata sandi salah atau file rusak. Tidak ada yang berubah.</string>
 </resources>

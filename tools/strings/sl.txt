@@ -359,3 +359,18 @@ remind_phone|Obvestilo v tem telefonu
 remind_desc|Pritisnite zvonec in izberite obvestilo, koledar ali več njih.
 calendar_local|Samo v tem telefonu
 calendar_note|Vklopite koledarje, ki jih želite uporabljati. Ko nastavite opomnik v tem telefonu, izberete, kam gre. Tisti s televizorja gredo v vse te.
+move_out|Izvozi
+move_out_desc|Vaši profili s prijavami, priljubljene, seznami, zgodovina in nastavitve, za prenos v drugo napravo
+move_left_out|Ni vključeno: videi v tej napravi, seznanjene naprave in koledarji.
+move_in|Uvozi
+move_in_desc|Prenesite vse iz druge naprave ali datoteke
+move_device|Z drugo napravo
+move_file|Z datoteko
+move_send_help|V drugi napravi odprite Stream in izberite %1$s > %2$s. Obe morata biti v istem omrežju Wi-Fi.
+move_take_help|V stari napravi odprite %1$s > %2$s > %3$s. Obe morata biti v istem omrežju Wi-Fi.
+move_password_desc|Datoteka vsebuje vaše prijave in je šifrirana s tem geslom. Uporabite vsaj 8 znakov in si ga zapišite: brez njega datoteke ne more odpreti nihče, niti vi.
+move_again|Ponovite geslo
+move_save|Shrani datoteko
+move_done|Končano. Vse je kopirano.
+move_failed|Ni uspelo. Nič ni bilo spremenjeno. Poskusite znova.
+move_wrong|Napačno geslo ali poškodovana datoteka. Nič ni bilo spremenjeno.

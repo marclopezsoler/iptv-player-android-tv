@@ -359,3 +359,18 @@ remind_phone|Obavijest na ovom telefonu
 remind_desc|Pritisni zvono i odaberi obavijest, kalendar ili više njih.
 calendar_local|Samo na ovom telefonu
 calendar_note|Uključi kalendare koje želiš koristiti. Kad postaviš podsjetnik na ovom telefonu, biraš kamo ide. Oni s televizora idu u sve ove.
+move_out|Izvezi
+move_out_desc|Vaši profili s prijavama, favoriti, popisi, povijest i postavke, za prijenos na drugi uređaj
+move_left_out|Nije uključeno: videozapisi na ovom uređaju, upareni uređaji i kalendari.
+move_in|Uvezi
+move_in_desc|Prenesite sve s drugog uređaja ili iz datoteke
+move_device|S drugim uređajem
+move_file|S datotekom
+move_send_help|Na drugom uređaju otvorite Stream i odaberite %1$s > %2$s. Oba moraju biti na istom Wi-Fiju.
+move_take_help|Na starom uređaju otvorite %1$s > %2$s > %3$s. Oba moraju biti na istom Wi-Fiju.
+move_password_desc|Datoteka sadrži vaše prijave i šifrirana je ovom lozinkom. Upotrijebite najmanje 8 znakova i zapišite je: bez nje nitko ne može otvoriti datoteku, pa ni vi.
+move_again|Ponovite lozinku
+move_save|Spremi datoteku
+move_done|Gotovo. Sve je kopirano.
+move_failed|Nije uspjelo. Ništa nije promijenjeno. Pokušajte ponovno.
+move_wrong|Pogrešna lozinka ili oštećena datoteka. Ništa nije promijenjeno.

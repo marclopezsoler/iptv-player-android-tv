@@ -360,4 +360,19 @@
     <string name="remind_desc">กดกระดิ่งแล้วเลือกการแจ้งเตือน ปฏิทินเดียว หรือหลายปฏิทิน</string>
     <string name="calendar_local">เฉพาะบนโทรศัพท์เครื่องนี้</string>
     <string name="calendar_note">เปิดปฏิทินที่ต้องการใช้ เมื่อตั้งการเตือนบนโทรศัพท์เครื่องนี้ คุณเลือกได้ว่าจะให้ไปที่ไหน การเตือนที่ตั้งบนทีวีจะไปยังปฏิทินเหล่านี้ทั้งหมด</string>
+    <string name="move_out">ส่งออก</string>
+    <string name="move_out_desc">โปรไฟล์พร้อมข้อมูลเข้าสู่ระบบ รายการโปรด รายการ ประวัติ และการตั้งค่า เพื่อย้ายไปยังอุปกรณ์อื่น</string>
+    <string name="move_left_out">ไม่รวม: วิดีโอในอุปกรณ์นี้ อุปกรณ์ที่จับคู่ และปฏิทิน</string>
+    <string name="move_in">นำเข้า</string>
+    <string name="move_in_desc">นำทุกอย่างมาจากอุปกรณ์อื่นหรือไฟล์</string>
+    <string name="move_device">กับอุปกรณ์อื่น</string>
+    <string name="move_file">ด้วยไฟล์</string>
+    <string name="move_send_help">ในอุปกรณ์อีกเครื่อง เปิด Stream แล้วเลือก %1$s &gt; %2$s ทั้งสองเครื่องต้องอยู่ใน Wi-Fi เดียวกัน</string>
+    <string name="move_take_help">ในอุปกรณ์เครื่องเก่า เปิด %1$s &gt; %2$s &gt; %3$s ทั้งสองเครื่องต้องอยู่ใน Wi-Fi เดียวกัน</string>
+    <string name="move_password_desc">ไฟล์มีข้อมูลเข้าสู่ระบบของคุณและเข้ารหัสด้วยรหัสผ่านนี้ ใช้อย่างน้อย 8 ตัวอักษรและจดไว้ หากไม่มีรหัสผ่าน จะไม่มีใครเปิดไฟล์ได้ แม้แต่คุณ</string>
+    <string name="move_again">ใส่รหัสผ่านอีกครั้ง</string>
+    <string name="move_save">บันทึกไฟล์</string>
+    <string name="move_done">เสร็จแล้ว คัดลอกทุกอย่างแล้ว</string>
+    <string name="move_failed">ไม่สำเร็จ ไม่มีอะไรเปลี่ยนแปลง ลองอีกครั้ง</string>
+    <string name="move_wrong">รหัสผ่านผิดหรือไฟล์เสียหาย ไม่มีอะไรเปลี่ยนแปลง</string>
 </resources>

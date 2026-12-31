@@ -360,4 +360,19 @@
     <string name="remind_desc">Tippe auf die Glocke und wähle eine Benachrichtigung, einen oder mehrere Kalender.</string>
     <string name="calendar_local">Nur auf diesem Handy</string>
     <string name="calendar_note">Schalte die Kalender ein, die du nutzen willst. Bei einer Erinnerung auf diesem Handy wählst du, wohin sie kommt. Erinnerungen vom Fernseher kommen in alle diese Kalender.</string>
+    <string name="move_out">Exportieren</string>
+    <string name="move_out_desc">Deine Profile mit Zugangsdaten, Favoriten, Listen, Verlauf und Einstellungen, zum Umziehen auf ein anderes Gerät</string>
+    <string name="move_left_out">Nicht enthalten: Videos auf diesem Gerät, gekoppelte Geräte und Kalender.</string>
+    <string name="move_in">Importieren</string>
+    <string name="move_in_desc">Alles von einem anderen Gerät oder aus einer Datei holen</string>
+    <string name="move_device">Mit einem anderen Gerät</string>
+    <string name="move_file">Mit einer Datei</string>
+    <string name="move_send_help">Öffne Stream auf dem anderen Gerät und wähle %1$s &gt; %2$s. Beide müssen im selben WLAN sein.</string>
+    <string name="move_take_help">Öffne auf dem alten Gerät %1$s &gt; %2$s &gt; %3$s. Beide müssen im selben WLAN sein.</string>
+    <string name="move_password_desc">Die Datei enthält deine Zugangsdaten und wird mit diesem Passwort verschlüsselt. Nimm mindestens 8 Zeichen und schreib es auf: Ohne das Passwort kann niemand die Datei öffnen, auch du nicht.</string>
+    <string name="move_again">Passwort wiederholen</string>
+    <string name="move_save">Datei speichern</string>
+    <string name="move_done">Fertig. Alles wurde kopiert.</string>
+    <string name="move_failed">Das hat nicht geklappt. Es wurde nichts geändert. Versuche es noch einmal.</string>
+    <string name="move_wrong">Falsches Passwort oder beschädigte Datei. Es wurde nichts geändert.</string>
 </resources>

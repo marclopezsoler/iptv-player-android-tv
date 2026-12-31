@@ -360,4 +360,19 @@
     <string name="remind_desc">Pritisnite zvonec in izberite obvestilo, koledar ali več njih.</string>
     <string name="calendar_local">Samo v tem telefonu</string>
     <string name="calendar_note">Vklopite koledarje, ki jih želite uporabljati. Ko nastavite opomnik v tem telefonu, izberete, kam gre. Tisti s televizorja gredo v vse te.</string>
+    <string name="move_out">Izvozi</string>
+    <string name="move_out_desc">Vaši profili s prijavami, priljubljene, seznami, zgodovina in nastavitve, za prenos v drugo napravo</string>
+    <string name="move_left_out">Ni vključeno: videi v tej napravi, seznanjene naprave in koledarji.</string>
+    <string name="move_in">Uvozi</string>
+    <string name="move_in_desc">Prenesite vse iz druge naprave ali datoteke</string>
+    <string name="move_device">Z drugo napravo</string>
+    <string name="move_file">Z datoteko</string>
+    <string name="move_send_help">V drugi napravi odprite Stream in izberite %1$s &gt; %2$s. Obe morata biti v istem omrežju Wi-Fi.</string>
+    <string name="move_take_help">V stari napravi odprite %1$s &gt; %2$s &gt; %3$s. Obe morata biti v istem omrežju Wi-Fi.</string>
+    <string name="move_password_desc">Datoteka vsebuje vaše prijave in je šifrirana s tem geslom. Uporabite vsaj 8 znakov in si ga zapišite: brez njega datoteke ne more odpreti nihče, niti vi.</string>
+    <string name="move_again">Ponovite geslo</string>
+    <string name="move_save">Shrani datoteko</string>
+    <string name="move_done">Končano. Vse je kopirano.</string>
+    <string name="move_failed">Ni uspelo. Nič ni bilo spremenjeno. Poskusite znova.</string>
+    <string name="move_wrong">Napačno geslo ali poškodovana datoteka. Nič ni bilo spremenjeno.</string>
 </resources>

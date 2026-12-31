@@ -360,4 +360,19 @@
     <string name="remind_desc">ベルを押して、通知、カレンダー、または複数を選べます。</string>
     <string name="calendar_local">このスマートフォンのみ</string>
     <string name="calendar_note">使いたいカレンダーをオンにします。このスマートフォンでリマインダーを設定するときは、入れる場所を選べます。テレビで設定したものは、ここでオンにしたすべてに入ります。</string>
+    <string name="move_out">エクスポート</string>
+    <string name="move_out_desc">ログイン情報を含むプロフィール、お気に入り、リスト、履歴、設定を別の端末に移します</string>
+    <string name="move_left_out">含まれないもの：この端末内の動画、ペアリングした端末、カレンダー。</string>
+    <string name="move_in">インポート</string>
+    <string name="move_in_desc">別の端末またはファイルからすべてを取り込みます</string>
+    <string name="move_device">別の端末を使う</string>
+    <string name="move_file">ファイルを使う</string>
+    <string name="move_send_help">もう一方の端末で Stream を開き、%1$s &gt; %2$s を選んでください。両方が同じ Wi-Fi に接続されている必要があります。</string>
+    <string name="move_take_help">古い端末で %1$s &gt; %2$s &gt; %3$s を開いてください。両方が同じ Wi-Fi に接続されている必要があります。</string>
+    <string name="move_password_desc">ファイルにはログイン情報が含まれ、このパスワードで暗号化されます。8文字以上にして、書き留めておいてください。パスワードがないと、あなた自身を含め誰もファイルを開けません。</string>
+    <string name="move_again">パスワードをもう一度入力</string>
+    <string name="move_save">ファイルを保存</string>
+    <string name="move_done">完了しました。すべてコピーされました。</string>
+    <string name="move_failed">うまくいきませんでした。何も変更されていません。もう一度お試しください。</string>
+    <string name="move_wrong">パスワードが違うか、ファイルが壊れています。何も変更されていません。</string>
 </resources>

@@ -359,3 +359,18 @@ remind_phone|Notifikasi di ponsel ini
 remind_desc|Tekan lonceng, lalu pilih notifikasi, satu kalender, atau beberapa.
 calendar_local|Hanya di ponsel ini
 calendar_note|Aktifkan kalender yang ingin digunakan. Saat menyetel pengingat di ponsel ini, Anda memilih ke mana pengingat itu masuk. Yang disetel di TV masuk ke semua kalender ini.
+move_out|Ekspor
+move_out_desc|Profil Anda beserta login, favorit, daftar, riwayat, dan pengaturan, untuk dipindahkan ke perangkat lain
+move_left_out|Tidak termasuk: video di perangkat ini, perangkat yang disandingkan, dan kalender.
+move_in|Impor
+move_in_desc|Bawa semuanya dari perangkat lain atau dari file
+move_device|Dengan perangkat lain
+move_file|Dengan file
+move_send_help|Di perangkat lain, buka Stream lalu pilih %1$s > %2$s. Keduanya harus berada di Wi-Fi yang sama.
+move_take_help|Di perangkat lama, buka %1$s > %2$s > %3$s. Keduanya harus berada di Wi-Fi yang sama.
+move_password_desc|File ini berisi login Anda dan dienkripsi dengan kata sandi ini. Gunakan minimal 8 karakter dan catat: tanpanya tidak ada yang bisa membuka file, termasuk Anda.
+move_again|Ulangi kata sandi
+move_save|Simpan file
+move_done|Selesai. Semuanya telah disalin.
+move_failed|Tidak berhasil. Tidak ada yang berubah. Coba lagi.
+move_wrong|Kata sandi salah atau file rusak. Tidak ada yang berubah.

@@ -359,3 +359,18 @@ remind_phone|Powiadomienie na tym telefonie
 remind_desc|Naciśnij dzwonek i wybierz powiadomienie, kalendarz lub kilka.
 calendar_local|Tylko na tym telefonie
 calendar_note|Włącz kalendarze, których chcesz używać. Ustawiając przypomnienie na tym telefonie, wybierasz, gdzie trafi. Te z telewizora trafiają do wszystkich tych kalendarzy.
+move_out|Eksportuj
+move_out_desc|Twoje profile z danymi logowania, ulubione, listy, historia i ustawienia, do przeniesienia na inne urządzenie
+move_left_out|Bez: filmów zapisanych na tym urządzeniu, sparowanych urządzeń i kalendarzy.
+move_in|Importuj
+move_in_desc|Przenieś wszystko z innego urządzenia lub z pliku
+move_device|Z innym urządzeniem
+move_file|Z plikiem
+move_send_help|Na drugim urządzeniu otwórz Stream i wybierz %1$s > %2$s. Oba muszą być w tej samej sieci Wi-Fi.
+move_take_help|Na starym urządzeniu otwórz %1$s > %2$s > %3$s. Oba muszą być w tej samej sieci Wi-Fi.
+move_password_desc|Plik zawiera Twoje dane logowania i jest szyfrowany tym hasłem. Użyj co najmniej 8 znaków i zapisz je: bez niego nikt nie otworzy pliku, nawet Ty.
+move_again|Powtórz hasło
+move_save|Zapisz plik
+move_done|Gotowe. Wszystko zostało skopiowane.
+move_failed|Nie udało się. Nic nie zostało zmienione. Spróbuj ponownie.
+move_wrong|Błędne hasło lub uszkodzony plik. Nic nie zostało zmienione.

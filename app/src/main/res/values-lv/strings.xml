@@ -360,4 +360,19 @@
     <string name="remind_desc">Nospiediet zvaniņu un izvēlieties paziņojumu, kalendāru vai vairākus.</string>
     <string name="calendar_local">Tikai šajā tālrunī</string>
     <string name="calendar_note">Ieslēdziet kalendārus, kurus vēlaties izmantot. Iestatot atgādinājumu šajā tālrunī, izvēlaties, kur tas nonāk. Televizorā iestatītie nonāk visos šajos.</string>
+    <string name="move_out">Eksportēt</string>
+    <string name="move_out_desc">Jūsu profili ar pieteikšanās datiem, izlase, saraksti, vēsture un iestatījumi pārcelšanai uz citu ierīci</string>
+    <string name="move_left_out">Nav iekļauts: video šajā ierīcē, savienotās ierīces un kalendāri.</string>
+    <string name="move_in">Importēt</string>
+    <string name="move_in_desc">Pārnesiet visu no citas ierīces vai faila</string>
+    <string name="move_device">Ar citu ierīci</string>
+    <string name="move_file">Ar failu</string>
+    <string name="move_send_help">Otrā ierīcē atveriet Stream un izvēlieties %1$s &gt; %2$s. Abām jābūt vienā Wi-Fi tīklā.</string>
+    <string name="move_take_help">Vecajā ierīcē atveriet %1$s &gt; %2$s &gt; %3$s. Abām jābūt vienā Wi-Fi tīklā.</string>
+    <string name="move_password_desc">Failā ir jūsu pieteikšanās dati, un tas tiek šifrēts ar šo paroli. Izmantojiet vismaz 8 rakstzīmes un pierakstiet to: bez tās failu nevar atvērt neviens, pat ne jūs.</string>
+    <string name="move_again">Atkārtojiet paroli</string>
+    <string name="move_save">Saglabāt failu</string>
+    <string name="move_done">Gatavs. Viss ir nokopēts.</string>
+    <string name="move_failed">Neizdevās. Nekas netika mainīts. Mēģiniet vēlreiz.</string>
+    <string name="move_wrong">Nepareiza parole vai bojāts fails. Nekas netika mainīts.</string>
 </resources>

@@ -359,3 +359,18 @@ remind_phone|Notificação neste telemóvel
 remind_desc|Prima o sino e escolha uma notificação, um calendário ou vários.
 calendar_local|Só neste telemóvel
 calendar_note|Ative os calendários que quer usar. Ao criar um lembrete neste telemóvel, escolhe para onde vai. Os criados na TV vão para todos estes.
+move_out|Exportar
+move_out_desc|Os seus perfis com os acessos, favoritos, listas, histórico e definições, para levar para outro dispositivo
+move_left_out|Não inclui: vídeos guardados neste dispositivo, dispositivos emparelhados e calendários.
+move_in|Importar
+move_in_desc|Traga tudo de outro dispositivo ou de um ficheiro
+move_device|Com outro dispositivo
+move_file|Com um ficheiro
+move_send_help|No outro dispositivo, abra o Stream e escolha %1$s > %2$s. Os dois têm de estar na mesma rede Wi-Fi.
+move_take_help|No dispositivo antigo, abra %1$s > %2$s > %3$s. Os dois têm de estar na mesma rede Wi-Fi.
+move_password_desc|O ficheiro contém os seus acessos e é encriptado com esta palavra-passe. Use pelo menos 8 caracteres e anote-a: sem ela ninguém consegue abrir o ficheiro, nem mesmo você.
+move_again|Repita a palavra-passe
+move_save|Guardar o ficheiro
+move_done|Concluído. Foi tudo copiado.
+move_failed|Não funcionou. Nada foi alterado. Tente novamente.
+move_wrong|Palavra-passe errada ou ficheiro danificado. Nada foi alterado.

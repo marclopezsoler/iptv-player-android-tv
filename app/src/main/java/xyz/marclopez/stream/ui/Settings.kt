@@ -90,6 +90,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 }
             }
             Setting(m, "add", stringResource(R.string.add_profile), null, "", icon = Ph.Add) { nav.push(Route.Login()) }
+            Setting(m, "export", stringResource(R.string.move_out), stringResource(R.string.move_out_desc), "", icon = Ph.Swap) { app.ifOpen(nav) { nav.push(Route.Export) } }
+            Setting(m, "import", stringResource(R.string.move_in), stringResource(R.string.move_in_desc), "", icon = Ph.Down) { app.ifOpen(nav) { nav.push(Route.Import) } }
             Setting(m, "close", stringResource(R.string.close_session), stringResource(R.string.close_session_desc).takeIf { !Hand.touch }, "", icon = Ph.Leave) { app.closeSession(); nav.reset(Route.Profiles) }
         },
         if (p.login != Login.XTREAM) null else Section("account", R.string.account) {

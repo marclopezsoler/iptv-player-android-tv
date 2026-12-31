@@ -360,4 +360,19 @@
     <string name="remind_desc">Нажмите на колокольчик и выберите уведомление, один или несколько календарей.</string>
     <string name="calendar_local">Только на этом телефоне</string>
     <string name="calendar_note">Включите календари, которые хотите использовать. Создавая напоминание на этом телефоне, вы выбираете, куда оно попадёт. Напоминания с телевизора попадают во все эти календари.</string>
+    <string name="move_out">Экспорт</string>
+    <string name="move_out_desc">Ваши профили с данными для входа, избранное, списки, история и настройки для переноса на другое устройство</string>
+    <string name="move_left_out">Не входят: видео на этом устройстве, связанные устройства и календари.</string>
+    <string name="move_in">Импорт</string>
+    <string name="move_in_desc">Перенесите всё с другого устройства или из файла</string>
+    <string name="move_device">С другим устройством</string>
+    <string name="move_file">С файлом</string>
+    <string name="move_send_help">На другом устройстве откройте Stream и выберите %1$s &gt; %2$s. Оба должны быть в одной сети Wi-Fi.</string>
+    <string name="move_take_help">На старом устройстве откройте %1$s &gt; %2$s &gt; %3$s. Оба должны быть в одной сети Wi-Fi.</string>
+    <string name="move_password_desc">Файл содержит ваши данные для входа и шифруется этим паролем. Используйте не менее 8 символов и запишите его: без него файл не откроет никто, даже вы.</string>
+    <string name="move_again">Повторите пароль</string>
+    <string name="move_save">Сохранить файл</string>
+    <string name="move_done">Готово. Всё скопировано.</string>
+    <string name="move_failed">Не получилось. Ничего не изменено. Попробуйте ещё раз.</string>
+    <string name="move_wrong">Неверный пароль или файл повреждён. Ничего не изменено.</string>
 </resources>

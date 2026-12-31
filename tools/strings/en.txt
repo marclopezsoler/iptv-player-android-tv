@@ -359,3 +359,18 @@ remind_phone|Notification on this phone
 remind_desc|Press the bell and choose a notification, a calendar or several of them.
 calendar_local|Only on this phone
 calendar_note|Turn on the calendars you want to use. When you set a reminder on this phone, you choose where it goes. Those set on the TV go to all of these.
+move_out|Export
+move_out_desc|Your profiles with their logins, favourites, lists, history and settings, to move to another device
+move_left_out|Not included: videos stored on this device, paired devices and calendars.
+move_in|Import
+move_in_desc|Bring everything over from another device or a file
+move_device|With another device
+move_file|With a file
+move_send_help|On the other device, open Stream and choose %1$s > %2$s. Both must be on the same Wi-Fi.
+move_take_help|On the old device, open %1$s > %2$s > %3$s. Both must be on the same Wi-Fi.
+move_password_desc|The file holds your logins and is encrypted with this password. Use at least 8 characters and write it down: without it nobody can open the file, not even you.
+move_again|Repeat the password
+move_save|Save the file
+move_done|Done. Everything has been copied.
+move_failed|That did not work. Nothing was changed. Try again.
+move_wrong|Wrong password, or the file is damaged. Nothing was changed.

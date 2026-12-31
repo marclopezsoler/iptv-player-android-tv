@@ -360,4 +360,19 @@
     <string name="remind_desc">Vajuta kella ja vali teavitus, kalender või mitu.</string>
     <string name="calendar_local">Ainult selles telefonis</string>
     <string name="calendar_note">Lülita sisse kalendrid, mida soovid kasutada. Selles telefonis meeldetuletust seades valid, kuhu see läheb. Teleris seatud lähevad kõigisse neisse.</string>
+    <string name="move_out">Ekspordi</string>
+    <string name="move_out_desc">Sinu profiilid sisselogimisandmetega, lemmikud, loendid, ajalugu ja seaded teise seadmesse viimiseks</string>
+    <string name="move_left_out">Ei sisalda: selles seadmes olevaid videoid, seotud seadmeid ega kalendreid.</string>
+    <string name="move_in">Impordi</string>
+    <string name="move_in_desc">Too kõik üle teisest seadmest või failist</string>
+    <string name="move_device">Teise seadmega</string>
+    <string name="move_file">Failiga</string>
+    <string name="move_send_help">Ava teises seadmes Stream ja vali %1$s &gt; %2$s. Mõlemad peavad olema samas Wi-Fi-võrgus.</string>
+    <string name="move_take_help">Ava vanas seadmes %1$s &gt; %2$s &gt; %3$s. Mõlemad peavad olema samas Wi-Fi-võrgus.</string>
+    <string name="move_password_desc">Fail sisaldab sinu sisselogimisandmeid ja krüptitakse selle parooliga. Kasuta vähemalt 8 märki ja kirjuta see üles: ilma selleta ei saa faili avada keegi, ka sina mitte.</string>
+    <string name="move_again">Korda parooli</string>
+    <string name="move_save">Salvesta fail</string>
+    <string name="move_done">Valmis. Kõik on kopeeritud.</string>
+    <string name="move_failed">See ei õnnestunud. Midagi ei muudetud. Proovi uuesti.</string>
+    <string name="move_wrong">Vale parool või rikutud fail. Midagi ei muudetud.</string>
 </resources>

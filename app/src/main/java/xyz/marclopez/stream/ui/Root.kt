@@ -139,7 +139,13 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     // Whoever takes the remote next has to know the PIN again. Turning a phone is not leaving.
     val activity = androidx.activity.compose.LocalActivity.current
     DisposableEffect(owner) {
-        val o = androidx.lifecycle.LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP && activity?.isChangingConfigurations != true) app.shut(nav) }
+        var gone = 0L
+        val o = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (e == Lifecycle.Event.ON_STOP && activity?.isChangingConfigurations != true) { if (app.picking > 0 && now - app.picking < 5000) gone = now else app.shut(nav); app.picking = 0 }
+            // Choosing a file does not take this long; somebody else may have the remote by now.
+            if (e == Lifecycle.Event.ON_START) { if (gone > 0 && now - gone > 3 * 60_000) app.shut(nav); gone = 0 }
+        }
         owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) }
     }
     // Once on opening: what happened on the viewer's other devices meanwhile.
@@ -184,6 +190,8 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
                         else if (entry.route is Route.How) HowScreen()
+                        else if (entry.route is Route.Export) ExportScreen()
+                        else if (entry.route is Route.Import) ImportScreen()
                         else if (entry.route is Route.ServerHelp) ServerHelpScreen()
                         else if (entry.route is Route.AddPlace) AddPlaceScreen(entry.memory, entry.route.editing)
                         // Also before there is any profile.
@@ -254,7 +262,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Pin -> PinScreen(r.make, { nav.pop() }) { nav.pop(); r.then() }
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
-        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.How, Route.ServerHelp, is Route.AddPlace, is Route.File -> Unit
+        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.Export, Route.Import, Route.How, Route.ServerHelp, is Route.AddPlace, is Route.File -> Unit
         is Route.Places -> PlacesScreen(m, r.profile)
     }
 }

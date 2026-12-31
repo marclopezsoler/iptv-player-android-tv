@@ -360,4 +360,19 @@
     <string name="remind_desc">Preme a campá e elixe unha notificación, un calendario ou varios.</string>
     <string name="calendar_local">Só neste móbil</string>
     <string name="calendar_note">Activa os calendarios que queiras usar. Ao pór un recordatorio neste móbil, elixes onde vai. Os que pos na tele van a todos estes.</string>
+    <string name="move_out">Exportar</string>
+    <string name="move_out_desc">Os teus perfís cos seus accesos, favoritos, listas, historial e axustes, para levalos a outro dispositivo</string>
+    <string name="move_left_out">Non inclúe: vídeos gardados neste dispositivo, dispositivos emparellados nin calendarios.</string>
+    <string name="move_in">Importar</string>
+    <string name="move_in_desc">Trae todo desde outro dispositivo ou un ficheiro</string>
+    <string name="move_device">Con outro dispositivo</string>
+    <string name="move_file">Cun ficheiro</string>
+    <string name="move_send_help">No outro dispositivo, abre Stream e escolle %1$s &gt; %2$s. Os dous deben estar na mesma Wi-Fi.</string>
+    <string name="move_take_help">No dispositivo antigo, abre %1$s &gt; %2$s &gt; %3$s. Os dous deben estar na mesma Wi-Fi.</string>
+    <string name="move_password_desc">O ficheiro contén os teus accesos e cífrase con este contrasinal. Usa polo menos 8 caracteres e apúntao: sen el ninguén pode abrir o ficheiro, nin sequera ti.</string>
+    <string name="move_again">Repite o contrasinal</string>
+    <string name="move_save">Gardar o ficheiro</string>
+    <string name="move_done">Feito. Copiouse todo.</string>
+    <string name="move_failed">Non funcionou. Non se cambiou nada. Téntao de novo.</string>
+    <string name="move_wrong">Contrasinal incorrecto ou ficheiro danado. Non se cambiou nada.</string>
 </resources>

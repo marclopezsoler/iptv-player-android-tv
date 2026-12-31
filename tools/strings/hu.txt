@@ -359,3 +359,18 @@ remind_phone|Értesítés ezen a telefonon
 remind_desc|Nyomd meg a csengőt, és válassz értesítést, egy vagy több naptárat.
 calendar_local|Csak ezen a telefonon
 calendar_note|Kapcsold be a használni kívánt naptárakat. Ha ezen a telefonon állítasz be emlékeztetőt, kiválasztod, hová kerüljön. A tévén beállítottak mindegyikbe bekerülnek.
+move_out|Exportálás
+move_out_desc|Profiljai a bejelentkezési adatokkal, kedvencek, listák, előzmények és beállítások, másik eszközre költöztetéshez
+move_left_out|Nem tartalmazza: az ezen az eszközön tárolt videókat, a párosított eszközöket és a naptárakat.
+move_in|Importálás
+move_in_desc|Hozzon át mindent egy másik eszközről vagy fájlból
+move_device|Másik eszközzel
+move_file|Fájllal
+move_send_help|A másik eszközön nyissa meg a Streamet, és válassza ezt: %1$s > %2$s. Mindkettőnek ugyanazon a Wi-Fin kell lennie.
+move_take_help|A régi eszközön nyissa meg ezt: %1$s > %2$s > %3$s. Mindkettőnek ugyanazon a Wi-Fin kell lennie.
+move_password_desc|A fájl a bejelentkezési adatait tartalmazza, és ezzel a jelszóval van titkosítva. Legalább 8 karaktert használjon, és írja fel: nélküle senki sem tudja megnyitni a fájlt, Ön sem.
+move_again|Jelszó újra
+move_save|Fájl mentése
+move_done|Kész. Minden át lett másolva.
+move_failed|Nem sikerült. Semmi sem változott. Próbálja újra.
+move_wrong|Hibás jelszó vagy sérült fájl. Semmi sem változott.

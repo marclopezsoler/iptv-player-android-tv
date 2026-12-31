@@ -359,3 +359,18 @@ remind_phone|Notificação neste celular
 remind_desc|Toque no sino e escolha uma notificação, uma agenda ou várias.
 calendar_local|Só neste celular
 calendar_note|Ative as agendas que quer usar. Ao criar um lembrete neste celular, você escolhe para onde ele vai. Os criados na TV vão para todas estas.
+move_out|Exportar
+move_out_desc|Seus perfis com os logins, favoritos, listas, histórico e configurações, para levar a outro dispositivo
+move_left_out|Não inclui: vídeos guardados neste dispositivo, dispositivos pareados e calendários.
+move_in|Importar
+move_in_desc|Traga tudo de outro dispositivo ou de um arquivo
+move_device|Com outro dispositivo
+move_file|Com um arquivo
+move_send_help|No outro dispositivo, abra o Stream e escolha %1$s > %2$s. Os dois precisam estar no mesmo Wi-Fi.
+move_take_help|No dispositivo antigo, abra %1$s > %2$s > %3$s. Os dois precisam estar no mesmo Wi-Fi.
+move_password_desc|O arquivo contém seus logins e é criptografado com esta senha. Use pelo menos 8 caracteres e anote: sem ela ninguém consegue abrir o arquivo, nem você.
+move_again|Repita a senha
+move_save|Salvar o arquivo
+move_done|Pronto. Tudo foi copiado.
+move_failed|Não funcionou. Nada foi alterado. Tente de novo.
+move_wrong|Senha errada ou arquivo danificado. Nada foi alterado.

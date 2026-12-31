@@ -360,4 +360,19 @@
     <string name="remind_desc">Sakatu kanpaia eta aukeratu jakinarazpena, egutegi bat edo batzuk.</string>
     <string name="calendar_local">Mugikor honetan bakarrik</string>
     <string name="calendar_note">Aktibatu erabili nahi dituzun egutegiak. Mugikor honetan gogorarazpen bat jartzean, nora doan aukeratzen duzu. Telebistan jarritakoak hauetara guztietara doaz.</string>
+    <string name="move_out">Esportatu</string>
+    <string name="move_out_desc">Zure profilak saio-hasierekin, gogokoekin, zerrendekin, historiarekin eta ezarpenekin, beste gailu batera eramateko</string>
+    <string name="move_left_out">Ez dira sartzen: gailu honetan gordetako bideoak, parekatutako gailuak eta egutegiak.</string>
+    <string name="move_in">Inportatu</string>
+    <string name="move_in_desc">Ekarri dena beste gailu batetik edo fitxategi batetik</string>
+    <string name="move_device">Beste gailu batekin</string>
+    <string name="move_file">Fitxategi batekin</string>
+    <string name="move_send_help">Beste gailuan, ireki Stream eta aukeratu %1$s &gt; %2$s. Biek Wi-Fi berean egon behar dute.</string>
+    <string name="move_take_help">Gailu zaharrean, ireki %1$s &gt; %2$s &gt; %3$s. Biek Wi-Fi berean egon behar dute.</string>
+    <string name="move_password_desc">Fitxategiak zure saio-hasierak ditu eta pasahitz honekin zifratzen da. Erabili gutxienez 8 karaktere eta idatzi nonbait: hori gabe inork ezin du fitxategia ireki, ezta zuk ere.</string>
+    <string name="move_again">Errepikatu pasahitza</string>
+    <string name="move_save">Gorde fitxategia</string>
+    <string name="move_done">Eginda. Dena kopiatu da.</string>
+    <string name="move_failed">Ez du funtzionatu. Ez da ezer aldatu. Saiatu berriro.</string>
+    <string name="move_wrong">Pasahitz okerra edo fitxategi hondatua. Ez da ezer aldatu.</string>
 </resources>

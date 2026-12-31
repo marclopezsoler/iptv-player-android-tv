@@ -360,4 +360,19 @@
     <string name="remind_desc">Paina kelloa ja valitse ilmoitus, kalenteri tai useita.</string>
     <string name="calendar_local">Vain tässä puhelimessa</string>
     <string name="calendar_note">Ota käyttöön haluamasi kalenterit. Kun asetat muistutuksen tässä puhelimessa, valitset minne se menee. Televisiossa asetetut menevät kaikkiin näihin.</string>
+    <string name="move_out">Vie</string>
+    <string name="move_out_desc">Profiilisi kirjautumistietoineen, suosikit, listat, historia ja asetukset toiseen laitteeseen siirrettäväksi</string>
+    <string name="move_left_out">Ei mukana: tämän laitteen videot, laiteparit ja kalenterit.</string>
+    <string name="move_in">Tuo</string>
+    <string name="move_in_desc">Tuo kaikki toisesta laitteesta tai tiedostosta</string>
+    <string name="move_device">Toisen laitteen kanssa</string>
+    <string name="move_file">Tiedostolla</string>
+    <string name="move_send_help">Avaa Stream toisessa laitteessa ja valitse %1$s &gt; %2$s. Molempien on oltava samassa Wi-Fi-verkossa.</string>
+    <string name="move_take_help">Avaa vanhassa laitteessa %1$s &gt; %2$s &gt; %3$s. Molempien on oltava samassa Wi-Fi-verkossa.</string>
+    <string name="move_password_desc">Tiedosto sisältää kirjautumistietosi, ja se salataan tällä salasanalla. Käytä vähintään 8 merkkiä ja kirjoita se muistiin: ilman sitä kukaan ei voi avata tiedostoa, et edes sinä.</string>
+    <string name="move_again">Toista salasana</string>
+    <string name="move_save">Tallenna tiedosto</string>
+    <string name="move_done">Valmis. Kaikki on kopioitu.</string>
+    <string name="move_failed">Se ei onnistunut. Mitään ei muutettu. Yritä uudelleen.</string>
+    <string name="move_wrong">Väärä salasana tai vioittunut tiedosto. Mitään ei muutettu.</string>
 </resources>

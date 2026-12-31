@@ -112,7 +112,8 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
     }
 
     /** On a phone, until cancelled: reports the TVs there are. */
-    suspend fun look(found: (List<Tv>) -> Unit) = coroutineScope {
+    suspend fun look(found: (List<Tv>) -> Unit) = look(TYPE, found)
+    internal suspend fun look(type: String, found: (List<Tv>) -> Unit) = coroutineScope {
         val tvs = LinkedHashMap<String, Tv>()
         val news = Channel<Pair<NsdServiceInfo, Boolean>>(Channel.UNLIMITED)
         val ear = object : NsdManager.DiscoveryListener {
@@ -123,7 +124,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
             override fun onStartDiscoveryFailed(t: String, e: Int) = Unit
             override fun onStopDiscoveryFailed(t: String, e: Int) = Unit
         }
-        if (runCatching { nsd.discoverServices(TYPE, NsdManager.PROTOCOL_DNS_SD, ear) }.isFailure) return@coroutineScope
+        if (runCatching { nsd.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, ear) }.isFailure) return@coroutineScope
         try {
             // One at a time: older versions of Android cannot look up two at once.
             for ((i, here) in news) {

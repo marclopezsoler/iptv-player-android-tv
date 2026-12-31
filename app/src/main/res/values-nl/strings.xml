@@ -360,4 +360,19 @@
     <string name="remind_desc">Druk op de bel en kies een melding, een agenda of meerdere.</string>
     <string name="calendar_local">Alleen op deze telefoon</string>
     <string name="calendar_note">Zet de agenda\'s aan die je wilt gebruiken. Bij een herinnering op deze telefoon kies je waar die komt. Herinneringen van de tv komen in al deze agenda\'s.</string>
+    <string name="move_out">Exporteren</string>
+    <string name="move_out_desc">Je profielen met inloggegevens, favorieten, lijsten, geschiedenis en instellingen, om mee te nemen naar een ander apparaat</string>
+    <string name="move_left_out">Niet inbegrepen: video’s op dit apparaat, gekoppelde apparaten en agenda’s.</string>
+    <string name="move_in">Importeren</string>
+    <string name="move_in_desc">Haal alles over van een ander apparaat of uit een bestand</string>
+    <string name="move_device">Met een ander apparaat</string>
+    <string name="move_file">Met een bestand</string>
+    <string name="move_send_help">Open Stream op het andere apparaat en kies %1$s &gt; %2$s. Beide moeten op hetzelfde wifi-netwerk zitten.</string>
+    <string name="move_take_help">Open op het oude apparaat %1$s &gt; %2$s &gt; %3$s. Beide moeten op hetzelfde wifi-netwerk zitten.</string>
+    <string name="move_password_desc">Het bestand bevat je inloggegevens en wordt met dit wachtwoord versleuteld. Gebruik minstens 8 tekens en schrijf het op: zonder wachtwoord kan niemand het bestand openen, ook jij niet.</string>
+    <string name="move_again">Herhaal het wachtwoord</string>
+    <string name="move_save">Bestand opslaan</string>
+    <string name="move_done">Klaar. Alles is gekopieerd.</string>
+    <string name="move_failed">Dat is niet gelukt. Er is niets veranderd. Probeer het opnieuw.</string>
+    <string name="move_wrong">Verkeerd wachtwoord of beschadigd bestand. Er is niets veranderd.</string>
 </resources>

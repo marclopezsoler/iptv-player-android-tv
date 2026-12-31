@@ -359,3 +359,18 @@ remind_phone|Thông báo trên điện thoại này
 remind_desc|Nhấn chuông rồi chọn thông báo, một lịch hoặc nhiều lịch.
 calendar_local|Chỉ trên điện thoại này
 calendar_note|Bật những lịch bạn muốn dùng. Khi đặt lời nhắc trên điện thoại này, bạn chọn nơi lưu. Lời nhắc đặt trên TV sẽ vào tất cả các lịch này.
+move_out|Xuất
+move_out_desc|Hồ sơ của bạn cùng thông tin đăng nhập, mục yêu thích, danh sách, lịch sử và cài đặt, để chuyển sang thiết bị khác
+move_left_out|Không bao gồm: video trên thiết bị này, thiết bị đã ghép nối và lịch.
+move_in|Nhập
+move_in_desc|Mang mọi thứ từ thiết bị khác hoặc từ một tệp
+move_device|Với thiết bị khác
+move_file|Với một tệp
+move_send_help|Trên thiết bị kia, mở Stream và chọn %1$s > %2$s. Cả hai phải ở cùng mạng Wi-Fi.
+move_take_help|Trên thiết bị cũ, mở %1$s > %2$s > %3$s. Cả hai phải ở cùng mạng Wi-Fi.
+move_password_desc|Tệp chứa thông tin đăng nhập của bạn và được mã hóa bằng mật khẩu này. Hãy dùng ít nhất 8 ký tự và ghi lại: không có nó thì không ai mở được tệp, kể cả bạn.
+move_again|Nhập lại mật khẩu
+move_save|Lưu tệp
+move_done|Xong. Mọi thứ đã được sao chép.
+move_failed|Không thành công. Không có gì thay đổi. Hãy thử lại.
+move_wrong|Sai mật khẩu hoặc tệp bị hỏng. Không có gì thay đổi.

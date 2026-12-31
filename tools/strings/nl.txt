@@ -359,3 +359,18 @@ remind_phone|Melding op deze telefoon
 remind_desc|Druk op de bel en kies een melding, een agenda of meerdere.
 calendar_local|Alleen op deze telefoon
 calendar_note|Zet de agenda's aan die je wilt gebruiken. Bij een herinnering op deze telefoon kies je waar die komt. Herinneringen van de tv komen in al deze agenda's.
+move_out|Exporteren
+move_out_desc|Je profielen met inloggegevens, favorieten, lijsten, geschiedenis en instellingen, om mee te nemen naar een ander apparaat
+move_left_out|Niet inbegrepen: video’s op dit apparaat, gekoppelde apparaten en agenda’s.
+move_in|Importeren
+move_in_desc|Haal alles over van een ander apparaat of uit een bestand
+move_device|Met een ander apparaat
+move_file|Met een bestand
+move_send_help|Open Stream op het andere apparaat en kies %1$s > %2$s. Beide moeten op hetzelfde wifi-netwerk zitten.
+move_take_help|Open op het oude apparaat %1$s > %2$s > %3$s. Beide moeten op hetzelfde wifi-netwerk zitten.
+move_password_desc|Het bestand bevat je inloggegevens en wordt met dit wachtwoord versleuteld. Gebruik minstens 8 tekens en schrijf het op: zonder wachtwoord kan niemand het bestand openen, ook jij niet.
+move_again|Herhaal het wachtwoord
+move_save|Bestand opslaan
+move_done|Klaar. Alles is gekopieerd.
+move_failed|Dat is niet gelukt. Er is niets veranderd. Probeer het opnieuw.
+move_wrong|Verkeerd wachtwoord of beschadigd bestand. Er is niets veranderd.

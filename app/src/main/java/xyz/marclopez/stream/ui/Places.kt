@@ -55,7 +55,7 @@ private sealed interface Step {
 }
 
 @Composable
-private fun Page(title: String, text: String? = null, content: @Composable ColumnScope.() -> Unit) =
+internal fun Page(title: String, text: String? = null, content: @Composable ColumnScope.() -> Unit) =
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = if (Hand.phone) 14.dp else 48.dp, bottom = if (Hand.touch) 40.dp else 220.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(if (Hand.phone) Modifier.fillMaxWidth().padding(horizontal = Side) else Modifier.width(560.dp), Arrangement.spacedBy(6.dp)) {
             Text(title, style = Type.title)

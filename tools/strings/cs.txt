@@ -359,3 +359,18 @@ remind_phone|Oznámení v tomto telefonu
 remind_desc|Stiskněte zvonek a vyberte oznámení, kalendář nebo několik.
 calendar_local|Jen v tomto telefonu
 calendar_note|Zapněte kalendáře, které chcete používat. Při nastavení připomenutí v tomto telefonu vyberete, kam půjde. Ta z televize jdou do všech těchto.
+move_out|Exportovat
+move_out_desc|Vaše profily s přihlášením, oblíbené, seznamy, historie a nastavení, k přenesení na jiné zařízení
+move_left_out|Bez: videí uložených v tomto zařízení, spárovaných zařízení a kalendářů.
+move_in|Importovat
+move_in_desc|Přeneste vše z jiného zařízení nebo ze souboru
+move_device|S jiným zařízením
+move_file|Se souborem
+move_send_help|Na druhém zařízení otevřete Stream a zvolte %1$s > %2$s. Obě musí být na stejné Wi-Fi.
+move_take_help|Na starém zařízení otevřete %1$s > %2$s > %3$s. Obě musí být na stejné Wi-Fi.
+move_password_desc|Soubor obsahuje vaše přihlašovací údaje a je zašifrován tímto heslem. Použijte alespoň 8 znaků a zapište si ho: bez něj soubor nikdo neotevře, ani vy.
+move_again|Zopakujte heslo
+move_save|Uložit soubor
+move_done|Hotovo. Vše bylo zkopírováno.
+move_failed|Nepodařilo se to. Nic se nezměnilo. Zkuste to znovu.
+move_wrong|Nesprávné heslo nebo poškozený soubor. Nic se nezměnilo.

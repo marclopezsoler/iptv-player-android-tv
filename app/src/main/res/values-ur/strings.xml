@@ -360,4 +360,19 @@
     <string name="remind_desc">گھنٹی دبائیں اور اطلاع، ایک کیلنڈر یا کئی منتخب کریں۔</string>
     <string name="calendar_local">صرف اس فون پر</string>
     <string name="calendar_note">جو کیلنڈر استعمال کرنے ہیں انہیں آن کریں۔ اس فون پر یاد دہانی لگاتے وقت آپ چنتے ہیں کہ وہ کہاں جائے۔ TV پر لگائی گئی ان سب میں جاتی ہیں۔</string>
+    <string name="move_out">ایکسپورٹ</string>
+    <string name="move_out_desc">آپ کے پروفائل لاگ ان کے ساتھ، پسندیدہ، فہرستیں، سرگزشت اور ترتیبات، کسی اور ڈیوائس پر لے جانے کے لیے</string>
+    <string name="move_left_out">شامل نہیں: اس ڈیوائس پر موجود ویڈیوز، جوڑی گئی ڈیوائسز اور کیلنڈر۔</string>
+    <string name="move_in">امپورٹ</string>
+    <string name="move_in_desc">سب کچھ کسی اور ڈیوائس یا فائل سے لے آئیں</string>
+    <string name="move_device">کسی اور ڈیوائس کے ساتھ</string>
+    <string name="move_file">فائل کے ساتھ</string>
+    <string name="move_send_help">دوسری ڈیوائس پر Stream کھولیں اور %1$s &gt; %2$s منتخب کریں۔ دونوں کا ایک ہی Wi-Fi پر ہونا ضروری ہے۔</string>
+    <string name="move_take_help">پرانی ڈیوائس پر %1$s &gt; %2$s &gt; %3$s کھولیں۔ دونوں کا ایک ہی Wi-Fi پر ہونا ضروری ہے۔</string>
+    <string name="move_password_desc">فائل میں آپ کے لاگ ان ہیں اور یہ اس پاس ورڈ سے خفیہ کی جاتی ہے۔ کم از کم 8 حروف استعمال کریں اور اسے لکھ لیں: اس کے بغیر کوئی بھی فائل نہیں کھول سکتا، آپ بھی نہیں۔</string>
+    <string name="move_again">پاس ورڈ دہرائیں</string>
+    <string name="move_save">فائل محفوظ کریں</string>
+    <string name="move_done">ہو گیا۔ سب کچھ کاپی ہو گیا۔</string>
+    <string name="move_failed">یہ نہیں ہو سکا۔ کچھ نہیں بدلا۔ دوبارہ کوشش کریں۔</string>
+    <string name="move_wrong">پاس ورڈ غلط ہے یا فائل خراب ہے۔ کچھ نہیں بدلا۔</string>
 </resources>

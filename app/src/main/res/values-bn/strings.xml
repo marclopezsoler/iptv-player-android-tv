@@ -360,4 +360,19 @@
     <string name="remind_desc">ঘণ্টায় চাপ দিন এবং বিজ্ঞপ্তি, একটি বা একাধিক ক্যালেন্ডার বেছে নিন।</string>
     <string name="calendar_local">শুধু এই ফোনে</string>
     <string name="calendar_note">যে ক্যালেন্ডারগুলো ব্যবহার করতে চান সেগুলো চালু করুন। এই ফোনে রিমাইন্ডার দেওয়ার সময় কোথায় যাবে তা বেছে নেন। টিভিতে দেওয়াগুলো এই সবগুলোতে যায়।</string>
+    <string name="move_out">এক্সপোর্ট</string>
+    <string name="move_out_desc">আপনার প্রোফাইল লগইনসহ, পছন্দের তালিকা, ইতিহাস ও সেটিংস, অন্য ডিভাইসে নেওয়ার জন্য</string>
+    <string name="move_left_out">অন্তর্ভুক্ত নয়: এই ডিভাইসের ভিডিও, জোড়া ডিভাইস ও ক্যালেন্ডার।</string>
+    <string name="move_in">ইমপোর্ট</string>
+    <string name="move_in_desc">অন্য ডিভাইস বা ফাইল থেকে সবকিছু নিয়ে আসুন</string>
+    <string name="move_device">অন্য ডিভাইসের সঙ্গে</string>
+    <string name="move_file">ফাইল দিয়ে</string>
+    <string name="move_send_help">অন্য ডিভাইসে Stream খুলে %1$s &gt; %2$s বেছে নিন। দুটিকেই একই Wi-Fi-এ থাকতে হবে।</string>
+    <string name="move_take_help">পুরোনো ডিভাইসে %1$s &gt; %2$s &gt; %3$s খুলুন। দুটিকেই একই Wi-Fi-এ থাকতে হবে।</string>
+    <string name="move_password_desc">ফাইলে আপনার লগইন আছে এবং এটি এই পাসওয়ার্ড দিয়ে এনক্রিপ্ট করা হয়। অন্তত ৮টি অক্ষর ব্যবহার করুন ও লিখে রাখুন: এটি ছাড়া কেউ ফাইলটি খুলতে পারবে না, আপনিও না।</string>
+    <string name="move_again">পাসওয়ার্ডটি আবার লিখুন</string>
+    <string name="move_save">ফাইল সেভ করুন</string>
+    <string name="move_done">হয়ে গেছে। সবকিছু কপি হয়েছে।</string>
+    <string name="move_failed">কাজ হয়নি। কিছু বদলায়নি। আবার চেষ্টা করুন।</string>
+    <string name="move_wrong">ভুল পাসওয়ার্ড বা ফাইলটি নষ্ট। কিছু বদলায়নি।</string>
 </resources>

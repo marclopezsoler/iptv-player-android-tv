@@ -360,4 +360,19 @@
     <string name="remind_desc">Tekan loceng dan pilih pemberitahuan, satu kalendar atau beberapa.</string>
     <string name="calendar_local">Hanya pada telefon ini</string>
     <string name="calendar_note">Hidupkan kalendar yang anda mahu gunakan. Apabila menetapkan peringatan pada telefon ini, anda memilih ke mana ia pergi. Yang ditetapkan pada TV masuk ke semua kalendar ini.</string>
+    <string name="move_out">Eksport</string>
+    <string name="move_out_desc">Profil anda dengan log masuk, kegemaran, senarai, sejarah dan tetapan, untuk dipindahkan ke peranti lain</string>
+    <string name="move_left_out">Tidak termasuk: video pada peranti ini, peranti berpasangan dan kalendar.</string>
+    <string name="move_in">Import</string>
+    <string name="move_in_desc">Bawa semuanya dari peranti lain atau fail</string>
+    <string name="move_device">Dengan peranti lain</string>
+    <string name="move_file">Dengan fail</string>
+    <string name="move_send_help">Pada peranti lain, buka Stream dan pilih %1$s &gt; %2$s. Kedua-duanya mesti berada pada Wi-Fi yang sama.</string>
+    <string name="move_take_help">Pada peranti lama, buka %1$s &gt; %2$s &gt; %3$s. Kedua-duanya mesti berada pada Wi-Fi yang sama.</string>
+    <string name="move_password_desc">Fail ini mengandungi log masuk anda dan disulitkan dengan kata laluan ini. Gunakan sekurang-kurangnya 8 aksara dan tuliskannya: tanpanya tiada sesiapa boleh membuka fail ini, termasuk anda.</string>
+    <string name="move_again">Ulang kata laluan</string>
+    <string name="move_save">Simpan fail</string>
+    <string name="move_done">Selesai. Semuanya telah disalin.</string>
+    <string name="move_failed">Tidak berjaya. Tiada apa-apa berubah. Cuba lagi.</string>
+    <string name="move_wrong">Kata laluan salah atau fail rosak. Tiada apa-apa berubah.</string>
 </resources>

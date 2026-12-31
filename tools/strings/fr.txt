@@ -359,3 +359,18 @@ remind_phone|Notification sur ce téléphone
 remind_desc|Appuyez sur la cloche et choisissez une notification, un agenda ou plusieurs.
 calendar_local|Uniquement sur ce téléphone
 calendar_note|Activez les agendas à utiliser. Quand vous créez un rappel sur ce téléphone, vous choisissez où il va. Ceux créés sur la télé vont dans tous ces agendas.
+move_out|Exporter
+move_out_desc|Vos profils avec leurs identifiants, favoris, listes, historique et réglages, pour les emporter sur un autre appareil
+move_left_out|Non inclus : les vidéos stockées sur cet appareil, les appareils associés et les calendriers.
+move_in|Importer
+move_in_desc|Récupérez tout depuis un autre appareil ou un fichier
+move_device|Avec un autre appareil
+move_file|Avec un fichier
+move_send_help|Sur l’autre appareil, ouvrez Stream et choisissez %1$s > %2$s. Les deux doivent être sur le même Wi-Fi.
+move_take_help|Sur l’ancien appareil, ouvrez %1$s > %2$s > %3$s. Les deux doivent être sur le même Wi-Fi.
+move_password_desc|Le fichier contient vos identifiants et il est chiffré avec ce mot de passe. Utilisez au moins 8 caractères et notez-le : sans lui, personne ne peut ouvrir le fichier, pas même vous.
+move_again|Répétez le mot de passe
+move_save|Enregistrer le fichier
+move_done|Terminé. Tout a été copié.
+move_failed|Cela n’a pas fonctionné. Rien n’a été modifié. Réessayez.
+move_wrong|Mot de passe incorrect ou fichier endommagé. Rien n’a été modifié.

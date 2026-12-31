@@ -360,4 +360,19 @@
     <string name="remind_desc">Zile basın ve bildirim, bir takvim ya da birkaçını seçin.</string>
     <string name="calendar_local">Yalnızca bu telefonda</string>
     <string name="calendar_note">Kullanmak istediğiniz takvimleri açın. Bu telefonda hatırlatıcı kurarken nereye gideceğini seçersiniz. TV\'de kurulanlar bunların hepsine gider.</string>
+    <string name="move_out">Dışa aktar</string>
+    <string name="move_out_desc">Giriş bilgileriyle profilleriniz, favoriler, listeler, geçmiş ve ayarlar; başka bir cihaza taşımak için</string>
+    <string name="move_left_out">Dahil değil: bu cihazdaki videolar, eşleştirilmiş cihazlar ve takvimler.</string>
+    <string name="move_in">İçe aktar</string>
+    <string name="move_in_desc">Her şeyi başka bir cihazdan veya dosyadan getirin</string>
+    <string name="move_device">Başka bir cihazla</string>
+    <string name="move_file">Bir dosyayla</string>
+    <string name="move_send_help">Diğer cihazda Stream’i açın ve %1$s &gt; %2$s seçin. İkisi de aynı Wi-Fi ağında olmalı.</string>
+    <string name="move_take_help">Eski cihazda %1$s &gt; %2$s &gt; %3$s bölümünü açın. İkisi de aynı Wi-Fi ağında olmalı.</string>
+    <string name="move_password_desc">Dosya giriş bilgilerinizi içerir ve bu parolayla şifrelenir. En az 8 karakter kullanın ve bir yere yazın: o olmadan dosyayı kimse açamaz, siz bile.</string>
+    <string name="move_again">Parolayı tekrarlayın</string>
+    <string name="move_save">Dosyayı kaydet</string>
+    <string name="move_done">Tamam. Her şey kopyalandı.</string>
+    <string name="move_failed">Olmadı. Hiçbir şey değişmedi. Tekrar deneyin.</string>
+    <string name="move_wrong">Yanlış parola veya bozuk dosya. Hiçbir şey değişmedi.</string>
 </resources>

@@ -360,4 +360,19 @@
     <string name="remind_desc">اضغط على الجرس واختر إشعارًا أو تقويمًا واحدًا أو أكثر.</string>
     <string name="calendar_local">على هذا الهاتف فقط</string>
     <string name="calendar_note">فعّل التقاويم التي تريد استخدامها. عند ضبط تذكير على هذا الهاتف تختار أين يذهب. أما المضبوطة على التلفاز فتذهب إليها كلها.</string>
+    <string name="move_out">تصدير</string>
+    <string name="move_out_desc">ملفاتك الشخصية مع بيانات الدخول والمفضلة والقوائم والسجل والإعدادات، لنقلها إلى جهاز آخر</string>
+    <string name="move_left_out">غير مشمول: الفيديوهات المخزنة على هذا الجهاز والأجهزة المقترنة والتقاويم.</string>
+    <string name="move_in">استيراد</string>
+    <string name="move_in_desc">انقل كل شيء من جهاز آخر أو من ملف</string>
+    <string name="move_device">مع جهاز آخر</string>
+    <string name="move_file">باستخدام ملف</string>
+    <string name="move_send_help">على الجهاز الآخر، افتح Stream واختر %1$s &gt; %2$s. يجب أن يكون الجهازان على شبكة Wi-Fi نفسها.</string>
+    <string name="move_take_help">على الجهاز القديم، افتح %1$s &gt; %2$s &gt; %3$s. يجب أن يكون الجهازان على شبكة Wi-Fi نفسها.</string>
+    <string name="move_password_desc">يحتوي الملف على بيانات دخولك وهو مشفّر بكلمة المرور هذه. استخدم 8 أحرف على الأقل واكتبها في مكان ما: بدونها لا يستطيع أحد فتح الملف، ولا حتى أنت.</string>
+    <string name="move_again">كرر كلمة المرور</string>
+    <string name="move_save">حفظ الملف</string>
+    <string name="move_done">تم. نُسخ كل شيء.</string>
+    <string name="move_failed">لم ينجح ذلك. لم يتغير شيء. حاول مرة أخرى.</string>
+    <string name="move_wrong">كلمة المرور خاطئة أو الملف تالف. لم يتغير شيء.</string>
 </resources>

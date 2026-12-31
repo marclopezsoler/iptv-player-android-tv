@@ -360,4 +360,19 @@
     <string name="remind_desc">Pindutin ang kampana at pumili ng abiso, isang kalendaryo o ilan.</string>
     <string name="calendar_local">Sa teleponong ito lang</string>
     <string name="calendar_note">I-on ang mga kalendaryong gusto mong gamitin. Kapag nagtakda ka ng paalala sa teleponong ito, pipiliin mo kung saan ito mapupunta. Ang mga itinakda sa TV ay napupunta sa lahat ng ito.</string>
+    <string name="move_out">I-export</string>
+    <string name="move_out_desc">Ang mga profile mo kasama ang login, paborito, listahan, history at settings, para ilipat sa ibang device</string>
+    <string name="move_left_out">Hindi kasama: mga video sa device na ito, mga nakapares na device at mga kalendaryo.</string>
+    <string name="move_in">I-import</string>
+    <string name="move_in_desc">Kunin ang lahat mula sa ibang device o sa isang file</string>
+    <string name="move_device">Gamit ang ibang device</string>
+    <string name="move_file">Gamit ang isang file</string>
+    <string name="move_send_help">Sa kabilang device, buksan ang Stream at piliin ang %1$s &gt; %2$s. Dapat nasa iisang Wi-Fi ang dalawa.</string>
+    <string name="move_take_help">Sa lumang device, buksan ang %1$s &gt; %2$s &gt; %3$s. Dapat nasa iisang Wi-Fi ang dalawa.</string>
+    <string name="move_password_desc">Nasa file ang mga login mo at naka-encrypt ito gamit ang password na ito. Gumamit ng hindi bababa sa 8 character at isulat ito: kung wala ito, walang makakapagbukas ng file, kahit ikaw.</string>
+    <string name="move_again">Ulitin ang password</string>
+    <string name="move_save">I-save ang file</string>
+    <string name="move_done">Tapos na. Nakopya na ang lahat.</string>
+    <string name="move_failed">Hindi gumana. Walang nabago. Subukan ulit.</string>
+    <string name="move_wrong">Maling password o sira ang file. Walang nabago.</string>
 </resources>

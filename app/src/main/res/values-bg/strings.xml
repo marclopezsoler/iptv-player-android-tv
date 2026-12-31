@@ -360,4 +360,19 @@
     <string name="remind_desc">Натиснете звънеца и изберете известие, календар или няколко.</string>
     <string name="calendar_local">Само на този телефон</string>
     <string name="calendar_note">Включете календарите, които искате да ползвате. Когато зададете напомняне на този телефон, избирате къде да отиде. Тези от телевизора отиват във всички тях.</string>
+    <string name="move_out">Експортиране</string>
+    <string name="move_out_desc">Вашите профили с данните за вход, любими, списъци, история и настройки, за прехвърляне на друго устройство</string>
+    <string name="move_left_out">Не са включени: видеа на това устройство, сдвоени устройства и календари.</string>
+    <string name="move_in">Импортиране</string>
+    <string name="move_in_desc">Прехвърлете всичко от друго устройство или от файл</string>
+    <string name="move_device">С друго устройство</string>
+    <string name="move_file">С файл</string>
+    <string name="move_send_help">На другото устройство отворете Stream и изберете %1$s &gt; %2$s. Двете трябва да са в една и съща Wi-Fi мрежа.</string>
+    <string name="move_take_help">На старото устройство отворете %1$s &gt; %2$s &gt; %3$s. Двете трябва да са в една и съща Wi-Fi мрежа.</string>
+    <string name="move_password_desc">Файлът съдържа данните ви за вход и е шифрован с тази парола. Използвайте поне 8 знака и си я запишете: без нея никой не може да отвори файла, дори вие.</string>
+    <string name="move_again">Повторете паролата</string>
+    <string name="move_save">Запазване на файла</string>
+    <string name="move_done">Готово. Всичко е копирано.</string>
+    <string name="move_failed">Не се получи. Нищо не е променено. Опитайте отново.</string>
+    <string name="move_wrong">Грешна парола или повреден файл. Нищо не е променено.</string>
 </resources>

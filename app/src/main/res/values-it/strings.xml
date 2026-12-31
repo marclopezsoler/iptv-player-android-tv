@@ -360,4 +360,19 @@
     <string name="remind_desc">Premi la campanella e scegli una notifica, un calendario o più di uno.</string>
     <string name="calendar_local">Solo su questo telefono</string>
     <string name="calendar_note">Attiva i calendari che vuoi usare. Quando imposti un promemoria su questo telefono, scegli dove va. Quelli impostati sulla TV vanno in tutti questi.</string>
+    <string name="move_out">Esporta</string>
+    <string name="move_out_desc">I tuoi profili con accessi, preferiti, liste, cronologia e impostazioni, da portare su un altro dispositivo</string>
+    <string name="move_left_out">Non inclusi: video salvati su questo dispositivo, dispositivi associati e calendari.</string>
+    <string name="move_in">Importa</string>
+    <string name="move_in_desc">Porta tutto da un altro dispositivo o da un file</string>
+    <string name="move_device">Con un altro dispositivo</string>
+    <string name="move_file">Con un file</string>
+    <string name="move_send_help">Sull’altro dispositivo, apri Stream e scegli %1$s &gt; %2$s. Entrambi devono essere sulla stessa rete Wi-Fi.</string>
+    <string name="move_take_help">Sul vecchio dispositivo, apri %1$s &gt; %2$s &gt; %3$s. Entrambi devono essere sulla stessa rete Wi-Fi.</string>
+    <string name="move_password_desc">Il file contiene i tuoi accessi ed è cifrato con questa password. Usa almeno 8 caratteri e annotala: senza, nessuno può aprire il file, nemmeno tu.</string>
+    <string name="move_again">Ripeti la password</string>
+    <string name="move_save">Salva il file</string>
+    <string name="move_done">Fatto. È stato copiato tutto.</string>
+    <string name="move_failed">Non ha funzionato. Non è cambiato nulla. Riprova.</string>
+    <string name="move_wrong">Password errata o file danneggiato. Non è cambiato nulla.</string>
 </resources>

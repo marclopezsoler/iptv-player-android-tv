@@ -360,4 +360,19 @@
     <string name="remind_desc">Stlačte zvonček a vyberte upozornenie, kalendár alebo viacero.</string>
     <string name="calendar_local">Iba v tomto telefóne</string>
     <string name="calendar_note">Zapnite kalendáre, ktoré chcete používať. Pri nastavení pripomienky v tomto telefóne vyberiete, kam pôjde. Tie z televízora idú do všetkých týchto.</string>
+    <string name="move_out">Exportovať</string>
+    <string name="move_out_desc">Vaše profily s prihlásením, obľúbené, zoznamy, história a nastavenia, na prenesenie do iného zariadenia</string>
+    <string name="move_left_out">Bez: videí uložených v tomto zariadení, spárovaných zariadení a kalendárov.</string>
+    <string name="move_in">Importovať</string>
+    <string name="move_in_desc">Preneste všetko z iného zariadenia alebo zo súboru</string>
+    <string name="move_device">S iným zariadením</string>
+    <string name="move_file">So súborom</string>
+    <string name="move_send_help">Na druhom zariadení otvorte Stream a zvoľte %1$s &gt; %2$s. Obe musia byť na rovnakej Wi-Fi.</string>
+    <string name="move_take_help">Na starom zariadení otvorte %1$s &gt; %2$s &gt; %3$s. Obe musia byť na rovnakej Wi-Fi.</string>
+    <string name="move_password_desc">Súbor obsahuje vaše prihlasovacie údaje a je zašifrovaný týmto heslom. Použite aspoň 8 znakov a zapíšte si ho: bez neho súbor nikto neotvorí, ani vy.</string>
+    <string name="move_again">Zopakujte heslo</string>
+    <string name="move_save">Uložiť súbor</string>
+    <string name="move_done">Hotovo. Všetko bolo skopírované.</string>
+    <string name="move_failed">Nepodarilo sa to. Nič sa nezmenilo. Skúste to znova.</string>
+    <string name="move_wrong">Nesprávne heslo alebo poškodený súbor. Nič sa nezmenilo.</string>
 </resources>

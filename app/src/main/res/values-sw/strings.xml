@@ -360,4 +360,19 @@
     <string name="remind_desc">Bonyeza kengele uchague arifa, kalenda moja au kadhaa.</string>
     <string name="calendar_local">Kwenye simu hii tu</string>
     <string name="calendar_note">Washa kalenda unazotaka kutumia. Ukiweka kikumbusho kwenye simu hii, unachagua kiende wapi. Vilivyowekwa kwenye TV huenda kwenye zote hizi.</string>
+    <string name="move_out">Hamisha nje</string>
+    <string name="move_out_desc">Wasifu wako pamoja na taarifa za kuingia, vipendwa, orodha, historia na mipangilio, ili kuhamishia kifaa kingine</string>
+    <string name="move_left_out">Haijumuishi: video zilizo kwenye kifaa hiki, vifaa vilivyooanishwa na kalenda.</string>
+    <string name="move_in">Leta ndani</string>
+    <string name="move_in_desc">Leta kila kitu kutoka kifaa kingine au faili</string>
+    <string name="move_device">Kwa kifaa kingine</string>
+    <string name="move_file">Kwa faili</string>
+    <string name="move_send_help">Kwenye kifaa kingine, fungua Stream na uchague %1$s &gt; %2$s. Vyote viwili lazima viwe kwenye Wi-Fi moja.</string>
+    <string name="move_take_help">Kwenye kifaa cha zamani, fungua %1$s &gt; %2$s &gt; %3$s. Vyote viwili lazima viwe kwenye Wi-Fi moja.</string>
+    <string name="move_password_desc">Faili ina taarifa zako za kuingia na imesimbwa kwa nenosiri hili. Tumia angalau herufi 8 na uliandike: bila hilo hakuna anayeweza kufungua faili, hata wewe.</string>
+    <string name="move_again">Rudia nenosiri</string>
+    <string name="move_save">Hifadhi faili</string>
+    <string name="move_done">Imekamilika. Kila kitu kimenakiliwa.</string>
+    <string name="move_failed">Haikufaulu. Hakuna kilichobadilishwa. Jaribu tena.</string>
+    <string name="move_wrong">Nenosiri si sahihi au faili imeharibika. Hakuna kilichobadilishwa.</string>
 </resources>

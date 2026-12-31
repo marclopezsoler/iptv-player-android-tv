@@ -360,4 +360,19 @@
     <string name="remind_desc">Apasă pe clopoțel și alege o notificare, un calendar sau mai multe.</string>
     <string name="calendar_local">Doar pe acest telefon</string>
     <string name="calendar_note">Activează calendarele pe care vrei să le folosești. Când setezi un memento pe acest telefon, alegi unde ajunge. Cele de pe televizor ajung în toate acestea.</string>
+    <string name="move_out">Exportă</string>
+    <string name="move_out_desc">Profilurile dvs. cu datele de conectare, favorite, liste, istoric și setări, pentru a le muta pe alt dispozitiv</string>
+    <string name="move_left_out">Nu sunt incluse: videoclipurile de pe acest dispozitiv, dispozitivele asociate și calendarele.</string>
+    <string name="move_in">Importă</string>
+    <string name="move_in_desc">Aduceți totul de pe alt dispozitiv sau dintr-un fișier</string>
+    <string name="move_device">Cu alt dispozitiv</string>
+    <string name="move_file">Cu un fișier</string>
+    <string name="move_send_help">Pe celălalt dispozitiv, deschideți Stream și alegeți %1$s &gt; %2$s. Ambele trebuie să fie în aceeași rețea Wi-Fi.</string>
+    <string name="move_take_help">Pe dispozitivul vechi, deschideți %1$s &gt; %2$s &gt; %3$s. Ambele trebuie să fie în aceeași rețea Wi-Fi.</string>
+    <string name="move_password_desc">Fișierul conține datele dvs. de conectare și este criptat cu această parolă. Folosiți cel puțin 8 caractere și notați-o: fără ea nimeni nu poate deschide fișierul, nici măcar dvs.</string>
+    <string name="move_again">Repetați parola</string>
+    <string name="move_save">Salvează fișierul</string>
+    <string name="move_done">Gata. Totul a fost copiat.</string>
+    <string name="move_failed">Nu a funcționat. Nu s-a schimbat nimic. Încercați din nou.</string>
+    <string name="move_wrong">Parolă greșită sau fișier deteriorat. Nu s-a schimbat nimic.</string>
 </resources>

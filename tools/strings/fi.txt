@@ -359,3 +359,18 @@ remind_phone|Ilmoitus tässä puhelimessa
 remind_desc|Paina kelloa ja valitse ilmoitus, kalenteri tai useita.
 calendar_local|Vain tässä puhelimessa
 calendar_note|Ota käyttöön haluamasi kalenterit. Kun asetat muistutuksen tässä puhelimessa, valitset minne se menee. Televisiossa asetetut menevät kaikkiin näihin.
+move_out|Vie
+move_out_desc|Profiilisi kirjautumistietoineen, suosikit, listat, historia ja asetukset toiseen laitteeseen siirrettäväksi
+move_left_out|Ei mukana: tämän laitteen videot, laiteparit ja kalenterit.
+move_in|Tuo
+move_in_desc|Tuo kaikki toisesta laitteesta tai tiedostosta
+move_device|Toisen laitteen kanssa
+move_file|Tiedostolla
+move_send_help|Avaa Stream toisessa laitteessa ja valitse %1$s > %2$s. Molempien on oltava samassa Wi-Fi-verkossa.
+move_take_help|Avaa vanhassa laitteessa %1$s > %2$s > %3$s. Molempien on oltava samassa Wi-Fi-verkossa.
+move_password_desc|Tiedosto sisältää kirjautumistietosi, ja se salataan tällä salasanalla. Käytä vähintään 8 merkkiä ja kirjoita se muistiin: ilman sitä kukaan ei voi avata tiedostoa, et edes sinä.
+move_again|Toista salasana
+move_save|Tallenna tiedosto
+move_done|Valmis. Kaikki on kopioitu.
+move_failed|Se ei onnistunut. Mitään ei muutettu. Yritä uudelleen.
+move_wrong|Väärä salasana tai vioittunut tiedosto. Mitään ei muutettu.

@@ -360,4 +360,19 @@
     <string name="remind_desc">Pritisni zvono i odaberi obavijest, kalendar ili više njih.</string>
     <string name="calendar_local">Samo na ovom telefonu</string>
     <string name="calendar_note">Uključi kalendare koje želiš koristiti. Kad postaviš podsjetnik na ovom telefonu, biraš kamo ide. Oni s televizora idu u sve ove.</string>
+    <string name="move_out">Izvezi</string>
+    <string name="move_out_desc">Vaši profili s prijavama, favoriti, popisi, povijest i postavke, za prijenos na drugi uređaj</string>
+    <string name="move_left_out">Nije uključeno: videozapisi na ovom uređaju, upareni uređaji i kalendari.</string>
+    <string name="move_in">Uvezi</string>
+    <string name="move_in_desc">Prenesite sve s drugog uređaja ili iz datoteke</string>
+    <string name="move_device">S drugim uređajem</string>
+    <string name="move_file">S datotekom</string>
+    <string name="move_send_help">Na drugom uređaju otvorite Stream i odaberite %1$s &gt; %2$s. Oba moraju biti na istom Wi-Fiju.</string>
+    <string name="move_take_help">Na starom uređaju otvorite %1$s &gt; %2$s &gt; %3$s. Oba moraju biti na istom Wi-Fiju.</string>
+    <string name="move_password_desc">Datoteka sadrži vaše prijave i šifrirana je ovom lozinkom. Upotrijebite najmanje 8 znakova i zapišite je: bez nje nitko ne može otvoriti datoteku, pa ni vi.</string>
+    <string name="move_again">Ponovite lozinku</string>
+    <string name="move_save">Spremi datoteku</string>
+    <string name="move_done">Gotovo. Sve je kopirano.</string>
+    <string name="move_failed">Nije uspjelo. Ništa nije promijenjeno. Pokušajte ponovno.</string>
+    <string name="move_wrong">Pogrešna lozinka ili oštećena datoteka. Ništa nije promijenjeno.</string>
 </resources>

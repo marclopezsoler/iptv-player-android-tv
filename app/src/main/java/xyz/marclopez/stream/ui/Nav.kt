@@ -47,6 +47,9 @@ sealed interface Route {
     data class Multi(val start: List<Pick>) : Route
     data class CatchUp(val channel: Item) : Route
     data object Settings : Route
+    /** Everything to another device, and from one. */
+    data object Export : Route
+    data object Import : Route
     /** Everything locked. */
     data object Locked : Route
     /** Asks for the PIN, or for a new one, and then goes on with [then]. */

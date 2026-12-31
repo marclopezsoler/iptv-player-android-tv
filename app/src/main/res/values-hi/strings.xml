@@ -360,4 +360,19 @@
     <string name="remind_desc">घंटी दबाएँ और सूचना, एक कैलेंडर या कई चुनें।</string>
     <string name="calendar_local">सिर्फ़ इस फ़ोन पर</string>
     <string name="calendar_note">जो कैलेंडर इस्तेमाल करने हैं उन्हें चालू करें। इस फ़ोन पर रिमाइंडर लगाते समय आप चुनते हैं कि वह कहाँ जाए। टीवी पर लगाए गए इन सभी में जाते हैं।</string>
+    <string name="move_out">एक्सपोर्ट</string>
+    <string name="move_out_desc">आपके प्रोफ़ाइल लॉगिन के साथ, पसंदीदा, सूचियाँ, इतिहास और सेटिंग, दूसरे डिवाइस पर ले जाने के लिए</string>
+    <string name="move_left_out">शामिल नहीं: इस डिवाइस के वीडियो, जोड़े गए डिवाइस और कैलेंडर।</string>
+    <string name="move_in">इंपोर्ट</string>
+    <string name="move_in_desc">सब कुछ दूसरे डिवाइस या फ़ाइल से ले आएँ</string>
+    <string name="move_device">दूसरे डिवाइस के साथ</string>
+    <string name="move_file">फ़ाइल के साथ</string>
+    <string name="move_send_help">दूसरे डिवाइस पर Stream खोलें और %1$s &gt; %2$s चुनें। दोनों का एक ही Wi-Fi पर होना ज़रूरी है।</string>
+    <string name="move_take_help">पुराने डिवाइस पर %1$s &gt; %2$s &gt; %3$s खोलें। दोनों का एक ही Wi-Fi पर होना ज़रूरी है।</string>
+    <string name="move_password_desc">फ़ाइल में आपके लॉगिन हैं और यह इस पासवर्ड से एन्क्रिप्ट होती है। कम से कम 8 अक्षर रखें और इसे लिख लें: इसके बिना कोई भी फ़ाइल नहीं खोल सकता, आप भी नहीं।</string>
+    <string name="move_again">पासवर्ड दोहराएँ</string>
+    <string name="move_save">फ़ाइल सेव करें</string>
+    <string name="move_done">हो गया। सब कुछ कॉपी हो गया।</string>
+    <string name="move_failed">यह नहीं हो सका। कुछ नहीं बदला। फिर से कोशिश करें।</string>
+    <string name="move_wrong">पासवर्ड गलत है या फ़ाइल खराब है। कुछ नहीं बदला।</string>
 </resources>

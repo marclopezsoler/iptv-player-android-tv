@@ -359,3 +359,18 @@ remind_phone|Abiso sa teleponong ito
 remind_desc|Pindutin ang kampana at pumili ng abiso, isang kalendaryo o ilan.
 calendar_local|Sa teleponong ito lang
 calendar_note|I-on ang mga kalendaryong gusto mong gamitin. Kapag nagtakda ka ng paalala sa teleponong ito, pipiliin mo kung saan ito mapupunta. Ang mga itinakda sa TV ay napupunta sa lahat ng ito.
+move_out|I-export
+move_out_desc|Ang mga profile mo kasama ang login, paborito, listahan, history at settings, para ilipat sa ibang device
+move_left_out|Hindi kasama: mga video sa device na ito, mga nakapares na device at mga kalendaryo.
+move_in|I-import
+move_in_desc|Kunin ang lahat mula sa ibang device o sa isang file
+move_device|Gamit ang ibang device
+move_file|Gamit ang isang file
+move_send_help|Sa kabilang device, buksan ang Stream at piliin ang %1$s > %2$s. Dapat nasa iisang Wi-Fi ang dalawa.
+move_take_help|Sa lumang device, buksan ang %1$s > %2$s > %3$s. Dapat nasa iisang Wi-Fi ang dalawa.
+move_password_desc|Nasa file ang mga login mo at naka-encrypt ito gamit ang password na ito. Gumamit ng hindi bababa sa 8 character at isulat ito: kung wala ito, walang makakapagbukas ng file, kahit ikaw.
+move_again|Ulitin ang password
+move_save|I-save ang file
+move_done|Tapos na. Nakopya na ang lahat.
+move_failed|Hindi gumana. Walang nabago. Subukan ulit.
+move_wrong|Maling password o sira ang file. Walang nabago.

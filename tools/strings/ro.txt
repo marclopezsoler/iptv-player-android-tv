@@ -359,3 +359,18 @@ remind_phone|Notificare pe acest telefon
 remind_desc|Apasă pe clopoțel și alege o notificare, un calendar sau mai multe.
 calendar_local|Doar pe acest telefon
 calendar_note|Activează calendarele pe care vrei să le folosești. Când setezi un memento pe acest telefon, alegi unde ajunge. Cele de pe televizor ajung în toate acestea.
+move_out|Exportă
+move_out_desc|Profilurile dvs. cu datele de conectare, favorite, liste, istoric și setări, pentru a le muta pe alt dispozitiv
+move_left_out|Nu sunt incluse: videoclipurile de pe acest dispozitiv, dispozitivele asociate și calendarele.
+move_in|Importă
+move_in_desc|Aduceți totul de pe alt dispozitiv sau dintr-un fișier
+move_device|Cu alt dispozitiv
+move_file|Cu un fișier
+move_send_help|Pe celălalt dispozitiv, deschideți Stream și alegeți %1$s > %2$s. Ambele trebuie să fie în aceeași rețea Wi-Fi.
+move_take_help|Pe dispozitivul vechi, deschideți %1$s > %2$s > %3$s. Ambele trebuie să fie în aceeași rețea Wi-Fi.
+move_password_desc|Fișierul conține datele dvs. de conectare și este criptat cu această parolă. Folosiți cel puțin 8 caractere și notați-o: fără ea nimeni nu poate deschide fișierul, nici măcar dvs.
+move_again|Repetați parola
+move_save|Salvează fișierul
+move_done|Gata. Totul a fost copiat.
+move_failed|Nu a funcționat. Nu s-a schimbat nimic. Încercați din nou.
+move_wrong|Parolă greșită sau fișier deteriorat. Nu s-a schimbat nimic.

@@ -89,6 +89,7 @@ private fun Choose(onPick: (Login) -> Unit) {
             Way(m, "f", Ph.File, R.string.m3u_file, if (Hand.touch) null else R.string.m3u_file_desc) { onPick(Login.FILE) }
             val app = LocalApp.current
             Way(m, "files", Ph.Folder, R.string.my_files, R.string.my_files_desc) { app.ifOpen(nav) { nav.push(Route.AddPlace()) } }
+            Way(m, "move", Ph.Swap, R.string.move_in, R.string.move_in_desc) { app.ifOpen(nav) { nav.push(Route.Import) } }
             Way(m, "how", Ph.Qr, R.string.how, null, onClick = rememberHow())
             Way(m, "language", Ph.Language, null, null, onClick = rememberLanguageChoice())
             Text(stringResource(R.string.only_player), Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp), style = Type.small, color = Ink.soft)

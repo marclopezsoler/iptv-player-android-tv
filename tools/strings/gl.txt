@@ -359,3 +359,18 @@ remind_phone|Notificación neste móbil
 remind_desc|Preme a campá e elixe unha notificación, un calendario ou varios.
 calendar_local|Só neste móbil
 calendar_note|Activa os calendarios que queiras usar. Ao pór un recordatorio neste móbil, elixes onde vai. Os que pos na tele van a todos estes.
+move_out|Exportar
+move_out_desc|Os teus perfís cos seus accesos, favoritos, listas, historial e axustes, para levalos a outro dispositivo
+move_left_out|Non inclúe: vídeos gardados neste dispositivo, dispositivos emparellados nin calendarios.
+move_in|Importar
+move_in_desc|Trae todo desde outro dispositivo ou un ficheiro
+move_device|Con outro dispositivo
+move_file|Cun ficheiro
+move_send_help|No outro dispositivo, abre Stream e escolle %1$s > %2$s. Os dous deben estar na mesma Wi-Fi.
+move_take_help|No dispositivo antigo, abre %1$s > %2$s > %3$s. Os dous deben estar na mesma Wi-Fi.
+move_password_desc|O ficheiro contén os teus accesos e cífrase con este contrasinal. Usa polo menos 8 caracteres e apúntao: sen el ninguén pode abrir o ficheiro, nin sequera ti.
+move_again|Repite o contrasinal
+move_save|Gardar o ficheiro
+move_done|Feito. Copiouse todo.
+move_failed|Non funcionou. Non se cambiou nada. Téntao de novo.
+move_wrong|Contrasinal incorrecto ou ficheiro danado. Non se cambiou nada.

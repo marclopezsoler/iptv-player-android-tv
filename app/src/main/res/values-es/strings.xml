@@ -360,4 +360,19 @@
     <string name="remind_desc">Pulsa la campana y elige una notificación, un calendario o varios.</string>
     <string name="calendar_local">Solo en este móvil</string>
     <string name="calendar_note">Activa los calendarios que quieras usar. Al poner un recordatorio en este móvil, eliges dónde va. Los que pones en la tele van a todos estos.</string>
+    <string name="move_out">Exportar</string>
+    <string name="move_out_desc">Tus perfiles con sus accesos, favoritos, listas, historial y ajustes, para llevarlos a otro dispositivo</string>
+    <string name="move_left_out">No incluye: vídeos guardados en este dispositivo, dispositivos emparejados ni calendarios.</string>
+    <string name="move_in">Importar</string>
+    <string name="move_in_desc">Trae todo desde otro dispositivo o un archivo</string>
+    <string name="move_device">Con otro dispositivo</string>
+    <string name="move_file">Con un archivo</string>
+    <string name="move_send_help">En el otro dispositivo, abre Stream y elige %1$s &gt; %2$s. Los dos deben estar en la misma Wi-Fi.</string>
+    <string name="move_take_help">En el dispositivo antiguo, abre %1$s &gt; %2$s &gt; %3$s. Los dos deben estar en la misma Wi-Fi.</string>
+    <string name="move_password_desc">El archivo contiene tus accesos y se cifra con esta contraseña. Usa al menos 8 caracteres y apúntala: sin ella nadie puede abrir el archivo, ni siquiera tú.</string>
+    <string name="move_again">Repite la contraseña</string>
+    <string name="move_save">Guardar el archivo</string>
+    <string name="move_done">Listo. Se ha copiado todo.</string>
+    <string name="move_failed">No ha funcionado. No se ha cambiado nada. Vuelve a intentarlo.</string>
+    <string name="move_wrong">Contraseña incorrecta o archivo dañado. No se ha cambiado nada.</string>
 </resources>

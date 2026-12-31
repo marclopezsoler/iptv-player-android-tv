@@ -360,4 +360,19 @@
     <string name="remind_desc">Nhấn chuông rồi chọn thông báo, một lịch hoặc nhiều lịch.</string>
     <string name="calendar_local">Chỉ trên điện thoại này</string>
     <string name="calendar_note">Bật những lịch bạn muốn dùng. Khi đặt lời nhắc trên điện thoại này, bạn chọn nơi lưu. Lời nhắc đặt trên TV sẽ vào tất cả các lịch này.</string>
+    <string name="move_out">Xuất</string>
+    <string name="move_out_desc">Hồ sơ của bạn cùng thông tin đăng nhập, mục yêu thích, danh sách, lịch sử và cài đặt, để chuyển sang thiết bị khác</string>
+    <string name="move_left_out">Không bao gồm: video trên thiết bị này, thiết bị đã ghép nối và lịch.</string>
+    <string name="move_in">Nhập</string>
+    <string name="move_in_desc">Mang mọi thứ từ thiết bị khác hoặc từ một tệp</string>
+    <string name="move_device">Với thiết bị khác</string>
+    <string name="move_file">Với một tệp</string>
+    <string name="move_send_help">Trên thiết bị kia, mở Stream và chọn %1$s &gt; %2$s. Cả hai phải ở cùng mạng Wi-Fi.</string>
+    <string name="move_take_help">Trên thiết bị cũ, mở %1$s &gt; %2$s &gt; %3$s. Cả hai phải ở cùng mạng Wi-Fi.</string>
+    <string name="move_password_desc">Tệp chứa thông tin đăng nhập của bạn và được mã hóa bằng mật khẩu này. Hãy dùng ít nhất 8 ký tự và ghi lại: không có nó thì không ai mở được tệp, kể cả bạn.</string>
+    <string name="move_again">Nhập lại mật khẩu</string>
+    <string name="move_save">Lưu tệp</string>
+    <string name="move_done">Xong. Mọi thứ đã được sao chép.</string>
+    <string name="move_failed">Không thành công. Không có gì thay đổi. Hãy thử lại.</string>
+    <string name="move_wrong">Sai mật khẩu hoặc tệp bị hỏng. Không có gì thay đổi.</string>
 </resources>

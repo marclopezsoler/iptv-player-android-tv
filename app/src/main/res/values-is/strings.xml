@@ -360,4 +360,19 @@
     <string name="remind_desc">Ýttu á bjölluna og veldu tilkynningu, dagatal eða fleiri.</string>
     <string name="calendar_local">Aðeins í þessum síma</string>
     <string name="calendar_note">Kveiktu á dagatölunum sem þú vilt nota. Þegar þú býrð til áminningu í þessum síma velurðu hvert hún fer. Þær úr sjónvarpinu fara í öll þessi.</string>
+    <string name="move_out">Flytja út</string>
+    <string name="move_out_desc">Prófílarnir þínir með innskráningum, uppáhaldi, listum, sögu og stillingum, til að flytja í annað tæki</string>
+    <string name="move_left_out">Ekki með: myndbönd í þessu tæki, pöruð tæki og dagatöl.</string>
+    <string name="move_in">Flytja inn</string>
+    <string name="move_in_desc">Sæktu allt úr öðru tæki eða skrá</string>
+    <string name="move_device">Með öðru tæki</string>
+    <string name="move_file">Með skrá</string>
+    <string name="move_send_help">Opnaðu Stream í hinu tækinu og veldu %1$s &gt; %2$s. Bæði verða að vera á sama Wi-Fi.</string>
+    <string name="move_take_help">Opnaðu %1$s &gt; %2$s &gt; %3$s í gamla tækinu. Bæði verða að vera á sama Wi-Fi.</string>
+    <string name="move_password_desc">Skráin geymir innskráningarnar þínar og er dulkóðuð með þessu lykilorði. Notaðu minnst 8 stafi og skrifaðu það niður: án þess getur enginn opnað skrána, ekki einu sinni þú.</string>
+    <string name="move_again">Endurtaktu lykilorðið</string>
+    <string name="move_save">Vista skrána</string>
+    <string name="move_done">Búið. Allt hefur verið afritað.</string>
+    <string name="move_failed">Það tókst ekki. Engu var breytt. Reyndu aftur.</string>
+    <string name="move_wrong">Rangt lykilorð eða skemmd skrá. Engu var breytt.</string>
 </resources>

@@ -360,4 +360,19 @@
     <string name="remind_desc">Πατήστε το κουδούνι και επιλέξτε ειδοποίηση, ένα ημερολόγιο ή περισσότερα.</string>
     <string name="calendar_local">Μόνο σε αυτό το τηλέφωνο</string>
     <string name="calendar_note">Ενεργοποιήστε τα ημερολόγια που θέλετε. Όταν ορίζετε υπενθύμιση σε αυτό το τηλέφωνο, επιλέγετε πού θα πάει. Όσες ορίζονται στην τηλεόραση πάνε σε όλα αυτά.</string>
+    <string name="move_out">Εξαγωγή</string>
+    <string name="move_out_desc">Τα προφίλ σας με τα στοιχεία σύνδεσης, αγαπημένα, λίστες, ιστορικό και ρυθμίσεις, για μεταφορά σε άλλη συσκευή</string>
+    <string name="move_left_out">Δεν περιλαμβάνονται: βίντεο σε αυτή τη συσκευή, συζευγμένες συσκευές και ημερολόγια.</string>
+    <string name="move_in">Εισαγωγή</string>
+    <string name="move_in_desc">Φέρτε τα πάντα από άλλη συσκευή ή από αρχείο</string>
+    <string name="move_device">Με άλλη συσκευή</string>
+    <string name="move_file">Με αρχείο</string>
+    <string name="move_send_help">Στην άλλη συσκευή, ανοίξτε το Stream και επιλέξτε %1$s &gt; %2$s. Και οι δύο πρέπει να είναι στο ίδιο Wi-Fi.</string>
+    <string name="move_take_help">Στην παλιά συσκευή, ανοίξτε %1$s &gt; %2$s &gt; %3$s. Και οι δύο πρέπει να είναι στο ίδιο Wi-Fi.</string>
+    <string name="move_password_desc">Το αρχείο περιέχει τα στοιχεία σύνδεσής σας και κρυπτογραφείται με αυτόν τον κωδικό. Χρησιμοποιήστε τουλάχιστον 8 χαρακτήρες και σημειώστε τον: χωρίς αυτόν κανείς δεν μπορεί να ανοίξει το αρχείο, ούτε εσείς.</string>
+    <string name="move_again">Επαναλάβετε τον κωδικό</string>
+    <string name="move_save">Αποθήκευση αρχείου</string>
+    <string name="move_done">Έτοιμο. Αντιγράφηκαν όλα.</string>
+    <string name="move_failed">Δεν λειτούργησε. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="move_wrong">Λάθος κωδικός ή κατεστραμμένο αρχείο. Δεν άλλαξε τίποτα.</string>
 </resources>

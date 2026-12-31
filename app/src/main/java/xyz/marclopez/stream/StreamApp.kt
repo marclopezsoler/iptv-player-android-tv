@@ -64,6 +64,10 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         PlaceType.PEER -> xyz.marclopez.stream.share.PeerStore(id, place.peer, nearby)
     } }) }
     val prefs by lazy { Prefs(this) }
+    val moving by lazy { Moving(db, secrets, filesDir, prefs, { spoken().getString(R.string.my_files) }) }
+    val mover by lazy { xyz.marclopez.stream.share.Mover(this, nearby) }
+    /** When Android's own window for choosing a file was opened. Going there is not leaving, unless it takes long. */
+    var picking = 0L
     val diary by lazy { Diary(this, prefs, scope) { repo } }
     private val stills by lazy { Stills(cacheDir.resolve("stills"), scope, repo::store) }
     /** Forgets a place, and with it Android's permission to read it, unless another place needs that too. */

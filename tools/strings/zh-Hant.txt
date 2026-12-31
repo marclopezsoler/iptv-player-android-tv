@@ -359,3 +359,18 @@ remind_phone|這支手機上的通知
 remind_desc|按鈴鐺，選擇通知、一個或多個日曆。
 calendar_local|僅在這支手機上
 calendar_note|開啟要使用的日曆。在這支手機上設定提醒時，你可以選擇放到哪裡。在電視上設定的提醒會加入所有這些日曆。
+move_out|匯出
+move_out_desc|包含登入資訊的個人檔案、最愛、清單、紀錄和設定，用於轉移到另一部裝置
+move_left_out|不包括：此裝置上的影片、已配對的裝置和行事曆。
+move_in|匯入
+move_in_desc|從另一部裝置或檔案取回所有內容
+move_device|使用另一部裝置
+move_file|使用檔案
+move_send_help|在另一部裝置上開啟 Stream，選擇 %1$s > %2$s。兩部裝置必須連接同一個 Wi-Fi。
+move_take_help|在舊裝置上開啟 %1$s > %2$s > %3$s。兩部裝置必須連接同一個 Wi-Fi。
+move_password_desc|檔案包含你的登入資訊，並以此密碼加密。請至少使用 8 個字元並記下來：沒有密碼，任何人都無法開啟檔案，包括你自己。
+move_again|再次輸入密碼
+move_save|儲存檔案
+move_done|完成。所有內容均已複製。
+move_failed|未成功。沒有任何變更。請再試一次。
+move_wrong|密碼錯誤或檔案已損毀。沒有任何變更。

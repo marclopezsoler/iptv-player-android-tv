@@ -438,6 +438,10 @@ interface CatalogDao {
 
     @Query("SELECT * FROM Watched WHERE profileId = :p AND `key` = :key") suspend fun watched(p: Long, key: String): Watched?
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveWatched(w: Watched)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveWatched(l: List<Watched>)
+    @Query("SELECT * FROM Watched WHERE profileId = :p") suspend fun watchedRows(p: Long): List<Watched>
+    @Query("SELECT url FROM Episode WHERE profileId = :p AND `key` = :key LIMIT 1") suspend fun episodeAddress(p: Long, key: String): String?
+    @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND id > :after ORDER BY id LIMIT :n") suspend fun itemsAfter(p: Long, kind: Kind, after: Long, n: Int): List<Item>
     @Query("DELETE FROM Watched WHERE profileId = :p") suspend fun dropWatched(p: Long)
     /** The channels watched most, once there is a habit to speak of. */
     @Query(

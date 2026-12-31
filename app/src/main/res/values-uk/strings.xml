@@ -360,4 +360,19 @@
     <string name="remind_desc">Натисніть на дзвіночок і виберіть сповіщення, один або кілька календарів.</string>
     <string name="calendar_local">Лише на цьому телефоні</string>
     <string name="calendar_note">Увімкніть календарі, якими хочете користуватися. Створюючи нагадування на цьому телефоні, ви вибираєте, куди воно потрапить. Нагадування з телевізора потрапляють у всі ці календарі.</string>
+    <string name="move_out">Експорт</string>
+    <string name="move_out_desc">Ваші профілі з даними для входу, вибране, списки, історія й налаштування для перенесення на інший пристрій</string>
+    <string name="move_left_out">Не входять: відео на цьому пристрої, спарені пристрої та календарі.</string>
+    <string name="move_in">Імпорт</string>
+    <string name="move_in_desc">Перенесіть усе з іншого пристрою або з файлу</string>
+    <string name="move_device">З іншим пристроєм</string>
+    <string name="move_file">З файлом</string>
+    <string name="move_send_help">На іншому пристрої відкрийте Stream і виберіть %1$s &gt; %2$s. Обидва мають бути в одній мережі Wi-Fi.</string>
+    <string name="move_take_help">На старому пристрої відкрийте %1$s &gt; %2$s &gt; %3$s. Обидва мають бути в одній мережі Wi-Fi.</string>
+    <string name="move_password_desc">Файл містить ваші дані для входу й шифрується цим паролем. Використайте щонайменше 8 символів і запишіть його: без нього файл не відкриє ніхто, навіть ви.</string>
+    <string name="move_again">Повторіть пароль</string>
+    <string name="move_save">Зберегти файл</string>
+    <string name="move_done">Готово. Усе скопійовано.</string>
+    <string name="move_failed">Не вдалося. Нічого не змінено. Спробуйте ще раз.</string>
+    <string name="move_wrong">Неправильний пароль або файл пошкоджено. Нічого не змінено.</string>
 </resources>

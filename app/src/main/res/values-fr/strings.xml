@@ -360,4 +360,19 @@
     <string name="remind_desc">Appuyez sur la cloche et choisissez une notification, un agenda ou plusieurs.</string>
     <string name="calendar_local">Uniquement sur ce téléphone</string>
     <string name="calendar_note">Activez les agendas à utiliser. Quand vous créez un rappel sur ce téléphone, vous choisissez où il va. Ceux créés sur la télé vont dans tous ces agendas.</string>
+    <string name="move_out">Exporter</string>
+    <string name="move_out_desc">Vos profils avec leurs identifiants, favoris, listes, historique et réglages, pour les emporter sur un autre appareil</string>
+    <string name="move_left_out">Non inclus : les vidéos stockées sur cet appareil, les appareils associés et les calendriers.</string>
+    <string name="move_in">Importer</string>
+    <string name="move_in_desc">Récupérez tout depuis un autre appareil ou un fichier</string>
+    <string name="move_device">Avec un autre appareil</string>
+    <string name="move_file">Avec un fichier</string>
+    <string name="move_send_help">Sur l’autre appareil, ouvrez Stream et choisissez %1$s &gt; %2$s. Les deux doivent être sur le même Wi-Fi.</string>
+    <string name="move_take_help">Sur l’ancien appareil, ouvrez %1$s &gt; %2$s &gt; %3$s. Les deux doivent être sur le même Wi-Fi.</string>
+    <string name="move_password_desc">Le fichier contient vos identifiants et il est chiffré avec ce mot de passe. Utilisez au moins 8 caractères et notez-le : sans lui, personne ne peut ouvrir le fichier, pas même vous.</string>
+    <string name="move_again">Répétez le mot de passe</string>
+    <string name="move_save">Enregistrer le fichier</string>
+    <string name="move_done">Terminé. Tout a été copié.</string>
+    <string name="move_failed">Cela n’a pas fonctionné. Rien n’a été modifié. Réessayez.</string>
+    <string name="move_wrong">Mot de passe incorrect ou fichier endommagé. Rien n’a été modifié.</string>
 </resources>

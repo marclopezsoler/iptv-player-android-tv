@@ -359,3 +359,18 @@ remind_phone|Teavitus selles telefonis
 remind_desc|Vajuta kella ja vali teavitus, kalender või mitu.
 calendar_local|Ainult selles telefonis
 calendar_note|Lülita sisse kalendrid, mida soovid kasutada. Selles telefonis meeldetuletust seades valid, kuhu see läheb. Teleris seatud lähevad kõigisse neisse.
+move_out|Ekspordi
+move_out_desc|Sinu profiilid sisselogimisandmetega, lemmikud, loendid, ajalugu ja seaded teise seadmesse viimiseks
+move_left_out|Ei sisalda: selles seadmes olevaid videoid, seotud seadmeid ega kalendreid.
+move_in|Impordi
+move_in_desc|Too kõik üle teisest seadmest või failist
+move_device|Teise seadmega
+move_file|Failiga
+move_send_help|Ava teises seadmes Stream ja vali %1$s > %2$s. Mõlemad peavad olema samas Wi-Fi-võrgus.
+move_take_help|Ava vanas seadmes %1$s > %2$s > %3$s. Mõlemad peavad olema samas Wi-Fi-võrgus.
+move_password_desc|Fail sisaldab sinu sisselogimisandmeid ja krüptitakse selle parooliga. Kasuta vähemalt 8 märki ja kirjuta see üles: ilma selleta ei saa faili avada keegi, ka sina mitte.
+move_again|Korda parooli
+move_save|Salvesta fail
+move_done|Valmis. Kõik on kopeeritud.
+move_failed|See ei õnnestunud. Midagi ei muudetud. Proovi uuesti.
+move_wrong|Vale parool või rikutud fail. Midagi ei muudetud.

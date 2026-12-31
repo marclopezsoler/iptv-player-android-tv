@@ -359,3 +359,18 @@ remind_phone|Tilkynning í þessum síma
 remind_desc|Ýttu á bjölluna og veldu tilkynningu, dagatal eða fleiri.
 calendar_local|Aðeins í þessum síma
 calendar_note|Kveiktu á dagatölunum sem þú vilt nota. Þegar þú býrð til áminningu í þessum síma velurðu hvert hún fer. Þær úr sjónvarpinu fara í öll þessi.
+move_out|Flytja út
+move_out_desc|Prófílarnir þínir með innskráningum, uppáhaldi, listum, sögu og stillingum, til að flytja í annað tæki
+move_left_out|Ekki með: myndbönd í þessu tæki, pöruð tæki og dagatöl.
+move_in|Flytja inn
+move_in_desc|Sæktu allt úr öðru tæki eða skrá
+move_device|Með öðru tæki
+move_file|Með skrá
+move_send_help|Opnaðu Stream í hinu tækinu og veldu %1$s > %2$s. Bæði verða að vera á sama Wi-Fi.
+move_take_help|Opnaðu %1$s > %2$s > %3$s í gamla tækinu. Bæði verða að vera á sama Wi-Fi.
+move_password_desc|Skráin geymir innskráningarnar þínar og er dulkóðuð með þessu lykilorði. Notaðu minnst 8 stafi og skrifaðu það niður: án þess getur enginn opnað skrána, ekki einu sinni þú.
+move_again|Endurtaktu lykilorðið
+move_save|Vista skrána
+move_done|Búið. Allt hefur verið afritað.
+move_failed|Það tókst ekki. Engu var breytt. Reyndu aftur.
+move_wrong|Rangt lykilorð eða skemmd skrá. Engu var breytt.

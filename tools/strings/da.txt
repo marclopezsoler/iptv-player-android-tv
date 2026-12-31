@@ -359,3 +359,18 @@ remind_phone|Besked på denne telefon
 remind_desc|Tryk på klokken, og vælg en besked, en kalender eller flere.
 calendar_local|Kun på denne telefon
 calendar_note|Slå de kalendere til, du vil bruge. Når du laver en påmindelse på denne telefon, vælger du, hvor den skal hen. Dem fra tv'et kommer i alle disse.
+move_out|Eksportér
+move_out_desc|Dine profiler med login, favoritter, lister, historik og indstillinger, så du kan flytte dem til en anden enhed
+move_left_out|Ikke med: videoer på denne enhed, parrede enheder og kalendere.
+move_in|Importér
+move_in_desc|Hent alt fra en anden enhed eller en fil
+move_device|Med en anden enhed
+move_file|Med en fil
+move_send_help|Åbn Stream på den anden enhed, og vælg %1$s > %2$s. Begge skal være på samme Wi-Fi.
+move_take_help|Åbn %1$s > %2$s > %3$s på den gamle enhed. Begge skal være på samme Wi-Fi.
+move_password_desc|Filen indeholder dine login og krypteres med denne adgangskode. Brug mindst 8 tegn, og skriv den ned: Uden den kan ingen åbne filen, heller ikke dig.
+move_again|Gentag adgangskoden
+move_save|Gem filen
+move_done|Færdig. Alt er kopieret.
+move_failed|Det lykkedes ikke. Intet blev ændret. Prøv igen.
+move_wrong|Forkert adgangskode eller beskadiget fil. Intet blev ændret.

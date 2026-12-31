@@ -359,3 +359,18 @@ remind_phone|Pranešimas šiame telefone
 remind_desc|Paspauskite varpelį ir pasirinkite pranešimą, kalendorių arba kelis.
 calendar_local|Tik šiame telefone
 calendar_note|Įjunkite kalendorius, kuriuos norite naudoti. Nustatydami priminimą šiame telefone, pasirenkate, kur jis pateks. Nustatyti televizoriuje patenka į visus šiuos.
+move_out|Eksportuoti
+move_out_desc|Jūsų profiliai su prisijungimo duomenimis, mėgstami, sąrašai, istorija ir nustatymai perkelti į kitą įrenginį
+move_left_out|Neįtraukta: šiame įrenginyje esantys vaizdo įrašai, susieti įrenginiai ir kalendoriai.
+move_in|Importuoti
+move_in_desc|Perkelkite viską iš kito įrenginio arba failo
+move_device|Su kitu įrenginiu
+move_file|Su failu
+move_send_help|Kitame įrenginyje atidarykite „Stream“ ir pasirinkite %1$s > %2$s. Abu turi būti tame pačiame „Wi-Fi“ tinkle.
+move_take_help|Senajame įrenginyje atidarykite %1$s > %2$s > %3$s. Abu turi būti tame pačiame „Wi-Fi“ tinkle.
+move_password_desc|Faile yra jūsų prisijungimo duomenys, jis šifruojamas šiuo slaptažodžiu. Naudokite bent 8 simbolius ir užsirašykite: be jo failo negalės atidaryti niekas, net jūs.
+move_again|Pakartokite slaptažodį
+move_save|Išsaugoti failą
+move_done|Atlikta. Viskas nukopijuota.
+move_failed|Nepavyko. Niekas nepakeista. Bandykite dar kartą.
+move_wrong|Neteisingas slaptažodis arba sugadintas failas. Niekas nepakeista.

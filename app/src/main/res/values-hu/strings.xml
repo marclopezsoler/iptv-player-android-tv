@@ -360,4 +360,19 @@
     <string name="remind_desc">Nyomd meg a csengőt, és válassz értesítést, egy vagy több naptárat.</string>
     <string name="calendar_local">Csak ezen a telefonon</string>
     <string name="calendar_note">Kapcsold be a használni kívánt naptárakat. Ha ezen a telefonon állítasz be emlékeztetőt, kiválasztod, hová kerüljön. A tévén beállítottak mindegyikbe bekerülnek.</string>
+    <string name="move_out">Exportálás</string>
+    <string name="move_out_desc">Profiljai a bejelentkezési adatokkal, kedvencek, listák, előzmények és beállítások, másik eszközre költöztetéshez</string>
+    <string name="move_left_out">Nem tartalmazza: az ezen az eszközön tárolt videókat, a párosított eszközöket és a naptárakat.</string>
+    <string name="move_in">Importálás</string>
+    <string name="move_in_desc">Hozzon át mindent egy másik eszközről vagy fájlból</string>
+    <string name="move_device">Másik eszközzel</string>
+    <string name="move_file">Fájllal</string>
+    <string name="move_send_help">A másik eszközön nyissa meg a Streamet, és válassza ezt: %1$s &gt; %2$s. Mindkettőnek ugyanazon a Wi-Fin kell lennie.</string>
+    <string name="move_take_help">A régi eszközön nyissa meg ezt: %1$s &gt; %2$s &gt; %3$s. Mindkettőnek ugyanazon a Wi-Fin kell lennie.</string>
+    <string name="move_password_desc">A fájl a bejelentkezési adatait tartalmazza, és ezzel a jelszóval van titkosítva. Legalább 8 karaktert használjon, és írja fel: nélküle senki sem tudja megnyitni a fájlt, Ön sem.</string>
+    <string name="move_again">Jelszó újra</string>
+    <string name="move_save">Fájl mentése</string>
+    <string name="move_done">Kész. Minden át lett másolva.</string>
+    <string name="move_failed">Nem sikerült. Semmi sem változott. Próbálja újra.</string>
+    <string name="move_wrong">Hibás jelszó vagy sérült fájl. Semmi sem változott.</string>
 </resources>

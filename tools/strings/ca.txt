@@ -359,3 +359,18 @@ remind_phone|Notificació en aquest mòbil
 remind_desc|Prem la campana i tria una notificació, un calendari o més d'un.
 calendar_local|Només en aquest mòbil
 calendar_note|Activa els calendaris que vulguis fer servir. Quan poses un recordatori en aquest mòbil, tries on va. Els que poses a la tele van a tots aquests.
+move_out|Exporta
+move_out_desc|Els teus perfils amb els accessos, preferits, llistes, historial i configuració, per portar-los a un altre dispositiu
+move_left_out|No inclou: vídeos desats en aquest dispositiu, dispositius emparellats ni calendaris.
+move_in|Importa
+move_in_desc|Porta-ho tot des d’un altre dispositiu o un fitxer
+move_device|Amb un altre dispositiu
+move_file|Amb un fitxer
+move_send_help|A l’altre dispositiu, obre Stream i tria %1$s > %2$s. Tots dos han de ser a la mateixa Wi-Fi.
+move_take_help|Al dispositiu antic, obre %1$s > %2$s > %3$s. Tots dos han de ser a la mateixa Wi-Fi.
+move_password_desc|El fitxer conté els teus accessos i es xifra amb aquesta contrasenya. Fes servir almenys 8 caràcters i apunta-te-la: sense ella ningú pot obrir el fitxer, ni tan sols tu.
+move_again|Repeteix la contrasenya
+move_save|Desa el fitxer
+move_done|Fet. S’ha copiat tot.
+move_failed|No ha funcionat. No s’ha canviat res. Torna-ho a provar.
+move_wrong|Contrasenya incorrecta o fitxer malmès. No s’ha canviat res.

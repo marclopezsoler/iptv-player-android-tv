@@ -360,4 +360,19 @@
     <string name="remind_desc">Naciśnij dzwonek i wybierz powiadomienie, kalendarz lub kilka.</string>
     <string name="calendar_local">Tylko na tym telefonie</string>
     <string name="calendar_note">Włącz kalendarze, których chcesz używać. Ustawiając przypomnienie na tym telefonie, wybierasz, gdzie trafi. Te z telewizora trafiają do wszystkich tych kalendarzy.</string>
+    <string name="move_out">Eksportuj</string>
+    <string name="move_out_desc">Twoje profile z danymi logowania, ulubione, listy, historia i ustawienia, do przeniesienia na inne urządzenie</string>
+    <string name="move_left_out">Bez: filmów zapisanych na tym urządzeniu, sparowanych urządzeń i kalendarzy.</string>
+    <string name="move_in">Importuj</string>
+    <string name="move_in_desc">Przenieś wszystko z innego urządzenia lub z pliku</string>
+    <string name="move_device">Z innym urządzeniem</string>
+    <string name="move_file">Z plikiem</string>
+    <string name="move_send_help">Na drugim urządzeniu otwórz Stream i wybierz %1$s &gt; %2$s. Oba muszą być w tej samej sieci Wi-Fi.</string>
+    <string name="move_take_help">Na starym urządzeniu otwórz %1$s &gt; %2$s &gt; %3$s. Oba muszą być w tej samej sieci Wi-Fi.</string>
+    <string name="move_password_desc">Plik zawiera Twoje dane logowania i jest szyfrowany tym hasłem. Użyj co najmniej 8 znaków i zapisz je: bez niego nikt nie otworzy pliku, nawet Ty.</string>
+    <string name="move_again">Powtórz hasło</string>
+    <string name="move_save">Zapisz plik</string>
+    <string name="move_done">Gotowe. Wszystko zostało skopiowane.</string>
+    <string name="move_failed">Nie udało się. Nic nie zostało zmienione. Spróbuj ponownie.</string>
+    <string name="move_wrong">Błędne hasło lub uszkodzony plik. Nic nie zostało zmienione.</string>
 </resources>
