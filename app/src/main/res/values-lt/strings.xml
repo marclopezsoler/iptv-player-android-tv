@@ -536,4 +536,17 @@
     <string name="who_there">Tik įrenginyje %s</string>
     <string name="who_decide">Pasirinkti</string>
     <string name="viewer_lock_desc">Ir žiūrovą: tada jo mėgstamus, sąrašus ir istoriją atveria tik PIN.</string>
+    <string name="kids_on">Vaikams</string>
+    <string name="kids_off">Ne vaikams</string>
+    <string name="kids_pick">Ką galima matyti</string>
+    <string name="kids_pick_desc">%s mato tik čia įjungtas kategorijas. Naujos lieka išjungtos, kol jas įjungsite.</string>
+    <string name="kids_none">Dar nieko nepasirinkta. Žinantis PIN kodą gali pasirinkti čia: Nustatymai &gt; Žiūrovai.</string>
+    <string name="kids_lock_ask">Užrakinti ir kitus žiūrovus? Be užrakto vaikas gali į juos persijungti ir matyti viską.</string>
+    <string name="for_who">Kas gali naudoti</string>
+    <string name="for_who_desc">„%s“ rodomas tik čia įjungtiems žiūrovams. Niekieno mėgstami ir istorija neištrinami.</string>
+    <string name="for_last">%s neturi kito profilio, todėl šis lieka įjungtas.</string>
+    <string name="only_for">Tik %s</string>
+    <string name="for_nobody">Jį turi turėti bent vienas žiūrovas.</string>
+    <string name="kids_news">Vaikams skirtas žiūrovas mato tik jūsų pasirinktas kategorijas. Žr. Nustatymai &gt; Žiūrovai.</string>
+    <string name="for_news">Pasirinkite, kurie žiūrovai turi kiekvieną profilį. Žr. Nustatymai &gt; Profiliai.</string>
 </resources>

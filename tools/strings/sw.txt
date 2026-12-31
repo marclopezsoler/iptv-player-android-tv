@@ -535,3 +535,16 @@ who_add_here|Ongeza hapa
 who_there|Kwenye %s pekee
 who_decide|Chagua
 viewer_lock_desc|Mtazamaji pia: PIN pekee ndiyo hufungua vipendwa, orodha na historia yake.
+kids_on|Kwa watoto
+kids_off|Si kwa watoto
+kids_pick|Kinachoweza kuonekana
+kids_pick_desc|%s huona tu kategoria zilizowashwa hapa. Mpya hubaki zimezimwa hadi uziwashe.
+kids_none|Hakuna kilichochaguliwa bado. Mwenye PIN anaweza kuchagua katika Mipangilio > Watazamaji.
+kids_lock_ask|Ufunge watazamaji wengine pia? Bila kufuli, mtoto anaweza kuhamia kwao na kuona kila kitu.
+for_who|Nani anaweza kuutumia
+for_who_desc|“%s” huonekana tu kwa watazamaji waliowashwa hapa. Vipendwa na historia ya yeyote havifutwi.
+for_last|%s hana wasifu mwingine, kwa hiyo huu unabaki umewashwa.
+only_for|%s pekee
+for_nobody|Angalau mtazamaji mmoja lazima awe nao.
+kids_news|Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio > Watazamaji.
+for_news|Chagua watazamaji walio na kila wasifu. Katika Mipangilio > Wasifu.

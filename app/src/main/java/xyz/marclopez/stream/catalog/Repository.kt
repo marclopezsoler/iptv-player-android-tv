@@ -110,9 +110,10 @@ class Repository(
     /** For another device, see [xyz.marclopez.stream.share.People]. */
     val people = object : xyz.marclopez.stream.share.People {
         override suspend fun all() = viewers.first()
-        override suspend fun add(name: String): Long? {
+        override suspend fun add(name: String, kids: Boolean): Long? {
             val n = listName(name) ?: return null
-            return dao.viewers().find { nameKey(it.name) == nameKey(n) }?.id ?: dao.admit(n, clock())
+            // Somebody who is here already stays as they are.
+            return dao.viewers().find { nameKey(it.name) == nameKey(n) }?.id ?: dao.admit(n, clock())?.also { if (kids) dao.setKids(it, true) }
         }
     }
     /** What was decided with a paired device about who is who. Null while nothing was. */
@@ -123,8 +124,10 @@ class Repository(
 
     // ---- Profiles
 
+    /** Those of whoever is watching, the one in use first. */
+    fun profiles(): Flow<List<Profile>> = combine(everyProfile(), dao.givenFlow().distinctUntilChanged()) { l, given -> l.filter { it.isFor(it.viewer, given) } }
     /** Opened off the main thread, and only when something about a profile changed. */
-    fun profiles(): Flow<List<Profile>> = combine(dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } }, watching) { l, v -> l.map { it.copy(viewer = v) } }.flowOn(Dispatchers.IO)
+    fun everyProfile(): Flow<List<Profile>> = combine(dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } }, watching) { l, v -> l.map { it.copy(viewer = v) } }.flowOn(Dispatchers.IO)
     /** A section counts as empty only once it has been loaded: one that failed may well have something. */
     private suspend fun lacking(p: Profile): Set<Kind> =
         listOf(Kind.MOVIE to p.moviesAt, Kind.SERIES to p.seriesAt, Kind.LIVE to p.liveAt).filter { (k, at) -> at > 0 && !dao.holds(p.id, k) }.mapTo(HashSet()) { it.first }
@@ -222,6 +225,9 @@ class Repository(
         return if (p.id == 0L) p.copy(id = dao.addProfile(p.copy(lastUsed = now).row(secrets)), lastUsed = now)
         else p.copy(lastUsed = now, moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0).also { dao.updateProfile(it.row(secrets)) }
     }
+
+    /** Who is left without a profile, and so keeps it from happening. */
+    suspend fun give(p: Long, to: Set<Long>): Viewer? = dao.give(p, to)
 
     suspend fun rename(p: Profile, name: String) = dao.account(p.id, secrets) { it.copy(name = name) }
 
@@ -403,14 +409,15 @@ class Repository(
 
     /** Adds it to the profile with the viewer's files, which is made and called [profile] if there is none yet. Returns the place's id. */
     suspend fun addPlace(type: PlaceType, place: Place, profile: String, id: String = newPlaceId()): String {
-        val home = profiles().first().find { it.login == Login.FILES }
+        val home = everyProfile().first().find { it.login == Login.FILES }
         val p = save(home ?: Profile(name = profile, login = Login.FILES, base = "", secret = secrets.seal(Credentials())))
         dao.savePlace(PlaceRow(id, p.id, type, place.seal(secrets)))
+        dao.letIn(p.id, dao.viewer())
         return id
     }
     /** One that another device shares. It does not become the profile in use. */
     suspend fun receivePlace(id: String, type: PlaceType, place: Place, profile: String) {
-        val home = profiles().first().find { it.login == Login.FILES }?.id ?: dao.addProfile(Profile(name = profile, login = Login.FILES, base = "", secret = secrets.seal(Credentials())).row(secrets))
+        val home = everyProfile().first().find { it.login == Login.FILES }?.id ?: dao.addProfile(Profile(name = profile, login = Login.FILES, base = "", secret = secrets.seal(Credentials())).row(secrets))
         dao.savePlace(PlaceRow(id, home, type, place.seal(secrets)))
     }
     suspend fun sharePlace(id: String, on: Boolean, login: Boolean) {
@@ -556,7 +563,7 @@ class Repository(
         val used = HashSet<String>()
         val shut = dao.shutCategories(p.id).first().mapTo(HashSet()) { it.kind to it.remoteId }
         return listOf(Kind.LIVE to 12, Kind.MOVIE to 9, Kind.SERIES to 6).filter { (k, _) -> k in p.login.kinds && (k != Kind.LIVE || p.login == Login.FREE) }.flatMap { (kind, most) ->
-            dao.categoriesOnce(p.id, kind).filter { !it.hidden && !it.adult && (kind to it.remoteId) !in shut }.take(most).map { c ->
+            dao.ownCategories(p.id, kind).first().filter { !it.hidden && !it.adult && (kind to it.remoteId) !in shut }.take(most).map { c ->
                 Corner(c, if (kind == Kind.LIVE) null else dao.row(p.id, kind, c.remoteId, 12).filter { !it.adult }.mapNotNull { it.poster }.firstOrNull { used.add(it) })
             }
         }
@@ -702,7 +709,7 @@ class Repository(
         private inner class Mine(val own: Long?, val files: Boolean)
         private suspend fun mine(peer: String): Map<String, Mine> {
             val viewers = dao.viewers(); val links = links(peer)
-            return this@Repository.profiles().first().asReversed().flatMap { p ->
+            return this@Repository.everyProfile().first().asReversed().flatMap { p ->
                 val id = p.identity(secrets) ?: return@flatMap emptyList()
                 (if (links == null) viewerNames(id, viewers) else linkedNames(id, viewers.ifEmpty { listOf(Viewer(0, "")) }, links)).map { (name, v) -> name to Mine(v?.let { own(p.id, it) }, p.login == Login.FILES) }
             }.toMap()
@@ -902,3 +909,6 @@ class Repository(
 
     private companion object { const val BATCH = 500 }
 }
+
+/** Whether [viewer] has this profile. */
+fun Profile.isFor(viewer: Long, given: List<Given>) = given.filter { it.profileId == id }.let { l -> l.isEmpty() || l.any { it.viewer == viewer } }

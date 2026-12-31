@@ -69,7 +69,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
     private val desk = object : Desk {
         override suspend fun seats(peer: String): List<Seat> {
             val who = trusted.find { it.id == peer }?.who.orEmpty()
-            return people()?.all().orEmpty().map { Seat(it.id, it.name, who[it.id].orEmpty()) }
+            return people()?.all().orEmpty().map { Seat(it.id, it.name, who[it.id].orEmpty(), it.kids) }
         }
         override suspend fun decide(peer: String, all: List<Match>): Set<String> {
             val here = people() ?: return emptySet()
@@ -77,7 +77,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
             // Those that are here first: a new one with the name of one of them is that one, and nobody is two.
             for (x in all.sortedBy { it.id == null }) {
                 if (!x.link.matches(LINK) || x.link in links.values) continue
-                val id = if (x.id == null) here.add(Link.clean(x.name)) else x.id.takeIf { i -> here.all().any { it.id == i } }
+                val id = if (x.id == null) here.add(Link.clean(x.name), x.kids) else x.id.takeIf { i -> here.all().any { it.id == i } }
                 if (id != null && id !in links) links[id] = x.link
             }
             change(peer) { it.copy(who = links) }
@@ -94,11 +94,12 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
      */
     suspend fun decide(tv: Tv, same: Map<Long, Long>, there: Map<Long, String>, here: List<Seat>): Boolean = one.withLock {
         val p = trusted.find { it.id == tv.id && it.sync } ?: return false
-        val mine = same.mapValues { (_, id) -> Match(Link.newId(), id) } + there.mapValues { (_, name) -> Match(Link.newId(), name = name.ifEmpty { me.name }) }
+        val kids = people()?.all().orEmpty().filter { it.kids }.mapTo(HashSet()) { it.id }
+        val mine = same.mapValues { (_, id) -> Match(Link.newId(), id) } + there.mapValues { (v, name) -> Match(Link.newId(), name = name.ifEmpty { me.name }, kids = v in kids) }
         val theirs = here.associateWith { Match(Link.newId(), it.id) }
         val done = reach(tv, 20_000) { Link.who(it, me, p, mine.values + theirs.values) }?.second ?: return false
         val links = LinkedHashMap(mine.filterValues { it.link in done }.mapValues { it.value.link })
-        for ((seat, x) in theirs) if (x.link in done) people()?.add(seat.name.ifEmpty { tv.name })?.let { if (it !in links) links[it] = x.link }
+        for ((seat, x) in theirs) if (x.link in done) people()?.add(seat.name.ifEmpty { tv.name }, seat.kids)?.let { if (it !in links) links[it] = x.link }
         change(tv.id) { it.copy(who = links) }
         true
     }

@@ -536,4 +536,17 @@
     <string name="who_there">Només a %s</string>
     <string name="who_decide">Tria</string>
     <string name="viewer_lock_desc">També un espectador: només el PIN obre els seus preferits, llistes i historial.</string>
+    <string name="kids_on">Infantil</string>
+    <string name="kids_off">No infantil</string>
+    <string name="kids_pick">Què pot veure</string>
+    <string name="kids_pick_desc">%s només veu les categories activades aquí. Les noves queden desactivades fins que les activis.</string>
+    <string name="kids_none">Encara no s\'ha triat res. Qui tingui el PIN ho pot triar a Configuració &gt; Espectadors.</string>
+    <string name="kids_lock_ask">Vols bloquejar també els altres espectadors? Sense bloqueig, una criatura hi pot canviar i veure-ho tot.</string>
+    <string name="for_who">Qui el pot fer servir</string>
+    <string name="for_who_desc">«%s» només apareix als espectadors activats aquí. No se suprimeixen els preferits ni l\'historial de ningú.</string>
+    <string name="for_last">%s no té cap altre perfil, així que aquest queda activat.</string>
+    <string name="only_for">Només %s</string>
+    <string name="for_nobody">L\'ha de tenir com a mínim un espectador.</string>
+    <string name="kids_news">Un espectador infantil només veu les categories que triïs. A Configuració &gt; Espectadors.</string>
+    <string name="for_news">Tria quins espectadors tenen cada perfil. A Configuració &gt; Perfils.</string>
 </resources>

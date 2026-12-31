@@ -536,4 +536,17 @@
     <string name="who_there">Samo v napravi %s</string>
     <string name="who_decide">Izberi</string>
     <string name="viewer_lock_desc">Tudi gledalca: njegove priljubljene, sezname in zgodovino potem odpre samo PIN.</string>
+    <string name="kids_on">Za otroke</string>
+    <string name="kids_off">Ni za otroke</string>
+    <string name="kids_pick">Kaj je vidno</string>
+    <string name="kids_pick_desc">%s vidi samo kategorije, vklopljene tukaj. Nove ostanejo izklopljene, dokler jih ne vklopite.</string>
+    <string name="kids_none">Nič še ni izbrano. Kdor pozna PIN, lahko izbere v Nastavitve &gt; Gledalci.</string>
+    <string name="kids_lock_ask">Zaklenem tudi druge gledalce? Brez zaklepa lahko otrok preklopi nanje in vidi vse.</string>
+    <string name="for_who">Kdo ga lahko uporablja</string>
+    <string name="for_who_desc">»%s« se prikaže samo gledalcem, vklopljenim tukaj. Priljubljene vsebine in zgodovina se nikomur ne izbrišejo.</string>
+    <string name="for_last">%s nima drugega profila, zato ta ostane vklopljen.</string>
+    <string name="only_for">Samo %s</string>
+    <string name="for_nobody">Imeti ga mora vsaj en gledalec.</string>
+    <string name="kids_news">Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve &gt; Gledalci.</string>
+    <string name="for_news">Izberite, kateri gledalci imajo posamezen profil. V Nastavitve &gt; Profili.</string>
 </resources>

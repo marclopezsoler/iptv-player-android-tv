@@ -535,3 +535,16 @@ who_add_here|Adicionar aqui
 who_there|Só em %s
 who_decide|Escolher
 viewer_lock_desc|Um espectador também: só o PIN abre os seus favoritos, listas e histórico.
+kids_on|Infantil
+kids_off|Não infantil
+kids_pick|O que pode ver
+kids_pick_desc|%s só vê as categorias ativadas aqui. As novas ficam desativadas até as ativar.
+kids_none|Ainda não foi escolhido nada. Quem tem o PIN pode escolher em Definições > Espectadores.
+kids_lock_ask|Bloquear também os outros espectadores? Sem bloqueio, uma criança pode mudar para eles e ver tudo.
+for_who|Quem o pode usar
+for_who_desc|«%s» só aparece aos espectadores ativados aqui. Os favoritos e o histórico de ninguém são eliminados.
+for_last|%s não tem outro perfil, por isso este continua ativado.
+only_for|Só %s
+for_nobody|Pelo menos um espectador tem de o ter.
+kids_news|Um espectador infantil só vê as categorias que escolher. Em Definições > Espectadores.
+for_news|Escolha que espectadores têm cada perfil. Em Definições > Perfis.

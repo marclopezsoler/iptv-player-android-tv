@@ -536,4 +536,17 @@
     <string name="who_there">Iba na zariadení %s</string>
     <string name="who_decide">Vybrať</string>
     <string name="viewer_lock_desc">Aj diváka: jeho obľúbené, zoznamy a históriu potom otvorí iba PIN.</string>
+    <string name="kids_on">Pre deti</string>
+    <string name="kids_off">Nie pre deti</string>
+    <string name="kids_pick">Čo môže vidieť</string>
+    <string name="kids_pick_desc">%s uvidí len kategórie zapnuté tu. Nové zostanú vypnuté, kým ich nezapnete.</string>
+    <string name="kids_none">Zatiaľ nie je nič vybrané. Kto pozná PIN, môže vybrať v Nastavenia &gt; Diváci.</string>
+    <string name="kids_lock_ask">Zamknúť aj ostatných divákov? Bez zámku na nich dieťa môže prepnúť a vidieť všetko.</string>
+    <string name="for_who">Kto ho môže používať</string>
+    <string name="for_who_desc">„%s“ sa zobrazí len divákom zapnutým tu. Nikomu sa neodstránia obľúbené položky ani história.</string>
+    <string name="for_last">%s nemá iný profil, preto tento zostáva zapnutý.</string>
+    <string name="only_for">Iba %s</string>
+    <string name="for_nobody">Musí ho mať aspoň jeden divák.</string>
+    <string name="kids_news">Detský divák vidí len kategórie, ktoré vyberiete. V Nastavenia &gt; Diváci.</string>
+    <string name="for_news">Vyberte, ktorí diváci majú ktorý profil. V Nastavenia &gt; Profily.</string>
 </resources>

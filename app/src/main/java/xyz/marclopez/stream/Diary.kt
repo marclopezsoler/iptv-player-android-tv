@@ -143,7 +143,7 @@ class Diary(private val c: Context, private val prefs: Prefs, private val scope:
             val real = calendars().mapTo(HashSet()) { it.id }
             val wanted = LinkedHashMap<String, Page?>()
             val on = prefs.calendars.map { it.id }.filter { it in real }
-            if (on.isNotEmpty()) for (p in repo().profiles().first()) for (r in repo().dao.seats().flatMap { repo().dao.reminderRows(xyz.marclopez.stream.catalog.own(p.id, it)) }) if (r.start > now) {
+            if (on.isNotEmpty()) for (p in repo().everyProfile().first()) for (r in repo().dao.seats().flatMap { repo().dao.reminderRows(xyz.marclopez.stream.catalog.own(p.id, it)) }) if (r.start > now) {
                 val into = places(r).mapNotNull { it.toLongOrNull() }.filter { it in on }
                 if (into.isEmpty()) continue
                 val item = repo().dao.item(p.id, Kind.LIVE, r.channel)

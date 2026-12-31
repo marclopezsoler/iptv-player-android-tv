@@ -535,3 +535,16 @@ who_add_here|Pridėti čia
 who_there|Tik įrenginyje %s
 who_decide|Pasirinkti
 viewer_lock_desc|Ir žiūrovą: tada jo mėgstamus, sąrašus ir istoriją atveria tik PIN.
+kids_on|Vaikams
+kids_off|Ne vaikams
+kids_pick|Ką galima matyti
+kids_pick_desc|%s mato tik čia įjungtas kategorijas. Naujos lieka išjungtos, kol jas įjungsite.
+kids_none|Dar nieko nepasirinkta. Žinantis PIN kodą gali pasirinkti čia: Nustatymai > Žiūrovai.
+kids_lock_ask|Užrakinti ir kitus žiūrovus? Be užrakto vaikas gali į juos persijungti ir matyti viską.
+for_who|Kas gali naudoti
+for_who_desc|„%s“ rodomas tik čia įjungtiems žiūrovams. Niekieno mėgstami ir istorija neištrinami.
+for_last|%s neturi kito profilio, todėl šis lieka įjungtas.
+only_for|Tik %s
+for_nobody|Jį turi turėti bent vienas žiūrovas.
+kids_news|Vaikams skirtas žiūrovas mato tik jūsų pasirinktas kategorijas. Žr. Nustatymai > Žiūrovai.
+for_news|Pasirinkite, kurie žiūrovai turi kiekvieną profilį. Žr. Nustatymai > Profiliai.

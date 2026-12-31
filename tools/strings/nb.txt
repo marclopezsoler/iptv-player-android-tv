@@ -535,3 +535,16 @@ who_add_here|Legg til her
 who_there|Bare på %s
 who_decide|Velg
 viewer_lock_desc|Også en seer: da åpner bare PIN-koden favorittene, listene og historikken til personen.
+kids_on|For barn
+kids_off|Ikke for barn
+kids_pick|Hva som kan ses
+kids_pick_desc|%s ser bare kategoriene som er slått på her. Nye er slått av til du slår dem på.
+kids_none|Ingenting er valgt ennå. En som kan PIN-koden, kan velge i Innstillinger > Seere.
+kids_lock_ask|Vil du låse de andre seerne også? Uten lås kan et barn bytte til dem og se alt.
+for_who|Hvem kan bruke den
+for_who_desc|«%s» vises bare for seerne som er slått på her. Ingens favoritter eller historikk slettes.
+for_last|%s har ingen annen profil, så denne forblir på.
+only_for|Bare %s
+for_nobody|Minst én seer må ha den.
+kids_news|En seer for barn ser bare kategoriene du velger. I Innstillinger > Seere.
+for_news|Velg hvilke seere som har hver profil. I Innstillinger > Profiler.

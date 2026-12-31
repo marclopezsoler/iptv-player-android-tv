@@ -537,4 +537,17 @@
     <string name="who_there">Only on %s</string>
     <string name="who_decide">Choose</string>
     <string name="viewer_lock_desc">A viewer too: only the PIN then opens their favourites, lists and history.</string>
+    <string name="kids_on">For kids</string>
+    <string name="kids_off">Not for kids</string>
+    <string name="kids_pick">What they can see</string>
+    <string name="kids_pick_desc">%s sees only the categories switched on here. New ones stay off until you switch them on.</string>
+    <string name="kids_none">Nothing chosen yet. Somebody with the PIN can choose it in Settings &gt; Viewers.</string>
+    <string name="kids_lock_ask">Lock the other viewers too? Without a lock, a child can switch to them and see everything.</string>
+    <string name="for_who">Who can use it</string>
+    <string name="for_who_desc">“%s” shows up only for the viewers switched on here. Nobody’s favourites or history are deleted.</string>
+    <string name="for_last">%s has no other profile, so this one stays on.</string>
+    <string name="only_for">Only %s</string>
+    <string name="for_nobody">At least one viewer has to have it.</string>
+    <string name="kids_news">A viewer for kids sees only the categories you choose. In Settings &gt; Viewers.</string>
+    <string name="for_news">Choose which viewers have each one. In Settings &gt; Profiles.</string>
 </resources>

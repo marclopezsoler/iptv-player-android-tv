@@ -535,3 +535,16 @@ who_add_here|Hozzáadás ide
 who_there|Csak itt: %s
 who_decide|Választás
 viewer_lock_desc|Nézőt is: ekkor csak a PIN nyitja meg a kedvenceit, listáit és előzményeit.
+kids_on|Gyerekeknek
+kids_off|Nem gyerekeknek
+kids_pick|Mit láthat
+kids_pick_desc|%s csak az itt bekapcsolt kategóriákat látja. Az újak kikapcsolva maradnak, amíg be nem kapcsolod őket.
+kids_none|Még nincs semmi kiválasztva. Aki tudja a PIN-kódot, itt választhat: Beállítások > Nézők.
+kids_lock_ask|A többi nézőt is zárolod? Zárolás nélkül egy gyerek átválthat rájuk, és mindent láthat.
+for_who|Ki használhatja
+for_who_desc|„%s” csak az itt bekapcsolt nézőknél jelenik meg. Senkinek a kedvencei és előzményei nem törlődnek.
+for_last|Nincs másik profilja: %s. Ezért ez bekapcsolva marad.
+only_for|Csak %s
+for_nobody|Legalább egy nézőnél meg kell maradnia.
+kids_news|A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások > Nézők.
+for_news|Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások > Profilok.

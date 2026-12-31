@@ -536,4 +536,17 @@
     <string name="who_there">Alleen op %s</string>
     <string name="who_decide">Kiezen</string>
     <string name="viewer_lock_desc">Ook een kijker: alleen de pincode opent dan diens favorieten, lijsten en geschiedenis.</string>
+    <string name="kids_on">Voor kinderen</string>
+    <string name="kids_off">Niet voor kinderen</string>
+    <string name="kids_pick">Wat zichtbaar is</string>
+    <string name="kids_pick_desc">%s ziet alleen de categorieën die hier aanstaan. Nieuwe blijven uit tot je ze aanzet.</string>
+    <string name="kids_none">Er is nog niets gekozen. Wie de pincode heeft, kan kiezen in Instellingen &gt; Kijkers.</string>
+    <string name="kids_lock_ask">Ook de andere kijkers vergrendelen? Zonder vergrendeling kan een kind naar hen overschakelen en alles zien.</string>
+    <string name="for_who">Wie het kan gebruiken</string>
+    <string name="for_who_desc">‘%s’ verschijnt alleen bij de kijkers die hier aanstaan. Niemands favorieten of geschiedenis worden verwijderd.</string>
+    <string name="for_last">%s heeft geen ander profiel, dus dit blijft aan.</string>
+    <string name="only_for">Alleen %s</string>
+    <string name="for_nobody">Minstens één kijker moet het hebben.</string>
+    <string name="kids_news">Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen &gt; Kijkers.</string>
+    <string name="for_news">Kies welke kijkers elk profiel hebben. In Instellingen &gt; Profielen.</string>
 </resources>

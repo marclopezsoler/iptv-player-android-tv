@@ -536,4 +536,17 @@
     <string name="who_there">Само на уређају %s</string>
     <string name="who_decide">Изабери</string>
     <string name="viewer_lock_desc">И гледаоца: тада само PIN отвара његово омиљено, листе и историју.</string>
+    <string name="kids_on">За децу</string>
+    <string name="kids_off">Није за децу</string>
+    <string name="kids_pick">Шта може да се види</string>
+    <string name="kids_pick_desc">%s види само категорије укључене овде. Нове остају искључене док их не укључите.</string>
+    <string name="kids_none">Још ништа није изабрано. Ко зна ПИН, може да изабере у Подешавања &gt; Гледаоци.</string>
+    <string name="kids_lock_ask">Закључати и остале гледаоце? Без закључавања дете може да пређе на њих и види све.</string>
+    <string name="for_who">Ко може да га користи</string>
+    <string name="for_who_desc">„%s“ се приказује само гледаоцима укљученим овде. Ничије омиљено ни историја се не бришу.</string>
+    <string name="for_last">%s нема други профил, па овај остаје укључен.</string>
+    <string name="only_for">Само %s</string>
+    <string name="for_nobody">Мора да га има бар један гледалац.</string>
+    <string name="kids_news">Гледалац за децу види само категорије које изаберете. У Подешавања &gt; Гледаоци.</string>
+    <string name="for_news">Изаберите који гледаоци имају сваки профил. У Подешавања &gt; Профили.</string>
 </resources>

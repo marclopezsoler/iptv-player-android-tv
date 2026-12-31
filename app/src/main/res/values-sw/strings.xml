@@ -536,4 +536,17 @@
     <string name="who_there">Kwenye %s pekee</string>
     <string name="who_decide">Chagua</string>
     <string name="viewer_lock_desc">Mtazamaji pia: PIN pekee ndiyo hufungua vipendwa, orodha na historia yake.</string>
+    <string name="kids_on">Kwa watoto</string>
+    <string name="kids_off">Si kwa watoto</string>
+    <string name="kids_pick">Kinachoweza kuonekana</string>
+    <string name="kids_pick_desc">%s huona tu kategoria zilizowashwa hapa. Mpya hubaki zimezimwa hadi uziwashe.</string>
+    <string name="kids_none">Hakuna kilichochaguliwa bado. Mwenye PIN anaweza kuchagua katika Mipangilio &gt; Watazamaji.</string>
+    <string name="kids_lock_ask">Ufunge watazamaji wengine pia? Bila kufuli, mtoto anaweza kuhamia kwao na kuona kila kitu.</string>
+    <string name="for_who">Nani anaweza kuutumia</string>
+    <string name="for_who_desc">“%s” huonekana tu kwa watazamaji waliowashwa hapa. Vipendwa na historia ya yeyote havifutwi.</string>
+    <string name="for_last">%s hana wasifu mwingine, kwa hiyo huu unabaki umewashwa.</string>
+    <string name="only_for">%s pekee</string>
+    <string name="for_nobody">Angalau mtazamaji mmoja lazima awe nao.</string>
+    <string name="kids_news">Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio &gt; Watazamaji.</string>
+    <string name="for_news">Chagua watazamaji walio na kila wasifu. Katika Mipangilio &gt; Wasifu.</string>
 </resources>

@@ -536,4 +536,17 @@
     <string name="who_there">فقط در %s</string>
     <string name="who_decide">انتخاب</string>
     <string name="viewer_lock_desc">بیننده هم: آن‌وقت فقط پین علاقه‌مندی‌ها، فهرست‌ها و سابقهٔ او را باز می‌کند.</string>
+    <string name="kids_on">برای کودکان</string>
+    <string name="kids_off">نه برای کودکان</string>
+    <string name="kids_pick">آنچه می‌تواند ببیند</string>
+    <string name="kids_pick_desc">%s فقط دسته‌هایی را می‌بیند که اینجا روشن شده‌اند. دسته‌های تازه تا وقتی روشنشان نکنید خاموش می‌مانند.</string>
+    <string name="kids_none">هنوز چیزی انتخاب نشده است. کسی که پین را دارد می‌تواند در تنظیمات ‹ بیننده‌ها انتخاب کند.</string>
+    <string name="kids_lock_ask">بیننده‌های دیگر هم قفل شوند؟ بدون قفل، کودک می‌تواند به آن‌ها برود و همه چیز را ببیند.</string>
+    <string name="for_who">چه کسی می‌تواند استفاده کند</string>
+    <string name="for_who_desc">«%s» فقط به بیننده‌هایی نشان داده می‌شود که اینجا روشن شده‌اند. علاقه‌مندی‌ها و سابقهٔ هیچ‌کس حذف نمی‌شود.</string>
+    <string name="for_last">%s نمایهٔ دیگری ندارد، پس این روشن می‌ماند.</string>
+    <string name="only_for">فقط %s</string>
+    <string name="for_nobody">دست‌کم یک بیننده باید آن را داشته باشد.</string>
+    <string name="kids_news">بینندهٔ ویژهٔ کودکان فقط دسته‌هایی را می‌بیند که شما انتخاب می‌کنید. در تنظیمات ‹ بیننده‌ها.</string>
+    <string name="for_news">انتخاب کنید هر نمایه برای کدام بیننده‌ها باشد. در تنظیمات ‹ نمایه‌ها.</string>
 </resources>

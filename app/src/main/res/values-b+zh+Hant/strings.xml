@@ -536,4 +536,17 @@
     <string name="who_there">僅在 %s 上</string>
     <string name="who_decide">選擇</string>
     <string name="viewer_lock_desc">也能鎖定觀眾：之後只有 PIN 碼能打開其收藏、清單和觀看記錄。</string>
+    <string name="kids_on">設為兒童觀眾</string>
+    <string name="kids_off">取消兒童觀眾</string>
+    <string name="kids_pick">可以看的內容</string>
+    <string name="kids_pick_desc">%s 只能看到在此開啟的分類。新分類在您開啟之前保持關閉。</string>
+    <string name="kids_none">尚未選擇任何內容。知道 PIN 碼的人可以在「設定 &gt; 觀眾」中選擇。</string>
+    <string name="kids_lock_ask">也要鎖定其他觀眾嗎？如果不鎖定，兒童可以切換過去並看到所有內容。</string>
+    <string name="for_who">誰可以使用</string>
+    <string name="for_who_desc">「%s」只會顯示給在此開啟的觀眾。任何人的收藏和觀看記錄都不會被刪除。</string>
+    <string name="for_last">%s 沒有其他個人檔案，因此這個保持開啟。</string>
+    <string name="only_for">僅限 %s</string>
+    <string name="for_nobody">至少要有一位觀眾可以使用。</string>
+    <string name="kids_news">兒童觀眾只能看到您選擇的分類。請前往「設定 &gt; 觀眾」。</string>
+    <string name="for_news">選擇每個個人檔案給哪些觀眾使用。請前往「設定 &gt; 個人檔案」。</string>
 </resources>

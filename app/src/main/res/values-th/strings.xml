@@ -536,4 +536,17 @@
     <string name="who_there">เฉพาะบน %s</string>
     <string name="who_decide">เลือก</string>
     <string name="viewer_lock_desc">ล็อกผู้ชมได้ด้วย: มีเพียง PIN เท่านั้นที่เปิดรายการโปรด ลิสต์ และประวัติของคนนั้นได้</string>
+    <string name="kids_on">สำหรับเด็ก</string>
+    <string name="kids_off">ไม่ใช่สำหรับเด็ก</string>
+    <string name="kids_pick">สิ่งที่ดูได้</string>
+    <string name="kids_pick_desc">%s จะเห็นเฉพาะหมวดหมู่ที่เปิดไว้ที่นี่ หมวดหมู่ใหม่จะปิดอยู่จนกว่าคุณจะเปิด</string>
+    <string name="kids_none">ยังไม่ได้เลือกอะไร ผู้ที่มี PIN เลือกได้ใน การตั้งค่า &gt; ผู้ชม</string>
+    <string name="kids_lock_ask">ล็อกผู้ชมคนอื่นด้วยไหม หากไม่ล็อก เด็กจะสลับไปใช้และเห็นทุกอย่างได้</string>
+    <string name="for_who">ใครใช้ได้บ้าง</string>
+    <string name="for_who_desc">“%s” จะแสดงเฉพาะผู้ชมที่เปิดไว้ที่นี่ รายการโปรดและประวัติของทุกคนจะไม่ถูกลบ</string>
+    <string name="for_last">%s ไม่มีโปรไฟล์อื่น จึงเปิดโปรไฟล์นี้ไว้ต่อไป</string>
+    <string name="only_for">เฉพาะ %s</string>
+    <string name="for_nobody">ต้องมีผู้ชมอย่างน้อยหนึ่งคนใช้ได้</string>
+    <string name="kids_news">ผู้ชมสำหรับเด็กจะเห็นเฉพาะหมวดหมู่ที่คุณเลือก ใน การตั้งค่า &gt; ผู้ชม</string>
+    <string name="for_news">เลือกว่าผู้ชมคนใดใช้แต่ละโปรไฟล์ได้ ใน การตั้งค่า &gt; โปรไฟล์</string>
 </resources>

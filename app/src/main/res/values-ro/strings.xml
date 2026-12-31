@@ -536,4 +536,17 @@
     <string name="who_there">Doar pe %s</string>
     <string name="who_decide">Alege</string>
     <string name="viewer_lock_desc">Și un spectator: doar PIN-ul îi deschide favoritele, listele și istoricul.</string>
+    <string name="kids_on">Pentru copii</string>
+    <string name="kids_off">Nu pentru copii</string>
+    <string name="kids_pick">Ce poate vedea</string>
+    <string name="kids_pick_desc">%s vede doar categoriile activate aici. Cele noi rămân dezactivate până le activezi.</string>
+    <string name="kids_none">Nu s-a ales nimic încă. Cine are PIN-ul poate alege în Setări &gt; Spectatori.</string>
+    <string name="kids_lock_ask">Blochezi și ceilalți spectatori? Fără blocare, un copil poate trece la ei și poate vedea totul.</string>
+    <string name="for_who">Cine îl poate folosi</string>
+    <string name="for_who_desc">„%s” apare doar spectatorilor activați aici. Favoritele și istoricul nimănui nu se șterg.</string>
+    <string name="for_last">%s nu are alt profil, așa că acesta rămâne activat.</string>
+    <string name="only_for">Doar %s</string>
+    <string name="for_nobody">Cel puțin un spectator trebuie să îl aibă.</string>
+    <string name="kids_news">Un spectator pentru copii vede doar categoriile alese de tine. În Setări &gt; Spectatori.</string>
+    <string name="for_news">Alege ce spectatori au fiecare profil. În Setări &gt; Profiluri.</string>
 </resources>

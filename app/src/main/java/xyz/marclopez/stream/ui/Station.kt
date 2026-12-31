@@ -83,7 +83,8 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
         named(collect) { RoundButton(m, "lists", Ph.List, collect) { nav.push(Route.Lists(c)) } }
         if (c.archiveDays > 0 && p.login == Login.XTREAM) named(past) { RoundButton(m, "past", Ph.History, past) { nav.push(Route.CatchUp(c)) } }
         named(lock) { LockButton(m, c) }
-        named(hide) { RoundButton(m, "hide", Ph.Hidden, hide) { hide() } }
+        // Hidden is hidden for everybody, which is not for a child to say.
+        if (!LocalKid.current) named(hide) { RoundButton(m, "hide", Ph.Hidden, hide) { hide() } }
     }
     // The list is entered at the next programme, not at the one level with the buttons.
     val next = remember { FocusRequester() }

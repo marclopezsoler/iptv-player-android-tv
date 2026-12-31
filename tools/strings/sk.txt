@@ -535,3 +535,16 @@ who_add_here|Pridať sem
 who_there|Iba na zariadení %s
 who_decide|Vybrať
 viewer_lock_desc|Aj diváka: jeho obľúbené, zoznamy a históriu potom otvorí iba PIN.
+kids_on|Pre deti
+kids_off|Nie pre deti
+kids_pick|Čo môže vidieť
+kids_pick_desc|%s uvidí len kategórie zapnuté tu. Nové zostanú vypnuté, kým ich nezapnete.
+kids_none|Zatiaľ nie je nič vybrané. Kto pozná PIN, môže vybrať v Nastavenia > Diváci.
+kids_lock_ask|Zamknúť aj ostatných divákov? Bez zámku na nich dieťa môže prepnúť a vidieť všetko.
+for_who|Kto ho môže používať
+for_who_desc|„%s“ sa zobrazí len divákom zapnutým tu. Nikomu sa neodstránia obľúbené položky ani história.
+for_last|%s nemá iný profil, preto tento zostáva zapnutý.
+only_for|Iba %s
+for_nobody|Musí ho mať aspoň jeden divák.
+kids_news|Detský divák vidí len kategórie, ktoré vyberiete. V Nastavenia > Diváci.
+for_news|Vyberte, ktorí diváci majú ktorý profil. V Nastavenia > Profily.

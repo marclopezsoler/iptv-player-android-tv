@@ -535,3 +535,16 @@ who_add_here|Thêm ở đây
 who_there|Chỉ có trên %s
 who_decide|Chọn
 viewer_lock_desc|Cả người xem: khi đó chỉ mã PIN mới mở được mục yêu thích, danh sách và lịch sử của họ.
+kids_on|Cho trẻ em
+kids_off|Không dành cho trẻ em
+kids_pick|Nội dung được xem
+kids_pick_desc|%s chỉ thấy các danh mục được bật ở đây. Danh mục mới vẫn tắt cho đến khi bạn bật.
+kids_none|Chưa chọn gì. Người có mã PIN có thể chọn trong Cài đặt > Người xem.
+kids_lock_ask|Khóa cả những người xem khác? Nếu không khóa, trẻ có thể chuyển sang họ và xem mọi thứ.
+for_who|Ai có thể dùng
+for_who_desc|“%s” chỉ hiện với những người xem được bật ở đây. Mục yêu thích và nhật ký xem của mọi người vẫn được giữ.
+for_last|%s không có hồ sơ nào khác nên hồ sơ này vẫn bật.
+only_for|Chỉ %s
+for_nobody|Phải có ít nhất một người xem dùng được hồ sơ này.
+kids_news|Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt > Người xem.
+for_news|Chọn người xem nào có từng hồ sơ. Trong Cài đặt > Hồ sơ.

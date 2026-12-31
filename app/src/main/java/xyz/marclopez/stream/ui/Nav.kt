@@ -67,6 +67,10 @@ sealed interface Route {
     data class WhoIsWho(val tv: xyz.marclopez.stream.share.Tv, val there: List<xyz.marclopez.stream.share.Seat>) : Route
     /** Gives a new viewer a name, or [editing] another one. */
     data class ViewerName(val editing: Viewer? = null) : Route
+    /** What a [viewer] for kids can see. */
+    data class ForKids(val viewer: Viewer) : Route
+    /** Who has a profile. */
+    data class ForWhom(val profile: Profile) : Route
     data object How : Route
     /** The steps for sharing a folder at home. */
     data object ServerHelp : Route
@@ -147,6 +151,8 @@ class Navigator {
 val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }
 val LocalApp = staticCompositionLocalOf<StreamApp> { error("app") }
 val LocalProfile = compositionLocalOf<Profile> { error("profile") }
+/** Whoever is watching sees only what was chosen for them. */
+val LocalKid = compositionLocalOf { false }
 
 /** Straight back to where [viewer] left it; a series with nothing under way opens its page. */
 suspend fun CatalogDao.resume(item: Item, viewer: Long): Route = when (item.kind) {

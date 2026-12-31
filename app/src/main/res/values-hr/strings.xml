@@ -536,4 +536,17 @@
     <string name="who_there">Samo na uređaju %s</string>
     <string name="who_decide">Odaberi</string>
     <string name="viewer_lock_desc">I gledatelja: tada samo PIN otvara njegove favorite, popise i povijest.</string>
+    <string name="kids_on">Za djecu</string>
+    <string name="kids_off">Nije za djecu</string>
+    <string name="kids_pick">Što se može vidjeti</string>
+    <string name="kids_pick_desc">%s vidi samo kategorije uključene ovdje. Nove ostaju isključene dok ih ne uključite.</string>
+    <string name="kids_none">Još ništa nije odabrano. Tko zna PIN, može odabrati u Postavke &gt; Gledatelji.</string>
+    <string name="kids_lock_ask">Zaključati i ostale gledatelje? Bez zaključavanja dijete se može prebaciti na njih i vidjeti sve.</string>
+    <string name="for_who">Tko ga može koristiti</string>
+    <string name="for_who_desc">„%s” se prikazuje samo gledateljima uključenima ovdje. Ničiji favoriti ni povijest ne brišu se.</string>
+    <string name="for_last">%s nema drugi profil, pa ovaj ostaje uključen.</string>
+    <string name="only_for">Samo %s</string>
+    <string name="for_nobody">Mora ga imati barem jedan gledatelj.</string>
+    <string name="kids_news">Gledatelj za djecu vidi samo kategorije koje odaberete. U Postavke &gt; Gledatelji.</string>
+    <string name="for_news">Odaberite koji gledatelji imaju koji profil. U Postavke &gt; Profili.</string>
 </resources>

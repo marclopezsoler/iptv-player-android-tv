@@ -395,7 +395,7 @@ private fun Picker(modifier: Modifier, first: Kind, onBack: () -> Unit, onPick: 
         val all = repo.profiles().first()
         value = (all.filter { it.id == mine.id } + all.filter { it.id != mine.id }).filter { kind in it.login.kinds }.flatMap { p ->
             val shut = repo.dao.shutCategories(p.id).first().filter { it.kind == kind }.map { it.remoteId }
-            val categories = repo.dao.categoriesOnce(p.id, kind).filter { !it.hidden && it.remoteId !in shut }.map { Group(p, kind, What.CATEGORY, it) }
+            val categories = repo.dao.ownCategories(p.id, kind).first().filter { !it.hidden && it.remoteId !in shut }.map { Group(p, kind, What.CATEGORY, it) }
             buildList {
                 if (kind != Kind.LIVE && repo.dao.continuing(p.own).first().any { it.kind == kind }) add(Group(p, kind, What.CONTINUE))
                 if (repo.dao.favourites(p.own, kind).first().isNotEmpty()) add(Group(p, kind, What.FAVOURITES))

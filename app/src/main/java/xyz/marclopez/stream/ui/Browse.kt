@@ -45,7 +45,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val nav = LocalNav.current
     val p = LocalProfile.current
     val refresh by repo.refresh.collectAsState()
-    val all by remember(p.id) { repo.dao.categories(p.id, kind) }.kept(m, "categories")
+    val all by remember(p.id) { repo.dao.ownCategories(p.id, kind) }.kept(m, "categories")
     val stored = all?.filter { !it.hidden } ?: return Loader()
     val liked = remember(p.own) { repo.dao.favourites(p.own, kind) }.kept(m, "liked").value ?: return Loader()
     val closed by remember(p.id) { repo.dao.shutCategories(p.id) }.kept(m, "shut")
@@ -54,7 +54,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val likedName = stringResource(R.string.favourites)
     val list = remember(stored, liked.isEmpty(), likedName) { if (liked.isEmpty() || stored.isEmpty()) stored else listOf(Category(p.id, kind, FAVOURITES, likedName, -1)) + stored }
     if (list.isEmpty() && kind in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
-    if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it, LocalProfile.current.login) } ?: stringResource(R.string.empty_section))
+    if (list.isEmpty()) return Message(refresh.problems[kind]?.let { problemText(it, LocalProfile.current.login) } ?: stringResource(if (LocalKid.current) R.string.kids_none else R.string.empty_section))
     val state = m.list("rows")
     ReportTop(state, onTop)
     var focused by remember { mutableStateOf(m.values["focused"] as Item?) }
@@ -73,6 +73,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val names = remember { HashMap<String, FocusRequester>() }
     val rows = remember { HashMap<String, FocusRequester>() }
     val scope = rememberCoroutineScope()
+    val kid = LocalKid.current
     var wanted by remember { mutableStateOf<String?>(null) }
 
     suspend fun show(id: String) {
@@ -110,7 +111,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     fun choose(id: String) { only = id; m.values["only"] = id }
     BackHandler(alone != null) { choose(EVERY) }
     Column(Modifier.fillMaxSize()) {
-    if (Hand.phone) SectionHead(m, stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), listOf(Option(EVERY, stringResource(R.string.all_kinds))) + list.map { Option(it.remoteId, it.label()) } + Option(EDIT, stringResource(R.string.edit_categories)), alone?.remoteId ?: EVERY, { if (it == EDIT) nav.push(Route.Categories(kind)) else choose(it) }, back = alone != null)
+    if (Hand.phone) SectionHead(m, stringResource(if (kind == Kind.MOVIE) R.string.films else R.string.series), listOf(Option(EVERY, stringResource(R.string.all_kinds))) + list.map { Option(it.remoteId, it.label()) } + listOfNotNull(Option(EDIT, stringResource(R.string.edit_categories)).takeIf { !kid }), alone?.remoteId ?: EVERY, { if (it == EDIT) nav.push(Route.Categories(kind)) else choose(it) }, back = alone != null)
     if (alone != null && alone.remoteId in shut) { Box(Modifier.fillMaxSize(), Alignment.Center) { Door(m, "door") }; return@Column }
     if (alone != null) { key(alone.remoteId) { AllGrid(m, kind, alone, null, "only/${alone.remoteId}/") }; return@Column }
     Box(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
@@ -130,7 +131,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
                             }
                         })) { i, k -> PosterCard(m, k, i, { nav.push(Route.Details(i)) }, onFocus = { look(c.remoteId); focused = i; m.values["focused"] = i }) }
                     }
-                    item(key = "edit") {
+                    if (!kid) item(key = "edit") {
                         Box(Modifier.padding(start = RowStart, top = 20.dp)) { Pill(m, "edit", stringResource(R.string.edit_categories), { nav.push(Route.Categories(kind)) }, icon = Ph.Tune) }
                     }
                 }

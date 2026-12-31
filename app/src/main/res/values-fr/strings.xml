@@ -536,4 +536,17 @@
     <string name="who_there">Seulement sur %s</string>
     <string name="who_decide">Choisir</string>
     <string name="viewer_lock_desc">Un spectateur aussi : seul le code PIN ouvre ses favoris, ses listes et son historique.</string>
+    <string name="kids_on">Pour enfants</string>
+    <string name="kids_off">Pas pour enfants</string>
+    <string name="kids_pick">Ce qui est visible</string>
+    <string name="kids_pick_desc">%s ne voit que les catégories activées ici. Les nouvelles restent désactivées tant que vous ne les activez pas.</string>
+    <string name="kids_none">Rien n\'est encore choisi. Toute personne ayant le code PIN peut choisir dans Réglages &gt; Spectateurs.</string>
+    <string name="kids_lock_ask">Verrouiller aussi les autres spectateurs ? Sans verrou, un enfant peut passer sur l\'un d\'eux et tout voir.</string>
+    <string name="for_who">Qui peut l\'utiliser</string>
+    <string name="for_who_desc">« %s » n\'apparaît que chez les spectateurs activés ici. Les favoris et l\'historique de chacun sont conservés.</string>
+    <string name="for_last">%s n\'a pas d\'autre profil, celui-ci reste donc activé.</string>
+    <string name="only_for">Seulement %s</string>
+    <string name="for_nobody">Au moins un spectateur doit l\'avoir.</string>
+    <string name="kids_news">Un spectateur pour enfants ne voit que les catégories que vous choisissez. Dans Réglages &gt; Spectateurs.</string>
+    <string name="for_news">Choisissez quels spectateurs ont chaque profil. Dans Réglages &gt; Profils.</string>
 </resources>

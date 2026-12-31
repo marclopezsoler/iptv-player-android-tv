@@ -36,6 +36,7 @@ import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.MOST_VIEWERS
 import xyz.marclopez.stream.catalog.Profile
+import xyz.marclopez.stream.catalog.isFor
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.launch
 import android.content.Intent
@@ -64,6 +65,9 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     var open by remember { mutableStateOf(m.values["open"] as Long?) }
     val viewers = remember { app.repo.viewers }.kept(m, "viewers").value.orEmpty()
     var seat by remember { mutableStateOf(m.values["seat"] as Long?) }
+    // Also those that are only for others.
+    val every = remember { app.repo.everyProfile() }.kept(m, "every").value ?: profiles
+    val given = remember { dao.givenFlow() }.kept(m, "given").value.orEmpty()
     val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
@@ -71,7 +75,14 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     val chooseLanguage = rememberLanguageChoice()
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
 
-    val sections = listOfNotNull(
+    // A child finds nothing here but the way to somebody else, until the PIN is entered.
+    val sections = if (LocalKid.current && pin?.shut == true) listOf(Section("viewers", R.string.viewers) {
+        for (v in viewers) Setting(m, "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.kids).takeIf { v.kids }, stringResource(R.string.locked).takeIf { v.locked }), icon = Ph.User) {
+            val go = { app.watchAs(v.id); nav.reset(Route.Main) }
+            if (v.id != p.viewer) if (v.locked) app.ifOpen(nav, go) else go()
+        }
+        Setting(m, "open", stringResource(R.string.pin_enter), null, "", icon = Ph.Lock) { app.ifOpen(nav) {} }
+    }) else listOfNotNull(
         Section("help", R.string.help) {
             val helper = LocalHelper.current; val hints = LocalHints.current; val scope = rememberCoroutineScope()
             Setting(m, "helper", stringResource(R.string.help), stringResource(R.string.help_ball), "") { scope.launch { val h = dao.has(p, System.currentTimeMillis()); helper?.menu(h) } }
@@ -89,35 +100,50 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         },
         Section("viewers", R.string.viewers) {
             for (v in viewers) {
-                Setting(m, "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.locked).takeIf { pin != null && v.locked }), icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
+                Setting(m, "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.kids).takeIf { v.kids }, stringResource(R.string.locked).takeIf { pin != null && v.locked }), icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
                 if (seat == v.id) {
                     val first = remember { FocusRequester() }
                     Buttons(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 12.dp)) {
                         if (v.id != p.viewer) Pill(m, "watch${v.id}", stringResource(R.string.viewer_use), { val go = { app.watchAs(v.id); nav.reset(Route.Main) }; if (v.locked) app.ifOpen(nav, go) else go() }, Modifier.focusRequester(first))
                         Pill(m, "name${v.id}", stringResource(R.string.edit), { nav.push(Route.ViewerName(v)) }, if (v.id == p.viewer) Modifier.focusRequester(first) else Modifier)
                         val shut = pin != null && v.locked
-                        Pill(m, "lock${v.id}", stringResource(if (shut) R.string.unlock else R.string.pin_lock_it), { app.withPin(nav) { app.setLock(v, !shut) } })
+                        if (v.kids) Pill(m, "pick${v.id}", stringResource(R.string.kids_pick), { app.ifOpen(nav) { nav.push(Route.ForKids(v)) } })
+                        else Pill(m, "lock${v.id}", stringResource(if (shut) R.string.unlock else R.string.pin_lock_it), { app.withPin(nav) { app.setLock(v, !shut) } })
+                        val others = viewers.any { !it.locked && !it.kids && it.id != v.id }; val lockAsk = stringResource(R.string.kids_lock_ask); val lockYes = stringResource(R.string.pin_lock_it)
+                        if (v != viewers.first()) Pill(m, "kids${v.id}", stringResource(if (v.kids) R.string.kids_off else R.string.kids_on), { app.withPin(nav) {
+                            app.setKids(v, !v.kids)
+                            // What was on the screens before is not for them.
+                            if (v.id == p.viewer) nav.reset(Route.Main)
+                            if (!v.kids) {
+                                nav.push(Route.ForKids(v))
+                                if (others) nav.push(Route.Ask(lockAsk, lockYes, unlocking = true) { for (o in viewers) if (!o.kids && o.id != v.id) app.setLock(o, true) })
+                            }
+                        } })
                         val ask = stringResource(R.string.delete_viewer, called(v.name)); val yes = stringResource(R.string.delete)
                         // The main one, who was there first, cannot be deleted.
-                        if (v != viewers.first()) Pill(m, "drop${v.id}", yes, { val go = { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }; if (v.locked) app.ifOpen(nav, go) else go() }, danger = true)
+                        if (v != viewers.first()) Pill(m, "drop${v.id}", yes, { val go = { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }; if (v.locked || v.kids) app.ifOpen(nav, go) else go() }, danger = true)
                     }
                 }
             }
             if (viewers.size < MOST_VIEWERS) Setting(m, "addViewer", stringResource(R.string.add_viewer), stringResource(R.string.viewers_desc), "", icon = Ph.Add) { nav.push(Route.ViewerName()) }
         },
         Section("profiles", R.string.profiles) {
-            for (x in profiles.sortedBy { it.id }) {
+            for (x in every.sortedBy { it.id }) {
+                val mine = x.isFor(p.viewer, given); val whose = viewers.filter { x.isFor(it.id, given) }
+                val only = if (whose.size == viewers.size) null else stringResource(R.string.only_for, whose.map { called(it.name) }.joinToString(", "))
                 // The full sentences speak of a TV.
                 val safe = if (Hand.touch) listOf("https", "http").firstOrNull { x.base.startsWith("$it://") }?.uppercase() else if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
-                Setting(m, "p${x.id}", if (x.login == Login.FREE) countryName(x.base) else x.name, meta(stringResource(x.login.label), safe), if (x.id == p.id) stringResource(R.string.in_use) else "", icon = x.login.icon) { open = if (open == x.id) null else x.id; m.values["open"] = open }
+                Setting(m, "p${x.id}", x.title(), meta(stringResource(x.login.label), safe, only), if (x.id == p.id) stringResource(R.string.in_use) else "", icon = x.login.icon) { open = if (open == x.id) null else x.id; m.values["open"] = open }
                 if (open == x.id) {
                     // Entered at its first button, never at the nearest one, which is Delete.
                     val first = remember { androidx.compose.ui.focus.FocusRequester() }
                     Buttons(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 12.dp)) {
-                        if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
-                        Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(if (x.login == Login.FILES) Route.Places(x.id) else Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
+                        if (mine && x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
+                        // Whoever does not have it can only be given it.
+                        if (mine) Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(if (x.login == Login.FILES) Route.Places(x.id) else Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
+                        if (viewers.size > 1) Pill(m, "who${x.id}", stringResource(R.string.for_who), { app.ifOpen(nav) { nav.push(Route.ForWhom(x)) } }, if (mine) Modifier else Modifier.focusRequester(first))
                         val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)
-                        Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.name, danger = true) { app.removeProfile(x) }) }, danger = true)
+                        if (mine) Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.name, danger = true) { app.removeProfile(x) }) }, danger = true)
                     }
                 }
             }
@@ -196,8 +222,10 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     )
     val ids = sections.map { it.id }
     val name: @Composable (String) -> String = { id -> sections.find { it.id == id }?.let { stringResource(it.title) }.orEmpty() }
-    var here by remember { mutableStateOf(m.values["here"] as String? ?: ids.first()) }
-    fun look(id: String) { here = id; m.values["here"] = id }
+    var looked by remember { mutableStateOf(m.values["here"] as String? ?: ids.first()) }
+    // For a child there are fewer sections.
+    val here = if (looked in ids) looked else ids.first()
+    fun look(id: String) { looked = id; m.values["here"] = id }
     val state = m.list("settings")
     val scope = rememberCoroutineScope()
     val names = remember { HashMap<String, FocusRequester>() }
@@ -254,8 +282,8 @@ val Login.label get() = when (this) { Login.FREE -> R.string.free; Login.XTREAM 
 val Login.icon get() = when (this) { Login.FREE -> Ph.World; Login.XTREAM -> Ph.Server; Login.LINK -> Ph.Link; Login.FILE -> Ph.File; Login.FILES -> Ph.Folder }
 
 @Composable
-internal fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String = "", icon: ImageVector? = null, on: Boolean? = null, onClick: () -> Unit) =
-    Focusable(m, key, onClick, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
+internal fun Setting(m: ScreenMemory, key: String, title: String, note: String?, value: String = "", icon: ImageVector? = null, on: Boolean? = null, initial: Boolean = false, onClick: () -> Unit) =
+    Focusable(m, key, onClick, initial = initial, scale = 1f, shape = corner(14.dp), ring = false, lift = false) { focused ->
         val soft = if (focused) Color(0xB30B0B0D) else Color(0xB3FFFFFF)
         Row(Modifier.fillMaxWidth().wash(if (focused) Ink.hi else Color(0x00FFFFFF)).padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) Box(Modifier.padding(end = 14.dp)) { Sign(icon, null, 22.dp, if (focused) Ink.onHi else Ink.text) }

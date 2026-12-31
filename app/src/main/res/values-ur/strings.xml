@@ -536,4 +536,17 @@
     <string name="who_there">صرف %s پر</string>
     <string name="who_decide">چنیں</string>
     <string name="viewer_lock_desc">ناظر کو بھی: پھر صرف PIN ہی اس کی پسندیدہ چیزیں، فہرستیں اور سرگزشت کھولتا ہے۔</string>
+    <string name="kids_on">بچوں کے لیے</string>
+    <string name="kids_off">بچوں کے لیے نہیں</string>
+    <string name="kids_pick">کیا نظر آئے گا</string>
+    <string name="kids_pick_desc">%s کو صرف یہاں آن کیے گئے زمرے نظر آتے ہیں۔ نئے زمرے آپ کے آن کرنے تک بند رہتے ہیں۔</string>
+    <string name="kids_none">ابھی کچھ منتخب نہیں ہوا۔ جس کے پاس پن ہو وہ ترتیبات ‹ ناظرین میں منتخب کر سکتا ہے۔</string>
+    <string name="kids_lock_ask">دوسرے ناظرین کو بھی لاک کریں؟ لاک کے بغیر بچہ ان پر جا کر سب کچھ دیکھ سکتا ہے۔</string>
+    <string name="for_who">کون استعمال کر سکتا ہے</string>
+    <string name="for_who_desc">”%s“ صرف یہاں آن کیے گئے ناظرین کو نظر آتا ہے۔ کسی کی پسندیدہ چیزیں یا سرگزشت حذف نہیں ہوتی۔</string>
+    <string name="for_last">%s کے پاس کوئی اور پروفائل نہیں، اس لیے یہ آن رہے گا۔</string>
+    <string name="only_for">صرف %s</string>
+    <string name="for_nobody">یہ کم از کم ایک ناظر کے پاس ہونا ضروری ہے۔</string>
+    <string name="kids_news">بچوں والے ناظر کو صرف آپ کے منتخب کردہ زمرے نظر آتے ہیں۔ ترتیبات ‹ ناظرین میں۔</string>
+    <string name="for_news">منتخب کریں کہ ہر پروفائل کن ناظرین کے پاس ہو۔ ترتیبات ‹ پروفائلز میں۔</string>
 </resources>

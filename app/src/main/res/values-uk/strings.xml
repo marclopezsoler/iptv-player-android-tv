@@ -536,4 +536,17 @@
     <string name="who_there">Лише на %s</string>
     <string name="who_decide">Вибрати</string>
     <string name="viewer_lock_desc">І глядача: тоді його вибране, списки та історію відкриває лише PIN-код.</string>
+    <string name="kids_on">Для дітей</string>
+    <string name="kids_off">Не для дітей</string>
+    <string name="kids_pick">Що можна дивитися</string>
+    <string name="kids_pick_desc">%s бачить лише ввімкнені тут категорії. Нові залишаються вимкненими, доки ви їх не ввімкнете.</string>
+    <string name="kids_none">Ще нічого не вибрано. Той, хто знає PIN-код, може вибрати в розділі «Налаштування &gt; Глядачі».</string>
+    <string name="kids_lock_ask">Заблокувати й інших глядачів? Без блокування дитина може перемкнутися на них і побачити все.</string>
+    <string name="for_who">Кому доступний</string>
+    <string name="for_who_desc">«%s» бачать лише ввімкнені тут глядачі. Нічиє вибране й історія не видаляються.</string>
+    <string name="for_last">Іншого профілю немає: %s. Тому цей залишається ввімкненим.</string>
+    <string name="only_for">Лише %s</string>
+    <string name="for_nobody">Він має бути принаймні в одного глядача.</string>
+    <string name="kids_news">Дитячий глядач бачить лише вибрані вами категорії. У розділі «Налаштування &gt; Глядачі».</string>
+    <string name="for_news">Виберіть, яким глядачам доступний кожен профіль. У розділі «Налаштування &gt; Профілі».</string>
 </resources>

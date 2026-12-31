@@ -535,3 +535,16 @@ who_add_here|Dodaj ovdje
 who_there|Samo na uređaju %s
 who_decide|Odaberi
 viewer_lock_desc|I gledatelja: tada samo PIN otvara njegove favorite, popise i povijest.
+kids_on|Za djecu
+kids_off|Nije za djecu
+kids_pick|Što se može vidjeti
+kids_pick_desc|%s vidi samo kategorije uključene ovdje. Nove ostaju isključene dok ih ne uključite.
+kids_none|Još ništa nije odabrano. Tko zna PIN, može odabrati u Postavke > Gledatelji.
+kids_lock_ask|Zaključati i ostale gledatelje? Bez zaključavanja dijete se može prebaciti na njih i vidjeti sve.
+for_who|Tko ga može koristiti
+for_who_desc|„%s” se prikazuje samo gledateljima uključenima ovdje. Ničiji favoriti ni povijest ne brišu se.
+for_last|%s nema drugi profil, pa ovaj ostaje uključen.
+only_for|Samo %s
+for_nobody|Mora ga imati barem jedan gledatelj.
+kids_news|Gledatelj za djecu vidi samo kategorije koje odaberete. U Postavke > Gledatelji.
+for_news|Odaberite koji gledatelji imaju koji profil. U Postavke > Profili.

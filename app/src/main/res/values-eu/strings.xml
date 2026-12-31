@@ -536,4 +536,17 @@
     <string name="who_there">%s gailuan bakarrik</string>
     <string name="who_decide">Aukeratu</string>
     <string name="viewer_lock_desc">Ikusle bat ere bai: PINak bakarrik irekitzen ditu haren gogokoak, zerrendak eta historia.</string>
+    <string name="kids_on">Haurrentzat</string>
+    <string name="kids_off">Ez haurrentzat</string>
+    <string name="kids_pick">Zer ikus dezakeen</string>
+    <string name="kids_pick_desc">%s ikusleak hemen aktibatutako kategoriak bakarrik ikusten ditu. Berriak desaktibatuta daude zuk aktibatu arte.</string>
+    <string name="kids_none">Oraindik ez da ezer aukeratu. PINa duenak hemen aukera dezake: Ezarpenak &gt; Ikusleak.</string>
+    <string name="kids_lock_ask">Beste ikusleak ere blokeatu? Blokeorik gabe, haur bat haiengana alda daiteke eta dena ikusi.</string>
+    <string name="for_who">Nork erabil dezakeen</string>
+    <string name="for_who_desc">«%s» hemen aktibatutako ikusleei bakarrik agertzen zaie. Ez da inoren gogokorik edo historiarik ezabatzen.</string>
+    <string name="for_last">%s ikusleak ez du beste profilik, eta hau aktibatuta geratzen da.</string>
+    <string name="only_for">%s bakarrik</string>
+    <string name="for_nobody">Gutxienez ikusle batek izan behar du.</string>
+    <string name="kids_news">Haurrentzako ikusle batek zuk aukeratutako kategoriak bakarrik ikusten ditu. Hemen: Ezarpenak &gt; Ikusleak.</string>
+    <string name="for_news">Aukeratu zein ikuslek duten profil bakoitza. Hemen: Ezarpenak &gt; Profilak.</string>
 </resources>

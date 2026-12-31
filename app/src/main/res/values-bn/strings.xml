@@ -536,4 +536,17 @@
     <string name="who_there">শুধু %s-এ</string>
     <string name="who_decide">বেছে নিন</string>
     <string name="viewer_lock_desc">দর্শকও: তখন শুধু PIN দিয়েই তাঁর পছন্দ, তালিকা ও ইতিহাস খোলে।</string>
+    <string name="kids_on">ছোটদের জন্য</string>
+    <string name="kids_off">ছোটদের জন্য নয়</string>
+    <string name="kids_pick">যা দেখা যাবে</string>
+    <string name="kids_pick_desc">%s শুধু এখানে চালু করা বিভাগগুলো দেখবে। নতুন বিভাগ আপনি চালু না করা পর্যন্ত বন্ধ থাকে।</string>
+    <string name="kids_none">এখনও কিছু বাছা হয়নি। যাঁর কাছে PIN আছে তিনি সেটিংস &gt; দর্শক-এ গিয়ে বাছতে পারেন।</string>
+    <string name="kids_lock_ask">অন্য দর্শকদেরও লক করবেন? লক না থাকলে শিশু তাঁদের প্রোফাইলে গিয়ে সবকিছু দেখতে পারে।</string>
+    <string name="for_who">কে ব্যবহার করতে পারবেন</string>
+    <string name="for_who_desc">“%s” শুধু এখানে চালু করা দর্শকদের দেখানো হয়। কারও পছন্দের তালিকা বা ইতিহাস মোছা হয় না।</string>
+    <string name="for_last">%s-এর আর কোনো প্রোফাইল নেই, তাই এটি চালু থাকছে।</string>
+    <string name="only_for">শুধু %s</string>
+    <string name="for_nobody">অন্তত একজন দর্শকের কাছে এটি থাকতে হবে।</string>
+    <string name="kids_news">ছোটদের জন্য রাখা দর্শক শুধু আপনার বাছা বিভাগগুলো দেখে। সেটিংস &gt; দর্শক-এ।</string>
+    <string name="for_news">কোন প্রোফাইল কোন দর্শক পাবেন তা বেছে নিন। সেটিংস &gt; প্রোফাইল-এ।</string>
 </resources>

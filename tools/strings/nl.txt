@@ -535,3 +535,16 @@ who_add_here|Hier toevoegen
 who_there|Alleen op %s
 who_decide|Kiezen
 viewer_lock_desc|Ook een kijker: alleen de pincode opent dan diens favorieten, lijsten en geschiedenis.
+kids_on|Voor kinderen
+kids_off|Niet voor kinderen
+kids_pick|Wat zichtbaar is
+kids_pick_desc|%s ziet alleen de categorieën die hier aanstaan. Nieuwe blijven uit tot je ze aanzet.
+kids_none|Er is nog niets gekozen. Wie de pincode heeft, kan kiezen in Instellingen > Kijkers.
+kids_lock_ask|Ook de andere kijkers vergrendelen? Zonder vergrendeling kan een kind naar hen overschakelen en alles zien.
+for_who|Wie het kan gebruiken
+for_who_desc|‘%s’ verschijnt alleen bij de kijkers die hier aanstaan. Niemands favorieten of geschiedenis worden verwijderd.
+for_last|%s heeft geen ander profiel, dus dit blijft aan.
+only_for|Alleen %s
+for_nobody|Minstens één kijker moet het hebben.
+kids_news|Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen > Kijkers.
+for_news|Kies welke kijkers elk profiel hebben. In Instellingen > Profielen.

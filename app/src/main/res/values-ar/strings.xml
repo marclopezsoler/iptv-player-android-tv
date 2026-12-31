@@ -536,4 +536,17 @@
     <string name="who_there">على %s فقط</string>
     <string name="who_decide">اختيار</string>
     <string name="viewer_lock_desc">والمشاهد أيضًا: لا تُفتح مفضلته وقوائمه وسجله إلا برمز PIN.</string>
+    <string name="kids_on">للأطفال</string>
+    <string name="kids_off">ليس للأطفال</string>
+    <string name="kids_pick">ما يمكن رؤيته</string>
+    <string name="kids_pick_desc">لا يرى %s إلا الفئات المفعّلة هنا. الفئات الجديدة تبقى مخفية حتى تفعّلها.</string>
+    <string name="kids_none">لم يُختر شيء بعد. يمكن لمن يعرف رمز PIN الاختيار في الإعدادات ‹ المشاهدون.</string>
+    <string name="kids_lock_ask">هل تريد قفل المشاهدين الآخرين أيضًا؟ من دون قفل يمكن للطفل الانتقال إليهم ورؤية كل شيء.</string>
+    <string name="for_who">من يمكنه استخدامه</string>
+    <string name="for_who_desc">لا يظهر «%s» إلا للمشاهدين المفعّلين هنا. لا تُحذف مفضلة أحد ولا سجله.</string>
+    <string name="for_last">لا يوجد ملف شخصي آخر لدى %s، لذا يبقى هذا مفعّلًا.</string>
+    <string name="only_for">فقط %s</string>
+    <string name="for_nobody">يجب أن يكون متاحًا لمشاهد واحد على الأقل.</string>
+    <string name="kids_news">مشاهد مخصص للأطفال لا يرى إلا الفئات التي تختارها. في الإعدادات ‹ المشاهدون.</string>
+    <string name="for_news">اختر المشاهدين الذين يتاح لهم كل ملف. في الإعدادات ‹ الملفات الشخصية.</string>
 </resources>

@@ -535,3 +535,16 @@ who_add_here|Tambahkan di sini
 who_there|Hanya di %s
 who_decide|Pilih
 viewer_lock_desc|Penonton juga: hanya PIN yang membuka favorit, daftar, dan riwayatnya.
+kids_on|Untuk anak
+kids_off|Bukan untuk anak
+kids_pick|Yang bisa dilihat
+kids_pick_desc|%s hanya melihat kategori yang diaktifkan di sini. Kategori baru tetap nonaktif sampai Anda mengaktifkannya.
+kids_none|Belum ada yang dipilih. Orang yang tahu PIN bisa memilihnya di Setelan > Penonton.
+kids_lock_ask|Kunci penonton lain juga? Tanpa kunci, anak bisa beralih ke mereka dan melihat semuanya.
+for_who|Siapa yang bisa memakainya
+for_who_desc|“%s” hanya muncul bagi penonton yang diaktifkan di sini. Favorit dan histori siapa pun tidak dihapus.
+for_last|%s tidak punya profil lain, jadi yang ini tetap aktif.
+only_for|Hanya %s
+for_nobody|Setidaknya satu penonton harus memilikinya.
+kids_news|Penonton untuk anak hanya melihat kategori yang Anda pilih. Di Setelan > Penonton.
+for_news|Pilih penonton mana yang memiliki setiap profil. Di Setelan > Profil.

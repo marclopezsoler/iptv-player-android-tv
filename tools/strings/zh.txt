@@ -535,3 +535,16 @@ who_add_here|在此添加
 who_there|仅在 %s 上
 who_decide|选择
 viewer_lock_desc|也能锁定观众：之后只有 PIN 码能打开其收藏、列表和观看记录。
+kids_on|设为儿童观众
+kids_off|取消儿童观众
+kids_pick|可以看的内容
+kids_pick_desc|%s 只能看到在此处打开的分类。新分类在您打开之前保持关闭。
+kids_none|尚未选择任何内容。知道 PIN 码的人可以在“设置 > 观众”中选择。
+kids_lock_ask|也要锁定其他观众吗？如果不锁定，儿童可以切换过去并看到所有内容。
+for_who|谁可以使用
+for_who_desc|“%s”只对在此处打开的观众显示。任何人的收藏和观看记录都不会被删除。
+for_last|%s 没有其他配置文件，因此此项保持打开。
+only_for|仅限 %s
+for_nobody|至少要有一位观众可以使用。
+kids_news|儿童观众只能看到您选择的分类。请前往“设置 > 观众”。
+for_news|选择每个配置文件给哪些观众使用。请前往“设置 > 配置文件”。

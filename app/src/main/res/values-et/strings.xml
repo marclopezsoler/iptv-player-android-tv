@@ -536,4 +536,17 @@
     <string name="who_there">Ainult seadmes %s</string>
     <string name="who_decide">Vali</string>
     <string name="viewer_lock_desc">Ka vaataja: siis avab tema lemmikud, loendid ja ajaloo ainult PIN.</string>
+    <string name="kids_on">Lastele</string>
+    <string name="kids_off">Pole lastele</string>
+    <string name="kids_pick">Mida näha saab</string>
+    <string name="kids_pick_desc">%s näeb ainult siin sisse lülitatud kategooriaid. Uued jäävad välja, kuni need sisse lülitad.</string>
+    <string name="kids_none">Midagi pole veel valitud. PIN-i teadja saab valida: Seaded &gt; Vaatajad.</string>
+    <string name="kids_lock_ask">Kas lukustada ka teised vaatajad? Ilma lukuta saab laps nende peale lülituda ja kõike näha.</string>
+    <string name="for_who">Kes saab kasutada</string>
+    <string name="for_who_desc">„%s“ on näha ainult siin sisse lülitatud vaatajatele. Kellegi lemmikuid ega ajalugu ei kustutata.</string>
+    <string name="for_last">Vaatajal %s pole teist profiili, seega jääb see sisse.</string>
+    <string name="only_for">Ainult %s</string>
+    <string name="for_nobody">See peab olema vähemalt ühel vaatajal.</string>
+    <string name="kids_news">Lastele mõeldud vaataja näeb ainult sinu valitud kategooriaid. Vaata: Seaded &gt; Vaatajad.</string>
+    <string name="for_news">Vali, millistel vaatajatel iga profiil on. Vaata: Seaded &gt; Profiilid.</string>
 </resources>

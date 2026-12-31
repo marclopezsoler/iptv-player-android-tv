@@ -535,3 +535,16 @@ who_add_here|Idagdag dito
 who_there|Nasa %s lang
 who_decide|Pumili
 viewer_lock_desc|Pati manonood: PIN lang ang magbubukas sa mga paborito, listahan at history niya.
+kids_on|Pambata
+kids_off|Hindi pambata
+kids_pick|Ano ang makikita
+kids_pick_desc|Ang mga kategoryang naka-on lang dito ang makikita ni %s. Naka-off ang mga bago hanggang i-on mo.
+kids_none|Wala pang napili. Makakapili sa Mga Setting > Mga manonood ang may alam ng PIN.
+kids_lock_ask|I-lock din ang ibang manonood? Kung walang lock, puwedeng lumipat sa kanila ang bata at makita ang lahat.
+for_who|Sino ang puwedeng gumamit
+for_who_desc|Lalabas lang ang “%s” sa mga manonood na naka-on dito. Walang made-delete na paborito o history ninuman.
+for_last|Walang ibang profile si %s, kaya mananatiling naka-on ito.
+only_for|%s lang
+for_nobody|Dapat mayroon nito ang kahit isang manonood.
+kids_news|Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting > Mga manonood.
+for_news|Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting > Mga Profile.

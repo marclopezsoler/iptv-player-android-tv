@@ -144,7 +144,7 @@ fun WhoScreen(m: ScreenMemory, viewers: List<Viewer>, now: Long?, pin: Boolean) 
     LaunchedEffect(picked, now) { if (picked != null && picked == now) nav.reset(Route.Main) }
     Host({
             Text(stringResource(R.string.who), Modifier.padding(bottom = 20.dp), style = Type.display(46))
-            for (v in viewers) Line(m, "v${v.id}", Ph.User, called(v.name), stringResource(R.string.locked).takeIf { pin && v.locked }, v.id == now) {
+            for (v in viewers) Line(m, "v${v.id}", Ph.User, called(v.name), if (v.kids) stringResource(R.string.kids) else stringResource(R.string.locked).takeIf { pin && v.locked }, v.id == now) {
                 val go = { picked = v.id; app.watchAs(v.id) }
                 if (v.locked) app.ifOpen(nav, go) else go()
             }

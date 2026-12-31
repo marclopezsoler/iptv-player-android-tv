@@ -536,4 +536,17 @@
     <string name="who_there">Aðeins á %s</string>
     <string name="who_decide">Velja</string>
     <string name="viewer_lock_desc">Líka áhorfanda: þá opnar aðeins PIN-númerið eftirlæti, lista og feril viðkomandi.</string>
+    <string name="kids_on">Fyrir börn</string>
+    <string name="kids_off">Ekki fyrir börn</string>
+    <string name="kids_pick">Hvað má sjá</string>
+    <string name="kids_pick_desc">%s sér aðeins flokka sem kveikt er á hér. Slökkt er á nýjum þar til þú kveikir á þeim.</string>
+    <string name="kids_none">Ekkert hefur verið valið enn. Sá sem veit PIN-númerið getur valið í Stillingar &gt; Áhorfendur.</string>
+    <string name="kids_lock_ask">Læsa hinum áhorfendunum líka? Án læsingar getur barn skipt yfir á þá og séð allt.</string>
+    <string name="for_who">Hver má nota hann</string>
+    <string name="for_who_desc">„%s“ birtist aðeins áhorfendum sem kveikt er á hér. Eftirlæti og ferli er ekki eytt hjá neinum.</string>
+    <string name="for_last">%s er ekki með annan prófíl, svo áfram er kveikt á þessum.</string>
+    <string name="only_for">Aðeins %s</string>
+    <string name="for_nobody">Að minnsta kosti einn áhorfandi þarf að hafa hann.</string>
+    <string name="kids_news">Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar &gt; Áhorfendur.</string>
+    <string name="for_news">Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar &gt; Prófílar.</string>
 </resources>

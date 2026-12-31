@@ -536,4 +536,17 @@
     <string name="who_there">Yalnızca %s cihazında</string>
     <string name="who_decide">Seç</string>
     <string name="viewer_lock_desc">Bir izleyiciyi de: favorilerini, listelerini ve geçmişini o zaman yalnızca PIN açar.</string>
+    <string name="kids_on">Çocuklar için</string>
+    <string name="kids_off">Çocuklar için değil</string>
+    <string name="kids_pick">Neler görülebilir</string>
+    <string name="kids_pick_desc">%s yalnızca burada açık olan kategorileri görür. Yeniler, siz açana kadar kapalı kalır.</string>
+    <string name="kids_none">Henüz bir şey seçilmedi. PIN\'i bilen biri Ayarlar &gt; İzleyiciler bölümünden seçebilir.</string>
+    <string name="kids_lock_ask">Diğer izleyiciler de kilitlensin mi? Kilit olmazsa bir çocuk onlara geçip her şeyi görebilir.</string>
+    <string name="for_who">Kimler kullanabilir</string>
+    <string name="for_who_desc">“%s” yalnızca burada açık olan izleyicilere görünür. Kimsenin favorileri veya geçmişi silinmez.</string>
+    <string name="for_last">%s için başka profil yok, bu yüzden bu açık kalıyor.</string>
+    <string name="only_for">Yalnızca %s</string>
+    <string name="for_nobody">En az bir izleyicide bulunmalı.</string>
+    <string name="kids_news">Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar &gt; İzleyiciler.</string>
+    <string name="for_news">Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar &gt; Profiller.</string>
 </resources>

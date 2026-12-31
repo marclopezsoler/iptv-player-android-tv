@@ -3,6 +3,9 @@ package xyz.marclopez.stream.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import xyz.marclopez.stream.catalog.Allowed
+import xyz.marclopez.stream.catalog.forKids
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,6 +22,9 @@ import xyz.marclopez.stream.PHONE
 import xyz.marclopez.stream.told
 import xyz.marclopez.stream.catalog.Item
 import xyz.marclopez.stream.catalog.Reminder
+import xyz.marclopez.stream.catalog.isFor
+import xyz.marclopez.stream.catalog.Profile
+import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.Viewer
 import xyz.marclopez.stream.catalog.nameKey
 import xyz.marclopez.stream.catalog.listName
@@ -136,6 +142,74 @@ fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
             if (r.list != null) {
                 val ask = stringResource(R.string.delete_list, r.list.name); val yes = stringResource(R.string.delete)
                 Pill(m, "delete", yes, { nav.push(Route.Ask(ask, yes, key = r.list.name, danger = true) { nav.pop(); app.scope.launch { app.repo.deleteList(r.list.id) } }) }, danger = true)
+            }
+        }
+    }
+}
+
+/** The title and what it is about, beside or above what there is to choose. */
+@Composable
+private fun Choosing(title: String, about: String, content: @Composable (Modifier) -> Unit) = Beside({
+    Column(if (Hand.phone) Modifier.padding(top = 14.dp, bottom = 6.dp) else Modifier.width(300.dp).padding(top = 60.dp, end = 30.dp)) {
+        Text(title, style = Type.title)
+        Text(about, Modifier.padding(top = 10.dp), style = Type.body, color = Ink.soft)
+    }
+}, content)
+private val Room = PaddingValues(vertical = if (Hand.phone) 4.dp else 40.dp, horizontal = 10.dp)
+
+/** What a profile is called in lists. */
+@Composable
+fun Profile.title() = if (login == Login.FREE) countryName(base) else name
+
+/** The categories that [viewer] can see, in every profile they have, those that sound like it first. */
+@Composable
+fun ForKidsScreen(m: ScreenMemory, viewer: Viewer) {
+    val app = LocalApp.current
+    val dao = app.repo.dao
+    val picked by remember { dao.allowed(viewer.id) }.kept(m, "picked")
+    val all by loaded(m, "all") {
+        val given = dao.given(); val pin = dao.gate() != null
+        app.repo.everyProfile().first().filter { it.isFor(viewer.id, given) }.flatMap { p ->
+            val locked = if (pin) dao.markedCategories(p.id).first().mapTo(HashSet()) { it.kind to it.remoteId } else emptySet()
+            p.login.kinds.map { k -> Triple(p, k, dao.categoriesOnce(p.id, k).filter { !it.hidden && !it.adult && (k to it.remoteId) !in locked }.sortedByDescending { forKids(it.name) }) }
+        }.filter { it.third.isNotEmpty() }
+    }
+    val lists = all ?: return Loader(); val chosen = picked ?: return Loader()
+    val on = remember(chosen) { chosen.toHashSet() }
+    val several = lists.distinctBy { it.first.id }.size > 1
+    Choosing(stringResource(R.string.kids_pick), stringResource(R.string.kids_pick_desc, called(viewer.name))) { rest ->
+        Pivoted(.4f) {
+            LazyColumn(rest, m.list("list"), contentPadding = Room, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                lists.forEachIndexed { at, (p, kind, list) ->
+                    item(key = "head/${p.id}/$kind") { Text(meta(if (several) p.title() else null, stringResource(kind.label)), Modifier.padding(start = 8.dp, top = 12.dp, bottom = 4.dp), style = Type.row) }
+                    itemsIndexed(list, key = { _, c -> "${p.id}/$kind/${c.remoteId}" }) { n, c ->
+                        val one = Allowed(viewer.id, p.id, kind, c.remoteId); val yes = one in on
+                        Setting(m, "${p.id}/$kind/${c.remoteId}", c.label(), null, on = yes, initial = n == 0 && at == 0) {
+                            app.scope.launch { if (yes) dao.disallow(one) else dao.allow(one); app.repo.changed() }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Who has [profile]. Everybody keeps at least one. */
+@Composable
+fun ForWhomScreen(m: ScreenMemory, profile: Profile) {
+    val app = LocalApp.current
+    val viewers = remember { app.repo.viewers }.kept(m, "viewers").value ?: return Loader()
+    val given = remember { app.repo.dao.givenFlow() }.kept(m, "given").value ?: return Loader()
+    val nobody = stringResource(R.string.for_nobody)
+    val names = viewers.associate { it.id to stringResource(R.string.for_last, called(it.name)) }
+    val on = viewers.filter { profile.isFor(it.id, given) }.mapTo(LinkedHashSet()) { it.id }
+    Choosing(stringResource(R.string.for_who), stringResource(R.string.for_who_desc, profile.title())) { rest ->
+        LazyColumn(rest, m.list("list"), contentPadding = Room, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            itemsIndexed(viewers, key = { _, v -> v.id }) { n, v ->
+                Setting(m, "v${v.id}", called(v.name), null, icon = Ph.User, on = v.id in on, initial = n == 0) {
+                    if (on.singleOrNull() == v.id) app.notice.value = nobody
+                    else app.scope.launch { app.repo.give(profile.id, if (v.id in on) on - v.id else on + v.id)?.let { app.notice.value = names[it.id] } }
+                }
             }
         }
     }

@@ -60,6 +60,7 @@ fun Route.handed(at: Long): Handed? = when (this) {
 suspend fun StreamApp.find(p: Profile, h: Handed): Route? {
     val kind = Kind.entries.find { it.name == h.kind } ?: return null
     val item = repo.dao.item(p.id, kind, h.key)?.takeIf { it.rawTitle == h.title } ?: repo.dao.titled(p.id, kind, h.title) ?: return null
+    if (repo.dao.isAway(p.id, kind, item.key)) return null
     val at = maxOf(0, h.at)
     return when (kind) {
         Kind.LIVE -> Route.Channel(item, repo.dao.channels(p.id, item.categoryId))

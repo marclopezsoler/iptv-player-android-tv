@@ -147,7 +147,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     }
 
     /** Servers the viewer added. Pictures from anywhere else can be turned off. */
-    private val ownHosts by lazy { repo.profiles().map { l -> l.mapNotNullTo(HashSet<String?>()) { it.base.toHttpUrlOrNull()?.host } as Set<String?> }.stateIn(scope, SharingStarted.Eagerly, null) }
+    private val ownHosts by lazy { repo.everyProfile().map { l -> l.mapNotNullTo(HashSet<String?>()) { it.base.toHttpUrlOrNull()?.host } as Set<String?> }.stateIn(scope, SharingStarted.Eagerly, null) }
 
     private val scans = Scans(scope)
     /** [force] comes from the viewer adding or refreshing a source, which also ends a closed session. */

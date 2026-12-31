@@ -536,4 +536,17 @@
     <string name="who_there">Só em %s</string>
     <string name="who_decide">Escolher</string>
     <string name="viewer_lock_desc">Um espectador também: só o PIN abre os favoritos, listas e histórico dele.</string>
+    <string name="kids_on">Infantil</string>
+    <string name="kids_off">Não infantil</string>
+    <string name="kids_pick">O que pode ver</string>
+    <string name="kids_pick_desc">%s só vê as categorias ativadas aqui. As novas ficam desativadas até você ativá-las.</string>
+    <string name="kids_none">Nada foi escolhido ainda. Quem tem o PIN pode escolher em Configurações &gt; Espectadores.</string>
+    <string name="kids_lock_ask">Bloquear também os outros espectadores? Sem bloqueio, uma criança pode mudar para eles e ver tudo.</string>
+    <string name="for_who">Quem pode usar</string>
+    <string name="for_who_desc">“%s” só aparece para os espectadores ativados aqui. Os favoritos e o histórico de ninguém são excluídos.</string>
+    <string name="for_last">%s não tem outro perfil, então este continua ativado.</string>
+    <string name="only_for">Só %s</string>
+    <string name="for_nobody">Pelo menos um espectador precisa tê-lo.</string>
+    <string name="kids_news">Um espectador infantil só vê as categorias que você escolher. Em Configurações &gt; Espectadores.</string>
+    <string name="for_news">Escolha quais espectadores têm cada perfil. Em Configurações &gt; Perfis.</string>
 </resources>

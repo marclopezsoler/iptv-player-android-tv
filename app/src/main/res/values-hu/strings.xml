@@ -536,4 +536,17 @@
     <string name="who_there">Csak itt: %s</string>
     <string name="who_decide">Választás</string>
     <string name="viewer_lock_desc">Nézőt is: ekkor csak a PIN nyitja meg a kedvenceit, listáit és előzményeit.</string>
+    <string name="kids_on">Gyerekeknek</string>
+    <string name="kids_off">Nem gyerekeknek</string>
+    <string name="kids_pick">Mit láthat</string>
+    <string name="kids_pick_desc">%s csak az itt bekapcsolt kategóriákat látja. Az újak kikapcsolva maradnak, amíg be nem kapcsolod őket.</string>
+    <string name="kids_none">Még nincs semmi kiválasztva. Aki tudja a PIN-kódot, itt választhat: Beállítások &gt; Nézők.</string>
+    <string name="kids_lock_ask">A többi nézőt is zárolod? Zárolás nélkül egy gyerek átválthat rájuk, és mindent láthat.</string>
+    <string name="for_who">Ki használhatja</string>
+    <string name="for_who_desc">„%s” csak az itt bekapcsolt nézőknél jelenik meg. Senkinek a kedvencei és előzményei nem törlődnek.</string>
+    <string name="for_last">Nincs másik profilja: %s. Ezért ez bekapcsolva marad.</string>
+    <string name="only_for">Csak %s</string>
+    <string name="for_nobody">Legalább egy nézőnél meg kell maradnia.</string>
+    <string name="kids_news">A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások &gt; Nézők.</string>
+    <string name="for_news">Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások &gt; Profilok.</string>
 </resources>

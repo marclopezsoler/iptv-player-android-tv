@@ -536,4 +536,17 @@
     <string name="who_there">Только на %s</string>
     <string name="who_decide">Выбрать</string>
     <string name="viewer_lock_desc">И зрителя: тогда его избранное, списки и историю открывает только PIN-код.</string>
+    <string name="kids_on">Для детей</string>
+    <string name="kids_off">Не для детей</string>
+    <string name="kids_pick">Что можно смотреть</string>
+    <string name="kids_pick_desc">%s видит только включённые здесь категории. Новые остаются выключенными, пока вы их не включите.</string>
+    <string name="kids_none">Пока ничего не выбрано. Тот, кто знает PIN-код, может выбрать в разделе «Настройки &gt; Зрители».</string>
+    <string name="kids_lock_ask">Заблокировать и других зрителей? Без блокировки ребёнок может переключиться на них и увидеть всё.</string>
+    <string name="for_who">Кому доступен</string>
+    <string name="for_who_desc">«%s» виден только включённым здесь зрителям. Ничьё избранное и история не удаляются.</string>
+    <string name="for_last">Другого профиля нет: %s. Поэтому этот остаётся включённым.</string>
+    <string name="only_for">Только %s</string>
+    <string name="for_nobody">Он должен быть хотя бы у одного зрителя.</string>
+    <string name="kids_news">Детский зритель видит только выбранные вами категории. В разделе «Настройки &gt; Зрители».</string>
+    <string name="for_news">Выберите, каким зрителям доступен каждый профиль. В разделе «Настройки &gt; Профили».</string>
 </resources>

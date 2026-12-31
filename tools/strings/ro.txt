@@ -535,3 +535,16 @@ who_add_here|Adaugă aici
 who_there|Doar pe %s
 who_decide|Alege
 viewer_lock_desc|Și un spectator: doar PIN-ul îi deschide favoritele, listele și istoricul.
+kids_on|Pentru copii
+kids_off|Nu pentru copii
+kids_pick|Ce poate vedea
+kids_pick_desc|%s vede doar categoriile activate aici. Cele noi rămân dezactivate până le activezi.
+kids_none|Nu s-a ales nimic încă. Cine are PIN-ul poate alege în Setări > Spectatori.
+kids_lock_ask|Blochezi și ceilalți spectatori? Fără blocare, un copil poate trece la ei și poate vedea totul.
+for_who|Cine îl poate folosi
+for_who_desc|„%s” apare doar spectatorilor activați aici. Favoritele și istoricul nimănui nu se șterg.
+for_last|%s nu are alt profil, așa că acesta rămâne activat.
+only_for|Doar %s
+for_nobody|Cel puțin un spectator trebuie să îl aibă.
+kids_news|Un spectator pentru copii vede doar categoriile alese de tine. În Setări > Spectatori.
+for_news|Alege ce spectatori au fiecare profil. În Setări > Profiluri.

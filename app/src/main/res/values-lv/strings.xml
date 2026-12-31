@@ -536,4 +536,17 @@
     <string name="who_there">Tikai ierīcē %s</string>
     <string name="who_decide">Izvēlēties</string>
     <string name="viewer_lock_desc">Arī skatītāju: tad viņa izlasi, sarakstus un vēsturi atver tikai PIN.</string>
+    <string name="kids_on">Bērniem</string>
+    <string name="kids_off">Nav bērniem</string>
+    <string name="kids_pick">Ko var redzēt</string>
+    <string name="kids_pick_desc">%s redz tikai šeit ieslēgtās kategorijas. Jaunās paliek izslēgtas, līdz tās ieslēdzat.</string>
+    <string name="kids_none">Vēl nekas nav izvēlēts. Kas zina PIN, var izvēlēties šeit: Iestatījumi &gt; Skatītāji.</string>
+    <string name="kids_lock_ask">Vai bloķēt arī pārējos skatītājus? Bez bloķēšanas bērns var pārslēgties uz tiem un redzēt visu.</string>
+    <string name="for_who">Kas to var lietot</string>
+    <string name="for_who_desc">„%s” redz tikai šeit ieslēgtie skatītāji. Neviena izlase un vēsture netiek dzēsta.</string>
+    <string name="for_last">Skatītājam %s nav cita profila, tāpēc šis paliek ieslēgts.</string>
+    <string name="only_for">Tikai %s</string>
+    <string name="for_nobody">Tam jābūt vismaz vienam skatītājam.</string>
+    <string name="kids_news">Bērniem paredzēts skatītājs redz tikai jūsu izvēlētās kategorijas. Skatiet Iestatījumi &gt; Skatītāji.</string>
+    <string name="for_news">Izvēlieties, kuriem skatītājiem ir katrs profils. Skatiet Iestatījumi &gt; Profili.</string>
 </resources>

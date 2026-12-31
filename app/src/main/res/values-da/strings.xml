@@ -536,4 +536,17 @@
     <string name="who_there">Kun på %s</string>
     <string name="who_decide">Vælg</string>
     <string name="viewer_lock_desc">Også en seer: så åbner kun pinkoden personens favoritter, lister og historik.</string>
+    <string name="kids_on">Til børn</string>
+    <string name="kids_off">Ikke til børn</string>
+    <string name="kids_pick">Hvad der kan ses</string>
+    <string name="kids_pick_desc">%s ser kun de kategorier, der er slået til her. Nye er slået fra, indtil du slår dem til.</string>
+    <string name="kids_none">Intet er valgt endnu. En, der kender pinkoden, kan vælge i Indstillinger &gt; Seere.</string>
+    <string name="kids_lock_ask">Vil du også låse de andre seere? Uden lås kan et barn skifte til dem og se alt.</string>
+    <string name="for_who">Hvem kan bruge den</string>
+    <string name="for_who_desc">”%s” vises kun for de seere, der er slået til her. Ingens favoritter eller historik slettes.</string>
+    <string name="for_last">%s har ingen anden profil, så denne forbliver slået til.</string>
+    <string name="only_for">Kun %s</string>
+    <string name="for_nobody">Mindst én seer skal have den.</string>
+    <string name="kids_news">En seer til børn ser kun de kategorier, du vælger. I Indstillinger &gt; Seere.</string>
+    <string name="for_news">Vælg, hvilke seere der har hver profil. I Indstillinger &gt; Profiler.</string>
 </resources>

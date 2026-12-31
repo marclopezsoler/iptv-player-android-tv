@@ -73,11 +73,11 @@ interface Book {
 
 /** Somebody who watches on the other device. [name] is empty for a main one without any. [link]: see [Paired.who]. */
 @Serializable
-data class Seat(val id: Long, val name: String, val link: String = "")
+data class Seat(val id: Long, val name: String, val link: String = "", /** Sees only what was chosen for them. What that is stays on each device. */ val kids: Boolean = false)
 
 /** What was decided about one viewer there: [id], or a new one called [name], goes by [link] from now on. */
 @Serializable
-data class Match(val link: String, val id: Long? = null, val name: String = "")
+data class Match(val link: String, val id: Long? = null, val name: String = "", val kids: Boolean = false)
 
 @Serializable
 private class Decided(/** Null to only ask who there is. */ val all: List<Match>? = null)
@@ -88,7 +88,7 @@ private class Told(val seats: List<Seat>, val done: Set<String> = emptySet())
 interface People {
     suspend fun all(): List<xyz.marclopez.stream.catalog.Viewer>
     /** The one of that name, new if there was none. Null when there is no room. */
-    suspend fun add(name: String): Long?
+    suspend fun add(name: String, kids: Boolean = false): Long?
 }
 /** Tells a paired device who watches here, and hears what was decided there. */
 interface Desk {

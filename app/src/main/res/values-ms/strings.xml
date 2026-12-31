@@ -536,4 +536,17 @@
     <string name="who_there">Hanya di %s</string>
     <string name="who_decide">Pilih</string>
     <string name="viewer_lock_desc">Penonton juga: hanya PIN membuka kegemaran, senarai dan sejarahnya.</string>
+    <string name="kids_on">Untuk kanak-kanak</string>
+    <string name="kids_off">Bukan untuk kanak-kanak</string>
+    <string name="kids_pick">Yang boleh dilihat</string>
+    <string name="kids_pick_desc">%s hanya melihat kategori yang dihidupkan di sini. Kategori baharu kekal dimatikan sehingga anda menghidupkannya.</string>
+    <string name="kids_none">Belum ada yang dipilih. Sesiapa yang tahu PIN boleh memilihnya di Tetapan &gt; Penonton.</string>
+    <string name="kids_lock_ask">Kunci penonton lain juga? Tanpa kunci, kanak-kanak boleh bertukar kepada mereka dan melihat semuanya.</string>
+    <string name="for_who">Siapa boleh menggunakannya</string>
+    <string name="for_who_desc">“%s” hanya muncul kepada penonton yang dihidupkan di sini. Kegemaran dan sejarah sesiapa pun tidak dipadamkan.</string>
+    <string name="for_last">%s tiada profil lain, jadi yang ini kekal dihidupkan.</string>
+    <string name="only_for">Hanya %s</string>
+    <string name="for_nobody">Sekurang-kurangnya seorang penonton mesti memilikinya.</string>
+    <string name="kids_news">Penonton untuk kanak-kanak hanya melihat kategori yang anda pilih. Di Tetapan &gt; Penonton.</string>
+    <string name="for_news">Pilih penonton yang mempunyai setiap profil. Di Tetapan &gt; Profil.</string>
 </resources>

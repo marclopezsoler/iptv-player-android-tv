@@ -535,3 +535,16 @@ who_add_here|Buraya ekle
 who_there|Yalnızca %s cihazında
 who_decide|Seç
 viewer_lock_desc|Bir izleyiciyi de: favorilerini, listelerini ve geçmişini o zaman yalnızca PIN açar.
+kids_on|Çocuklar için
+kids_off|Çocuklar için değil
+kids_pick|Neler görülebilir
+kids_pick_desc|%s yalnızca burada açık olan kategorileri görür. Yeniler, siz açana kadar kapalı kalır.
+kids_none|Henüz bir şey seçilmedi. PIN'i bilen biri Ayarlar > İzleyiciler bölümünden seçebilir.
+kids_lock_ask|Diğer izleyiciler de kilitlensin mi? Kilit olmazsa bir çocuk onlara geçip her şeyi görebilir.
+for_who|Kimler kullanabilir
+for_who_desc|“%s” yalnızca burada açık olan izleyicilere görünür. Kimsenin favorileri veya geçmişi silinmez.
+for_last|%s için başka profil yok, bu yüzden bu açık kalıyor.
+only_for|Yalnızca %s
+for_nobody|En az bir izleyicide bulunmalı.
+kids_news|Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar > İzleyiciler.
+for_news|Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar > Profiller.

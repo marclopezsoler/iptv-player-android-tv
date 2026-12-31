@@ -55,7 +55,15 @@ data class Profile(
  * There is no row until somebody gives a name. What was there before belongs to number 0, whose rows carry the plain id of the profile.
  */
 @Entity
-data class Viewer(@PrimaryKey val id: Long, val name: String, val lastUsed: Long = 0, /** Only the PIN leads to what is theirs, as long as there is one. */ @ColumnInfo(defaultValue = "0") val locked: Boolean = false)
+data class Viewer(@PrimaryKey val id: Long, val name: String, val lastUsed: Long = 0, /** Only the PIN leads to what is theirs, as long as there is one. */ @ColumnInfo(defaultValue = "0") val locked: Boolean = false, /** Sees nothing but what was [Allowed]. */ @ColumnInfo(defaultValue = "0") val kids: Boolean = false)
+
+/** A profile that is not for everybody, and one of those it is for. One without any is for all, also for whoever comes later. */
+@Entity(primaryKeys = ["profileId", "viewer"])
+data class Given(val profileId: Long, val viewer: Long)
+
+/** A category that a [viewer] for kids can see. All others are left out by the queries themselves. */
+@Entity(primaryKeys = ["viewer", "profileId", "kind", "category"])
+data class Allowed(val viewer: Long, val profileId: Long, val kind: Kind, val category: String)
 
 /** The most viewers a device can have. */
 const val MOST_VIEWERS = 8
@@ -248,9 +256,17 @@ private const val ADULT_CATEGORY = "(SELECT k.adult FROM Category k WHERE k.prof
 private const val MARKED = "(COALESCE($TITLE_LOCK, $CATEGORY_LOCK, i.adult) = 1 OR COALESCE($CATEGORY_LOCK, $ADULT_CATEGORY, 0) = 1)"
 private const val SHUT = "EXISTS (SELECT 1 FROM Gate WHERE shut = 1)"
 /** Leaves out what is locked, until the PIN is entered. */
-internal const val FREE = "AND NOT ($SHUT AND $MARKED) "
+private const val UNLOCKED = "AND NOT ($SHUT AND $MARKED) "
+/** Who is watching, see [CatalogDao.viewer], and whether they are a child. */
+private const val WATCHER = "(SELECT v.id FROM Viewer v ORDER BY v.lastUsed DESC, v.id LIMIT 1)"
+private const val KID = "(COALESCE((SELECT v.kids FROM Viewer v ORDER BY v.lastUsed DESC, v.id LIMIT 1), 0) = 1)"
+/** Chosen for that child. What is locked never is, not even while the PIN has opened it. */
+private const val CHOSEN = "(EXISTS (SELECT 1 FROM Allowed a WHERE a.viewer = $WATCHER AND a.profileId = i.profileId AND a.kind = i.kind AND a.category = i.categoryId) AND NOT $MARKED)"
+/** Leaves out what is locked, and for a child everything that was not chosen. */
+internal const val FREE = UNLOCKED + "AND NOT ($KID AND NOT $CHOSEN) "
 /** The same for a line x of the viewing history. */
-private const val FREE_PAST = "AND NOT ($SHUT AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = (x.profileId & $SOURCE) AND i.kind = x.kind AND i.`key` = x.`group` AND $MARKED)) "
+private const val FREE_PAST = "AND NOT ($SHUT AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = (x.profileId & $SOURCE) AND i.kind = x.kind AND i.`key` = x.`group` AND $MARKED)) " +
+    "AND NOT ($KID AND NOT EXISTS (SELECT 1 FROM Item i WHERE i.profileId = (x.profileId & $SOURCE) AND i.kind = x.kind AND i.`key` = x.`group` AND $CHOSEN)) "
 
 /** Leaves out what is locked, and single channels that were hidden. */
 private const val SHOWN = FREE + "AND NOT EXISTS (SELECT 1 FROM HiddenChannel h WHERE h.profileId = i.profileId AND h.`key` = i.`key` AND i.kind = 'LIVE') "
@@ -299,7 +315,8 @@ interface CatalogDao {
     suspend fun deleteProfile(p: Long) {
         for (v in seats()) dropOwn(own(p, v))
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropHidden(p); dropChanges(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
+        dropHidden(p); dropChanges(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropAllowedIn(p); dropGiven(p); dropProfile(p)
+        nobodyWithout()
     }
 
     // Viewers. What a query calls :o belongs to one of them, see [own].
@@ -315,6 +332,30 @@ interface CatalogDao {
     @Query("DELETE FROM Viewer WHERE id = :id") suspend fun dropViewer(id: Long)
     @Query("UPDATE Viewer SET locked = :on WHERE id = :id") suspend fun markViewer(id: Long, on: Boolean)
     @Transaction suspend fun lockViewer(id: Long, on: Boolean) { if (id == 0L && viewers().isEmpty()) saveViewer(Viewer(0, "", locked = on)) else markViewer(id, on) }
+    @Query("SELECT * FROM Given") fun givenFlow(): Flow<List<Given>>
+    @Query("SELECT * FROM Given") suspend fun given(): List<Given>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveGiven(l: List<Given>)
+    @Query("DELETE FROM Given WHERE profileId = :p") suspend fun dropGiven(p: Long)
+    @Query("DELETE FROM Given WHERE viewer = :viewer") suspend fun dropGivenTo(viewer: Long)
+    @Query("SELECT id FROM Profile ORDER BY lastUsed DESC, id") suspend fun profilesByUse(): List<Long>
+    /** Makes the profile one for [to] alone, or for all if that is everybody. Returns who would be left without any profile, in which case nothing changes. */
+    @Transaction suspend fun give(p: Long, to: Set<Long>): Viewer? {
+        val all = viewers().ifEmpty { listOf(Viewer(0, "")) }
+        // Nobody at all would read as everybody.
+        if (all.none { it.id in to }) return all.first()
+        val rest = given().filter { it.profileId != p }.groupBy({ it.profileId }, { it.viewer }); val others = profileIds() - p
+        all.find { v -> v.id !in to && others.none { rest[it]?.contains(v.id) ?: true } }?.let { return it }
+        dropGiven(p)
+        if (all.any { it.id !in to }) saveGiven(all.filter { it.id in to }.map { Given(p, it.id) })
+        return null
+    }
+    /** Somebody who adds to a profile has to find it. */
+    @Transaction suspend fun letIn(p: Long, viewer: Long) { if (given().any { it.profileId == p }) saveGiven(listOf(Given(p, viewer))) }
+    /** Whoever has no profile left gets the one in use, never one that whoever is watching does not have. */
+    @Transaction suspend fun nobodyWithout() {
+        val l = profilesByUse().ifEmpty { return }; val by = given().groupBy({ it.profileId }, { it.viewer })
+        for (v in viewers()) if (l.none { by[it]?.contains(v.id) ?: true }) saveGiven(listOf(Given(l.firstOrNull { by[it]?.contains(viewer()) ?: true } ?: l.first(), v.id)))
+    }
     @Query("SELECT id FROM Profile") suspend fun profileIds(): List<Long>
     /** Everybody there may be something of. */
     suspend fun seats(): Set<Long> = viewers().mapTo(linkedSetOf(0L)) { it.id }
@@ -332,7 +373,8 @@ interface CatalogDao {
         val id = (all.maxOfOrNull { it.id } ?: 0) + 1
         // Somebody deleted may have had the same number, and a film they left may have been noted down after that.
         for (p in profileIds()) dropOwn(own(p, id))
-        saveViewer(Viewer(id, name)); return id
+        dropAllowed(id); dropGivenTo(id)
+        saveViewer(Viewer(id, name)); nobodyWithout(); return id
     }
     @Transaction suspend fun renameViewer(id: Long, name: String): Boolean {
         if (viewers().any { it.id != id && nameKey(it.name) == nameKey(name) }) return false
@@ -343,7 +385,10 @@ interface CatalogDao {
     @Transaction suspend fun deleteViewer(id: Long): Boolean {
         if (id == (viewers().minOfOrNull { it.id } ?: 0L)) return false
         for (p in profileIds()) dropOwn(own(p, id))
-        dropViewer(id); return true
+        // What was for them alone goes to the main one: without anybody it would be for all.
+        val theirs = given().groupBy { it.profileId }.filterValues { l -> l.all { it.viewer == id } }.keys
+        dropAllowed(id); dropGivenTo(id); dropViewer(id)
+        saveGiven(theirs.map { Given(it, viewers().minOfOrNull { v -> v.id } ?: 0L) }); return true
     }
 
     // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
@@ -453,6 +498,19 @@ interface CatalogDao {
 
     // Browse
     @Query("SELECT * FROM Category WHERE profileId = :p AND kind = :kind ORDER BY position") suspend fun categoriesOnce(p: Long, kind: Kind): List<Category>
+    /** Those that whoever is watching may know of. */
+    @Query("SELECT c.* FROM Category c WHERE c.profileId = :p AND c.kind = :kind AND NOT ($KID AND NOT EXISTS (SELECT 1 FROM Allowed a WHERE a.viewer = $WATCHER AND a.profileId = c.profileId AND a.kind = c.kind AND a.category = c.remoteId)) ORDER BY c.position") fun ownCategories(p: Long, kind: Kind): Flow<List<Category>>
+    /** A child is watching, and this was not chosen for them. */
+    @Query("SELECT $KID AND NOT EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.`key` = :key AND $CHOSEN)") suspend fun isAway(p: Long, kind: Kind, key: String): Boolean
+    @Query("SELECT $KID AND NOT EXISTS (SELECT 1 FROM Allowed a WHERE a.viewer = $WATCHER AND a.profileId = :p AND a.kind = :kind AND a.category = :id)") suspend fun isCategoryAway(p: Long, kind: Kind, id: String): Boolean
+    @Query("SELECT * FROM Allowed WHERE viewer = :viewer") fun allowed(viewer: Long): Flow<List<Allowed>>
+    @Query("SELECT * FROM Allowed WHERE profileId = :p") suspend fun allowedRows(p: Long): List<Allowed>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun allow(a: Allowed)
+    @Delete suspend fun disallow(a: Allowed)
+    @Query("DELETE FROM Allowed WHERE viewer = :viewer") suspend fun dropAllowed(viewer: Long)
+    @Query("DELETE FROM Allowed WHERE profileId = :p") suspend fun dropAllowedIn(p: Long)
+    /** Somebody for kids needs no lock: there is nothing in there to keep from anyone. */
+    @Query("UPDATE Viewer SET kids = :on, locked = CASE WHEN :on THEN 0 ELSE locked END WHERE id = :id") suspend fun setKids(id: Long, on: Boolean)
     @Query("SELECT * FROM Category WHERE profileId = :p AND kind = :kind ORDER BY position") fun categories(p: Long, kind: Kind): Flow<List<Category>>
     @Query("UPDATE Category SET hidden = :hidden WHERE profileId = :p AND kind = :kind AND remoteId = :id") suspend fun hide(p: Long, kind: Kind, id: String, hidden: Boolean)
     @Query("UPDATE Category SET openedAt = :t WHERE profileId = :p AND kind = :kind AND remoteId = :id") suspend fun opened(p: Long, kind: Kind, id: String, t: Long)
@@ -626,7 +684,8 @@ interface CatalogDao {
     @Query("DELETE FROM Programme WHERE stop < :before") suspend fun forgetProgrammes(before: Long)
     @Query("SELECT DISTINCT i.epgId $WANTED")
     suspend fun wantedGuide(p: Long, since: Long): List<String>
-    @Query("SELECT DISTINCT i.epgId $VISIBLE AND i.epgId IS NOT NULL") suspend fun allGuide(p: Long, kind: Kind): List<String>
+    /** For everybody, also while a child is watching. */
+    @Query("SELECT DISTINCT i.epgId FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId WHERE i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $UNLOCKED AND NOT EXISTS (SELECT 1 FROM HiddenChannel h WHERE h.profileId = i.profileId AND h.`key` = i.`key` AND i.kind = 'LIVE') AND i.epgId IS NOT NULL") suspend fun allGuide(p: Long, kind: Kind): List<String>
     @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t)) ORDER BY c.position, i.position")
     suspend fun channelsOnAir(p: Long, kind: Kind, t: Long): List<Item>
     @Query("SELECT * FROM Programme WHERE profileId = :p AND start <= :t AND stop > :t") suspend fun onAir(p: Long, t: Long): List<Programme>
@@ -636,8 +695,8 @@ interface CatalogDao {
 fun noRoom(e: Throwable) = generateSequence(e) { it.cause }.any { it is SQLiteFullException || it is SQLiteDiskIOException || it is SQLiteCantOpenDatabaseException }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class],
-    version = 14,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class, Allowed::class, Given::class],
+    version = 15,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -646,7 +705,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks, addKids).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -677,6 +736,14 @@ val addWords = object : Migration(11, 12) {
 /** Nobody has a name yet, so nothing changes until somebody gets one. */
 val addViewers = object : Migration(12, 13) {
     override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("CREATE TABLE IF NOT EXISTS `Viewer` (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `lastUsed` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+}
+
+val addKids = object : Migration(14, 15) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE Viewer ADD COLUMN kids INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Allowed` (`viewer` INTEGER NOT NULL, `profileId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `category` TEXT NOT NULL, PRIMARY KEY(`viewer`, `profileId`, `kind`, `category`))")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Given` (`profileId` INTEGER NOT NULL, `viewer` INTEGER NOT NULL, PRIMARY KEY(`profileId`, `viewer`))")
+    }
 }
 
 val addViewerLocks = object : Migration(13, 14) {

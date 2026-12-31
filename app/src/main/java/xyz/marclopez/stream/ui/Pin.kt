@@ -59,13 +59,16 @@ fun Route.holds(profile: Long): List<Held> {
 }
 
 /** Screens that change what is locked, or name it. */
-val Route.keeper get() = this is Route.Categories || this == Route.Locked || this is Route.Places
+val Route.keeper get() = this is Route.Categories || this is Route.ForKids || this is Route.ForWhom || this == Route.Locked || this is Route.Places
 
 /** Screens where another device can be let in on what somebody watches. */
 val Route.pairs get() = this == Route.Sync || this is Route.WhoIsWho
 
 suspend fun CatalogDao.asks(r: Route, profile: Long): Boolean =
-    gate()?.shut == true && (r.keeper || r.pairs && viewers().any { it.locked } || r.holds(profile).any { if (it.category) isCategoryShut(it.profile, it.kind, it.key) else isShut(it.profile, it.kind, it.key) })
+    gate()?.shut == true && (r.keeper || r.pairs && viewers().any { it.locked || it.kids } || r.holds(profile).any { if (it.category) isCategoryShut(it.profile, it.kind, it.key) else isShut(it.profile, it.kind, it.key) })
+
+/** A child is watching, and this screen shows something that was not chosen for them. */
+suspend fun CatalogDao.away(r: Route, profile: Long) = r.holds(profile).any { if (it.category) isCategoryAway(it.profile, it.kind, it.key) else isAway(it.profile, it.kind, it.key) }
 
 /** Shows the screen, or the PIN pad in its place, however the screen was reached. */
 @Composable
@@ -74,6 +77,11 @@ fun Guarded(r: Route, content: @Composable () -> Unit) {
     val nav = LocalNav.current
     val p = LocalProfile.current
     if (remember(r) { !r.keeper && !r.pairs && r.holds(p.id).isEmpty() }) return content()
+    if (LocalKid.current) {
+        val away by produceState<Boolean?>(null, r) { value = app.repo.dao.away(r, p.id) }
+        // No PIN opens it here. Nothing leads here either, except from outside, such as a reminder set before.
+        if (away != false) { LaunchedEffect(away) { if (away == true) nav.pop() }; return }
+    }
     val gate by app.gate.collectAsState()
     if (gate?.shut == false) return content()
     val asks by produceState<Boolean?>(null, gate) { value = null; value = app.repo.dao.asks(r, p.id) }
@@ -95,6 +103,7 @@ fun StreamApp.ifOpen(nav: Navigator, then: () -> Unit) {
 
 /** For somebody who has just entered the PIN, and is not asked again. */
 fun StreamApp.setLock(v: Viewer, on: Boolean) { inside += v.id; scope.launch { repo.dao.lockViewer(v.id, on) } }
+fun StreamApp.setKids(v: Viewer, on: Boolean) { scope.launch { repo.dao.setKids(v.id, on); repo.changed() } }
 fun StreamApp.setLock(c: Category, on: Boolean) { scope.launch { repo.dao.lock(Lock(c.profileId, c.kind, true, c.remoteId, on)); repo.changed() } }
 fun StreamApp.setLock(i: Item, on: Boolean) { scope.launch { repo.dao.lockTitle(i, on); repo.changed() } }
 

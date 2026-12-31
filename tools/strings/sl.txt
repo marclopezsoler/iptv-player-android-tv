@@ -535,3 +535,16 @@ who_add_here|Dodaj sem
 who_there|Samo v napravi %s
 who_decide|Izberi
 viewer_lock_desc|Tudi gledalca: njegove priljubljene, sezname in zgodovino potem odpre samo PIN.
+kids_on|Za otroke
+kids_off|Ni za otroke
+kids_pick|Kaj je vidno
+kids_pick_desc|%s vidi samo kategorije, vklopljene tukaj. Nove ostanejo izklopljene, dokler jih ne vklopite.
+kids_none|Nič še ni izbrano. Kdor pozna PIN, lahko izbere v Nastavitve > Gledalci.
+kids_lock_ask|Zaklenem tudi druge gledalce? Brez zaklepa lahko otrok preklopi nanje in vidi vse.
+for_who|Kdo ga lahko uporablja
+for_who_desc|»%s« se prikaže samo gledalcem, vklopljenim tukaj. Priljubljene vsebine in zgodovina se nikomur ne izbrišejo.
+for_last|%s nima drugega profila, zato ta ostane vklopljen.
+only_for|Samo %s
+for_nobody|Imeti ga mora vsaj en gledalec.
+kids_news|Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve > Gledalci.
+for_news|Izberite, kateri gledalci imajo posamezen profil. V Nastavitve > Profili.

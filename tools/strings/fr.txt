@@ -535,3 +535,16 @@ who_add_here|Ajouter ici
 who_there|Seulement sur %s
 who_decide|Choisir
 viewer_lock_desc|Un spectateur aussi : seul le code PIN ouvre ses favoris, ses listes et son historique.
+kids_on|Pour enfants
+kids_off|Pas pour enfants
+kids_pick|Ce qui est visible
+kids_pick_desc|%s ne voit que les catégories activées ici. Les nouvelles restent désactivées tant que vous ne les activez pas.
+kids_none|Rien n'est encore choisi. Toute personne ayant le code PIN peut choisir dans Réglages > Spectateurs.
+kids_lock_ask|Verrouiller aussi les autres spectateurs ? Sans verrou, un enfant peut passer sur l'un d'eux et tout voir.
+for_who|Qui peut l'utiliser
+for_who_desc|« %s » n'apparaît que chez les spectateurs activés ici. Les favoris et l'historique de chacun sont conservés.
+for_last|%s n'a pas d'autre profil, celui-ci reste donc activé.
+only_for|Seulement %s
+for_nobody|Au moins un spectateur doit l'avoir.
+kids_news|Un spectateur pour enfants ne voit que les catégories que vous choisissez. Dans Réglages > Spectateurs.
+for_news|Choisissez quels spectateurs ont chaque profil. Dans Réglages > Profils.

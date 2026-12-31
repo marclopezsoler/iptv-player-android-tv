@@ -535,3 +535,16 @@ who_add_here|Lisää tähän
 who_there|Vain laitteella %s
 who_decide|Valitse
 viewer_lock_desc|Myös katsoja: silloin vain PIN avaa hänen suosikkinsa, listansa ja historiansa.
+kids_on|Lapsille
+kids_off|Ei lapsille
+kids_pick|Mitä voi nähdä
+kids_pick_desc|%s näkee vain tässä päälle kytketyt luokat. Uudet pysyvät poissa, kunnes kytket ne päälle.
+kids_none|Mitään ei ole vielä valittu. PIN-koodin tietävä voi valita: Asetukset > Katsojat.
+kids_lock_ask|Lukitaanko muutkin katsojat? Ilman lukitusta lapsi voi vaihtaa heihin ja nähdä kaiken.
+for_who|Kuka voi käyttää
+for_who_desc|”%s” näkyy vain tässä päälle kytketyille katsojille. Kenenkään suosikkeja tai historiaa ei poisteta.
+for_last|Katsojalla %s ei ole muuta profiilia, joten tämä pysyy päällä.
+only_for|Vain %s
+for_nobody|Se pitää olla vähintään yhdellä katsojalla.
+kids_news|Lapsille tarkoitettu katsoja näkee vain valitsemasi luokat. Katso Asetukset > Katsojat.
+for_news|Valitse, millä katsojilla kukin profiili on. Katso Asetukset > Profiilit.

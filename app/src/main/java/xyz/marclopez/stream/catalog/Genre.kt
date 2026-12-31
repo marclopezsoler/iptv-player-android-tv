@@ -12,6 +12,8 @@ private val sport = words("deportes?", "esports?", "sports?", "desporto", "sport
 private val news = words("noticias", "noticies", "telenoticies", "informatius?", "informativos?", "telediario", "news", "nachrichten", "tagesschau", "journal", "telegiornale", "tg[1-9]", "tg", "noticiario", "actualites", "infos?", "24 ?h(oras|ores)?", "weather", "el tiempo", "berriak", "novas")
 private val films = words("cine", "cinema", "films?", "peliculas?", "pel·licul(a|es)", "pel licul(a|es)", "movies?", "kino", "filme", "zine", "hollywood")
 private val kids = words("infantil(es)?", "kids", "ninos", "nens", "children", "kinder", "enfants", "jeunesse", "bambini", "cartoon", "boing", "clan", "disney( junior| channel)?", "nick(elodeon| jr)?", "junior", "super ?3", "sx3", "haurrak")
+/** Too wide to say what a programme is, but good enough to offer a category. */
+private val childish = words("kid", "child", "dibujos", "dibuixos", "animacion", "animacio", "animation", "animated", "zeichentrick", "dessins? animes?", "cartoni", "cartoons", "family", "familiar", "familia", "famille", "familie", "famiglia", "criancas", "desenhos", "dzieci", "bajki", "copii", "barn", "born", "lapset", "cocuk", "дет(и|ям|ские|ское)", "мультфильмы", "اطفال", "أطفال")
 private val music = words("musica", "music", "musik", "musique", "mtv", "hits", "concierto", "concert", "concerto", "konzert", "radio")
 
 private fun plain(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
@@ -35,3 +37,6 @@ fun genreOf(title: String, desc: String?, channel: String, category: String): Ge
 }
 
 private operator fun Regex.contains(s: String) = containsMatchIn(s)
+
+/** The name of a category sounds like something for children. Only good for what is offered first. */
+fun forKids(name: String) = plain(name).let { kids in it || childish in it }

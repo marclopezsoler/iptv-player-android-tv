@@ -72,6 +72,8 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     val related by loaded(m, "related", known, detail) { if (!known) null else if (series) emptyList() else repo.related(p.id, item, detail) }
     val groups = related.orEmpty()
     val trailer = rememberTrailer()
+    // It opens another app, with all there is in it.
+    val kid = LocalKid.current
     val groupName: @Composable (String) -> String = { when (it) { "name" -> stringResource(R.string.similar_titles); "people" -> stringResource(R.string.same_people); else -> category?.label().orEmpty() } }
     var late by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(4000); late = true }
@@ -91,7 +93,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     Pill(m, "play", if (e == null) word else word + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (!series) nav.push(Route.Film(item, at)) else if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, enabled = !series || e != null)
                     if (!series && at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
                     Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.own, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
-                    detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
+                    detail?.trailer?.takeIf { !kid }?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                 }
                 if (!known) Column(Modifier.padding(top = 20.dp), Arrangement.spacedBy(9.dp)) { for (w in listOf(310, 290, 200)) Placeholders(w.dp, 13.dp, 1) }
                 else (detail?.plot ?: item.plot)?.let { Text(it, Modifier.padding(top = 16.dp), style = Type.body) }
@@ -153,14 +155,14 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     val left = if (at > 0) x!!.durationMs - at else (detail?.durationSecs ?: 0) * 1000L
                     Pill(m, "play", stringResource(if (at > 0) R.string.resume else R.string.play), { nav.push(Route.Film(item, at)) }, icon = Ph.Play, initial = true)
                     if (at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
-                    detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
+                    detail?.trailer?.takeIf { !kid }?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                     Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.own, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
                     if (left > 60_000) Text(stringResource(R.string.ends_at, clock(now + left)), Modifier.padding(start = 6.dp), style = Type.label)
                 } else {
                     val e = upNext
                     val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
                     Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, initial = true, enabled = e != null)
-                    detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
+                    detail?.trailer?.takeIf { !kid }?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                     Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.own, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item); LeadButton(m, item, label = true)
                 }
             }

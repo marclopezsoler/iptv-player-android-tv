@@ -536,4 +536,17 @@
     <string name="who_there">Tylko na %s</string>
     <string name="who_decide">Wybierz</string>
     <string name="viewer_lock_desc">Także widza: wtedy tylko PIN otwiera jego ulubione, listy i historię.</string>
+    <string name="kids_on">Dla dzieci</string>
+    <string name="kids_off">Nie dla dzieci</string>
+    <string name="kids_pick">Co można oglądać</string>
+    <string name="kids_pick_desc">%s widzi tylko kategorie włączone tutaj. Nowe pozostają wyłączone, dopóki ich nie włączysz.</string>
+    <string name="kids_none">Nic jeszcze nie wybrano. Osoba znająca PIN może wybrać w Ustawienia &gt; Widzowie.</string>
+    <string name="kids_lock_ask">Zablokować też pozostałych widzów? Bez blokady dziecko może się na nich przełączyć i zobaczyć wszystko.</string>
+    <string name="for_who">Kto może go używać</string>
+    <string name="for_who_desc">„%s” widzą tylko widzowie włączeni tutaj. Niczyje ulubione ani historia nie są usuwane.</string>
+    <string name="for_last">%s nie ma innego profilu, więc ten pozostaje włączony.</string>
+    <string name="only_for">Tylko %s</string>
+    <string name="for_nobody">Musi go mieć co najmniej jeden widz.</string>
+    <string name="kids_news">Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia &gt; Widzowie.</string>
+    <string name="for_news">Wybierz, którzy widzowie mają dany profil. W Ustawienia &gt; Profile.</string>
 </resources>

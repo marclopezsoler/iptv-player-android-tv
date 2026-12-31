@@ -112,7 +112,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             if (app.prefs.closed) return@collect // choosing a profile comes first
             if (bar) snapshotFlow { nav.top.route }.first { it != Route.Who && it !is Route.Pin }
             val p = app.repo.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
-            val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
+            val item = app.repo.dao.item(p.id, link.kind, link.key)?.takeIf { !app.repo.dao.isAway(p.id, it.kind, it.key) } ?: return@collect
             val route = app.repo.dao.resume(item, p.viewer)
             nav.reset(Route.Main)
             // Back from a reminder's channel leads to where the reminder was set.
@@ -243,7 +243,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (entry.route is Route.File) CompositionLocalProvider(LocalProfile provides (profile ?: NOBODY)) { LeftToRight { PlayerScreen(entry.route) } }
                         else if (entry.route is Route.Ask) AskScreen(entry.memory, entry.route, onExit)
                         else if (entry.route is Route.Choose) entry.route.let { r -> ChoiceScreen(entry.memory, r.title, r.note, r.options, r.selected, r.picture) { nav.pop(); r.onPick(it) } }
-                        else if (profile != null && (!barred || entry.route is Route.Pin)) CompositionLocalProvider(LocalProfile provides profile) { Guarded(entry.route) { Screen(entry, list, leave) } }
+                        else if (profile != null && (!barred || entry.route is Route.Pin)) CompositionLocalProvider(LocalProfile provides profile, LocalKid provides viewers.any { it.id == profile.viewer && it.kids }) { Guarded(entry.route) { Screen(entry, list, leave) } }
                     } }
                 }
                 HelperCard(helper, hints.held, profile)
@@ -304,6 +304,8 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
         Route.Now -> NowScreen(m)
         is Route.Multi -> LeftToRight { MultiScreen(r.start) }
+        is Route.ForKids -> ForKidsScreen(m, r.viewer)
+        is Route.ForWhom -> ForWhomScreen(m, r.profile)
         Route.Settings -> SettingsScreen(m, profiles)
         Route.Locked -> LockedScreen(m)
         is Route.Pin -> PinScreen(r.make, { nav.pop() }) { nav.pop(); r.then() }

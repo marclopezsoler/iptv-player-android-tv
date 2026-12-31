@@ -535,3 +535,16 @@ who_add_here|Lägg till här
 who_there|Bara på %s
 who_decide|Välj
 viewer_lock_desc|Även en tittare: då öppnar bara PIN-koden personens favoriter, listor och historik.
+kids_on|För barn
+kids_off|Inte för barn
+kids_pick|Vad som kan ses
+kids_pick_desc|%s ser bara kategorierna som är på här. Nya är av tills du slår på dem.
+kids_none|Inget är valt ännu. Den som har PIN-koden kan välja i Inställningar > Tittare.
+kids_lock_ask|Vill du låsa de andra tittarna också? Utan lås kan ett barn byta till dem och se allt.
+for_who|Vem som kan använda den
+for_who_desc|”%s” visas bara för tittarna som är på här. Ingens favoriter eller historik tas bort.
+for_last|%s har ingen annan profil, så den här förblir på.
+only_for|Bara %s
+for_nobody|Minst en tittare måste ha den.
+kids_news|En tittare för barn ser bara kategorierna du väljer. I Inställningar > Tittare.
+for_news|Välj vilka tittare som har varje profil. I Inställningar > Profiler.

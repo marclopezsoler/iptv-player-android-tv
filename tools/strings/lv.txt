@@ -535,3 +535,16 @@ who_add_here|Pievienot šeit
 who_there|Tikai ierīcē %s
 who_decide|Izvēlēties
 viewer_lock_desc|Arī skatītāju: tad viņa izlasi, sarakstus un vēsturi atver tikai PIN.
+kids_on|Bērniem
+kids_off|Nav bērniem
+kids_pick|Ko var redzēt
+kids_pick_desc|%s redz tikai šeit ieslēgtās kategorijas. Jaunās paliek izslēgtas, līdz tās ieslēdzat.
+kids_none|Vēl nekas nav izvēlēts. Kas zina PIN, var izvēlēties šeit: Iestatījumi > Skatītāji.
+kids_lock_ask|Vai bloķēt arī pārējos skatītājus? Bez bloķēšanas bērns var pārslēgties uz tiem un redzēt visu.
+for_who|Kas to var lietot
+for_who_desc|„%s” redz tikai šeit ieslēgtie skatītāji. Neviena izlase un vēsture netiek dzēsta.
+for_last|Skatītājam %s nav cita profila, tāpēc šis paliek ieslēgts.
+only_for|Tikai %s
+for_nobody|Tam jābūt vismaz vienam skatītājam.
+kids_news|Bērniem paredzēts skatītājs redz tikai jūsu izvēlētās kategorijas. Skatiet Iestatījumi > Skatītāji.
+for_news|Izvēlieties, kuriem skatītājiem ir katrs profils. Skatiet Iestatījumi > Profili.

@@ -536,4 +536,17 @@
     <string name="who_there">Chỉ có trên %s</string>
     <string name="who_decide">Chọn</string>
     <string name="viewer_lock_desc">Cả người xem: khi đó chỉ mã PIN mới mở được mục yêu thích, danh sách và lịch sử của họ.</string>
+    <string name="kids_on">Cho trẻ em</string>
+    <string name="kids_off">Không dành cho trẻ em</string>
+    <string name="kids_pick">Nội dung được xem</string>
+    <string name="kids_pick_desc">%s chỉ thấy các danh mục được bật ở đây. Danh mục mới vẫn tắt cho đến khi bạn bật.</string>
+    <string name="kids_none">Chưa chọn gì. Người có mã PIN có thể chọn trong Cài đặt &gt; Người xem.</string>
+    <string name="kids_lock_ask">Khóa cả những người xem khác? Nếu không khóa, trẻ có thể chuyển sang họ và xem mọi thứ.</string>
+    <string name="for_who">Ai có thể dùng</string>
+    <string name="for_who_desc">“%s” chỉ hiện với những người xem được bật ở đây. Mục yêu thích và nhật ký xem của mọi người vẫn được giữ.</string>
+    <string name="for_last">%s không có hồ sơ nào khác nên hồ sơ này vẫn bật.</string>
+    <string name="only_for">Chỉ %s</string>
+    <string name="for_nobody">Phải có ít nhất một người xem dùng được hồ sơ này.</string>
+    <string name="kids_news">Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt &gt; Người xem.</string>
+    <string name="for_news">Chọn người xem nào có từng hồ sơ. Trong Cài đặt &gt; Hồ sơ.</string>
 </resources>

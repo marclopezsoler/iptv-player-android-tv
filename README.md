@@ -180,17 +180,41 @@ Or with a file: Settings > Export > With a file. Choose a password of at least 8
 
 ## Viewers
 
-From version 2.16; the lock and choosing who is who came with 3.0. For a TV that several people use, so that nobody loses their place in a series.
+From version 2.16; the lock and choosing who is who came with 3.0, viewers for kids and choosing who has which profile with 3.1. For a TV that several people use, so that nobody loses their place in a series.
 
 1. Open Settings > Viewers. The main viewer is there from the start, with everything watched and saved so far. Give them a name with Edit, if you like.
 2. Choose "Add viewer" and type the other person's name. From then on Stream asks who is watching when it opens. You can also switch in Settings > Viewers.
 
 - **Everyone has their own** favourites, lists, "Continue watching", watched marks, most watched channels, reminders, searches, and the audio and subtitles remembered for each title.
-- **All share** the profiles and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.
+- **All share** the profiles, unless you [say otherwise](#who-has-which-profile), and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.
 - **Lock a viewer:** Settings > Viewers, choose one, "Lock with PIN". Only the PIN then leads to what is theirs: on opening Stream, on coming back to it and on switching to them. Nothing of theirs is shown on the TV's own home screen, except that a reminder they set still appears on a phone. It is the one PIN of the device, the same as for the [PIN lock](#pin-lock), so it does not keep apart two people who both know it.
-- Whoever has no lock can be chosen by anyone. To keep films or channels from children, use the [PIN lock](#pin-lock). Switching locks it again.
+- Whoever has no lock can be chosen by anyone. Switching locks again what the PIN had opened.
 - Up to eight. Deleting one deletes what is theirs, on that device only. The main viewer cannot be deleted.
 - With [sync](#sync-between-devices), you choose [who is who](#who-is-who) on the two devices.
+
+### For kids
+
+A viewer for kids sees only the categories you choose. Everything else is left out everywhere: lists, search, the guide, "Now on TV", multiview, favourites, and titles sent from a phone.
+
+1. Settings > Viewers, choose one, "For kids". It asks for the PIN, or lets you make one.
+2. Stream offers to lock the other viewers too. Say yes: without a lock, a child can switch to them.
+3. Switch on what they can see, in each profile they have. Categories that sound like it come first.
+
+- New categories stay off until you switch them on. Adult and locked titles never show, not even after entering the PIN.
+- For a child, Settings only offers changing viewer and entering the PIN. Trailers, which open another app, are left out.
+- To change it later: "What they can see" or "Not for kids", both with the PIN.
+- What you choose stays on that device. If [who is who](#who-is-who) adds them on another one, they see nothing there until you choose. Export and import take it along.
+- The main viewer cannot be for kids. Stream does not check what is inside a category, and it cannot keep a child out of other apps.
+
+### Who has which profile
+
+A profile, such as a provider's login or a playlist, is for all viewers until you say otherwise: Settings > Profiles, choose one, "Who can use it".
+
+- Whoever is switched off no longer sees it. Nothing is downloaded again, and their favourites and history in it are kept for when they get it back.
+- Everybody keeps at least one profile, and every profile at least one viewer.
+- Somebody you add later gets only the profiles that are for all or, if there are none, one that you are using.
+- With a PIN, changing it asks for it. The others still see the profile's name in Settings.
+- It applies to this device only. Export and import take it along.
 
 ## Sync between devices
 

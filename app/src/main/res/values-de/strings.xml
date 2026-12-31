@@ -536,4 +536,17 @@
     <string name="who_there">Nur auf %s</string>
     <string name="who_decide">Auswählen</string>
     <string name="viewer_lock_desc">Auch Zuschauer: Ihre Favoriten, Listen und ihren Verlauf öffnet dann nur die PIN.</string>
+    <string name="kids_on">Für Kinder</string>
+    <string name="kids_off">Nicht für Kinder</string>
+    <string name="kids_pick">Was zu sehen ist</string>
+    <string name="kids_pick_desc">%s sieht nur die hier eingeschalteten Kategorien. Neue bleiben aus, bis du sie einschaltest.</string>
+    <string name="kids_none">Noch nichts ausgewählt. Wer die PIN kennt, kann unter Einstellungen &gt; Zuschauer auswählen.</string>
+    <string name="kids_lock_ask">Auch die anderen Zuschauer sperren? Ohne Sperre kann ein Kind zu ihnen wechseln und alles sehen.</string>
+    <string name="for_who">Wer es nutzen kann</string>
+    <string name="for_who_desc">„%s“ erscheint nur bei den hier eingeschalteten Zuschauern. Favoriten und Verlauf bleiben bei allen erhalten.</string>
+    <string name="for_last">%s hat kein anderes Profil, daher bleibt dieses eingeschaltet.</string>
+    <string name="only_for">Nur %s</string>
+    <string name="for_nobody">Mindestens ein Zuschauer muss es haben.</string>
+    <string name="kids_news">Ein Zuschauer für Kinder sieht nur die Kategorien, die du auswählst. Unter Einstellungen &gt; Zuschauer.</string>
+    <string name="for_news">Wähle, welche Zuschauer welches Profil haben. Unter Einstellungen &gt; Profile.</string>
 </resources>

@@ -535,3 +535,16 @@ who_add_here|Lisa siia
 who_there|Ainult seadmes %s
 who_decide|Vali
 viewer_lock_desc|Ka vaataja: siis avab tema lemmikud, loendid ja ajaloo ainult PIN.
+kids_on|Lastele
+kids_off|Pole lastele
+kids_pick|Mida näha saab
+kids_pick_desc|%s näeb ainult siin sisse lülitatud kategooriaid. Uued jäävad välja, kuni need sisse lülitad.
+kids_none|Midagi pole veel valitud. PIN-i teadja saab valida: Seaded > Vaatajad.
+kids_lock_ask|Kas lukustada ka teised vaatajad? Ilma lukuta saab laps nende peale lülituda ja kõike näha.
+for_who|Kes saab kasutada
+for_who_desc|„%s“ on näha ainult siin sisse lülitatud vaatajatele. Kellegi lemmikuid ega ajalugu ei kustutata.
+for_last|Vaatajal %s pole teist profiili, seega jääb see sisse.
+only_for|Ainult %s
+for_nobody|See peab olema vähemalt ühel vaatajal.
+kids_news|Lastele mõeldud vaataja näeb ainult sinu valitud kategooriaid. Vaata: Seaded > Vaatajad.
+for_news|Vali, millistel vaatajatel iga profiil on. Vaata: Seaded > Profiilid.

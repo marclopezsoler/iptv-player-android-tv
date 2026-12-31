@@ -535,3 +535,16 @@ who_add_here|Gehitu hemen
 who_there|%s gailuan bakarrik
 who_decide|Aukeratu
 viewer_lock_desc|Ikusle bat ere bai: PINak bakarrik irekitzen ditu haren gogokoak, zerrendak eta historia.
+kids_on|Haurrentzat
+kids_off|Ez haurrentzat
+kids_pick|Zer ikus dezakeen
+kids_pick_desc|%s ikusleak hemen aktibatutako kategoriak bakarrik ikusten ditu. Berriak desaktibatuta daude zuk aktibatu arte.
+kids_none|Oraindik ez da ezer aukeratu. PINa duenak hemen aukera dezake: Ezarpenak > Ikusleak.
+kids_lock_ask|Beste ikusleak ere blokeatu? Blokeorik gabe, haur bat haiengana alda daiteke eta dena ikusi.
+for_who|Nork erabil dezakeen
+for_who_desc|«%s» hemen aktibatutako ikusleei bakarrik agertzen zaie. Ez da inoren gogokorik edo historiarik ezabatzen.
+for_last|%s ikusleak ez du beste profilik, eta hau aktibatuta geratzen da.
+only_for|%s bakarrik
+for_nobody|Gutxienez ikusle batek izan behar du.
+kids_news|Haurrentzako ikusle batek zuk aukeratutako kategoriak bakarrik ikusten ditu. Hemen: Ezarpenak > Ikusleak.
+for_news|Aukeratu zein ikuslek duten profil bakoitza. Hemen: Ezarpenak > Profilak.

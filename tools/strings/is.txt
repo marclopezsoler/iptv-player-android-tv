@@ -535,3 +535,16 @@ who_add_here|Bæta við hér
 who_there|Aðeins á %s
 who_decide|Velja
 viewer_lock_desc|Líka áhorfanda: þá opnar aðeins PIN-númerið eftirlæti, lista og feril viðkomandi.
+kids_on|Fyrir börn
+kids_off|Ekki fyrir börn
+kids_pick|Hvað má sjá
+kids_pick_desc|%s sér aðeins flokka sem kveikt er á hér. Slökkt er á nýjum þar til þú kveikir á þeim.
+kids_none|Ekkert hefur verið valið enn. Sá sem veit PIN-númerið getur valið í Stillingar > Áhorfendur.
+kids_lock_ask|Læsa hinum áhorfendunum líka? Án læsingar getur barn skipt yfir á þá og séð allt.
+for_who|Hver má nota hann
+for_who_desc|„%s“ birtist aðeins áhorfendum sem kveikt er á hér. Eftirlæti og ferli er ekki eytt hjá neinum.
+for_last|%s er ekki með annan prófíl, svo áfram er kveikt á þessum.
+only_for|Aðeins %s
+for_nobody|Að minnsta kosti einn áhorfandi þarf að hafa hann.
+kids_news|Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar > Áhorfendur.
+for_news|Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar > Prófílar.

@@ -535,3 +535,16 @@ who_add_here|Add here
 who_there|Only on %s
 who_decide|Choose
 viewer_lock_desc|A viewer too: only the PIN then opens their favourites, lists and history.
+kids_on|For kids
+kids_off|Not for kids
+kids_pick|What they can see
+kids_pick_desc|%s sees only the categories switched on here. New ones stay off until you switch them on.
+kids_none|Nothing chosen yet. Somebody with the PIN can choose it in Settings > Viewers.
+kids_lock_ask|Lock the other viewers too? Without a lock, a child can switch to them and see everything.
+for_who|Who can use it
+for_who_desc|“%s” shows up only for the viewers switched on here. Nobody’s favourites or history are deleted.
+for_last|%s has no other profile, so this one stays on.
+only_for|Only %s
+for_nobody|At least one viewer has to have it.
+kids_news|A viewer for kids sees only the categories you choose. In Settings > Viewers.
+for_news|Choose which viewers have each one. In Settings > Profiles.

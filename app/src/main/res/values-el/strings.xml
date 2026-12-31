@@ -536,4 +536,17 @@
     <string name="who_there">Μόνο στο %s</string>
     <string name="who_decide">Επιλογή</string>
     <string name="viewer_lock_desc">Και έναν θεατή: μόνο το PIN ανοίγει τα αγαπημένα, τις λίστες και το ιστορικό του.</string>
+    <string name="kids_on">Για παιδιά</string>
+    <string name="kids_off">Όχι για παιδιά</string>
+    <string name="kids_pick">Τι μπορεί να δει</string>
+    <string name="kids_pick_desc">Ο χρήστης %s βλέπει μόνο τις κατηγορίες που είναι ενεργές εδώ. Οι νέες μένουν ανενεργές μέχρι να τις ενεργοποιήσετε.</string>
+    <string name="kids_none">Δεν έχει επιλεγεί τίποτα ακόμη. Όποιος έχει το PIN μπορεί να επιλέξει στο Ρυθμίσεις &gt; Θεατές.</string>
+    <string name="kids_lock_ask">Να κλειδωθούν και οι άλλοι θεατές; Χωρίς κλείδωμα, ένα παιδί μπορεί να μεταβεί σε αυτούς και να τα δει όλα.</string>
+    <string name="for_who">Ποιος μπορεί να το χρησιμοποιεί</string>
+    <string name="for_who_desc">Το «%s» εμφανίζεται μόνο στους θεατές που είναι ενεργοί εδώ. Δεν διαγράφονται τα αγαπημένα ή το ιστορικό κανενός.</string>
+    <string name="for_last">Δεν υπάρχει άλλο προφίλ για: %s. Γι\' αυτό παραμένει ενεργό.</string>
+    <string name="only_for">Μόνο %s</string>
+    <string name="for_nobody">Πρέπει να το έχει τουλάχιστον ένας θεατής.</string>
+    <string name="kids_news">Ένας θεατής για παιδιά βλέπει μόνο τις κατηγορίες που επιλέγετε. Στο Ρυθμίσεις &gt; Θεατές.</string>
+    <string name="for_news">Επιλέξτε ποιοι θεατές έχουν κάθε προφίλ. Στο Ρυθμίσεις &gt; Προφίλ.</string>
 </resources>

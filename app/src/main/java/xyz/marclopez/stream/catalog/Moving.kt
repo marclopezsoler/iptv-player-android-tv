@@ -32,7 +32,9 @@ data class Moved(val version: Int = 1, val profiles: List<MovedProfile> = emptyL
     override fun toString() = "Moved"
 }
 
-@Serializable data class MovedViewer(val id: Long, val name: String, val lastUsed: Long = 0, val locked: Boolean = false)
+@Serializable data class MovedViewer(val id: Long, val name: String, val lastUsed: Long = 0, val locked: Boolean = false, val kids: Boolean = false)
+/** A category somebody for kids can see. */
+@Serializable data class MovedAllowed(val viewer: Long, val kind: String, val id: String)
 /** What everybody but number 0 has in a profile. Versions before viewers pass over it, and take over number 0 alone. */
 @Serializable class MovedShare(val viewer: Long, val notes: List<Note> = emptyList(), val watched: List<MovedWatch> = emptyList())
 
@@ -46,6 +48,9 @@ data class MovedProfile(
     /** For an imported playlist: how much is in it, and what it is called in here. */
     val size: Int = 0, val file: String = "",
     val others: List<MovedShare> = emptyList(),
+    val allowed: List<MovedAllowed> = emptyList(),
+    /** Who it is for, or nobody if it is for all. */
+    val given: List<Long> = emptyList(),
 ) { override fun toString() = "MovedProfile" }
 
 @Serializable data class MovedLock(val kind: String, val category: Boolean, val key: String, val locked: Boolean, val name: String = "", val year: Int? = null)
@@ -64,7 +69,7 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
     suspend fun pack(to: OutputStream) = withContext(Dispatchers.IO) {
         val rows = dao.profileRows().first().map { it.open(secrets) }
         val zip = ZipOutputStream(to)
-        val all = Moved(profiles = rows.mapIndexed { n, p -> describe(p, n) }, settings = settings(), pin = dao.gate()?.let { secrets.show(it.pin) }.orEmpty(), viewers = dao.viewers().map { MovedViewer(it.id, it.name, it.lastUsed, it.locked) })
+        val all = Moved(profiles = rows.mapIndexed { n, p -> describe(p, n) }, settings = settings(), pin = dao.gate()?.let { secrets.show(it.pin) }.orEmpty(), viewers = dao.viewers().map { MovedViewer(it.id, it.name, it.lastUsed, it.locked, it.kids) })
         zip.putNextEntry(ZipEntry(DATA)); zip.write(json.encodeToString(Moved.serializer(), all).toByteArray()); zip.closeEntry()
         rows.forEachIndexed { n, p -> if (p.login == Login.FILE) { zip.putNextEntry(ZipEntry("list-$n.m3u")); playlist(p, zip); zip.closeEntry() } }
         zip.finish()
@@ -94,6 +99,8 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
             places.map { MovedPlace(it.id, it.open(secrets).copy(peer = "", uri = "", loginToo = false)) },
             if (p.login == Login.FILE) size(p.id) else 0, if (p.login == Login.FILE) "list-$n.m3u" else "",
             dao.viewers().filter { it.id != 0L }.map { own(p.id, it.id).let { o -> MovedShare(it.id, notes(o), watched(o)) } },
+            dao.allowedRows(p.id).map { MovedAllowed(it.viewer, it.kind.name, it.category) },
+            dao.given().filter { it.profileId == p.id }.map { it.viewer },
         )
     }
     private suspend fun size(p: Long) = Kind.entries.sumOf { dao.count(p, it) }
@@ -194,8 +201,14 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
                 if (dao.watchedRows(o).isEmpty()) dao.saveWatched(x.watched.mapNotNull { w -> back(w.key)?.let { Watched(o, it, w.times.coerceIn(0, 1_000_000), minOf(w.lastAt, clock())) } })
                 dao.merge(o, x.notes.filter { !it.gone && it.what != What.CLEARED }.mapNotNull { named(it) { _, k -> back(k) } }, clock())
             }
+            // One that was here already stays with whom it was.
+            if (twin == null) dao.saveGiven(m.given.mapNotNull { seats[it] }.map { Given(id, it) })
+            // Whoever has something chosen here keeps to that.
+            val chosen = dao.allowedRows(id).mapTo(HashSet()) { it.viewer }
+            for (x in m.allowed) { val v = seats[x.viewer] ?: continue; if (v !in chosen) dao.allow(Allowed(v, id, kind(x.kind) ?: continue, x.id)) }
             shown = id
         }
+        dao.nobodyWithout()
         // Without it, what was locked there would lie open here.
         if (dao.gate() == null && all.pin.count { it == ':' } == 2) dao.saveGate(Gate(pin = secrets.hide(all.pin), shut = true))
         return shown
@@ -217,6 +230,7 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
             }
             seats[v.id] = id
             if (v.locked) dao.lockViewer(id, true)
+            if (v.kids && id != dao.viewers().minOf { it.id }) dao.setKids(id, true)
             // A new device goes on with whoever used the old one last.
             if (fresh && nobody) dao.useViewer(id, minOf(v.lastUsed, now))
         }

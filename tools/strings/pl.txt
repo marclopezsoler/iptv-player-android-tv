@@ -535,3 +535,16 @@ who_add_here|Dodaj tutaj
 who_there|Tylko na %s
 who_decide|Wybierz
 viewer_lock_desc|Także widza: wtedy tylko PIN otwiera jego ulubione, listy i historię.
+kids_on|Dla dzieci
+kids_off|Nie dla dzieci
+kids_pick|Co można oglądać
+kids_pick_desc|%s widzi tylko kategorie włączone tutaj. Nowe pozostają wyłączone, dopóki ich nie włączysz.
+kids_none|Nic jeszcze nie wybrano. Osoba znająca PIN może wybrać w Ustawienia > Widzowie.
+kids_lock_ask|Zablokować też pozostałych widzów? Bez blokady dziecko może się na nich przełączyć i zobaczyć wszystko.
+for_who|Kto może go używać
+for_who_desc|„%s” widzą tylko widzowie włączeni tutaj. Niczyje ulubione ani historia nie są usuwane.
+for_last|%s nie ma innego profilu, więc ten pozostaje włączony.
+only_for|Tylko %s
+for_nobody|Musi go mieć co najmniej jeden widz.
+kids_news|Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia > Widzowie.
+for_news|Wybierz, którzy widzowie mają dany profil. W Ustawienia > Profile.

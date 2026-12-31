@@ -535,3 +535,16 @@ who_add_here|Afegeix aquí
 who_there|Només a %s
 who_decide|Tria
 viewer_lock_desc|També un espectador: només el PIN obre els seus preferits, llistes i historial.
+kids_on|Infantil
+kids_off|No infantil
+kids_pick|Què pot veure
+kids_pick_desc|%s només veu les categories activades aquí. Les noves queden desactivades fins que les activis.
+kids_none|Encara no s'ha triat res. Qui tingui el PIN ho pot triar a Configuració > Espectadors.
+kids_lock_ask|Vols bloquejar també els altres espectadors? Sense bloqueig, una criatura hi pot canviar i veure-ho tot.
+for_who|Qui el pot fer servir
+for_who_desc|«%s» només apareix als espectadors activats aquí. No se suprimeixen els preferits ni l'historial de ningú.
+for_last|%s no té cap altre perfil, així que aquest queda activat.
+only_for|Només %s
+for_nobody|L'ha de tenir com a mínim un espectador.
+kids_news|Un espectador infantil només veu les categories que triïs. A Configuració > Espectadors.
+for_news|Tria quins espectadors tenen cada perfil. A Configuració > Perfils.

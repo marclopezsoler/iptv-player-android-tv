@@ -536,4 +536,17 @@
     <string name="who_there">Nasa %s lang</string>
     <string name="who_decide">Pumili</string>
     <string name="viewer_lock_desc">Pati manonood: PIN lang ang magbubukas sa mga paborito, listahan at history niya.</string>
+    <string name="kids_on">Pambata</string>
+    <string name="kids_off">Hindi pambata</string>
+    <string name="kids_pick">Ano ang makikita</string>
+    <string name="kids_pick_desc">Ang mga kategoryang naka-on lang dito ang makikita ni %s. Naka-off ang mga bago hanggang i-on mo.</string>
+    <string name="kids_none">Wala pang napili. Makakapili sa Mga Setting &gt; Mga manonood ang may alam ng PIN.</string>
+    <string name="kids_lock_ask">I-lock din ang ibang manonood? Kung walang lock, puwedeng lumipat sa kanila ang bata at makita ang lahat.</string>
+    <string name="for_who">Sino ang puwedeng gumamit</string>
+    <string name="for_who_desc">Lalabas lang ang “%s” sa mga manonood na naka-on dito. Walang made-delete na paborito o history ninuman.</string>
+    <string name="for_last">Walang ibang profile si %s, kaya mananatiling naka-on ito.</string>
+    <string name="only_for">%s lang</string>
+    <string name="for_nobody">Dapat mayroon nito ang kahit isang manonood.</string>
+    <string name="kids_news">Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting &gt; Mga manonood.</string>
+    <string name="for_news">Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting &gt; Mga Profile.</string>
 </resources>

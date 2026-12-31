@@ -535,3 +535,16 @@ who_add_here|Tilføj her
 who_there|Kun på %s
 who_decide|Vælg
 viewer_lock_desc|Også en seer: så åbner kun pinkoden personens favoritter, lister og historik.
+kids_on|Til børn
+kids_off|Ikke til børn
+kids_pick|Hvad der kan ses
+kids_pick_desc|%s ser kun de kategorier, der er slået til her. Nye er slået fra, indtil du slår dem til.
+kids_none|Intet er valgt endnu. En, der kender pinkoden, kan vælge i Indstillinger > Seere.
+kids_lock_ask|Vil du også låse de andre seere? Uden lås kan et barn skifte til dem og se alt.
+for_who|Hvem kan bruge den
+for_who_desc|”%s” vises kun for de seere, der er slået til her. Ingens favoritter eller historik slettes.
+for_last|%s har ingen anden profil, så denne forbliver slået til.
+only_for|Kun %s
+for_nobody|Mindst én seer skal have den.
+kids_news|En seer til børn ser kun de kategorier, du vælger. I Indstillinger > Seere.
+for_news|Vælg, hvilke seere der har hver profil. I Indstillinger > Profiler.

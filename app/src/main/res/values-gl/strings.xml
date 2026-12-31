@@ -536,4 +536,17 @@
     <string name="who_there">Só en %s</string>
     <string name="who_decide">Elixir</string>
     <string name="viewer_lock_desc">Tamén a un espectador: só o PIN abre os seus favoritos, listas e historial.</string>
+    <string name="kids_on">Infantil</string>
+    <string name="kids_off">Non infantil</string>
+    <string name="kids_pick">Que pode ver</string>
+    <string name="kids_pick_desc">%s só ve as categorías activadas aquí. As novas quedan desactivadas ata que as actives.</string>
+    <string name="kids_none">Aínda non se escolleu nada. Quen teña o PIN pode escollelo en Axustes &gt; Espectadores.</string>
+    <string name="kids_lock_ask">Bloquear tamén os demais espectadores? Sen bloqueo, un neno pode cambiar a eles e velo todo.</string>
+    <string name="for_who">Quen pode usalo</string>
+    <string name="for_who_desc">«%s» só lles aparece aos espectadores activados aquí. Non se eliminan os favoritos nin o historial de ninguén.</string>
+    <string name="for_last">%s non ten outro perfil, así que este segue activado.</string>
+    <string name="only_for">Só %s</string>
+    <string name="for_nobody">Debe telo polo menos un espectador.</string>
+    <string name="kids_news">Un espectador infantil só ve as categorías que elixas. En Axustes &gt; Espectadores.</string>
+    <string name="for_news">Elixe que espectadores teñen cada perfil. En Axustes &gt; Perfís.</string>
 </resources>

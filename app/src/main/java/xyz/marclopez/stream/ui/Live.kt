@@ -74,7 +74,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val p = LocalProfile.current
     val scope = rememberCoroutineScope()
     val refresh by repo.refresh.collectAsState()
-    val all by remember(p.id) { repo.dao.categories(p.id, Kind.LIVE) }.kept(m, "categories")
+    val all by remember(p.id) { repo.dao.ownCategories(p.id, Kind.LIVE) }.kept(m, "categories")
     val favourites by remember(p.own) { repo.dao.favourites(p.own, Kind.LIVE) }.kept(m, "favourites")
     val hidden by remember(p.id) { repo.dao.hiddenChannels(p.id) }.kept(m, "hidden")
     val gone = remember(hidden) { hidden.orEmpty().mapTo(HashSet()) { it.key } }
@@ -83,7 +83,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val list = all?.filter { !it.hidden } ?: return Loader()
     val fav = favourites ?: return Loader()
     if (list.isEmpty() && Kind.LIVE in refresh.busy) return Loader(text = stringResource(R.string.loading_catalogue))
-    if (list.isEmpty()) return Message(refresh.problems[Kind.LIVE]?.let { problemText(it) } ?: stringResource(R.string.empty_section))
+    if (list.isEmpty()) return Message(refresh.problems[Kind.LIVE]?.let { problemText(it) } ?: stringResource(if (LocalKid.current) R.string.kids_none else R.string.empty_section))
 
     var chosen by remember { mutableStateOf(m.values["chosen"] as String? ?: if (fav.isNotEmpty()) FAVOURITES else if (Hand.phone) EVERY else list.first().remoteId) }
     suspend fun read(id: String) = if (id == EVERY) repo.dao.everything(p.id, Kind.LIVE) else repo.dao.channels(p.id, id)
@@ -103,7 +103,8 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     var focusedKey by remember { mutableStateOf(m.values["channel"] as String?) }
     val now = channels.find { it.key == focusedKey } ?: channels.find { it.key == m.values["at/$chosen"] } ?: channels.firstOrNull()
     val categories = remember(list) { list.associateBy { it.remoteId } }
-    val ids = remember(list, fav.isEmpty()) { listOfNotNull(EVERY.takeIf { Hand.phone }, NOW, GUIDE, MULTI, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + EDIT }
+    val kid = LocalKid.current
+    val ids = remember(list, fav.isEmpty()) { listOfNotNull(EVERY.takeIf { Hand.phone }, NOW, GUIDE, MULTI, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + listOfNotNull(EDIT.takeIf { !kid }) }
 
     val names = remember { HashMap<String, FocusRequester>() }
     val enter = remember { FocusRequester() }
