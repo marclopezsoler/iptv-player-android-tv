@@ -556,4 +556,14 @@ class ViewerTest {
         add(); val f = d.repo.everyProfile().first().single { it.login == Login.FILES }.id; assertNull(d.repo.give(f, setOf(0)))
         d.repo.useViewer(sara); assertFalse(f in d.has()); add(); assertTrue(f in d.has()); assertEquals("still one", 2, d.repo.everyProfile().first().size)
     }
+
+    @Test fun aDeviceOpensWithWhoeverWasChosenForIt() = runBlocking {
+        fun opens(wanted: Long?, all: List<Viewer>) = xyz.marclopez.stream.ui.opensAs(wanted, all)
+        val d = Device("opens"); d.people("Marc", "Sara"); val all = d.dao.viewers(); val sara = d.viewer("Sara")
+        assertNull("asks until told", d.prefs.openAs); assertNull(opens(null, all))
+        d.prefs.openAs = sara; assertEquals(sara, opens(d.prefs.openAs, all)); assertEquals("kept", sara, Device("opens").prefs.openAs)
+        d.prefs.openAs = 0; assertEquals("the main one counts too", 0L, opens(d.prefs.openAs, all))
+        assertNull("somebody deleted", opens(7, all)); assertNull("nobody to choose between", opens(0, all.take(1)))
+        d.prefs.openAs = null; assertNull(Device("opens").prefs.openAs)
+    }
 }

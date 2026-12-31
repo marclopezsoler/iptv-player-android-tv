@@ -549,4 +549,7 @@
     <string name="for_nobody">Мора да га има бар један гледалац.</string>
     <string name="kids_news">Гледалац за децу види само категорије које изаберете. У Подешавања &gt; Гледаоци.</string>
     <string name="for_news">Изаберите који гледаоци имају сваки профил. У Подешавања &gt; Профили.</string>
+    <string name="open_as">Отвори Stream као</string>
+    <string name="open_as_any">Питај сваки пут</string>
+    <string name="open_as_desc">Само на овом уређају. Закључани гледалац и даље тражи ПИН.</string>
 </resources>

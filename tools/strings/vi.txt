@@ -548,3 +548,6 @@ only_for|Chỉ %s
 for_nobody|Phải có ít nhất một người xem dùng được hồ sơ này.
 kids_news|Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt > Người xem.
 for_news|Chọn người xem nào có từng hồ sơ. Trong Cài đặt > Hồ sơ.
+open_as|Mở Stream với tư cách
+open_as_any|Hỏi mỗi lần
+open_as_desc|Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.

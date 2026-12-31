@@ -549,4 +549,7 @@
     <string name="for_nobody">অন্তত একজন দর্শকের কাছে এটি থাকতে হবে।</string>
     <string name="kids_news">ছোটদের জন্য রাখা দর্শক শুধু আপনার বাছা বিভাগগুলো দেখে। সেটিংস &gt; দর্শক-এ।</string>
     <string name="for_news">কোন প্রোফাইল কোন দর্শক পাবেন তা বেছে নিন। সেটিংস &gt; প্রোফাইল-এ।</string>
+    <string name="open_as">Stream যাঁর হয়ে খুলবে</string>
+    <string name="open_as_any">প্রতিবার জিজ্ঞাসা করুন</string>
+    <string name="open_as_desc">শুধু এই ডিভাইসে। লক করা দর্শকের জন্য তবুও PIN লাগবে।</string>
 </resources>

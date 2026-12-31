@@ -549,4 +549,7 @@
     <string name="for_nobody">See peab olema vähemalt ühel vaatajal.</string>
     <string name="kids_news">Lastele mõeldud vaataja näeb ainult sinu valitud kategooriaid. Vaata: Seaded &gt; Vaatajad.</string>
     <string name="for_news">Vali, millistel vaatajatel iga profiil on. Vaata: Seaded &gt; Profiilid.</string>
+    <string name="open_as">Ava Stream vaatajana</string>
+    <string name="open_as_any">Küsi iga kord</string>
+    <string name="open_as_desc">Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.</string>
 </resources>

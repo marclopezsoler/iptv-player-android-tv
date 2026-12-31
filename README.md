@@ -184,6 +184,7 @@ From version 2.16; the lock and choosing who is who came with 3.0, viewers for k
 
 1. Open Settings > Viewers. The main viewer is there from the start, with everything watched and saved so far. Give them a name with Edit, if you like.
 2. Choose "Add viewer" and type the other person's name. From then on Stream asks who is watching when it opens. You can also switch in Settings > Viewers.
+3. If this device is mostly yours, choose yourself in Settings > Viewers > "Open Stream as" (from 3.1.1), and Stream stops asking. "Ask every time" brings the question back. It applies to this device only, and a locked viewer still needs the PIN.
 
 - **Everyone has their own** favourites, lists, "Continue watching", watched marks, most watched channels, reminders, searches, and the audio and subtitles remembered for each title.
 - **All share** the profiles, unless you [say otherwise](#who-has-which-profile), and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.

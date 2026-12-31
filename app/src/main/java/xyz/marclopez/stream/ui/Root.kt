@@ -53,6 +53,7 @@ import xyz.marclopez.stream.Updates
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.ShelfLink
+import xyz.marclopez.stream.catalog.Viewer
 import xyz.marclopez.stream.source.Kind
 import xyz.marclopez.stream.source.SourceException
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +67,9 @@ import xyz.marclopez.stream.files.*
 
 /** Screens that show nothing of whoever is watching. */
 private val Route.nobodys get() = this == Route.Who || this == Route.Profiles || this is Route.Pin || this is Route.Login || this is Route.Ask || this is Route.File
+
+/** The viewer to open with, if there is anybody to choose between and they are still here. */
+fun opensAs(wanted: Long?, viewers: List<Viewer>): Long? = wanted?.takeIf { viewers.size > 1 && viewers.any { v -> v.id == it } }
 
 @Composable
 fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<ShelfLink?>, opened: MutableState<Boolean>, onExit: () -> Unit) {
@@ -83,7 +87,18 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val barred = pin && list.firstOrNull()?.viewer.let { v -> viewers.any { it.id == v && it.locked } && v !in app.inside }
     val bar by rememberUpdatedState(barred)
     var notice by app.notice
-    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else if (barred || viewers.size > 1 && chosen.value == null) Route.Who else Route.Main)
+    val first = opensAs(app.prefs.openAs, viewers)
+    if (nav.stack.isEmpty()) {
+        // Something chosen on the TV's home screen belongs to whoever was watching.
+        val switch = app.entering && chosen.value == null && !app.prefs.closed && first != null && list.isNotEmpty() && list.first().viewer != first
+        if (switch && !(pin && viewers.any { it.id == first && it.locked })) {
+            LaunchedEffect(first) { app.watchAs(first!!) }
+            return Box(Modifier.fillMaxSize().background(Ink.ground))
+        }
+        nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else if (barred || switch || first == null && viewers.size > 1 && chosen.value == null) Route.Who else Route.Main)
+        // Who is watching goes on from here, and so does choosing a profile.
+        if (nav.top.route == Route.Main || chosen.value != null) app.entering = false
+    }
 
     val badFile = stringResource(R.string.err_bad_data)
     val filesName = stringResource(R.string.m3u_file)
@@ -233,7 +248,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = if (Hand.phone && entry.route == Route.Main) Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)) else if (Hand.touch && !video) Modifier.fillMaxSize().safeDrawingPadding() else Modifier.fillMaxSize()) { Returning(Hand.touch && !video && nav.stack.size > 1 && entry.route !is Route.Ask && entry.route !is Route.All && entry.route !is Route.Some && entry.route !is Route.Details) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
                         else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list, viewers.size > 1 || barred)
-                        else if (entry.route is Route.Who) WhoScreen(entry.memory, viewers, profile?.viewer, pin)
+                        else if (entry.route is Route.Who) WhoScreen(entry.memory, viewers, profile?.viewer, pin, first)
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Export) ExportScreen()
                         else if (entry.route is Route.Import) ImportScreen()

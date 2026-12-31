@@ -548,3 +548,6 @@ only_for|Tik %s
 for_nobody|Jį turi turėti bent vienas žiūrovas.
 kids_news|Vaikams skirtas žiūrovas mato tik jūsų pasirinktas kategorijas. Žr. Nustatymai > Žiūrovai.
 for_news|Pasirinkite, kurie žiūrovai turi kiekvieną profilį. Žr. Nustatymai > Profiliai.
+open_as|Atverti „Stream“ kaip
+open_as_any|Klausti kaskart
+open_as_desc|Tik šiame įrenginyje. Užrakintam žiūrovui vis tiek reikia PIN kodo.

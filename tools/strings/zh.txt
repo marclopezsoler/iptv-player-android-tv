@@ -548,3 +548,6 @@ only_for|仅限 %s
 for_nobody|至少要有一位观众可以使用。
 kids_news|儿童观众只能看到您选择的分类。请前往“设置 > 观众”。
 for_news|选择每个配置文件给哪些观众使用。请前往“设置 > 配置文件”。
+open_as|打开 Stream 时的观众
+open_as_any|每次询问
+open_as_desc|仅限此设备。已锁定的观众仍需输入 PIN 码。

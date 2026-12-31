@@ -549,4 +549,7 @@
     <string name="for_nobody">En az bir izleyicide bulunmalı.</string>
     <string name="kids_news">Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar &gt; İzleyiciler.</string>
     <string name="for_news">Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar &gt; Profiller.</string>
+    <string name="open_as">Stream\'i şu izleyiciyle aç</string>
+    <string name="open_as_any">Her seferinde sor</string>
+    <string name="open_as_desc">Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.</string>
 </resources>

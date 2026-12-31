@@ -549,4 +549,7 @@
     <string name="for_nobody">Legalább egy nézőnél meg kell maradnia.</string>
     <string name="kids_news">A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások &gt; Nézők.</string>
     <string name="for_news">Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások &gt; Profilok.</string>
+    <string name="open_as">Stream megnyitása mint</string>
+    <string name="open_as_any">Kérdezze meg mindig</string>
+    <string name="open_as_desc">Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.</string>
 </resources>

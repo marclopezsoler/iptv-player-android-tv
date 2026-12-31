@@ -549,4 +549,7 @@
     <string name="for_nobody">Mora ga imati barem jedan gledatelj.</string>
     <string name="kids_news">Gledatelj za djecu vidi samo kategorije koje odaberete. U Postavke &gt; Gledatelji.</string>
     <string name="for_news">Odaberite koji gledatelji imaju koji profil. U Postavke &gt; Profili.</string>
+    <string name="open_as">Otvori Stream kao</string>
+    <string name="open_as_any">Pitaj svaki put</string>
+    <string name="open_as_desc">Samo na ovom uređaju. Zaključani gledatelj i dalje traži PIN.</string>
 </resources>

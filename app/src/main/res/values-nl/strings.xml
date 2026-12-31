@@ -549,4 +549,7 @@
     <string name="for_nobody">Minstens één kijker moet het hebben.</string>
     <string name="kids_news">Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen &gt; Kijkers.</string>
     <string name="for_news">Kies welke kijkers elk profiel hebben. In Instellingen &gt; Profielen.</string>
+    <string name="open_as">Stream openen als</string>
+    <string name="open_as_any">Elke keer vragen</string>
+    <string name="open_as_desc">Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.</string>
 </resources>

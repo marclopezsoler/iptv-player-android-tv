@@ -549,4 +549,7 @@
     <string name="for_nobody">Dapat mayroon nito ang kahit isang manonood.</string>
     <string name="kids_news">Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting &gt; Mga manonood.</string>
     <string name="for_news">Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting &gt; Mga Profile.</string>
+    <string name="open_as">Buksan ang Stream bilang</string>
+    <string name="open_as_any">Magtanong palagi</string>
+    <string name="open_as_desc">Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.</string>
 </resources>

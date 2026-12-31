@@ -548,3 +548,6 @@ only_for|Only %s
 for_nobody|At least one viewer has to have it.
 kids_news|A viewer for kids sees only the categories you choose. In Settings > Viewers.
 for_news|Choose which viewers have each one. In Settings > Profiles.
+open_as|Open Stream as
+open_as_any|Ask every time
+open_as_desc|On this device only. A locked viewer still needs the PIN.

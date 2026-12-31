@@ -92,6 +92,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
             withContext(Dispatchers.Main) { current = null; before = null; if (!prefs.closed) nav.reset(Route.Main) }
         }
     }
+    /** Stream is being opened, as opposed to being shown again after a change of language. */
+    var entering = true
     /** Hands over to another viewer, for whom the PIN was entered if they are locked. What it had opened is locked again: they may not know it. */
     fun watchAs(viewer: Long) {
         inside += viewer
@@ -102,6 +104,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     fun removeViewer(viewer: Long) { scope.launch {
         if (repo.dao.viewer() == viewer) withContext(Dispatchers.Main) { current = null; before = null }
         nearby.unlink(viewer)
+        // The next one added may get the same number.
+        if (prefs.openAs == viewer) prefs.openAs = null
         if (repo.deleteViewer(viewer)) for (p in repo.dao.profileIds()) prefs.forgetSearches(own(p, viewer))
     } }
     /** Deletes a profile, for all viewers. */
@@ -189,6 +193,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     /** Ends every connection and makes no new ones until a profile is chosen. The logins stay on the TV. */
     fun closeSession() {
         prefs.closed = true
+        entering = true
         inside = emptySet()
         scans.stop()
         scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
@@ -290,6 +295,9 @@ class Prefs(context: Context) {
     private var _arrival by mutableStateOf(xyz.marclopez.stream.ui.Arrival.entries.find { it.name == store.getString("arrival", "") } ?: xyz.marclopez.stream.ui.Arrival.ASK)
     /** What happens to something another device sends while this one is playing. */
     var arrival: xyz.marclopez.stream.ui.Arrival get() = _arrival; set(v) { _arrival = v; store.edit().putString("arrival", v.name).apply() }
+    private var _openAs by mutableStateOf(if (store.contains("openAs")) store.getLong("openAs", 0) else null)
+    /** The viewer Stream opens with on this device. Null asks who is watching. */
+    var openAs: Long? get() = _openAs; set(v) { _openAs = v; store.edit().apply { if (v == null) remove("openAs") else putLong("openAs", v) }.apply() }
     private var _startLast by mutableStateOf(store.getBoolean("startLast", false))
     /** Opening the app goes straight to the channel watched last. */
     var startLast: Boolean get() = _startLast; set(v) { _startLast = v; store.edit().putBoolean("startLast", v).apply() }

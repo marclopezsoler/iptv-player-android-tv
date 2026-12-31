@@ -548,3 +548,6 @@ only_for|Doar %s
 for_nobody|Cel puțin un spectator trebuie să îl aibă.
 kids_news|Un spectator pentru copii vede doar categoriile alese de tine. În Setări > Spectatori.
 for_news|Alege ce spectatori au fiecare profil. În Setări > Profiluri.
+open_as|Deschide Stream ca
+open_as_any|Întreabă de fiecare dată
+open_as_desc|Doar pe acest dispozitiv. Un spectator blocat cere în continuare PIN-ul.

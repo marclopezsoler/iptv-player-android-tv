@@ -549,4 +549,7 @@
     <string name="for_nobody">Phải có ít nhất một người xem dùng được hồ sơ này.</string>
     <string name="kids_news">Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt &gt; Người xem.</string>
     <string name="for_news">Chọn người xem nào có từng hồ sơ. Trong Cài đặt &gt; Hồ sơ.</string>
+    <string name="open_as">Mở Stream với tư cách</string>
+    <string name="open_as_any">Hỏi mỗi lần</string>
+    <string name="open_as_desc">Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.</string>
 </resources>

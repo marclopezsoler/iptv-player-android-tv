@@ -549,4 +549,7 @@
     <string name="for_nobody">Він має бути принаймні в одного глядача.</string>
     <string name="kids_news">Дитячий глядач бачить лише вибрані вами категорії. У розділі «Налаштування &gt; Глядачі».</string>
     <string name="for_news">Виберіть, яким глядачам доступний кожен профіль. У розділі «Налаштування &gt; Профілі».</string>
+    <string name="open_as">Відкривати Stream як</string>
+    <string name="open_as_any">Запитувати щоразу</string>
+    <string name="open_as_desc">Лише на цьому пристрої. Для заблокованого глядача PIN-код усе одно потрібен.</string>
 </resources>

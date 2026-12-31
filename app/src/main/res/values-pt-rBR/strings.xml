@@ -549,4 +549,7 @@
     <string name="for_nobody">Pelo menos um espectador precisa tê-lo.</string>
     <string name="kids_news">Um espectador infantil só vê as categorias que você escolher. Em Configurações &gt; Espectadores.</string>
     <string name="for_news">Escolha quais espectadores têm cada perfil. Em Configurações &gt; Perfis.</string>
+    <string name="open_as">Abrir o Stream como</string>
+    <string name="open_as_any">Perguntar sempre</string>
+    <string name="open_as_desc">Só neste aparelho. Um espectador bloqueado ainda pede o PIN.</string>
 </resources>

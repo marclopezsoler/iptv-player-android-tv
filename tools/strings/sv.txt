@@ -548,3 +548,6 @@ only_for|Bara %s
 for_nobody|Minst en tittare måste ha den.
 kids_news|En tittare för barn ser bara kategorierna du väljer. I Inställningar > Tittare.
 for_news|Välj vilka tittare som har varje profil. I Inställningar > Profiler.
+open_as|Öppna Stream som
+open_as_any|Fråga varje gång
+open_as_desc|Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.

@@ -549,4 +549,7 @@
     <string name="for_nobody">Se pitää olla vähintään yhdellä katsojalla.</string>
     <string name="kids_news">Lapsille tarkoitettu katsoja näkee vain valitsemasi luokat. Katso Asetukset &gt; Katsojat.</string>
     <string name="for_news">Valitse, millä katsojilla kukin profiili on. Katso Asetukset &gt; Profiilit.</string>
+    <string name="open_as">Avaa Stream katsojana</string>
+    <string name="open_as_any">Kysy joka kerta</string>
+    <string name="open_as_desc">Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.</string>
 </resources>

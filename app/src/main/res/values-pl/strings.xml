@@ -549,4 +549,7 @@
     <string name="for_nobody">Musi go mieć co najmniej jeden widz.</string>
     <string name="kids_news">Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia &gt; Widzowie.</string>
     <string name="for_news">Wybierz, którzy widzowie mają dany profil. W Ustawienia &gt; Profile.</string>
+    <string name="open_as">Otwieraj Stream jako</string>
+    <string name="open_as_any">Pytaj za każdym razem</string>
+    <string name="open_as_desc">Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.</string>
 </resources>

@@ -548,3 +548,6 @@ only_for|Només %s
 for_nobody|L'ha de tenir com a mínim un espectador.
 kids_news|Un espectador infantil només veu les categories que triïs. A Configuració > Espectadors.
 for_news|Tria quins espectadors tenen cada perfil. A Configuració > Perfils.
+open_as|Obre Stream com a
+open_as_any|Pregunta-ho cada vegada
+open_as_desc|Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.

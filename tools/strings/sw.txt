@@ -548,3 +548,6 @@ only_for|%s pekee
 for_nobody|Angalau mtazamaji mmoja lazima awe nao.
 kids_news|Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio > Watazamaji.
 for_news|Chagua watazamaji walio na kila wasifu. Katika Mipangilio > Wasifu.
+open_as|Fungua Stream kama
+open_as_any|Uliza kila mara
+open_as_desc|Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.

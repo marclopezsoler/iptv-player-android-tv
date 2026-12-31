@@ -549,4 +549,7 @@
     <string name="for_nobody">Поне един зрител трябва да го има.</string>
     <string name="kids_news">Зрител за деца вижда само избраните от вас категории. В Настройки &gt; Зрители.</string>
     <string name="for_news">Изберете кои зрители имат всеки профил. В Настройки &gt; Профили.</string>
+    <string name="open_as">Отваряне на Stream като</string>
+    <string name="open_as_any">Питай всеки път</string>
+    <string name="open_as_desc">Само на това устройство. За заключен зрител пак е нужен ПИН код.</string>
 </resources>

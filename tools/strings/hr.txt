@@ -548,3 +548,6 @@ only_for|Samo %s
 for_nobody|Mora ga imati barem jedan gledatelj.
 kids_news|Gledatelj za djecu vidi samo kategorije koje odaberete. U Postavke > Gledatelji.
 for_news|Odaberite koji gledatelji imaju koji profil. U Postavke > Profili.
+open_as|Otvori Stream kao
+open_as_any|Pitaj svaki put
+open_as_desc|Samo na ovom uređaju. Zaključani gledatelj i dalje traži PIN.

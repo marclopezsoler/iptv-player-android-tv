@@ -548,3 +548,6 @@ only_for|Aðeins %s
 for_nobody|Að minnsta kosti einn áhorfandi þarf að hafa hann.
 kids_news|Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar > Áhorfendur.
 for_news|Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar > Prófílar.
+open_as|Opna Stream sem
+open_as_any|Spyrja í hvert sinn
+open_as_desc|Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.

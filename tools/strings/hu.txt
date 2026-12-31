@@ -548,3 +548,6 @@ only_for|Csak %s
 for_nobody|Legalább egy nézőnél meg kell maradnia.
 kids_news|A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások > Nézők.
 for_news|Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások > Profilok.
+open_as|Stream megnyitása mint
+open_as_any|Kérdezze meg mindig
+open_as_desc|Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.

@@ -549,4 +549,7 @@
     <string name="for_nobody">Minst en tittare måste ha den.</string>
     <string name="kids_news">En tittare för barn ser bara kategorierna du väljer. I Inställningar &gt; Tittare.</string>
     <string name="for_news">Välj vilka tittare som har varje profil. I Inställningar &gt; Profiler.</string>
+    <string name="open_as">Öppna Stream som</string>
+    <string name="open_as_any">Fråga varje gång</string>
+    <string name="open_as_desc">Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.</string>
 </resources>

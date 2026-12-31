@@ -549,4 +549,7 @@
     <string name="for_nobody">Deve averlo almeno uno spettatore.</string>
     <string name="kids_news">Uno spettatore per bambini vede solo le categorie che scegli. In Impostazioni &gt; Spettatori.</string>
     <string name="for_news">Scegli quali spettatori hanno ciascun profilo. In Impostazioni &gt; Profili.</string>
+    <string name="open_as">Apri Stream come</string>
+    <string name="open_as_any">Chiedi ogni volta</string>
+    <string name="open_as_desc">Solo su questo dispositivo. Uno spettatore bloccato richiede comunque il PIN.</string>
 </resources>

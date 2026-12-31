@@ -549,4 +549,7 @@
     <string name="for_nobody">يجب أن يكون متاحًا لمشاهد واحد على الأقل.</string>
     <string name="kids_news">مشاهد مخصص للأطفال لا يرى إلا الفئات التي تختارها. في الإعدادات ‹ المشاهدون.</string>
     <string name="for_news">اختر المشاهدين الذين يتاح لهم كل ملف. في الإعدادات ‹ الملفات الشخصية.</string>
+    <string name="open_as">فتح Stream باسم</string>
+    <string name="open_as_any">السؤال في كل مرة</string>
+    <string name="open_as_desc">على هذا الجهاز فقط. يبقى المشاهد المقفل بحاجة إلى رمز PIN.</string>
 </resources>

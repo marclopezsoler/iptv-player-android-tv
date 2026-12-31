@@ -549,4 +549,7 @@
     <string name="for_nobody">Musí ho mať aspoň jeden divák.</string>
     <string name="kids_news">Detský divák vidí len kategórie, ktoré vyberiete. V Nastavenia &gt; Diváci.</string>
     <string name="for_news">Vyberte, ktorí diváci majú ktorý profil. V Nastavenia &gt; Profily.</string>
+    <string name="open_as">Otvoriť Stream ako</string>
+    <string name="open_as_any">Vždy sa opýtať</string>
+    <string name="open_as_desc">Iba na tomto zariadení. Zamknutý divák stále vyžaduje PIN.</string>
 </resources>

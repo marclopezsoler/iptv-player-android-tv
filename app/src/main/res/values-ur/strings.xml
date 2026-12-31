@@ -549,4 +549,7 @@
     <string name="for_nobody">یہ کم از کم ایک ناظر کے پاس ہونا ضروری ہے۔</string>
     <string name="kids_news">بچوں والے ناظر کو صرف آپ کے منتخب کردہ زمرے نظر آتے ہیں۔ ترتیبات ‹ ناظرین میں۔</string>
     <string name="for_news">منتخب کریں کہ ہر پروفائل کن ناظرین کے پاس ہو۔ ترتیبات ‹ پروفائلز میں۔</string>
+    <string name="open_as">Stream اس ناظر کے طور پر کھولیں</string>
+    <string name="open_as_any">ہر بار پوچھیں</string>
+    <string name="open_as_desc">صرف اس آلے پر۔ لاک شدہ ناظر کے لیے پن پھر بھی درکار ہے۔</string>
 </resources>

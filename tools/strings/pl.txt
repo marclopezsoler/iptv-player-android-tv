@@ -548,3 +548,6 @@ only_for|Tylko %s
 for_nobody|Musi go mieć co najmniej jeden widz.
 kids_news|Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia > Widzowie.
 for_news|Wybierz, którzy widzowie mają dany profil. W Ustawienia > Profile.
+open_as|Otwieraj Stream jako
+open_as_any|Pytaj za każdym razem
+open_as_desc|Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.

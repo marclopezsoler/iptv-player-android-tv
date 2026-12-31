@@ -548,3 +548,6 @@ only_for|Iba %s
 for_nobody|Musí ho mať aspoň jeden divák.
 kids_news|Detský divák vidí len kategórie, ktoré vyberiete. V Nastavenia > Diváci.
 for_news|Vyberte, ktorí diváci majú ktorý profil. V Nastavenia > Profily.
+open_as|Otvoriť Stream ako
+open_as_any|Vždy sa opýtať
+open_as_desc|Iba na tomto zariadení. Zamknutý divák stále vyžaduje PIN.

@@ -549,4 +549,7 @@
     <string name="for_nobody">L\'ha de tenir com a mínim un espectador.</string>
     <string name="kids_news">Un espectador infantil només veu les categories que triïs. A Configuració &gt; Espectadors.</string>
     <string name="for_news">Tria quins espectadors tenen cada perfil. A Configuració &gt; Perfils.</string>
+    <string name="open_as">Obre Stream com a</string>
+    <string name="open_as_any">Pregunta-ho cada vegada</string>
+    <string name="open_as_desc">Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.</string>
 </resources>

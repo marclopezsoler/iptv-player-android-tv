@@ -549,4 +549,7 @@
     <string name="for_nobody">Imeti ga mora vsaj en gledalec.</string>
     <string name="kids_news">Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve &gt; Gledalci.</string>
     <string name="for_news">Izberite, kateri gledalci imajo posamezen profil. V Nastavitve &gt; Profili.</string>
+    <string name="open_as">Odpri Stream kot</string>
+    <string name="open_as_any">Vprašaj vsakič</string>
+    <string name="open_as_desc">Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.</string>
 </resources>

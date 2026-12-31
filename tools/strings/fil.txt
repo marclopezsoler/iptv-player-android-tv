@@ -548,3 +548,6 @@ only_for|%s lang
 for_nobody|Dapat mayroon nito ang kahit isang manonood.
 kids_news|Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting > Mga manonood.
 for_news|Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting > Mga Profile.
+open_as|Buksan ang Stream bilang
+open_as_any|Magtanong palagi
+open_as_desc|Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.

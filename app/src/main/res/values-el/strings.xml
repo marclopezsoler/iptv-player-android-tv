@@ -549,4 +549,7 @@
     <string name="for_nobody">Πρέπει να το έχει τουλάχιστον ένας θεατής.</string>
     <string name="kids_news">Ένας θεατής για παιδιά βλέπει μόνο τις κατηγορίες που επιλέγετε. Στο Ρυθμίσεις &gt; Θεατές.</string>
     <string name="for_news">Επιλέξτε ποιοι θεατές έχουν κάθε προφίλ. Στο Ρυθμίσεις &gt; Προφίλ.</string>
+    <string name="open_as">Άνοιγμα του Stream ως</string>
+    <string name="open_as_any">Ερώτηση κάθε φορά</string>
+    <string name="open_as_desc">Μόνο σε αυτή τη συσκευή. Ένας κλειδωμένος θεατής χρειάζεται πάντα το PIN.</string>
 </resources>

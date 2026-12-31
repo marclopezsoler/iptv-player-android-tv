@@ -549,4 +549,7 @@
     <string name="for_nobody">Gutxienez ikusle batek izan behar du.</string>
     <string name="kids_news">Haurrentzako ikusle batek zuk aukeratutako kategoriak bakarrik ikusten ditu. Hemen: Ezarpenak &gt; Ikusleak.</string>
     <string name="for_news">Aukeratu zein ikuslek duten profil bakoitza. Hemen: Ezarpenak &gt; Profilak.</string>
+    <string name="open_as">Ireki Stream honela</string>
+    <string name="open_as_any">Galdetu beti</string>
+    <string name="open_as_desc">Gailu honetan bakarrik. Blokeatutako ikusle batek PINa behar du oraindik.</string>
 </resources>

@@ -548,3 +548,6 @@ only_for|Hanya %s
 for_nobody|Sekurang-kurangnya seorang penonton mesti memilikinya.
 kids_news|Penonton untuk kanak-kanak hanya melihat kategori yang anda pilih. Di Tetapan > Penonton.
 for_news|Pilih penonton yang mempunyai setiap profil. Di Tetapan > Profil.
+open_as|Buka Stream sebagai
+open_as_any|Tanya setiap kali
+open_as_desc|Pada peranti ini sahaja. Penonton yang dikunci masih memerlukan PIN.

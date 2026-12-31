@@ -549,4 +549,7 @@
     <string name="for_nobody">Mindestens ein Zuschauer muss es haben.</string>
     <string name="kids_news">Ein Zuschauer für Kinder sieht nur die Kategorien, die du auswählst. Unter Einstellungen &gt; Zuschauer.</string>
     <string name="for_news">Wähle, welche Zuschauer welches Profil haben. Unter Einstellungen &gt; Profile.</string>
+    <string name="open_as">Stream öffnen als</string>
+    <string name="open_as_any">Jedes Mal fragen</string>
+    <string name="open_as_desc">Nur auf diesem Gerät. Ein gesperrter Zuschauer braucht weiterhin die PIN.</string>
 </resources>

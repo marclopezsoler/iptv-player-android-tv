@@ -549,4 +549,7 @@
     <string name="for_nobody">Jį turi turėti bent vienas žiūrovas.</string>
     <string name="kids_news">Vaikams skirtas žiūrovas mato tik jūsų pasirinktas kategorijas. Žr. Nustatymai &gt; Žiūrovai.</string>
     <string name="for_news">Pasirinkite, kurie žiūrovai turi kiekvieną profilį. Žr. Nustatymai &gt; Profiliai.</string>
+    <string name="open_as">Atverti „Stream“ kaip</string>
+    <string name="open_as_any">Klausti kaskart</string>
+    <string name="open_as_desc">Tik šiame įrenginyje. Užrakintam žiūrovui vis tiek reikia PIN kodo.</string>
 </resources>

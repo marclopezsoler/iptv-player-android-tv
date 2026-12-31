@@ -550,4 +550,7 @@
     <string name="for_nobody">At least one viewer has to have it.</string>
     <string name="kids_news">A viewer for kids sees only the categories you choose. In Settings &gt; Viewers.</string>
     <string name="for_news">Choose which viewers have each one. In Settings &gt; Profiles.</string>
+    <string name="open_as">Open Stream as</string>
+    <string name="open_as_any">Ask every time</string>
+    <string name="open_as_desc">On this device only. A locked viewer still needs the PIN.</string>
 </resources>

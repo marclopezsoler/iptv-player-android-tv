@@ -548,3 +548,6 @@ only_for|Yalnızca %s
 for_nobody|En az bir izleyicide bulunmalı.
 kids_news|Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar > İzleyiciler.
 for_news|Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar > Profiller.
+open_as|Stream'i şu izleyiciyle aç
+open_as_any|Her seferinde sor
+open_as_desc|Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.

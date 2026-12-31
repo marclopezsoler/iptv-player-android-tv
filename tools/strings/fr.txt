@@ -548,3 +548,6 @@ only_for|Seulement %s
 for_nobody|Au moins un spectateur doit l'avoir.
 kids_news|Un spectateur pour enfants ne voit que les catégories que vous choisissez. Dans Réglages > Spectateurs.
 for_news|Choisissez quels spectateurs ont chaque profil. Dans Réglages > Profils.
+open_as|Ouvrir Stream en tant que
+open_as_any|Demander à chaque fois
+open_as_desc|Sur cet appareil seulement. Un spectateur verrouillé demande toujours le code PIN.

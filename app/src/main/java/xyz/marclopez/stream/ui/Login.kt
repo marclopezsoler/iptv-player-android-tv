@@ -134,7 +134,7 @@ fun HowScreen() = Row(Modifier.fillMaxSize().padding(horizontal = Side), Arrange
 
 /** Shown when Stream opens on a device with several viewers. */
 @Composable
-fun WhoScreen(m: ScreenMemory, viewers: List<Viewer>, now: Long?, pin: Boolean) {
+fun WhoScreen(m: ScreenMemory, viewers: List<Viewer>, now: Long?, pin: Boolean, first: Long?) {
     val app = LocalApp.current
     val nav = LocalNav.current
     // Outlives the screen for the PIN.
@@ -142,12 +142,19 @@ fun WhoScreen(m: ScreenMemory, viewers: List<Viewer>, now: Long?, pin: Boolean) 
     var picked by remember { m.values.getOrPut("picked") { mutableStateOf<Long?>(null) } as MutableState<Long?> }
     // Going on earlier would show what belongs to the one before.
     LaunchedEffect(picked, now) { if (picked != null && picked == now) nav.reset(Route.Main) }
+    fun pick(v: Viewer) {
+        val go = { picked = v.id; app.watchAs(v.id) }
+        if (v.locked) app.ifOpen(nav, go) else go()
+    }
+    // Whoever this device opens with is chosen by itself, once: going back from their PIN leaves the choice.
+    LaunchedEffect(Unit) {
+        val v = viewers.find { it.id == first }?.takeIf { app.entering || it.id == now }
+        app.entering = false
+        if (v != null && m.values.put("asked", true) == null) pick(v)
+    }
     Host({
             Text(stringResource(R.string.who), Modifier.padding(bottom = 20.dp), style = Type.display(46))
-            for (v in viewers) Line(m, "v${v.id}", Ph.User, called(v.name), if (v.kids) stringResource(R.string.kids) else stringResource(R.string.locked).takeIf { pin && v.locked }, v.id == now) {
-                val go = { picked = v.id; app.watchAs(v.id) }
-                if (v.locked) app.ifOpen(nav, go) else go()
-            }
+            for (v in viewers) Line(m, "v${v.id}", Ph.User, called(v.name), if (v.kids) stringResource(R.string.kids) else stringResource(R.string.locked).takeIf { pin && v.locked }, v.id == now) { pick(v) }
     }, if (Hand.phone) Modifier.padding(horizontal = Side) else Modifier.verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp), Arrangement.Top)
 }
 

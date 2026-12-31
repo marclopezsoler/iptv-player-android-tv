@@ -548,3 +548,6 @@ only_for|Jen %s
 for_nobody|Musí ho mít aspoň jeden divák.
 kids_news|Dětský divák vidí jen kategorie, které vyberete. V Nastavení > Diváci.
 for_news|Vyberte, kteří diváci mají který profil. V Nastavení > Profily.
+open_as|Otevřít Stream jako
+open_as_any|Pokaždé se zeptat
+open_as_desc|Jen na tomto zařízení. Zamčený divák stále vyžaduje PIN.

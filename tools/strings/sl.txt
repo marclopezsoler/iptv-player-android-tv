@@ -548,3 +548,6 @@ only_for|Samo %s
 for_nobody|Imeti ga mora vsaj en gledalec.
 kids_news|Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve > Gledalci.
 for_news|Izberite, kateri gledalci imajo posamezen profil. V Nastavitve > Profili.
+open_as|Odpri Stream kot
+open_as_any|Vprašaj vsakič
+open_as_desc|Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.

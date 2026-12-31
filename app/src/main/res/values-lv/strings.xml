@@ -549,4 +549,7 @@
     <string name="for_nobody">Tam jābūt vismaz vienam skatītājam.</string>
     <string name="kids_news">Bērniem paredzēts skatītājs redz tikai jūsu izvēlētās kategorijas. Skatiet Iestatījumi &gt; Skatītāji.</string>
     <string name="for_news">Izvēlieties, kuriem skatītājiem ir katrs profils. Skatiet Iestatījumi &gt; Profili.</string>
+    <string name="open_as">Atvērt Stream kā</string>
+    <string name="open_as_any">Jautāt katru reizi</string>
+    <string name="open_as_desc">Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.</string>
 </resources>

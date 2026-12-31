@@ -548,3 +548,6 @@ only_for|僅限 %s
 for_nobody|至少要有一位觀眾可以使用。
 kids_news|兒童觀眾只能看到您選擇的分類。請前往「設定 > 觀眾」。
 for_news|選擇每個個人檔案給哪些觀眾使用。請前往「設定 > 個人檔案」。
+open_as|開啟 Stream 時的觀眾
+open_as_any|每次詢問
+open_as_desc|僅限此裝置。已鎖定的觀眾仍需輸入 PIN 碼。

@@ -549,4 +549,7 @@
     <string name="for_nobody">הוא חייב להיות זמין לפחות לצופה אחד.</string>
     <string name="kids_news">צופה לילדים רואה רק את הקטגוריות שבחרתם. תחת הגדרות ‹ צופים.</string>
     <string name="for_news">בחרו לאילו צופים יש כל פרופיל. תחת הגדרות ‹ פרופילים.</string>
+    <string name="open_as">פתיחת Stream בתור</string>
+    <string name="open_as_any">לשאול בכל פעם</string>
+    <string name="open_as_desc">רק במכשיר הזה. צופה נעול עדיין דורש קוד PIN.</string>
 </resources>

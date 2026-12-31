@@ -548,3 +548,6 @@ only_for|Tikai %s
 for_nobody|Tam jābūt vismaz vienam skatītājam.
 kids_news|Bērniem paredzēts skatītājs redz tikai jūsu izvēlētās kategorijas. Skatiet Iestatījumi > Skatītāji.
 for_news|Izvēlieties, kuriem skatītājiem ir katrs profils. Skatiet Iestatījumi > Profili.
+open_as|Atvērt Stream kā
+open_as_any|Jautāt katru reizi
+open_as_desc|Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.

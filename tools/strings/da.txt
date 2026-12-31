@@ -548,3 +548,6 @@ only_for|Kun %s
 for_nobody|Mindst én seer skal have den.
 kids_news|En seer til børn ser kun de kategorier, du vælger. I Indstillinger > Seere.
 for_news|Vælg, hvilke seere der har hver profil. I Indstillinger > Profiler.
+open_as|Åbn Stream som
+open_as_any|Spørg hver gang
+open_as_desc|Kun på denne enhed. En låst seer kræver stadig pinkoden.

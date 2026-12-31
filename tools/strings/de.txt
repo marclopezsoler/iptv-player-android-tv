@@ -548,3 +548,6 @@ only_for|Nur %s
 for_nobody|Mindestens ein Zuschauer muss es haben.
 kids_news|Ein Zuschauer für Kinder sieht nur die Kategorien, die du auswählst. Unter Einstellungen > Zuschauer.
 for_news|Wähle, welche Zuschauer welches Profil haben. Unter Einstellungen > Profile.
+open_as|Stream öffnen als
+open_as_any|Jedes Mal fragen
+open_as_desc|Nur auf diesem Gerät. Ein gesperrter Zuschauer braucht weiterhin die PIN.

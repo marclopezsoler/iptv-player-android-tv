@@ -549,4 +549,7 @@
     <string name="for_nobody">Angalau mtazamaji mmoja lazima awe nao.</string>
     <string name="kids_news">Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio &gt; Watazamaji.</string>
     <string name="for_news">Chagua watazamaji walio na kila wasifu. Katika Mipangilio &gt; Wasifu.</string>
+    <string name="open_as">Fungua Stream kama</string>
+    <string name="open_as_any">Uliza kila mara</string>
+    <string name="open_as_desc">Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.</string>
 </resources>

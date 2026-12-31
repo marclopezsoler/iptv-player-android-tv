@@ -549,4 +549,7 @@
     <string name="for_nobody">دست‌کم یک بیننده باید آن را داشته باشد.</string>
     <string name="kids_news">بینندهٔ ویژهٔ کودکان فقط دسته‌هایی را می‌بیند که شما انتخاب می‌کنید. در تنظیمات ‹ بیننده‌ها.</string>
     <string name="for_news">انتخاب کنید هر نمایه برای کدام بیننده‌ها باشد. در تنظیمات ‹ نمایه‌ها.</string>
+    <string name="open_as">باز کردن Stream به‌عنوان</string>
+    <string name="open_as_any">هر بار پرسیده شود</string>
+    <string name="open_as_desc">فقط در این دستگاه. بینندهٔ قفل‌شده همچنان به پین نیاز دارد.</string>
 </resources>

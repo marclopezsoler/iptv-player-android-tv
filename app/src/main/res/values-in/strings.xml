@@ -549,4 +549,7 @@
     <string name="for_nobody">Setidaknya satu penonton harus memilikinya.</string>
     <string name="kids_news">Penonton untuk anak hanya melihat kategori yang Anda pilih. Di Setelan &gt; Penonton.</string>
     <string name="for_news">Pilih penonton mana yang memiliki setiap profil. Di Setelan &gt; Profil.</string>
+    <string name="open_as">Buka Stream sebagai</string>
+    <string name="open_as_any">Selalu tanyakan</string>
+    <string name="open_as_desc">Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.</string>
 </resources>

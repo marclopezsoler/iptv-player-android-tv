@@ -549,4 +549,7 @@
     <string name="for_nobody">यह कम से कम एक दर्शक के पास होनी चाहिए।</string>
     <string name="kids_news">बच्चों वाले दर्शक को केवल आपकी चुनी हुई श्रेणियाँ दिखती हैं। सेटिंग &gt; दर्शक में।</string>
     <string name="for_news">चुनें कि कौन-सी प्रोफ़ाइल किन दर्शकों के पास हो। सेटिंग &gt; प्रोफ़ाइल में।</string>
+    <string name="open_as">Stream इस दर्शक के साथ खोलें</string>
+    <string name="open_as_any">हर बार पूछें</string>
+    <string name="open_as_desc">केवल इस डिवाइस पर। लॉक किए गए दर्शक के लिए पिन फिर भी चाहिए।</string>
 </resources>

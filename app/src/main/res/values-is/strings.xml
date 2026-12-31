@@ -549,4 +549,7 @@
     <string name="for_nobody">Að minnsta kosti einn áhorfandi þarf að hafa hann.</string>
     <string name="kids_news">Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar &gt; Áhorfendur.</string>
     <string name="for_news">Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar &gt; Prófílar.</string>
+    <string name="open_as">Opna Stream sem</string>
+    <string name="open_as_any">Spyrja í hvert sinn</string>
+    <string name="open_as_desc">Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.</string>
 </resources>

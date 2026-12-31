@@ -57,6 +57,11 @@ class MainActivity : ComponentActivity() {
         if (!on) Hand.read(this)
     }
 
+    override fun onDestroy() {
+        if (!isChangingConfigurations) (application as StreamApp).entering = true
+        super.onDestroy()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         fileFrom(intent)?.let { incoming.value = it }

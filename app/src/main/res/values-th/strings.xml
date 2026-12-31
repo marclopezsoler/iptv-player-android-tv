@@ -549,4 +549,7 @@
     <string name="for_nobody">ต้องมีผู้ชมอย่างน้อยหนึ่งคนใช้ได้</string>
     <string name="kids_news">ผู้ชมสำหรับเด็กจะเห็นเฉพาะหมวดหมู่ที่คุณเลือก ใน การตั้งค่า &gt; ผู้ชม</string>
     <string name="for_news">เลือกว่าผู้ชมคนใดใช้แต่ละโปรไฟล์ได้ ใน การตั้งค่า &gt; โปรไฟล์</string>
+    <string name="open_as">เปิด Stream ในชื่อ</string>
+    <string name="open_as_any">ถามทุกครั้ง</string>
+    <string name="open_as_desc">เฉพาะอุปกรณ์นี้ ผู้ชมที่ล็อกไว้ยังต้องใช้ PIN</string>
 </resources>

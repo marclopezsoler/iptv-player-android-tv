@@ -125,6 +125,12 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                     }
                 }
             }
+            if (viewers.size > 1) {
+                val title = stringResource(R.string.open_as); val note = stringResource(R.string.open_as_desc); val ask = stringResource(R.string.open_as_any)
+                val options = listOf(Option("", ask)) + viewers.map { Option("${it.id}", called(it.name)) }
+                val now = opensAs(prefs.openAs, viewers)?.toString().orEmpty()
+                Setting(m, "openAs", title, note, options.first { it.key == now }.label) { nav.push(Route.Choose(title, options, now, note = note) { prefs.openAs = it.toLongOrNull() }) }
+            }
             if (viewers.size < MOST_VIEWERS) Setting(m, "addViewer", stringResource(R.string.add_viewer), stringResource(R.string.viewers_desc), "", icon = Ph.Add) { nav.push(Route.ViewerName()) }
         },
         Section("profiles", R.string.profiles) {

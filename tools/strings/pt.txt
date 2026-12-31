@@ -548,3 +548,6 @@ only_for|Só %s
 for_nobody|Pelo menos um espectador tem de o ter.
 kids_news|Um espectador infantil só vê as categorias que escolher. Em Definições > Espectadores.
 for_news|Escolha que espectadores têm cada perfil. Em Definições > Perfis.
+open_as|Abrir o Stream como
+open_as_any|Perguntar sempre
+open_as_desc|Só neste dispositivo. Um espectador bloqueado continua a pedir o PIN.
