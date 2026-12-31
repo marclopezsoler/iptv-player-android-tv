@@ -509,7 +509,7 @@
     <string name="up_update">Atnaujinti</string>
     <string name="up_wait">Laukiama „Android“</string>
     <string name="up_install">Diegimas</string>
-    <string name="up_closes">„Stream“ tam užsidarys pati. Paskui vėl atidarykite ją iš pradžios ekrano.</string>
+    <string name="up_closes">„Stream“ tam užsidarys pati. Jei ji negrįš, atidarykite ją iš pradžios ekrano.</string>
     <string name="up_stopped">Atnaujinimas sustojo</string>
     <string name="up_no_net">Nėra ryšio arba „GitHub“ neatsako.</string>
     <string name="up_refused">Jūs arba „Android“ atsisakė.</string>

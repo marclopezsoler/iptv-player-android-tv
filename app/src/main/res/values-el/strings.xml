@@ -509,7 +509,7 @@
     <string name="up_update">Ενημέρωση</string>
     <string name="up_wait">Αναμονή για το Android</string>
     <string name="up_install">Εγκατάσταση</string>
-    <string name="up_closes">Το Stream κλείνει μόνο του γι\' αυτό. Μετά ανοίξτε το ξανά από την αρχική οθόνη.</string>
+    <string name="up_closes">Το Stream κλείνει μόνο του γι\' αυτό. Αν δεν επιστρέψει, ανοίξτε το από την αρχική οθόνη.</string>
     <string name="up_stopped">Η ενημέρωση σταμάτησε</string>
     <string name="up_no_net">Δεν υπάρχει σύνδεση ή το GitHub δεν απαντά.</string>
     <string name="up_refused">Εσείς ή το Android αρνηθήκατε.</string>

@@ -508,7 +508,7 @@ up_yes_now|এবার Android জিজ্ঞেস করবে। আপড�
 up_update|আপডেট করুন
 up_wait|Android-এর অপেক্ষায়
 up_install|ইনস্টল
-up_closes|এর জন্য Stream নিজে থেকেই বন্ধ হয়। তারপর হোম স্ক্রিন থেকে আবার খুলুন।
+up_closes|এর জন্য Stream নিজে থেকেই বন্ধ হয়। ফিরে না এলে হোম স্ক্রিন থেকে খুলুন।
 up_stopped|আপডেট থেমে গেছে
 up_no_net|সংযোগ নেই, অথবা GitHub সাড়া দিচ্ছে না।
 up_refused|আপনি বা Android না বলেছে।

@@ -509,7 +509,7 @@
     <string name="up_update">Updaten</string>
     <string name="up_wait">Wachten op Android</string>
     <string name="up_install">Installeren</string>
-    <string name="up_closes">Stream sluit hiervoor vanzelf. Open het daarna weer vanaf je startscherm.</string>
+    <string name="up_closes">Stream sluit hiervoor vanzelf. Komt het niet terug, open het dan vanaf je startscherm.</string>
     <string name="up_stopped">De update is gestopt</string>
     <string name="up_no_net">Er is geen verbinding, of GitHub antwoordt niet.</string>
     <string name="up_refused">Jij of Android zei nee.</string>

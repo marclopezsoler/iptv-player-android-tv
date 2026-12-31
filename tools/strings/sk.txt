@@ -508,7 +508,7 @@ up_yes_now|Teraz sa opýta Android. S aktualizáciou súhlaste. Ak ponúkne aj k
 up_update|Aktualizovať
 up_wait|Čaká sa na Android
 up_install|Inštalácia
-up_closes|Stream sa kvôli tomu sám zavrie. Potom ho znova otvorte z domovskej obrazovky.
+up_closes|Stream sa kvôli tomu sám zavrie. Ak sa nevráti, otvorte ho z domovskej obrazovky.
 up_stopped|Aktualizácia sa zastavila
 up_no_net|Nie je pripojenie alebo GitHub neodpovedá.
 up_refused|Vy alebo Android ste odmietli.

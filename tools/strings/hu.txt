@@ -508,7 +508,7 @@ up_yes_now|Most az Android kérdez. Fogadd el a frissítést. Ha ellenőrzést i
 up_update|Frissítés
 up_wait|Várakozás az Androidra
 up_install|Telepítés
-up_closes|A Stream ehhez magától bezárul. Utána nyisd meg újra a kezdőképernyőről.
+up_closes|A Stream ehhez magától bezárul. Ha nem jön vissza, nyisd meg a kezdőképernyőről.
 up_stopped|A frissítés leállt
 up_no_net|Nincs kapcsolat, vagy a GitHub nem válaszol.
 up_refused|Te vagy az Android nemet mondott.

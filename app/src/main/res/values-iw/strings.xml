@@ -509,7 +509,7 @@
     <string name="up_update">עדכון</string>
     <string name="up_wait">ממתין ל-Android</string>
     <string name="up_install">התקנה</string>
-    <string name="up_closes">Stream נסגר מעצמו לשם כך. לאחר מכן יש לפתוח אותו שוב ממסך הבית.</string>
+    <string name="up_closes">Stream נסגר מעצמו לשם כך. אם הוא לא חוזר, יש לפתוח אותו ממסך הבית.</string>
     <string name="up_stopped">העדכון נעצר</string>
     <string name="up_no_net">אין חיבור, או ש-GitHub לא עונה.</string>
     <string name="up_refused">הבקשה נדחתה על ידך או על ידי Android.</string>

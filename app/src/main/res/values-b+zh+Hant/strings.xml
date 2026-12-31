@@ -509,7 +509,7 @@
     <string name="up_update">更新</string>
     <string name="up_wait">正在等待 Android</string>
     <string name="up_install">安裝</string>
-    <string name="up_closes">Stream 會為此自動關閉。之後請從主畫面重新開啟。</string>
+    <string name="up_closes">Stream 會為此自動關閉。如果沒有自動回來，請從主畫面開啟。</string>
     <string name="up_stopped">更新已停止</string>
     <string name="up_no_net">沒有網路連線，或 GitHub 沒有回應。</string>
     <string name="up_refused">你或 Android 拒絕了。</string>

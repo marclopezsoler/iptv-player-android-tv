@@ -509,7 +509,7 @@
     <string name="up_update">Atjaunināt</string>
     <string name="up_wait">Gaida Android</string>
     <string name="up_install">Instalēšana</string>
-    <string name="up_closes">Stream šim nolūkam aizveras pats. Pēc tam atver to vēlreiz no sākuma ekrāna.</string>
+    <string name="up_closes">Stream šim nolūkam aizveras pats. Ja tas neatgriežas, atver to no sākuma ekrāna.</string>
     <string name="up_stopped">Atjaunināšana apstājās</string>
     <string name="up_no_net">Nav savienojuma, vai GitHub neatbild.</string>
     <string name="up_refused">Tu vai Android atteica.</string>

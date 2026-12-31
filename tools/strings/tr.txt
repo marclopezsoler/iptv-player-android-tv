@@ -508,7 +508,7 @@ up_yes_now|Şimdi Android soracak. Güncellemeyi onaylayın. Tarama da önerirse
 up_update|Güncelle
 up_wait|Android bekleniyor
 up_install|Yükleme
-up_closes|Stream bunun için kendiliğinden kapanır. Sonra ana ekrandan yeniden açın.
+up_closes|Stream bunun için kendiliğinden kapanır. Geri gelmezse ana ekrandan açın.
 up_stopped|Güncelleme durdu
 up_no_net|Bağlantı yok ya da GitHub yanıt vermiyor.
 up_refused|Siz ya da Android hayır dedi.

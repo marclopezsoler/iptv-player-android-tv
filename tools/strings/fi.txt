@@ -508,7 +508,7 @@ up_yes_now|Seuraavaksi Android kysyy. Hyväksy päivitys. Jos se tarjoaa myös t
 up_update|Päivitä
 up_wait|Odotetaan Androidia
 up_install|Asennus
-up_closes|Stream sulkeutuu itsestään tätä varten. Avaa se sitten uudelleen aloitusnäytöstä.
+up_closes|Stream sulkeutuu itsestään tätä varten. Jos se ei palaa, avaa se aloitusnäytöstä.
 up_stopped|Päivitys pysähtyi
 up_no_net|Yhteyttä ei ole, tai GitHub ei vastaa.
 up_refused|Sinä tai Android kieltäytyi.

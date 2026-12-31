@@ -508,7 +508,7 @@ up_yes_now|Ora chiede Android. Di' di sì all'aggiornamento. Se propone anche un
 up_update|Aggiorna
 up_wait|In attesa di Android
 up_install|Installazione
-up_closes|Stream si chiude da solo per questo. Poi riaprilo dalla schermata iniziale.
+up_closes|Stream si chiude da solo per questo. Se non torna, aprilo dalla schermata iniziale.
 up_stopped|L'aggiornamento si è fermato
 up_no_net|Non c'è connessione, o GitHub non risponde.
 up_refused|Tu o Android avete detto di no.

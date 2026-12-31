@@ -509,7 +509,7 @@
     <string name="up_update">Perbarui</string>
     <string name="up_wait">Menunggu Android</string>
     <string name="up_install">Pemasangan</string>
-    <string name="up_closes">Stream menutup sendiri untuk ini. Setelah itu, buka lagi dari layar utama.</string>
+    <string name="up_closes">Stream menutup sendiri untuk ini. Jika tidak kembali, buka dari layar utama.</string>
     <string name="up_stopped">Pembaruan terhenti</string>
     <string name="up_no_net">Tidak ada koneksi, atau GitHub tidak menjawab.</string>
     <string name="up_refused">Anda atau Android menolak.</string>

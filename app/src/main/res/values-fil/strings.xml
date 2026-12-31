@@ -509,7 +509,7 @@
     <string name="up_update">I-update</string>
     <string name="up_wait">Hinihintay ang Android</string>
     <string name="up_install">Pag-install</string>
-    <string name="up_closes">Kusang magsasara ang Stream para dito. Pagkatapos, buksan itong muli mula sa home screen.</string>
+    <string name="up_closes">Kusang magsasara ang Stream para dito. Kung hindi ito bumalik, buksan ito mula sa home screen.</string>
     <string name="up_stopped">Huminto ang update</string>
     <string name="up_no_net">Walang koneksyon, o hindi sumasagot ang GitHub.</string>
     <string name="up_refused">Ikaw o ang Android ay tumanggi.</string>

@@ -508,7 +508,7 @@ up_yes_now|Nu spørger Android. Sig ja til opdateringen. Hvis den også tilbyder
 up_update|Opdater
 up_wait|Venter på Android
 up_install|Installation
-up_closes|Stream lukker af sig selv imens. Åbn den igen fra startskærmen bagefter.
+up_closes|Stream lukker af sig selv imens. Hvis det ikke kommer tilbage, så åbn det fra startskærmen.
 up_stopped|Opdateringen stoppede
 up_no_net|Der er ingen forbindelse, eller GitHub svarer ikke.
 up_refused|Du eller Android sagde nej.

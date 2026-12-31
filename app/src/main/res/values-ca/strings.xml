@@ -509,7 +509,7 @@
     <string name="up_update">Actualitza</string>
     <string name="up_wait">Esperant Android</string>
     <string name="up_install">Instal·lació</string>
-    <string name="up_closes">Stream es tanca sol per fer això. Després, torna\'l a obrir des de la pantalla d\'inici.</string>
+    <string name="up_closes">Stream es tanca sol per fer això. Si no torna, obre\'l des de la pantalla d\'inici.</string>
     <string name="up_stopped">L\'actualització s\'ha aturat</string>
     <string name="up_no_net">No hi ha connexió o GitHub no respon.</string>
     <string name="up_refused">Tu o Android heu dit que no.</string>

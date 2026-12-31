@@ -509,7 +509,7 @@
     <string name="up_update">Uppfæra</string>
     <string name="up_wait">Beðið eftir Android</string>
     <string name="up_install">Uppsetning</string>
-    <string name="up_closes">Stream lokast sjálfkrafa á meðan. Opnaðu það svo aftur af heimaskjánum.</string>
+    <string name="up_closes">Stream lokast sjálfkrafa á meðan. Ef það opnast ekki aftur skaltu opna það af heimaskjánum.</string>
     <string name="up_stopped">Uppfærslan stöðvaðist</string>
     <string name="up_no_net">Engin tenging, eða GitHub svarar ekki.</string>
     <string name="up_refused">Þú eða Android sagðir nei.</string>

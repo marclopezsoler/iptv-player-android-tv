@@ -128,6 +128,15 @@ Stream does not sell or hand out accounts.
 
 ## Updates
 
+"Check for updates" in Settings > About shows what a new version brings. Say yes, and one card stays until the end and ticks off four steps:
+
+1. **Download**, with how much is left. You can cancel it.
+2. **Check** that it really is Stream: the same app, newer, signed with the same key.
+3. **Your yes in Android.** The card stops first and shows you which answer goes on. Android may offer a scan too; both answers are fine.
+4. **Install.** Android closes Stream while it replaces it, and the card says so before. Some devices open it again by themselves; if yours does not, open it from your home screen. Stream then confirms the new version. A phone that allows notifications tells you when it is ready.
+
+If something stops it, the card says why, and that nothing changed. After a "no" in Android you can try again without downloading twice.
+
 "Update by itself" in Settings > About is off until you turn it on. Then Stream looks for a new version once a day, over Wi-Fi or cable, and installs it while you are not using it. A phone on mobile data waits for Wi-Fi.
 
 - **Never in the middle of something.** Not while Stream is on the screen, nor while another device plays a file from this one. It waits until about a minute after you leave, or longer if another device is still playing.

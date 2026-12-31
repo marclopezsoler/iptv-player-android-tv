@@ -509,7 +509,7 @@
     <string name="up_update">Uuenda</string>
     <string name="up_wait">Androidi ootel</string>
     <string name="up_install">Paigaldamine</string>
-    <string name="up_closes">Stream sulgub selleks ise. Ava see pärast uuesti avakuvalt.</string>
+    <string name="up_closes">Stream sulgub selleks ise. Kui see tagasi ei tule, ava see avakuvalt.</string>
     <string name="up_stopped">Uuendamine peatus</string>
     <string name="up_no_net">Ühendust pole või GitHub ei vasta.</string>
     <string name="up_refused">Sina või Android keeldus.</string>

@@ -508,7 +508,7 @@ up_yes_now|ต่อไป Android จะถาม ให้ตอบตกล�
 up_update|อัปเดต
 up_wait|กำลังรอ Android
 up_install|ติดตั้ง
-up_closes|Stream จะปิดเองเพื่อขั้นตอนนี้ จากนั้นเปิดใหม่จากหน้าจอหลัก
+up_closes|Stream จะปิดเองเพื่อขั้นตอนนี้ ถ้าไม่กลับมา ให้เปิดจากหน้าจอหลัก
 up_stopped|การอัปเดตหยุดลง
 up_no_net|ไม่มีการเชื่อมต่อ หรือ GitHub ไม่ตอบ
 up_refused|คุณหรือ Android ปฏิเสธ

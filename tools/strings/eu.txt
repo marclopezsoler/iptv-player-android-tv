@@ -508,7 +508,7 @@ up_yes_now|Orain Android-ek galdetuko du. Esan baietz eguneratzeari. Azterketa b
 up_update|Eguneratu
 up_wait|Android-en zain
 up_install|Instalazioa
-up_closes|Stream bera bakarrik itxiko da horretarako. Gero, ireki berriro hasierako pantailatik.
+up_closes|Stream bera bakarrik itxiko da horretarako. Itzultzen ez bada, ireki hasierako pantailatik.
 up_stopped|Eguneratzea gelditu da
 up_no_net|Ez dago konexiorik edo GitHub-ek ez du erantzuten.
 up_refused|Zuk edo Android-ek ezetz esan duzue.

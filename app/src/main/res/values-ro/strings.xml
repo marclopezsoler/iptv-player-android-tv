@@ -509,7 +509,7 @@
     <string name="up_update">Actualizează</string>
     <string name="up_wait">Se așteaptă Android</string>
     <string name="up_install">Instalare</string>
-    <string name="up_closes">Stream se închide singur pentru asta. Apoi deschide-l din nou din ecranul de pornire.</string>
+    <string name="up_closes">Stream se închide singur pentru asta. Dacă nu revine, deschide-l din ecranul de pornire.</string>
     <string name="up_stopped">Actualizarea s-a oprit</string>
     <string name="up_no_net">Nu există conexiune sau GitHub nu răspunde.</string>
     <string name="up_refused">Tu sau Android ați refuzat.</string>

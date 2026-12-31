@@ -508,7 +508,7 @@ up_yes_now|Teraz zapyta Android. Zgódź się na aktualizację. Jeśli zaproponu
 up_update|Aktualizuj
 up_wait|Czekanie na Androida
 up_install|Instalacja
-up_closes|Stream sam się w tym celu zamknie. Potem otwórz go ponownie z ekranu głównego.
+up_closes|Stream sam się w tym celu zamknie. Jeśli nie wróci, otwórz go z ekranu głównego.
 up_stopped|Aktualizacja się zatrzymała
 up_no_net|Brak połączenia albo GitHub nie odpowiada.
 up_refused|Ty lub Android nie wyraziliście zgody.

@@ -508,7 +508,7 @@ up_yes_now|次に Android が確認します。更新を許可してください
 up_update|更新
 up_wait|Android を待っています
 up_install|インストール
-up_closes|このため Stream は自動で閉じます。その後、ホーム画面からもう一度開いてください。
+up_closes|このため Stream は自動で閉じます。戻らない場合は、ホーム画面から開いてください。
 up_stopped|更新が止まりました
 up_no_net|接続がないか、GitHub が応答していません。
 up_refused|あなたか Android が拒否しました。

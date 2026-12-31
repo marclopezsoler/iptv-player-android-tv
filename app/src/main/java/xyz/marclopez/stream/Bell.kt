@@ -102,7 +102,7 @@ class Bell : BroadcastReceiver() {
         }
 
         private const val UPDATE = "update"
-        /** The viewer started an update, which closed Stream. Android does not let it open again by itself. */
+        /** The viewer started an update, which closed Stream. Not every Android opens it again. */
         fun renewed(app: StreamApp) {
             val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty()
             if (!Hand.fingers(app) || !xyz.marclopez.stream.ui.renewed(app.prefs.updating, version) || !NotificationManagerCompat.from(app).areNotificationsEnabled()) return

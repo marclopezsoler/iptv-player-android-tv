@@ -508,7 +508,7 @@ up_yes_now|Susunod na magtatanong ang Android. Pumayag sa update. Kung mag-alok 
 up_update|I-update
 up_wait|Hinihintay ang Android
 up_install|Pag-install
-up_closes|Kusang magsasara ang Stream para dito. Pagkatapos, buksan itong muli mula sa home screen.
+up_closes|Kusang magsasara ang Stream para dito. Kung hindi ito bumalik, buksan ito mula sa home screen.
 up_stopped|Huminto ang update
 up_no_net|Walang koneksyon, o hindi sumasagot ang GitHub.
 up_refused|Ikaw o ang Android ay tumanggi.

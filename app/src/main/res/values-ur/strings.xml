@@ -509,7 +509,7 @@
     <string name="up_update">اپ ڈیٹ کریں</string>
     <string name="up_wait">Android کا انتظار</string>
     <string name="up_install">انسٹالیشن</string>
-    <string name="up_closes">اس کے لیے Stream خود بند ہو جاتا ہے۔ پھر اسے ہوم اسکرین سے دوبارہ کھولیں۔</string>
+    <string name="up_closes">اس کے لیے Stream خود بند ہو جاتا ہے۔ اگر واپس نہ آئے تو اسے ہوم اسکرین سے کھولیں۔</string>
     <string name="up_stopped">اپ ڈیٹ رک گیا</string>
     <string name="up_no_net">کنکشن نہیں ہے، یا GitHub جواب نہیں دے رہا۔</string>
     <string name="up_refused">آپ نے یا Android نے منع کر دیا۔</string>

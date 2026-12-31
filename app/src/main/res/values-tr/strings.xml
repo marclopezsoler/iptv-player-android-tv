@@ -509,7 +509,7 @@
     <string name="up_update">Güncelle</string>
     <string name="up_wait">Android bekleniyor</string>
     <string name="up_install">Yükleme</string>
-    <string name="up_closes">Stream bunun için kendiliğinden kapanır. Sonra ana ekrandan yeniden açın.</string>
+    <string name="up_closes">Stream bunun için kendiliğinden kapanır. Geri gelmezse ana ekrandan açın.</string>
     <string name="up_stopped">Güncelleme durdu</string>
     <string name="up_no_net">Bağlantı yok ya da GitHub yanıt vermiyor.</string>
     <string name="up_refused">Siz ya da Android hayır dedi.</string>

@@ -509,7 +509,7 @@
     <string name="up_update">Päivitä</string>
     <string name="up_wait">Odotetaan Androidia</string>
     <string name="up_install">Asennus</string>
-    <string name="up_closes">Stream sulkeutuu itsestään tätä varten. Avaa se sitten uudelleen aloitusnäytöstä.</string>
+    <string name="up_closes">Stream sulkeutuu itsestään tätä varten. Jos se ei palaa, avaa se aloitusnäytöstä.</string>
     <string name="up_stopped">Päivitys pysähtyi</string>
     <string name="up_no_net">Yhteyttä ei ole, tai GitHub ei vastaa.</string>
     <string name="up_refused">Sinä tai Android kieltäytyi.</string>

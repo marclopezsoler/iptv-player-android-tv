@@ -508,7 +508,7 @@ up_yes_now|Zo meteen vraagt Android iets. Zeg ja tegen de update. Als er ook een
 up_update|Updaten
 up_wait|Wachten op Android
 up_install|Installeren
-up_closes|Stream sluit hiervoor vanzelf. Open het daarna weer vanaf je startscherm.
+up_closes|Stream sluit hiervoor vanzelf. Komt het niet terug, open het dan vanaf je startscherm.
 up_stopped|De update is gestopt
 up_no_net|Er is geen verbinding, of GitHub antwoordt niet.
 up_refused|Jij of Android zei nee.

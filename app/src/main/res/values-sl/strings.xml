@@ -509,7 +509,7 @@
     <string name="up_update">Posodobi</string>
     <string name="up_wait">Čakanje na Android</string>
     <string name="up_install">Namestitev</string>
-    <string name="up_closes">Stream se za to sam zapre. Nato ga znova odprite z začetnega zaslona.</string>
+    <string name="up_closes">Stream se za to sam zapre. Če se ne vrne, ga odprite z začetnega zaslona.</string>
     <string name="up_stopped">Posodobitev se je ustavila</string>
     <string name="up_no_net">Ni povezave ali pa se GitHub ne odziva.</string>
     <string name="up_refused">Vi ali Android ste zavrnili.</string>

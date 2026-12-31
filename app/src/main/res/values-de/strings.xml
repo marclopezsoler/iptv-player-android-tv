@@ -509,7 +509,7 @@
     <string name="up_update">Aktualisieren</string>
     <string name="up_wait">Warten auf Android</string>
     <string name="up_install">Installieren</string>
-    <string name="up_closes">Stream schließt sich dafür von selbst. Öffne es danach wieder über den Startbildschirm.</string>
+    <string name="up_closes">Stream schließt sich dafür von selbst. Kommt es nicht zurück, öffne es über den Startbildschirm.</string>
     <string name="up_stopped">Die Aktualisierung wurde angehalten</string>
     <string name="up_no_net">Keine Verbindung, oder GitHub antwortet nicht.</string>
     <string name="up_refused">Du oder Android habt abgelehnt.</string>

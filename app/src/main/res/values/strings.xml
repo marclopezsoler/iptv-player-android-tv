@@ -510,7 +510,7 @@
     <string name="up_update">Update</string>
     <string name="up_wait">Waiting for Android</string>
     <string name="up_install">Install</string>
-    <string name="up_closes">Stream closes by itself for this. Then open it again from your home screen.</string>
+    <string name="up_closes">Stream closes by itself for this. If it does not come back, open it from your home screen.</string>
     <string name="up_stopped">The update stopped</string>
     <string name="up_no_net">There is no connection, or GitHub does not answer.</string>
     <string name="up_refused">You or Android said no.</string>

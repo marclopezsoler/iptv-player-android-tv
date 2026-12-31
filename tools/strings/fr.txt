@@ -508,7 +508,7 @@ up_yes_now|Android va poser une question. Acceptez la mise à jour. S'il propose
 up_update|Mettre à jour
 up_wait|En attente d'Android
 up_install|Installation
-up_closes|Stream se ferme tout seul pour cela. Rouvrez-le ensuite depuis l'écran d'accueil.
+up_closes|Stream se ferme tout seul pour cela. S'il ne revient pas, ouvrez-le depuis l'écran d'accueil.
 up_stopped|La mise à jour s'est arrêtée
 up_no_net|Pas de connexion, ou GitHub ne répond pas.
 up_refused|Vous ou Android avez refusé.

@@ -509,7 +509,7 @@
     <string name="up_update">Актуализиране</string>
     <string name="up_wait">Изчаква се Android</string>
     <string name="up_install">Инсталиране</string>
-    <string name="up_closes">Stream се затваря сам за това. След това го отворете отново от началния екран.</string>
+    <string name="up_closes">Stream се затваря сам за това. Ако не се върне, отворете го от началния екран.</string>
     <string name="up_stopped">Актуализацията спря</string>
     <string name="up_no_net">Няма връзка или GitHub не отговаря.</string>
     <string name="up_refused">Вие или Android отказахте.</string>

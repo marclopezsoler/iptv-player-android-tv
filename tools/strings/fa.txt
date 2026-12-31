@@ -508,7 +508,7 @@ up_yes_now|حالا Android می‌پرسد. با به‌روزرسانی موا
 up_update|به‌روزرسانی
 up_wait|در انتظار Android
 up_install|نصب
-up_closes|Stream برای این کار خودش بسته می‌شود. بعد دوباره از صفحهٔ اصلی بازش کنید.
+up_closes|Stream برای این کار خودش بسته می‌شود. اگر برنگشت، از صفحهٔ اصلی بازش کنید.
 up_stopped|به‌روزرسانی متوقف شد
 up_no_net|اتصالی نیست، یا GitHub پاسخ نمی‌دهد.
 up_refused|شما یا Android نپذیرفتید.

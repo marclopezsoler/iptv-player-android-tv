@@ -509,7 +509,7 @@
     <string name="up_update">Ažuriraj</string>
     <string name="up_wait">Čeka se Android</string>
     <string name="up_install">Instalacija</string>
-    <string name="up_closes">Stream se zbog toga sam zatvara. Zatim ga ponovno otvorite s početnog zaslona.</string>
+    <string name="up_closes">Stream se zbog toga sam zatvara. Ako se ne vrati, otvorite ga s početnog zaslona.</string>
     <string name="up_stopped">Ažuriranje je stalo</string>
     <string name="up_no_net">Nema veze ili GitHub ne odgovara.</string>
     <string name="up_refused">Vi ili Android ste odbili.</string>

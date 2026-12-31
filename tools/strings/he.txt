@@ -508,7 +508,7 @@ up_yes_now|עכשיו Android ישאל. יש לאשר את העדכון. אם ת
 up_update|עדכון
 up_wait|ממתין ל-Android
 up_install|התקנה
-up_closes|Stream נסגר מעצמו לשם כך. לאחר מכן יש לפתוח אותו שוב ממסך הבית.
+up_closes|Stream נסגר מעצמו לשם כך. אם הוא לא חוזר, יש לפתוח אותו ממסך הבית.
 up_stopped|העדכון נעצר
 up_no_net|אין חיבור, או ש-GitHub לא עונה.
 up_refused|הבקשה נדחתה על ידך או על ידי Android.

@@ -509,7 +509,7 @@
     <string name="up_update">تحديث</string>
     <string name="up_wait">في انتظار Android</string>
     <string name="up_install">التثبيت</string>
-    <string name="up_closes">يُغلق Stream نفسه لهذا الغرض. افتحه بعد ذلك من الشاشة الرئيسية.</string>
+    <string name="up_closes">يُغلق Stream نفسه لهذا الغرض. إن لم يعد، فافتحه من الشاشة الرئيسية.</string>
     <string name="up_stopped">توقف التحديث</string>
     <string name="up_no_net">لا يوجد اتصال، أو أن GitHub لا يستجيب.</string>
     <string name="up_refused">رفضتَ أنت أو رفض Android.</string>

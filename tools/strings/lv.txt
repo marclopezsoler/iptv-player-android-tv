@@ -508,7 +508,7 @@ up_yes_now|Tagad jautās Android. Piekrīti atjauninājumam. Ja tiek piedāvāta
 up_update|Atjaunināt
 up_wait|Gaida Android
 up_install|Instalēšana
-up_closes|Stream šim nolūkam aizveras pats. Pēc tam atver to vēlreiz no sākuma ekrāna.
+up_closes|Stream šim nolūkam aizveras pats. Ja tas neatgriežas, atver to no sākuma ekrāna.
 up_stopped|Atjaunināšana apstājās
 up_no_net|Nav savienojuma, vai GitHub neatbild.
 up_refused|Tu vai Android atteica.

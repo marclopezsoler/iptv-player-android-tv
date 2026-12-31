@@ -508,7 +508,7 @@ up_yes_now|接下来 Android 会询问。请同意更新。如果还提示扫描
 up_update|更新
 up_wait|正在等待 Android
 up_install|安装
-up_closes|Stream 会为此自动关闭。之后请从主屏幕重新打开。
+up_closes|Stream 会为此自动关闭。如果没有自动回来，请从主屏幕打开。
 up_stopped|更新已停止
 up_no_net|没有网络连接，或 GitHub 没有响应。
 up_refused|你或 Android 拒绝了。

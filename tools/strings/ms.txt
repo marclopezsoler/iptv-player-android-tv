@@ -508,7 +508,7 @@ up_yes_now|Seterusnya Android bertanya. Setuju dengan kemas kini. Jika imbasan t
 up_update|Kemas kini
 up_wait|Menunggu Android
 up_install|Pemasangan
-up_closes|Stream tertutup sendiri untuk ini. Kemudian buka semula dari skrin utama.
+up_closes|Stream tertutup sendiri untuk ini. Jika tidak kembali, buka dari skrin utama.
 up_stopped|Kemas kini terhenti
 up_no_net|Tiada sambungan, atau GitHub tidak menjawab.
 up_refused|Anda atau Android menolak.

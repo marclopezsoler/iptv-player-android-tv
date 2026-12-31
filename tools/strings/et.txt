@@ -508,7 +508,7 @@ up_yes_now|Nüüd küsib Android. Nõustu uuendusega. Kui pakutakse ka kontrolli
 up_update|Uuenda
 up_wait|Androidi ootel
 up_install|Paigaldamine
-up_closes|Stream sulgub selleks ise. Ava see pärast uuesti avakuvalt.
+up_closes|Stream sulgub selleks ise. Kui see tagasi ei tule, ava see avakuvalt.
 up_stopped|Uuendamine peatus
 up_no_net|Ühendust pole või GitHub ei vasta.
 up_refused|Sina või Android keeldus.

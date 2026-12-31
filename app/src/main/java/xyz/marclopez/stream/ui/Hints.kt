@@ -187,7 +187,7 @@ fun HintCard(hints: Hints) {
                 .widthIn(max = if (corner) 330.dp else 440.dp).then(if (Hand.phone) Modifier.fillMaxWidth() else Modifier)
                 .pointerInput(Unit) { detectTapGestures { } }
                 // The other styles have see-through panels, which are too thin over a full screen.
-                .then(if (Look.style == Style.GLASS) Modifier else Modifier.clip(shape).background(Color(0xF2141417))).glass(28.dp)
+                .then(if (Look.style == Style.GLASS && now != Hint.DONE) Modifier else Modifier.clip(shape).background(Color(0xF2141417))).glass(28.dp)
                 .verticalScroll(rememberScrollState()).padding(if (corner) 20.dp else 26.dp),
         ) {
             if (now == Hint.STEPS || now == Hint.DONE) return@Column StepsCard(hints, now == Hint.DONE)
@@ -206,11 +206,12 @@ fun HintCard(hints: Hints) {
     }
 }
 
-private enum class Mark { TODO, NOW, DONE }
+/** [YOURS] waits for the viewer and does not turn, as nothing is at work. */
+private enum class Mark { TODO, NOW, YOURS, DONE }
 
 @Composable
 private fun StepLine(mark: Mark, title: String, note: String? = null, below: @Composable () -> Unit = {}) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-    Box(Modifier.size(24.dp).then(when (mark) { Mark.DONE -> Modifier.clip(CircleShape).background(Color(0xFF34C759)); Mark.TODO -> Modifier.border(2.dp, Color(0x40FFFFFF), CircleShape); Mark.NOW -> Modifier }), Alignment.Center) {
+    Box(Modifier.size(24.dp).then(when (mark) { Mark.DONE -> Modifier.clip(CircleShape).background(Color(0xFF34C759)); Mark.TODO -> Modifier.border(2.dp, Color(0x40FFFFFF), CircleShape); Mark.YOURS -> Modifier.border(7.dp, Color(0xFF35C5F4), CircleShape); Mark.NOW -> Modifier }), Alignment.Center) {
         if (mark == Mark.DONE) Sign(Ph.Check, null, 15.dp, Color.White) else if (mark == Mark.NOW) Spinner(size = 23.dp)
     }
     Column(Modifier.weight(1f)) {
@@ -255,7 +256,7 @@ private fun ColumnScope.StepsCard(hints: Hints, done: Boolean) {
             if (load == Mark.NOW && size > 0) Bar((work?.done ?: 0).toFloat() / size, Modifier.padding(top = 9.dp).fillMaxWidth())
         }
         StepLine(mark(Updates.Step.CHECK), stringResource(R.string.up_check))
-        StepLine(mark(Updates.Step.YES, Updates.Step.ANDROID), stringResource(R.string.up_yes), when (work?.step) { Updates.Step.YES -> stringResource(R.string.up_yes_now); Updates.Step.ANDROID -> stringResource(R.string.up_wait); else -> null }) {
+        StepLine(if (work?.step == Updates.Step.YES) Mark.YOURS else mark(Updates.Step.YES, Updates.Step.ANDROID), stringResource(R.string.up_yes), when (work?.step) { Updates.Step.YES -> stringResource(R.string.up_yes_now); Updates.Step.ANDROID -> stringResource(R.string.up_wait); else -> null }) {
             if (work?.step == Updates.Step.YES) AndroidAsks(work.found.version)
         }
         StepLine(mark(Updates.Step.INSTALL), stringResource(R.string.up_install), if (done) null else stringResource(if (work?.late == true) R.string.up_wait else R.string.up_closes))

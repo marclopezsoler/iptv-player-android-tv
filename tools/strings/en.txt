@@ -508,7 +508,7 @@ up_yes_now|Android asks next. Say yes to the update. If it offers a scan too, bo
 up_update|Update
 up_wait|Waiting for Android
 up_install|Install
-up_closes|Stream closes by itself for this. Then open it again from your home screen.
+up_closes|Stream closes by itself for this. If it does not come back, open it from your home screen.
 up_stopped|The update stopped
 up_no_net|There is no connection, or GitHub does not answer.
 up_refused|You or Android said no.

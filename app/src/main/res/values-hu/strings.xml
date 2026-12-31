@@ -509,7 +509,7 @@
     <string name="up_update">Frissítés</string>
     <string name="up_wait">Várakozás az Androidra</string>
     <string name="up_install">Telepítés</string>
-    <string name="up_closes">A Stream ehhez magától bezárul. Utána nyisd meg újra a kezdőképernyőről.</string>
+    <string name="up_closes">A Stream ehhez magától bezárul. Ha nem jön vissza, nyisd meg a kezdőképernyőről.</string>
     <string name="up_stopped">A frissítés leállt</string>
     <string name="up_no_net">Nincs kapcsolat, vagy a GitHub nem válaszol.</string>
     <string name="up_refused">Te vagy az Android nemet mondott.</string>

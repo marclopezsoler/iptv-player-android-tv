@@ -508,7 +508,7 @@ up_yes_now|Gleich fragt Android. Stimme der Aktualisierung zu. Falls auch ein Sc
 up_update|Aktualisieren
 up_wait|Warten auf Android
 up_install|Installieren
-up_closes|Stream schließt sich dafür von selbst. Öffne es danach wieder über den Startbildschirm.
+up_closes|Stream schließt sich dafür von selbst. Kommt es nicht zurück, öffne es über den Startbildschirm.
 up_stopped|Die Aktualisierung wurde angehalten
 up_no_net|Keine Verbindung, oder GitHub antwortet nicht.
 up_refused|Du oder Android habt abgelehnt.

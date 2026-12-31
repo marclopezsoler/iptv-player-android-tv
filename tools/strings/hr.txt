@@ -508,7 +508,7 @@ up_yes_now|Sada će pitati Android. Prihvatite ažuriranje. Ako ponudi i skenira
 up_update|Ažuriraj
 up_wait|Čeka se Android
 up_install|Instalacija
-up_closes|Stream se zbog toga sam zatvara. Zatim ga ponovno otvorite s početnog zaslona.
+up_closes|Stream se zbog toga sam zatvara. Ako se ne vrati, otvorite ga s početnog zaslona.
 up_stopped|Ažuriranje je stalo
 up_no_net|Nema veze ili GitHub ne odgovara.
 up_refused|Vi ili Android ste odbili.

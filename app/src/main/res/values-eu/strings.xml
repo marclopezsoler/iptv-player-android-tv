@@ -509,7 +509,7 @@
     <string name="up_update">Eguneratu</string>
     <string name="up_wait">Android-en zain</string>
     <string name="up_install">Instalazioa</string>
-    <string name="up_closes">Stream bera bakarrik itxiko da horretarako. Gero, ireki berriro hasierako pantailatik.</string>
+    <string name="up_closes">Stream bera bakarrik itxiko da horretarako. Itzultzen ez bada, ireki hasierako pantailatik.</string>
     <string name="up_stopped">Eguneratzea gelditu da</string>
     <string name="up_no_net">Ez dago konexiorik edo GitHub-ek ez du erantzuten.</string>
     <string name="up_refused">Zuk edo Android-ek ezetz esan duzue.</string>

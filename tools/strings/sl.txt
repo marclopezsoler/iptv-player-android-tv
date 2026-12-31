@@ -508,7 +508,7 @@ up_yes_now|Zdaj bo vprašal Android. Potrdite posodobitev. Če ponudi tudi pregl
 up_update|Posodobi
 up_wait|Čakanje na Android
 up_install|Namestitev
-up_closes|Stream se za to sam zapre. Nato ga znova odprite z začetnega zaslona.
+up_closes|Stream se za to sam zapre. Če se ne vrne, ga odprite z začetnega zaslona.
 up_stopped|Posodobitev se je ustavila
 up_no_net|Ni povezave ali pa se GitHub ne odziva.
 up_refused|Vi ali Android ste zavrnili.
