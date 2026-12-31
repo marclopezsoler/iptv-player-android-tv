@@ -157,8 +157,8 @@ class WatchingTest {
 
     @Test fun sleepTimerGoesRound() { assertEquals(listOf(15, 30, 45, 60, 90, 120, 0), generateSequence(nextSleep(0)) { nextSleep(it) }.take(7).toList()); assertEquals(30, nextSleep(22)) }
 
-    @Test fun someoneNewGetsTipsAndSomeoneUpdatingGetsTheNews() {
-        assertEquals(Hint.TIPS, hintDue("due", ""))
+    @Test fun onlySomeoneUpdatingGetsTheNews() {
+        assertNull("the ball greets them", hintDue("due", ""))
         assertEquals(Hint.NEWS, hintDue("done", ""))
         assertEquals(Hint.NEWS, hintDue("done", "1.0"))
         assertNull(hintDue("done", NEWS))
@@ -166,16 +166,16 @@ class WatchingTest {
     }
 
     @Test fun aCardIsShownOnceAndOnlyOnTheHomeScreen() {
-        val prefs = Prefs(org.robolectric.RuntimeEnvironment.getApplication()).apply { tips = "due" }
+        val prefs = Prefs(org.robolectric.RuntimeEnvironment.getApplication()).apply { tips = "done" }
         val nav = Navigator().apply { reset(Route.Main) }
         val hints = Hints(prefs, nav)
         assertNull(hints.now)
-        hints.show(Hint.TIPS); assertEquals(Hint.TIPS, hints.now)
+        hints.show(Hint.NEWS); assertEquals(Hint.NEWS, hints.now)
         nav.push(Route.How); assertNull(hints.now) // something else came on top
-        nav.pop(); assertEquals(Hint.TIPS, hints.now)
+        nav.pop(); assertEquals(Hint.NEWS, hints.now)
         hints.second()
         assertEquals(Route.Help, nav.top.route); assertNull(hints.now)
         nav.pop(); assertNull(hints.now)
-        assertNull(hintDue(prefs.tips, prefs.news)) // nor the news, to somebody who has just arrived
+        assertNull(hintDue(prefs.tips, prefs.news))
     }
 }

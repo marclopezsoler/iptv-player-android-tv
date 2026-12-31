@@ -307,6 +307,17 @@ class Prefs(context: Context) {
     private var _news by mutableStateOf(store.getString("news", "")!!)
     /** The last version whose news were shown. */
     var news: String get() = _news; set(v) { _news = v; store.edit().putString("news", v).apply() }
+    // The ball belongs to this device: none of this is synced or exported.
+    private var _ball by mutableStateOf(store.getString("ball", "")!!)
+    /** Whether the ball stands in the "menu" or is "gone" from it. Empty before the first start with it. */
+    var ball: String get() = _ball; set(v) { _ball = v; store.edit().putString("ball", v).apply() }
+    private var _hints by mutableStateOf(store.getBoolean("hints", true))
+    /** Whether the ball may point out a shorter way now and then. */
+    var hints: Boolean get() = _hints; set(v) { _hints = v; store.edit().putBoolean("hints", v).apply() }
+    /** Hints already given. */
+    var hinted: Set<String> get() = store.getStringSet("hinted", emptySet())!!.toSet(); set(v) = store.edit().putStringSet("hinted", v).apply()
+    /** The day of the last hint, counted from 1970. */
+    var hintDay: Long get() = store.getLong("hintDay", 0); set(v) = store.edit().putLong("hintDay", v).apply()
     private var _language by mutableStateOf(store.getString("language", "")!!)
     /** Language of the interface, or empty for the TV's own. */
     var language: String get() = _language; set(v) { _language = v; store.edit().putString("language", v).commit() }

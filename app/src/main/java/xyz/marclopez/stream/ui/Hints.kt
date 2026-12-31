@@ -33,15 +33,14 @@ import xyz.marclopez.stream.Prefs
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.Updates
 
-/** A card shown once over the home screen: a few tips for somebody new, what an update brought, or, on request, what the next one brings. */
-enum class Hint { TIPS, NEWS, UPDATE }
+/** A card shown once over the home screen: what an update brought, or, on request, what the next one brings. Somebody new meets the [Helper] instead. */
+enum class Hint { NEWS, UPDATE }
 
 /** The version whose news the card tells. Change it only together with [news]. */
 const val NEWS = "2.12.0"
 
 /** What to show, if anything. [tips] is "due" for somebody new, "done" afterwards; [news] is the last version told about. */
 fun hintDue(tips: String, news: String): Hint? = when {
-    tips == "due" -> Hint.TIPS
     tips == "done" && news != NEWS -> Hint.NEWS
     else -> null
 }
@@ -62,8 +61,7 @@ class Hints(private val prefs: Prefs, private val nav: Navigator) {
     val now: Hint? get() = open?.takeIf { nav.stack.lastOrNull()?.route.let { it == Route.Main || it == Route.Settings } }
 
     fun show(h: Hint) { open = h; more = false; shownAt = System.currentTimeMillis() }
-    /** Somebody new has nothing to compare with, so the news count as told too. */
-    fun close() { if (open != Hint.UPDATE) { prefs.tips = "done"; prefs.news = NEWS }; open = null }
+    fun close() { if (open != Hint.UPDATE) prefs.news = NEWS; open = null }
     fun offer(found: Updates.State.Found, onAccept: () -> Unit) { offer = found; accept = onAccept; show(Hint.UPDATE) }
     fun first() { val go = accept.takeIf { open == Hint.UPDATE }; close(); go?.invoke() }
     fun second() { val help = open != Hint.UPDATE; close(); if (help) nav.push(Route.Help) }
@@ -119,7 +117,6 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 
 @Composable private fun calendar() = tip(Ph.BellOn, R.string.calendar_title, if (Hand.touch) R.string.calendar_desc else R.string.calendar_tv)
 
-@Composable private fun tips() = if (Hand.touch) listOf(hold(), slide(), send()) else listOf(hold(), last(), own())
 @Composable private fun news() = listOfNotNull(tip(Ph.Swap, R.string.move_out, R.string.move_out_desc), tip(Ph.World, R.string.outside_art, R.string.outside_art_desc), if (Hand.touch) tip(Ph.Cast, R.string.sync, R.string.sync_home) else null)
 
 @Composable
@@ -136,7 +133,7 @@ fun HintCard(hints: Hints) {
     BackHandler { hints.close() }
     val self = remember { FocusRequester() }
     if (!Hand.touch) LaunchedEffect(now, hints.held) { if (!hints.held) { delay(60); if (!hints.held) runCatching { self.requestFocus() } } }
-    // On a TV the news keep to a corner. Somebody new gets the middle; on a phone everything stays near the thumb.
+    // On a TV the news keep to a corner. What was asked for gets the middle; on a phone everything stays near the thumb.
     val corner = now == Hint.NEWS && !Hand.touch
     Appear(now, modifier = Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().background(if (corner) Brush.horizontalGradient(.4f to Color.Transparent, 1f to Color(0x99000000)) else SolidColor(Color(0x73000000))).pointerInput(now) { detectTapGestures { hints.close() } })
@@ -153,8 +150,8 @@ fun HintCard(hints: Hints) {
                 .verticalScroll(rememberScrollState()).padding(if (corner) 20.dp else 26.dp),
         ) {
             val offer = hints.offer?.takeIf { now == Hint.UPDATE }
-            Text(if (now == Hint.TIPS) stringResource(R.string.good_to_know) else stringResource(R.string.new_in, offer?.version ?: NEWS), Modifier.padding(bottom = if (corner) 13.dp else 18.dp), style = if (corner) Type.row else Type.title)
-            Tips(if (now == Hint.TIPS) tips() else offer?.news?.map { Tip(null, it.first, it.second) } ?: news(), corner)
+            Text(stringResource(R.string.new_in, offer?.version ?: NEWS), Modifier.padding(bottom = if (corner) 13.dp else 18.dp), style = if (corner) Type.row else Type.title)
+            Tips(offer?.news?.map { Tip(null, it.first, it.second) } ?: news(), corner)
             if (offer != null) Text(stringResource(R.string.update_note), Modifier.padding(top = if (offer.news.isEmpty()) 0.dp else 18.dp), style = Type.small, color = Ink.soft)
             Spacer(Modifier.height(if (corner) 16.dp else 24.dp))
             val got = if (offer != null) stringResource(R.string.update_to, offer.version) else stringResource(R.string.got_it); val more = stringResource(if (offer != null) R.string.cancel else R.string.learn_more)

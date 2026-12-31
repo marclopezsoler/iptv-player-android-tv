@@ -125,6 +125,13 @@ class Navigator {
     }
     fun replaceTop(r: Route) { stack[stack.lastIndex] = Entry(r) }
     fun reset(r: Route) { direction = 0; stack.clear(); stack += Entry(r) }
+    /** Back to an earlier [to], with everything those screens remember. */
+    fun restore(to: List<Entry>) {
+        if (to.isEmpty() || to == stack.toList()) return
+        direction = -1
+        stack.clear(); stack += to
+        top.memory.pending = top.memory.last
+    }
 }
 
 val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }

@@ -104,4 +104,90 @@ class HelperTest {
         dao.insertItems(listOf(item("c", Kind.LIVE)))
         assertEquals(has(), dao.has(profile, 1000))
     }
+
+    // When the ball comes, and when it leaves
+
+    private var clock = 10_000L
+    private val nav = Navigator().apply { reset(Route.Main) }
+    private fun prefs() = Prefs(context)
+    private fun helper(p: Prefs = prefs(), touch: Boolean = false) = Helper(p, nav, touch) { clock }
+    private fun Helper.through() { while (now is Shown.Walk) next() }
+    private fun press(k: Int, action: Int = android.view.KeyEvent.ACTION_DOWN) = androidx.compose.ui.input.key.KeyEvent(android.view.KeyEvent(action, k))
+    private val ok = android.view.KeyEvent.KEYCODE_DPAD_CENTER
+    private val back = android.view.KeyEvent.KEYCODE_BACK
+
+    @Test fun finishingTheTourSendsTheBallAway() {
+        val h = helper(); assertTrue(h.inMenu)
+        h.tour(everything); assertEquals(0, (h.now as Shown.Walk).at)
+        h.through()
+        assertEquals(Shown.Bye, h.now); assertFalse(h.inMenu); assertEquals("gone", prefs().ball)
+        h.close(); assertNull(h.now)
+    }
+
+    @Test fun sayingNotNowSendsTheBallAway() {
+        val h = helper(); h.greet(); h.no()
+        assertEquals(Shown.Bye, h.now); assertFalse(h.inMenu)
+    }
+
+    @Test fun leavingHalfwaySendsTheBallAway() {
+        val h = helper(); h.tour(everything); h.next(); h.close()
+        assertEquals(Shown.Bye, h.now); assertFalse(h.inMenu)
+    }
+
+    @Test fun readingOneTopicKeepsTheBall() {
+        val h = helper(); h.menu(everything); h.topic("live"); h.show(h.helps("live").first()); h.through()
+        assertNull(h.now); assertTrue(h.inMenu)
+        h.menu(everything); h.close(); assertNull(h.now); assertTrue(h.inMenu)
+    }
+
+    @Test fun closingTheAppKeepsTheBall() {
+        helper().apply { tour(everything); next() }
+        assertTrue(helper().inMenu)
+    }
+
+    @Test fun theTourFromSettingsSaysNoGoodbyeTwice() {
+        val h = helper(prefs().apply { ball = "gone" }); h.tour(everything); h.through()
+        assertNull(h.now); assertFalse(h.inMenu)
+    }
+
+    @Test fun anotherProfileClosesItWithoutANo() {
+        val h = helper(); h.tour(everything); h.drop()
+        assertNull(h.now); assertTrue(h.inMenu)
+    }
+
+    @Test fun whoeverHadStreamGetsTheBallWithoutTheGreeting() {
+        val old = prefs().apply { tips = "done" }; assertFalse(helper(old).greets); assertTrue(helper(old).inMenu)
+        val new = prefs().apply { tips = "due" }; assertTrue(helper(new).greets)
+        helper(new).greet(); assertFalse("only once", helper(new).greets)
+        assertEquals("nothing is news to somebody new", NEWS, new.news)
+    }
+
+    @Test fun aKeyStillHeldDoesNotPressNext() {
+        val h = helper(); h.tour(everything)
+        clock += 300; assertTrue(h.key(press(ok), false)); assertEquals(0, (h.now as Shown.Walk).at)
+        h.key(press(ok, android.view.KeyEvent.ACTION_UP), false)
+        clock += 700; h.key(press(ok), false); assertEquals(1, (h.now as Shown.Walk).at)
+        h.key(press(ok), false); assertEquals("held down it counts once", 1, (h.now as Shown.Walk).at)
+    }
+
+    @Test fun backReturnsToWhereItWas() {
+        nav.push(Route.Now); val before = nav.stack.map { it.route }
+        val h = helper(); h.tour(everything); nav.push(Route.Settings); nav.push(Route.Sync)
+        h.key(press(back), false)
+        assertEquals(before, nav.stack.map { it.route })
+    }
+
+    @Test fun theMenuHasOnlyTopicsWithSomethingInThem() {
+        val h = helper(); h.menu(has(films = true))
+        assertFalse("live" in h.rows); assertEquals("tour", h.rows.first()); assertEquals("news", h.rows.last()); assertTrue("find" in h.rows)
+    }
+
+    @Test fun theMenuStartsWithWhereYouAre() {
+        val h = helper(); h.menu(everything, "find"); assertEquals(listOf("tour", "find"), h.rows.take(2)); assertEquals(1, h.rows.count { it == "find" })
+    }
+
+    @Test fun backInATopicLeadsToTheMenu() {
+        val h = helper(); h.menu(everything); h.topic("live"); h.key(press(back), false)
+        assertEquals(Shown.Menu, h.now)
+    }
 }

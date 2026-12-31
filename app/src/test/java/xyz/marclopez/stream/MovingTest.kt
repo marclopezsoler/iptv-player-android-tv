@@ -158,6 +158,12 @@ https://r.example/stream?id=5
         }
     }
 
+    @Test fun theBallStaysOnItsDevice() = runBlocking {
+        a.add(Login.XTREAM); a.prefs.ball = "gone"; a.prefs.hints = false; a.prefs.hinted = setOf("last"); a.prefs.hintDay = 9
+        b.into(a.out())
+        assertEquals("", b.prefs.ball); assertTrue(b.prefs.hints); assertEquals(emptySet<String>(), b.prefs.hinted); assertEquals(0, b.prefs.hintDay)
+    }
+
     @Test fun whatOnlyExistsOnTheOldDeviceStaysThere() = runBlocking {
         val nas = a.repo.addPlace(PlaceType.SMB, Place("NAS", host = "10.0.0.2", share = "v", user = "ann", pass = "nas-pass", peer = "someone", loginToo = true), "My files")
         val folder = a.repo.addPlace(PlaceType.FOLDER, Place("Phone", uri = "content://x"), "My files")
