@@ -19,6 +19,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
 - A helper in the menu: A ball in 3D glasses beside the menu shows you around on the real screens: it rings the button it means, and waits while you try the hidden keys. Only what your source has, so nothing about live TV if you only have films. Then it leaves the menu and stays in Settings. It asks no server.
 - Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
+- Viewers: Add the people who use the TV, and each has their own favourites, lists, history and reminders. Stream asks who is watching when it opens. The same name on your phone is the same person. Your logins and the PIN stay shared. Only if you add somebody.
 - Reminders on your phone: A notification 5 minutes before the match, even with Stream closed. Tap Watch and the channel opens. The phone's own alarm does it, with no push service, so your reminders pass through no server. Set it on the phone, or on the TV with syncing on.
 - Reminders in your calendar: Press the bell on your phone and choose: a notification, a calendar such as Google Calendar or a family one, or several at once. The match appears there with its start, end and channel and a notice 10 minutes before. Reminders set on the TV get there too, with syncing on. Remove the reminder before it starts and the event goes with it. No login in Stream. Off until you turn it on, and everyone who can see that calendar sees the events.
 - PIN lock: Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.
@@ -47,7 +48,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Poster websites: Your IP address and the picture. For Spain's free channels, that is mostly Facebook and X. You can turn them off.
 - Your TV's home screen: Nothing, until you turn it on in Settings.
 - Your computer at home: Only if you add a folder of it: the login you typed for it and the films you open. It stays inside your network.
-- Your other devices: Favourites, lists, reminders and what you watched, if you turn on syncing. Never your provider's login. Your own films only if you share them.
+- Your other devices: Favourites, lists, reminders, what you watched and the names of your viewers, if you turn on syncing. Never your provider's login. Your own films only if you share them.
 
 On your TV, your login is stored encrypted, with a key the TV makes and keeps. We don't have it, so we can't read it, reset it or hand it over. GitHub hosts the download and sees your IP address; we only see how many times each version was downloaded.
 
@@ -61,7 +62,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.15.0, 2026-12-31, SHA-256 9f34419b2302d582e4fa76c911de4ed0721eb7382b84ced1673a331b83c65d41)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 2.16.0, 2026-12-31, SHA-256 27a73c6aa5dddb68007197b35c10b22457ea69dd3a6bf836ab823eeaa07c5b50)
 
 ## How to connect
 
