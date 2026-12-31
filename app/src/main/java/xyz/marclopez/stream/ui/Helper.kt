@@ -72,12 +72,13 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     /** Opens [route] on top of where the viewer was. */
     fun go(route: Route?, prepare: (ScreenMemory) -> Unit = {}) { back(); if (route != null) { nav.push(route); prepare(nav.top.memory) } }
 
+    fun greet() = open(Shown.Greet)
     /** Somebody new has nothing to compare with, so the news count as told too. */
-    fun greet() { prefs.tips = "done"; prefs.news = NEWS; open(Shown.Greet) }
+    private fun met() { if (prefs.tips == "due") { prefs.tips = "done"; prefs.news = NEWS } }
     /** [topic] is where the viewer is, and comes first. */
     fun menu(has: Has, topic: String? = null) { this.has = has; here = topic; open(Shown.Menu) }
     fun topic(id: String) = open(Shown.Topic(id))
-    fun tour(has: Has) { this.has = has; val l = tour(has, touch); if (l.isEmpty()) leave() else open(Shown.Walk(l, 0, true)) }
+    fun tour(has: Has) { met(); this.has = has; val l = tour(has, touch); if (l.isEmpty()) leave() else open(Shown.Walk(l, 0, true)) }
     fun show(h: Help) { val l = helps(h.topic).ifEmpty { listOf(h) }; open(Shown.Walk(l, l.indexOf(h).coerceAtLeast(0), false)) }
     fun next() { val s = now as? Shown.Walk ?: return; if (!s.last) open(s.copy(at = s.at + 1)) else if (s.tour) leave() else end() }
     fun no() = leave()
@@ -87,6 +88,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     fun drop() { now = null; before = null }
 
     private fun leave() {
+        met()
         back()
         if (!inMenu) return end()
         // Before the goodbye is read, so that it is not said twice.

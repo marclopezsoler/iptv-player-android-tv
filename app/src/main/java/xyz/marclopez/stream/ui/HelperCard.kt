@@ -4,8 +4,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -19,9 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.paint
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
@@ -32,10 +36,14 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import xyz.marclopez.stream.R
 
 private val Lens = Color(0xFF22C7FF)
@@ -53,6 +61,26 @@ fun Modifier.pointedAt(key: String, held: Boolean): Modifier = composed {
     LaunchedEffect(Unit) { if (helper.step?.key != FIRST) view.bringIntoView() }
     DisposableEffect(Unit) { onDispose { helper.gone(key) } }
     bringIntoViewRequester(view).onGloballyPositioned { helper.report(key, it.boundsInRoot()) }
+}
+
+/** The ball beside the menu. [tab] is where the viewer is: its topic comes first. */
+@Composable
+fun MenuBall(tab: Tab, modifier: Modifier, onFocus: (Boolean) -> Unit = {}) {
+    val app = LocalApp.current; val helper = LocalHelper.current ?: return; val p = LocalProfile.current
+    val scope = rememberCoroutineScope()
+    var focused by remember { mutableStateOf(false) }
+    val lit = animateFloatAsState(if (focused) 1f else 0f, Follow, label = "ball")
+    val name = stringResource(R.string.help)
+    // Painted, not an Image: that one would make the bar as tall as the picture.
+    Box(
+        modifier.semantics { contentDescription = name }.graphicsLayer { scaleX = 1 + .14f * lit.value; scaleY = scaleX }
+            .onFocusChanged { if (it.isFocused != focused) { focused = it.isFocused; onFocus(focused) } }
+            .drawBehind { if (lit.value > .01f) drawCircle(Ink.hi, size.minDimension / 2 + 3.dp.toPx(), alpha = lit.value.coerceIn(0f, 1f), style = Stroke(2.dp.toPx())) }
+            .clickable(remember { MutableInteractionSource() }, null, role = Role.Button) {
+                scope.launch { helper.menu(app.repo.dao.has(p, System.currentTimeMillis()), when (tab) { Tab.LIVE -> "live"; Tab.SEARCH -> "find"; else -> null }) }
+            }
+            .paint(painterResource(R.drawable.ball), sizeToIntrinsics = false),
+    )
 }
 
 private fun topicName(id: String) = when (id) {

@@ -158,7 +158,8 @@ class HelperTest {
     @Test fun whoeverHadStreamGetsTheBallWithoutTheGreeting() {
         val old = prefs().apply { tips = "done" }; assertFalse(helper(old).greets); assertTrue(helper(old).inMenu)
         val new = prefs().apply { tips = "due" }; assertTrue(helper(new).greets)
-        helper(new).greet(); assertFalse("only once", helper(new).greets)
+        helper(new).greet(); assertTrue("the app was closed before an answer", helper(new).greets)
+        helper(new).apply { greet(); know(everything); press(0) }; assertFalse("only until answered", helper(new).greets)
         assertEquals("nothing is news to somebody new", NEWS, new.news)
     }
 

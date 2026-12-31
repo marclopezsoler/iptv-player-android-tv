@@ -141,7 +141,9 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
         } }
         // It stays in its place while somebody types: the keyboard covers it and uncovers it again.
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(PhoneBar + 24.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xD9060608)))))
-        Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(50.dp).glass(25.dp).padding(4.dp)) {
+        val ball = LocalHelper.current?.inMenu == true
+        Row(Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp).padding(bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(50.dp), Arrangement.spacedBy(10.dp)) {
+          Row(Modifier.weight(1f).fillMaxHeight().pointedAt(MENU, false).glass(25.dp).padding(4.dp)) {
             for (t in tabs) {
                 val on = t == tab
                 val (icon, name) = when (t) {
@@ -152,6 +154,8 @@ fun PhoneMain(m: ScreenMemory, profiles: List<Profile>, onExit: () -> Unit) {
                     Sign(icon, stringResource(name), 23.dp, if (on) Ink.text else Color(0xB8FFFFFF))
                 }
             }
+          }
+          if (ball) MenuBall(tab, Modifier.size(50.dp))
         }
     }
 }

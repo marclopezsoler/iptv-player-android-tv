@@ -273,6 +273,7 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
                         Sign(icon, null, 21.dp, if (f) Ink.onHi else Ink.text); Words(stringResource(name), style = Type.label, color = if (f) Ink.onHi else Ink.text)
                     }
                 }
+                if (LocalHelper.current?.inMenu == true) MenuBall(Tab.HOME, Modifier.size(56.dp))
             }
             if (resume.isNotEmpty()) Box(Modifier.padding(top = 8.dp)) {
                 val name = stringResource(R.string.continue_watching)

@@ -172,6 +172,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             val helper = remember { Helper(app.prefs, nav, Hand.touch).also { h -> h.onNews = { hints.show(Hint.NEWS) } } }
             // Whose things it speaks of has changed.
             LaunchedEffect(profile?.id, app.prefs.closed) { helper.drop() }
+            // Somebody new is greeted at home, once there is something to show them.
+            val refreshing by app.repo.refresh.collectAsState()
+            val greet = helper.greets && profile != null && !app.prefs.closed && nav.top.route == Route.Main && refreshing.busy.isEmpty()
+            LaunchedEffect(greet) { if (greet) { delay(900); val h = app.repo.dao.has(profile!!, System.currentTimeMillis()); if (h.channels || h.films || h.series) { helper.know(h); helper.greet() } } }
             // One question at a time: after the greeting, and only once there is a picture to miss.
             val art = stringResource(R.string.outside_art); val artText = stringResource(R.string.outside_art_desc); val artYes = stringResource(R.string.art_load)
             val askArt = app.prefs.askArt && app.artHeld && app.prefs.tips == "done" && hints.now == null && helper.now == null && profile != null && !app.prefs.closed && nav.top.route == Route.Main
@@ -373,22 +377,30 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
         // One highlight slides from name to name.
         val spots = remember { mutableStateMapOf<Any, Rect>() }
         var hot by remember { mutableStateOf<Any?>(null) }
-        val spot = spots[if (inTabs) hot ?: tab else tab]
+        val helper = LocalHelper.current
+        val ball = helper?.inMenu == true
+        var onBall by remember { mutableStateOf(false) }
+        // It took the focus with it.
+        LaunchedEffect(ball) { if (!ball && onBall) { onBall = false; withFrameNanos { }; runCatching { requesters.getValue(tab).requestFocus() } } }
+        val spot = spots[if (inTabs && !onBall) hot ?: tab else tab]
         val x = remember(spot != null) { Animatable(spot?.left ?: 0f) }
         val w = remember(spot != null) { Animatable(spot?.width ?: 0f) }
         LaunchedEffect(spot) { if (spot != null) { launch { x.animateTo(spot.left, Follow) }; w.animateTo(spot.width, Follow) } }
-        val mark = glideState(if (inTabs) Ink.hi else Color(0x33FFFFFF))
+        val mark = glideState(if (inTabs && !onBall) Ink.hi else Color(0x33FFFFFF))
         if (bar) Row(
-            Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).padding(top = 13.dp, bottom = 15.dp).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }.glass().padding(4.dp)
-                .drawBehind { drawRoundRect(mark.value, Offset(x.value, 0f), Size(w.value, size.height), CornerRadius(size.height / 2)) }
+            Modifier.align(if (above) Alignment.TopCenter else Alignment.BottomCenter).padding(top = 13.dp, bottom = 15.dp).height(IntrinsicSize.Min).graphicsLayer { alpha = shown }.onFocusChanged { inTabs = it.hasFocus }
                 .onPreviewKeyEvent {
                     val away = it.key == Key.DirectionUp || it.key == Key.DirectionDown
                     if (away && it.type == KeyEventType.KeyDown) runCatching { content.requestFocus() }
                     away
                 },
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          Row(
+            Modifier.pointedAt(MENU, false).glass().padding(4.dp).drawBehind { drawRoundRect(mark.value, Offset(x.value, 0f), Size(w.value, size.height), CornerRadius(size.height / 2)) },
             horizontalArrangement = Arrangement.spacedBy(5.dp),
             verticalAlignment = Alignment.CenterVertically,
-        ) {
+          ) {
             val names = mapOf(Tab.HOME to R.string.home, Tab.FILMS to R.string.films, Tab.SERIES to R.string.series, Tab.LIVE to R.string.live, Tab.SEARCH to R.string.search, Tab.SETTINGS to R.string.settings)
             for (t in tabs) TabItem(requesters.getValue(t), t == tab, { spots[t] = it }, { hot = t }, stringResource(names.getValue(t)), if (t == Tab.SEARCH) Ph.Search else if (t == Tab.SETTINGS) Ph.Gear else null, {
                 if (tab != t) { tab = t; m.values["tab"] = t; atTop = true }
@@ -398,6 +410,8 @@ private fun Main(m: ScreenMemory, profiles: List<xyz.marclopez.stream.catalog.Pr
                 atTop = true
                 if (tab != t) go(t) else { if (t == Tab.SEARCH) typeNow.value = true else if (!runCatching { content.requestFocus() }.getOrDefault(false)) moved++ }
             }
+          }
+          if (ball) MenuBall(tab, Modifier.fillMaxHeight().aspectRatio(1f)) { onBall = it }
         }
     }
 }
