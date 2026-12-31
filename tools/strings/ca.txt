@@ -551,3 +551,9 @@ for_news|Tria quins espectadors tenen cada perfil. A Configuració > Perfils.
 open_as|Obre Stream com a
 open_as_any|Pregunta-ho cada vegada
 open_as_desc|Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.
+h_openas_tv|Tria't aquí i Stream deixa de preguntar qui mira. Només en aquest dispositiu.
+h_kids_tv|Afegeix aquí el teu fill o filla, tria'l i després «Infantil». Només veurà les categories que triïs.
+h_whose|Un perfil només per a alguns espectadors
+h_whose_tv|Tria un perfil aquí i després «Qui el pot fer servir». Qui estigui desactivat ja no el veu.
+h_who|Qui és qui
+h_who_tv|Diversos espectadors? Obre això als dos dispositius, tria l'altre, després «Espectadors», i relaciona les persones.

@@ -551,3 +551,9 @@ for_news|Izvēlieties, kuriem skatītājiem ir katrs profils. Skatiet Iestatīju
 open_as|Atvērt Stream kā
 open_as_any|Jautāt katru reizi
 open_as_desc|Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.
+h_openas_tv|Izvēlieties šeit sevi, un Stream vairs nejautās, kas skatās. Tikai šajā ierīcē.
+h_kids_tv|Pievienojiet šeit savu bērnu, izvēlieties viņu un tad “Bērniem”. Viņš redzēs tikai jūsu izvēlētās kategorijas.
+h_whose|Profils tikai dažiem skatītājiem
+h_whose_tv|Izvēlieties šeit profilu un tad “Kas to var lietot”. Kas ir izslēgts, to vairs neredz.
+h_who|Kurš ir kurš
+h_who_tv|Vairāki skatītāji? Atveriet šo abās ierīcēs, izvēlieties otru, tad “Skatītāji”, un savienojiet cilvēkus.

@@ -552,4 +552,10 @@
     <string name="open_as">Stream openen als</string>
     <string name="open_as_any">Elke keer vragen</string>
     <string name="open_as_desc">Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.</string>
+    <string name="h_openas_tv">Kies hier jezelf en Stream vraagt niet meer wie er kijkt. Alleen op dit apparaat.</string>
+    <string name="h_kids_tv">Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet alleen de categorieën die jij kiest.</string>
+    <string name="h_whose">Een profiel voor maar een paar kijkers</string>
+    <string name="h_whose_tv">Kies hier een profiel en dan ‘Wie het kan gebruiken’. Wie uitgeschakeld is, ziet het niet meer.</string>
+    <string name="h_who">Wie is wie</string>
+    <string name="h_who_tv">Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.</string>
 </resources>

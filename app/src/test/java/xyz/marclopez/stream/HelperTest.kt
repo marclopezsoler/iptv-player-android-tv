@@ -25,7 +25,7 @@ class HelperTest {
     @After fun tearDown() = db.close()
 
     private fun has(channels: Boolean = false, films: Boolean = false, series: Boolean = false, guide: Boolean = false, past: Boolean = false, login: Login = Login.XTREAM) = Has(channels, films, series, guide, past, login)
-    private val everything = has(true, true, true, true, true)
+    private val everything = has(true, true, true, true, true).copy(several = true)
     private fun ids(h: Has, touch: Boolean = false) = helps(h, touch).map { it.id }
 
     @Test fun onlyFilmsMeansNothingAboutChannels() {
@@ -37,8 +37,8 @@ class HelperTest {
     }
 
     @Test fun onlyFilmsStillHasATour() {
-        assertEquals(listOf("menu", "holdcard", "look", "send"), tour(has(films = true), false).map { it.id })
-        assertEquals(listOf("menu", "slide", "look", "send"), tour(has(films = true), true).map { it.id })
+        assertEquals(listOf("menu", "holdcard", "look", "viewers", "send"), tour(has(films = true), false).map { it.id })
+        assertEquals(listOf("menu", "slide", "look", "viewers", "send"), tour(has(films = true), true).map { it.id })
     }
 
     @Test fun channelsWithoutAGuideHaveNoReminders() {
@@ -53,9 +53,31 @@ class HelperTest {
         assertTrue("sync" in ids(has(channels = true)))
     }
 
-    @Test fun thereAre45AcrossBothDevices() {
+    @Test fun thereAre52AcrossBothDevices() {
         val l = listOf(everything, has(films = true, login = Login.FILES)).flatMap { ids(it, false) + ids(it, true) }.distinct()
-        assertEquals(45, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
+        assertEquals(52, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
+    }
+
+    @Test fun whatNeedsSeveralViewersWaitsForThem() {
+        val several = setOf("openas", "whose", "who"); val alone = ids(everything.copy(several = false))
+        assertEquals(emptyList<String>(), alone.filter { it in several }); assertTrue("they are how one begins", alone.containsAll(listOf("viewers", "kids", "viewerlock")))
+        assertTrue(ids(everything).containsAll(several)); assertFalse("a playlist is not synced", "who" in ids(everything.copy(login = Login.LINK)))
+    }
+
+    @Test fun aChildIsNotSentToSettings() {
+        for (touch in listOf(false, true)) {
+            val l = helps(everything.copy(kid = true), touch)
+            assertTrue(l.none { (if (touch) it.phone else it.tv)!!.at == Spot.SETTINGS || it.id == "hide" || it.topic == "viewers" }); assertTrue(l.any { it.id == "zap" })
+            assertTrue(tour(everything.copy(kid = true), touch).none { it.id == "viewers" })
+        }
+    }
+
+    @Test fun itKnowsWhoIsWatching() = runBlocking {
+        assertFalse(dao.has(profile, 1000).several)
+        dao.saveViewer(Viewer(0, "")); assertFalse(dao.has(profile, 1000).several)
+        dao.saveViewer(Viewer(5, "Sara", kids = true)); assertTrue(dao.has(profile, 1000).several)
+        val child = profile.copy(viewer = 5); assertFalse("the PIN was entered", dao.has(child, 1000).kid)
+        dao.saveGate(Gate(pin = "x", shut = true)); assertTrue(dao.has(child, 1000).kid); assertFalse(dao.has(profile, 1000).kid)
     }
 
     @Test fun everyHelpHasAStepForTheDeviceItIsShownOn() {

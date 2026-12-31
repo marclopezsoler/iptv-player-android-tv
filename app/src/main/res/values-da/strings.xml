@@ -552,4 +552,10 @@
     <string name="open_as">Åbn Stream som</string>
     <string name="open_as_any">Spørg hver gang</string>
     <string name="open_as_desc">Kun på denne enhed. En låst seer kræver stadig pinkoden.</string>
+    <string name="h_openas_tv">Vælg dig selv her, så holder Stream op med at spørge, hvem der ser. Kun på denne enhed.</string>
+    <string name="h_kids_tv">Tilføj dit barn her, vælg barnet og derefter “Til børn”. Det ser kun de kategorier, du vælger.</string>
+    <string name="h_whose">En profil kun til nogle seere</string>
+    <string name="h_whose_tv">Vælg en profil her og derefter “Hvem kan bruge den”. Den, der er slået fra, ser den ikke længere.</string>
+    <string name="h_who">Hvem er hvem</string>
+    <string name="h_who_tv">Flere seere? Åbn dette på begge enheder, vælg den anden, derefter “Seere”, og par personerne.</string>
 </resources>

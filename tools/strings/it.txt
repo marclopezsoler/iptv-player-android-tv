@@ -551,3 +551,9 @@ for_news|Scegli quali spettatori hanno ciascun profilo. In Impostazioni > Profil
 open_as|Apri Stream come
 open_as_any|Chiedi ogni volta
 open_as_desc|Solo su questo dispositivo. Uno spettatore bloccato richiede comunque il PIN.
+h_openas_tv|Scegli te stesso qui e Stream smette di chiedere chi sta guardando. Solo su questo dispositivo.
+h_kids_tv|Aggiungi qui tuo figlio o tua figlia, scegli il nome e poi «Per bambini». Vedrà solo le categorie che scegli.
+h_whose|Un profilo solo per alcuni spettatori
+h_whose_tv|Scegli un profilo qui e poi «Chi può usarlo». Chi è disattivato non lo vede più.
+h_who|Chi è chi
+h_who_tv|Più spettatori? Apri questo su entrambi i dispositivi, scegli l'altro, poi «Spettatori», e abbina le persone.

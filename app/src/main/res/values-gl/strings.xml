@@ -552,4 +552,10 @@
     <string name="open_as">Abrir Stream como</string>
     <string name="open_as_any">Preguntar sempre</string>
     <string name="open_as_desc">Só neste dispositivo. Un espectador bloqueado segue pedindo o PIN.</string>
+    <string name="h_openas_tv">Elíxete aquí e Stream deixa de preguntar quen está a ver. Só neste dispositivo.</string>
+    <string name="h_kids_tv">Engade aquí o teu fillo ou filla, elixe o seu nome e despois «Infantil». Só verá as categorías que elixas.</string>
+    <string name="h_whose">Un perfil só para algúns espectadores</string>
+    <string name="h_whose_tv">Elixe un perfil aquí e despois «Quen pode usalo». Quen estea desactivado deixa de velo.</string>
+    <string name="h_who">Quen é quen</string>
+    <string name="h_who_tv">Varios espectadores? Abre isto nos dous dispositivos, elixe o outro, despois «Espectadores», e emparella as persoas.</string>
 </resources>

@@ -551,3 +551,9 @@ for_news|Vali, millistel vaatajatel iga profiil on. Vaata: Seaded > Profiilid.
 open_as|Ava Stream vaatajana
 open_as_any|Küsi iga kord
 open_as_desc|Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.
+h_openas_tv|Vali siin iseennast ja Stream ei küsi enam, kes vaatab. Ainult selles seadmes.
+h_kids_tv|Lisa siia oma laps, vali ta ja seejärel „Lastele“. Ta näeb ainult sinu valitud kategooriaid.
+h_whose|Profiil ainult mõnele vaatajale
+h_whose_tv|Vali siin profiil ja seejärel „Kes saab kasutada“. Kes on välja lülitatud, see seda enam ei näe.
+h_who|Kes on kes
+h_who_tv|Mitu vaatajat? Ava see mõlemas seadmes, vali teine seade, seejärel „Vaatajad“, ja vii inimesed kokku.

@@ -552,4 +552,10 @@
     <string name="open_as">เปิด Stream ในชื่อ</string>
     <string name="open_as_any">ถามทุกครั้ง</string>
     <string name="open_as_desc">เฉพาะอุปกรณ์นี้ ผู้ชมที่ล็อกไว้ยังต้องใช้ PIN</string>
+    <string name="h_openas_tv">เลือกตัวคุณที่นี่ แล้ว Stream จะเลิกถามว่าใครกำลังดู เฉพาะอุปกรณ์นี้</string>
+    <string name="h_kids_tv">เพิ่มลูกของคุณที่นี่ เลือกชื่อ แล้วเลือก “สำหรับเด็ก” ลูกจะเห็นเฉพาะหมวดหมู่ที่คุณเลือก</string>
+    <string name="h_whose">โปรไฟล์สำหรับผู้ชมบางคนเท่านั้น</string>
+    <string name="h_whose_tv">เลือกโปรไฟล์ที่นี่ แล้วเลือก “ใครใช้ได้บ้าง” คนที่ปิดไว้จะไม่เห็นโปรไฟล์นี้อีก</string>
+    <string name="h_who">ใครเป็นใคร</string>
+    <string name="h_who_tv">มีผู้ชมหลายคนใช่ไหม เปิดส่วนนี้บนทั้งสองอุปกรณ์ เลือกอีกเครื่อง แล้วเลือก “ผู้ชม” จากนั้นจับคู่แต่ละคน</string>
 </resources>

@@ -551,3 +551,9 @@ for_news|Valitse, millä katsojilla kukin profiili on. Katso Asetukset > Profiil
 open_as|Avaa Stream katsojana
 open_as_any|Kysy joka kerta
 open_as_desc|Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.
+h_openas_tv|Valitse tästä itsesi, niin Stream ei enää kysy, kuka katsoo. Vain tällä laitteella.
+h_kids_tv|Lisää lapsesi tähän, valitse hänet ja sitten ”Lapsille”. Hän näkee vain valitsemasi luokat.
+h_whose|Profiili vain joillekin katsojille
+h_whose_tv|Valitse tästä profiili ja sitten ”Kuka voi käyttää”. Se, joka on pois päältä, ei enää näe sitä.
+h_who|Kuka on kuka
+h_who_tv|Useita katsojia? Avaa tämä molemmilla laitteilla, valitse toinen laite, sitten ”Katsojat”, ja yhdistä henkilöt.

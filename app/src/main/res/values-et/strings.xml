@@ -552,4 +552,10 @@
     <string name="open_as">Ava Stream vaatajana</string>
     <string name="open_as_any">Küsi iga kord</string>
     <string name="open_as_desc">Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.</string>
+    <string name="h_openas_tv">Vali siin iseennast ja Stream ei küsi enam, kes vaatab. Ainult selles seadmes.</string>
+    <string name="h_kids_tv">Lisa siia oma laps, vali ta ja seejärel „Lastele“. Ta näeb ainult sinu valitud kategooriaid.</string>
+    <string name="h_whose">Profiil ainult mõnele vaatajale</string>
+    <string name="h_whose_tv">Vali siin profiil ja seejärel „Kes saab kasutada“. Kes on välja lülitatud, see seda enam ei näe.</string>
+    <string name="h_who">Kes on kes</string>
+    <string name="h_who_tv">Mitu vaatajat? Ava see mõlemas seadmes, vali teine seade, seejärel „Vaatajad“, ja vii inimesed kokku.</string>
 </resources>

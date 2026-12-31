@@ -551,3 +551,9 @@ for_news|Aukeratu zein ikuslek duten profil bakoitza. Hemen: Ezarpenak > Profila
 open_as|Ireki Stream honela
 open_as_any|Galdetu beti
 open_as_desc|Gailu honetan bakarrik. Blokeatutako ikusle batek PINa behar du oraindik.
+h_openas_tv|Aukeratu zeure burua hemen, eta Stream-ek ez du gehiago galdetuko nor ari den ikusten. Gailu honetan bakarrik.
+h_kids_tv|Gehitu hemen zure umea, aukeratu eta gero «Haurrentzat». Zuk aukeratutako kategoriak bakarrik ikusiko ditu.
+h_whose|Ikusle batzuentzako profila bakarrik
+h_whose_tv|Aukeratu profil bat hemen eta gero «Nork erabil dezakeen». Desaktibatuta dagoenak ez du gehiago ikusiko.
+h_who|Nor da nor
+h_who_tv|Hainbat ikusle? Ireki hau bi gailuetan, aukeratu bestea, gero «Ikusleak», eta lotu pertsonak.

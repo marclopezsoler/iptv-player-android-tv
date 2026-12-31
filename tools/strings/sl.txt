@@ -551,3 +551,9 @@ for_news|Izberite, kateri gledalci imajo posamezen profil. V Nastavitve > Profil
 open_as|Odpri Stream kot
 open_as_any|Vprašaj vsakič
 open_as_desc|Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.
+h_openas_tv|Izberite tukaj sebe in Stream ne sprašuje več, kdo gleda. Samo v tej napravi.
+h_kids_tv|Dodajte tukaj svojega otroka, izberite ga in nato »Za otroke«. Vidi samo kategorije, ki jih izberete.
+h_whose|Profil samo za nekatere gledalce
+h_whose_tv|Izberite tukaj profil in nato »Kdo ga lahko uporablja«. Kdor je izklopljen, ga ne vidi več.
+h_who|Kdo je kdo
+h_who_tv|Več gledalcev? Odprite to v obeh napravah, izberite drugo, nato »Gledalci«, in povežite osebe.

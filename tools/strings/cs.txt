@@ -551,3 +551,9 @@ for_news|Vyberte, kteří diváci mají který profil. V Nastavení > Profily.
 open_as|Otevřít Stream jako
 open_as_any|Pokaždé se zeptat
 open_as_desc|Jen na tomto zařízení. Zamčený divák stále vyžaduje PIN.
+h_openas_tv|Vyberte zde sebe a Stream se přestane ptát, kdo se dívá. Jen na tomto zařízení.
+h_kids_tv|Přidejte zde své dítě, vyberte ho a pak „Pro děti“. Uvidí jen kategorie, které zvolíte.
+h_whose|Profil jen pro některé diváky
+h_whose_tv|Vyberte zde profil a pak „Kdo ho může používat“. Kdo je vypnutý, už ho neuvidí.
+h_who|Kdo je kdo
+h_who_tv|Více diváků? Otevřete toto na obou zařízeních, vyberte to druhé, pak „Diváci“ a spárujte osoby.

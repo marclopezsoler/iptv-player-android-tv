@@ -551,3 +551,9 @@ for_news|Velg hvilke seere som har hver profil. I Innstillinger > Profiler.
 open_as|Åpne Stream som
 open_as_any|Spør hver gang
 open_as_desc|Bare på denne enheten. En låst seer krever fortsatt PIN-koden.
+h_openas_tv|Velg deg selv her, så slutter Stream å spørre hvem som ser. Bare på denne enheten.
+h_kids_tv|Legg til barnet ditt her, velg det og deretter «For barn». Det ser bare kategoriene du velger.
+h_whose|En profil bare for noen seere
+h_whose_tv|Velg en profil her og deretter «Hvem kan bruke den». Den som er slått av, ser den ikke lenger.
+h_who|Hvem er hvem
+h_who_tv|Flere seere? Åpne dette på begge enhetene, velg den andre, deretter «Seere», og koble sammen personene.

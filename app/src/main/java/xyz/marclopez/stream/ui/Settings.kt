@@ -139,7 +139,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 val only = if (whose.size == viewers.size) null else stringResource(R.string.only_for, whose.map { called(it.name) }.joinToString(", "))
                 // The full sentences speak of a TV.
                 val safe = if (Hand.touch) listOf("https", "http").firstOrNull { x.base.startsWith("$it://") }?.uppercase() else if (x.base.startsWith("http://")) stringResource(R.string.not_encrypted) else if (x.base.startsWith("https://")) stringResource(R.string.encrypted) else null
-                Setting(m, "p${x.id}", x.title(), meta(stringResource(x.login.label), safe, only), if (x.id == p.id) stringResource(R.string.in_use) else "", icon = x.login.icon) { open = if (open == x.id) null else x.id; m.values["open"] = open }
+                Setting(m, "source${x.id}", x.title(), meta(stringResource(x.login.label), safe, only), if (x.id == p.id) stringResource(R.string.in_use) else "", icon = x.login.icon) { open = if (open == x.id) null else x.id; m.values["open"] = open }
                 if (open == x.id) {
                     // Entered at its first button, never at the nearest one, which is Delete.
                     val first = remember { androidx.compose.ui.focus.FocusRequester() }

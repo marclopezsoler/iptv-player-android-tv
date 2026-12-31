@@ -551,3 +551,9 @@ for_news|Choose which viewers have each one. In Settings > Profiles.
 open_as|Open Stream as
 open_as_any|Ask every time
 open_as_desc|On this device only. A locked viewer still needs the PIN.
+h_openas_tv|Choose yourself here and Stream stops asking who is watching. Only on this device.
+h_kids_tv|Add your child here, choose them, then “For kids”. They see only the categories you pick.
+h_whose|A profile for some viewers only
+h_whose_tv|Choose a profile here, then “Who can use it”. Whoever is switched off no longer sees it.
+h_who|Who is who
+h_who_tv|Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.

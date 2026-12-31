@@ -552,4 +552,10 @@
     <string name="open_as">Mở Stream với tư cách</string>
     <string name="open_as_any">Hỏi mỗi lần</string>
     <string name="open_as_desc">Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.</string>
+    <string name="h_openas_tv">Chọn chính bạn ở đây và Stream sẽ không hỏi ai đang xem nữa. Chỉ trên thiết bị này.</string>
+    <string name="h_kids_tv">Thêm con bạn ở đây, chọn tên của bé, rồi chọn “Cho trẻ em”. Bé chỉ thấy các danh mục bạn chọn.</string>
+    <string name="h_whose">Hồ sơ chỉ dành cho một số người xem</string>
+    <string name="h_whose_tv">Chọn một hồ sơ ở đây, rồi chọn “Ai có thể dùng”. Người bị tắt sẽ không còn thấy hồ sơ đó.</string>
+    <string name="h_who">Ai là ai</string>
+    <string name="h_who_tv">Có nhiều người xem? Mở mục này trên cả hai thiết bị, chọn thiết bị kia, rồi “Người xem”, và ghép từng người.</string>
 </resources>

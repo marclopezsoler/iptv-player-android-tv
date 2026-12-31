@@ -89,7 +89,7 @@ fun MenuBall(tab: Tab, modifier: Modifier, onFocus: (Boolean) -> Unit = {}) {
 
 private fun topicName(id: String) = when (id) {
     "start" -> R.string.topic_start; "live" -> R.string.topic_live; "player" -> R.string.topic_player; "multi" -> R.string.topic_multi; "find" -> R.string.topic_find
-    "yours" -> R.string.topic_yours; "files" -> R.string.topic_files; "devices" -> R.string.topic_devices; "private" -> R.string.topic_private; else -> R.string.topic_trouble
+    "yours" -> R.string.topic_yours; "viewers" -> R.string.viewers; "files" -> R.string.topic_files; "devices" -> R.string.topic_devices; "private" -> R.string.topic_private; else -> R.string.topic_trouble
 }
 
 /** The ball with what it has to say, over whatever is on screen. [held]: something has the focus, without which no key arrives. */

@@ -551,3 +551,9 @@ for_news|Veldu hvaða áhorfendur hafa hvern prófíl. Í Stillingar > Prófíla
 open_as|Opna Stream sem
 open_as_any|Spyrja í hvert sinn
 open_as_desc|Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.
+h_openas_tv|Veldu þig hér og Stream hættir að spyrja hver er að horfa. Aðeins í þessu tæki.
+h_kids_tv|Bættu barninu þínu við hér, veldu það og síðan „Fyrir börn“. Það sér aðeins flokkana sem þú velur.
+h_whose|Prófíll aðeins fyrir suma áhorfendur
+h_whose_tv|Veldu prófíl hér og síðan „Hver má nota hann“. Sá sem slökkt er á sér hann ekki lengur.
+h_who|Hver er hver
+h_who_tv|Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.

@@ -552,4 +552,10 @@
     <string name="open_as">Otvoriť Stream ako</string>
     <string name="open_as_any">Vždy sa opýtať</string>
     <string name="open_as_desc">Iba na tomto zariadení. Zamknutý divák stále vyžaduje PIN.</string>
+    <string name="h_openas_tv">Vyberte tu seba a Stream sa prestane pýtať, kto pozerá. Iba na tomto zariadení.</string>
+    <string name="h_kids_tv">Pridajte tu svoje dieťa, vyberte ho a potom „Pre deti“. Uvidí len kategórie, ktoré zvolíte.</string>
+    <string name="h_whose">Profil len pre niektorých divákov</string>
+    <string name="h_whose_tv">Vyberte tu profil a potom „Kto ho môže používať“. Kto je vypnutý, už ho neuvidí.</string>
+    <string name="h_who">Kto je kto</string>
+    <string name="h_who_tv">Viac divákov? Otvorte toto na oboch zariadeniach, vyberte to druhé, potom „Diváci“ a spárujte osoby.</string>
 </resources>

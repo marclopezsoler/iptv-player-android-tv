@@ -552,4 +552,10 @@
     <string name="open_as">Atvērt Stream kā</string>
     <string name="open_as_any">Jautāt katru reizi</string>
     <string name="open_as_desc">Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.</string>
+    <string name="h_openas_tv">Izvēlieties šeit sevi, un Stream vairs nejautās, kas skatās. Tikai šajā ierīcē.</string>
+    <string name="h_kids_tv">Pievienojiet šeit savu bērnu, izvēlieties viņu un tad “Bērniem”. Viņš redzēs tikai jūsu izvēlētās kategorijas.</string>
+    <string name="h_whose">Profils tikai dažiem skatītājiem</string>
+    <string name="h_whose_tv">Izvēlieties šeit profilu un tad “Kas to var lietot”. Kas ir izslēgts, to vairs neredz.</string>
+    <string name="h_who">Kurš ir kurš</string>
+    <string name="h_who_tv">Vairāki skatītāji? Atveriet šo abās ierīcēs, izvēlieties otru, tad “Skatītāji”, un savienojiet cilvēkus.</string>
 </resources>

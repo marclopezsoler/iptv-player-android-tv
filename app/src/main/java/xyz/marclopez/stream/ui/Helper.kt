@@ -54,6 +54,8 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     val words: Int? get() = when ((now as? Shown.Walk)?.help?.id) {
         "menu" -> if (!touch && !below()) R.string.h_menu_tv_any else step?.text
         "pin" -> if (has?.channels == false) R.string.h_pin_films else step?.text
+        // Older versions of Android ask before every update.
+        "update" -> if (android.os.Build.VERSION.SDK_INT < 31) R.string.auto_update_tell else step?.text
         "remind" -> if (!touch && !synced()) R.string.h_remind_tv_alone else step?.text
         else -> step?.text
     }

@@ -551,3 +551,9 @@ for_news|Her profilin hangi izleyicilerde olacağını seçin. Yeri: Ayarlar > P
 open_as|Stream'i şu izleyiciyle aç
 open_as_any|Her seferinde sor
 open_as_desc|Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.
+h_openas_tv|Burada kendinizi seçin, Stream artık kimin izlediğini sormaz. Yalnızca bu cihazda.
+h_kids_tv|Çocuğunuzu buraya ekleyin, onu ve ardından “Çocuklar için” seçeneğini seçin. Yalnızca seçtiğiniz kategorileri görür.
+h_whose|Yalnızca bazı izleyiciler için profil
+h_whose_tv|Burada bir profil, ardından “Kimler kullanabilir” seçeneğini seçin. Kapalı olan kişi artık onu görmez.
+h_who|Kim kimdir
+h_who_tv|Birden fazla izleyici mi var? Bunu iki cihazda da açın, diğerini, ardından “İzleyiciler” seçeneğini seçin ve kişileri eşleştirin.

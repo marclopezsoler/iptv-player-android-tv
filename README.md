@@ -152,7 +152,8 @@ If something stops it, the card says why, and that nothing changed. After a "no"
 A new device greets you with a ball in 3D glasses beside the menu. Press it for a short tour, or choose a topic.
 
 - **It takes you there.** The app opens the real screen, darkens the rest and rings the button it is talking about. For keys nobody finds alone, such as holding OK for the last channel, it waits until you try.
-- **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. The app looks at the catalogue on the device and asks nobody.
+- **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. For a child, nothing that needs Settings. The app looks at the catalogue on the device and asks nobody.
+- **New in 3.1.1:** a topic about viewers, with the PIN, viewers for kids, profiles for some viewers only, who is who and "Open Stream as", and a step about updating by itself. If the ball has already left your menu, find them in Settings > Help.
 - **Once per device.** After the tour, or if you say no, the ball leaves the menu for good. It stays in Settings > Help, with every topic, as often as you like.
 - **No step is left out.** If a step cannot be shown, because a channel does not play or the account allows no second picture, the ball tells it on a plain background. Each step has a button back to the one before.
 - **Close it any time** with the remote's Back or the cross. On a TV, press Up from the first line of a list to reach the cross.

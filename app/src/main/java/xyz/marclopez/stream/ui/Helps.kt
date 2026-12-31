@@ -7,10 +7,10 @@ import xyz.marclopez.stream.ui.Try.*
 import xyz.marclopez.stream.ui.Need.*
 
 /** What a profile must have for a help to make sense. */
-enum class Need { ANY, CHANNELS, TITLES, SERIES, GUIDE, PAST, FILES, SYNC, XTREAM, SOURCE }
+enum class Need { ANY, CHANNELS, TITLES, SERIES, GUIDE, PAST, FILES, SYNC, XTREAM, SOURCE, SEVERAL, SEVERAL_SYNC }
 
-/** What there is to see right now: nothing hidden, nothing behind the PIN. */
-data class Has(val channels: Boolean, val films: Boolean, val series: Boolean, val guide: Boolean, val past: Boolean, val login: Login)
+/** What there is to see right now: nothing hidden, nothing behind the PIN. [several]: there are viewers to choose from. [kid]: a child is watching, who finds next to nothing in Settings. */
+data class Has(val channels: Boolean, val films: Boolean, val series: Boolean, val guide: Boolean, val past: Boolean, val login: Login, val several: Boolean = false, val kid: Boolean = false)
 
 operator fun Has.contains(n: Need): Boolean = when (n) {
     ANY -> true
@@ -23,12 +23,14 @@ operator fun Has.contains(n: Need): Boolean = when (n) {
     SYNC -> login != Login.LINK && login != Login.FILE
     XTREAM -> login == Login.XTREAM
     SOURCE -> login != Login.FILES
+    SEVERAL -> several
+    SEVERAL_SYNC -> several && SYNC in this
 }
 
 /** From the catalogue on the device; nobody is asked. */
 suspend fun CatalogDao.has(p: Profile, now: Long): Has {
-    val channels = any(p.id, Kind.LIVE)
-    return Has(channels, any(p.id, Kind.MOVIE), any(p.id, Kind.SERIES), channels && anyComing(p.id, Kind.LIVE, now), channels && p.login == Login.XTREAM && anyPast(p.id, Kind.LIVE), p.login)
+    val channels = any(p.id, Kind.LIVE); val viewers = viewers()
+    return Has(channels, any(p.id, Kind.MOVIE), any(p.id, Kind.SERIES), channels && anyComing(p.id, Kind.LIVE, now), channels && p.login == Login.XTREAM && anyPast(p.id, Kind.LIVE), p.login, viewers.size > 1, gate()?.shut == true && viewers.any { it.id == p.viewer && it.kids })
 }
 
 /** Where a help is shown. */
@@ -91,6 +93,14 @@ val HELPS: List<Help> = listOf(
     set("subsize", "yours", R.string.h_subsize, R.string.h_subsize_tv, R.string.h_subsize_ph, "playback", "size"),
     Help("shelf", "yours", R.string.h_shelf, Pointer(R.string.h_shelf_tv, Spot.SETTINGS, "shelf", "privacy"), null),
 
+    // The main viewer is always there, and cannot be for kids.
+    set("viewers", "viewers", R.string.viewers, R.string.viewers_desc, R.string.viewers_desc, "viewers", "addViewer", tour = always),
+    set("openas", "viewers", R.string.open_as, R.string.h_openas_tv, R.string.h_openas_tv, "viewers", "openAs", SEVERAL),
+    set("viewerlock", "viewers", R.string.pin_lock_it, R.string.viewer_lock_desc, R.string.viewer_lock_desc, "viewers", "v0"),
+    set("kids", "viewers", R.string.kids, R.string.h_kids_tv, R.string.h_kids_tv, "viewers", "addViewer"),
+    set("whose", "viewers", R.string.h_whose, R.string.h_whose_tv, R.string.h_whose_tv, "profiles", "source*", SEVERAL),
+    set("who", "viewers", R.string.h_who, R.string.h_who_tv, R.string.h_who_tv, "playback", "sync", SEVERAL_SYNC),
+
     set("addfiles", "files", R.string.h_addfiles, R.string.h_addfiles_tv, R.string.h_addfiles_ph, "profiles", "add"),
     set("sharefiles", "files", R.string.h_sharefiles, R.string.h_sharefiles_tv, R.string.h_sharefiles_ph, "catalogue", "places", Need.FILES),
 
@@ -103,6 +113,8 @@ val HELPS: List<Help> = listOf(
     set("pin", "private", R.string.h_pin, R.string.h_pin_tv, R.string.h_pin_tv, "privacy", "pin"),
     set("clear", "private", R.string.h_clear, R.string.h_clear_tv, R.string.h_clear_tv, "privacy", "clear"),
     set("art", "private", R.string.h_art, R.string.h_art_tv, R.string.h_art_tv, "privacy", "art"),
+
+    set("update", "devices", R.string.auto_update, R.string.auto_update_note, R.string.auto_update_note, "about", "auto"),
 
     set("busy", "trouble", R.string.h_busy, R.string.h_busy_tv, R.string.h_busy_tv, "profiles", "close", XTREAM),
     set("sound", "trouble", R.string.h_sound, R.string.h_sound_tv, R.string.h_sound_tv, "playback", "decode"),
@@ -140,5 +152,8 @@ suspend fun CatalogDao.routeTo(at: Spot, h: Help, p: Profile, now: Long, load: s
     }
 }
 
-fun helps(has: Has, touch: Boolean): List<Help> = HELPS.filter { it.need in has && (if (touch) it.phone else it.tv) != null }
+fun helps(has: Has, touch: Boolean): List<Help> = HELPS.filter { h ->
+    val at = (if (touch) h.phone else h.tv)?.at
+    h.need in has && at != null && !(has.kid && (at == Spot.SETTINGS || h.id == "hide"))
+}
 fun tour(has: Has, touch: Boolean): List<Help> = helps(has, touch).filter { it.tour(has) }

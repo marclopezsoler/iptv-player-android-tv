@@ -553,4 +553,10 @@
     <string name="open_as">Open Stream as</string>
     <string name="open_as_any">Ask every time</string>
     <string name="open_as_desc">On this device only. A locked viewer still needs the PIN.</string>
+    <string name="h_openas_tv">Choose yourself here and Stream stops asking who is watching. Only on this device.</string>
+    <string name="h_kids_tv">Add your child here, choose them, then “For kids”. They see only the categories you pick.</string>
+    <string name="h_whose">A profile for some viewers only</string>
+    <string name="h_whose_tv">Choose a profile here, then “Who can use it”. Whoever is switched off no longer sees it.</string>
+    <string name="h_who">Who is who</string>
+    <string name="h_who_tv">Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.</string>
 </resources>

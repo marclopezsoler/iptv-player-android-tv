@@ -552,4 +552,10 @@
     <string name="open_as">Stream öffnen als</string>
     <string name="open_as_any">Jedes Mal fragen</string>
     <string name="open_as_desc">Nur auf diesem Gerät. Ein gesperrter Zuschauer braucht weiterhin die PIN.</string>
+    <string name="h_openas_tv">Wähle hier dich selbst, und Stream fragt nicht mehr, wer schaut. Nur auf diesem Gerät.</string>
+    <string name="h_kids_tv">Füge hier dein Kind hinzu, wähle es aus und dann „Für Kinder“. Es sieht nur die Kategorien, die du aussuchst.</string>
+    <string name="h_whose">Ein Profil nur für manche Zuschauer</string>
+    <string name="h_whose_tv">Wähle hier ein Profil und dann „Wer es nutzen kann“. Wer ausgeschaltet ist, sieht es nicht mehr.</string>
+    <string name="h_who">Wer ist wer</string>
+    <string name="h_who_tv">Mehrere Zuschauer? Öffne das auf beiden Geräten, wähle das andere, dann „Zuschauer“, und ordne die Personen zu.</string>
 </resources>

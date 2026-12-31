@@ -551,3 +551,9 @@ for_news|Choisissez quels spectateurs ont chaque profil. Dans Réglages > Profil
 open_as|Ouvrir Stream en tant que
 open_as_any|Demander à chaque fois
 open_as_desc|Sur cet appareil seulement. Un spectateur verrouillé demande toujours le code PIN.
+h_openas_tv|Choisissez-vous ici et Stream ne demande plus qui regarde. Sur cet appareil seulement.
+h_kids_tv|Ajoutez votre enfant ici, choisissez-le, puis « Pour enfants ». Il ne voit que les catégories que vous choisissez.
+h_whose|Un profil pour certains spectateurs seulement
+h_whose_tv|Choisissez un profil ici, puis « Qui peut l'utiliser ». Toute personne désactivée ne le voit plus.
+h_who|Qui est qui
+h_who_tv|Plusieurs spectateurs ? Ouvrez ceci sur les deux appareils, choisissez l'autre, puis « Spectateurs », et associez les personnes.

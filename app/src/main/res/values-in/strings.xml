@@ -552,4 +552,10 @@
     <string name="open_as">Buka Stream sebagai</string>
     <string name="open_as_any">Selalu tanyakan</string>
     <string name="open_as_desc">Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.</string>
+    <string name="h_openas_tv">Pilih diri Anda di sini dan Stream tidak lagi bertanya siapa yang menonton. Hanya di perangkat ini.</string>
+    <string name="h_kids_tv">Tambahkan anak Anda di sini, pilih namanya, lalu “Untuk anak”. Ia hanya melihat kategori yang Anda pilih.</string>
+    <string name="h_whose">Profil untuk sebagian penonton saja</string>
+    <string name="h_whose_tv">Pilih profil di sini, lalu “Siapa yang bisa memakainya”. Yang dinonaktifkan tidak melihatnya lagi.</string>
+    <string name="h_who">Siapa itu siapa</string>
+    <string name="h_who_tv">Ada beberapa penonton? Buka ini di kedua perangkat, pilih perangkat lainnya, lalu “Penonton”, dan cocokkan orangnya.</string>
 </resources>

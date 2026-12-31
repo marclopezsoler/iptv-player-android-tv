@@ -551,3 +551,9 @@ for_news|Pilih penonton mana yang memiliki setiap profil. Di Setelan > Profil.
 open_as|Buka Stream sebagai
 open_as_any|Selalu tanyakan
 open_as_desc|Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.
+h_openas_tv|Pilih diri Anda di sini dan Stream tidak lagi bertanya siapa yang menonton. Hanya di perangkat ini.
+h_kids_tv|Tambahkan anak Anda di sini, pilih namanya, lalu “Untuk anak”. Ia hanya melihat kategori yang Anda pilih.
+h_whose|Profil untuk sebagian penonton saja
+h_whose_tv|Pilih profil di sini, lalu “Siapa yang bisa memakainya”. Yang dinonaktifkan tidak melihatnya lagi.
+h_who|Siapa itu siapa
+h_who_tv|Ada beberapa penonton? Buka ini di kedua perangkat, pilih perangkat lainnya, lalu “Penonton”, dan cocokkan orangnya.

@@ -551,3 +551,9 @@ for_news|Piliin kung sinong mga manonood ang may bawat profile. Nasa Mga Setting
 open_as|Buksan ang Stream bilang
 open_as_any|Magtanong palagi
 open_as_desc|Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.
+h_openas_tv|Piliin ang sarili mo rito at hindi na magtatanong ang Stream kung sino ang nanonood. Sa device na ito lang.
+h_kids_tv|Idagdag dito ang anak mo, piliin siya, saka ang “Pambata”. Mga kategoryang pinili mo lang ang makikita niya.
+h_whose|Profile para sa ilang manonood lang
+h_whose_tv|Pumili ng profile dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.
+h_who|Sino ang sino
+h_who_tv|Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.

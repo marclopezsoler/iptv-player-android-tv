@@ -551,3 +551,9 @@ for_news|Välj vilka tittare som har varje profil. I Inställningar > Profiler.
 open_as|Öppna Stream som
 open_as_any|Fråga varje gång
 open_as_desc|Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.
+h_openas_tv|Välj dig själv här så slutar Stream fråga vem som tittar. Bara på den här enheten.
+h_kids_tv|Lägg till ditt barn här, välj det och sedan ”För barn”. Det ser bara kategorierna du väljer.
+h_whose|En profil bara för vissa tittare
+h_whose_tv|Välj en profil här och sedan ”Vem som kan använda den”. Den som är avstängd ser den inte längre.
+h_who|Vem är vem
+h_who_tv|Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.

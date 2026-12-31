@@ -552,4 +552,10 @@
     <string name="open_as">Otwieraj Stream jako</string>
     <string name="open_as_any">Pytaj za każdym razem</string>
     <string name="open_as_desc">Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.</string>
+    <string name="h_openas_tv">Wybierz tu siebie, a Stream przestanie pytać, kto ogląda. Tylko na tym urządzeniu.</string>
+    <string name="h_kids_tv">Dodaj tu swoje dziecko, wybierz je, a potem „Dla dzieci”. Zobaczy tylko wybrane przez ciebie kategorie.</string>
+    <string name="h_whose">Profil tylko dla niektórych widzów</string>
+    <string name="h_whose_tv">Wybierz tu profil, a potem „Kto może go używać”. Kto jest wyłączony, już go nie widzi.</string>
+    <string name="h_who">Kto jest kim</string>
+    <string name="h_who_tv">Kilku widzów? Otwórz to na obu urządzeniach, wybierz drugie, potem „Widzowie”, i dopasuj osoby.</string>
 </resources>

@@ -551,3 +551,9 @@ for_news|Válaszd ki, melyik profil melyik nézőké. Itt: Beállítások > Prof
 open_as|Stream megnyitása mint
 open_as_any|Kérdezze meg mindig
 open_as_desc|Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.
+h_openas_tv|Válaszd ki itt magadat, és a Stream nem kérdezi többé, ki nézi. Csak ezen az eszközön.
+h_kids_tv|Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csak az általad kiválasztott kategóriákat látja.
+h_whose|Profil csak néhány nézőnek
+h_whose_tv|Válassz itt egy profilt, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.
+h_who|Ki kicsoda
+h_who_tv|Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.

@@ -552,4 +552,10 @@
     <string name="open_as">Stream megnyitása mint</string>
     <string name="open_as_any">Kérdezze meg mindig</string>
     <string name="open_as_desc">Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.</string>
+    <string name="h_openas_tv">Válaszd ki itt magadat, és a Stream nem kérdezi többé, ki nézi. Csak ezen az eszközön.</string>
+    <string name="h_kids_tv">Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csak az általad kiválasztott kategóriákat látja.</string>
+    <string name="h_whose">Profil csak néhány nézőnek</string>
+    <string name="h_whose_tv">Válassz itt egy profilt, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.</string>
+    <string name="h_who">Ki kicsoda</string>
+    <string name="h_who_tv">Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.</string>
 </resources>

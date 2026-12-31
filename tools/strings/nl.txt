@@ -551,3 +551,9 @@ for_news|Kies welke kijkers elk profiel hebben. In Instellingen > Profielen.
 open_as|Stream openen als
 open_as_any|Elke keer vragen
 open_as_desc|Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.
+h_openas_tv|Kies hier jezelf en Stream vraagt niet meer wie er kijkt. Alleen op dit apparaat.
+h_kids_tv|Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet alleen de categorieën die jij kiest.
+h_whose|Een profiel voor maar een paar kijkers
+h_whose_tv|Kies hier een profiel en dan ‘Wie het kan gebruiken’. Wie uitgeschakeld is, ziet het niet meer.
+h_who|Wie is wie
+h_who_tv|Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.

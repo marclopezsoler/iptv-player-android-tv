@@ -552,4 +552,10 @@
     <string name="open_as">Öppna Stream som</string>
     <string name="open_as_any">Fråga varje gång</string>
     <string name="open_as_desc">Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.</string>
+    <string name="h_openas_tv">Välj dig själv här så slutar Stream fråga vem som tittar. Bara på den här enheten.</string>
+    <string name="h_kids_tv">Lägg till ditt barn här, välj det och sedan ”För barn”. Det ser bara kategorierna du väljer.</string>
+    <string name="h_whose">En profil bara för vissa tittare</string>
+    <string name="h_whose_tv">Välj en profil här och sedan ”Vem som kan använda den”. Den som är avstängd ser den inte längre.</string>
+    <string name="h_who">Vem är vem</string>
+    <string name="h_who_tv">Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.</string>
 </resources>

@@ -552,4 +552,10 @@
     <string name="open_as">Buksan ang Stream bilang</string>
     <string name="open_as_any">Magtanong palagi</string>
     <string name="open_as_desc">Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.</string>
+    <string name="h_openas_tv">Piliin ang sarili mo rito at hindi na magtatanong ang Stream kung sino ang nanonood. Sa device na ito lang.</string>
+    <string name="h_kids_tv">Idagdag dito ang anak mo, piliin siya, saka ang “Pambata”. Mga kategoryang pinili mo lang ang makikita niya.</string>
+    <string name="h_whose">Profile para sa ilang manonood lang</string>
+    <string name="h_whose_tv">Pumili ng profile dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.</string>
+    <string name="h_who">Sino ang sino</string>
+    <string name="h_who_tv">Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.</string>
 </resources>

@@ -552,4 +552,10 @@
     <string name="open_as">Stream इस दर्शक के साथ खोलें</string>
     <string name="open_as_any">हर बार पूछें</string>
     <string name="open_as_desc">केवल इस डिवाइस पर। लॉक किए गए दर्शक के लिए पिन फिर भी चाहिए।</string>
+    <string name="h_openas_tv">यहाँ खुद को चुनें, फिर Stream नहीं पूछेगा कि कौन देख रहा है। केवल इस डिवाइस पर।</string>
+    <string name="h_kids_tv">अपने बच्चे को यहाँ जोड़ें, उसे चुनें, फिर “बच्चों के लिए”। उसे केवल आपकी चुनी हुई श्रेणियाँ दिखेंगी।</string>
+    <string name="h_whose">केवल कुछ दर्शकों के लिए प्रोफ़ाइल</string>
+    <string name="h_whose_tv">यहाँ कोई प्रोफ़ाइल चुनें, फिर “कौन इस्तेमाल कर सकता है”। जो बंद है, उसे यह अब नहीं दिखेगी।</string>
+    <string name="h_who">कौन कौन है</string>
+    <string name="h_who_tv">कई दर्शक हैं? इसे दोनों डिवाइस पर खोलें, दूसरा डिवाइस चुनें, फिर “दर्शक”, और लोगों का मिलान करें।</string>
 </resources>
