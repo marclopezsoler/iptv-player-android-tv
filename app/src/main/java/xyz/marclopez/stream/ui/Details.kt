@@ -86,7 +86,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                 val e = upNext.takeIf { series }
                 val x = byKey[if (series) e?.key else item.key]?.takeIf { !it.watched }
                 val at = x?.positionMs ?: 0
-                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Buttons(gap = 9.dp) {
                     val word = stringResource(if (at > 0) R.string.resume else R.string.play)
                     Pill(m, "play", if (e == null) word else word + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (!series) nav.push(Route.Film(item, at)) else if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, enabled = !series || e != null)
                     if (!series && at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }

@@ -255,7 +255,7 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
             Field(m, "name", stringResource(R.string.profile_name), name, { name = it }, hint = stringResource(R.string.home))
             if (offer) {
                 Text(stringResource(R.string.use_xtream), style = Type.body, color = Ink.soft)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Buttons(gap = 12.dp) {
                     Pill(m, "yes", stringResource(R.string.use_xtream_yes), { ServerUrl.parse(link)?.let(onXtream) })
                     Pill(m, "no", stringResource(R.string.use_xtream_no), { connect() })
                 }

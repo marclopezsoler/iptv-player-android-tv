@@ -305,7 +305,7 @@ fun NoFiles(m: ScreenMemory, p: Profile) {
     Column(Modifier.fillMaxSize().padding(horizontal = Side), Arrangement.Center, Alignment.CenterHorizontally) {
         Text(if (problem != null) problemText(problem, p.login) else stringResource(R.string.place_none), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
         Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Buttons(gap = 12.dp) {
             if (problem != null) Pill(m, "retry", stringResource(R.string.retry), { app.refresh(p.id, force = true) }, initial = true)
             Pill(m, "add", stringResource(R.string.add_place), { app.ifOpen(nav) { nav.push(Route.AddPlace()) } }, icon = Ph.Add, initial = problem == null)
             Pill(m, "help", stringResource(R.string.place_help), rememberServerHelp(), icon = Ph.Info)

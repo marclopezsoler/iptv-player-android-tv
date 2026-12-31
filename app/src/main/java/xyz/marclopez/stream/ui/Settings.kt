@@ -92,7 +92,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 Setting(m, "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.locked).takeIf { pin != null && v.locked }), icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
                 if (seat == v.id) {
                     val first = remember { FocusRequester() }
-                    Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Buttons(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 12.dp)) {
                         if (v.id != p.viewer) Pill(m, "watch${v.id}", stringResource(R.string.viewer_use), { val go = { app.watchAs(v.id); nav.reset(Route.Main) }; if (v.locked) app.ifOpen(nav, go) else go() }, Modifier.focusRequester(first))
                         Pill(m, "name${v.id}", stringResource(R.string.edit), { nav.push(Route.ViewerName(v)) }, if (v.id == p.viewer) Modifier.focusRequester(first) else Modifier)
                         val shut = pin != null && v.locked
@@ -113,7 +113,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 if (open == x.id) {
                     // Entered at its first button, never at the nearest one, which is Delete.
                     val first = remember { androidx.compose.ui.focus.FocusRequester() }
-                    Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Buttons(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 12.dp)) {
                         if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
                         Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(if (x.login == Login.FILES) Route.Places(x.id) else Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
                         val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)

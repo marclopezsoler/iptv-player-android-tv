@@ -369,7 +369,7 @@ fun PlayerScreen(initial: Route) {
                 Text(problemText(problem, p.login), Modifier.widthIn(max = 520.dp), style = Type.row, color = Ink.soft)
                 Spacer(Modifier.height(22.dp))
                 val em = remember(problem) { ScreenMemory() }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Buttons(gap = 12.dp) {
                     Pill(em, "retry", stringResource(R.string.retry), { engine.retry() }, initial = true)
                     if (live) Pill(em, "next", stringResource(R.string.next), { zap(1) }, icon = Ph.Next)
                     Pill(em, "back", stringResource(R.string.back), { nav.pop() })

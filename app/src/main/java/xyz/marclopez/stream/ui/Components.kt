@@ -180,6 +180,12 @@ fun Focusable(
     ) { content(focused) }
 }
 
+/** Buttons beside each other, going on in a new line where the screen or the language leaves no room. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun Buttons(modifier: Modifier = Modifier, gap: Dp = 10.dp, content: @Composable FlowRowScope.() -> Unit) =
+    FlowRow(modifier, Arrangement.spacedBy(gap), Arrangement.spacedBy(gap), itemVerticalAlignment = Alignment.CenterVertically, content = content)
+
 @Composable
 fun Pill(memory: ScreenMemory, key: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, initial: Boolean = false, selected: Boolean = false, enabled: Boolean = true, danger: Boolean = false, small: Boolean = false, onFocus: () -> Unit = {}) {
     Focusable(memory, key, { if (enabled) onClick() }, modifier, initial = initial, scale = 1.05f, shape = CircleShape, ring = false, onFocus = onFocus) { focused ->

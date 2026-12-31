@@ -76,7 +76,7 @@ internal fun SameNumber(m: ScreenMemory, a: Asking) {
     Text(a.name, style = Type.label, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     LeftToRight { Text(a.number.take(3) + " " + a.number.drop(3), Modifier.padding(vertical = 4.dp), style = Type.display(if (Hand.phone) 38 else 64).copy(letterSpacing = 2.sp)) }
     Text(stringResource(R.string.same_number), Modifier.padding(bottom = 16.dp), style = Type.row)
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Buttons {
         Pill(m, "no", stringResource(R.string.cancel), { a.answer.complete(false) }, initial = true)
         Pill(m, "yes", stringResource(R.string.matches), { a.answer.complete(true) })
     }
