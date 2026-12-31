@@ -520,4 +520,6 @@
     <string name="step_done">Done</string>
     <string name="keys_live">Up and Down: channel · Left: list · Hold OK: last channel</string>
     <string name="keys_film">Left and Right: move · Down: audio and subtitles · OK: pause</string>
+    <string name="whats_new">What is new</string>
+    <string name="step_close">Close</string>
 </resources>

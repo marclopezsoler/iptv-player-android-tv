@@ -190,4 +190,40 @@ class HelperTest {
         val h = helper(); h.menu(everything); h.topic("live"); h.key(press(back), false)
         assertEquals(Shown.Menu, h.now)
     }
+
+    // Pointing at things
+
+    private val spot = androidx.compose.ui.geometry.Rect(10f, 10f, 50f, 30f)
+
+    @Test fun aStepWithoutItsButtonIsSkipped() {
+        val h = helper(); h.tour(everything); val first = (h.now as Shown.Walk).help
+        clock += 1400; h.lost(); assertEquals("still looking", first, (h.now as Shown.Walk).help); assertFalse(h.ready)
+        clock += 200; h.lost(); assertEquals(1, (h.now as Shown.Walk).at)
+    }
+
+    @Test fun aButtonThatIsThereStays() {
+        val h = helper(); h.tour(everything)
+        assertTrue(h.wants(h.step!!.key!!, false)); h.report(h.step!!.key!!, spot)
+        clock += 5000; h.lost(); assertEquals(0, (h.now as Shown.Walk).at); assertEquals(spot, h.spot); assertTrue(h.ready)
+        h.next(); assertNull("the next one is somewhere else", h.spot)
+    }
+
+    @Test fun whatWasAskedForIsToldEvenWithoutItsButton() {
+        val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "sync" })
+        clock += 1600; h.lost()
+        assertEquals("sync", (h.now as Shown.Walk).help.id); assertTrue(h.ready); assertNull(h.spot)
+    }
+
+    @Test fun theFirstCardIsTheTopmostThatCanBeHeld() {
+        val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "station" })
+        assertFalse(h.wants("a", false)); assertTrue(h.wants("a", true))
+        h.report("b", spot.translate(0f, 100f)); h.report("a", spot); h.report("c", spot.translate(80f, 0f))
+        assertEquals(spot, h.spot)
+        h.gone("a"); assertEquals(spot.translate(80f, 0f), h.spot)
+    }
+
+    @Test fun aNameMayStandForSeveral() {
+        val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "cats" })
+        assertTrue(h.wants("atMOVIE", false)); assertFalse(h.wants("refresh", false))
+    }
 }

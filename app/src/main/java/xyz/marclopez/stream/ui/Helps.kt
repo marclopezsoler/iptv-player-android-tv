@@ -42,7 +42,7 @@ const val FIRST = "@first"
 /** The whole menu. */
 const val MENU = "@menu"
 
-/** [key] names the button to point at; without it there is only the card. [section] is one of the settings. */
+/** [key] names the button to point at, or with a * how it begins; without it there is only the card. [section] is one of the settings. */
 class Pointer(val text: Int, val at: Spot, val key: String? = null, val section: String? = null, val act: Try = NONE)
 
 class Help(val id: String, val topic: String, val title: Int, val tv: Pointer?, val phone: Pointer?, val need: Need = ANY, val tour: (Has) -> Boolean = { false })
@@ -85,7 +85,7 @@ val HELPS: List<Help> = listOf(
 
     Help("fav", "yours", R.string.h_fav, Pointer(R.string.h_fav_tv, Spot.TITLE, "fav"), Pointer(R.string.h_fav_ph, Spot.TITLE, "fav")),
     Help("lists", "yours", R.string.h_lists, Pointer(R.string.h_lists_tv, Spot.TITLE, "lists"), Pointer(R.string.h_lists_tv, Spot.TITLE, "lists")),
-    set("cats", "yours", R.string.h_cats, R.string.h_cats_tv, R.string.h_cats_tv, "catalogue", FIRST),
+    set("cats", "yours", R.string.h_cats, R.string.h_cats_tv, R.string.h_cats_tv, "catalogue", "at*"),
     Help("hide", "yours", R.string.h_hide, Pointer(R.string.h_hide_tv, Spot.STATION, "hide"), Pointer(R.string.h_hide_tv, Spot.STATION, "hide"), CHANNELS),
     Help("look", "yours", R.string.h_look, Pointer(R.string.h_look_tv, Spot.SETTINGS, "view", "look"), Pointer(R.string.h_look_ph, Spot.SETTINGS, "style", "look"), tour = always),
     set("subsize", "yours", R.string.h_subsize, R.string.h_subsize_tv, R.string.h_subsize_ph, "playback", "size"),

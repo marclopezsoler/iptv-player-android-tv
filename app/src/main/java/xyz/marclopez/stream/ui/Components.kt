@@ -140,7 +140,7 @@ fun Focusable(
     var held by remember { mutableStateOf(false) }
     var down by remember { mutableStateOf(false) }
     Box(
-        modifier
+        modifier.pointedAt(key, onLongClick != null)
             .graphicsLayer {
                 scaleX = 1 + (scale - 1) * lit.value; scaleY = scaleX
                 if (lift && ring && lit.value > 0) { shadowElevation = 16.dp.toPx() * lit.value; this.shape = shape; clip = false }

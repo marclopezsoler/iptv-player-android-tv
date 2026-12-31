@@ -518,3 +518,5 @@ step_next|Next
 step_done|Done
 keys_live|Up and Down: channel · Left: list · Hold OK: last channel
 keys_film|Left and Right: move · Down: audio and subtitles · OK: pause
+whats_new|What is new
+step_close|Close

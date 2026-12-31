@@ -64,6 +64,12 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     val sizes = listOf(R.string.small, R.string.medium, R.string.large)
 
     val sections = listOfNotNull(
+        Section("help", R.string.help) {
+            val helper = LocalHelper.current; val hints = LocalHints.current
+            Setting(m, "helper", stringResource(R.string.help), stringResource(R.string.help_ball), "") { app.scope.launch { val h = dao.has(p, System.currentTimeMillis()); helper?.menu(h) } }
+            Setting(m, "hints", stringResource(R.string.hints_on), stringResource(R.string.hints_on_desc), on = prefs.hints) { prefs.hints = !prefs.hints }
+            Setting(m, "news", stringResource(R.string.new_in, NEWS), null, "") { hints.show(Hint.NEWS) }
+        },
         Section("look", R.string.appearance) {
             if (!Hand.phone) {
                 val title = stringResource(R.string.view_title); val options = View.entries.map { Option(it.name, stringResource(it.label)) }
@@ -135,8 +141,6 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         },
         Section("about", R.string.about) {
             val hints = LocalHints.current
-            Setting(m, "help", stringResource(R.string.how_to_use), null, "") { nav.push(Route.Help) }
-            Setting(m, "news", stringResource(R.string.new_in, NEWS), null, "") { hints.show(Hint.NEWS) }
             Setting(m, "how", SITE, null, "", onClick = rememberHow())
             val updates = LocalApp.current.updates
             val at = updates.state
@@ -163,7 +167,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     val scope = rememberCoroutineScope()
     val names = remember { HashMap<String, FocusRequester>() }
     val doors = remember { HashMap<String, FocusRequester>() }
-    var wanted by remember { mutableStateOf<String?>(null) }
+    // The ball may have opened this at a section of its own.
+    var wanted by remember { mutableStateOf(m.values.remove("go") as String?) }
     LaunchedEffect(wanted) { wanted?.let { delay(90); state.animateScrollToItem(maxOf(0, ids.indexOf(it))) } }
     val away: FocusEnterExitScope.() -> Unit = { if (requestedFocusDirection == FocusDirection.Up || requestedFocusDirection == FocusDirection.Down) { if (toTabs != null) toTabs() else cancelFocusChange() } }
 

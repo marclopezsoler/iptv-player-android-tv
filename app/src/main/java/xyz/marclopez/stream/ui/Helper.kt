@@ -1,8 +1,14 @@
 package xyz.marclopez.stream.ui
 
 import androidx.compose.runtime.*
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.*
 import xyz.marclopez.stream.Prefs
+
+/** How long a button may take to turn up. */
+const val LOST = 1500L
+
+val LocalHelper = staticCompositionLocalOf<Helper?> { null }
 
 /** What the ball has on screen. */
 sealed interface Shown {
@@ -46,7 +52,25 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     }
     fun helps(topic: String) = has?.let { helps(it, touch) }.orEmpty().filter { it.topic == topic }
 
-    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); now = s; chosen = 0; shownAt = clock() }
+    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false }
+
+    private val places = mutableStateMapOf<String, Rect>()
+    private var alone by mutableStateOf(false)
+    /** Where the thing to point at is on screen. Of several, the topmost. */
+    val spot: Rect? get() = places.values.minWithOrNull(compareBy({ it.top }, { it.left }))
+    /** Whether the card can be shown: its place is known, or it has none. */
+    val ready get() = step?.key == null || spot != null || alone
+    /** Whether the button called [key] is the one to point at. [held]: holding it does something. */
+    fun wants(key: String, held: Boolean): Boolean {
+        val k = step?.key ?: return false
+        return if (k == FIRST) held else if (k.endsWith("*")) key.startsWith(k.dropLast(1)) else k == key
+    }
+    fun report(key: String, at: Rect) { if (at.width > 0 && at.height > 0) places[key] = at else places.remove(key) }
+    fun gone(key: String) { places.remove(key) }
+    /** Its button did not turn up in time. The tour goes on without it; what was asked for is told all the same. */
+    fun lost() { val s = now as? Shown.Walk ?: return; if (!ready && clock() - shownAt >= LOST) { if (s.tour) next() else alone = true } }
+    /** Opens [route] on top of where the viewer was. */
+    fun go(route: Route?, prepare: (ScreenMemory) -> Unit = {}) { back(); if (route != null) { nav.push(route); prepare(nav.top.memory) } }
 
     /** Somebody new has nothing to compare with, so the news count as told too. */
     fun greet() { prefs.tips = "done"; prefs.news = NEWS; open(Shown.Greet) }
@@ -84,6 +108,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     }
     /** What the profile has, for the greeting. */
     fun know(h: Has) { has = h }
+    val known get() = has
 
     fun key(e: KeyEvent, rtl: Boolean): Boolean {
         if (e.type == KeyEventType.KeyUp) return (swallow == e.key).also { if (it) swallow = null }
