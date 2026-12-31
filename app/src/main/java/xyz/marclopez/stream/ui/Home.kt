@@ -49,15 +49,15 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
     val scope = rememberCoroutineScope()
     val refresh by repo.refresh.collectAsState()
 
-    val progress by remember(p.id) { combine(dao.continuing(p.id), dao.recentChannels(p.id)) { a, b -> (a + b.take(4)).sortedByDescending { it.updatedAt } } }.kept(m, "progress")
+    val progress by remember(p.own) { combine(dao.continuing(p.own), dao.recentChannels(p.own)) { a, b -> (a + b.take(4)).sortedByDescending { it.updatedAt } } }.kept(m, "progress")
     val resumable by loaded(m, "resumable", progress, refresh.version) {
         progress?.mapNotNull { x -> dao.item(p.id, x.kind, x.group)?.let { DockItem(it, x, dao.detail(p.id, x.kind, x.group)?.backdrop, app.homeArt.frameOf(shelfId(p.id, x.kind, x.group))) } }
     }
-    val favFilms by remember(p.id) { dao.favourites(p.id, Kind.MOVIE) }.kept(m, "favFilms")
-    val favSeries by remember(p.id) { dao.favourites(p.id, Kind.SERIES) }.kept(m, "favSeries")
-    val favChannels by remember(p.id) { dao.favourites(p.id, Kind.LIVE) }.kept(m, "favChannels")
-    val mine by remember(p.id) { dao.mostWatched(p.id) }.kept(m, "mine")
-    val lists by remember(p.id) { combine(dao.lists(p.id), dao.listed(p.id)) { l, all -> l.map { x -> x to all.filter { it.listId == x.id }.map { it.item } } } }.kept(m, "lists")
+    val favFilms by remember(p.own) { dao.favourites(p.own, Kind.MOVIE) }.kept(m, "favFilms")
+    val favSeries by remember(p.own) { dao.favourites(p.own, Kind.SERIES) }.kept(m, "favSeries")
+    val favChannels by remember(p.own) { dao.favourites(p.own, Kind.LIVE) }.kept(m, "favChannels")
+    val mine by remember(p.own) { dao.mostWatched(p.own) }.kept(m, "mine")
+    val lists by remember(p.own) { combine(dao.lists(p.own), dao.listed(p.own)) { l, all -> l.map { x -> x to all.filter { it.listId == x.id }.map { it.item } } } }.kept(m, "lists")
     val films by loaded(m, "films", refresh.version) { dao.recent(p.id, Kind.MOVIE, 30) }
     val series by loaded(m, "series", refresh.version) { dao.recent(p.id, Kind.SERIES, 30) }
     val yearFilms by loaded(m, "yearFilms", refresh.version) { repo.ofTheYear(p.id, Kind.MOVIE, java.time.Year.now().value, 30) }
@@ -94,7 +94,7 @@ fun HomeScreen(m: ScreenMemory, toTabs: () -> Unit, go: (Tab) -> Unit) {
     val detail by loaded(m, "detail/${calm.key}") { if (calm.item.kind == Kind.LIVE) null else try { repo.detail(p, calm.item) } catch (_: SourceException) { null } }
     val preview = rememberPreview(calm.item.takeIf { it.kind == Kind.LIVE })
     fun open(d: DockItem) = scope.launch {
-        val back = if (d.progress != null) dao.resume(d.item) else null
+        val back = if (d.progress != null) dao.resume(d.item, p.viewer) else null
         if (d.item.kind == Kind.LIVE) preview.handOver(d.item.key)
         if (back != null) nav.push(back)
         else if (d.item.kind == Kind.LIVE) nav.push(Route.Channel(d.item, row.channels(listOf(d.item))))
@@ -178,7 +178,7 @@ fun wholeOf(id: Int, list: List<DockItem>, name: String): Route = when (id) {
 }
 
 fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamApp, nav: Navigator, channels: List<Item>, preview: Preview?) = launch {
-    val back = if (d.progress != null) app.repo.dao.resume(d.item) else null
+    val back = if (d.progress != null) app.repo.dao.resume(d.item, viewerOf(d.progress.profileId)) else null
     if (d.item.kind == Kind.LIVE) preview?.handOver(d.item.key)
     nav.push(back ?: if (d.item.kind == Kind.LIVE) Route.Channel(d.item, channels.takeIf { d.item in it } ?: listOf(d.item)) else Route.Details(d.item))
 }

@@ -517,3 +517,14 @@ up_done|Teď máte %s
 up_kept|Vše je tam, kde jste to nechali.
 up_news|Sledujte každý krok aktualizace
 up_news_desc|Od stažení po novou verzi vám Stream říká, co se děje a co přijde dál.
+who|Kdo se dívá?
+viewers|Diváci
+viewers_desc|Každý má své oblíbené, seznamy, historii a připomenutí. Při synchronizaci znamená stejné jméno stejného člověka.
+add_viewer|Přidat diváka
+viewer_name|Jméno
+viewer_first|Nejdřív vaše jméno
+viewer_first_desc|Co se tu dosud sledovalo a uložilo, zůstane vaše. Potom přidáte dalšího člověka.
+viewer_taken|Někdo s tímto jménem už tu je.
+viewer_use|Přepnout
+viewer_now|Dívá se
+delete_viewer|Smazat „%s“? Smažou se i oblíbené, seznamy a historie tohoto diváka.

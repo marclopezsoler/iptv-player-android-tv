@@ -518,4 +518,15 @@
     <string name="up_kept">Όλα είναι εκεί που τα αφήσατε.</string>
     <string name="up_news">Δείτε κάθε βήμα μιας ενημέρωσης</string>
     <string name="up_news_desc">Από τη λήψη έως τη νέα έκδοση, το Stream σας λέει τι συμβαίνει και τι ακολουθεί.</string>
+    <string name="who">Ποιος βλέπει;</string>
+    <string name="viewers">Θεατές</string>
+    <string name="viewers_desc">Ο καθένας έχει τα δικά του αγαπημένα, λίστες, ιστορικό και υπενθυμίσεις. Στον συγχρονισμό, το ίδιο όνομα σημαίνει το ίδιο άτομο.</string>
+    <string name="add_viewer">Προσθήκη θεατή</string>
+    <string name="viewer_name">Όνομα</string>
+    <string name="viewer_first">Πρώτα, το όνομά σας</string>
+    <string name="viewer_first_desc">Ό,τι έχει προβληθεί και αποθηκευτεί εδώ ως τώρα παραμένει δικό σας. Μετά προσθέτετε το άλλο άτομο.</string>
+    <string name="viewer_taken">Υπάρχει ήδη κάποιος εδώ με αυτό το όνομα.</string>
+    <string name="viewer_use">Αλλαγή</string>
+    <string name="viewer_now">Βλέπει τώρα</string>
+    <string name="delete_viewer">Διαγραφή του «%s»; Διαγράφονται επίσης τα αγαπημένα, οι λίστες και το ιστορικό του.</string>
 </resources>

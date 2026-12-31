@@ -65,6 +65,8 @@ interface Book {
     suspend fun profiles(peer: String): Set<String>
     suspend fun read(profile: String, peer: String): List<Note>
     suspend fun merge(profile: String, notes: List<Note>, peer: String)
+    /** Those to compare, of the ones [both] devices have. */
+    fun settle(both: Set<String>): Set<String> = both
 }
 
 @Serializable
@@ -250,7 +252,7 @@ object Link {
         val k = session(other, part, fresh)
         s.soTimeout = 25_000
         val theirs = Words.decodeFromString<Map<String, String>>(i.page(k, "sync 1"))
-        val names = names(other, book).filterKeys { it in theirs }
+        val names = names(other, book).filterKeys { it in theirs }.let { n -> val these = book.settle(n.values.toSet()); n.filterValues { it in these } }
         val differ = names.mapValues { book.read(it.value, other.id) }.filter { (n, notes) -> digest(notes) != theirs[n] }
         o.page(k, "sync 2", Words.encodeToString(Page(names.size, differ)))
         for ((name, notes) in Words.decodeFromString<Page>(i.page(k, "sync 3")).notes) if (name in differ) book.merge(names.getValue(name), notes, other.id)

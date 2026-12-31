@@ -143,10 +143,10 @@ class Diary(private val c: Context, private val prefs: Prefs, private val scope:
             val real = calendars().mapTo(HashSet()) { it.id }
             val wanted = LinkedHashMap<String, Page?>()
             val on = prefs.calendars.map { it.id }.filter { it in real }
-            if (on.isNotEmpty()) for (p in repo().profiles().first()) for (r in repo().dao.reminderRows(p.id)) if (r.start > now) {
+            if (on.isNotEmpty()) for (p in repo().profiles().first()) for (r in repo().dao.seats().flatMap { repo().dao.reminderRows(xyz.marclopez.stream.catalog.own(p.id, it)) }) if (r.start > now) {
                 val into = places(r).mapNotNull { it.toLongOrNull() }.filter { it in on }
                 if (into.isEmpty()) continue
-                val item = repo().dao.item(r.profile, Kind.LIVE, r.channel)
+                val item = repo().dao.item(p.id, Kind.LIVE, r.channel)
                 if (item != null && !repo().mayShow(item)) continue
                 val page = item?.let { i -> page(r, repo().dao.programmes(p.id, repo().channelKey(i), r.start, r.start + 1).firstOrNull { it.start == r.start }?.let { it.stop to it.desc }) }
                 for (id in into) wanted[line(r.told, id)] = page

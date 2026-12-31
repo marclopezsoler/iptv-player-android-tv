@@ -124,7 +124,7 @@ fun PlayerScreen(initial: Route) {
     // Also follows a choice that arrives from another device while this plays.
     var lead by remember { mutableIntStateOf(LEAD) }
     val series = (route as? Route.Show)?.series?.key
-    LaunchedEffect(series) { if (series != null) repo.dao.lead(p.id, series).collect { lead = it ?: LEAD } }
+    LaunchedEffect(series) { if (series != null) repo.dao.lead(p.own, series).collect { lead = it ?: LEAD } }
 
     fun save() {
         if (guided) return
@@ -132,8 +132,8 @@ fun PlayerScreen(initial: Route) {
         val at = if (engine.ended) player.duration else player.currentPosition
         val length = player.duration
         when (val r = route) {
-            is Route.Film -> app.scope.launch { repo.saveProgress(p.id, Kind.MOVIE, r.item.key, r.item.key, at, length) }
-            is Route.Show -> { val n = next; val done = nextIn(at, length, 1f, lead) != null; app.scope.launch { repo.saveProgress(p.id, Kind.SERIES, r.episode.key, r.series.key, at, length, r.episode, n, done) } }
+            is Route.Film -> app.scope.launch { repo.saveProgress(p.own, Kind.MOVIE, r.item.key, r.item.key, at, length) }
+            is Route.Show -> { val n = next; val done = nextIn(at, length, 1f, lead) != null; app.scope.launch { repo.saveProgress(p.own, Kind.SERIES, r.episode.key, r.series.key, at, length, r.episode, n, done) } }
             else -> Unit
         }
     }
@@ -162,7 +162,7 @@ fun PlayerScreen(initial: Route) {
     }
     LaunchedEffect(route) {
         if (route is Route.Channel && playable != null) delay(350)
-        engine.prefer(title()?.let { (kind, key) -> repo.dao.chosen(p.id, kind, key) })
+        engine.prefer(title()?.let { (kind, key) -> repo.dao.chosen(p.own, kind, key) })
         when (val r = route) {
             is Route.Film -> repo.playMovie(p, r.item).let { playable = it; engine.open(it.urls, false, r.startMs, it.subtitles) }
             is Route.Show -> {
@@ -198,7 +198,7 @@ fun PlayerScreen(initial: Route) {
         }
     }
     // Half a minute on one channel is watching; less is only passing through.
-    LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing && !guided) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.id, it.channel.key) } } }
+    LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing && !guided) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.own, it.channel.key) } } }
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(3000); app.watched(it) } } }
     LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null && !enough) { if (pip || panel == Panel.NEXT) next?.let { n -> (route as? Route.Show)?.let { route = Route.Show(it.series, n, 0); panel = Panel.NONE } } else panel = Panel.NEXT } else if (!live) { if (pip) activity.finish(); nav.pop() } } }
     DisposableEffect(Unit) {
@@ -434,7 +434,7 @@ fun PlayerScreen(initial: Route) {
                 engine.select(type, t)
                 panel = Panel.NONE
                 title()?.let { (kind, key) -> app.scope.launch {
-                    val c = if (type == C.TRACK_TYPE_AUDIO) repo.choose(p.id, kind, key, audio = t?.id) else repo.choose(p.id, kind, key, subs = t?.id.orEmpty())
+                    val c = if (type == C.TRACK_TYPE_AUDIO) repo.choose(p.own, kind, key, audio = t?.id) else repo.choose(p.own, kind, key, subs = t?.id.orEmpty())
                     activity.runOnUiThread { if (title() == kind to key) engine.keep(c) }
                 } }
             }

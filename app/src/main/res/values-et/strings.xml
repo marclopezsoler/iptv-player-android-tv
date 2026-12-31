@@ -518,4 +518,15 @@
     <string name="up_kept">Kõik on seal, kuhu sa selle jätsid.</string>
     <string name="up_news">Jälgi uuenduse iga sammu</string>
     <string name="up_news_desc">Allalaadimisest uue versioonini ütleb Stream sulle, mis toimub ja mis tuleb järgmiseks.</string>
+    <string name="who">Kes vaatab?</string>
+    <string name="viewers">Vaatajad</string>
+    <string name="viewers_desc">Igaühel on oma lemmikud, loendid, ajalugu ja meeldetuletused. Sünkroonimisel tähendab sama nimi sama inimest.</string>
+    <string name="add_viewer">Lisa vaataja</string>
+    <string name="viewer_name">Nimi</string>
+    <string name="viewer_first">Kõigepealt sinu nimi</string>
+    <string name="viewer_first_desc">Siin seni vaadatu ja salvestatu jääb sinu omaks. Seejärel lisad teise inimese.</string>
+    <string name="viewer_taken">Selle nimega inimene on siin juba olemas.</string>
+    <string name="viewer_use">Vaheta</string>
+    <string name="viewer_now">Vaatab</string>
+    <string name="delete_viewer">Kas kustutada „%s“? Kustutatakse ka tema lemmikud, loendid ja ajalugu.</string>
 </resources>

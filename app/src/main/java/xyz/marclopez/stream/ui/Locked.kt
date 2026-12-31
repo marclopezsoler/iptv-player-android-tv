@@ -44,7 +44,7 @@ fun LockedScreen(m: ScreenMemory) {
                 items(p.login.kinds.sorted(), key = { "edit/$it" }) { k -> Setting(m, "edit/$k", stringResource(R.string.edit_categories), null, stringResource(k.label)) { nav.push(Route.Categories(k)) } }
                 heading("t", R.string.pin_titles, titles.isNotEmpty())
                 items(titles, key = { "t/${it.kind}/${it.key}" }) { i ->
-                    Line(m, "t/${i.kind}/${i.key}", i.title, stringResource(i.kind.label), { if (i.kind == Kind.LIVE) app.scope.launch(Dispatchers.Main) { nav.push(dao.resume(i)) } else nav.push(Route.Details(i)) }) { app.setLock(i, false) }
+                    Line(m, "t/${i.kind}/${i.key}", i.title, stringResource(i.kind.label), { if (i.kind == Kind.LIVE) app.scope.launch(Dispatchers.Main) { nav.push(dao.resume(i, p.viewer)) } else nav.push(Route.Details(i)) }) { app.setLock(i, false) }
                 }
                 heading("p", R.string.pin_lock, true)
                 item(key = "change") { Setting(m, "change", stringResource(R.string.pin_change), null) { nav.push(Route.Pin(true) {}) } }

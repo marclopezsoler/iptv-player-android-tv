@@ -517,3 +517,14 @@ up_done|Bạn đang dùng bản %s
 up_kept|Mọi thứ vẫn ở nguyên chỗ cũ.
 up_news|Xem từng bước cập nhật
 up_news_desc|Từ lúc tải xuống đến phiên bản mới, Stream cho bạn biết điều gì đang diễn ra và bước tiếp theo.
+who|Ai đang xem?
+viewers|Người xem
+viewers_desc|Mỗi người có mục yêu thích, danh sách, lịch sử và lời nhắc riêng. Khi đồng bộ, cùng tên nghĩa là cùng một người.
+add_viewer|Thêm người xem
+viewer_name|Tên
+viewer_first|Trước tiên, tên của bạn
+viewer_first_desc|Những gì đã xem và lưu ở đây đến nay vẫn là của bạn. Sau đó, bạn thêm người kia.
+viewer_taken|Ở đây đã có người dùng tên này.
+viewer_use|Chuyển
+viewer_now|Đang xem
+delete_viewer|Xóa “%s”? Mục yêu thích, danh sách và lịch sử của người này cũng bị xóa.

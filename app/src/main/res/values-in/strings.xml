@@ -518,4 +518,15 @@
     <string name="up_kept">Semuanya tetap di tempatnya.</string>
     <string name="up_news">Lihat setiap langkah pembaruan</string>
     <string name="up_news_desc">Dari unduhan hingga versi baru, Stream memberi tahu apa yang terjadi dan apa berikutnya.</string>
+    <string name="who">Siapa yang menonton?</string>
+    <string name="viewers">Penonton</string>
+    <string name="viewers_desc">Setiap orang punya favorit, daftar, riwayat, dan pengingat sendiri. Saat sinkronisasi, nama yang sama berarti orang yang sama.</string>
+    <string name="add_viewer">Tambah penonton</string>
+    <string name="viewer_name">Nama</string>
+    <string name="viewer_first">Pertama, nama Anda</string>
+    <string name="viewer_first_desc">Yang sudah ditonton dan disimpan di sini tetap milik Anda. Setelah itu, Anda menambahkan orang lain.</string>
+    <string name="viewer_taken">Sudah ada orang dengan nama ini di sini.</string>
+    <string name="viewer_use">Ganti</string>
+    <string name="viewer_now">Menonton</string>
+    <string name="delete_viewer">Hapus “%s”? Favorit, daftar, dan riwayatnya juga akan dihapus.</string>
 </resources>

@@ -517,3 +517,14 @@ up_done|Þú ert nú með %s
 up_kept|Allt er þar sem þú skildir við það.
 up_news|Fylgstu með hverju skrefi uppfærslu
 up_news_desc|Frá niðurhali að nýju útgáfunni segir Stream þér hvað er að gerast og hvað kemur næst.
+who|Hver er að horfa?
+viewers|Áhorfendur
+viewers_desc|Hver og einn á sín eftirlæti, lista, feril og áminningar. Við samstillingu merkir sama nafn sömu manneskju.
+add_viewer|Bæta við áhorfanda
+viewer_name|Nafn
+viewer_first|Fyrst, nafnið þitt
+viewer_first_desc|Það sem hefur verið horft á og vistað hér hingað til verður áfram þitt. Síðan bætirðu hinum við.
+viewer_taken|Hér er þegar einhver með þetta nafn.
+viewer_use|Skipta
+viewer_now|Horfir
+delete_viewer|Eyða „%s“? Eftirlæti, listum og ferli viðkomandi verður líka eytt.

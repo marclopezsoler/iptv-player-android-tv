@@ -517,3 +517,14 @@ up_done|Sasa una %s
 up_kept|Kila kitu kiko ulipokiacha.
 up_news|Ona kila hatua ya sasisho
 up_news_desc|Kuanzia kupakua hadi toleo jipya, Stream hukuambia kinachoendelea na kinachofuata.
+who|Nani anatazama?
+viewers|Watazamaji
+viewers_desc|Kila mtu ana vipendwa, orodha, historia na vikumbusho vyake. Wakati wa kusawazisha, jina lilelile linamaanisha mtu yuleyule.
+add_viewer|Ongeza mtazamaji
+viewer_name|Jina
+viewer_first|Kwanza, jina lako
+viewer_first_desc|Vilivyotazamwa na kuhifadhiwa hapa hadi sasa vitabaki vyako. Kisha utamwongeza mtu mwingine.
+viewer_taken|Tayari kuna mtu mwenye jina hili hapa.
+viewer_use|Badilisha
+viewer_now|Anatazama
+delete_viewer|Ungependa kufuta “%s”? Vipendwa, orodha na historia yake pia vitafutwa.

@@ -518,4 +518,15 @@
     <string name="up_kept">Viss ir tur, kur to atstāji.</string>
     <string name="up_news">Seko katram atjaunināšanas solim</string>
     <string name="up_news_desc">No lejupielādes līdz jaunajai versijai Stream pasaka, kas notiek un kas būs tālāk.</string>
+    <string name="who">Kas skatās?</string>
+    <string name="viewers">Skatītāji</string>
+    <string name="viewers_desc">Katram ir sava izlase, saraksti, vēsture un atgādinājumi. Sinhronizējot vienāds vārds nozīmē to pašu cilvēku.</string>
+    <string name="add_viewer">Pievienot skatītāju</string>
+    <string name="viewer_name">Vārds</string>
+    <string name="viewer_first">Vispirms jūsu vārds</string>
+    <string name="viewer_first_desc">Šeit līdz šim skatītais un saglabātais paliek jūsu. Pēc tam pievienosiet otru cilvēku.</string>
+    <string name="viewer_taken">Šeit jau ir kāds ar šādu vārdu.</string>
+    <string name="viewer_use">Pārslēgt</string>
+    <string name="viewer_now">Skatās</string>
+    <string name="delete_viewer">Vai dzēst “%s”? Tiks dzēsta arī šī skatītāja izlase, saraksti un vēsture.</string>
 </resources>

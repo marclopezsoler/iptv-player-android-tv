@@ -518,4 +518,15 @@
     <string name="up_kept">Tout est là où vous l\'avez laissé.</string>
     <string name="up_news">Suivez chaque étape d\'une mise à jour</string>
     <string name="up_news_desc">Du téléchargement à la nouvelle version, Stream vous dit ce qui se passe et ce qui suit.</string>
+    <string name="who">Qui regarde ?</string>
+    <string name="viewers">Spectateurs</string>
+    <string name="viewers_desc">Chacun a ses favoris, ses listes, son historique et ses rappels. Lors de la synchronisation, le même nom désigne la même personne.</string>
+    <string name="add_viewer">Ajouter un spectateur</string>
+    <string name="viewer_name">Nom</string>
+    <string name="viewer_first">D’abord, votre nom</string>
+    <string name="viewer_first_desc">Ce qui a été regardé et enregistré ici jusqu’à présent reste à vous. Ensuite, vous ajoutez l’autre personne.</string>
+    <string name="viewer_taken">Quelqu’un porte déjà ce nom ici.</string>
+    <string name="viewer_use">Changer</string>
+    <string name="viewer_now">Regarde</string>
+    <string name="delete_viewer">Supprimer « %s » ? Ses favoris, ses listes et son historique seront aussi supprimés.</string>
 </resources>

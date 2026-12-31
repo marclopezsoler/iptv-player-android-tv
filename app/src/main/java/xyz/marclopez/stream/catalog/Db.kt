@@ -43,7 +43,32 @@ data class Profile(
     val guideAt: Long = 0,
     /** What the source was asked for and does not have. Not stored: it follows from the catalogue. */
     val empty: Set<Kind> = emptySet(),
-)
+    /** Who is watching. Not stored here either. */
+    val viewer: Long = 0,
+) {
+    /** What favourites, history and all else of this viewer's own go by. */
+    val own get() = own(id, viewer)
+}
+
+/**
+ * Somebody who watches on this device. All share the profiles, their catalogue and the locks; the rest is everyone's own.
+ * There is no row until somebody gives a name. What was there before belongs to number 0, whose rows carry the plain id of the profile.
+ */
+@Entity
+data class Viewer(@PrimaryKey val id: Long, val name: String, val lastUsed: Long = 0)
+
+/** The most viewers a device can have. */
+const val MOST_VIEWERS = 8
+private const val SHIFT = 32
+/** In queries: leaves the id of the profile, whoever the viewer is. */
+private const val SOURCE = "4294967295"
+/** Stands in the profileId of everything that belongs to one viewer. */
+fun own(profile: Long, viewer: Long) = profile + (viewer shl SHIFT)
+/** The profile that [own] is about. */
+fun sourceOf(own: Long) = own and 0xFFFFFFFFL
+fun viewerOf(own: Long) = own shr SHIFT
+/** Two names that look alike are the same one. */
+fun nameKey(name: String) = java.text.Normalizer.normalize(name.trim(), java.text.Normalizer.Form.NFKC).lowercase(java.util.Locale.ROOT)
 
 /** What is stored: everything about the account itself is in [sealed], which only this device can read. */
 @Entity(tableName = "Profile")
@@ -225,7 +250,7 @@ private const val SHUT = "EXISTS (SELECT 1 FROM Gate WHERE shut = 1)"
 /** Leaves out what is locked, until the PIN is entered. */
 internal const val FREE = "AND NOT ($SHUT AND $MARKED) "
 /** The same for a line x of the viewing history. */
-private const val FREE_PAST = "AND NOT ($SHUT AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = x.profileId AND i.kind = x.kind AND i.`key` = x.`group` AND $MARKED)) "
+private const val FREE_PAST = "AND NOT ($SHUT AND EXISTS (SELECT 1 FROM Item i WHERE i.profileId = (x.profileId & $SOURCE) AND i.kind = x.kind AND i.`key` = x.`group` AND $MARKED)) "
 
 /** Leaves out what is locked, and single channels that were hidden. */
 private const val SHOWN = FREE + "AND NOT EXISTS (SELECT 1 FROM HiddenChannel h WHERE h.profileId = i.profileId AND h.`key` = i.`key` AND i.kind = 'LIVE') "
@@ -234,11 +259,11 @@ private const val VISIBLE =
     "FROM Item i CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
         "WHERE i.profileId = :p AND i.kind = :kind AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $SHOWN"
 
-/** Channels whose whole guide is kept: favourites and recently opened categories. */
+/** Channels whose whole guide is kept: every viewer's favourites and recently opened categories. */
 private const val WANTED =
     "FROM Item i LEFT JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
-        "LEFT JOIN Favourite f ON f.profileId = i.profileId AND f.kind = i.kind AND f.key = i.key " +
-        "WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL AND (f.key IS NOT NULL OR c.openedAt > :since)"
+        "WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL AND " +
+        "(i.`key` IN (SELECT f.`key` FROM Favourite f WHERE f.kind = 'LIVE' AND (f.profileId & $SOURCE) = :p) OR c.openedAt > :since)"
 
 @Dao
 interface CatalogDao {
@@ -272,8 +297,50 @@ interface CatalogDao {
 
     @Transaction
     suspend fun deleteProfile(p: Long) {
+        for (v in seats()) dropOwn(own(p, v))
         dropItems(p); dropEpisodes(p); dropDetails(p); dropCategories(p)
-        dropFavourites(p); dropHidden(p); dropEntries(p); dropLists(p); dropWatched(p); dropChosen(p); dropLeads(p); dropReminders(p); dropChanges(p); dropProgress(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
+        dropHidden(p); dropChanges(p); dropProgrammes(p); dropLocks(p); dropPlaces(p); dropProfile(p)
+    }
+
+    // Viewers. What a query calls :o belongs to one of them, see [own].
+    @Query("SELECT * FROM Viewer ORDER BY id") fun viewersFlow(): Flow<List<Viewer>>
+    @Query("SELECT * FROM Viewer ORDER BY id") suspend fun viewers(): List<Viewer>
+    /** Who is watching. */
+    @Query("SELECT COALESCE((SELECT id FROM Viewer ORDER BY lastUsed DESC, id LIMIT 1), 0)") suspend fun viewer(): Long
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveViewer(v: Viewer)
+    @Query("UPDATE Viewer SET lastUsed = :now WHERE id = :id") suspend fun useViewer(id: Long, now: Long)
+    /** Always the latest, also when the clock went back: a TV may start with a wrong one. */
+    @Query("UPDATE Viewer SET lastUsed = MAX(:now, (SELECT MAX(lastUsed) + 1 FROM Viewer)) WHERE id = :id") suspend fun switchTo(id: Long, now: Long)
+    @Query("UPDATE Viewer SET name = :name WHERE id = :id") suspend fun nameViewer(id: Long, name: String)
+    @Query("DELETE FROM Viewer WHERE id = :id") suspend fun dropViewer(id: Long)
+    @Query("SELECT id FROM Profile") suspend fun profileIds(): List<Long>
+    /** Everybody there may be something of. */
+    suspend fun seats(): Set<Long> = viewers().mapTo(linkedSetOf(0L)) { it.id }
+    /** Hidden channels are for all viewers, and so are the marks that go with them. */
+    @Query("DELETE FROM `Change` WHERE profileId = :o AND what != 'hide'") suspend fun dropOwnChanges(o: Long)
+    /** All that one viewer has in one profile. */
+    @Transaction suspend fun dropOwn(o: Long) {
+        dropFavourites(o); dropEntries(o); dropLists(o); dropWatched(o); dropChosen(o); dropLeads(o); dropReminders(o); dropOwnChanges(o); dropProgress(o)
+    }
+    /** The first one takes over what is there already. Null if the name is taken or there are too many. */
+    @Transaction suspend fun admit(name: String, now: Long): Long? {
+        val all = viewers()
+        if (all.size >= MOST_VIEWERS || all.any { nameKey(it.name) == nameKey(name) }) return null
+        if (all.isEmpty()) { saveViewer(Viewer(0, name, now)); return 0 }
+        val id = all.maxOf { it.id } + 1
+        // Somebody deleted may have had the same number, and a film they left may have been noted down after that.
+        for (p in profileIds()) dropOwn(own(p, id))
+        saveViewer(Viewer(id, name)); return id
+    }
+    @Transaction suspend fun renameViewer(id: Long, name: String): Boolean {
+        if (viewers().any { it.id != id && nameKey(it.name) == nameKey(name) }) return false
+        nameViewer(id, name); return true
+    }
+    /** The last one stays. */
+    @Transaction suspend fun deleteViewer(id: Long): Boolean {
+        if (viewers().none { it.id != id }) return false
+        for (p in profileIds()) dropOwn(own(p, id))
+        dropViewer(id); return true
     }
 
     // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
@@ -303,7 +370,8 @@ interface CatalogDao {
     @Query("DELETE FROM `Change` WHERE profileId = :p AND instr(`key`, :id) > 0") suspend fun dropChangesIn(p: Long, id: String)
     @Query("DELETE FROM Category WHERE profileId = :p AND NOT EXISTS (SELECT 1 FROM Item i WHERE i.profileId = :p AND i.kind = Category.kind AND i.categoryId = Category.remoteId)") suspend fun dropEmptyCategories(p: Long)
     @Transaction suspend fun removePlace(p: Long, id: String) {
-        dropItemsIn(p, id); dropEpisodesIn(p, id); dropDetailsIn(p, id); dropFavouritesIn(p, id); dropProgressIn(p, id); dropChosenIn(p, id); dropLeadsIn(p, id); dropLocksIn(p, id); dropListedIn(p, id); dropChangesIn(p, id)
+        dropItemsIn(p, id); dropEpisodesIn(p, id); dropDetailsIn(p, id); dropLocksIn(p, id)
+        for (v in seats()) own(p, v).let { o -> dropFavouritesIn(o, id); dropProgressIn(o, id); dropChosenIn(o, id); dropLeadsIn(o, id); dropListedIn(o, id); dropChangesIn(o, id) }
         dropEmptyCategories(p); dropPlace(id)
     }
 
@@ -353,8 +421,8 @@ interface CatalogDao {
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE)") suspend fun any(p: Long, kind: Kind): Boolean
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND i.archiveDays > 0)") suspend fun anyPast(p: Long, kind: Kind): Boolean
     /** What was watched last, of what may be seen. [past]: only channels that keep at least so many days. */
-    @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND i.archiveDays >= :past AND i.key IN (SELECT x.`group` FROM Progress x WHERE x.profileId = :p AND x.kind = :kind) ORDER BY (SELECT MAX(x.updatedAt) FROM Progress x WHERE x.profileId = :p AND x.kind = :kind AND x.`group` = i.key) DESC LIMIT 1")
-    suspend fun seenLast(p: Long, kind: Kind, past: Int = 0): Item?
+    @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND i.archiveDays >= :past AND i.key IN (SELECT x.`group` FROM Progress x WHERE x.profileId = :o AND x.kind = :kind) ORDER BY (SELECT MAX(x.updatedAt) FROM Progress x WHERE x.profileId = :o AND x.kind = :kind AND x.`group` = i.key) DESC LIMIT 1")
+    suspend fun seenLast(p: Long, kind: Kind, past: Int = 0, o: Long = p): Item?
     @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND i.archiveDays >= :past ORDER BY c.position, i.position LIMIT 1") suspend fun firstOf(p: Long, kind: Kind, past: Int = 0): Item?
     /** Whether any channel to be seen has a guide that goes on after [now]. */
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now)))") suspend fun anyComing(p: Long, kind: Kind, now: Long): Boolean
@@ -423,7 +491,7 @@ interface CatalogDao {
 
     // Library
     @Query(
-        "SELECT i.* FROM Favourite f JOIN Item i ON i.profileId = f.profileId AND i.kind = f.kind AND i.key = f.key " +
+        "SELECT i.* FROM Favourite f JOIN Item i ON i.profileId = (f.profileId & $SOURCE) AND i.kind = f.kind AND i.key = f.key " +
             "WHERE f.profileId = :p AND f.kind = :kind $SHOWN ORDER BY f.addedAt DESC",
     )
     fun favourites(p: Long, kind: Kind): Flow<List<Item>>
@@ -442,7 +510,7 @@ interface CatalogDao {
             "ORDER BY updatedAt DESC LIMIT 20",
     )
     fun continuing(p: Long): Flow<List<Progress>>
-    @Query("SELECT * FROM Progress x WHERE profileId = :p AND kind = 'LIVE' AND `key` NOT IN (SELECT `key` FROM HiddenChannel WHERE profileId = :p) $FREE_PAST ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
+    @Query("SELECT * FROM Progress x WHERE profileId = :p AND kind = 'LIVE' AND `key` NOT IN (SELECT `key` FROM HiddenChannel WHERE profileId = (:p & $SOURCE)) $FREE_PAST ORDER BY updatedAt DESC LIMIT 10") fun recentChannels(p: Long): Flow<List<Progress>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun hideChannel(h: HiddenChannel)
     @Query("DELETE FROM HiddenChannel WHERE profileId = :p AND `key` = :key") suspend fun showChannel(p: Long, key: String)
@@ -458,7 +526,7 @@ interface CatalogDao {
     @Query("DELETE FROM Watched WHERE profileId = :p") suspend fun dropWatched(p: Long)
     /** The channels watched most, once there is a habit to speak of. */
     @Query(
-        "SELECT i.* FROM Watched w JOIN Item i ON i.profileId = w.profileId AND i.kind = 'LIVE' AND i.`key` = w.`key` " +
+        "SELECT i.* FROM Watched w JOIN Item i ON i.profileId = (w.profileId & $SOURCE) AND i.kind = 'LIVE' AND i.`key` = w.`key` " +
             "JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
             "WHERE w.profileId = :p AND w.times >= 3 AND c.hidden = 0 AND c.adult = 0 AND i.adult = 0 $SHOWN ORDER BY w.times DESC, w.lastAt DESC LIMIT 12",
     )
@@ -501,7 +569,7 @@ interface CatalogDao {
         removeReminder(r.profile, r.channel, r.start); mark(Change(r.profile, What.REMINDER, r.key, now, true))
         saveReminder(moved); mark(Change(r.profile, What.REMINDER, moved.key, now, false))
     }
-    @Query("SELECT DISTINCT i.epgId FROM Item i JOIN Reminder r ON r.profile = i.profileId AND r.channel = i.`key` WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.epgId IS NOT NULL") suspend fun remindedGuide(p: Long): List<String>
+    @Query("SELECT DISTINCT i.epgId FROM Reminder r CROSS JOIN Item i ON i.profileId = :p AND i.kind = 'LIVE' AND i.`key` = r.channel WHERE (r.profile & $SOURCE) = :p AND i.epgId IS NOT NULL") suspend fun remindedGuide(p: Long): List<String>
 
     // Between devices
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun mark(c: Change)
@@ -535,7 +603,7 @@ interface CatalogDao {
     @Query("DELETE FROM Listed WHERE listId = :id AND kind = :kind AND `key` = :key") suspend fun removeListed(id: Long, kind: Kind, key: String): Int
     @Query("SELECT l.listId FROM Listed l JOIN MyList m ON m.id = l.listId WHERE m.profileId = :p AND l.kind = :kind AND l.`key` = :key") fun listsWith(p: Long, kind: Kind, key: String): Flow<List<Long>>
     @Query(
-        "SELECT i.*, l.listId FROM Listed l JOIN MyList m ON m.id = l.listId JOIN Item i ON i.profileId = m.profileId AND i.kind = l.kind AND i.`key` = l.`key` " +
+        "SELECT i.*, l.listId FROM Listed l JOIN MyList m ON m.id = l.listId JOIN Item i ON i.profileId = (m.profileId & $SOURCE) AND i.kind = l.kind AND i.`key` = l.`key` " +
             "WHERE m.profileId = :p $SHOWN ORDER BY l.addedAt DESC",
     )
     fun listed(p: Long): Flow<List<ListedItem>>
@@ -565,8 +633,8 @@ interface CatalogDao {
 fun noRoom(e: Throwable) = generateSequence(e) { it.cause }.any { it is SQLiteFullException || it is SQLiteDiskIOException || it is SQLiteCantOpenDatabaseException }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class],
-    version = 12,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class],
+    version = 13,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -575,7 +643,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -601,6 +669,11 @@ val addReminders = object : Migration(10, 11) {
 /** Programmes saved before have no words yet. They get them with the next guide. */
 val addWords = object : Migration(11, 12) {
     override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Programme ADD COLUMN words TEXT NOT NULL DEFAULT ''")
+}
+
+/** Nobody has a name yet, so nothing changes until somebody gets one. */
+val addViewers = object : Migration(12, 13) {
+    override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("CREATE TABLE IF NOT EXISTS `Viewer` (`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `lastUsed` INTEGER NOT NULL, PRIMARY KEY(`id`))")
 }
 
 val addLocks = object : Migration(7, 8) {

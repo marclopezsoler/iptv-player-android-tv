@@ -518,4 +518,15 @@
     <string name="up_kept">一切都在原来的位置。</string>
     <string name="up_news">看清更新的每一步</string>
     <string name="up_news_desc">从下载到新版本，Stream 会告诉你正在发生什么、接下来是什么。</string>
+    <string name="who">谁在观看？</string>
+    <string name="viewers">观众</string>
+    <string name="viewers_desc">每个人都有自己的收藏、列表、观看记录和提醒。同步时，相同的名字代表同一个人。</string>
+    <string name="add_viewer">添加观众</string>
+    <string name="viewer_name">名字</string>
+    <string name="viewer_first">首先，你的名字</string>
+    <string name="viewer_first_desc">到目前为止在这里看过和保存的内容仍归你所有。之后再添加另一个人。</string>
+    <string name="viewer_taken">这里已经有人使用这个名字。</string>
+    <string name="viewer_use">切换</string>
+    <string name="viewer_now">正在观看</string>
+    <string name="delete_viewer">要删除“%s”吗？其收藏、列表和观看记录也会一并删除。</string>
 </resources>

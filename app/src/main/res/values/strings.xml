@@ -519,4 +519,15 @@
     <string name="up_kept">Everything is where you left it.</string>
     <string name="up_news">See every step of an update</string>
     <string name="up_news_desc">From the download to the new version, Stream tells you what happens and what comes next.</string>
+    <string name="who">Who’s watching?</string>
+    <string name="viewers">Viewers</string>
+    <string name="viewers_desc">Everyone has their own favourites, lists, history and reminders. When syncing, the same name means the same person.</string>
+    <string name="add_viewer">Add viewer</string>
+    <string name="viewer_name">Name</string>
+    <string name="viewer_first">First, your name</string>
+    <string name="viewer_first_desc">What has been watched and saved here so far stays yours. After that, you add the other person.</string>
+    <string name="viewer_taken">Somebody here already has this name.</string>
+    <string name="viewer_use">Switch</string>
+    <string name="viewer_now">Watching</string>
+    <string name="delete_viewer">Delete “%s”? Their favourites, lists and history are deleted too.</string>
 </resources>

@@ -517,3 +517,14 @@ up_done|Nasa iyo na ang %s
 up_kept|Nasa dati pa ring lugar ang lahat.
 up_news|Makita ang bawat hakbang ng update
 up_news_desc|Mula sa pag-download hanggang sa bagong bersyon, sinasabi ng Stream kung ano ang nangyayari at ano ang susunod.
+who|Sino ang nanonood?
+viewers|Mga manonood
+viewers_desc|May sariling paborito, listahan, history at paalala ang bawat isa. Kapag nagsi-sync, iisang tao ang magkaparehong pangalan.
+add_viewer|Magdagdag ng manonood
+viewer_name|Pangalan
+viewer_first|Una, ang pangalan mo
+viewer_first_desc|Mananatiling iyo ang mga napanood at na-save dito hanggang ngayon. Pagkatapos, idagdag ang isa pang tao.
+viewer_taken|May ganito nang pangalan dito.
+viewer_use|Lumipat
+viewer_now|Nanonood
+delete_viewer|I-delete ang “%s”? Made-delete rin ang kanyang mga paborito, listahan at history.

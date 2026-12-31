@@ -18,6 +18,7 @@ import kotlinx.coroutines.sync.withLock
 import xyz.marclopez.stream.catalog.LATE
 import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.catalog.ShelfLink
+import xyz.marclopez.stream.catalog.sourceOf
 import xyz.marclopez.stream.source.Kind
 import xyz.marclopez.stream.ui.Hand
 import xyz.marclopez.stream.ui.meta
@@ -66,7 +67,7 @@ class Bell : BroadcastReceiver() {
             if (!Hand.fingers(app)) return@withLock
             val alarms = app.getSystemService(AlarmManager::class.java)
             val alarm = PendingIntent.getBroadcast(app, 0, Intent(app, Bell::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-            val p = app.repo.profiles().first().firstOrNull()?.id
+            val p = app.repo.profiles().first().firstOrNull()?.own
             if (p == null || app.prefs.closed) return@withLock alarms.cancel(alarm)
             val list = app.repo.dao.reminderRows(p).filter(app.diary::rings)
             val now = System.currentTimeMillis()
@@ -82,10 +83,10 @@ class Bell : BroadcastReceiver() {
         private suspend fun show(app: StreamApp, r: Reminder, now: Long) {
             val c = app.spoken()
             // Anybody can read a phone that lies on the table.
-            val veiled = app.repo.dao.isPrivate(r.profile, Kind.LIVE, r.channel) || app.repo.dao.item(r.profile, Kind.LIVE, r.channel)?.adult == true
+            val veiled = app.repo.dao.isPrivate(sourceOf(r.profile), Kind.LIVE, r.channel) || app.repo.dao.item(sourceOf(r.profile), Kind.LIVE, r.channel)?.adult == true
             val clock = DateFormat.getTimeInstance(DateFormat.SHORT, c.resources.configuration.locales[0]).format(Date(r.start))
             val time = if (r.start > now) c.getString(R.string.starts_at, clock) else clock
-            val link = ShelfLink(r.profile, Kind.LIVE, r.channel, r.start)
+            val link = ShelfLink(sourceOf(r.profile), Kind.LIVE, r.channel, r.start)
             val id = id(link)
             val open = PendingIntent.getActivity(app, id, link.intent(app).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val dismiss = PendingIntent.getBroadcast(app, id, Intent(app, Bell::class.java).setAction(DISMISS).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

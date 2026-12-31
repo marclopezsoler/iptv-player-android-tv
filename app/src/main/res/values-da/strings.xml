@@ -518,4 +518,15 @@
     <string name="up_kept">Alt er, hvor du forlod det.</string>
     <string name="up_news">Følg hvert trin i en opdatering</string>
     <string name="up_news_desc">Fra download til den nye version fortæller Stream dig, hvad der sker, og hvad der kommer bagefter.</string>
+    <string name="who">Hvem ser med?</string>
+    <string name="viewers">Seere</string>
+    <string name="viewers_desc">Alle har deres egne favoritter, lister, historik og påmindelser. Ved synkronisering betyder samme navn samme person.</string>
+    <string name="add_viewer">Tilføj seer</string>
+    <string name="viewer_name">Navn</string>
+    <string name="viewer_first">Først dit navn</string>
+    <string name="viewer_first_desc">Det, der er set og gemt her indtil nu, forbliver dit. Derefter tilføjer du den anden person.</string>
+    <string name="viewer_taken">Der er allerede en med det navn her.</string>
+    <string name="viewer_use">Skift</string>
+    <string name="viewer_now">Ser med</string>
+    <string name="delete_viewer">Slet “%s”? Personens favoritter, lister og historik slettes også.</string>
 </resources>

@@ -517,3 +517,14 @@ up_done|Acum ai %s
 up_kept|Totul este unde l-ai lăsat.
 up_news|Urmărește fiecare pas al unei actualizări
 up_news_desc|De la descărcare la noua versiune, Stream îți spune ce se întâmplă și ce urmează.
+who|Cine se uită?
+viewers|Spectatori
+viewers_desc|Fiecare are propriile favorite, liste, istoric și mementouri. La sincronizare, același nume înseamnă aceeași persoană.
+add_viewer|Adaugă un spectator
+viewer_name|Nume
+viewer_first|Mai întâi, numele tău
+viewer_first_desc|Ce s-a vizionat și s-a salvat aici până acum rămâne al tău. Apoi adaugi cealaltă persoană.
+viewer_taken|Există deja cineva cu acest nume aici.
+viewer_use|Schimbă
+viewer_now|Se uită
+delete_viewer|Ștergi „%s”? Se șterg și favoritele, listele și istoricul acestei persoane.

@@ -518,4 +518,15 @@
     <string name="up_kept">모든 것이 그대로 있습니다.</string>
     <string name="up_news">업데이트의 모든 단계를 확인하세요</string>
     <string name="up_news_desc">다운로드부터 새 버전까지, 지금 무슨 일이 일어나고 다음은 무엇인지 Stream이 알려 줍니다.</string>
+    <string name="who">누가 시청하나요?</string>
+    <string name="viewers">시청자</string>
+    <string name="viewers_desc">즐겨찾기, 목록, 시청 기록, 알림은 사람마다 따로 있습니다. 동기화할 때 이름이 같으면 같은 사람으로 봅니다.</string>
+    <string name="add_viewer">시청자 추가</string>
+    <string name="viewer_name">이름</string>
+    <string name="viewer_first">먼저, 내 이름</string>
+    <string name="viewer_first_desc">지금까지 여기서 보고 저장한 것은 그대로 내 것으로 남습니다. 그다음 다른 사람을 추가합니다.</string>
+    <string name="viewer_taken">같은 이름을 쓰는 사람이 이미 있습니다.</string>
+    <string name="viewer_use">전환</string>
+    <string name="viewer_now">시청 중</string>
+    <string name="delete_viewer">“%s”을(를) 삭제할까요? 즐겨찾기, 목록, 시청 기록도 삭제됩니다.</string>
 </resources>

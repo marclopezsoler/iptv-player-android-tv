@@ -518,4 +518,15 @@
     <string name="up_kept">Vše je tam, kde jste to nechali.</string>
     <string name="up_news">Sledujte každý krok aktualizace</string>
     <string name="up_news_desc">Od stažení po novou verzi vám Stream říká, co se děje a co přijde dál.</string>
+    <string name="who">Kdo se dívá?</string>
+    <string name="viewers">Diváci</string>
+    <string name="viewers_desc">Každý má své oblíbené, seznamy, historii a připomenutí. Při synchronizaci znamená stejné jméno stejného člověka.</string>
+    <string name="add_viewer">Přidat diváka</string>
+    <string name="viewer_name">Jméno</string>
+    <string name="viewer_first">Nejdřív vaše jméno</string>
+    <string name="viewer_first_desc">Co se tu dosud sledovalo a uložilo, zůstane vaše. Potom přidáte dalšího člověka.</string>
+    <string name="viewer_taken">Někdo s tímto jménem už tu je.</string>
+    <string name="viewer_use">Přepnout</string>
+    <string name="viewer_now">Dívá se</string>
+    <string name="delete_viewer">Smazat „%s“? Smažou se i oblíbené, seznamy a historie tohoto diváka.</string>
 </resources>

@@ -75,7 +75,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val scope = rememberCoroutineScope()
     val refresh by repo.refresh.collectAsState()
     val all by remember(p.id) { repo.dao.categories(p.id, Kind.LIVE) }.kept(m, "categories")
-    val favourites by remember(p.id) { repo.dao.favourites(p.id, Kind.LIVE) }.kept(m, "favourites")
+    val favourites by remember(p.own) { repo.dao.favourites(p.own, Kind.LIVE) }.kept(m, "favourites")
     val hidden by remember(p.id) { repo.dao.hiddenChannels(p.id) }.kept(m, "hidden")
     val gone = remember(hidden) { hidden.orEmpty().mapTo(HashSet()) { it.key } }
     val closed by remember(p.id) { repo.dao.shutCategories(p.id) }.kept(m, "shut")

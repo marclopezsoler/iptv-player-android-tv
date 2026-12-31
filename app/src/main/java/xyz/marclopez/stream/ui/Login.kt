@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.Profile
+import xyz.marclopez.stream.catalog.Viewer
 import xyz.marclopez.stream.source.*
 import kotlinx.coroutines.launch
 
@@ -131,15 +132,29 @@ fun HowScreen() = Row(Modifier.fillMaxSize().padding(horizontal = Side), Arrange
     Image(painterResource(R.drawable.qr), SITE, Modifier.size(400.dp).clip(corner(18.dp)))
 }
 
-/** Shown while the session is closed. Nothing connects until one is chosen. */
+/** Shown when Stream opens on a device with several viewers. */
 @Composable
-fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>) {
+fun WhoScreen(m: ScreenMemory, viewers: List<Viewer>, now: Long?) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    var picked by remember { mutableStateOf<Long?>(null) }
+    // Going on earlier would show what belongs to the one before.
+    LaunchedEffect(picked, now) { if (picked != null && picked == now) nav.reset(Route.Main) }
+    Host({
+            Text(stringResource(R.string.who), Modifier.padding(bottom = 20.dp), style = Type.display(46))
+            for (v in viewers) Line(m, "v${v.id}", Ph.User, v.name, null, v.id == now) { picked = v.id; app.watchAs(v.id) }
+    }, if (Hand.phone) Modifier.padding(horizontal = Side) else Modifier.verticalScroll(rememberScrollState()).padding(start = Side, end = 40.dp, top = 60.dp, bottom = 60.dp), Arrangement.Top)
+}
+
+/** Shown while the session is closed. Nothing connects until one is chosen. [several]: then it is asked who is watching. */
+@Composable
+fun ProfilesScreen(m: ScreenMemory, profiles: List<Profile>, several: Boolean) {
     val app = LocalApp.current
     val nav = LocalNav.current
     var picked by remember { mutableStateOf<Long?>(null) }
     // The chosen one is current once it is first in the list; opening earlier would connect to the previous one.
     LaunchedEffect(picked, profiles.firstOrNull()?.id) {
-        if (picked != null && picked == profiles.firstOrNull()?.id) { app.prefs.closed = false; nav.reset(Route.Main) }
+        if (picked != null && picked == profiles.firstOrNull()?.id) { app.prefs.closed = false; nav.reset(if (several) Route.Who else Route.Main) }
     }
     Host({
             Text(stringResource(R.string.profiles), Modifier.padding(bottom = 20.dp), style = Type.display(46))

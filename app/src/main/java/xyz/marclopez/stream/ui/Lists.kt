@@ -19,6 +19,8 @@ import xyz.marclopez.stream.PHONE
 import xyz.marclopez.stream.told
 import xyz.marclopez.stream.catalog.Item
 import xyz.marclopez.stream.catalog.Reminder
+import xyz.marclopez.stream.catalog.Viewer
+import xyz.marclopez.stream.catalog.nameKey
 import xyz.marclopez.stream.catalog.listName
 
 /** A card near the top, clear of the keyboard. */
@@ -54,9 +56,9 @@ fun ListsScreen(m: ScreenMemory, item: Item?) {
     val nav = LocalNav.current
     val p = LocalProfile.current
     val dao = app.repo.dao
-    val lists by remember { dao.lists(p.id) }.kept(m, "lists")
-    val all by remember { dao.listed(p.id) }.kept(m, "all")
-    val within by remember { if (item == null) kotlinx.coroutines.flow.flowOf(emptyList()) else dao.listsWith(p.id, item.kind, item.key) }.kept(m, "within")
+    val lists by remember { dao.lists(p.own) }.kept(m, "lists")
+    val all by remember { dao.listed(p.own) }.kept(m, "all")
+    val within by remember { if (item == null) kotlinx.coroutines.flow.flowOf(emptyList()) else dao.listsWith(p.own, item.kind, item.key) }.kept(m, "within")
     val have = lists ?: return
     val inside = within ?: return
     Card(stringResource(if (item == null) R.string.my_lists else R.string.add_to_list), item?.title) {
@@ -120,9 +122,9 @@ fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
         scope.launch {
             if (r.list != null) app.repo.renameList(r.list.id, n)
             else {
-                val id = app.repo.listNamed(p.id, n) ?: return@launch
+                val id = app.repo.listNamed(p.own, n) ?: return@launch
                 // A list of that name may already hold it, and must not lose it here.
-                r.item?.let { i -> if (id !in app.repo.dao.listsWith(p.id, i.kind, i.key).first()) app.repo.toggleListed(id, i.kind, i.key) }
+                r.item?.let { i -> if (id !in app.repo.dao.listsWith(p.own, i.kind, i.key).first()) app.repo.toggleListed(id, i.kind, i.key) }
             }
             nav.pop()
         }
@@ -136,5 +138,35 @@ fun NamingScreen(m: ScreenMemory, r: Route.Naming) {
                 Pill(m, "delete", yes, { nav.push(Route.Ask(ask, yes, key = r.list.name, danger = true) { nav.pop(); app.scope.launch { app.repo.deleteList(r.list.id) } }) }, danger = true)
             }
         }
+    }
+}
+
+/** A name for somebody who watches here. The first one asked for is that of whoever has been watching until now. */
+@Composable
+fun ViewerNameScreen(m: ScreenMemory, editing: Viewer?) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val scope = rememberCoroutineScope()
+    val viewers = remember { app.repo.viewers }.collectAsState(null).value ?: return
+    val first = remember { editing == null && viewers.isEmpty() }
+    var name by remember { mutableStateOf(m.values["name"] as String? ?: editing?.name.orEmpty()) }
+    val typeNow = remember { mutableStateOf(editing == null && m.values.put("asked", true) == null) }
+    var busy by remember { mutableStateOf(false) }
+    val n = listName(name)
+    val taken = n != null && viewers.any { it.id != editing?.id && nameKey(it.name) == nameKey(n) }
+    fun save() {
+        if (n == null || taken || busy) return
+        busy = true
+        scope.launch {
+            val done = if (editing != null) app.repo.renameViewer(editing.id, n) else app.repo.addViewer(n)
+            busy = false
+            // With a name for the first, it is the turn of whoever was to be added.
+            if (done) { if (first) nav.replaceTop(Route.ViewerName()) else nav.pop() }
+        }
+    }
+    val about = if (taken && !busy) stringResource(R.string.viewer_taken) else stringResource(if (first) R.string.viewer_first_desc else R.string.viewers_desc)
+    Card(editing?.name ?: stringResource(if (first) R.string.viewer_first else R.string.add_viewer), about, 4) {
+        Field(m, "name", "", name, { name = it.take(40); m.values["name"] = name }, initial = true, typeNow = typeNow, hint = stringResource(R.string.viewer_name))
+        Row(Modifier.padding(top = 16.dp), Arrangement.spacedBy(10.dp)) { Pill(m, "save", stringResource(R.string.save), ::save, enabled = n != null && !taken) }
     }
 }

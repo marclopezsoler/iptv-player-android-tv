@@ -517,3 +517,14 @@ up_done|Artık %s sürümündesiniz
 up_kept|Her şey bıraktığınız yerde.
 up_news|Güncellemenin her adımını görün
 up_news_desc|İndirmeden yeni sürüme kadar Stream size ne olduğunu ve sırada ne olduğunu söyler.
+who|Kim izliyor?
+viewers|İzleyiciler
+viewers_desc|Herkesin kendi favorileri, listeleri, geçmişi ve hatırlatıcıları vardır. Eşitlerken aynı ad aynı kişi demektir.
+add_viewer|İzleyici ekle
+viewer_name|Ad
+viewer_first|Önce sizin adınız
+viewer_first_desc|Şimdiye kadar burada izlenen ve kaydedilenler sizin olarak kalır. Ardından diğer kişiyi eklersiniz.
+viewer_taken|Burada bu adda biri zaten var.
+viewer_use|Geç
+viewer_now|İzliyor
+delete_viewer|“%s” silinsin mi? Favorileri, listeleri ve geçmişi de silinir.

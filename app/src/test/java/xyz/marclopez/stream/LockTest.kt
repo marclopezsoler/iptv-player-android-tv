@@ -208,7 +208,7 @@ class LockTest {
         val shut = listOf(
             Route.Details(film), Route.Film(film, 0), Route.Show(film, episode, 0), Route.Lists(film), Route.Naming(item = film),
             Route.Channel(channel, listOf(free, channel)), Route.Past(channel, programme), Route.CatchUp(channel), Route.Station(channel), Route.Multi(listOf(free, channel).map { Pick(it) }),
-            Route.All(Kind.MOVIE, dao.categoriesOnce(1, Kind.MOVIE).first { it.remoteId == "3" }), Route.Guide("3"), Route.Categories(Kind.LIVE), Route.Locked, dao.resume(film), dao.resume(channel),
+            Route.All(Kind.MOVIE, dao.categoriesOnce(1, Kind.MOVIE).first { it.remoteId == "3" }), Route.Guide("3"), Route.Categories(Kind.LIVE), Route.Locked, dao.resume(film, 0), dao.resume(channel, 0),
         )
         val open = listOf(Route.Main, Route.Settings, Route.Now, Route.Guide(null), Route.Guide("1"), Route.All(Kind.MOVIE, null), Route.Channel(free, listOf(free)), Route.Lists())
         for (r in shut + open) assertFalse("$r without a PIN", dao.asks(r, 1))

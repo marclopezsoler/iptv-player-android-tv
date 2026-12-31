@@ -89,6 +89,18 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
             withContext(Dispatchers.Main) { current = null; before = null; if (!prefs.closed) nav.reset(Route.Main) }
         }
     }
+    /** Hands over to another viewer. What the PIN had opened is locked again: they may not know it. */
+    fun watchAs(viewer: Long) {
+        current = null; before = null
+        scope.launch { locks.shut(); repo.useViewer(viewer) }
+    }
+    /** Deletes a viewer with everything that is theirs. */
+    fun removeViewer(viewer: Long) { scope.launch {
+        if (repo.dao.viewer() == viewer) withContext(Dispatchers.Main) { current = null; before = null }
+        if (repo.deleteViewer(viewer)) for (p in repo.dao.profileIds()) prefs.forgetSearches(own(p, viewer))
+    } }
+    /** Deletes a profile, for all viewers. */
+    fun removeProfile(p: Profile) { scope.launch { for (v in repo.dao.seats()) prefs.forgetSearches(own(p.id, v)); repo.delete(p) } }
     /** Remembers a search, unless it led to something locked. */
     fun searched(profile: Long, text: String, item: Item) {
         if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
@@ -194,15 +206,16 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         begin { repo.dao.lendsAny().distinctUntilChanged().collect { if (!it && prefs.shareClosed) { prefs.shareClosed = false; xyz.marclopez.stream.share.Ears.settle(this@StreamApp) } } }
         begin {
             repo.adopt(prefs.oldReminders); prefs.dropOldReminders()
-            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { listOf(prefs.closed, seen, prefs.chosen) }) { _, _, _ -> }.collect { announce(this@StreamApp) } // also on leaving: the alarm may have come while the card had no time to
+            combine(repo.dao.reminders(), repo.profiles().map { it.firstOrNull()?.own }.distinctUntilChanged(), snapshotFlow { listOf(prefs.closed, seen, prefs.chosen) }) { _, _, _ -> }.collect { announce(this@StreamApp) } // also on leaving: the alarm may have come while the card had no time to
         }
         val shelf = HomeShelf(this, homeArt)
         begin {
             delay(3000) // the first screen comes first
-            combine(repo.profiles().map { it.firstOrNull()?.id }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
-                .flatMapLatest { p ->
-                    if (p == null) flowOf(emptyList())
-                    else combine(repo.dao.continuing(p), repo.dao.recentChannels(p), combine(repo.dao.categories(p, Kind.LIVE), repo.dao.lockRows(p), locks.state) { _, _, _ -> }, repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
+            combine(repo.profiles().map { l -> l.firstOrNull()?.let { it.id to it.own } }.distinctUntilChanged(), snapshotFlow { prefs.homeShelf }) { p, on -> p.takeIf { on } }
+                .flatMapLatest { x ->
+                    if (x == null) return@flatMapLatest flowOf(emptyList())
+                    val (p, own) = x
+                    combine(repo.dao.continuing(own), repo.dao.recentChannels(own), combine(repo.dao.categories(p, Kind.LIVE), repo.dao.lockRows(p), locks.state) { _, _, _ -> }, repo.refresh.map { it.version }.distinctUntilChanged()) { a, b, _, _ -> repo.shelf(a, b) }
                 }
                 .debounce(300).distinctUntilChanged()
                 .collect { withContext(Dispatchers.IO) { shelf.show(it, spoken().getString(R.string.live)) } }
@@ -307,7 +320,7 @@ class Prefs(context: Context) {
     private var _bellAsked by mutableStateOf(store.getBoolean("bellAsked", false))
     /** Whether the viewer was asked to let reminders through. */
     var bellAsked: Boolean get() = _bellAsked; set(v) { _bellAsked = v; store.edit().putBoolean("bellAsked", v).apply() }
-    /** The last things looked for and opened, per profile. Kept on this device; cleared with the viewing history. */
+    /** The last things looked for and opened, per profile and viewer. Kept on this device; cleared with the viewing history. */
     fun searches(profile: Long): List<String> = store.getString("searches/$profile", null)?.split('\n').orEmpty()
     fun searched(profile: Long, text: String) {
         val t = text.trim().replace('\n', ' ')

@@ -47,7 +47,7 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
     val refresh by repo.refresh.collectAsState()
     val all by remember(p.id) { repo.dao.categories(p.id, kind) }.kept(m, "categories")
     val stored = all?.filter { !it.hidden } ?: return Loader()
-    val liked = remember(p.id) { repo.dao.favourites(p.id, kind) }.kept(m, "liked").value ?: return Loader()
+    val liked = remember(p.own) { repo.dao.favourites(p.own, kind) }.kept(m, "liked").value ?: return Loader()
     val closed by remember(p.id) { repo.dao.shutCategories(p.id) }.kept(m, "shut")
     val shut = remember(closed) { closed.orEmpty().filter { it.kind == kind }.mapTo(HashSet()) { it.remoteId } }
     // What is liked comes first, as if it were a category.
@@ -189,7 +189,7 @@ fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: St
     // Favourites are few and already read, so they are sorted and searched here.
     val mine = category?.remoteId == FAVOURITES
     if (mine) {
-        val liked by remember(p.id) { repo.dao.favourites(p.id, kind) }.kept(m, "${id}liked")
+        val liked by remember(p.own) { repo.dao.favourites(p.own, kind) }.kept(m, "${id}liked")
         LaunchedEffect(at, liked) {
             val all = liked ?: return@LaunchedEffect
             val found = all.filter { i -> asked.isBlank() || asked.trim().split(' ').all { i.title.contains(it, true) || i.searchText.contains(it, true) } }
@@ -238,7 +238,8 @@ fun SomeScreen(m: ScreenMemory, r: Route.Some) {
     val nav = LocalNav.current
     val scope = rememberCoroutineScope()
     val grid = m.grid("grid")
-    fun open(i: Item) { if (r.resume) scope.launch { nav.push(dao.resume(i)) } else nav.push(if (i.kind == Kind.LIVE) Route.Channel(i, r.items.filter { it.kind == Kind.LIVE }) else Route.Details(i)) }
+    val viewer = LocalProfile.current.viewer
+    fun open(i: Item) { if (r.resume) scope.launch { nav.push(dao.resume(i, viewer)) } else nav.push(if (i.kind == Kind.LIVE) Route.Channel(i, r.items.filter { it.kind == Kind.LIVE }) else Route.Details(i)) }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(start = Side, end = Side, top = if (Hand.phone) 10.dp else 30.dp, bottom = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             if (Hand.touch) BackArrow()

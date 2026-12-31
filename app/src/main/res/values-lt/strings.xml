@@ -518,4 +518,15 @@
     <string name="up_kept">Viskas ten, kur palikote.</string>
     <string name="up_news">Matykite kiekvieną atnaujinimo žingsnį</string>
     <string name="up_news_desc">Nuo atsisiuntimo iki naujos versijos „Stream“ sako, kas vyksta ir kas bus toliau.</string>
+    <string name="who">Kas žiūri?</string>
+    <string name="viewers">Žiūrovai</string>
+    <string name="viewers_desc">Kiekvienas turi savo mėgstamus, sąrašus, istoriją ir priminimus. Sinchronizuojant tas pats vardas reiškia tą patį žmogų.</string>
+    <string name="add_viewer">Pridėti žiūrovą</string>
+    <string name="viewer_name">Vardas</string>
+    <string name="viewer_first">Pirmiausia jūsų vardas</string>
+    <string name="viewer_first_desc">Tai, kas čia iki šiol žiūrėta ir išsaugota, lieka jūsų. Tada pridėsite kitą žmogų.</string>
+    <string name="viewer_taken">Čia jau yra žmogus tokiu vardu.</string>
+    <string name="viewer_use">Perjungti</string>
+    <string name="viewer_now">Žiūri</string>
+    <string name="delete_viewer">Ištrinti „%s“? Bus ištrinti ir šio žiūrovo mėgstami, sąrašai bei istorija.</string>
 </resources>

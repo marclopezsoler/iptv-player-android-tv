@@ -43,10 +43,10 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
     val ahead = guide.orEmpty().filter { it.stop > now }
     val on = ahead.firstOrNull { it.start <= now }
     val coming = ahead.filter { it.start > now }
-    val liked = remember { repo.dao.isFavourite(p.id, Kind.LIVE, c.key) }.kept(m, "fav").value == true
+    val liked = remember { repo.dao.isFavourite(p.own, Kind.LIVE, c.key) }.kept(m, "fav").value == true
     val category by loaded(m, "category") { repo.dao.categoriesOnce(p.id, Kind.LIVE).find { it.remoteId == c.categoryId } }
     val reminders by app.reminders.collectAsState()
-    val set = remember(reminders) { reminders.filter { it.profile == p.id && it.channel == c.key }.mapTo(HashSet()) { it.start } }
+    val set = remember(reminders) { reminders.filter { it.profile == p.own && it.channel == c.key }.mapTo(HashSet()) { it.start } }
     val hiddenNow = stringResource(R.string.channel_hidden)
     val preview = rememberPreview(c.takeIf { !Hand.phone })
 
@@ -79,7 +79,7 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
         val like = stringResource(if (liked) R.string.remove_favourite else R.string.add_favourite); val collect = stringResource(R.string.add_to_list)
         val hide = stringResource(R.string.hide_channel); val lock = stringResource(if (rememberLock(c).first) R.string.unlock else R.string.pin_lock_it); val past = stringResource(R.string.catch_up)
         Pill(m, "watch", stringResource(R.string.watch), { watch() }, icon = Ph.Play, initial = true)
-        named(like) { RoundButton(m, "fav", if (liked) Ph.HeartOn else Ph.Heart, like) { app.scope.launch { repo.toggleFavourite(p.id, Kind.LIVE, c.key) } } }
+        named(like) { RoundButton(m, "fav", if (liked) Ph.HeartOn else Ph.Heart, like) { app.scope.launch { repo.toggleFavourite(p.own, Kind.LIVE, c.key) } } }
         named(collect) { RoundButton(m, "lists", Ph.List, collect) { nav.push(Route.Lists(c)) } }
         if (c.archiveDays > 0 && p.login == Login.XTREAM) named(past) { RoundButton(m, "past", Ph.History, past) { nav.push(Route.CatchUp(c)) } }
         named(lock) { LockButton(m, c) }

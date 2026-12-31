@@ -518,4 +518,15 @@
     <string name="up_kept">Kaikki on siellä, mihin sen jätit.</string>
     <string name="up_news">Seuraa päivityksen jokaista vaihetta</string>
     <string name="up_news_desc">Latauksesta uuteen versioon Stream kertoo, mitä tapahtuu ja mitä seuraavaksi.</string>
+    <string name="who">Kuka katsoo?</string>
+    <string name="viewers">Katsojat</string>
+    <string name="viewers_desc">Jokaisella on omat suosikit, listat, historia ja muistutukset. Synkronoitaessa sama nimi tarkoittaa samaa henkilöä.</string>
+    <string name="add_viewer">Lisää katsoja</string>
+    <string name="viewer_name">Nimi</string>
+    <string name="viewer_first">Ensin oma nimesi</string>
+    <string name="viewer_first_desc">Täällä tähän asti katsottu ja tallennettu pysyy sinun. Sen jälkeen lisäät toisen henkilön.</string>
+    <string name="viewer_taken">Täällä on jo joku tämänniminen.</string>
+    <string name="viewer_use">Vaihda</string>
+    <string name="viewer_now">Katsoo</string>
+    <string name="delete_viewer">Poistetaanko ”%s”? Myös hänen suosikkinsa, listansa ja historiansa poistetaan.</string>
 </resources>

@@ -518,4 +518,15 @@
     <string name="up_kept">Tot és on ho vas deixar.</string>
     <string name="up_news">Segueix cada pas d\'una actualització</string>
     <string name="up_news_desc">Des de la baixada fins a la versió nova, Stream et diu què passa i què ve després.</string>
+    <string name="who">Qui mira?</string>
+    <string name="viewers">Espectadors</string>
+    <string name="viewers_desc">Cadascú té els seus preferits, llistes, historial i recordatoris. En sincronitzar, el mateix nom vol dir la mateixa persona.</string>
+    <string name="add_viewer">Afegeix un espectador</string>
+    <string name="viewer_name">Nom</string>
+    <string name="viewer_first">Primer, el teu nom</string>
+    <string name="viewer_first_desc">El que s\'ha vist i desat aquí fins ara continua sent teu. Després hi afegeixes l\'altra persona.</string>
+    <string name="viewer_taken">Aquí ja hi ha algú amb aquest nom.</string>
+    <string name="viewer_use">Canvia</string>
+    <string name="viewer_now">Mirant</string>
+    <string name="delete_viewer">Vols suprimir «%s»? També se\'n suprimiran els preferits, les llistes i l\'historial.</string>
 </resources>

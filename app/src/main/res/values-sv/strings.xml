@@ -518,4 +518,15 @@
     <string name="up_kept">Allt är där du lämnade det.</string>
     <string name="up_news">Följ varje steg i en uppdatering</string>
     <string name="up_news_desc">Från nedladdningen till den nya versionen berättar Stream vad som händer och vad som kommer sedan.</string>
+    <string name="who">Vem tittar?</string>
+    <string name="viewers">Tittare</string>
+    <string name="viewers_desc">Alla har egna favoriter, listor, historik och påminnelser. Vid synkronisering betyder samma namn samma person.</string>
+    <string name="add_viewer">Lägg till tittare</string>
+    <string name="viewer_name">Namn</string>
+    <string name="viewer_first">Först ditt namn</string>
+    <string name="viewer_first_desc">Det som har setts och sparats här hittills förblir ditt. Därefter lägger du till den andra personen.</string>
+    <string name="viewer_taken">Det finns redan någon med det namnet här.</string>
+    <string name="viewer_use">Byt</string>
+    <string name="viewer_now">Tittar</string>
+    <string name="delete_viewer">Ta bort ”%s”? Personens favoriter, listor och historik tas också bort.</string>
 </resources>

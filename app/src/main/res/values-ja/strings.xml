@@ -518,4 +518,15 @@
     <string name="up_kept">すべて元のままです。</string>
     <string name="up_news">更新の各段階が見えます</string>
     <string name="up_news_desc">ダウンロードから新しいバージョンまで、今何をしていて次に何があるかを Stream がお知らせします。</string>
+    <string name="who">だれが見ますか？</string>
+    <string name="viewers">視聴者</string>
+    <string name="viewers_desc">お気に入り、リスト、視聴履歴、リマインダーは人ごとに分かれます。同期では、同じ名前は同じ人として扱われます。</string>
+    <string name="add_viewer">視聴者を追加</string>
+    <string name="viewer_name">名前</string>
+    <string name="viewer_first">まず、あなたの名前</string>
+    <string name="viewer_first_desc">これまでここで見たものや保存したものは、あなたのものとして残ります。次に、もう一人を追加します。</string>
+    <string name="viewer_taken">この名前の人はすでにいます。</string>
+    <string name="viewer_use">切り替え</string>
+    <string name="viewer_now">視聴中</string>
+    <string name="delete_viewer">「%s」を削除しますか？お気に入り、リスト、視聴履歴も削除されます。</string>
 </resources>

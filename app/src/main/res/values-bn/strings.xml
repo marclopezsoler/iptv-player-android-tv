@@ -518,4 +518,15 @@
     <string name="up_kept">সবকিছু যেখানে রেখেছিলেন সেখানেই আছে।</string>
     <string name="up_news">আপডেটের প্রতিটি ধাপ দেখুন</string>
     <string name="up_news_desc">ডাউনলোড থেকে নতুন সংস্করণ পর্যন্ত, কী হচ্ছে আর এরপর কী হবে তা Stream আপনাকে বলে।</string>
+    <string name="who">কে দেখছেন?</string>
+    <string name="viewers">দর্শক</string>
+    <string name="viewers_desc">প্রত্যেকের নিজের পছন্দ, তালিকা, ইতিহাস ও রিমাইন্ডার থাকে। সিঙ্ক করার সময় একই নাম মানে একই ব্যক্তি।</string>
+    <string name="add_viewer">দর্শক যোগ করুন</string>
+    <string name="viewer_name">নাম</string>
+    <string name="viewer_first">প্রথমে আপনার নাম</string>
+    <string name="viewer_first_desc">এখানে এ পর্যন্ত যা দেখা ও সংরক্ষণ করা হয়েছে তা আপনারই থাকবে। এরপর অন্যজনকে যোগ করবেন।</string>
+    <string name="viewer_taken">এই নামে এখানে আগে থেকেই একজন আছেন।</string>
+    <string name="viewer_use">বদলান</string>
+    <string name="viewer_now">দেখছেন</string>
+    <string name="delete_viewer">“%s” মুছবেন? তাঁর পছন্দ, তালিকা ও ইতিহাসও মুছে যাবে।</string>
 </resources>

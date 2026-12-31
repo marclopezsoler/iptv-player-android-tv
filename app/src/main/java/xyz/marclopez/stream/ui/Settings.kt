@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
+import xyz.marclopez.stream.catalog.MOST_VIEWERS
 import xyz.marclopez.stream.catalog.Profile
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.launch
@@ -57,10 +58,12 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
     val dao = app.repo.dao
     val refresh by app.repo.refresh.collectAsState()
     val hidden by remember(p.id) { dao.hiddenChannels(p.id) }.collectAsState(emptyList())
-    val lists by remember(p.id) { dao.lists(p.id) }.collectAsState(emptyList())
+    val lists by remember(p.own) { dao.lists(p.own) }.collectAsState(emptyList())
     val pin by remember { app.locks.state }.collectAsState(null)
     val locked by remember(p.id) { combine(dao.markedCategories(p.id), dao.lockedTitles(p.id)) { a, b -> a.size + b.size } }.collectAsState(0)
     var open by remember { mutableStateOf(m.values["open"] as Long?) }
+    val viewers = remember { app.repo.viewers }.kept(m, "viewers").value.orEmpty()
+    var seat by remember { mutableStateOf(m.values["seat"] as Long?) }
     val version = LocalContext.current.let { remember { it.packageManager.getPackageInfo(it.packageName, 0).versionName } }
     val date = remember { DateFormat.getDateInstance(DateFormat.LONG) }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
@@ -84,6 +87,21 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             Setting(m, "style", title, null, stringResource(prefs.style.label)) { nav.push(Route.Choose(title, options, prefs.style.name, { Mini(prefs.view, Style.valueOf(it)) }) { prefs.style = Style.valueOf(it) }) }
             Setting(m, "language", stringResource(R.string.app_language), null, if (prefs.language.isEmpty()) if (Hand.touch) ownName(java.util.Locale.getDefault().toLanguageTag()) else stringResource(R.string.system_language) else ownName(prefs.language), onClick = chooseLanguage)
         },
+        Section("viewers", R.string.viewers) {
+            for (v in viewers) {
+                Setting(m, "v${v.id}", v.name, null, if (v.id == p.viewer) stringResource(R.string.viewer_now) else "", icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
+                if (seat == v.id) {
+                    val first = remember { FocusRequester() }
+                    Row(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, top = 8.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (v.id != p.viewer) Pill(m, "watch${v.id}", stringResource(R.string.viewer_use), { app.watchAs(v.id); nav.reset(Route.Main) }, Modifier.focusRequester(first))
+                        Pill(m, "name${v.id}", stringResource(R.string.edit), { nav.push(Route.ViewerName(v)) }, if (v.id == p.viewer) Modifier.focusRequester(first) else Modifier)
+                        val ask = stringResource(R.string.delete_viewer, v.name); val yes = stringResource(R.string.delete)
+                        if (viewers.size > 1) Pill(m, "drop${v.id}", yes, { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }, danger = true)
+                    }
+                }
+            }
+            if (viewers.size < MOST_VIEWERS) Setting(m, "addViewer", stringResource(R.string.add_viewer), stringResource(R.string.viewers_desc), "", icon = Ph.Add) { nav.push(Route.ViewerName()) }
+        },
         Section("profiles", R.string.profiles) {
             for (x in profiles.sortedBy { it.id }) {
                 // The full sentences speak of a TV.
@@ -96,7 +114,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                         if (x.id != p.id) Pill(m, "use${x.id}", stringResource(R.string.switch_to), { app.scope.launch { dao.touch(x.id, System.currentTimeMillis()) }; nav.reset(Route.Main) }, Modifier.focusRequester(first))
                         Pill(m, "edit${x.id}", stringResource(R.string.edit), { nav.push(if (x.login == Login.FILES) Route.Places(x.id) else Route.Login(x)) }, if (x.id == p.id) Modifier.focusRequester(first) else Modifier)
                         val ask = stringResource(R.string.delete_profile, x.name); val yes = stringResource(R.string.delete)
-                        Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.name, danger = true) { app.prefs.forgetSearches(x.id); app.scope.launch { app.repo.delete(x) } }) }, danger = true)
+                        Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.name, danger = true) { app.removeProfile(x) }) }, danger = true)
                     }
                 }
             }
@@ -142,7 +160,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             if (!Hand.touch) Setting(m, "shelf", stringResource(R.string.home_shelf), stringResource(R.string.home_shelf_desc), on = prefs.homeShelf) { prefs.homeShelf = !prefs.homeShelf }
             Setting(m, "art", stringResource(R.string.outside_art), stringResource(R.string.outside_art_desc), on = prefs.outsideArt) { prefs.outsideArt = !prefs.outsideArt }
             val clear = stringResource(R.string.clear_history); val ask = stringResource(R.string.clear_history_ask) + " " + stringResource(R.string.clear_also); val yes = stringResource(R.string.clear)
-            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.id); app.scope.launch { app.repo.forgetHistory(p.id) } }) }
+            Setting(m, "clear", clear, null, "") { nav.push(Route.Ask(ask, yes, title = clear, danger = true) { prefs.forgetSearches(p.own); app.scope.launch { app.repo.forgetHistory(p.own) } }) }
         },
         Section("about", R.string.about) {
             val hints = LocalHints.current

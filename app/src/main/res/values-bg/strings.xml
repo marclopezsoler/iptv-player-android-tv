@@ -518,4 +518,15 @@
     <string name="up_kept">Всичко е там, където го оставихте.</string>
     <string name="up_news">Следете всяка стъпка на актуализацията</string>
     <string name="up_news_desc">От изтеглянето до новата версия Stream ви казва какво се случва и какво следва.</string>
+    <string name="who">Кой гледа?</string>
+    <string name="viewers">Зрители</string>
+    <string name="viewers_desc">Всеки има свои любими, списъци, история и напомняния. При синхронизиране еднаквото име означава един и същ човек.</string>
+    <string name="add_viewer">Добавяне на зрител</string>
+    <string name="viewer_name">Име</string>
+    <string name="viewer_first">Първо, вашето име</string>
+    <string name="viewer_first_desc">Гледаното и запазеното тук досега остава ваше. След това добавяте другия човек.</string>
+    <string name="viewer_taken">Тук вече има човек с това име.</string>
+    <string name="viewer_use">Превключване</string>
+    <string name="viewer_now">Гледа</string>
+    <string name="delete_viewer">Да се изтрие ли „%s“? Изтриват се и любимите, списъците и историята на този човек.</string>
 </resources>

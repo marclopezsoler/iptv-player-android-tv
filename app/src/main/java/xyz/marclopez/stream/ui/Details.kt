@@ -50,8 +50,8 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
     // Until the provider has answered, the page keeps the places of picture and text, so nothing is pushed down later.
     val known = got != null || (saved?.fetchedAt ?: 0) > 0
     val episodes by loaded(m, "episodes", fresh, problem) { if (item.kind == Kind.SERIES) repo.dao.episodes(p.id, item.key) else emptyList() }
-    val progress by remember { repo.dao.progressOf(p.id, item.kind, item.key) }.kept(m, "progress")
-    val favourite by remember { repo.dao.isFavourite(p.id, item.kind, item.key) }.kept(m, "fav")
+    val progress by remember { repo.dao.progressOf(p.own, item.kind, item.key) }.kept(m, "progress")
+    val favourite by remember { repo.dao.isFavourite(p.own, item.kind, item.key) }.kept(m, "fav")
     val history = progress ?: return Loader()
     val list = episodes.orEmpty()
     val byKey = history.associateBy { it.key }
@@ -90,7 +90,7 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     val word = stringResource(if (at > 0) R.string.resume else R.string.play)
                     Pill(m, "play", if (e == null) word else word + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (!series) nav.push(Route.Film(item, at)) else if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, enabled = !series || e != null)
                     if (!series && at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.own, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
                 }
                 if (!known) Column(Modifier.padding(top = 20.dp), Arrangement.spacedBy(9.dp)) { for (w in listOf(310, 290, 200)) Placeholders(w.dp, 13.dp, 1) }
@@ -154,14 +154,14 @@ fun DetailsScreen(m: ScreenMemory, item: Item) {
                     Pill(m, "play", stringResource(if (at > 0) R.string.resume else R.string.play), { nav.push(Route.Film(item, at)) }, icon = Ph.Play, initial = true)
                     if (at > 0) RoundButton(m, "again", Ph.Again, stringResource(R.string.start_over)) { nav.push(Route.Film(item, 0)) }
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.own, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item)
                     if (left > 60_000) Text(stringResource(R.string.ends_at, clock(now + left)), Modifier.padding(start = 6.dp), style = Type.label)
                 } else {
                     val e = upNext
                     val at = e?.let { byKey[it.key] }?.takeIf { !it.watched }?.positionMs ?: 0
                     Pill(m, "play", if (e == null) stringResource(R.string.play) else stringResource(if (at > 0) R.string.resume else R.string.play) + "  " + stringResource(R.string.season_episode, e.season, e.number), { if (e != null) nav.push(Route.Show(item, e, at)) }, icon = Ph.Play, initial = true, enabled = e != null)
                     detail?.trailer?.let { id -> Pill(m, "trailer", stringResource(R.string.trailer), { trailer(id) }, icon = Ph.Trailer) }
-                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.id, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item); LeadButton(m, item, label = true)
+                    Favourite(m, favourite == true) { scope.launch { repo.toggleFavourite(p.own, item.kind, item.key) } }; RoundButton(m, "lists", Ph.List, stringResource(R.string.add_to_list)) { nav.push(Route.Lists(item)) }; LockButton(m, item); LeadButton(m, item, label = true)
                 }
             }
             problem?.let {
@@ -212,14 +212,15 @@ private class Got(val detail: Detail?)
 private fun LeadButton(m: ScreenMemory, series: Item, modifier: Modifier = Modifier, label: Boolean = false) {
     val app = LocalApp.current
     val nav = LocalNav.current
-    val lead = remember { app.repo.dao.lead(series.profileId, series.key) }.collectAsState(null).value ?: LEAD
+    val viewer = LocalProfile.current.viewer
+    val lead = remember { app.repo.dao.lead(xyz.marclopez.stream.catalog.own(series.profileId, viewer), series.key) }.collectAsState(null).value ?: LEAD
     val title = stringResource(R.string.next_button)
     val note = stringResource(R.string.next_button_note)
     val says = stringResource(R.string.next_button_at, span(lead))
     val options = LEADS.map { Option("$it", if (it == LEAD) stringResource(R.string.by_default, span(it)) else span(it)) }
     var focused by remember { mutableStateOf(false) }
     Row(modifier.onFocusChanged { focused = it.hasFocus }, Arrangement.spacedBy(9.dp), Alignment.CenterVertically) {
-        RoundButton(m, "lead", Ph.Timer, says) { nav.push(Route.Choose(title, options, "$lead", note = note) { app.scope.launch { app.repo.setLead(series.profileId, series.key, it.toInt()) } }) }
+        RoundButton(m, "lead", Ph.Timer, says) { nav.push(Route.Choose(title, options, "$lead", note = note) { app.scope.launch { app.repo.setLead(xyz.marclopez.stream.catalog.own(series.profileId, viewer), series.key, it.toInt()) } }) }
         if (label && focused) Text(says, style = Type.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

@@ -517,3 +517,14 @@ up_done|Sul on nüüd %s
 up_kept|Kõik on seal, kuhu sa selle jätsid.
 up_news|Jälgi uuenduse iga sammu
 up_news_desc|Allalaadimisest uue versioonini ütleb Stream sulle, mis toimub ja mis tuleb järgmiseks.
+who|Kes vaatab?
+viewers|Vaatajad
+viewers_desc|Igaühel on oma lemmikud, loendid, ajalugu ja meeldetuletused. Sünkroonimisel tähendab sama nimi sama inimest.
+add_viewer|Lisa vaataja
+viewer_name|Nimi
+viewer_first|Kõigepealt sinu nimi
+viewer_first_desc|Siin seni vaadatu ja salvestatu jääb sinu omaks. Seejärel lisad teise inimese.
+viewer_taken|Selle nimega inimene on siin juba olemas.
+viewer_use|Vaheta
+viewer_now|Vaatab
+delete_viewer|Kas kustutada „%s“? Kustutatakse ka tema lemmikud, loendid ja ajalugu.

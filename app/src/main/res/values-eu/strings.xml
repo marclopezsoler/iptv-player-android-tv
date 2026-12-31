@@ -518,4 +518,15 @@
     <string name="up_kept">Dena utzi zenuen lekuan dago.</string>
     <string name="up_news">Ikusi eguneratze baten urrats guztiak</string>
     <string name="up_news_desc">Deskargatik bertsio berrira, Stream-ek zer gertatzen den eta gero zer datorren esaten dizu.</string>
+    <string name="who">Nor ari da ikusten?</string>
+    <string name="viewers">Ikusleak</string>
+    <string name="viewers_desc">Bakoitzak bere gogokoak, zerrendak, historia eta abisuak ditu. Sinkronizatzean, izen berak pertsona bera esan nahi du.</string>
+    <string name="add_viewer">Gehitu ikuslea</string>
+    <string name="viewer_name">Izena</string>
+    <string name="viewer_first">Lehenik, zure izena</string>
+    <string name="viewer_first_desc">Orain arte hemen ikusi eta gordetakoa zurea izango da. Gero beste pertsona gehituko duzu.</string>
+    <string name="viewer_taken">Badago hemen izen hori duen norbait.</string>
+    <string name="viewer_use">Aldatu</string>
+    <string name="viewer_now">Ikusten</string>
+    <string name="delete_viewer">“%s” ezabatu? Haren gogokoak, zerrendak eta historia ere ezabatuko dira.</string>
 </resources>

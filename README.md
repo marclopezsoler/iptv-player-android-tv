@@ -60,6 +60,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **A helper in the menu**: press the ball beside the menu and it shows you around, on the real screens. It explains only what your source has, and lets you try the hidden keys. Then it leaves the menu; [how it works](#the-helper)
 - **Sync between devices**: start a film on one screen and continue on another. Favourites, lists, history and where you stopped are kept alike over your own Wi-Fi, with no server and no account. Off by default; [how to turn it on](#sync-between-devices)
 - **Export and import**: take everything to a new device before you get rid of the old one: profiles with their logins, favourites, lists, history and settings. Straight over your Wi-Fi, or as a file encrypted with your password; [how](#move-to-another-device)
+- **Viewers**: several people on one device, each with their own favourites, lists, history and reminders. Off until you add somebody; [how it works](#viewers)
 - **My files**: play your own films and series from a computer or NAS at home, from the phone or TV itself, or from a USB drive, and share them between your devices; [how to set it up](#my-files)
 - **PIN lock**: choose what needs a PIN, from a whole category to a single film, series or channel. One PIN opens everything, and leaving the app locks it again. Off by default; [how it works](#pin-lock)
 - **Favourites on every screen**: Films, Series and Live each start with their own
@@ -170,12 +171,25 @@ Straight from one device to the other, with both on the same Wi-Fi:
 Or with a file: Settings > Export > With a file. Choose a password of at least 8 characters and where to save the file, such as Downloads or a USB stick. On the new device, choose Import > With a file. Some TVs have no window for choosing files; there, only the first way is offered.
 
 - **Write the password down.** Without it nobody can open the file, and we cannot help: there is no other key.
-- Included: profiles with their logins, playlists, favourites, lists, history, where you stopped, reminders, category order, locks, the PIN and settings.
+- Included: viewers, profiles with their logins, playlists, favourites, lists, history, where you stopped, reminders, category order, locks, the PIN and settings.
 - Not included: films stored on the device itself, paired devices, calendars and the language. The catalogue loads again from your provider.
 - With a PIN, exporting asks for it first. On a device without one, the PIN comes along, so what was locked stays locked.
-- Importing adds and never removes. If the same account is already there, the two are joined.
+- Importing adds and never removes. If the same account is already there, the two are joined, and so are viewers with the same name. A version without viewers takes over only what belongs to the first one.
 - Both devices need Stream 2.12.0 or later.
 - The old device keeps everything. Before you sell it or give it away, reset it, or delete the app's data.
+
+## Viewers
+
+From version 2.16. For a TV that several people use, so that nobody loses their place in a series.
+
+1. Open Settings > Viewers > Add viewer. The first time it asks for your own name: what was watched and saved so far stays yours.
+2. Type the other person's name. From then on Stream asks who is watching when it opens. You can also switch in Settings > Viewers.
+
+- **Everyone has their own** favourites, lists, "Continue watching", watched marks, most watched channels, reminders, searches, and the audio and subtitles remembered for each title.
+- **All share** the profiles and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.
+- Viewers have no PIN: anyone can choose any of them. To keep something from children, use the [PIN lock](#pin-lock). Switching locks it again.
+- Up to eight. Deleting one deletes what is theirs, on that device only.
+- With [sync](#sync-between-devices) on, the same name on two devices means the same person. On a phone only you use, give yourself the name you have on the TV. A device without viewers, or with an older version of Stream, goes with the first viewer: the one who gave their name first.
 
 ## Sync between devices
 
@@ -193,7 +207,7 @@ What you watch, like, add to a list or set a reminder for is then sent straight 
 - With Stream closed, a phone makes a round about every 15 minutes while on Wi-Fi. Android decides the exact moment and may delay it to save battery.
 - A phone syncs only on networks where it has synced before. On a new Wi-Fi, or after changing your router, open Settings > Sync between devices once on the phone while the other device is on.
 - TVs in different homes are kept alike by a phone that is paired with both.
-- Everybody who uses the same login shares one history. If two devices changed the same thing, the latest change wins.
+- Everybody who uses the same login shares one history, unless you add [viewers](#viewers): then each name has its own. If two devices changed the same thing, the latest change wins.
 - Not synced: M3U playlists, your provider's login, settings and searches. Folders of [your own films](#my-files) are only shared if you say so. "Close session" pauses it on that device.
 - Guest and hotel networks often keep devices from seeing each other, and then it cannot work.
 
@@ -305,7 +319,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | GitHub | When you press "Check for updates" and choose to update. If you turn on "Update by itself": once a day, for each new version, and when a card tells you about one | Your IP address and the version you download |
 | A computer or NAS at home | Only if you add one of its folders: on refresh, while you play from it, and for its pictures | The device's address inside your network, the login you typed for it, and the files it opens |
 | Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your provider's login or an address |
-| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
+| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, the names of your [viewers](#viewers), audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
 
 To list computers in your home, the "Folder on another computer" screen asks your network who shares folders, while it is open. Stream only connects to such a computer at an address inside a home network.
 
@@ -328,12 +342,12 @@ Downloads come from GitHub, which sees your IP address. All we see is how many t
 - Suggestions on film pages are worked out on the device.
 - Live TV can be paused because the app keeps the last part of the channel you are watching in memory. If you stay behind for longer, it continues in temporary files, at most 256 MB and never taking the last 400 MB of free space. They are deleted when you leave the channel, or the next time Stream starts.
 - "Play on TV" goes straight from your phone to your TV, with nobody in between. The first time, you compare six digits on both screens; after that everything sent is encrypted. The TV can be found by other devices in your network, by its name, only while its pairing screen is open, or while Stream is open once you have paired a phone. You can remove a phone in Settings.
-- "Sync between devices" is off until you pair two devices for it, with the same six digits and the same encryption, and there is no server in between. Only profiles with the same provider and user name are synced, so everybody who uses that login shares one history. M3U playlists are not synced. While it is on, a TV keeps a small part of Stream running after you close the app, to answer your other devices, and a phone looks for your TVs about every 15 minutes, only while it is on a Wi-Fi where it has synced before. On any other it neither looks for your devices nor answers them, unless you open the sync screen or "Play on TV" there. A network is recognised by its router's address, its range and its domain, because Android tells the name of a Wi-Fi only to apps that may know your location. Another network with the same three cannot be told apart. "Close session" stops it from answering.
+- "Sync between devices" is off until you pair two devices for it, with the same six digits and the same encryption, and there is no server in between. Only profiles with the same provider and user name are synced, so everybody who uses that login shares one history, unless you add [viewers](#viewers): then those with the same name are synced with each other. M3U playlists are not synced. While it is on, a TV keeps a small part of Stream running after you close the app, to answer your other devices, and a phone looks for your TVs about every 15 minutes, only while it is on a Wi-Fi where it has synced before. On any other it neither looks for your devices nor answers them, unless you open the sync screen or "Play on TV" there. A network is recognised by its router's address, its range and its domain, because Android tells the name of a Wi-Fi only to apps that may know your location. Another network with the same three cannot be told apart. "Close session" stops it from answering.
 - "Export" holds your logins, so it never leaves the device unencrypted. A file is encrypted with AES-256-GCM and a key made from your password (PBKDF2, 600,000 rounds); any change to it is noticed. Straight to another device, the two compare six digits each time, use a new key once and do not remember each other. A device can be found for this, under a random number and with its name, only while its import screen is open.
 - The helper works on the device alone. What it counts for its hints, and whether you have seen it, is neither synced nor exported.
 - Nobody has to update. Older versions keep playing, and keep pairing and syncing with newer ones: the tests run what 2.5, 2.7 and 2.9.2 really used against the current code.
 - Updates are never looked for on their own unless you turn on "Update by itself". Either way they come only from our page on GitHub, and the file has to be signed with the same key as the app you have. Android asks you before installing it, except when you turned that on and allowed it.
-- Reminders are kept on the device, and go to your other devices only if you turn on syncing. A notification for something behind the PIN names neither programme nor channel. Adding them to a calendar is off by default. If you turn it on, Android asks you for access to the calendars on the phone. Stream reads their names and accounts to let you choose, looks there for the same event so as not to add it twice, and writes the programme, the channel and the guide's description. If a calendar belongs to an account, such as Google's, that account gets them too, and so does everybody you share it with. Nothing behind the PIN, no adult channels and no hidden categories are written. Removing a reminder before it starts, or turning this off, removes the event. Your last eight searches per profile stay on the device, and "Clear viewing history" also deletes them.
+- Reminders are kept on the device, and go to your other devices only if you turn on syncing. A notification for something behind the PIN names neither programme nor channel. Adding them to a calendar is off by default. If you turn it on, Android asks you for access to the calendars on the phone. Stream reads their names and accounts to let you choose, looks there for the same event so as not to add it twice, and writes the programme, the channel and the guide's description. If a calendar belongs to an account, such as Google's, that account gets them too, and so does everybody you share it with. Nothing behind the PIN, no adult channels and no hidden categories are written. Removing a reminder before it starts, or turning this off, removes the event. The last eight searches of each viewer, per profile, stay on the device, and "Clear viewing history" also deletes them.
 - The QR code under "How it works" is a picture. The TV does not open the website; your phone does if you scan it. In the app on a phone or tablet, pressing "How it works" opens the website in your browser.
 - Nothing is backed up to the cloud or moved to another device, nothing is written to the system log, and the login form is hidden from screenshots and screen recordings.
 - Playlists can only point to network addresses, never to files on the TV or to your own folders. Downloads have size limits, and a playlist sent by another app is added only after you confirm.

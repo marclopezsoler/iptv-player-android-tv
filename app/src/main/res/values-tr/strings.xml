@@ -518,4 +518,15 @@
     <string name="up_kept">Her şey bıraktığınız yerde.</string>
     <string name="up_news">Güncellemenin her adımını görün</string>
     <string name="up_news_desc">İndirmeden yeni sürüme kadar Stream size ne olduğunu ve sırada ne olduğunu söyler.</string>
+    <string name="who">Kim izliyor?</string>
+    <string name="viewers">İzleyiciler</string>
+    <string name="viewers_desc">Herkesin kendi favorileri, listeleri, geçmişi ve hatırlatıcıları vardır. Eşitlerken aynı ad aynı kişi demektir.</string>
+    <string name="add_viewer">İzleyici ekle</string>
+    <string name="viewer_name">Ad</string>
+    <string name="viewer_first">Önce sizin adınız</string>
+    <string name="viewer_first_desc">Şimdiye kadar burada izlenen ve kaydedilenler sizin olarak kalır. Ardından diğer kişiyi eklersiniz.</string>
+    <string name="viewer_taken">Burada bu adda biri zaten var.</string>
+    <string name="viewer_use">Geç</string>
+    <string name="viewer_now">İzliyor</string>
+    <string name="delete_viewer">“%s” silinsin mi? Favorileri, listeleri ve geçmişi de silinir.</string>
 </resources>

@@ -517,3 +517,14 @@ up_done|Je hebt nu %s
 up_kept|Alles staat waar je het had gelaten.
 up_news|Volg elke stap van een update
 up_news_desc|Van de download tot de nieuwe versie vertelt Stream je wat er gebeurt en wat er daarna komt.
+who|Wie kijkt er?
+viewers|Kijkers
+viewers_desc|Iedereen heeft eigen favorieten, lijsten, geschiedenis en herinneringen. Bij het synchroniseren betekent dezelfde naam dezelfde persoon.
+add_viewer|Kijker toevoegen
+viewer_name|Naam
+viewer_first|Eerst je eigen naam
+viewer_first_desc|Wat hier tot nu toe is bekeken en bewaard, blijft van jou. Daarna voeg je de ander toe.
+viewer_taken|Er is hier al iemand met deze naam.
+viewer_use|Wisselen
+viewer_now|Kijkt nu
+delete_viewer|“%s” verwijderen? De favorieten, lijsten en geschiedenis van deze kijker worden ook verwijderd.

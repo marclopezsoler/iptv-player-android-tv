@@ -518,4 +518,15 @@
     <string name="up_kept">Mọi thứ vẫn ở nguyên chỗ cũ.</string>
     <string name="up_news">Xem từng bước cập nhật</string>
     <string name="up_news_desc">Từ lúc tải xuống đến phiên bản mới, Stream cho bạn biết điều gì đang diễn ra và bước tiếp theo.</string>
+    <string name="who">Ai đang xem?</string>
+    <string name="viewers">Người xem</string>
+    <string name="viewers_desc">Mỗi người có mục yêu thích, danh sách, lịch sử và lời nhắc riêng. Khi đồng bộ, cùng tên nghĩa là cùng một người.</string>
+    <string name="add_viewer">Thêm người xem</string>
+    <string name="viewer_name">Tên</string>
+    <string name="viewer_first">Trước tiên, tên của bạn</string>
+    <string name="viewer_first_desc">Những gì đã xem và lưu ở đây đến nay vẫn là của bạn. Sau đó, bạn thêm người kia.</string>
+    <string name="viewer_taken">Ở đây đã có người dùng tên này.</string>
+    <string name="viewer_use">Chuyển</string>
+    <string name="viewer_now">Đang xem</string>
+    <string name="delete_viewer">Xóa “%s”? Mục yêu thích, danh sách và lịch sử của người này cũng bị xóa.</string>
 </resources>

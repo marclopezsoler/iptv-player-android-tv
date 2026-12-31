@@ -280,7 +280,7 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
         val at = list.indexOfFirst { it.key == r.channel }
         if (at >= 0 && m.values.put("came", true) == null) m.list("guide").scrollToItem(at)
     }
-    val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
+    val set = remember(reminders) { reminders.filter { it.profile == p.own }.mapTo(HashSet()) { it.channel to it.start } }
     val reminded = stringResource(R.string.reminder_told); val ring = rememberRemind()
     LazyColumn(Modifier.fillMaxSize(), m.list("guide"), contentPadding = PaddingValues(top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item(key = "title") { Text(meta(stringResource(R.string.guide), named?.name), Modifier.padding(horizontal = Side), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis) }

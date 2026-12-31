@@ -518,4 +518,15 @@
     <string name="up_kept">Está tudo onde o deixou.</string>
     <string name="up_news">Veja cada passo de uma atualização</string>
     <string name="up_news_desc">Da transferência à nova versão, o Stream diz-lhe o que acontece e o que vem a seguir.</string>
+    <string name="who">Quem está a ver?</string>
+    <string name="viewers">Espectadores</string>
+    <string name="viewers_desc">Cada pessoa tem os seus favoritos, listas, histórico e lembretes. Ao sincronizar, o mesmo nome significa a mesma pessoa.</string>
+    <string name="add_viewer">Adicionar espectador</string>
+    <string name="viewer_name">Nome</string>
+    <string name="viewer_first">Primeiro, o seu nome</string>
+    <string name="viewer_first_desc">O que foi visto e guardado aqui até agora continua a ser seu. Depois, adiciona a outra pessoa.</string>
+    <string name="viewer_taken">Já existe aqui alguém com este nome.</string>
+    <string name="viewer_use">Mudar</string>
+    <string name="viewer_now">A ver</string>
+    <string name="delete_viewer">Eliminar «%s»? Os favoritos, as listas e o histórico desta pessoa também serão eliminados.</string>
 </resources>

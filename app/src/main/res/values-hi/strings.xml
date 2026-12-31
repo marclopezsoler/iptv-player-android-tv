@@ -518,4 +518,15 @@
     <string name="up_kept">सब कुछ वहीं है जहाँ आपने छोड़ा था।</string>
     <string name="up_news">अपडेट का हर कदम देखें</string>
     <string name="up_news_desc">डाउनलोड से नए वर्शन तक, Stream बताता है कि क्या हो रहा है और आगे क्या होगा।</string>
+    <string name="who">कौन देख रहा है?</string>
+    <string name="viewers">दर्शक</string>
+    <string name="viewers_desc">हर किसी के अपने पसंदीदा, सूचियाँ, इतिहास और रिमाइंडर होते हैं। सिंक करते समय एक ही नाम का मतलब एक ही व्यक्ति है।</string>
+    <string name="add_viewer">दर्शक जोड़ें</string>
+    <string name="viewer_name">नाम</string>
+    <string name="viewer_first">पहले, आपका नाम</string>
+    <string name="viewer_first_desc">यहाँ अब तक जो देखा और सहेजा गया है, वह आपका ही रहेगा। उसके बाद आप दूसरे व्यक्ति को जोड़ेंगे।</string>
+    <string name="viewer_taken">इस नाम का कोई यहाँ पहले से है।</string>
+    <string name="viewer_use">बदलें</string>
+    <string name="viewer_now">देख रहे हैं</string>
+    <string name="delete_viewer">“%s” को हटाएँ? उनके पसंदीदा, सूचियाँ और इतिहास भी हट जाएँगे।</string>
 </resources>

@@ -76,7 +76,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
     val selected = at(row, cursor)
     val ring = rememberRemind()
     val reminders by app.reminders.collectAsState()
-    val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
+    val set = remember(reminders) { reminders.filter { it.profile == p.own }.mapTo(HashSet()) { it.channel to it.start } }
     val channel = list[row]
     val focus = remember { FocusRequester() }
     focus.once { true }

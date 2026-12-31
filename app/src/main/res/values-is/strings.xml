@@ -518,4 +518,15 @@
     <string name="up_kept">Allt er þar sem þú skildir við það.</string>
     <string name="up_news">Fylgstu með hverju skrefi uppfærslu</string>
     <string name="up_news_desc">Frá niðurhali að nýju útgáfunni segir Stream þér hvað er að gerast og hvað kemur næst.</string>
+    <string name="who">Hver er að horfa?</string>
+    <string name="viewers">Áhorfendur</string>
+    <string name="viewers_desc">Hver og einn á sín eftirlæti, lista, feril og áminningar. Við samstillingu merkir sama nafn sömu manneskju.</string>
+    <string name="add_viewer">Bæta við áhorfanda</string>
+    <string name="viewer_name">Nafn</string>
+    <string name="viewer_first">Fyrst, nafnið þitt</string>
+    <string name="viewer_first_desc">Það sem hefur verið horft á og vistað hér hingað til verður áfram þitt. Síðan bætirðu hinum við.</string>
+    <string name="viewer_taken">Hér er þegar einhver með þetta nafn.</string>
+    <string name="viewer_use">Skipta</string>
+    <string name="viewer_now">Horfir</string>
+    <string name="delete_viewer">Eyða „%s“? Eftirlæti, listum og ferli viðkomandi verður líka eytt.</string>
 </resources>

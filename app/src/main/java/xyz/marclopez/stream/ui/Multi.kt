@@ -128,7 +128,7 @@ fun MultiScreen(start: List<Pick>) {
         val length = player.duration
         if (t.live || length <= 0 || player.currentPosition <= 0) return
         val at = if (t.engine.ended) length else player.currentPosition
-        val e = t.episode; val n = t.next; val p = t.owner.id
+        val e = t.episode; val n = t.next; val p = t.owner.own
         app.scope.launch {
             if (e == null) repo.saveProgress(p, Kind.MOVIE, t.item.key, t.item.key, at, length)
             else repo.saveProgress(p, Kind.SERIES, e.key, t.item.key, at, length, e, n, nextIn(at, length, 1f, repo.dao.lead(p, t.item.key).first() ?: LEAD) != null)
@@ -137,8 +137,8 @@ fun MultiScreen(start: List<Pick>) {
     suspend fun open(t: Tile, from: Long?) {
         val e = t.episode; val p = t.owner
         if (t.live) return repo.playChannel(p, t.item).let { t.engine.open(it.urls, true, 0) }
-        t.engine.prefer(repo.dao.chosen(p.id, t.item.kind, t.item.key))
-        val at = from ?: repo.dao.progress(p.id, t.item.kind, e?.key ?: t.item.key)?.positionMs ?: 0
+        t.engine.prefer(repo.dao.chosen(p.own, t.item.kind, t.item.key))
+        val at = from ?: repo.dao.progress(p.own, t.item.kind, e?.key ?: t.item.key)?.positionMs ?: 0
         t.engine.open((if (e == null) repo.playMovie(p, t.item) else repo.playEpisode(p, t.item, e)).urls, false, at)
         if (e != null) { val all = repo.dao.episodes(p.id, t.item.key); t.next = all.getOrNull(all.indexOfFirst { it.key == e.key } + 1)?.takeIf { it.key != e.key } }
     }
@@ -397,8 +397,8 @@ private fun Picker(modifier: Modifier, first: Kind, onBack: () -> Unit, onPick: 
             val shut = repo.dao.shutCategories(p.id).first().filter { it.kind == kind }.map { it.remoteId }
             val categories = repo.dao.categoriesOnce(p.id, kind).filter { !it.hidden && it.remoteId !in shut }.map { Group(p, kind, What.CATEGORY, it) }
             buildList {
-                if (kind != Kind.LIVE && repo.dao.continuing(p.id).first().any { it.kind == kind }) add(Group(p, kind, What.CONTINUE))
-                if (repo.dao.favourites(p.id, kind).first().isNotEmpty()) add(Group(p, kind, What.FAVOURITES))
+                if (kind != Kind.LIVE && repo.dao.continuing(p.own).first().any { it.kind == kind }) add(Group(p, kind, What.CONTINUE))
+                if (repo.dao.favourites(p.own, kind).first().isNotEmpty()) add(Group(p, kind, What.FAVOURITES))
                 if (kind != Kind.LIVE && categories.isNotEmpty()) add(Group(p, kind, What.RECENT))
                 addAll(categories)
             }
@@ -450,8 +450,8 @@ private fun Titles(g: Group, m: ScreenMemory, modifier: Modifier, onPick: (Scree
         while (!all && list.size < wanted) {
             val more = when {
                 paged -> repo.page(p, g.kind, g.category?.remoteId, Sort.ADDED, list.size, PAGE)
-                g.what == What.FAVOURITES -> repo.dao.favourites(p, g.kind).first()
-                g.what == What.CONTINUE -> repo.dao.continuing(p).first().filter { it.kind == g.kind }.mapNotNull { repo.dao.item(p, g.kind, it.group) }
+                g.what == What.FAVOURITES -> repo.dao.favourites(g.profile.own, g.kind).first()
+                g.what == What.CONTINUE -> repo.dao.continuing(g.profile.own).first().filter { it.kind == g.kind }.mapNotNull { repo.dao.item(p, g.kind, it.group) }
                 else -> repo.dao.channels(p, g.category!!.remoteId)
             }
             list += more.filter { x -> list.none { it.key == x.key } }
@@ -484,7 +484,7 @@ private fun Episodes(p: Profile, series: Item, modifier: Modifier, onPick: (Epis
         // Asking for the page of the series is what brings its episodes.
         try { repo.detail(p, series) } catch (_: SourceException) { }
         val list = repo.dao.episodes(p.id, series.key)
-        val last = repo.dao.progressOf(p.id, Kind.SERIES, series.key).first().firstOrNull()
+        val last = repo.dao.progressOf(p.own, Kind.SERIES, series.key).first().firstOrNull()
         val at = list.indexOfFirst { it.key == last?.key }
         value = list to (if (at < 0) 0 else if (last!!.watched) minOf(at + 1, list.lastIndex) else at)
     }

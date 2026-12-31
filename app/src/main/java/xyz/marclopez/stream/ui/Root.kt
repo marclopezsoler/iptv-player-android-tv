@@ -71,8 +71,10 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
     val nav = remember { Navigator() }
     val profiles by app.repo.profiles().collectAsState(null)
     val list = profiles ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
+    val people by app.repo.viewers.collectAsState(null)
+    val viewers = people ?: return Box(Modifier.fillMaxSize().background(Ink.ground))
     var notice by app.notice
-    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else Route.Main)
+    if (nav.stack.isEmpty()) nav.reset(if (list.isEmpty()) Route.Login() else if (app.prefs.closed) Route.Profiles else if (viewers.size > 1 && chosen.value == null) Route.Who else Route.Main)
 
     val badFile = stringResource(R.string.err_bad_data)
     val filesName = stringResource(R.string.m3u_file)
@@ -101,7 +103,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             if (app.prefs.closed) return@collect // choosing a profile comes first
             val p = app.repo.profiles().first().firstOrNull()?.takeIf { it.id == link.profileId } ?: return@collect
             val item = app.repo.dao.item(p.id, link.kind, link.key) ?: return@collect
-            val route = app.repo.dao.resume(item)
+            val route = app.repo.dao.resume(item, p.viewer)
             nav.reset(Route.Main)
             // Back from a reminder's channel leads to where the reminder was set.
             if (link.start > 0) nav.push(Route.Guide(item.categoryId, item.key, link.start))
@@ -113,9 +115,12 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
         snapshotFlow { opened.value }.collect { now ->
             if (!now) return@collect
             opened.value = false
-            if (!app.prefs.startLast || app.prefs.closed || nav.top.route != Route.Main) return@collect
+            if (!app.prefs.startLast || app.prefs.closed) return@collect
+            // Whose last channel it is has to be known first.
+            snapshotFlow { nav.top.route }.first { it != Route.Who }
+            if (app.prefs.closed || nav.top.route != Route.Main) return@collect
             val p = app.repo.profiles().first().firstOrNull() ?: return@collect
-            val item = app.repo.dao.recentChannels(p.id).first().firstNotNullOfOrNull { app.repo.dao.item(p.id, Kind.LIVE, it.key) } ?: return@collect
+            val item = app.repo.dao.recentChannels(p.own).first().firstNotNullOfOrNull { app.repo.dao.item(p.id, Kind.LIVE, it.key) } ?: return@collect
             val list = app.repo.dao.channels(p.id, item.categoryId)
             if (nav.top.route == Route.Main) nav.push(Route.Channel(item, list))
         }
@@ -175,7 +180,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             val scope = rememberCoroutineScope()
             SideEffect { helper.synced = { syncs }; hints.onMore = { profile?.let { x -> scope.launch { helper.tour(app.repo.dao.has(x, System.currentTimeMillis())) } } } }
             // Whose things it speaks of has changed.
-            LaunchedEffect(profile?.id, app.prefs.closed) { helper.drop() }
+            LaunchedEffect(profile?.own, app.prefs.closed) { helper.drop() }
             // Somebody new is greeted at home, once there is something to show them.
             val refreshing by app.repo.refresh.collectAsState()
             val greet = helper.greets && profile != null && !app.prefs.closed && nav.top.route == Route.Main && refreshing.busy.isEmpty() && helper.now == null
@@ -206,14 +211,16 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                 val closing = stringResource(R.string.close_session); val closed = if (Hand.touch) "" else stringResource(R.string.close_session_desc)
                 // Back on the first screen asks, instead of leaving at once.
                 val leave = { nav.push(Route.Ask(closed, closing, title = closing, leaving = true) { app.closeSession(); nav.reset(Route.Profiles) }) }
-                CompositionLocalProvider(LocalBehind provides remember(profile?.id) { Behind() }) {
+                CompositionLocalProvider(LocalBehind provides remember(profile?.own) { Behind() }) {
                 if (!entry.route.video && entry.route != Route.Main && entry.route !is Route.Details) Backdrop()
                 if (!entry.route.video) Veil(entry)
-                key(entry, profile?.id) {
+                // These two ask for what this depends on, and have to outlive the answer to go on from it.
+                key(entry, profile?.own.takeIf { entry.route != Route.Who && entry.route != Route.Profiles }) {
                     val video = entry.route.video
                     Appear(Unit, dx = if (video) 0.dp else 44.dp * nav.direction, modifier = if (Hand.phone && entry.route == Route.Main) Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)) else if (Hand.touch && !video) Modifier.fillMaxSize().safeDrawingPadding() else Modifier.fillMaxSize()) { Returning(Hand.touch && !video && nav.stack.size > 1 && entry.route !is Route.Ask && entry.route !is Route.All && entry.route !is Route.Some && entry.route !is Route.Details) {
                         if (entry.route is Route.Login) LoginScreen(entry.memory, entry.route.editing)
-                        else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list)
+                        else if (entry.route is Route.Profiles) ProfilesScreen(entry.memory, list, viewers.size > 1)
+                        else if (entry.route is Route.Who) WhoScreen(entry.memory, viewers, profile?.viewer)
                         else if (entry.route is Route.How) HowScreen()
                         else if (entry.route is Route.Export) ExportScreen()
                         else if (entry.route is Route.Import) ImportScreen()
@@ -262,7 +269,7 @@ fun Toast(text: String, modifier: Modifier) = Text(
 
 @Composable
 private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Profile>, onExit: () -> Unit) {
-    val m = entry.memoryFor(LocalProfile.current.id)
+    val m = entry.memoryFor(LocalProfile.current.own)
     val nav = LocalNav.current
     when (val r = entry.route) {
         Route.Main -> if (Hand.phone) PhoneMain(m, profiles, onExit) else Main(m, profiles, onExit)
@@ -275,6 +282,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         Route.Sync -> SyncScreen(m)
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)
+        is Route.ViewerName -> ViewerNameScreen(m, r.editing)
         is Route.Remind -> RemindScreen(m, r.reminder)
         Route.Calendars -> CalendarsScreen(m)
         is Route.Station -> StationScreen(m, r)
@@ -287,7 +295,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Pin -> PinScreen(r.make, { nav.pop() }) { nav.pop(); r.then() }
         // Time runs left to right on a player, whatever the language.
         is Route.Film, is Route.Show, is Route.Channel, is Route.Past -> LeftToRight { PlayerScreen(r) }
-        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.Export, Route.Import, Route.How, Route.ServerHelp, is Route.AddPlace, is Route.File -> Unit
+        is Route.Ask, is Route.Choose, is Route.Login, Route.Profiles, Route.Who, Route.Export, Route.Import, Route.How, Route.ServerHelp, is Route.AddPlace, is Route.File -> Unit
         is Route.Places -> PlacesScreen(m, r.profile)
     }
 }

@@ -61,6 +61,10 @@ sealed interface Route {
     /** Asks for the PIN, or for a new one, and then goes on with [then]. */
     class Pin(val make: Boolean, val then: () -> Unit) : Route
     data object Profiles : Route
+    /** Who is watching, on a device with several viewers. */
+    data object Who : Route
+    /** Gives a new viewer a name, or [editing] another one. */
+    data class ViewerName(val editing: Viewer? = null) : Route
     data object How : Route
     /** The steps for sharing a folder at home. */
     data object ServerHelp : Route
@@ -142,12 +146,12 @@ val LocalNav = staticCompositionLocalOf<Navigator> { error("nav") }
 val LocalApp = staticCompositionLocalOf<StreamApp> { error("app") }
 val LocalProfile = compositionLocalOf<Profile> { error("profile") }
 
-/** Straight back to where it was left; a series with nothing under way opens its page. */
-suspend fun CatalogDao.resume(item: Item): Route = when (item.kind) {
-    Kind.MOVIE -> Route.Film(item, progress(item.profileId, Kind.MOVIE, item.key)?.positionMs ?: 0)
+/** Straight back to where [viewer] left it; a series with nothing under way opens its page. */
+suspend fun CatalogDao.resume(item: Item, viewer: Long): Route = when (item.kind) {
+    Kind.MOVIE -> Route.Film(item, progress(own(item.profileId, viewer), Kind.MOVIE, item.key)?.positionMs ?: 0)
     Kind.LIVE -> Route.Channel(item, channels(item.profileId, item.categoryId))
     Kind.SERIES -> {
-        val x = progressOf(item.profileId, Kind.SERIES, item.key).first().firstOrNull()?.takeIf { !it.watched }
+        val x = progressOf(own(item.profileId, viewer), Kind.SERIES, item.key).first().firstOrNull()?.takeIf { !it.watched }
         val e = x?.let { episodes(item.profileId, item.key).find { e -> e.key == it.key } }
         if (e != null) Route.Show(item, e, x.positionMs) else Route.Details(item)
     }

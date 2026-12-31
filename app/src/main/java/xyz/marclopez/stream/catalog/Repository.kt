@@ -61,7 +61,7 @@ private const val SITTING = 30 * 60_000L
 
 fun listName(typed: String): String? = typed.replace(Regex("\\s+"), " ").trim().take(40).trim().ifEmpty { null }
 
-/** A programme to be told about shortly before it starts. */
+/** A programme to be told about shortly before it starts. [profile] is one viewer's, see [own]. */
 @androidx.room.Entity(primaryKeys = ["profile", "channel", "start"])
 @kotlinx.serialization.Serializable
 data class Reminder(val profile: Long, val channel: String, val name: String, val title: String, val start: Long) {
@@ -99,14 +99,26 @@ class Repository(
     fun credentials(p: Profile) = secrets.open(p.secret)
     private fun playlistFile(id: Long) = File(files, "playlist-$id.m3u")
 
+    // ---- Viewers
+
+    /** Empty until somebody was given a name. */
+    val viewers: Flow<List<Viewer>> = dao.viewersFlow().distinctUntilChanged()
+    private val watching = viewers.map { l -> l.minWithOrNull(compareByDescending<Viewer> { it.lastUsed }.thenBy { it.id })?.id ?: 0 }.distinctUntilChanged()
+    /** Whether there was room, and nobody else of that name. */
+    suspend fun addViewer(name: String): Boolean = (dao.admit(listName(name) ?: return false, clock()) != null).also { if (it) onChange() }
+    suspend fun renameViewer(id: Long, name: String): Boolean = dao.renameViewer(id, listName(name) ?: return false).also { if (it) onChange() }
+    suspend fun useViewer(id: Long) = dao.switchTo(id, clock())
+    /** With all that is theirs, on this device only. */
+    suspend fun deleteViewer(id: Long): Boolean = dao.deleteViewer(id)
+
     // ---- Profiles
 
     /** Opened off the main thread, and only when something about a profile changed. */
-    fun profiles(): Flow<List<Profile>> = dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } }.flowOn(Dispatchers.IO)
+    fun profiles(): Flow<List<Profile>> = combine(dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } }, watching) { l, v -> l.map { it.copy(viewer = v) } }.flowOn(Dispatchers.IO)
     /** A section counts as empty only once it has been loaded: one that failed may well have something. */
     private suspend fun lacking(p: Profile): Set<Kind> =
         listOf(Kind.MOVIE to p.moviesAt, Kind.SERIES to p.seriesAt, Kind.LIVE to p.liveAt).filter { (k, at) -> at > 0 && !dao.holds(p.id, k) }.mapTo(HashSet()) { it.first }
-    suspend fun profile(id: Long): Profile? = dao.profileRow(id)?.open(secrets)
+    suspend fun profile(id: Long): Profile? = dao.profileRow(id)?.open(secrets)?.copy(viewer = dao.viewer())
 
     suspend fun addXtream(name: String, server: String, user: String, pass: String, editing: Profile? = null): Profile {
         val (url, c, account) = secureFirst(server) { address, http ->
@@ -576,7 +588,7 @@ class Repository(
             .map { (id, l) -> id to l.filter { it.key != item.key && plainName(it) != plainName(item) }.distinctBy(::plainName).take(20) }.filter { it.second.isNotEmpty() }
     }
 
-    // ---- Library
+    // ---- Library. Here p is one viewer's, see [own], except for hidden channels.
 
     suspend fun toggleFavourite(p: Long, kind: Kind, key: String) {
         val now = clock()
@@ -658,7 +670,7 @@ class Repository(
     suspend fun follow(p: Long, fresh: List<Programme>) {
         if (fresh.isEmpty()) return
         val now = clock(); var moved = false
-        for (r in dao.reminderRows(p)) {
+        for (r in dao.seats().flatMap { dao.reminderRows(own(p, it)) }) {
             val key = channelKey(dao.item(p, Kind.LIVE, r.channel) ?: continue)
             movedTo(r, fresh.filter { it.channel == key }, now)?.let { onMove(r, it); dao.moveReminder(r, it, now); moved = true }
         }
@@ -676,17 +688,28 @@ class Repository(
 
     /** What other devices may compare with: the profiles by what identifies them, never shown to anyone who is not paired. */
     val book = object : xyz.marclopez.stream.share.Book {
-        private suspend fun mine(): Map<String, Long> = this@Repository.profiles().first().asReversed().mapNotNull { p -> p.identity(secrets)?.let { it to p.id } }.toMap()
+        /** One viewer of one profile, or nobody: some names only say something about this device. */
+        private inner class Mine(val own: Long?, val files: Boolean)
+        private suspend fun mine(): Map<String, Mine> {
+            val viewers = dao.viewers()
+            return this@Repository.profiles().first().asReversed().flatMap { p ->
+                viewerNames(p.identity(secrets) ?: return@flatMap emptyList(), viewers).map { (name, v) -> name to Mine(v?.let { own(p.id, it) }, p.login == Login.FILES) }
+            }.toMap()
+        }
         /** Places this device shares, and those it got from [peer]: a name of a film in any other never leaves. */
         private suspend fun common(peer: String) = dao.allPlaces().filter { r -> place(r).peer.let { if (it.isEmpty()) r.shared else it == peer } }.mapTo(HashSet()) { it.id }
-        override suspend fun profiles(peer: String) = mine().keys.let { if (FILES in it && common(peer).isEmpty()) it - FILES else it }
-        override suspend fun read(profile: String, peer: String) = mine()[profile]?.let { p ->
+        override fun settle(both: Set<String>) = settled(both)
+        override suspend fun profiles(peer: String) = mine().let { all -> if (all.values.any { it.files } && common(peer).isEmpty()) all.filterValues { !it.files } else all }.keys
+        override suspend fun read(profile: String, peer: String): List<Note> {
+            val m = mine()[profile] ?: return emptyList()
             val now = clock(); dao.forgetReminders(now - LATE)
-            dao.notes(p).filter { it.what != What.REMINDER || (it.key.substringBefore('|').toLongOrNull() ?: 0) > now }
-        }.orEmpty().let { l -> if (profile == FILES) common(peer).let { c -> l.filter { it.place() in c } } else l }
+            val l = dao.notes(m.own ?: return emptyList()).filter { it.what != What.REMINDER || (it.key.substringBefore('|').toLongOrNull() ?: 0) > now }
+            return if (m.files) common(peer).let { c -> l.filter { it.place() in c } } else l
+        }
         override suspend fun merge(profile: String, notes: List<Note>, peer: String) {
-            val l = if (profile == FILES) common(peer).let { c -> notes.filter { it.place() in c && (it.what != What.PROGRESS || it.text == null || it.text.take(PLACE_ID) == it.place()) } } else notes
-            mine()[profile]?.let { dao.merge(it, l, clock()) }
+            val m = mine()[profile] ?: return
+            val l = if (m.files) common(peer).let { c -> notes.filter { it.place() in c && (it.what != What.PROGRESS || it.text == null || it.text.take(PLACE_ID) == it.place()) } } else notes
+            dao.merge(m.own ?: return, l, clock())
         }
     }
 
@@ -694,11 +717,12 @@ class Repository(
     suspend fun shelf(watching: List<Progress>, channels: List<Progress>): List<ShelfEntry> {
         val shown = HashMap<Kind, Set<String>>()
         suspend fun entry(x: Progress): ShelfEntry? {
-            val item = dao.item(x.profileId, x.kind, x.group) ?: return null
-            val allowed = shown.getOrPut(x.kind) { dao.categoriesOnce(x.profileId, x.kind).filter { !it.adult && !it.hidden }.mapTo(HashSet()) { it.remoteId } }
-            if (item.adult || item.categoryId !in allowed || dao.isPrivate(x.profileId, x.kind, x.group)) return null
-            val detail = dao.detail(x.profileId, x.kind, x.group)
-            return ShelfEntry(x.profileId, x.kind, x.group, item.title, x.season, x.number, x.positionMs, x.durationMs, x.updatedAt, detail?.backdrop, item.poster ?: detail?.poster)
+            val p = sourceOf(x.profileId)
+            val item = dao.item(p, x.kind, x.group) ?: return null
+            val allowed = shown.getOrPut(x.kind) { dao.categoriesOnce(p, x.kind).filter { !it.adult && !it.hidden }.mapTo(HashSet()) { it.remoteId } }
+            if (item.adult || item.categoryId !in allowed || dao.isPrivate(p, x.kind, x.group)) return null
+            val detail = dao.detail(p, x.kind, x.group)
+            return ShelfEntry(p, x.kind, x.group, item.title, x.season, x.number, x.positionMs, x.durationMs, x.updatedAt, detail?.backdrop, item.poster ?: detail?.poster)
         }
         return watching.mapNotNull { entry(it) }.take(6) + channels.mapNotNull { entry(it) }.take(3)
     }

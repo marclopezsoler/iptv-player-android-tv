@@ -35,6 +35,8 @@ import xyz.marclopez.stream.catalog.Item
 import xyz.marclopez.stream.catalog.Profile
 import xyz.marclopez.stream.catalog.Programme
 import xyz.marclopez.stream.catalog.Reminder
+import xyz.marclopez.stream.catalog.own
+import xyz.marclopez.stream.catalog.sourceOf
 import xyz.marclopez.stream.source.Kind
 import java.util.Locale
 
@@ -91,7 +93,7 @@ class Alerts(private val app: StreamApp, private val nav: Navigator, private val
     fun open(r: Reminder) {
         due = null
         scope.launch {
-            val item = app.repo.dao.item(r.profile, Kind.LIVE, r.channel) ?: return@launch
+            val item = app.repo.dao.item(sourceOf(r.profile), Kind.LIVE, r.channel) ?: return@launch
             val to = Route.Channel(item, app.repo.dao.channels(item.profileId, item.categoryId))
             if (nav.top.route.video) nav.replaceTop(to) else nav.push(to)
         }
@@ -104,14 +106,14 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
     val alerts = remember { Alerts(app, nav, scope) }
     val rows by app.reminders.collectAsState()
     val list = if (Hand.touch) rows.filter(app.diary::rings) else rows
-    LaunchedEffect(list, profile?.id, app.prefs.closed, app.prefs.told, app.seen) {
+    LaunchedEffect(list, profile?.own, app.prefs.closed, app.prefs.told, app.seen) {
         // On a phone nobody would see the card then. The phone's own message may do it meanwhile.
         if (app.prefs.closed || Hand.touch && !app.seen) return@LaunchedEffect
         while (true) {
             val now = System.currentTimeMillis()
-            val next = due(list, profile?.id, app.prefs.told, now).firstOrNull()
-            if (next == null) { delay(((nextBell(list, profile?.id, app.prefs.told, now) ?: break) - now).coerceIn(1, 30_000)); continue }
-            alerts.veiled = app.repo.dao.isShut(next.profile, Kind.LIVE, next.channel)
+            val next = due(list, profile?.own, app.prefs.told, now).firstOrNull()
+            if (next == null) { delay(((nextBell(list, profile?.own, app.prefs.told, now) ?: break) - now).coerceIn(1, 30_000)); continue }
+            alerts.veiled = app.repo.dao.isShut(sourceOf(next.profile), Kind.LIVE, next.channel)
             alerts.due = next; alerts.shownAt = now
             app.prefs.tell(next) // starts this over with the rest
             break
@@ -136,8 +138,9 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
 fun rememberRemind(): (Item, Programme) -> Unit {
     val app = LocalApp.current; val nav = LocalNav.current
     val reminded = stringResource(if (Hand.touch) R.string.reminder_told else R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
+    val viewer = LocalProfile.current.viewer
     return { c, x ->
-        val r = Reminder(c.profileId, c.key, c.title, x.title, x.start)
+        val r = Reminder(own(c.profileId, viewer), c.key, c.title, x.title, x.start)
         app.scope.launch {
             if (Hand.touch && app.diary.on.isNotEmpty() && app.repo.mayShow(c)) withContext(Dispatchers.Main) { nav.push(Route.Remind(r)) }
             else app.notice.value = if (app.repo.remind(r)) reminded else forgotten
@@ -157,7 +160,7 @@ fun BellPermission(app: StreamApp, nav: Navigator, profile: Profile?) {
         })
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) exact() }
-    val wanted = !app.prefs.bellAsked && !app.prefs.closed && app.seen && !nav.top.route.video && nav.top.route !is Route.Remind && list.any { app.diary.rings(it) && it.profile == profile?.id && it.start > System.currentTimeMillis() }
+    val wanted = !app.prefs.bellAsked && !app.prefs.closed && app.seen && !nav.top.route.video && nav.top.route !is Route.Remind && list.any { app.diary.rings(it) && it.profile == profile?.own && it.start > System.currentTimeMillis() }
     LaunchedEffect(wanted) {
         if (!wanted) return@LaunchedEffect
         app.prefs.bellAsked = true

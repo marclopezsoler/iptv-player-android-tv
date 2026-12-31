@@ -517,3 +517,14 @@ up_done|Du har nu %s
 up_kept|Alt er, hvor du forlod det.
 up_news|Følg hvert trin i en opdatering
 up_news_desc|Fra download til den nye version fortæller Stream dig, hvad der sker, og hvad der kommer bagefter.
+who|Hvem ser med?
+viewers|Seere
+viewers_desc|Alle har deres egne favoritter, lister, historik og påmindelser. Ved synkronisering betyder samme navn samme person.
+add_viewer|Tilføj seer
+viewer_name|Navn
+viewer_first|Først dit navn
+viewer_first_desc|Det, der er set og gemt her indtil nu, forbliver dit. Derefter tilføjer du den anden person.
+viewer_taken|Der er allerede en med det navn her.
+viewer_use|Skift
+viewer_now|Ser med
+delete_viewer|Slet “%s”? Personens favoritter, lister og historik slettes også.

@@ -518,4 +518,15 @@
     <string name="up_kept">Vse je tam, kjer ste pustili.</string>
     <string name="up_news">Spremljajte vsak korak posodobitve</string>
     <string name="up_news_desc">Od prenosa do nove različice vam Stream pove, kaj se dogaja in kaj sledi.</string>
+    <string name="who">Kdo gleda?</string>
+    <string name="viewers">Gledalci</string>
+    <string name="viewers_desc">Vsak ima svoje priljubljene, sezname, zgodovino in opomnike. Pri sinhronizaciji isto ime pomeni isto osebo.</string>
+    <string name="add_viewer">Dodaj gledalca</string>
+    <string name="viewer_name">Ime</string>
+    <string name="viewer_first">Najprej vaše ime</string>
+    <string name="viewer_first_desc">Kar je bilo tu doslej gledano in shranjeno, ostane vaše. Nato dodate drugo osebo.</string>
+    <string name="viewer_taken">Nekdo s tem imenom je že tukaj.</string>
+    <string name="viewer_use">Preklopi</string>
+    <string name="viewer_now">Gleda</string>
+    <string name="delete_viewer">Želite izbrisati »%s«? Izbrisani bodo tudi priljubljeni, seznami in zgodovina te osebe.</string>
 </resources>

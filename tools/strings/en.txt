@@ -517,3 +517,14 @@ up_done|You have %s now
 up_kept|Everything is where you left it.
 up_news|See every step of an update
 up_news_desc|From the download to the new version, Stream tells you what happens and what comes next.
+who|Who’s watching?
+viewers|Viewers
+viewers_desc|Everyone has their own favourites, lists, history and reminders. When syncing, the same name means the same person.
+add_viewer|Add viewer
+viewer_name|Name
+viewer_first|First, your name
+viewer_first_desc|What has been watched and saved here so far stays yours. After that, you add the other person.
+viewer_taken|Somebody here already has this name.
+viewer_use|Switch
+viewer_now|Watching
+delete_viewer|Delete “%s”? Their favourites, lists and history are deleted too.

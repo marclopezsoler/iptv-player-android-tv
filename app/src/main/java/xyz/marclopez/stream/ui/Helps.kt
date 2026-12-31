@@ -119,7 +119,7 @@ val Spot.tab get() = when (this) { Spot.LIVE -> Tab.LIVE; Spot.SEARCH -> Tab.SEA
  * series a channel stands in. Null if there is nothing to open. [load] fetches the episodes of a series.
  */
 suspend fun CatalogDao.routeTo(at: Spot, h: Help, p: Profile, now: Long, load: suspend (Item) -> Unit = {}): Route? {
-    suspend fun one(kind: Kind, past: Int = 0) = seenLast(p.id, kind, past) ?: firstOf(p.id, kind, past)
+    suspend fun one(kind: Kind, past: Int = 0) = seenLast(p.id, kind, past, p.own) ?: firstOf(p.id, kind, past)
     suspend fun title() = (if (h.need == SERIES) null else one(Kind.MOVIE)) ?: one(Kind.SERIES)
     return when (at) {
         Spot.MAIN, Spot.LIVE, Spot.SEARCH -> Route.Main
@@ -129,10 +129,10 @@ suspend fun CatalogDao.routeTo(at: Spot, h: Help, p: Profile, now: Long, load: s
         Spot.STATION -> one(Kind.LIVE, if (h.need == PAST) 1 else 0)?.let { Route.Station(it) }
         Spot.TITLE -> title()?.let { Route.Details(it) } ?: one(Kind.LIVE)?.let { Route.Station(it) }
         Spot.MULTI -> (one(Kind.LIVE) ?: one(Kind.MOVIE))?.let { Route.Multi(listOf(Pick(it))) }
-        Spot.PLAY_LIVE -> (one(Kind.LIVE) ?: one(Kind.MOVIE))?.let { resume(it) }
+        Spot.PLAY_LIVE -> (one(Kind.LIVE) ?: one(Kind.MOVIE))?.let { resume(it, p.viewer) }
         Spot.PLAY_FILM -> {
             val x = title() ?: one(Kind.LIVE) ?: return null
-            resume(x).takeIf { it.video } ?: run {
+            resume(x, p.viewer).takeIf { it.video } ?: run {
                 if (episodes(p.id, x.key).isEmpty()) load(x)
                 episodes(p.id, x.key).firstOrNull()?.let { Route.Show(x, it, 0) }
             }

@@ -517,3 +517,14 @@ up_done|Anda kini menggunakan %s
 up_kept|Semuanya di tempat anda tinggalkan.
 up_news|Lihat setiap langkah kemas kini
 up_news_desc|Daripada muat turun hingga versi baharu, Stream memberitahu apa yang berlaku dan apa seterusnya.
+who|Siapa yang menonton?
+viewers|Penonton
+viewers_desc|Setiap orang ada kegemaran, senarai, sejarah dan peringatan sendiri. Semasa menyegerak, nama yang sama bermaksud orang yang sama.
+add_viewer|Tambah penonton
+viewer_name|Nama
+viewer_first|Pertama, nama anda
+viewer_first_desc|Apa yang telah ditonton dan disimpan di sini kekal milik anda. Selepas itu, anda tambah orang lain.
+viewer_taken|Sudah ada orang dengan nama ini di sini.
+viewer_use|Tukar
+viewer_now|Menonton
+delete_viewer|Padam “%s”? Kegemaran, senarai dan sejarahnya juga akan dipadam.

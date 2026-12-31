@@ -518,4 +518,15 @@
     <string name="up_kept">سب کچھ وہیں ہے جہاں آپ نے چھوڑا تھا۔</string>
     <string name="up_news">اپ ڈیٹ کا ہر قدم دیکھیں</string>
     <string name="up_news_desc">ڈاؤن لوڈ سے نئے ورژن تک، Stream بتاتا ہے کہ کیا ہو رہا ہے اور آگے کیا ہوگا۔</string>
+    <string name="who">کون دیکھ رہا ہے؟</string>
+    <string name="viewers">ناظرین</string>
+    <string name="viewers_desc">ہر ایک کی اپنی پسندیدہ چیزیں، فہرستیں، سرگزشت اور یاد دہانیاں ہوتی ہیں۔ ہم آہنگی میں ایک ہی نام کا مطلب ایک ہی شخص ہے۔</string>
+    <string name="add_viewer">ناظر شامل کریں</string>
+    <string name="viewer_name">نام</string>
+    <string name="viewer_first">پہلے، آپ کا نام</string>
+    <string name="viewer_first_desc">اب تک یہاں جو دیکھا اور محفوظ کیا گیا وہ آپ ہی کا رہے گا۔ اس کے بعد آپ دوسرے شخص کو شامل کریں گے۔</string>
+    <string name="viewer_taken">اس نام کا کوئی شخص یہاں پہلے سے موجود ہے۔</string>
+    <string name="viewer_use">بدلیں</string>
+    <string name="viewer_now">دیکھ رہے ہیں</string>
+    <string name="delete_viewer">”%s“ کو حذف کریں؟ ان کی پسندیدہ چیزیں، فہرستیں اور سرگزشت بھی حذف ہو جائیں گی۔</string>
 </resources>

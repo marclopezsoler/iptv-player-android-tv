@@ -69,26 +69,26 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
     }
     val version by app.repo.refresh.collectAsState()
     val corners by loaded(m, "corners", version.version) { app.repo.corners(p) }
-    var recent by remember(text.isBlank()) { mutableStateOf(app.prefs.searches(p.id)) }
-    val liked by remember(p.id) { combine(Kind.entries.map { app.repo.dao.favourites(p.id, it) }) { l -> l.flatMap { it }.mapTo(HashSet<String>()) { "${it.kind}/${it.key}" } } }.collectAsState(emptySet<String>())
+    var recent by remember(text.isBlank()) { mutableStateOf(app.prefs.searches(p.own)) }
+    val liked by remember(p.own) { combine(Kind.entries.map { app.repo.dao.favourites(p.own, it) }) { l -> l.flatMap { it }.mapTo(HashSet<String>()) { "${it.kind}/${it.key}" } } }.collectAsState(emptySet<String>())
     val scope = rememberCoroutineScope()
-    val like = { i: Item -> scope.launch { app.repo.toggleFavourite(p.id, i.kind, i.key) }; Unit }
+    val like = { i: Item -> scope.launch { app.repo.toggleFavourite(p.own, i.kind, i.key) }; Unit }
     // Every way out through a result counts as a search worth remembering.
-    fun leave(i: Item, to: Route) { app.searched(p.id, text, i); nav.push(to) }
+    fun leave(i: Item, to: Route) { app.searched(p.own, text, i); nav.push(to) }
     fun open(i: Item) = leave(i, if (i.kind == Kind.LIVE) Route.Channel(i, results.channels.takeIf { i in it } ?: listOf(i)) else Route.Details(i))
     val reminders by app.reminders.collectAsState()
-    val set = remember(reminders) { reminders.filter { it.profile == p.id }.mapTo(HashSet()) { it.channel to it.start } }
+    val set = remember(reminders) { reminders.filter { it.profile == p.own }.mapTo(HashSet()) { it.channel to it.start } }
     val ring = rememberRemind()
     /** What is on opens; what is still to come sets a reminder or takes it back, as in the guide. */
     fun open(x: OnAir) {
         if (x.programme.start <= System.currentTimeMillis()) return leave(x.channel, Route.Channel(x.channel, listOf(x.channel)))
-        app.searched(p.id, text, x.channel)
+        app.searched(p.own, text, x.channel)
         ring(x.channel, x.programme)
     }
     val start = if (pad) 24.dp else Side
 
     val body: LazyListScope.() -> Unit = {
-        if (text.isBlank()) explore(m, recent, corners.orEmpty(), start, { app.prefs.forgetSearches(p.id); recent = emptyList() }, { text = it }) { c -> nav.push(if (c.kind == Kind.LIVE) Route.Guide(c.remoteId) else Route.All(c.kind, c)) }
+        if (text.isBlank()) explore(m, recent, corners.orEmpty(), start, { app.prefs.forgetSearches(p.own); recent = emptyList() }, { text = it }) { c -> nav.push(if (c.kind == Kind.LIVE) Route.Guide(c.remoteId) else Route.All(c.kind, c)) }
         else found(m, results, text, only, start, liked, set, like, { only = it; m.values["only"] = it }, ::open, ::open)
     }
     val parts = listOfNotNull(ALL, "films".takeIf { results.movies.isNotEmpty() }, "series".takeIf { results.series.isNotEmpty() }, "channels".takeIf { results.channels.isNotEmpty() }, "now".takeIf { results.airing.isNotEmpty() }, "soon".takeIf { results.coming.isNotEmpty() })
@@ -265,7 +265,7 @@ private fun Best(m: ScreenMemory, item: Item, modifier: Modifier, liked: Boolean
             Text(item.title, Modifier.padding(top = 3.dp, bottom = 12.dp), style = Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row(Modifier.focusGroup(), Arrangement.spacedBy(if (Hand.phone) 7.dp else 9.dp), Alignment.CenterVertically) {
                 // A series needs an episode, which its own page offers.
-                if (item.kind != Kind.SERIES) Pill(m, "best/play", stringResource(R.string.play), { if (item.kind == Kind.LIVE) onOpen() else { app.searched(profile.id, item.title, item); scope.launch { nav.push(app.repo.dao.resume(item)) } } }, Modifier.weight(1f, fill = false), icon = Ph.Play, small = Hand.phone)
+                if (item.kind != Kind.SERIES) Pill(m, "best/play", stringResource(R.string.play), { if (item.kind == Kind.LIVE) onOpen() else { app.searched(profile.own, item.title, item); scope.launch { nav.push(app.repo.dao.resume(item, profile.viewer)) } } }, Modifier.weight(1f, fill = false), icon = Ph.Play, small = Hand.phone)
                 if (item.kind != Kind.LIVE) Pill(m, "best/details", stringResource(R.string.details), onOpen, Modifier.weight(1f, fill = false), icon = if (Hand.phone) null else Ph.Info, small = Hand.phone)
                 RoundButton(m, "best/fav", if (liked) Ph.HeartOn else Ph.Heart, stringResource(if (liked) R.string.remove_favourite else R.string.add_favourite), small = true, onClick = onLike)
             }

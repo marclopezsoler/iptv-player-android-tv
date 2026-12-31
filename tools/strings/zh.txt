@@ -517,3 +517,14 @@ up_done|你现在使用的是 %s
 up_kept|一切都在原来的位置。
 up_news|看清更新的每一步
 up_news_desc|从下载到新版本，Stream 会告诉你正在发生什么、接下来是什么。
+who|谁在观看？
+viewers|观众
+viewers_desc|每个人都有自己的收藏、列表、观看记录和提醒。同步时，相同的名字代表同一个人。
+add_viewer|添加观众
+viewer_name|名字
+viewer_first|首先，你的名字
+viewer_first_desc|到目前为止在这里看过和保存的内容仍归你所有。之后再添加另一个人。
+viewer_taken|这里已经有人使用这个名字。
+viewer_use|切换
+viewer_now|正在观看
+delete_viewer|要删除“%s”吗？其收藏、列表和观看记录也会一并删除。
