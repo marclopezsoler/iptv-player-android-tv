@@ -7,7 +7,7 @@ import xyz.marclopez.stream.Prefs
 import xyz.marclopez.stream.R
 
 /** How long a button may take to turn up, and in the player, where something has to begin first. */
-const val LOST = 1500L
+const val LOST = 4000L
 const val LOST_PLAYING = 8000L
 
 val LocalHelper = staticCompositionLocalOf<Helper?> { null }

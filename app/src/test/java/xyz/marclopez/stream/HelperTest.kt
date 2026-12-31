@@ -198,7 +198,7 @@ class HelperTest {
 
     @Test fun aStepWithoutItsButtonIsSkipped() {
         val h = helper(); h.tour(everything); val first = (h.now as Shown.Walk).help
-        clock += 1400; h.lost(); assertEquals("still looking", first, (h.now as Shown.Walk).help); assertFalse(h.ready)
+        clock += LOST - 100; h.lost(); assertEquals("still looking", first, (h.now as Shown.Walk).help); assertFalse(h.ready)
         clock += 200; h.lost(); assertEquals(1, (h.now as Shown.Walk).at)
     }
 
@@ -211,7 +211,7 @@ class HelperTest {
 
     @Test fun whatWasAskedForIsToldEvenWithoutItsButton() {
         val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "sync" })
-        clock += 1600; h.lost()
+        clock += LOST + 100; h.lost()
         assertEquals("sync", (h.now as Shown.Walk).help.id); assertTrue(h.ready); assertNull(h.spot)
     }
 
