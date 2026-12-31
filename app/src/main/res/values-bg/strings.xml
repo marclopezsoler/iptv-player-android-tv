@@ -350,6 +350,7 @@
     <string name="topic_start">Първи стъпки</string>
     <string name="h_menu">Менюто</string>
     <string name="h_menu_tv">Натиснете „Надолу“ за менюто. „Назад“ ви връща тук отвсякъде.</string>
+    <string name="h_menu_tv_any">„Назад“ ви връща тук отвсякъде.</string>
     <string name="h_menu_ph">Всички раздели са тук долу. „Назад“ връща към първия.</string>
     <string name="h_holdcard">Задръжте OK върху картина</string>
     <string name="h_holdcard_tv">OK продължава направо с гледането. Задръжте OK, за да отворите страницата.</string>

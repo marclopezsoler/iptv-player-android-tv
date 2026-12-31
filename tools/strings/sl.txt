@@ -349,6 +349,7 @@ move_wrong|Napačno geslo ali poškodovana datoteka. Nič ni bilo spremenjeno.
 topic_start|Prvi koraki
 h_menu|Meni
 h_menu_tv|Pritisnite Dol za meni. Nazaj vas od koder koli vrne sem.
+h_menu_tv_any|Nazaj vas od koder koli vrne sem.
 h_menu_ph|Vsi razdelki so tukaj spodaj. Nazaj vrne na prvega.
 h_holdcard|Pridržite OK na sliki
 h_holdcard_tv|OK takoj nadaljuje ogled. Pridržite OK, da namesto tega odprete stran.

@@ -350,6 +350,7 @@
     <string name="topic_start">Liikkuminen</string>
     <string name="h_menu">Valikko</string>
     <string name="h_menu_tv">Avaa valikko painamalla Alas. Takaisin tuo sinut tänne mistä tahansa.</string>
+    <string name="h_menu_tv_any">Takaisin tuo sinut tänne mistä tahansa.</string>
     <string name="h_menu_ph">Kaikki osiot ovat täällä alhaalla. Takaisin vie ensimmäiseen.</string>
     <string name="h_holdcard">Pidä OK painettuna kuvan kohdalla</string>
     <string name="h_holdcard_tv">OK jatkaa siitä suoraan. Pidä OK painettuna, jos haluat avata sen sivun.</string>

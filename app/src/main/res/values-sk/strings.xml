@@ -350,6 +350,7 @@
     <string name="topic_start">Ako sa tu pohybovať</string>
     <string name="h_menu">Ponuka</string>
     <string name="h_menu_tv">Stlačením Nadol otvoríte ponuku. Späť vás sem vráti odkiaľkoľvek.</string>
+    <string name="h_menu_tv_any">Späť vás sem vráti odkiaľkoľvek.</string>
     <string name="h_menu_ph">Všetky sekcie sú tu dole. Späť vás vráti na prvú.</string>
     <string name="h_holdcard">Podržte OK na obrázku</string>
     <string name="h_holdcard_tv">OK rovno prehráva. Podržaním OK namiesto toho otvoríte stránku titulu.</string>

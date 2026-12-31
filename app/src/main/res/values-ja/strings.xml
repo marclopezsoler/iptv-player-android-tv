@@ -350,6 +350,7 @@
     <string name="topic_start">基本の操作</string>
     <string name="h_menu">メニュー</string>
     <string name="h_menu_tv">下を押すとメニューが開きます。どこからでも「戻る」でここに戻れます。</string>
+    <string name="h_menu_tv_any">どこからでも「戻る」でここに戻れます。</string>
     <string name="h_menu_ph">すべてのセクションはこの下にあります。「戻る」で最初のセクションに戻ります。</string>
     <string name="h_holdcard">画像の上でOKを長押し</string>
     <string name="h_holdcard_tv">OKを押すとすぐに進みます。長押しすると詳細ページが開きます。</string>

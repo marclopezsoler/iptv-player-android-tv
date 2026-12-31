@@ -350,6 +350,7 @@
     <string name="topic_start">Hitta runt</string>
     <string name="h_menu">Menyn</string>
     <string name="h_menu_tv">Tryck på Ned för menyn. Bakåt tar dig hit varifrån du än är.</string>
+    <string name="h_menu_tv_any">Bakåt tar dig hit varifrån du än är.</string>
     <string name="h_menu_ph">Alla delar finns här nere. Bakåt går till den första.</string>
     <string name="h_holdcard">Håll in OK på en bild</string>
     <string name="h_holdcard_tv">OK fortsätter direkt med den. Håll in OK för att öppna dess sida i stället.</string>

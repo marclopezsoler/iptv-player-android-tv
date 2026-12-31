@@ -349,6 +349,7 @@ move_wrong|Pogrešna lozinka ili oštećena datoteka. Ništa nije promijenjeno.
 topic_start|Prvi koraci
 h_menu|Izbornik
 h_menu_tv|Pritisnite Dolje za izbornik. Natrag vas odasvud vraća ovamo.
+h_menu_tv_any|Natrag vas odasvud vraća ovamo.
 h_menu_ph|Svi su odjeljci ovdje dolje. Natrag vraća na prvi.
 h_holdcard|Držite OK na slici
 h_holdcard_tv|OK odmah nastavlja gledanje. Držite OK da umjesto toga otvorite stranicu.

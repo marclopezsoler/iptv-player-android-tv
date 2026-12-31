@@ -350,6 +350,7 @@
     <string name="topic_start">Paglilibot sa app</string>
     <string name="h_menu">Ang menu</string>
     <string name="h_menu_tv">Pindutin ang Pababa para sa menu. Ibinabalik ka rito ng Back mula saanman.</string>
+    <string name="h_menu_tv_any">Ibinabalik ka rito ng Back mula saanman.</string>
     <string name="h_menu_ph">Nandito sa ibaba ang lahat ng seksyon. Bumabalik sa una ang Back.</string>
     <string name="h_holdcard">OK nang matagal sa larawan</string>
     <string name="h_holdcard_tv">Tuloy agad sa pag-play ang OK. Pindutin ito nang matagal para buksan ang pahina.</string>

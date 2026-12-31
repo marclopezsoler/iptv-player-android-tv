@@ -351,9 +351,9 @@ interface CatalogDao {
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE)") suspend fun any(p: Long, kind: Kind): Boolean
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND i.archiveDays > 0)") suspend fun anyPast(p: Long, kind: Kind): Boolean
     /** What was watched last, of what may be seen. [past]: only channels that keep at least so many days. */
-    @Query("SELECT i.* $VISIBLE AND i.archiveDays >= :past AND i.key IN (SELECT x.`group` FROM Progress x WHERE x.profileId = :p AND x.kind = :kind) ORDER BY (SELECT MAX(x.updatedAt) FROM Progress x WHERE x.profileId = :p AND x.kind = :kind AND x.`group` = i.key) DESC LIMIT 1")
+    @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND i.archiveDays >= :past AND i.key IN (SELECT x.`group` FROM Progress x WHERE x.profileId = :p AND x.kind = :kind) ORDER BY (SELECT MAX(x.updatedAt) FROM Progress x WHERE x.profileId = :p AND x.kind = :kind AND x.`group` = i.key) DESC LIMIT 1")
     suspend fun seenLast(p: Long, kind: Kind, past: Int = 0): Item?
-    @Query("SELECT i.* $VISIBLE AND i.archiveDays >= :past ORDER BY c.position, i.position LIMIT 1") suspend fun firstOf(p: Long, kind: Kind, past: Int = 0): Item?
+    @Query("SELECT i.* $VISIBLE AND c.adult = 0 AND i.archiveDays >= :past ORDER BY c.position, i.position LIMIT 1") suspend fun firstOf(p: Long, kind: Kind, past: Int = 0): Item?
     /** Whether any channel to be seen has a guide that goes on after [now]. */
     @Query("SELECT EXISTS (SELECT 1 $VISIBLE AND (i.epgId IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now) OR '#' || i.key IN (SELECT channel FROM Programme WHERE profileId = :p AND stop > :now)))") suspend fun anyComing(p: Long, kind: Kind, now: Long): Boolean
     @Query("SELECT COUNT(*) FROM Item WHERE profileId = :p AND kind = :kind") suspend fun count(p: Long, kind: Kind): Int

@@ -349,6 +349,7 @@ move_wrong|Contrasenya incorrecta o fitxer malmès. No s’ha canviat res.
 topic_start|Moure's per l'app
 h_menu|El menú
 h_menu_tv|Prem Avall per anar al menú. Enrere et porta aquí des de qualsevol lloc.
+h_menu_tv_any|Enrere et porta aquí des de qualsevol lloc.
 h_menu_ph|Totes les seccions són aquí baix. Enrere torna a la primera.
 h_holdcard|Mantén premut OK en una imatge
 h_holdcard_tv|OK ho posa directament. Mantén premut OK per obrir-ne la fitxa.

@@ -349,6 +349,7 @@ move_wrong|Nepareiza parole vai bojāts fails. Nekas netika mainīts.
 topic_start|Kā šeit pārvietoties
 h_menu|Izvēlne
 h_menu_tv|Nospiediet Lejup, lai atvērtu izvēlni. “Atpakaļ” atved šurp no jebkuras vietas.
+h_menu_tv_any|“Atpakaļ” atved šurp no jebkuras vietas.
 h_menu_ph|Visas sadaļas ir šeit, apakšā. “Atpakaļ” atgriež pirmajā.
 h_holdcard|Turiet OK uz attēla
 h_holdcard_tv|OK uzreiz sāk atskaņot. Turiet nospiestu OK, lai atvērtu tā lapu.

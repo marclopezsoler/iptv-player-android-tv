@@ -349,6 +349,7 @@ move_wrong|Falsches Passwort oder beschädigte Datei. Es wurde nichts geändert.
 topic_start|Zurechtfinden
 h_menu|Das Menü
 h_menu_tv|Drücke Unten für das Menü. Zurück bringt dich von überall hierher.
+h_menu_tv_any|Zurück bringt dich von überall hierher.
 h_menu_ph|Alle Bereiche sind hier unten. Zurück führt zum ersten.
 h_holdcard|OK auf einem Bild gedrückt halten
 h_holdcard_tv|OK spielt es direkt ab. Halte OK gedrückt, um stattdessen die Seite dazu zu öffnen.

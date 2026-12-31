@@ -350,6 +350,7 @@
     <string name="topic_start">Liikumine</string>
     <string name="h_menu">Menüü</string>
     <string name="h_menu_tv">Menüü avamiseks vajuta Alla. Tagasi toob su siia igalt poolt.</string>
+    <string name="h_menu_tv_any">Tagasi toob su siia igalt poolt.</string>
     <string name="h_menu_ph">Kõik jaotised on siin all. Tagasi viib esimesse.</string>
     <string name="h_holdcard">Hoia pildil OK-nuppu all</string>
     <string name="h_holdcard_tv">OK jätkab sellega kohe. Selle lehe avamiseks hoia OK-nuppu all.</string>

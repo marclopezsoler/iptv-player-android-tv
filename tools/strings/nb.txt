@@ -349,6 +349,7 @@ move_wrong|Feil passord eller skadet fil. Ingenting ble endret.
 topic_start|Finn frem
 h_menu|Menyen
 h_menu_tv|Trykk Ned for menyen. Tilbake tar deg hit uansett hvor du er.
+h_menu_tv_any|Tilbake tar deg hit uansett hvor du er.
 h_menu_ph|Alle delene av appen er her nede. Tilbake går til den første.
 h_holdcard|Hold inne OK på et bilde
 h_holdcard_tv|OK går rett videre med det. Hold inne OK for å åpne siden i stedet.

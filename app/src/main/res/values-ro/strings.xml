@@ -350,6 +350,7 @@
     <string name="topic_start">Primii pași</string>
     <string name="h_menu">Meniul</string>
     <string name="h_menu_tv">Apasă Jos pentru meniu. Înapoi te aduce aici de oriunde.</string>
+    <string name="h_menu_tv_any">Înapoi te aduce aici de oriunde.</string>
     <string name="h_menu_ph">Toate secțiunile sunt aici jos. Înapoi te duce la prima.</string>
     <string name="h_holdcard">Ține apăsat OK pe o imagine</string>
     <string name="h_holdcard_tv">OK pornește direct redarea. Ține apăsat OK ca să deschizi în schimb pagina titlului.</string>

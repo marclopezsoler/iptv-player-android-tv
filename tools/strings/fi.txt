@@ -349,6 +349,7 @@ move_wrong|Väärä salasana tai vioittunut tiedosto. Mitään ei muutettu.
 topic_start|Liikkuminen
 h_menu|Valikko
 h_menu_tv|Avaa valikko painamalla Alas. Takaisin tuo sinut tänne mistä tahansa.
+h_menu_tv_any|Takaisin tuo sinut tänne mistä tahansa.
 h_menu_ph|Kaikki osiot ovat täällä alhaalla. Takaisin vie ensimmäiseen.
 h_holdcard|Pidä OK painettuna kuvan kohdalla
 h_holdcard_tv|OK jatkaa siitä suoraan. Pidä OK painettuna, jos haluat avata sen sivun.

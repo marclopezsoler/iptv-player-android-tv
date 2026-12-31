@@ -373,4 +373,46 @@ class HelperTest {
         assertEquals(R.string.h_remind_tv_alone, words("remind", everything)); assertEquals(R.string.h_remind_tv, words("remind", everything, synced = true))
         assertEquals(R.string.h_remind_ph, words("remind", everything, touch = true))
     }
+
+    // What else happens meanwhile
+
+    private fun walking(id: String) = helper().apply { menu(everything); show(HELPS.first { it.id == id }) }
+
+    @Test fun whatOpensOnTopOfItStays() {
+        nav.reset(Route.Main); val h = walking("sync"); h.visit(Route.Settings); h.moved(); assertNotNull(h.now)
+        val film = Route.Film(item("f", Kind.MOVIE), 0); nav.push(film); h.moved()
+        assertNull("it steps aside", h.now); assertEquals("and takes nothing back", film, nav.top.route); assertTrue("nobody said no", h.inMenu)
+    }
+
+    @Test fun aTryIsNotSomethingElse() {
+        nav.reset(Route.Main); val h = walking("holdcard"); h.visit(Route.Main); nav.push(Route.Details(item("f", Kind.MOVIE))); h.moved(); assertNotNull(h.now)
+        nav.push(Route.Film(item("f", Kind.MOVIE), 0)); h.moved(); assertNull(h.now)
+    }
+
+    @Test fun aGreetingDoesNotStayOverAFilm() {
+        val p = prefs().apply { tips = "due" }; nav.reset(Route.Main); val h = helper(p); h.know(everything); h.greet(); h.moved(); assertEquals(Shown.Greet, h.now)
+        nav.push(Route.Film(item("f", Kind.MOVIE), 0)); h.moved(); assertNull(h.now); assertTrue("it is still to come", h.greets)
+    }
+
+    @Test fun itsOwnWayBackIsNotSomethingElse() {
+        nav.reset(Route.Main); val h = helper(); h.tour(everything); h.visit(Route.Settings); h.moved(); h.close(); h.moved(); assertEquals(Shown.Bye, h.now); assertEquals(Route.Main, nav.top.route)
+    }
+
+    @Test fun backInATopicLeadsToTheTopics() {
+        nav.reset(Route.Main); val h = helper(); h.menu(everything); h.topic("live"); h.out(); assertEquals(Shown.Menu, h.now); h.out(); assertNull(h.now)
+    }
+
+    @Test fun nothingAboutAVoiceTheDeviceCannotHear() {
+        val h = helper(); h.menu(everything); assertTrue(h.helps("find").any { it.id == "voice" }); h.without = setOf("voice"); assertFalse(h.helps("find").any { it.id == "voice" })
+    }
+
+    @Test fun theMenuIsNotBelowInEveryLayout() {
+        val h = walking("menu"); assertEquals(R.string.h_menu_tv, h.words); h.below = { false }; assertEquals(R.string.h_menu_tv_any, h.words)
+    }
+
+    @Test fun itNeverPicksSomethingForAdults() = runBlocking {
+        dao.insertCategories(listOf(Category(1, Kind.MOVIE, "x", "X", 0, adult = true), Category(1, Kind.MOVIE, "1", "All", 1)))
+        dao.insertItems(listOf(item("x", Kind.MOVIE, "x"), item("ok", Kind.MOVIE)))
+        assertEquals("ok", dao.firstOf(1, Kind.MOVIE)?.key); dao.saveProgress(Progress(1, Kind.MOVIE, "x", "x", 5000, 90_000, false, 10)); assertNull(dao.seenLast(1, Kind.MOVIE))
+    }
 }

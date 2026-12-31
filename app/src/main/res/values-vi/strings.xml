@@ -350,6 +350,7 @@
     <string name="topic_start">Làm quen</string>
     <string name="h_menu">Menu</string>
     <string name="h_menu_tv">Nhấn Xuống để mở menu. Ở bất cứ đâu, nhấn Quay lại để về đây.</string>
+    <string name="h_menu_tv_any">Ở bất cứ đâu, nhấn Quay lại để về đây.</string>
     <string name="h_menu_ph">Mọi mục đều ở dưới này. Quay lại sẽ đưa bạn về mục đầu tiên.</string>
     <string name="h_holdcard">Nhấn giữ OK trên một hình</string>
     <string name="h_holdcard_tv">Nhấn OK để vào xem ngay. Nhấn giữ OK để mở trang chi tiết.</string>

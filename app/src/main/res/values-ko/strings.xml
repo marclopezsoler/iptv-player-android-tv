@@ -350,6 +350,7 @@
     <string name="topic_start">기본 사용법</string>
     <string name="h_menu">메뉴</string>
     <string name="h_menu_tv">아래쪽을 누르면 메뉴가 나옵니다. 어디서든 뒤로를 누르면 여기로 돌아옵니다.</string>
+    <string name="h_menu_tv_any">어디서든 뒤로를 누르면 여기로 돌아옵니다.</string>
     <string name="h_menu_ph">모든 섹션이 이 아래에 있습니다. 뒤로를 누르면 첫 섹션으로 돌아갑니다.</string>
     <string name="h_holdcard">이미지에서 OK 길게 누르기</string>
     <string name="h_holdcard_tv">OK를 누르면 바로 이어집니다. 길게 누르면 상세 페이지가 열립니다.</string>

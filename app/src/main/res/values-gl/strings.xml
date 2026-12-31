@@ -350,6 +350,7 @@
     <string name="topic_start">Moverse pola aplicación</string>
     <string name="h_menu">O menú</string>
     <string name="h_menu_tv">Preme Abaixo para ir ao menú. Atrás tráete aquí desde calquera sitio.</string>
+    <string name="h_menu_tv_any">Atrás tráete aquí desde calquera sitio.</string>
     <string name="h_menu_ph">Todas as seccións están aquí abaixo. Atrás volve á primeira.</string>
     <string name="h_holdcard">Mantén premido OK nunha imaxe</string>
     <string name="h_holdcard_tv">OK pono directamente. Mantén premido OK para abrir a súa ficha.</string>

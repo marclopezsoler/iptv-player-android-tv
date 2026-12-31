@@ -350,6 +350,7 @@
     <string name="topic_start">Andar pela aplicação</string>
     <string name="h_menu">O menu</string>
     <string name="h_menu_tv">Prima Baixo para ir ao menu. Voltar traz até aqui de qualquer lado.</string>
+    <string name="h_menu_tv_any">Voltar traz até aqui de qualquer lado.</string>
     <string name="h_menu_ph">Todas as secções estão aqui em baixo. Voltar regressa à primeira.</string>
     <string name="h_holdcard">Manter OK premido numa imagem</string>
     <string name="h_holdcard_tv">OK avança logo com a reprodução. Mantenha OK premido para abrir a página.</string>

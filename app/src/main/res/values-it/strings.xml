@@ -350,6 +350,7 @@
     <string name="topic_start">Per orientarsi</string>
     <string name="h_menu">Il menu</string>
     <string name="h_menu_tv">Premi Giù per il menu. Indietro ti riporta qui da ovunque.</string>
+    <string name="h_menu_tv_any">Indietro ti riporta qui da ovunque.</string>
     <string name="h_menu_ph">Tutte le sezioni sono qui sotto. Indietro torna alla prima.</string>
     <string name="h_holdcard">Tieni premuto OK su un\'immagine</string>
     <string name="h_holdcard_tv">OK fa partire subito la riproduzione. Tieni premuto OK per aprire invece la sua pagina.</string>

@@ -65,8 +65,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
 
     val sections = listOfNotNull(
         Section("help", R.string.help) {
-            val helper = LocalHelper.current; val hints = LocalHints.current
-            Setting(m, "helper", stringResource(R.string.help), stringResource(R.string.help_ball), "") { app.scope.launch { val h = dao.has(p, System.currentTimeMillis()); helper?.menu(h) } }
+            val helper = LocalHelper.current; val hints = LocalHints.current; val scope = rememberCoroutineScope()
+            Setting(m, "helper", stringResource(R.string.help), stringResource(R.string.help_ball), "") { scope.launch { val h = dao.has(p, System.currentTimeMillis()); helper?.menu(h) } }
             Setting(m, "hints", stringResource(R.string.hints_on), stringResource(R.string.hints_on_desc), on = prefs.hints) { prefs.hints = !prefs.hints }
             Setting(m, "news", stringResource(R.string.new_in, NEWS), null, "") { hints.show(Hint.NEWS) }
         },

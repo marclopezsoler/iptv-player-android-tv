@@ -349,6 +349,7 @@ move_wrong|Contraseña incorrecta o archivo dañado. No se ha cambiado nada.
 topic_start|Moverse por la app
 h_menu|El menú
 h_menu_tv|Pulsa Abajo para ir al menú. Atrás te trae aquí desde cualquier sitio.
+h_menu_tv_any|Atrás te trae aquí desde cualquier sitio.
 h_menu_ph|Todas las secciones están aquí abajo. Atrás vuelve a la primera.
 h_holdcard|Mantén pulsado OK en una imagen
 h_holdcard_tv|OK lo pone directamente. Mantén pulsado OK para abrir su ficha.

@@ -349,6 +349,7 @@ move_wrong|Parolă greșită sau fișier deteriorat. Nu s-a schimbat nimic.
 topic_start|Primii pași
 h_menu|Meniul
 h_menu_tv|Apasă Jos pentru meniu. Înapoi te aduce aici de oriunde.
+h_menu_tv_any|Înapoi te aduce aici de oriunde.
 h_menu_ph|Toate secțiunile sunt aici jos. Înapoi te duce la prima.
 h_holdcard|Ține apăsat OK pe o imagine
 h_holdcard_tv|OK pornește direct redarea. Ține apăsat OK ca să deschizi în schimb pagina titlului.

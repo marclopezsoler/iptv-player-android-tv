@@ -350,6 +350,7 @@
     <string name="topic_start">Prvi koraki</string>
     <string name="h_menu">Meni</string>
     <string name="h_menu_tv">Pritisnite Dol za meni. Nazaj vas od koder koli vrne sem.</string>
+    <string name="h_menu_tv_any">Nazaj vas od koder koli vrne sem.</string>
     <string name="h_menu_ph">Vsi razdelki so tukaj spodaj. Nazaj vrne na prvega.</string>
     <string name="h_holdcard">Pridržite OK na sliki</string>
     <string name="h_holdcard_tv">OK takoj nadaljuje ogled. Pridržite OK, da namesto tega odprete stran.</string>

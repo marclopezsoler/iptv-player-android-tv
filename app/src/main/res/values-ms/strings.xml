@@ -350,6 +350,7 @@
     <string name="topic_start">Mengenali apl</string>
     <string name="h_menu">Menu</string>
     <string name="h_menu_tv">Tekan Bawah untuk menu. Kembali membawa anda ke sini dari mana-mana.</string>
+    <string name="h_menu_tv_any">Kembali membawa anda ke sini dari mana-mana.</string>
     <string name="h_menu_ph">Semua bahagian ada di bawah ini. Kembali membawa anda ke bahagian pertama.</string>
     <string name="h_holdcard">Tekan lama OK pada gambar</string>
     <string name="h_holdcard_tv">OK terus memainkannya. Tekan lama OK untuk membuka halamannya.</string>

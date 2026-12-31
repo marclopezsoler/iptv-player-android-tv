@@ -350,6 +350,7 @@
     <string name="topic_start">Eligazodás</string>
     <string name="h_menu">A menü</string>
     <string name="h_menu_tv">A menühöz nyomd meg a Le gombot. A Vissza bárhonnan ide hoz.</string>
+    <string name="h_menu_tv_any">A Vissza bárhonnan ide hoz.</string>
     <string name="h_menu_ph">Minden rész itt van lent. A Vissza az elsőhöz visz.</string>
     <string name="h_holdcard">Tartsd nyomva az OK-t egy képen</string>
     <string name="h_holdcard_tv">Az OK rögtön lejátssza. Ha nyomva tartod az OK-t, az oldala nyílik meg.</string>

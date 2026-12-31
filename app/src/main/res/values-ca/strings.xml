@@ -350,6 +350,7 @@
     <string name="topic_start">Moure\'s per l\'app</string>
     <string name="h_menu">El menú</string>
     <string name="h_menu_tv">Prem Avall per anar al menú. Enrere et porta aquí des de qualsevol lloc.</string>
+    <string name="h_menu_tv_any">Enrere et porta aquí des de qualsevol lloc.</string>
     <string name="h_menu_ph">Totes les seccions són aquí baix. Enrere torna a la primera.</string>
     <string name="h_holdcard">Mantén premut OK en una imatge</string>
     <string name="h_holdcard_tv">OK ho posa directament. Mantén premut OK per obrir-ne la fitxa.</string>

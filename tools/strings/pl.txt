@@ -349,6 +349,7 @@ move_wrong|Błędne hasło lub uszkodzony plik. Nic nie zostało zmienione.
 topic_start|Poruszanie się po aplikacji
 h_menu|Menu
 h_menu_tv|Naciśnij Dół, aby otworzyć menu. Wstecz przenosi tu z każdego miejsca.
+h_menu_tv_any|Wstecz przenosi tu z każdego miejsca.
 h_menu_ph|Wszystkie sekcje są tu na dole. Wstecz wraca do pierwszej.
 h_holdcard|Przytrzymaj OK na obrazku
 h_holdcard_tv|OK od razu włącza odtwarzanie. Przytrzymaj OK, aby otworzyć stronę tytułu.

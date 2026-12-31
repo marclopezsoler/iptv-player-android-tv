@@ -349,6 +349,7 @@ move_wrong|Nenosiri si sahihi au faili imeharibika. Hakuna kilichobadilishwa.
 topic_start|Kuijua programu
 h_menu|Menyu
 h_menu_tv|Bonyeza Chini kupata menyu. Rudi hukuleta hapa kutoka popote.
+h_menu_tv_any|Rudi hukuleta hapa kutoka popote.
 h_menu_ph|Sehemu zote ziko hapa chini. Rudi hukurudisha kwenye ya kwanza.
 h_holdcard|Shikilia OK kwenye picha
 h_holdcard_tv|OK huicheza moja kwa moja. Shikilia OK ili ufungue ukurasa wake badala yake.

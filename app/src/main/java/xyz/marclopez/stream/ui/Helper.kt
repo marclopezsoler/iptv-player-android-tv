@@ -42,8 +42,14 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     val step: Pointer? get() = (now as? Shown.Walk)?.help?.let { if (touch) it.phone else it.tv }
     /** Whether another device is synced with this one. */
     var synced: () -> Boolean = { false }
+    /** Whether the menu is at the bottom of the screen. */
+    var below: () -> Boolean = { true }
+    /** Helps for what this device cannot do. */
+    var without: Set<String> = emptySet()
+    private val all get() = has?.let { helps(it, touch) }.orEmpty().filter { it.id !in without }
     /** What the step says. It names nothing that is not there. */
     val words: Int? get() = when ((now as? Shown.Walk)?.help?.id) {
+        "menu" -> if (!touch && !below()) R.string.h_menu_tv_any else step?.text
         "pin" -> if (has?.channels == false) R.string.h_pin_films else step?.text
         "remind" -> if (!touch && !synced()) R.string.h_remind_tv_alone else step?.text
         else -> step?.text
@@ -58,13 +64,13 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
 
     /** What the list of [Shown.Menu] or [Shown.Topic] offers. */
     val rows: List<String> get() = when (val s = now) {
-        Shown.Menu -> { val t = has?.let { helps(it, touch) }.orEmpty().map { it.topic }.distinct(); listOf("tour") + t.sortedByDescending { it == here } + "news" }
+        Shown.Menu -> { val t = all.map { it.topic }.distinct(); listOf("tour") + t.sortedByDescending { it == here } + "news" }
         is Shown.Topic -> helps(s.id).map { it.id }
         else -> emptyList()
     }
-    fun helps(topic: String) = has?.let { helps(it, touch) }.orEmpty().filter { it.topic == topic }
+    fun helps(topic: String) = all.filter { it.topic == topic }
 
-    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false; found = false; done = false; pressing = false }
+    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); own = nav.stack.lastOrNull(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false; found = false; done = false; pressing = false }
 
     private val places = mutableStateMapOf<String, Rect>()
     private var alone by mutableStateOf(false)
@@ -108,7 +114,19 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
             if (tab != null) nav.top.memory.values["tab"] = tab
             if (s.section != null) { nav.top.memory.values["here"] = s.section; nav.top.memory.values["go"] = s.section }
         }
-        place = nav.top
+        place = nav.top; own = place
+    }
+    /** The screen that was on top after the last thing the ball did itself. */
+    private var own: Entry? = null
+    /**
+     * Another screen is on top now. If neither the ball nor what the viewer was asked to try has opened it, it is something else, such as
+     * a reminder's channel or a film from the phone: the ball steps aside and takes nothing back.
+     */
+    fun moved() {
+        val top = nav.stack.lastOrNull()
+        if (now == null || top === own) return
+        if (now is Shown.Walk && step?.act == Try.HOLD && top?.route.let { it is Route.Details || it is Route.Station }) return
+        drop()
     }
 
     fun greet() = open(Shown.Greet)
@@ -122,10 +140,12 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     fun tell(h: Help, has: Has) { this.has = has; if (h in helps(has, touch)) open(Shown.Tip(h)) }
     fun next() { val s = now as? Shown.Walk ?: return; if (!s.last) open(s.copy(at = s.at + 1)) else if (s.tour) leave() else end() }
     fun no() = leave()
+    /** One step back: from a topic to all of them, otherwise out. */
+    fun out() = if (now is Shown.Topic) open(Shown.Menu) else close()
     /** Leaving the tour halfway is a no as well. */
     fun close() { if ((now as? Shown.Walk)?.tour == true || now == Shown.Greet) leave() else end() }
     /** Closed by the app, which says nothing about the viewer. */
-    fun drop() { now = null; before = null; place = null }
+    fun drop() { now = null; before = null; place = null; own = null }
 
     private fun leave() {
         met()
@@ -134,7 +154,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
         // Before the goodbye is read, so that it is not said twice.
         prefs.ball = "gone"; open(Shown.Bye)
     }
-    private fun end() { back(); now = null; before = null; place = null }
+    private fun end() { back(); now = null; before = null; place = null; own = null }
     private fun back() { before?.let(nav::restore) }
 
     /** Chooses a row or a button of the card, as a finger does. */
@@ -174,7 +194,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
         when (e.key) {
             // It may have appeared in the very moment OK was pressed for something else.
             Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> if (clock() - shownAt > 600) press(chosen)
-            Key.Back, Key.Escape -> if (s is Shown.Topic) open(Shown.Menu) else close()
+            Key.Back, Key.Escape -> out()
             Key.DirectionUp -> if (list) chosen = (chosen - 1).coerceAtLeast(0)
             Key.DirectionDown -> if (list) chosen = (chosen + 1).coerceAtMost(rows.lastIndex)
             Key.DirectionLeft, Key.DirectionRight -> if (!list && s != Shown.Bye) chosen = if ((e.key == Key.DirectionRight) != rtl) 1 else 0

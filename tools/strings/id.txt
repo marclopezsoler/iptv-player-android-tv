@@ -349,6 +349,7 @@ move_wrong|Kata sandi salah atau file rusak. Tidak ada yang berubah.
 topic_start|Mengenal aplikasi
 h_menu|Menu
 h_menu_tv|Tekan Bawah untuk membuka menu. Kembali membawa Anda ke sini dari mana saja.
+h_menu_tv_any|Kembali membawa Anda ke sini dari mana saja.
 h_menu_ph|Semua bagian ada di bawah sini. Kembali membawa Anda ke bagian pertama.
 h_holdcard|Tahan OK pada gambar
 h_holdcard_tv|OK langsung memutarnya. Tahan OK untuk membuka halamannya.

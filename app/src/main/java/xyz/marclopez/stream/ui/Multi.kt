@@ -115,9 +115,13 @@ fun MultiScreen(start: List<Pick>) {
     LaunchedEffect(teach) { if (teach > 0) { delay(6000); teach = 0 } }
     LaunchedEffect(says) { if (says != null) { delay(7000); says = null } }
 
+    // Opened by the ball to show something: that is not watching.
+    val helper = LocalHelper.current
+    val guided = remember { helper?.step?.at == Spot.MULTI && nav.stack.lastOrNull() === helper.place }
     // The others go silent first: whoever still holds the sound when another asks for it is paused by Android.
     fun listen(t: Tile?) { heard = t; tiles.forEach { if (it !== t) it.engine.loud(false) }; t?.engine?.loud(true) }
     fun save(t: Tile) {
+        if (guided) return
         val player = t.engine.player
         val length = player.duration
         if (t.live || length <= 0 || player.currentPosition <= 0) return

@@ -350,6 +350,7 @@
     <string name="topic_start">Se repérer</string>
     <string name="h_menu">Le menu</string>
     <string name="h_menu_tv">Appuyez sur Bas pour le menu. Retour vous ramène ici de partout.</string>
+    <string name="h_menu_tv_any">Retour vous ramène ici de partout.</string>
     <string name="h_menu_ph">Toutes les sections sont en bas. Retour ramène à la première.</string>
     <string name="h_holdcard">Maintenir OK sur une image</string>
     <string name="h_holdcard_tv">OK lance directement la lecture. Maintenez OK pour ouvrir plutôt sa page.</string>

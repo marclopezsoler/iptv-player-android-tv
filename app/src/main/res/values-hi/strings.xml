@@ -350,6 +350,7 @@
     <string name="topic_start">शुरुआत</string>
     <string name="h_menu">मेन्यू</string>
     <string name="h_menu_tv">मेन्यू के लिए नीचे दबाएँ। बैक दबाकर कहीं से भी यहाँ लौट सकते हैं।</string>
+    <string name="h_menu_tv_any">बैक दबाकर कहीं से भी यहाँ लौट सकते हैं।</string>
     <string name="h_menu_ph">सभी सेक्शन यहाँ नीचे हैं। बैक से पहले सेक्शन पर लौटते हैं।</string>
     <string name="h_holdcard">तस्वीर पर OK दबाकर रखें</string>
     <string name="h_holdcard_tv">OK से वह सीधे चलने लगता है। उसका पेज खोलने के लिए OK दबाकर रखें।</string>

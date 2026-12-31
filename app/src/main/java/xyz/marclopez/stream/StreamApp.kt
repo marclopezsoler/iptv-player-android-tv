@@ -149,6 +149,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     fun watched(r: Route.Channel) {
         if (current?.channel?.key != r.channel.key || current?.channel?.profileId != r.channel.profileId) { before = current; current = r }
     }
+    /** The channel watched last, and the one before it. */
+    var lastTwo: Pair<Route.Channel?, Route.Channel?> get() = current to before; set(v) { current = v.first; before = v.second }
     val habits by lazy { xyz.marclopez.stream.ui.Habits(prefs) }
     /** What the ball will tell on the next screen with the menu. */
     var hint by mutableStateOf<xyz.marclopez.stream.ui.Help?>(null)

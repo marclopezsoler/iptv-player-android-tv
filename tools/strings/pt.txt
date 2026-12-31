@@ -349,6 +349,7 @@ move_wrong|Palavra-passe errada ou ficheiro danificado. Nada foi alterado.
 topic_start|Andar pela aplicação
 h_menu|O menu
 h_menu_tv|Prima Baixo para ir ao menu. Voltar traz até aqui de qualquer lado.
+h_menu_tv_any|Voltar traz até aqui de qualquer lado.
 h_menu_ph|Todas as secções estão aqui em baixo. Voltar regressa à primeira.
 h_holdcard|Manter OK premido numa imagem
 h_holdcard_tv|OK avança logo com a reprodução. Mantenha OK premido para abrir a página.

@@ -350,6 +350,7 @@
     <string name="topic_start">Poruszanie się po aplikacji</string>
     <string name="h_menu">Menu</string>
     <string name="h_menu_tv">Naciśnij Dół, aby otworzyć menu. Wstecz przenosi tu z każdego miejsca.</string>
+    <string name="h_menu_tv_any">Wstecz przenosi tu z każdego miejsca.</string>
     <string name="h_menu_ph">Wszystkie sekcje są tu na dole. Wstecz wraca do pierwszej.</string>
     <string name="h_holdcard">Przytrzymaj OK na obrazku</string>
     <string name="h_holdcard_tv">OK od razu włącza odtwarzanie. Przytrzymaj OK, aby otworzyć stronę tytułu.</string>

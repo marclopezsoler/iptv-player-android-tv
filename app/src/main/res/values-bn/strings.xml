@@ -350,6 +350,7 @@
     <string name="topic_start">শুরুর কথা</string>
     <string name="h_menu">মেনু</string>
     <string name="h_menu_tv">মেনুর জন্য নিচে চাপুন। ব্যাক চাপলে যেকোনো জায়গা থেকে এখানে ফেরা যায়।</string>
+    <string name="h_menu_tv_any">ব্যাক চাপলে যেকোনো জায়গা থেকে এখানে ফেরা যায়।</string>
     <string name="h_menu_ph">সব বিভাগ এখানে নিচে আছে। ব্যাক চাপলে প্রথমটিতে ফেরা যায়।</string>
     <string name="h_holdcard">ছবির উপর OK চেপে ধরে রাখুন</string>
     <string name="h_holdcard_tv">OK চাপলে সরাসরি চলতে শুরু করে। তার পাতা খুলতে OK চেপে ধরে রাখুন।</string>

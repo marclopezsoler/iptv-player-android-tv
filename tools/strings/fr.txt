@@ -349,6 +349,7 @@ move_wrong|Mot de passe incorrect ou fichier endommagé. Rien n’a été modifi
 topic_start|Se repérer
 h_menu|Le menu
 h_menu_tv|Appuyez sur Bas pour le menu. Retour vous ramène ici de partout.
+h_menu_tv_any|Retour vous ramène ici de partout.
 h_menu_ph|Toutes les sections sont en bas. Retour ramène à la première.
 h_holdcard|Maintenir OK sur une image
 h_holdcard_tv|OK lance directement la lecture. Maintenez OK pour ouvrir plutôt sa page.

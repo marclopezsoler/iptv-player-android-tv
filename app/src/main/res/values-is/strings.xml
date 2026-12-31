@@ -350,6 +350,7 @@
     <string name="topic_start">Að rata um</string>
     <string name="h_menu">Valmyndin</string>
     <string name="h_menu_tv">Ýttu á Niður til að fá valmyndina. Til baka færir þig hingað hvaðan sem er.</string>
+    <string name="h_menu_tv_any">Til baka færir þig hingað hvaðan sem er.</string>
     <string name="h_menu_ph">Allir hlutar eru hér niðri. Til baka fer í þann fyrsta.</string>
     <string name="h_holdcard">Haltu OK inni á mynd</string>
     <string name="h_holdcard_tv">OK heldur beint áfram með hana. Haltu OK inni til að opna síðuna í staðinn.</string>

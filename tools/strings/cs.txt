@@ -349,6 +349,7 @@ move_wrong|Nesprávné heslo nebo poškozený soubor. Nic se nezměnilo.
 topic_start|Jak se tu pohybovat
 h_menu|Nabídka
 h_menu_tv|Stisknutím Dolů otevřete nabídku. Zpět vás sem vrátí odkudkoli.
+h_menu_tv_any|Zpět vás sem vrátí odkudkoli.
 h_menu_ph|Všechny sekce jsou tady dole. Zpět vás vrátí na první.
 h_holdcard|Podržte OK na obrázku
 h_holdcard_tv|OK rovnou přehrává. Podržením OK místo toho otevřete stránku titulu.

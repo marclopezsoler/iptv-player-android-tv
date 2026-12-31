@@ -349,6 +349,7 @@ move_wrong|Senha errada ou arquivo danificado. Nada foi alterado.
 topic_start|Como navegar
 h_menu|O menu
 h_menu_tv|Aperte Para baixo para ir ao menu. Voltar traz você aqui de qualquer lugar.
+h_menu_tv_any|Voltar traz você aqui de qualquer lugar.
 h_menu_ph|Todas as seções ficam aqui embaixo. Voltar leva à primeira.
 h_holdcard|Segure OK em uma imagem
 h_holdcard_tv|OK já começa a reproduzir. Segure OK para abrir a página.

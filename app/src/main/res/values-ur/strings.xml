@@ -350,6 +350,7 @@
     <string name="topic_start">ایپ میں گھومنا پھرنا</string>
     <string name="h_menu">مینو</string>
     <string name="h_menu_tv">مینو کے لیے نیچے کا بٹن دبائیں۔ واپس کا بٹن کہیں سے بھی یہاں لے آتا ہے۔</string>
+    <string name="h_menu_tv_any">واپس کا بٹن کہیں سے بھی یہاں لے آتا ہے۔</string>
     <string name="h_menu_ph">تمام حصے یہاں نیچے ہیں۔ واپس کا بٹن پہلے حصے پر لے جاتا ہے۔</string>
     <string name="h_holdcard">تصویر پر OK دبائے رکھیں</string>
     <string name="h_holdcard_tv">بٹن OK اسے سیدھا چلا دیتا ہے۔ اس کا صفحہ کھولنے کے لیے OK دبائے رکھیں۔</string>

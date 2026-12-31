@@ -350,6 +350,7 @@
     <string name="topic_start">Kuijua programu</string>
     <string name="h_menu">Menyu</string>
     <string name="h_menu_tv">Bonyeza Chini kupata menyu. Rudi hukuleta hapa kutoka popote.</string>
+    <string name="h_menu_tv_any">Rudi hukuleta hapa kutoka popote.</string>
     <string name="h_menu_ph">Sehemu zote ziko hapa chini. Rudi hukurudisha kwenye ya kwanza.</string>
     <string name="h_holdcard">Shikilia OK kwenye picha</string>
     <string name="h_holdcard_tv">OK huicheza moja kwa moja. Shikilia OK ili ufungue ukurasa wake badala yake.</string>

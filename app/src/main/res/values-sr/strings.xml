@@ -350,6 +350,7 @@
     <string name="topic_start">Први кораци</string>
     <string name="h_menu">Мени</string>
     <string name="h_menu_tv">Притисните Доле за мени. Назад вас враћа овде одасвуд.</string>
+    <string name="h_menu_tv_any">Назад вас враћа овде одасвуд.</string>
     <string name="h_menu_ph">Сви одељци су овде доле. Назад враћа на први.</string>
     <string name="h_holdcard">Задржите OK на слици</string>
     <string name="h_holdcard_tv">OK одмах наставља гледање. Задржите OK да уместо тога отворите страницу.</string>

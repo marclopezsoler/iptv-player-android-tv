@@ -350,6 +350,7 @@
     <string name="topic_start">آشنایی با برنامه</string>
     <string name="h_menu">منو</string>
     <string name="h_menu_tv">برای منو دکمهٔ پایین را بزنید. بازگشت از هر جا شما را به اینجا می‌آورد.</string>
+    <string name="h_menu_tv_any">بازگشت از هر جا شما را به اینجا می‌آورد.</string>
     <string name="h_menu_ph">همهٔ بخش‌ها این پایین هستند. بازگشت شما را به بخش اول می‌برد.</string>
     <string name="h_holdcard">نگه داشتن OK روی تصویر</string>
     <string name="h_holdcard_tv">با OK یک‌راست پخش می‌شود. برای باز کردن صفحه‌اش OK را نگه دارید.</string>

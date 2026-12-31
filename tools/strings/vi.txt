@@ -349,6 +349,7 @@ move_wrong|Sai mật khẩu hoặc tệp bị hỏng. Không có gì thay đổi
 topic_start|Làm quen
 h_menu|Menu
 h_menu_tv|Nhấn Xuống để mở menu. Ở bất cứ đâu, nhấn Quay lại để về đây.
+h_menu_tv_any|Ở bất cứ đâu, nhấn Quay lại để về đây.
 h_menu_ph|Mọi mục đều ở dưới này. Quay lại sẽ đưa bạn về mục đầu tiên.
 h_holdcard|Nhấn giữ OK trên một hình
 h_holdcard_tv|Nhấn OK để vào xem ngay. Nhấn giữ OK để mở trang chi tiết.

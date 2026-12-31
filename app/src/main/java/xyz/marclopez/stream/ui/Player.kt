@@ -97,7 +97,7 @@ fun PlayerScreen(initial: Route) {
     val state = remember { booleanArrayOf(taken != null, false) }
     // Opened by the ball to show something: that is not watching, and leaves no trace.
     val helper = LocalHelper.current
-    val guided = remember { helper?.step?.at?.plays == true }
+    val guided = remember { helper?.step?.at?.plays == true && nav.stack.lastOrNull() === helper.place }
     val player = engine.player
     var route by remember { mutableStateOf(initial) }
     var playable by remember { mutableStateOf<Playable?>(null) }

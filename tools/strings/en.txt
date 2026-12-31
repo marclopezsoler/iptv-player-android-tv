@@ -349,6 +349,7 @@ move_wrong|Wrong password, or the file is damaged. Nothing was changed.
 topic_start|Getting around
 h_menu|The menu
 h_menu_tv|Press Down for the menu. Back brings you here from anywhere.
+h_menu_tv_any|Back brings you here from anywhere.
 h_menu_ph|Every section is down here. Back returns to the first one.
 h_holdcard|Hold OK on a picture
 h_holdcard_tv|OK goes straight on with it. Hold OK to open its page instead.

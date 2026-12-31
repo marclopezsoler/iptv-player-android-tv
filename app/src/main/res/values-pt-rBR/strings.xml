@@ -350,6 +350,7 @@
     <string name="topic_start">Como navegar</string>
     <string name="h_menu">O menu</string>
     <string name="h_menu_tv">Aperte Para baixo para ir ao menu. Voltar traz você aqui de qualquer lugar.</string>
+    <string name="h_menu_tv_any">Voltar traz você aqui de qualquer lugar.</string>
     <string name="h_menu_ph">Todas as seções ficam aqui embaixo. Voltar leva à primeira.</string>
     <string name="h_holdcard">Segure OK em uma imagem</string>
     <string name="h_holdcard_tv">OK já começa a reproduzir. Segure OK para abrir a página.</string>

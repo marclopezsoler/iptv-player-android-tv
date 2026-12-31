@@ -349,6 +349,7 @@ move_wrong|Fel lösenord eller skadad fil. Inget har ändrats.
 topic_start|Hitta runt
 h_menu|Menyn
 h_menu_tv|Tryck på Ned för menyn. Bakåt tar dig hit varifrån du än är.
+h_menu_tv_any|Bakåt tar dig hit varifrån du än är.
 h_menu_ph|Alla delar finns här nere. Bakåt går till den första.
 h_holdcard|Håll in OK på en bild
 h_holdcard_tv|OK fortsätter direkt med den. Håll in OK för att öppna dess sida i stället.

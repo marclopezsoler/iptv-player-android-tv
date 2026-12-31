@@ -349,6 +349,7 @@ move_wrong|Maling password o sira ang file. Walang nabago.
 topic_start|Paglilibot sa app
 h_menu|Ang menu
 h_menu_tv|Pindutin ang Pababa para sa menu. Ibinabalik ka rito ng Back mula saanman.
+h_menu_tv_any|Ibinabalik ka rito ng Back mula saanman.
 h_menu_ph|Nandito sa ibaba ang lahat ng seksyon. Bumabalik sa una ang Back.
 h_holdcard|OK nang matagal sa larawan
 h_holdcard_tv|Tuloy agad sa pag-play ang OK. Pindutin ito nang matagal para buksan ang pahina.

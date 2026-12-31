@@ -350,6 +350,7 @@
     <string name="topic_start">Moverse por la app</string>
     <string name="h_menu">El menú</string>
     <string name="h_menu_tv">Pulsa Abajo para ir al menú. Atrás te trae aquí desde cualquier sitio.</string>
+    <string name="h_menu_tv_any">Atrás te trae aquí desde cualquier sitio.</string>
     <string name="h_menu_ph">Todas las secciones están aquí abajo. Atrás vuelve a la primera.</string>
     <string name="h_holdcard">Mantén pulsado OK en una imagen</string>
     <string name="h_holdcard_tv">OK lo pone directamente. Mantén pulsado OK para abrir su ficha.</string>

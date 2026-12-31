@@ -350,6 +350,7 @@
     <string name="topic_start">Первые шаги</string>
     <string name="h_menu">Меню</string>
     <string name="h_menu_tv">Нажмите «Вниз», чтобы открыть меню. «Назад» вернёт сюда откуда угодно.</string>
+    <string name="h_menu_tv_any">«Назад» вернёт сюда откуда угодно.</string>
     <string name="h_menu_ph">Все разделы здесь, внизу. «Назад» возвращает к первому.</string>
     <string name="h_holdcard">Удерживайте OK на картинке</string>
     <string name="h_holdcard_tv">OK сразу продолжает просмотр. Удерживайте OK, чтобы открыть страницу.</string>

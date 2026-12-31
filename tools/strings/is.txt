@@ -349,6 +349,7 @@ move_wrong|Rangt lykilorð eða skemmd skrá. Engu var breytt.
 topic_start|Að rata um
 h_menu|Valmyndin
 h_menu_tv|Ýttu á Niður til að fá valmyndina. Til baka færir þig hingað hvaðan sem er.
+h_menu_tv_any|Til baka færir þig hingað hvaðan sem er.
 h_menu_ph|Allir hlutar eru hér niðri. Til baka fer í þann fyrsta.
 h_holdcard|Haltu OK inni á mynd
 h_holdcard_tv|OK heldur beint áfram með hana. Haltu OK inni til að opna síðuna í staðinn.

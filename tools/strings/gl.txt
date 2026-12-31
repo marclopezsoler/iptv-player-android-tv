@@ -349,6 +349,7 @@ move_wrong|Contrasinal incorrecto ou ficheiro danado. Non se cambiou nada.
 topic_start|Moverse pola aplicación
 h_menu|O menú
 h_menu_tv|Preme Abaixo para ir ao menú. Atrás tráete aquí desde calquera sitio.
+h_menu_tv_any|Atrás tráete aquí desde calquera sitio.
 h_menu_ph|Todas as seccións están aquí abaixo. Atrás volve á primeira.
 h_holdcard|Mantén premido OK nunha imaxe
 h_holdcard_tv|OK pono directamente. Mantén premido OK para abrir a súa ficha.

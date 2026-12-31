@@ -349,6 +349,7 @@ move_wrong|Kata laluan salah atau fail rosak. Tiada apa-apa berubah.
 topic_start|Mengenali apl
 h_menu|Menu
 h_menu_tv|Tekan Bawah untuk menu. Kembali membawa anda ke sini dari mana-mana.
+h_menu_tv_any|Kembali membawa anda ke sini dari mana-mana.
 h_menu_ph|Semua bahagian ada di bawah ini. Kembali membawa anda ke bahagian pertama.
 h_holdcard|Tekan lama OK pada gambar
 h_holdcard_tv|OK terus memainkannya. Tekan lama OK untuk membuka halamannya.

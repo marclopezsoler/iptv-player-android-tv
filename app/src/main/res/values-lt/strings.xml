@@ -350,6 +350,7 @@
     <string name="topic_start">Kaip čia judėti</string>
     <string name="h_menu">Meniu</string>
     <string name="h_menu_tv">Paspauskite Žemyn, kad atidarytumėte meniu. „Atgal“ grąžina čia iš bet kur.</string>
+    <string name="h_menu_tv_any">„Atgal“ grąžina čia iš bet kur.</string>
     <string name="h_menu_ph">Visos skiltys yra čia, apačioje. „Atgal“ grąžina į pirmąją.</string>
     <string name="h_holdcard">Palaikykite OK ant paveikslėlio</string>
     <string name="h_holdcard_tv">OK iškart paleidžia. Palaikykite nuspaudę OK, kad atidarytumėte puslapį.</string>

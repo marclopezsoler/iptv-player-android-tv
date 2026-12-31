@@ -350,6 +350,7 @@
     <string name="topic_start">Finn frem</string>
     <string name="h_menu">Menyen</string>
     <string name="h_menu_tv">Trykk Ned for menyen. Tilbake tar deg hit uansett hvor du er.</string>
+    <string name="h_menu_tv_any">Tilbake tar deg hit uansett hvor du er.</string>
     <string name="h_menu_ph">Alle delene av appen er her nede. Tilbake går til den første.</string>
     <string name="h_holdcard">Hold inne OK på et bilde</string>
     <string name="h_holdcard_tv">OK går rett videre med det. Hold inne OK for å åpne siden i stedet.</string>

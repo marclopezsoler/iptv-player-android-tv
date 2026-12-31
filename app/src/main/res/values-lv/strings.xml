@@ -350,6 +350,7 @@
     <string name="topic_start">Kā šeit pārvietoties</string>
     <string name="h_menu">Izvēlne</string>
     <string name="h_menu_tv">Nospiediet Lejup, lai atvērtu izvēlni. “Atpakaļ” atved šurp no jebkuras vietas.</string>
+    <string name="h_menu_tv_any">“Atpakaļ” atved šurp no jebkuras vietas.</string>
     <string name="h_menu_ph">Visas sadaļas ir šeit, apakšā. “Atpakaļ” atgriež pirmajā.</string>
     <string name="h_holdcard">Turiet OK uz attēla</string>
     <string name="h_holdcard_tv">OK uzreiz sāk atskaņot. Turiet nospiestu OK, lai atvērtu tā lapu.</string>

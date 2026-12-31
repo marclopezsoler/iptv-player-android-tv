@@ -350,6 +350,7 @@
     <string name="topic_start">Zurechtfinden</string>
     <string name="h_menu">Das Menü</string>
     <string name="h_menu_tv">Drücke Unten für das Menü. Zurück bringt dich von überall hierher.</string>
+    <string name="h_menu_tv_any">Zurück bringt dich von überall hierher.</string>
     <string name="h_menu_ph">Alle Bereiche sind hier unten. Zurück führt zum ersten.</string>
     <string name="h_holdcard">OK auf einem Bild gedrückt halten</string>
     <string name="h_holdcard_tv">OK spielt es direkt ab. Halte OK gedrückt, um stattdessen die Seite dazu zu öffnen.</string>

@@ -349,6 +349,7 @@ move_wrong|Hibás jelszó vagy sérült fájl. Semmi sem változott.
 topic_start|Eligazodás
 h_menu|A menü
 h_menu_tv|A menühöz nyomd meg a Le gombot. A Vissza bárhonnan ide hoz.
+h_menu_tv_any|A Vissza bárhonnan ide hoz.
 h_menu_ph|Minden rész itt van lent. A Vissza az elsőhöz visz.
 h_holdcard|Tartsd nyomva az OK-t egy képen
 h_holdcard_tv|Az OK rögtön lejátssza. Ha nyomva tartod az OK-t, az oldala nyílik meg.

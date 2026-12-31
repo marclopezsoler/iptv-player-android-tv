@@ -350,6 +350,7 @@
     <string name="topic_start">Prvi koraci</string>
     <string name="h_menu">Izbornik</string>
     <string name="h_menu_tv">Pritisnite Dolje za izbornik. Natrag vas odasvud vraća ovamo.</string>
+    <string name="h_menu_tv_any">Natrag vas odasvud vraća ovamo.</string>
     <string name="h_menu_ph">Svi su odjeljci ovdje dolje. Natrag vraća na prvi.</string>
     <string name="h_holdcard">Držite OK na slici</string>
     <string name="h_holdcard_tv">OK odmah nastavlja gledanje. Držite OK da umjesto toga otvorite stranicu.</string>

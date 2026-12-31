@@ -350,6 +350,7 @@
     <string name="topic_start">התמצאות באפליקציה</string>
     <string name="h_menu">התפריט</string>
     <string name="h_menu_tv">לחצו למטה כדי להגיע לתפריט. חזרה מביאה אתכם לכאן מכל מקום.</string>
+    <string name="h_menu_tv_any">חזרה מביאה אתכם לכאן מכל מקום.</string>
     <string name="h_menu_ph">כל המדורים נמצאים כאן למטה. חזרה מביאה לראשון שבהם.</string>
     <string name="h_holdcard">לחיצה ארוכה על OK על תמונה</string>
     <string name="h_holdcard_tv">לחיצה על OK מפעילה מיד. לחיצה ארוכה על OK פותחת את הדף במקום זה.</string>

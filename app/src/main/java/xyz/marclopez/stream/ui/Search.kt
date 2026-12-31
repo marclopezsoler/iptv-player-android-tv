@@ -119,6 +119,9 @@ fun SearchScreen(m: ScreenMemory, typeNow: MutableState<Boolean>) {
 
 private const val ALL = "all"
 
+/** Whether the device has a speech app to listen with. */
+fun hears(context: android.content.Context) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(context.packageManager) != null
+
 /** The words searched for. While there are none, a microphone; then a cross that takes them away. */
 @Composable
 fun SearchLine(m: ScreenMemory, text: String, onChange: (String) -> Unit, modifier: Modifier, typeNow: MutableState<Boolean>? = null, hint: String = stringResource(R.string.search_hint)) {

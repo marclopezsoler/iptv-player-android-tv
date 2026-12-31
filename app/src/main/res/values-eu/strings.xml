@@ -350,6 +350,7 @@
     <string name="topic_start">Aplikazioan mugitzea</string>
     <string name="h_menu">Menua</string>
     <string name="h_menu_tv">Sakatu Behera menura joateko. Atzera sakatuta, edonondik hona itzuliko zara.</string>
+    <string name="h_menu_tv_any">Atzera sakatuta, edonondik hona itzuliko zara.</string>
     <string name="h_menu_ph">Atal guztiak hemen behean daude. Atzera sakatuta, lehenengora itzuliko zara.</string>
     <string name="h_holdcard">Eduki OK sakatuta irudi batean</string>
     <string name="h_holdcard_tv">OK sakatuta, zuzenean jartzen da. Eduki OK sakatuta haren fitxa irekitzeko.</string>

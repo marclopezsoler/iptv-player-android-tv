@@ -98,7 +98,10 @@ fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
     val s = helper.now ?: return
     val step = helper.step
     // Again for each screen, so that it comes before that screen's own.
-    key(nav.top, helper.ready) { BackHandler { helper.close() } }
+    key(nav.top, helper.ready) { BackHandler { helper.out() } }
+    LaunchedEffect(helper) { snapshotFlow { nav.stack.lastOrNull() }.collect { helper.moved() } }
+    // The channels it shows are not the viewer's last ones.
+    DisposableEffect(Unit) { val were = app.lastTwo; onDispose { app.lastTwo = were } }
     // To where it is, and on if it is not there.
     LaunchedEffect(s) {
         if (s !is Shown.Walk) return@LaunchedEffect

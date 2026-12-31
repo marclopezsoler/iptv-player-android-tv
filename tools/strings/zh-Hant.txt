@@ -349,6 +349,7 @@ move_wrong|密碼錯誤或檔案已損毀。沒有任何變更。
 topic_start|基本操作
 h_menu|選單
 h_menu_tv|按下鍵開啟選單。在任何地方按返回鍵都能回到這裡。
+h_menu_tv_any|在任何地方按返回鍵都能回到這裡。
 h_menu_ph|所有區域都在下方。按返回可回到第一個。
 h_holdcard|在圖片上長按 OK
 h_holdcard_tv|按 OK 會直接繼續。長按 OK 則開啟它的詳細資訊頁面。

@@ -349,6 +349,7 @@ move_wrong|Verkeerd wachtwoord of beschadigd bestand. Er is niets veranderd.
 topic_start|De weg vinden
 h_menu|Het menu
 h_menu_tv|Druk op Omlaag voor het menu. Terug brengt je overal vandaan hierheen.
+h_menu_tv_any|Terug brengt je overal vandaan hierheen.
 h_menu_ph|Alle onderdelen staan hier onderaan. Terug gaat naar het eerste.
 h_holdcard|OK vasthouden op een afbeelding
 h_holdcard_tv|OK speelt het meteen af. Houd OK ingedrukt om in plaats daarvan de pagina te openen.

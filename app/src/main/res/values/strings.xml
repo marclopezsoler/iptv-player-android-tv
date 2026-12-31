@@ -351,6 +351,7 @@
     <string name="topic_start">Getting around</string>
     <string name="h_menu">The menu</string>
     <string name="h_menu_tv">Press Down for the menu. Back brings you here from anywhere.</string>
+    <string name="h_menu_tv_any">Back brings you here from anywhere.</string>
     <string name="h_menu_ph">Every section is down here. Back returns to the first one.</string>
     <string name="h_holdcard">Hold OK on a picture</string>
     <string name="h_holdcard_tv">OK goes straight on with it. Hold OK to open its page instead.</string>

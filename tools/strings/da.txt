@@ -349,6 +349,7 @@ move_wrong|Forkert adgangskode eller beskadiget fil. Intet blev ændret.
 topic_start|Find rundt
 h_menu|Menuen
 h_menu_tv|Tryk på Ned for menuen. Tilbage fører dig hertil, uanset hvor du er.
+h_menu_tv_any|Tilbage fører dig hertil, uanset hvor du er.
 h_menu_ph|Alle afsnit af appen er hernede. Tilbage går til det første.
 h_holdcard|Hold OK nede på et billede
 h_holdcard_tv|OK går direkte videre med det. Hold OK nede for at åbne siden i stedet.

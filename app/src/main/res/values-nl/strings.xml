@@ -350,6 +350,7 @@
     <string name="topic_start">De weg vinden</string>
     <string name="h_menu">Het menu</string>
     <string name="h_menu_tv">Druk op Omlaag voor het menu. Terug brengt je overal vandaan hierheen.</string>
+    <string name="h_menu_tv_any">Terug brengt je overal vandaan hierheen.</string>
     <string name="h_menu_ph">Alle onderdelen staan hier onderaan. Terug gaat naar het eerste.</string>
     <string name="h_holdcard">OK vasthouden op een afbeelding</string>
     <string name="h_holdcard_tv">OK speelt het meteen af. Houd OK ingedrukt om in plaats daarvan de pagina te openen.</string>

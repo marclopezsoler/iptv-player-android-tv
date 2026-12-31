@@ -169,14 +169,14 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
         CompositionLocalProvider(LocalNav provides nav, LocalApp provides app, LocalIncoming provides incoming) {
             if (Hand.touch) BellPermission(app, nav, profile)
             val hints = rememberHints(app.prefs, nav, newcomer = list.isEmpty(), ready = profile != null && !app.prefs.closed)
-            val helper = remember { Helper(app.prefs, nav, Hand.touch).also { h -> h.onNews = { hints.show(Hint.NEWS) } } }
+            val helper = remember { Helper(app.prefs, nav, Hand.touch).also { h -> h.onNews = { hints.show(Hint.NEWS) }; h.below = { Look.view == View.DOCK }; if (!hears(app)) h.without = setOf("voice") } }
             val scope = rememberCoroutineScope()
             SideEffect { helper.synced = { syncs }; hints.onMore = { profile?.let { x -> scope.launch { helper.tour(app.repo.dao.has(x, System.currentTimeMillis())) } } } }
             // Whose things it speaks of has changed.
             LaunchedEffect(profile?.id, app.prefs.closed) { helper.drop() }
             // Somebody new is greeted at home, once there is something to show them.
             val refreshing by app.repo.refresh.collectAsState()
-            val greet = helper.greets && profile != null && !app.prefs.closed && nav.top.route == Route.Main && refreshing.busy.isEmpty()
+            val greet = helper.greets && profile != null && !app.prefs.closed && nav.top.route == Route.Main && refreshing.busy.isEmpty() && helper.now == null
             LaunchedEffect(greet) { if (greet) { delay(900); val h = app.repo.dao.has(profile, System.currentTimeMillis()); if (h.channels || h.films || h.series) { helper.know(h); helper.greet() } } }
             val tip = app.hint
             val tell = tip != null && profile != null && !app.prefs.closed && nav.top.route == Route.Main && hints.now == null && helper.now == null

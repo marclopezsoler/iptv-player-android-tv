@@ -349,6 +349,7 @@ move_wrong|Yanlış parola veya bozuk dosya. Hiçbir şey değişmedi.
 topic_start|Uygulamada gezinme
 h_menu|Menü
 h_menu_tv|Menü için Aşağı tuşuna basın. Geri tuşu sizi her yerden buraya getirir.
+h_menu_tv_any|Geri tuşu sizi her yerden buraya getirir.
 h_menu_ph|Tüm bölümler burada, altta. Geri tuşu ilk bölüme döndürür.
 h_holdcard|Bir resimde OK'i basılı tutun
 h_holdcard_tv|OK onu hemen oynatır. Sayfasını açmak için OK tuşunu basılı tutun.

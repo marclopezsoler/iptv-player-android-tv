@@ -349,6 +349,7 @@ move_wrong|Password errata o file danneggiato. Non è cambiato nulla.
 topic_start|Per orientarsi
 h_menu|Il menu
 h_menu_tv|Premi Giù per il menu. Indietro ti riporta qui da ovunque.
+h_menu_tv_any|Indietro ti riporta qui da ovunque.
 h_menu_ph|Tutte le sezioni sono qui sotto. Indietro torna alla prima.
 h_holdcard|Tieni premuto OK su un'immagine
 h_holdcard_tv|OK fa partire subito la riproduzione. Tieni premuto OK per aprire invece la sua pagina.
