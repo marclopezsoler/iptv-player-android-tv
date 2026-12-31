@@ -219,31 +219,8 @@ add_to_list|Pridėti į sąrašą
 new_list|Naujas sąrašas
 delete_list|Ištrinti sąrašą „%s“?
 clear_also|Taip pat išvalo dažniausiai žiūrimus kanalus ir įsimintą garsą bei subtitrus.
-good_to_know|Naudinga žinoti
 new_in|Naujienos: %s
 got_it|Supratau
-learn_more|Sužinoti daugiau
-how_to_use|Kaip naudotis „Stream“
-tip_hold_ok|Palaikykite OK ant kanalo
-tip_hold|Palaikykite pirštą ant kanalo
-tip_hold_desc|Pridėkite jį prie mėgstamų ar į sąrašą arba paslėpkite.
-tip_last|Palaikykite OK žiūrėdami
-tip_last_desc|Grįšite į ankstesnį kanalą.
-tip_own|Prisitaikykite sau
-tip_own_desc|Stilius ir išdėstymas yra Nustatymuose.
-tip_slide|Braukite per vaizdą
-tip_slide_desc|Kairė pusė – ryškumui, dešinė – garsui.
-tip_send_desc|Siųskite tai, ką žiūrite, į „Stream“ televizoriuje.
-help_multi_desc|Iki keturių kanalų, filmų ar serijų vienu metu, jei leidžia teikėjas ir šis įrenginys.
-help_hear_desc|Pasirinkite kanalą, kurį norite padidinti, žiūrėti vieną arba girdėti.
-help_guide_desc|Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes, jei bus atverta.
-help_pause|Pristabdykite tiesioginę TV
-help_pause_desc|Pristabdykite arba grįžkite kelias minutes atgal. Kiek, priklauso nuo laisvos vietos.
-help_yours_desc|Dažniausiai žiūrimi kanalai eilutėje Pradžioje.
-help_fav_desc|Paspauskite širdelę prie filmo ar serialo. Pradžioje jie bus pirmi.
-help_cats_desc|Paslėpkite arba pakeiskite tvarką. Skirtos suaugusiesiems iš pradžių paslėptos.
-help_free|Jokių reklamų ir sekimo
-help_free_desc|„Stream“ neturi savo serverio. Prisijungimo duomenys saugomi užšifruoti šiame įrenginyje.
 only_player|„Stream“ yra tik leistuvė. Pridėkite tik tai, ką turite teisę žiūrėti.
 sync|Sinchronizuoti įrenginius
 sync_desc|Mėgstami, sąrašai ir kur sustojote, per jūsų „Wi-Fi“
@@ -253,10 +230,7 @@ sync_never|Dar nesinchronizuota
 sync_last|Paskutinį kartą sinchronizuota: %s
 news_sync_desc|Pradėkite viename ekrane ir tęskite kitame per savo „Wi-Fi“. Įjungiama Nustatymuose.
 news_favourites_desc|Dabar pirmi skiltyse Filmai, Serialai ir Tiesiogiai, kiekvienoje savi.
-news_next_desc|Siūloma per paskutinę pusę minutės.
 news_close_desc|„Atgal“ pirmame ekrane leidžia išeiti iš „Stream“ neatsijungus.
-news_lists_desc|Grupuokite filmus, serialus ir kanalus. Kiekvienas sąrašas yra eilutė Pradžioje.
-news_tracks_desc|Pasirinkite kartą filmui, serialui ar kanalui, ir „Stream“ įsimins.
 pin_lock|PIN užraktas
 pin_lock_desc|Užrakinkite kategorijas, filmus, serialus ir kanalus šiame įrenginyje.
 pin_new|Pasirinkite PIN kodą
@@ -338,7 +312,6 @@ share_show|Vėl rodyti
 share_hidden|Paslėpta
 place_away|Nepavyksta pasiekti. Atidarykite „Stream“ tame įrenginyje; abu turi būti tame pačiame „Wi-Fi“ tinkle.
 reminder_told|Priminimas nustatytas. Jis pasirodys prieš 5 minutes.
-help_guide_touch|Pasirinkite laidą, ir „Stream“ primins prieš 5 minutes.
 reminders|Priminimai
 starts_at|Pradžia %s
 watch|Žiūrėti
@@ -353,7 +326,6 @@ calendar_title|Pridėti priminimus į kalendorių
 calendar_desc|Jie rodomi šiame telefone pasirinktame kalendoriuje su pranešimu prieš 10 minučių. Juos mato visi, kas mato tą kalendorių.
 calendar_none|Šiame įrenginyje nėra kalendoriaus, į kurį būtų galima juos pridėti.
 calendar_denied|Leiskite prieigą prie kalendoriaus „Android“ nustatymuose.
-calendar_tv|Telefone, „Stream“ nustatymuose, pasirinkite kalendorių. Įjungus sinchronizavimą, ten rodomi ir televizoriuje nustatyti priminimai.
 remind_where|Kur priminti
 remind_phone|Pranešimas šiame telefone
 remind_desc|Paspauskite varpelį ir pasirinkite pranešimą, kalendorių arba kelis.

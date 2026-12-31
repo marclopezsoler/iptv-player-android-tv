@@ -219,31 +219,8 @@ add_to_list|목록에 추가
 new_list|새 목록
 delete_list|“%s” 목록을 삭제할까요?
 clear_also|가장 많이 본 채널과 기억된 오디오 및 자막 설정도 지워집니다.
-good_to_know|알아두면 좋아요
 new_in|%s의 새로운 기능
 got_it|확인
-learn_more|자세히 알아보기
-how_to_use|Stream 사용 방법
-tip_hold_ok|채널에서 OK 길게 누르기
-tip_hold|채널 길게 누르기
-tip_hold_desc|즐겨찾기나 목록에 추가하거나 숨길 수 있습니다.
-tip_last|시청 중 OK 길게 누르기
-tip_last_desc|이전 채널로 돌아갑니다.
-tip_own|내 취향대로
-tip_own_desc|스타일과 레이아웃은 설정에 있습니다.
-tip_slide|화면 위에서 밀기
-tip_slide_desc|왼쪽은 밝기, 오른쪽은 음량입니다.
-tip_send_desc|보고 있는 콘텐츠를 TV의 Stream으로 보냅니다.
-help_multi_desc|서비스 업체와 이 기기가 지원하면 채널, 영화, 에피소드를 최대 네 개까지 동시에 볼 수 있습니다.
-help_hear_desc|채널을 선택해 크게 보거나, 그 채널만 보거나, 소리를 들으세요.
-help_guide_desc|프로그램을 선택하면 Stream이 열려 있을 때 5분 전에 알려 줍니다.
-help_pause|라이브 TV 일시정지
-help_pause_desc|일시정지하거나 몇 분 뒤로 갈 수 있습니다. 길이는 남은 저장 공간에 따라 다릅니다.
-help_yours_desc|가장 많이 보는 채널이 홈에 한 줄로 표시됩니다.
-help_fav_desc|영화나 시리즈에서 하트를 누르면 홈에 가장 먼저 표시됩니다.
-help_cats_desc|숨기거나 순서를 바꿀 수 있습니다. 성인용은 처음부터 숨겨져 있습니다.
-help_free|광고 없음, 추적 없음
-help_free_desc|Stream에는 자체 서버가 없습니다. 로그인 정보는 이 기기에 암호화되어 저장됩니다.
 only_player|Stream은 재생 앱일 뿐입니다. 시청할 권리가 있는 것만 추가하세요.
 sync|기기 간 동기화
 sync_desc|즐겨찾기, 목록, 이어보기 위치를 내 Wi-Fi로 동기화
@@ -253,10 +230,7 @@ sync_never|아직 동기화되지 않음
 sync_last|마지막 동기화: %s
 news_sync_desc|한 화면에서 보던 것을 다른 화면에서 이어 보세요. 내 Wi-Fi를 사용합니다. 설정에서 켜세요.
 news_favourites_desc|이제 영화, 시리즈, 라이브 맨 앞에 각각의 즐겨찾기가 표시됩니다.
-news_next_desc|마지막 30초 동안 표시됩니다.
 news_close_desc|첫 화면에서 뒤로를 누르면 로그아웃하지 않고 Stream을 닫을 수 있습니다.
-news_lists_desc|영화, 시리즈, 채널을 묶어 보세요. 목록마다 홈에 한 줄로 표시됩니다.
-news_tracks_desc|영화, 시리즈, 채널마다 한 번만 고르면 Stream이 기억합니다.
 pin_lock|PIN 잠금
 pin_lock_desc|이 기기에서 카테고리, 영화, 시리즈, 채널을 잠급니다.
 pin_new|PIN을 정하세요
@@ -338,7 +312,6 @@ share_show|다시 표시
 share_hidden|숨김
 place_away|연결할 수 없습니다. 그 기기에서 Stream을 여세요. 두 기기가 같은 Wi-Fi에 있어야 합니다.
 reminder_told|알림을 설정했습니다. 5분 전에 표시됩니다.
-help_guide_touch|프로그램을 선택하면 5분 전에 알려 줍니다.
 reminders|알림
 starts_at|%s 시작
 watch|시청
@@ -353,7 +326,6 @@ calendar_title|캘린더에 알림 추가
 calendar_desc|이 휴대전화에서 선택한 캘린더에 표시되고 10분 전에 알려 줍니다. 그 캘린더를 볼 수 있는 사람은 누구나 볼 수 있습니다.
 calendar_none|이 기기에 추가할 수 있는 캘린더가 없습니다.
 calendar_denied|Android 설정에서 캘린더 접근을 허용하세요.
-calendar_tv|휴대전화의 Stream 설정에서 캘린더를 선택하세요. 동기화를 켜면 TV에서 설정한 알림도 표시됩니다.
 remind_where|알림 받을 곳
 remind_phone|이 휴대전화의 알림
 remind_desc|종을 누르고 알림, 캘린더 하나 또는 여러 개를 선택하세요.

@@ -133,7 +133,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
                             else if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
                             for (x in inView) {
                                 val a = maxOf(x.start, left); val b = minOf(x.stop, left + SPAN)
-                                Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)), c.key to x.start in set)
+                                Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)).then(if (x.start > now) Modifier.pointedAt("${c.key}/${x.start}", true) else Modifier), c.key to x.start in set)
                             }
                         }
                     }

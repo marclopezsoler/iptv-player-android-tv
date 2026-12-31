@@ -219,31 +219,8 @@ add_to_list|Lägg till i en lista
 new_list|Ny lista
 delete_list|Ta bort listan ”%s”?
 clear_also|Rensar även dina mest sedda kanaler samt sparade ljud- och undertextval.
-good_to_know|Bra att veta
 new_in|Nytt i %s
 got_it|Uppfattat
-learn_more|Läs mer
-how_to_use|Så använder du Stream
-tip_hold_ok|Håll in OK på en kanal
-tip_hold|Håll in en kanal
-tip_hold_desc|Lägg till den i favoriter eller en lista, eller dölj den.
-tip_last|Håll in OK medan du tittar
-tip_last_desc|Hoppa tillbaka till föregående kanal.
-tip_own|Gör den till din
-tip_own_desc|Stil och layout finns i Inställningar.
-tip_slide|Dra över bilden
-tip_slide_desc|Vänster sida för ljusstyrka, höger för volym.
-tip_send_desc|Skicka det du tittar på till Stream på din tv.
-help_multi_desc|Upp till fyra kanaler, filmer eller avsnitt samtidigt, om din leverantör och enheten klarar det.
-help_hear_desc|Välj en kanal för att göra den stor, se den ensam eller höra den.
-help_guide_desc|Välj ett program så påminner Stream dig 5 minuter innan, om appen är öppen.
-help_pause|Pausa direktsänd tv
-help_pause_desc|Pausa eller gå tillbaka några minuter. Hur långt beror på ledigt utrymme.
-help_yours_desc|Kanalerna du tittar mest på, i en rad på Hem.
-help_fav_desc|Tryck på hjärtat på en film eller serie. De visas först på Hem.
-help_cats_desc|Dölj dem eller ändra ordningen. Vuxenkategorier är dolda från början.
-help_free|Ingen reklam och ingen spårning
-help_free_desc|Stream har ingen egen server. Din inloggning sparas krypterad på den här enheten.
 only_player|Stream är bara en spelare. Lägg bara till det du har rätt att titta på.
 sync|Synka mellan enheter
 sync_desc|Favoriter, listor och var du slutade, via ditt eget wifi
@@ -253,10 +230,7 @@ sync_never|Inte synkat än
 sync_last|Senast synkat: %s
 news_sync_desc|Börja på en skärm och fortsätt på en annan, via ditt eget wifi. Slå på det i Inställningar.
 news_favourites_desc|Nu först i Filmer, Serier och Live, var och en med sina egna.
-news_next_desc|Erbjuds under den sista halvminuten.
 news_close_desc|Bakåt på första skärmen kan stänga Stream utan att logga ut.
-news_lists_desc|Samla filmer, serier och kanaler. Varje lista är en rad på Hem.
-news_tracks_desc|Välj dem en gång för en film, serie eller kanal så minns Stream det.
 pin_lock|PIN-lås
 pin_lock_desc|Lås kategorier, filmer, serier och kanaler på den här enheten.
 pin_new|Välj en PIN-kod
@@ -338,7 +312,6 @@ share_show|Visa igen
 share_hidden|Dold
 place_away|Går inte att nå. Öppna Stream på den enheten; båda måste vara på samma wifi.
 reminder_told|Påminnelse satt. Den visas 5 minuter innan.
-help_guide_touch|Välj ett program så påminner Stream dig 5 minuter innan.
 reminders|Påminnelser
 starts_at|Börjar kl. %s
 watch|Titta
@@ -353,7 +326,6 @@ calendar_title|Lägg till påminnelser i en kalender
 calendar_desc|De visas i kalendern du väljer på den här telefonen, med en avisering 10 minuter innan. Alla som kan se kalendern ser dem.
 calendar_none|Det finns ingen kalender på enheten att lägga till dem i.
 calendar_denied|Tillåt åtkomst till kalendern i Androids inställningar.
-calendar_tv|Välj en kalender under Inställningar i Stream på telefonen. Med synkronisering på visas även påminnelser från tv:n där.
 remind_where|Var du vill bli påmind
 remind_phone|Avisering på den här telefonen
 remind_desc|Tryck på klockan och välj en avisering, en kalender eller flera.

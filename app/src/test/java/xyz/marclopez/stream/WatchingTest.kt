@@ -168,14 +168,13 @@ class WatchingTest {
     @Test fun aCardIsShownOnceAndOnlyOnTheHomeScreen() {
         val prefs = Prefs(org.robolectric.RuntimeEnvironment.getApplication()).apply { tips = "done" }
         val nav = Navigator().apply { reset(Route.Main) }
-        val hints = Hints(prefs, nav)
+        val hints = Hints(prefs, nav); var asked = 0; hints.onMore = { asked++ }
         assertNull(hints.now)
         hints.show(Hint.NEWS); assertEquals(Hint.NEWS, hints.now)
         nav.push(Route.How); assertNull(hints.now) // something else came on top
         nav.pop(); assertEquals(Hint.NEWS, hints.now)
         hints.second()
-        assertEquals(Route.Help, nav.top.route); assertNull(hints.now)
-        nav.pop(); assertNull(hints.now)
+        assertEquals("the ball takes over", 1, asked); assertNull(hints.now)
         assertNull(hintDue(prefs.tips, prefs.news))
     }
 }

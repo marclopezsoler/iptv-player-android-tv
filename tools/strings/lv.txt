@@ -219,31 +219,8 @@ add_to_list|Pievienot sarakstam
 new_list|Jauns saraksts
 delete_list|Vai dzēst sarakstu “%s”?
 clear_also|Notīra arī visvairāk skatītos kanālus un atcerēto audio un subtitrus.
-good_to_know|Noderīgi zināt
 new_in|Jaunumi versijā %s
 got_it|Sapratu
-learn_more|Uzzināt vairāk
-how_to_use|Kā lietot Stream
-tip_hold_ok|Turiet OK uz kanāla
-tip_hold|Turiet pirkstu uz kanāla
-tip_hold_desc|Pievienojiet to izlasei vai sarakstam, vai paslēpiet.
-tip_last|Turiet OK skatīšanās laikā
-tip_last_desc|Atgriezīsieties iepriekšējā kanālā.
-tip_own|Pielāgojiet sev
-tip_own_desc|Stils un izkārtojums ir Iestatījumos.
-tip_slide|Velciet pa attēlu
-tip_slide_desc|Kreisā puse spilgtumam, labā skaļumam.
-tip_send_desc|Nosūtiet skatīto uz Stream televizorā.
-help_multi_desc|Līdz četriem kanāliem, filmām vai sērijām vienlaikus, ja to ļauj pakalpojuma sniedzējs un šī ierīce.
-help_hear_desc|Izvēlieties kanālu, ko palielināt, skatīties atsevišķi vai dzirdēt.
-help_guide_desc|Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš, ja būs atvērta.
-help_pause|Apturiet tiešraidi
-help_pause_desc|Apturiet vai atgriezieties dažas minūtes atpakaļ. Cik tālu, atkarīgs no brīvās vietas.
-help_yours_desc|Visvairāk skatītie kanāli vienā rindā Sākumā.
-help_fav_desc|Nospiediet sirdi pie filmas vai seriāla. Sākumā tie būs pirmie.
-help_cats_desc|Paslēpiet vai mainiet secību. Pieaugušajiem paredzētās sākumā ir paslēptas.
-help_free|Bez reklāmām un izsekošanas
-help_free_desc|Stream nav sava servera. Jūsu pieteikšanās dati tiek glabāti šifrēti šajā ierīcē.
 only_player|Stream ir tikai atskaņotājs. Pievienojiet tikai to, ko jums ir tiesības skatīties.
 sync|Sinhronizēt ierīces
 sync_desc|Izlase, saraksti un vieta, kur apstājāties, jūsu Wi-Fi tīklā
@@ -253,10 +230,7 @@ sync_never|Vēl nav sinhronizēts
 sync_last|Pēdējā sinhronizācija: %s
 news_sync_desc|Sāciet vienā ekrānā un turpiniet citā, izmantojot savu Wi-Fi. Ieslēdziet Iestatījumos.
 news_favourites_desc|Tagad pirmie sadaļās Filmas, Seriāli un Tiešraide, katrā savi.
-news_next_desc|Tiek piedāvāta pēdējās pusminūtes laikā.
 news_close_desc|“Atpakaļ” pirmajā ekrānā ļauj iziet no Stream, neizrakstoties.
-news_lists_desc|Grupējiet filmas, seriālus un kanālus. Katrs saraksts ir rinda Sākumā.
-news_tracks_desc|Izvēlieties vienreiz filmai, seriālam vai kanālam, un Stream to atcerēsies.
 pin_lock|PIN slēdzene
 pin_lock_desc|Bloķējiet kategorijas, filmas, seriālus un kanālus šajā ierīcē.
 pin_new|Izvēlieties PIN
@@ -338,7 +312,6 @@ share_show|Rādīt atkal
 share_hidden|Paslēpts
 place_away|Nevar izveidot savienojumu. Atveriet Stream tajā ierīcē; abām jābūt tajā pašā Wi-Fi tīklā.
 reminder_told|Atgādinājums iestatīts. Tas parādīsies 5 minūtes iepriekš.
-help_guide_touch|Izvēlieties raidījumu, un Stream atgādinās 5 minūtes iepriekš.
 reminders|Atgādinājumi
 starts_at|Sākums %s
 watch|Skatīties
@@ -353,7 +326,6 @@ calendar_title|Pievienot atgādinājumus kalendāram
 calendar_desc|Tie parādās kalendārā, ko izvēlaties šajā tālrunī, ar paziņojumu 10 minūtes iepriekš. Tos redz ikviens, kas redz šo kalendāru.
 calendar_none|Šajā ierīcē nav kalendāra, kuram tos pievienot.
 calendar_denied|Atļaujiet piekļuvi kalendāram Android iestatījumos.
-calendar_tv|Tālruņa Stream iestatījumos izvēlieties kalendāru. Ja sinhronizācija ir ieslēgta, tur parādās arī televizorā iestatītie atgādinājumi.
 remind_where|Kur atgādināt
 remind_phone|Paziņojums šajā tālrunī
 remind_desc|Nospiediet zvaniņu un izvēlieties paziņojumu, kalendāru vai vairākus.

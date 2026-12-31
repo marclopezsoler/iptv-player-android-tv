@@ -170,12 +170,17 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
             if (Hand.touch) BellPermission(app, nav, profile)
             val hints = rememberHints(app.prefs, nav, newcomer = list.isEmpty(), ready = profile != null && !app.prefs.closed)
             val helper = remember { Helper(app.prefs, nav, Hand.touch).also { h -> h.onNews = { hints.show(Hint.NEWS) } } }
+            val scope = rememberCoroutineScope()
+            SideEffect { helper.synced = { syncs }; hints.onMore = { profile?.let { x -> scope.launch { helper.tour(app.repo.dao.has(x, System.currentTimeMillis())) } } } }
             // Whose things it speaks of has changed.
             LaunchedEffect(profile?.id, app.prefs.closed) { helper.drop() }
             // Somebody new is greeted at home, once there is something to show them.
             val refreshing by app.repo.refresh.collectAsState()
             val greet = helper.greets && profile != null && !app.prefs.closed && nav.top.route == Route.Main && refreshing.busy.isEmpty()
-            LaunchedEffect(greet) { if (greet) { delay(900); val h = app.repo.dao.has(profile!!, System.currentTimeMillis()); if (h.channels || h.films || h.series) { helper.know(h); helper.greet() } } }
+            LaunchedEffect(greet) { if (greet) { delay(900); val h = app.repo.dao.has(profile, System.currentTimeMillis()); if (h.channels || h.films || h.series) { helper.know(h); helper.greet() } } }
+            val tip = app.hint
+            val tell = tip != null && profile != null && !app.prefs.closed && nav.top.route == Route.Main && hints.now == null && helper.now == null
+            LaunchedEffect(tell) { if (tell) { delay(900); val h = app.repo.dao.has(profile, System.currentTimeMillis()); app.hint = null; helper.tell(tip, h) } }
             // One question at a time: after the greeting, and only once there is a picture to miss.
             val art = stringResource(R.string.outside_art); val artText = stringResource(R.string.outside_art_desc); val artYes = stringResource(R.string.art_load)
             val askArt = app.prefs.askArt && app.artHeld && app.prefs.tips == "done" && hints.now == null && helper.now == null && profile != null && !app.prefs.closed && nav.top.route == Route.Main
@@ -208,7 +213,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                         else if (profile != null) CompositionLocalProvider(LocalProfile provides profile) { Guarded(entry.route) { Screen(entry, list, leave) } }
                     } }
                 }
-                HelperCard(helper, hints.held)
+                HelperCard(helper, hints.held, profile)
                 HintCard(hints)
                 }
                 notice?.let { Toast(it, Modifier.align(Alignment.BottomCenter)) }
@@ -255,7 +260,6 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         Route.Hidden -> HiddenScreen(m)
         Route.Phones -> PhonesScreen(m)
         Route.Sync -> SyncScreen(m)
-        Route.Help -> HelpScreen(m)
         is Route.Lists -> ListsScreen(m, r.item)
         is Route.Naming -> NamingScreen(m, r)
         is Route.Remind -> RemindScreen(m, r.reminder)

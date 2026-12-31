@@ -219,31 +219,8 @@ add_to_list|加入清單
 new_list|新清單
 delete_list|要刪除清單「%s」嗎？
 clear_also|也會清除你最常看的頻道，以及記住的音訊和字幕。
-good_to_know|實用提示
 new_in|%s 新功能
 got_it|知道了
-learn_more|瞭解更多
-how_to_use|如何使用 Stream
-tip_hold_ok|在頻道上長按 OK
-tip_hold|長按頻道
-tip_hold_desc|將它加入我的最愛或清單，或是隱藏。
-tip_last|觀看時長按 OK
-tip_last_desc|返回上一個頻道。
-tip_own|隨你喜好
-tip_own_desc|風格和版面配置可在設定中變更。
-tip_slide|在畫面上滑動
-tip_slide_desc|左側調整亮度，右側調整音量。
-tip_send_desc|將正在觀看的內容傳送到電視上的 Stream。
-help_multi_desc|如果服務商和這部裝置支援，最多可同時觀看四個頻道、電影或劇集。
-help_hear_desc|選擇頻道即可放大、單獨觀看或收聽。
-help_guide_desc|選擇節目後，若 Stream 已開啟，會提前 5 分鐘提醒你。
-help_pause|暫停直播
-help_pause_desc|可暫停或倒退幾分鐘。長度取決於可用空間。
-help_yours_desc|你最常看的頻道，在首頁顯示為一列。
-help_fav_desc|在電影或影集上按愛心。它們會排在首頁最前面。
-help_cats_desc|可隱藏或調整順序。成人分類預設為隱藏。
-help_free|沒有廣告，沒有追蹤
-help_free_desc|Stream 沒有自己的伺服器。你的登入資訊加密儲存在這部裝置上。
 only_player|Stream 只是播放器。請只加入你有權觀看的內容。
 sync|在裝置之間同步
 sync_desc|透過你自己的 Wi-Fi 同步收藏、清單和觀看進度
@@ -253,10 +230,7 @@ sync_never|尚未同步
 sync_last|上次同步：%s
 news_sync_desc|在一個螢幕開始，在另一個螢幕繼續，透過你自己的 Wi-Fi。可在設定中開啟。
 news_favourites_desc|現在排在電影、影集和直播的最前面，各有各的收藏。
-news_next_desc|在最後半分鐘提示。
 news_close_desc|在第一個畫面按返回，可離開 Stream 而不登出。
-news_lists_desc|將電影、影集和頻道分類。每個清單在首頁顯示為一列。
-news_tracks_desc|為電影、影集或頻道選擇一次，Stream 就會記住。
 pin_lock|PIN 碼鎖
 pin_lock_desc|在此裝置上鎖定類別、電影、影集和頻道。
 pin_new|設定 PIN 碼
@@ -338,7 +312,6 @@ share_show|重新顯示
 share_hidden|已隱藏
 place_away|無法連線。請在那台裝置上開啟 Stream；兩台裝置必須在同一 Wi-Fi 下。
 reminder_told|已設定提醒。會在 5 分鐘前顯示。
-help_guide_touch|選擇節目後，Stream 會提前 5 分鐘提醒你。
 reminders|提醒
 starts_at|%s 開始
 watch|觀看
@@ -353,7 +326,6 @@ calendar_title|將提醒加入日曆
 calendar_desc|提醒會顯示在你於這支手機選擇的日曆中，並提前 10 分鐘通知。能看到該日曆的人都能看到這些提醒。
 calendar_none|這部裝置上沒有可加入提醒的日曆。
 calendar_denied|請在 Android 設定中允許存取日曆。
-calendar_tv|在手機上的 Stream 設定中選擇日曆。開啟同步後，在電視上設定的提醒也會顯示在其中。
 remind_where|在哪裡提醒你
 remind_phone|這支手機上的通知
 remind_desc|按鈴鐺，選擇通知、一個或多個日曆。

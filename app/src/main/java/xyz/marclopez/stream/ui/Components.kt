@@ -135,6 +135,11 @@ fun Focusable(
 ) {
     var focused by remember { mutableStateOf(false) }
     val requester = remember { FocusRequester() }
+    // The ball asks to hold this one down, which needs the focus.
+    val helper = LocalHelper.current
+    val aimed by remember(helper, key) { derivedStateOf { helper != null && helper.waiting && helper.step?.act == Try.HOLD && helper.target == key } }
+    if (aimed && !Hand.touch) LaunchedEffect(Unit) { while (true) { if (!focused) runCatching { requester.requestFocus() }; delay(120) } } // the screen may still place its own
+    val onLong: (() -> Unit)? = onLongClick?.let { { if (helper?.wants(key, true) == true) helper.did(Try.HOLD); it() } }
     requester.once { if (memory.pending != null) memory.pending == key else initial && memory.last == null }
     val lit = animateFloatAsState(if (focused) 1f else 0f, Follow, label = "lit")
     var held by remember { mutableStateOf(false) }
@@ -160,13 +165,13 @@ fun Focusable(
                     // Still held from the screen before, where it opened this one.
                     center && again && !down -> true
                     onLongClick == null || !center -> false
-                    e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0 -> { if (!held && e.nativeKeyEvent.isLongPress) { held = true; onLongClick() }; true }
+                    e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0 -> { if (!held && e.nativeKeyEvent.isLongPress) { held = true; onLong?.invoke() }; true }
                     e.type == KeyEventType.KeyUp && held -> { held = false; true }
                     else -> false
                 }
             }
             .then(
-                if (Hand.touch) Modifier.combinedClickable(remember { MutableInteractionSource() }, indication = null, onLongClick = onLongClick, onClick = { memory.last = key; onClick() })
+                if (Hand.touch) Modifier.combinedClickable(remember { MutableInteractionSource() }, indication = null, onLongClick = onLong, onClick = { memory.last = key; onClick() })
                 else Modifier.clickable(remember { MutableInteractionSource() }, indication = null, onClick = onClick),
             )
             .clip(shape)

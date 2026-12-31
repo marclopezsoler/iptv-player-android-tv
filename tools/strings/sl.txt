@@ -219,31 +219,8 @@ add_to_list|Dodaj na seznam
 new_list|Nov seznam
 delete_list|Izbrisati seznam »%s«?
 clear_also|Počisti tudi najbolj gledane kanale ter zapomnjen zvok in podnapise.
-good_to_know|Dobro je vedeti
 new_in|Novo v %s
 got_it|Razumem
-learn_more|Več o tem
-how_to_use|Kako uporabljati Stream
-tip_hold_ok|Pridržite OK na kanalu
-tip_hold|Pridržite prst na kanalu
-tip_hold_desc|Dodajte ga med priljubljene ali na seznam ali ga skrijte.
-tip_last|Pridržite OK med gledanjem
-tip_last_desc|Vrnete se na prejšnji kanal.
-tip_own|Po vašem okusu
-tip_own_desc|Slog in razporeditev sta v Nastavitvah.
-tip_slide|Povlecite po sliki
-tip_slide_desc|Leva stran za svetlost, desna za glasnost.
-tip_send_desc|Pošljite to, kar gledate, v Stream na televizorju.
-help_multi_desc|Do štirje kanali, filmi ali epizode hkrati, če to zmoreta vaš ponudnik in ta naprava.
-help_hear_desc|Izberite kanal, ki ga želite povečati, gledati samega ali slišati.
-help_guide_desc|Izberite oddajo in Stream vas opomni 5 minut prej, če je odprt.
-help_pause|Začasno ustavite TV v živo
-help_pause_desc|Ustavite ali se vrnite za nekaj minut. Koliko, je odvisno od prostora.
-help_yours_desc|Kanali, ki jih največ gledate, v vrsti na zaslonu Domov.
-help_fav_desc|Pritisnite srce pri filmu ali seriji. Na zaslonu Domov so prvi.
-help_cats_desc|Skrijte jih ali spremenite vrstni red. Tiste za odrasle so na začetku skrite.
-help_free|Brez oglasov in sledenja
-help_free_desc|Stream nima lastnega strežnika. Vaša prijava je v tej napravi shranjena šifrirano.
 only_player|Stream je samo predvajalnik. Dodajte samo tisto, kar imate pravico gledati.
 sync|Sinhronizacija med napravami
 sync_desc|Priljubljene, seznami in kje ste ostali, prek vašega omrežja Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Še ni sinhronizirano
 sync_last|Zadnja sinhronizacija: %s
 news_sync_desc|Začnite na enem zaslonu in nadaljujte na drugem prek svojega omrežja Wi-Fi. Vklopite v Nastavitvah.
 news_favourites_desc|Zdaj so prve v Filmih, Serijah in V živo, v vsakem razdelku svoje.
-news_next_desc|Ponujena v zadnje pol minute.
 news_close_desc|Nazaj na prvem zaslonu omogoča izhod iz Streama brez odjave.
-news_lists_desc|Združite filme, serije in kanale. Vsak seznam je vrsta na zaslonu Domov.
-news_tracks_desc|Izberite enkrat za film, serijo ali kanal in Stream si zapomni.
 pin_lock|Zaklep s PIN-om
 pin_lock_desc|Zaklenite kategorije, filme, serije in kanale v tej napravi.
 pin_new|Izberite PIN
@@ -338,7 +312,6 @@ share_show|Znova pokaži
 share_hidden|Skrito
 place_away|Povezava ni mogoča. Odprite Stream v tisti napravi; obe morata biti v istem omrežju Wi-Fi.
 reminder_told|Opomnik nastavljen. Prikaže se 5 minut prej.
-help_guide_touch|Izberite oddajo in Stream vas opomni 5 minut prej.
 reminders|Opomniki
 starts_at|Začetek ob %s
 watch|Glej
@@ -353,7 +326,6 @@ calendar_title|Dodaj opomnike v koledar
 calendar_desc|Prikažejo se v koledarju, ki ga izberete v tem telefonu, z obvestilom 10 minut prej. Vidi jih vsak, ki vidi ta koledar.
 calendar_none|V tej napravi ni koledarja, v katerega bi jih dodali.
 calendar_denied|Dovolite dostop do koledarja v nastavitvah Androida.
-calendar_tv|V Streamu v telefonu v nastavitvah izberite koledar. Ob vklopljeni sinhronizaciji se tam prikažejo tudi opomniki s televizorja.
 remind_where|Kje naj vas opomni
 remind_phone|Obvestilo v tem telefonu
 remind_desc|Pritisnite zvonec in izberite obvestilo, koledar ali več njih.

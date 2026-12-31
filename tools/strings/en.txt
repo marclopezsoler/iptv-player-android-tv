@@ -219,31 +219,8 @@ add_to_list|Add to a list
 new_list|New list
 delete_list|Delete the list “%s”?
 clear_also|This also clears your most watched channels and the audio and subtitles remembered for each title.
-good_to_know|Good to know
 new_in|New in %s
 got_it|Got it
-learn_more|Learn more
-how_to_use|How to use Stream
-tip_hold_ok|Hold OK on a channel
-tip_hold|Hold a channel
-tip_hold_desc|Add it to favourites or a list, or hide it.
-tip_last|Hold OK while watching
-tip_last_desc|Jump back to the last channel.
-tip_own|Make it yours
-tip_own_desc|Style and layout are in Settings.
-tip_slide|Slide on the picture
-tip_slide_desc|Left side for brightness, right side for volume.
-tip_send_desc|Send what you're watching to Stream on your TV.
-help_multi_desc|Up to four channels, films or episodes at once, if your provider and this device can.
-help_hear_desc|Choose a channel to make it big, watch it alone or hear it.
-help_guide_desc|Choose a programme and Stream reminds you 5 minutes before, if it is open.
-help_pause|Pause live TV
-help_pause_desc|Pause or go back a few minutes. How far depends on the free space.
-help_yours_desc|The channels you watch most, in a row on Home.
-help_fav_desc|Press the heart on a film or series. They come first on Home.
-help_cats_desc|Hide or reorder them. Adult ones start hidden.
-help_free|No ads and no tracking
-help_free_desc|Stream has no server of its own. Your login is stored encrypted on this device.
 only_player|Stream is only a player. Add only what you have the right to watch.
 sync|Sync between devices
 sync_desc|Favourites, lists and where you stopped, over your own Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Not synced yet
 sync_last|Last synced: %s
 news_sync_desc|Start on one screen and continue on another, over your own Wi-Fi. Turn it on in Settings.
 news_favourites_desc|Now first in Films, Series and Live, each with its own.
-news_next_desc|Offered during the last half minute.
 news_close_desc|Back on the first screen can leave Stream without logging out.
-news_lists_desc|Group films, series and channels. Each list is a row on Home.
-news_tracks_desc|Pick them once for a film, series or channel, and Stream remembers.
 pin_lock|PIN lock
 pin_lock_desc|Lock categories, films, series and channels on this device.
 pin_new|Choose a PIN
@@ -338,7 +312,6 @@ share_show|Show again
 share_hidden|Hidden
 place_away|Can’t reach it. Open Stream on that device; both must be on the same Wi-Fi.
 reminder_told|Reminder set. It appears 5 minutes before.
-help_guide_touch|Choose a programme and Stream reminds you 5 minutes before.
 reminders|Reminders
 starts_at|Starts at %s
 watch|Watch
@@ -353,7 +326,6 @@ calendar_title|Add reminders to a calendar
 calendar_desc|They appear in the calendar you choose on this phone, with a notice 10 minutes before. Anyone who can see that calendar sees them.
 calendar_none|There is no calendar on this device to add them to.
 calendar_denied|Allow access to the calendar in Android's settings.
-calendar_tv|In Stream on your phone, choose a calendar in Settings. With syncing on, reminders set on the TV appear there too.
 remind_where|Where to remind you
 remind_phone|Notification on this phone
 remind_desc|Press the bell and choose a notification, a calendar or several of them.
@@ -520,3 +492,5 @@ keys_live|Up and Down: channel · Left: list · Hold OK: last channel
 keys_film|Left and Right: move · Down: audio and subtitles · OK: pause
 whats_new|What is new
 step_close|Close
+ball_news|A helper in the menu
+ball_news_desc|Press the ball beside the menu and it shows you around, with only what you have. Later you find it in Settings, under Help.

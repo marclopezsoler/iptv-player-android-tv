@@ -219,31 +219,8 @@ add_to_list|Ajouter à une liste
 new_list|Nouvelle liste
 delete_list|Supprimer la liste « %s » ?
 clear_also|Efface aussi vos chaînes les plus regardées et les choix audio et sous-titres mémorisés.
-good_to_know|Bon à savoir
 new_in|Nouveautés de la version %s
 got_it|Compris
-learn_more|En savoir plus
-how_to_use|Comment utiliser Stream
-tip_hold_ok|Maintenez OK sur une chaîne
-tip_hold|Appuyez longuement sur une chaîne
-tip_hold_desc|Ajoutez-la aux favoris ou à une liste, ou masquez-la.
-tip_last|Maintenez OK pendant la lecture
-tip_last_desc|Revenez à la dernière chaîne.
-tip_own|À votre goût
-tip_own_desc|Le style et la disposition sont dans les Réglages.
-tip_slide|Glissez sur l'image
-tip_slide_desc|Côté gauche pour la luminosité, droit pour le volume.
-tip_send_desc|Envoyez ce que vous regardez vers Stream sur votre télé.
-help_multi_desc|Jusqu'à quatre chaînes, films ou épisodes à la fois, si votre fournisseur et cet appareil le permettent.
-help_hear_desc|Choisissez une chaîne pour la mettre en grand, la regarder seule ou l'entendre.
-help_guide_desc|Choisissez un programme et Stream vous prévient 5 minutes avant, s'il est ouvert.
-help_pause|Mettez le direct en pause
-help_pause_desc|Mettez en pause ou revenez quelques minutes en arrière, selon l'espace libre.
-help_yours_desc|Les chaînes que vous regardez le plus, sur une rangée de l'accueil.
-help_fav_desc|Appuyez sur le cœur d'un film ou d'une série. Ils passent en premier sur l'accueil.
-help_cats_desc|Masquez-les ou changez leur ordre. Celles pour adultes sont masquées au départ.
-help_free|Ni publicité ni pistage
-help_free_desc|Stream n'a pas de serveur à lui. Votre accès est enregistré chiffré sur cet appareil.
 only_player|Stream n'est qu'un lecteur. N'ajoutez que ce que vous avez le droit de regarder.
 sync|Synchroniser les appareils
 sync_desc|Favoris, listes et reprise de lecture, par votre propre Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Pas encore synchronisé
 sync_last|Dernière synchronisation : %s
 news_sync_desc|Commencez sur un écran et continuez sur un autre, par votre propre Wi-Fi. À activer dans les réglages.
 news_favourites_desc|Désormais en premier dans Films, Séries et Direct, chacun avec les siens.
-news_next_desc|Proposé pendant la dernière demi-minute.
 news_close_desc|Retour sur le premier écran permet de quitter Stream sans se déconnecter.
-news_lists_desc|Regroupez films, séries et chaînes. Chaque liste est une rangée de l'accueil.
-news_tracks_desc|Choisissez-les une fois pour un film, une série ou une chaîne, Stream s'en souvient.
 pin_lock|Verrouillage par code PIN
 pin_lock_desc|Verrouillez des catégories, films, séries et chaînes sur cet appareil.
 pin_new|Choisissez un code PIN
@@ -338,7 +312,6 @@ share_show|Afficher à nouveau
 share_hidden|Masqué
 place_away|Connexion impossible. Ouvrez Stream sur cet appareil ; les deux doivent être sur le même Wi-Fi.
 reminder_told|Rappel ajouté. Il s'affiche 5 minutes avant.
-help_guide_touch|Choisissez un programme et Stream vous prévient 5 minutes avant.
 reminders|Rappels
 starts_at|Début à %s
 watch|Regarder
@@ -353,7 +326,6 @@ calendar_title|Ajouter les rappels à un agenda
 calendar_desc|Ils apparaissent dans l'agenda choisi sur ce téléphone, avec une alerte 10 minutes avant. Toute personne qui voit cet agenda les voit.
 calendar_none|Aucun agenda sur cet appareil où les ajouter.
 calendar_denied|Autorisez l'accès à l'agenda dans les paramètres d'Android.
-calendar_tv|Dans Stream sur votre téléphone, choisissez un agenda dans les paramètres. Avec la synchronisation, les rappels créés sur la télé y apparaissent aussi.
 remind_where|Où vous prévenir
 remind_phone|Notification sur ce téléphone
 remind_desc|Appuyez sur la cloche et choisissez une notification, un agenda ou plusieurs.

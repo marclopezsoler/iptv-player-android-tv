@@ -4,9 +4,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.*
 import xyz.marclopez.stream.Prefs
+import xyz.marclopez.stream.R
 
-/** How long a button may take to turn up. */
+/** How long a button may take to turn up, and in the player, where something has to begin first. */
 const val LOST = 1500L
+const val LOST_PLAYING = 8000L
 
 val LocalHelper = staticCompositionLocalOf<Helper?> { null }
 
@@ -18,6 +20,8 @@ sealed interface Shown {
     data class Topic(val id: String) : Shown
     /** Goes through [list], one help at a time. */
     data class Walk(val list: List<Help>, val at: Int, val tour: Boolean) : Shown { val help get() = list[at]; val last get() = at == list.lastIndex }
+    /** A shorter way for something done the long way round. */
+    data class Tip(val help: Help) : Shown
     /** Says where to find it from now on. */
     data object Bye : Shown
 }
@@ -36,6 +40,14 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     /** Whether somebody new is still to be greeted. */
     val greets get() = prefs.tips == "due" && inMenu
     val step: Pointer? get() = (now as? Shown.Walk)?.help?.let { if (touch) it.phone else it.tv }
+    /** Whether another device is synced with this one. */
+    var synced: () -> Boolean = { false }
+    /** What the step says. It names nothing that is not there. */
+    val words: Int? get() = when ((now as? Shown.Walk)?.help?.id) {
+        "pin" -> if (has?.channels == false) R.string.h_pin_films else step?.text
+        "remind" -> if (!touch && !synced()) R.string.h_remind_tv_alone else step?.text
+        else -> step?.text
+    }
     private var has: Has? = null
     private var here: String? = null
     private var before: List<Entry>? = null
@@ -52,25 +64,52 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     }
     fun helps(topic: String) = has?.let { helps(it, touch) }.orEmpty().filter { it.topic == topic }
 
-    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false }
+    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false; found = false; done = false; pressing = false }
 
     private val places = mutableStateMapOf<String, Rect>()
     private var alone by mutableStateOf(false)
     /** Where the thing to point at is on screen. Of several, the topmost. */
-    val spot: Rect? get() = places.values.minWithOrNull(compareBy({ it.top }, { it.left }))
+    val spot: Rect? get() = target?.let { places[it] }
+    /** Which one that is. */
+    val target: String? get() = places.entries.minWithOrNull(compareBy({ it.value.top }, { it.value.left }))?.key
+    private var found by mutableStateOf(false)
     /** Whether the card can be shown: its place is known, or it has none. */
-    val ready get() = step?.key == null || spot != null || alone
+    val ready get() = step?.key == null || found || alone
+    val patience get() = if (step?.at?.plays == true) LOST_PLAYING else LOST
+
+    /** The viewer did what the step asks for. What came of it stays in view for a moment. */
+    var done by mutableStateOf(false); private set
+    private var pressing = false
+    /** Whether the viewer is to try it now. */
+    val waiting get() = now is Shown.Walk && !done && step?.act.let { it != null && it != Try.NONE }
+    fun did(act: Try) { if (waiting && step?.act == act) done = true }
     /** Whether the button called [key] is the one to point at. [held]: holding it does something. */
     fun wants(key: String, held: Boolean): Boolean {
         val k = step?.key ?: return false
         return if (k == FIRST) held else if (k.endsWith("*")) key.startsWith(k.dropLast(1)) else k == key
     }
-    fun report(key: String, at: Rect) { if (at.width > 0 && at.height > 0) places[key] = at else places.remove(key) }
+    fun report(key: String, at: Rect) { if (at.width > 0 && at.height > 0) { places[key] = at; found = true } else places.remove(key) }
     fun gone(key: String) { places.remove(key) }
     /** Its button did not turn up in time. The tour goes on without it; what was asked for is told all the same. */
-    fun lost() { val s = now as? Shown.Walk ?: return; if (!ready && clock() - shownAt >= LOST) { if (s.tour) next() else alone = true } }
-    /** Opens [route] on top of where the viewer was. */
-    fun go(route: Route?, prepare: (ScreenMemory) -> Unit = {}) { back(); if (route != null) { nav.push(route); prepare(nav.top.memory) } }
+    fun lost() { val s = now as? Shown.Walk ?: return; if (!ready && clock() - shownAt >= patience) fail() }
+    /** It cannot be shown here. */
+    fun fail() { val s = now as? Shown.Walk ?: return; if (s.tour) next() else alone = true }
+    /** The screen the step is on. */
+    var place: Entry? = null; private set
+    private var kind: Spot? = null
+    /** Opens [route] on top of where the viewer was, at [tab] if it has several; [first] is where it begins. A player goes on for the next step. */
+    fun visit(route: Route, tab: Tab? = null, first: Tab? = null) {
+        val s = step ?: return
+        if (s.at.plays && kind == s.at && nav.stack.lastOrNull() === place) return
+        back(); kind = s.at
+        val top = nav.top
+        if (route != Route.Main || top.route != Route.Main || (top.memory.values["tab"] ?: first) != tab) {
+            nav.push(route)
+            if (tab != null) nav.top.memory.values["tab"] = tab
+            if (s.section != null) { nav.top.memory.values["here"] = s.section; nav.top.memory.values["go"] = s.section }
+        }
+        place = nav.top
+    }
 
     fun greet() = open(Shown.Greet)
     /** Somebody new has nothing to compare with, so the news count as told too. */
@@ -80,12 +119,13 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     fun topic(id: String) = open(Shown.Topic(id))
     fun tour(has: Has) { met(); this.has = has; val l = tour(has, touch); if (l.isEmpty()) leave() else open(Shown.Walk(l, 0, true)) }
     fun show(h: Help) { val l = helps(h.topic).ifEmpty { listOf(h) }; open(Shown.Walk(l, l.indexOf(h).coerceAtLeast(0), false)) }
+    fun tell(h: Help, has: Has) { this.has = has; if (h in helps(has, touch)) open(Shown.Tip(h)) }
     fun next() { val s = now as? Shown.Walk ?: return; if (!s.last) open(s.copy(at = s.at + 1)) else if (s.tour) leave() else end() }
     fun no() = leave()
     /** Leaving the tour halfway is a no as well. */
     fun close() { if ((now as? Shown.Walk)?.tour == true || now == Shown.Greet) leave() else end() }
     /** Closed by the app, which says nothing about the viewer. */
-    fun drop() { now = null; before = null }
+    fun drop() { now = null; before = null; place = null }
 
     private fun leave() {
         met()
@@ -94,7 +134,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
         // Before the goodbye is read, so that it is not said twice.
         prefs.ball = "gone"; open(Shown.Bye)
     }
-    private fun end() { back(); now = null; before = null }
+    private fun end() { back(); now = null; before = null; place = null }
     private fun back() { before?.let(nav::restore) }
 
     /** Chooses a row or a button of the card, as a finger does. */
@@ -104,6 +144,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
             Shown.Menu -> when (val r = rows.getOrNull(n)) { null -> Unit; "tour" -> has?.let(::tour); "news" -> { end(); onNews() }; else -> topic(r) }
             is Shown.Topic -> helps(s.id).getOrNull(n)?.let(::show)
             is Shown.Walk -> if (n == 0) next() else close()
+            is Shown.Tip -> if (n == 0) show(s.help) else close()
             Shown.Bye -> close()
             null -> Unit
         }
@@ -113,9 +154,22 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     val known get() = has
 
     fun key(e: KeyEvent, rtl: Boolean): Boolean {
-        if (e.type == KeyEventType.KeyUp) return (swallow == e.key).also { if (it) swallow = null }
+        val center = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
+        if (e.type == KeyEventType.KeyUp) {
+            // Let go too soon to be held: then it was meant for the card.
+            if (center && pressing) { pressing = false; if (!done) { if (clock() - shownAt > 600) press(chosen); return true } }
+            return (swallow == e.key).also { if (it) swallow = null }
+        }
         if (e.key == swallow) return true // still held
         val s = now ?: return false
+        if (ready && s is Shown.Walk) when (step?.act) {
+            Try.HOLD -> if (center && (pressing || !done)) { if (e.nativeKeyEvent.repeatCount == 0) pressing = true; return !pressing }
+            Try.UP_DOWN -> if (e.key == Key.DirectionUp || e.key == Key.DirectionDown) return false
+            Try.LEFT -> if (e.key == Key.DirectionLeft) return false
+            Try.RIGHT -> if (e.key == Key.DirectionLeft || e.key == Key.DirectionRight) return false
+            else -> Unit
+        }
+        if (done && e.key != Key.Back && e.key != Key.Escape) { swallow = e.key; return true }
         val list = s == Shown.Menu || s is Shown.Topic
         when (e.key) {
             // It may have appeared in the very moment OK was pressed for something else.

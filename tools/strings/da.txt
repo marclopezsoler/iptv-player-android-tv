@@ -219,31 +219,8 @@ add_to_list|Føj til en liste
 new_list|Ny liste
 delete_list|Slet listen “%s”?
 clear_also|Rydder også dine mest sete kanaler og husket lyd og undertekster.
-good_to_know|Godt at vide
 new_in|Nyt i %s
 got_it|Forstået
-learn_more|Læs mere
-how_to_use|Sådan bruger du Stream
-tip_hold_ok|Hold OK nede på en kanal
-tip_hold|Hold en kanal nede
-tip_hold_desc|Føj den til favoritter eller en liste, eller skjul den.
-tip_last|Hold OK nede, mens du ser
-tip_last_desc|Hop tilbage til forrige kanal.
-tip_own|Gør den til din
-tip_own_desc|Stil og layout findes i Indstillinger.
-tip_slide|Stryg over billedet
-tip_slide_desc|Venstre side for lysstyrke, højre for lydstyrke.
-tip_send_desc|Send det, du ser, til Stream på dit tv.
-help_multi_desc|Op til fire kanaler, film eller afsnit på én gang, hvis din udbyder og enheden kan.
-help_hear_desc|Vælg en kanal for at gøre den stor, se den alene eller høre den.
-help_guide_desc|Vælg et program, så minder Stream dig om det 5 minutter før, hvis appen er åben.
-help_pause|Sæt live-tv på pause
-help_pause_desc|Sæt på pause eller gå nogle minutter tilbage. Hvor langt afhænger af den ledige plads.
-help_yours_desc|De kanaler, du ser mest, i en række på Hjem.
-help_fav_desc|Tryk på hjertet på en film eller serie. De vises først på Hjem.
-help_cats_desc|Skjul dem eller skift rækkefølge. Dem for voksne er skjult fra start.
-help_free|Ingen reklamer og ingen sporing
-help_free_desc|Stream har ingen egen server. Dit login gemmes krypteret på denne enhed.
 only_player|Stream er kun en afspiller. Tilføj kun det, du har ret til at se.
 sync|Synkroniser mellem enheder
 sync_desc|Favoritter, lister og hvor du slap, over dit eget Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Ikke synkroniseret endnu
 sync_last|Sidst synkroniseret: %s
 news_sync_desc|Start på én skærm og fortsæt på en anden over dit eget Wi-Fi. Slå det til i Indstillinger.
 news_favourites_desc|Nu først i Film, Serier og Live, hver med sine egne.
-news_next_desc|Tilbydes i det sidste halve minut.
 news_close_desc|Tilbage på den første skærm kan lukke Stream uden at logge ud.
-news_lists_desc|Saml film, serier og kanaler. Hver liste er en række på Hjem.
-news_tracks_desc|Vælg dem én gang for en film, serie eller kanal, så husker Stream det.
 pin_lock|PIN-lås
 pin_lock_desc|Lås kategorier, film, serier og kanaler på denne enhed.
 pin_new|Vælg en PIN-kode
@@ -338,7 +312,6 @@ share_show|Vis igen
 share_hidden|Skjult
 place_away|Kan ikke få forbindelse. Åbn Stream på den enhed; begge skal være på samme Wi-Fi.
 reminder_told|Påmindelse sat. Den vises 5 minutter før.
-help_guide_touch|Vælg et program, så minder Stream dig om det 5 minutter før.
 reminders|Påmindelser
 starts_at|Starter kl. %s
 watch|Se
@@ -353,7 +326,6 @@ calendar_title|Føj påmindelser til en kalender
 calendar_desc|De vises i den kalender, du vælger på denne telefon, med en besked 10 minutter før. Alle, der kan se kalenderen, kan se dem.
 calendar_none|Der er ingen kalender på enheden at føje dem til.
 calendar_denied|Giv adgang til kalenderen i Androids indstillinger.
-calendar_tv|Vælg en kalender under Indstillinger i Stream på telefonen. Med synkronisering slået til vises påmindelser fra tv'et også der.
 remind_where|Hvor du vil påmindes
 remind_phone|Besked på denne telefon
 remind_desc|Tryk på klokken, og vælg en besked, en kalender eller flere.

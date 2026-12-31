@@ -95,6 +95,9 @@ fun PlayerScreen(initial: Route) {
     val taken = remember { (initial as? Route.Channel)?.let { Handover.take(it.channel.key) } }
     val engine = remember { taken ?: Engine(activity, app.http, app.prefs, store = app.repo::store) }
     val state = remember { booleanArrayOf(taken != null, false) }
+    // Opened by the ball to show something: that is not watching, and leaves no trace.
+    val helper = LocalHelper.current
+    val guided = remember { helper?.step?.at?.plays == true }
     val player = engine.player
     var route by remember { mutableStateOf(initial) }
     var playable by remember { mutableStateOf<Playable?>(null) }
@@ -123,6 +126,7 @@ fun PlayerScreen(initial: Route) {
     LaunchedEffect(series) { if (series != null) repo.dao.lead(p.id, series).collect { lead = it ?: LEAD } }
 
     fun save() {
+        if (guided) return
         if (player.duration <= 0 || player.currentPosition <= 0) return
         val at = if (engine.ended) player.duration else player.currentPosition
         val length = player.duration
@@ -178,7 +182,7 @@ fun PlayerScreen(initial: Route) {
     }
     // A picture of what is on, for the home screen's card, unless this may not be shown there.
     suspend fun keepFrame(item: Item) {
-        if (!app.prefs.homeShelf || engine.soundOnly || !repo.mayShow(item)) return
+        if (guided || !app.prefs.homeShelf || engine.soundOnly || !repo.mayShow(item)) return
         val shot = screen?.let { capture(it, 960, 540) }?.takeIf { !blank(it) } ?: return
         withContext(Dispatchers.IO) { try { app.homeArt.keepFrame(shelfId(p.id, item.kind, item.key), shot) } catch (_: java.io.IOException) { } }
     }
@@ -193,7 +197,7 @@ fun PlayerScreen(initial: Route) {
         }
     }
     // Half a minute on one channel is watching; less is only passing through.
-    LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.id, it.channel.key) } } }
+    LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing && !guided) { delay(30_000); keepFrame(it.channel); repo.sawChannel(p.id, it.channel.key) } } }
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(3000); app.watched(it) } } }
     LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null && !enough) { if (pip || panel == Panel.NEXT) next?.let { n -> (route as? Route.Show)?.let { route = Route.Show(it.series, n, 0); panel = Panel.NONE } } else panel = Panel.NEXT } else if (!live) { if (pip) activity.finish(); nav.pop() } } }
     DisposableEffect(Unit) {
@@ -218,10 +222,25 @@ fun PlayerScreen(initial: Route) {
     LaunchedEffect(panel) { while (panel == Panel.CONTROLS || panel == Panel.SEEK || (live && panel == Panel.INFO)) { position = player.currentPosition; late = engine.behind; delay(400) } }
     val armed = remember { booleanArrayOf(false) }
     LaunchedEffect(pendingSeek) { pendingSeek?.let { delay(450); player.seekTo(it); position = it; pendingSeek = null } }
+    // The long ways round, for the ball's hints. A film left again at once was probably only to be looked up.
+    LaunchedEffect(Unit) { if (!guided) (initial as? Route.Channel)?.let(app::opening) }
+    DisposableEffect(Unit) {
+        val since = android.os.SystemClock.elapsedRealtime()
+        onDispose { if (!guided && !Hand.touch && (initial is Route.Film || initial is Route.Show) && android.os.SystemClock.elapsedRealtime() - since < 20_000 && nav.stack.lastOrNull()?.route == Route.Main) app.longWay("holdcard") }
+    }
+    // Which keys there are, once, and none of them is taken.
+    var line by remember { mutableStateOf(false) }
+    LaunchedEffect(engine.playing) {
+        if (engine.playing && !guided && !Hand.touch && app.prefs.hints && "keys" !in app.prefs.hinted) { app.prefs.hinted += "keys"; try { line = true; delay(5000) } finally { line = false } }
+    }
+    val pointed = helper?.step?.takeIf { guided && it.at.plays }
+    LaunchedEffect(pointed) { if (pointed != null) panel = if (pointed.key != null) Panel.CONTROLS else Panel.NONE }
+    LaunchedEffect(pointed, engine.problem) { if (pointed != null && engine.problem != null) helper.fail() }
     LaunchedEffect(panel, touched, engine.playing) {
-        if ((panel == Panel.CONTROLS && engine.playing) || panel == Panel.INFO || panel == Panel.SEEK) { delay(if (panel == Panel.SEEK) 2500 else 5000); panel = Panel.NONE }
+        if (pointed?.key == null) if ((panel == Panel.CONTROLS && engine.playing) || panel == Panel.INFO || panel == Panel.SEEK) { delay(if (panel == Panel.SEEK) 2500 else 5000); panel = Panel.NONE }
     }
     fun nudge(direction: Int, repeats: Int) {
+        helper?.did(Try.RIGHT)
         val step = if (repeats > 25) 60_000 else if (repeats > 10) 30_000 else 10_000
         val base = pendingSeek ?: player.currentPosition
         pendingSeek = (base + direction * step).coerceIn(0, maxOf(0, player.duration - 2000))
@@ -230,6 +249,7 @@ fun PlayerScreen(initial: Route) {
     }
     fun zap(by: Int) {
         val r = route as? Route.Channel ?: return
+        helper?.did(Try.UP_DOWN); if (!guided) app.habits.short("zap")
         if (r.list.isEmpty()) return
         val i = r.list.indexOfFirst { it.key == r.channel.key }
         route = r.copy(channel = r.list[Math.floorMod(i + by, r.list.size)])
@@ -237,6 +257,7 @@ fun PlayerScreen(initial: Route) {
     }
     fun jumpBack() {
         val here = (route as? Route.Channel) ?: return
+        helper?.did(Try.HOLD); if (!guided) app.habits.short("last")
         val to = app.lastChannel(here.channel) ?: return
         app.watched(here); app.watched(to)
         route = to; panel = Panel.INFO; touched++
@@ -244,7 +265,7 @@ fun PlayerScreen(initial: Route) {
     fun playNext() { val r = route as? Route.Show ?: return; next?.let { route = Route.Show(r.series, it, 0); panel = Panel.NONE } }
 
     // The next episode is offered over the end of this one, and goes away again after a jump back.
-    val offering = next != null && !enough && !pip && !locked && engine.problem == null && !engine.opening
+    val offering = !guided && next != null && !enough && !pip && !locked && engine.problem == null && !engine.opening
     LaunchedEffect(offering, panel) {
         while (offering && !engine.ended && (panel == Panel.NONE || panel == Panel.NEXT)) {
             val near = nextIn(player.currentPosition, player.duration, engine.speed, lead) != null
@@ -303,7 +324,7 @@ fun PlayerScreen(initial: Route) {
             when (e.key) {
                 Key.DirectionUp -> if (live) zap(1) else { position = player.currentPosition; panel = Panel.CONTROLS }
                 Key.DirectionDown -> if (live) zap(-1) else panel = Panel.TRACKS
-                Key.DirectionLeft -> if (live) panel = Panel.CHANNELS else nudge(-1, e.nativeKeyEvent.repeatCount)
+                Key.DirectionLeft -> if (live) { panel = Panel.CHANNELS; helper?.did(Try.LEFT) } else nudge(-1, e.nativeKeyEvent.repeatCount)
                 Key.DirectionRight -> if (live) panel = Panel.TRACKS else nudge(1, e.nativeKeyEvent.repeatCount)
                 else -> if (e.nativeKeyEvent.repeatCount == 0) { position = player.currentPosition; if (player.playWhenReady) player.pause() else player.play(); panel = Panel.CONTROLS }
             }
@@ -325,11 +346,11 @@ fun PlayerScreen(initial: Route) {
             update = { it.subtitleView?.setFractionalTextSize(size); it.keepScreenOn = engine.playing || engine.buffering },
             onRelease = { it.player = null },
         )
-        if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).swipes(activity) { if (!locked) level = it }.taps({
+        if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).swipes(activity) { if (!locked) { level = it; helper?.did(Try.SLIDE) } }.taps({
             if (locked) { asked++; return@taps }
             touched++
             if (panel == Panel.NONE || panel == Panel.SEEK || panel == Panel.INFO || (panel == Panel.NEXT && !engine.ended)) { position = player.currentPosition; panel = Panel.CONTROLS } else if (panel != Panel.NEXT) panel = Panel.NONE
-        }) { side -> if (locked) asked++ else if (panel != Panel.NEXT) { if (seekable) nudge(side, 0) else { engine.shift(side * 10_000L); panel = Panel.CONTROLS; touched++ } } })
+        }) { side -> helper?.did(Try.TWICE); if (locked) asked++ else if (panel != Panel.NEXT) { if (seekable) nudge(side, 0) else { engine.shift(side * 10_000L); panel = Panel.CONTROLS; touched++ } } })
         if (engine.soundOnly && !engine.opening) (route as? Route.Channel)?.let { r ->
             Appear(r.channel.key, modifier = Modifier.fillMaxSize()) { Radio(r.channel, engine.playing) }
         }
@@ -427,7 +448,7 @@ fun PlayerScreen(initial: Route) {
                     remember(m) { state.requestScrollToItem(maxOf(0, at - 3)) }
                     Pivoted(.35f) {
                         LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            itemsIndexed(r.list, key = { _, c -> c.key }) { n, c -> ChannelRow(m, c.key, c, false, { route = r.copy(channel = c); panel = Panel.INFO }, null, initial = n == at) }
+                            itemsIndexed(r.list, key = { _, c -> c.key }) { n, c -> ChannelRow(m, c.key, c, false, { if (!guided) app.habits.short("zap"); route = r.copy(channel = c); panel = Panel.INFO }, null, initial = n == at) }
                         }
                     }
                 }
@@ -465,6 +486,9 @@ fun PlayerScreen(initial: Route) {
             AnimatedVisibility(asked > 0, Modifier.displayCutoutPadding().padding(16.dp), enter = fadeIn(), exit = fadeOut()) {
                 Pill(remember { ScreenMemory() }, "unlock", stringResource(R.string.unlock), { locked = false; asked = 0; panel = Panel.CONTROLS }, icon = Ph.Lock)
             }
+        }
+        AnimatedVisibility(line && panel == Panel.NONE && problem == null && !pip, Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp), enter = fadeIn(), exit = fadeOut()) {
+            Text(stringResource(if (live) R.string.keys_live else R.string.keys_film), Modifier.clip(CircleShape).background(Color(0xB3000000)).padding(horizontal = 20.dp, vertical = 10.dp), style = Type.label)
         }
         level?.let { LevelCard(it, Modifier.align(Alignment.TopCenter).displayCutoutPadding().padding(top = 18.dp)) }
         if (panel == Panel.CONTROLS || panel == Panel.INFO) Clock(Modifier.align(Alignment.TopEnd))

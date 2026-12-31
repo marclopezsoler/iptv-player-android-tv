@@ -134,7 +134,7 @@ fun SearchLine(m: ScreenMemory, text: String, onChange: (String) -> Unit, modifi
     val there = hears || text.isNotEmpty()
     if (Hand.touch) Box(modifier) {
         Field(m, "field", "", text, onChange, end = 48.dp, typeNow = typeNow, hint = hint)
-        if (there) Box(Modifier.align(Alignment.CenterEnd).size(48.dp).clip(CircleShape).clickable(onClick = act), Alignment.Center) { sign(Ink.text) }
+        if (there) Box(Modifier.align(Alignment.CenterEnd).size(48.dp).pointedAt("end", false).clip(CircleShape).clickable(onClick = act), Alignment.Center) { sign(Ink.text) }
     } else Row(modifier, Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
         Field(m, "field", "", text, onChange, Modifier.weight(1f), hint = hint)
         if (there) Focusable(m, "end", act, scale = 1.05f, shape = CircleShape, ring = false, lift = false) { f -> Box(Modifier.size(38.dp).wash(if (f) Ink.hi else Color(0x17FFFFFF)), Alignment.Center) { sign(if (f) Ink.onHi else Ink.text) } }

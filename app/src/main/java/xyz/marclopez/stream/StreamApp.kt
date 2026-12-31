@@ -149,6 +149,12 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     fun watched(r: Route.Channel) {
         if (current?.channel?.key != r.channel.key || current?.channel?.profileId != r.channel.profileId) { before = current; current = r }
     }
+    val habits by lazy { xyz.marclopez.stream.ui.Habits(prefs) }
+    /** What the ball will tell on the next screen with the menu. */
+    var hint by mutableStateOf<xyz.marclopez.stream.ui.Help?>(null)
+    fun longWay(id: String) { habits.long(id)?.let { hint = it } }
+    /** [r] is about to be opened from a list. */
+    fun opening(r: Route.Channel) { xyz.marclopez.stream.ui.longWay(r, current, before)?.let(::longWay) }
     /** Where one press leads from [here]. A channel only passed through does not count. */
     fun lastChannel(here: Item): Route.Channel? = listOfNotNull(current, before).firstOrNull { it.channel.profileId == here.profileId && it.channel.key != here.key }
 

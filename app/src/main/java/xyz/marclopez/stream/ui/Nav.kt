@@ -64,8 +64,6 @@ sealed interface Route {
     data class Places(val profile: Long) : Route
     /** A film another app opened. It is played once and not kept. */
     data class File(val uri: String, val title: String) : Route
-    /** Tips and features, topic by topic. */
-    data object Help : Route
     data class Film(val item: Item, val startMs: Long) : Route
     data class Show(val series: Item, val episode: Episode, val startMs: Long) : Route
     data class Channel(val channel: Item, val list: List<Item>) : Route

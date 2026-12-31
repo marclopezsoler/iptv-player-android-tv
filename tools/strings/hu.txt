@@ -219,31 +219,8 @@ add_to_list|Hozzáadás listához
 new_list|Új lista
 delete_list|Törlöd a(z) „%s” listát?
 clear_also|Törli a legtöbbet nézett csatornáidat, valamint a megjegyzett hangot és feliratot is.
-good_to_know|Jó tudni
 new_in|Újdonságok: %s
 got_it|Értem
-learn_more|Tudj meg többet
-how_to_use|Így használd a Streamet
-tip_hold_ok|Tartsd nyomva az OK gombot egy csatornán
-tip_hold|Tarts nyomva egy csatornát
-tip_hold_desc|Add a kedvencekhez vagy egy listához, vagy rejtsd el.
-tip_last|Tartsd nyomva az OK gombot nézés közben
-tip_last_desc|Visszaugrasz az előző csatornára.
-tip_own|Szabd magadra
-tip_own_desc|A stílus és az elrendezés a Beállításokban van.
-tip_slide|Húzd az ujjad a képen
-tip_slide_desc|Bal oldalon a fényerő, jobb oldalon a hangerő.
-tip_send_desc|Küldd át, amit nézel, a tévén futó Streamre.
-help_multi_desc|Akár négy csatorna, film vagy epizód egyszerre, ha a szolgáltatód és ez az eszköz bírja.
-help_hear_desc|Válassz egy csatornát, hogy nagyítsd, csak azt nézd vagy halld.
-help_guide_desc|Válassz egy műsort, és a Stream 5 perccel előtte szól, ha nyitva van.
-help_pause|Állítsd meg az élő adást
-help_pause_desc|Állítsd meg, vagy ugorj vissza pár percet. A szabad helytől függ, mennyit.
-help_yours_desc|A legtöbbet nézett csatornáid egy sorban a Főoldalon.
-help_fav_desc|Nyomd meg a szívet egy filmnél vagy sorozatnál. A Főoldalon ezek lesznek elöl.
-help_cats_desc|Rejtsd el vagy rendezd át őket. A felnőtteknek szólók alapból rejtettek.
-help_free|Nincs reklám, nincs követés
-help_free_desc|A Streamnek nincs saját szervere. A belépési adataid titkosítva, ezen az eszközön vannak.
 only_player|A Stream csak egy lejátszó. Csak olyat adj hozzá, amit jogosan nézhetsz.
 sync|Szinkronizálás eszközök között
 sync_desc|Kedvencek, listák és hogy hol tartasz, a saját Wi-Fi-hálózatodon
@@ -253,10 +230,7 @@ sync_never|Még nincs szinkronizálva
 sync_last|Utolsó szinkronizálás: %s
 news_sync_desc|Kezdd el az egyik képernyőn, és folytasd a másikon, a saját Wi-Fi-hálózatodon. A Beállításokban kapcsolható be.
 news_favourites_desc|Mostantól elöl vannak a Filmek, Sorozatok és Élő részben, mindenhol a sajátjai.
-news_next_desc|Az utolsó fél percben jelenik meg.
 news_close_desc|A Vissza gomb az első képernyőn kijelentkezés nélkül is bezárhatja a Streamet.
-news_lists_desc|Csoportosíts filmeket, sorozatokat és csatornákat. Minden lista egy sor a Főoldalon.
-news_tracks_desc|Válaszd ki egyszer egy filmhez, sorozathoz vagy csatornához, és a Stream megjegyzi.
 pin_lock|PIN-zár
 pin_lock_desc|Kategóriák, filmek, sorozatok és csatornák zárolása ezen az eszközön.
 pin_new|Válassz PIN-kódot
@@ -338,7 +312,6 @@ share_show|Megjelenítés újra
 share_hidden|Rejtett
 place_away|Nem érhető el. Nyisd meg a Streamet azon az eszközön; mindkettőnek ugyanazon a Wi-Fin kell lennie.
 reminder_told|Emlékeztető beállítva. 5 perccel előtte jelenik meg.
-help_guide_touch|Válassz egy műsort, és a Stream 5 perccel előtte szól.
 reminders|Emlékeztetők
 starts_at|Kezdés: %s
 watch|Megnézem
@@ -353,7 +326,6 @@ calendar_title|Emlékeztetők hozzáadása naptárhoz
 calendar_desc|A telefonon kiválasztott naptárban jelennek meg, 10 perccel korábbi értesítéssel. Mindenki látja őket, aki látja azt a naptárat.
 calendar_none|Ezen az eszközön nincs naptár, amelyhez hozzá lehetne adni őket.
 calendar_denied|Engedélyezd a naptár elérését az Android beállításaiban.
-calendar_tv|A telefonos Stream beállításaiban válassz naptárat. Bekapcsolt szinkronizálással a tévén beállított emlékeztetők is ott jelennek meg.
 remind_where|Hol emlékeztessen
 remind_phone|Értesítés ezen a telefonon
 remind_desc|Nyomd meg a csengőt, és válassz értesítést, egy vagy több naptárat.

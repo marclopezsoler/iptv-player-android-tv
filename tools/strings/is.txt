@@ -219,31 +219,8 @@ add_to_list|Bæta á lista
 new_list|Nýr listi
 delete_list|Eyða listanum „%s“?
 clear_also|Hreinsar líka mest áhorfðu rásirnar og hljóð og texta sem munað var eftir.
-good_to_know|Gott að vita
 new_in|Nýtt í %s
 got_it|Skilið
-learn_more|Nánar
-how_to_use|Svona notarðu Stream
-tip_hold_ok|Haltu OK inni á rás
-tip_hold|Haltu fingri á rás
-tip_hold_desc|Bættu henni við uppáhald eða lista, eða feldu hana.
-tip_last|Haltu OK inni á meðan þú horfir
-tip_last_desc|Farðu aftur á fyrri rás.
-tip_own|Gerðu það að þínu
-tip_own_desc|Stíll og uppröðun eru í Stillingum.
-tip_slide|Strjúktu yfir myndina
-tip_slide_desc|Vinstri hlið fyrir birtu, hægri fyrir hljóðstyrk.
-tip_send_desc|Sendu það sem þú horfir á í Stream í sjónvarpinu.
-help_multi_desc|Allt að fjórar rásir, kvikmyndir eða þættir í einu, ef þjónustan þín og þetta tæki ráða við það.
-help_hear_desc|Veldu rás til að stækka hana, horfa á hana eina eða heyra í henni.
-help_guide_desc|Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður, ef það er opið.
-help_pause|Settu beina útsendingu á bið
-help_pause_desc|Settu á bið eða farðu nokkrar mínútur aftur. Hve langt fer eftir lausu plássi.
-help_yours_desc|Rásirnar sem þú horfir mest á, í röð á Heim.
-help_fav_desc|Ýttu á hjartað við mynd eða þáttaröð. Þær birtast fyrst á Heim.
-help_cats_desc|Feldu þá eða breyttu röðinni. Fullorðinsflokkar eru faldir í byrjun.
-help_free|Engar auglýsingar og engin rakning
-help_free_desc|Stream er ekki með eigin netþjón. Innskráningin þín er geymd dulkóðuð í þessu tæki.
 only_player|Stream er aðeins spilari. Bættu aðeins við því sem þú hefur rétt til að horfa á.
 sync|Samstilla milli tækja
 sync_desc|Uppáhald, listar og hvar þú hættir, um þitt eigið Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Ekki samstillt enn
 sync_last|Síðast samstillt: %s
 news_sync_desc|Byrjaðu á einum skjá og haltu áfram á öðrum um þitt eigið Wi-Fi. Kveiktu á því í Stillingum.
 news_favourites_desc|Nú fremst í Kvikmyndum, Þáttaröðum og Beinni, hvert með sitt.
-news_next_desc|Boðið síðustu hálfu mínútuna.
 news_close_desc|Til baka á fyrsta skjánum getur lokað Stream án þess að skrá þig út.
-news_lists_desc|Flokkaðu myndir, þætti og rásir. Hver listi er röð á Heim.
-news_tracks_desc|Veldu einu sinni fyrir mynd, þáttaröð eða rás og Stream man það.
 pin_lock|PIN-lás
 pin_lock_desc|Læstu flokkum, kvikmyndum, þáttaröðum og rásum í þessu tæki.
 pin_new|Veldu PIN-númer
@@ -338,7 +312,6 @@ share_show|Sýna aftur
 share_hidden|Falið
 place_away|Næ ekki sambandi. Opnaðu Stream í því tæki; bæði þurfa að vera á sama Wi-Fi.
 reminder_told|Áminning stillt. Hún birtist 5 mínútum áður.
-help_guide_touch|Veldu dagskrárlið og Stream minnir þig á hann 5 mínútum áður.
 reminders|Áminningar
 starts_at|Hefst kl. %s
 watch|Horfa
@@ -353,7 +326,6 @@ calendar_title|Bæta áminningum við dagatal
 calendar_desc|Þær birtast í dagatalinu sem þú velur í þessum síma, með tilkynningu 10 mínútum áður. Allir sem sjá dagatalið sjá þær.
 calendar_none|Ekkert dagatal er í þessu tæki til að bæta þeim við.
 calendar_denied|Leyfðu aðgang að dagatalinu í stillingum Android.
-calendar_tv|Veldu dagatal í stillingum Stream í símanum. Þegar kveikt er á samstillingu birtast áminningar úr sjónvarpinu þar líka.
 remind_where|Hvar á að minna þig á
 remind_phone|Tilkynning í þessum síma
 remind_desc|Ýttu á bjölluna og veldu tilkynningu, dagatal eða fleiri.

@@ -43,8 +43,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.catalog.*
 
 private val Lens = Color(0xFF22C7FF)
 private val Dark = Color(0xFF07131A)
@@ -90,31 +93,44 @@ private fun topicName(id: String) = when (id) {
 
 /** The ball with what it has to say, over whatever is on screen. [held]: something has the focus, without which no key arrives. */
 @Composable
-fun HelperCard(helper: Helper, held: Boolean) {
+fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
+    val app = LocalApp.current; val nav = LocalNav.current
     val s = helper.now ?: return
     val step = helper.step
-    BackHandler { helper.close() }
+    // Again for each screen, so that it comes before that screen's own.
+    key(nav.top, helper.ready) { BackHandler { helper.close() } }
     // To where it is, and on if it is not there.
     LaunchedEffect(s) {
         if (s !is Shown.Walk) return@LaunchedEffect
-        if (step?.at == Spot.SETTINGS) helper.go(Route.Settings) { it.values["here"] = step.section; it.values["go"] = step.section } else helper.go(null)
-        delay(LOST + 50); helper.lost()
+        val at = step?.at ?: return@LaunchedEffect
+        if (p == null) return@LaunchedEffect helper.fail()
+        val to = app.repo.dao.routeTo(at, s.help, p, System.currentTimeMillis()) { runCatching { withTimeoutOrNull(LOST_PLAYING) { app.repo.detail(p, it) } } } ?: return@LaunchedEffect helper.fail()
+        // Something to jump back to, for whoever has not changed channel yet.
+        if (to is Route.Channel && app.lastChannel(to.channel) == null) to.list.firstOrNull { it.key != to.channel.key }?.let { app.watched(Route.Channel(it, to.list)) }
+        val first = p.login.tabs.first()
+        helper.visit(to, if (to == Route.Main) at.tab ?: first else null, first)
+        launch { delay(helper.patience + 50); helper.lost() }
+        // Whatever else the viewer opened there, they have tried it.
+        snapshotFlow { nav.stack.lastOrNull() }.first { it !== helper.place }
+        step.act.let(helper::did)
     }
+    LaunchedEffect(helper.done) { if (helper.done) { delay(1300); if (helper.done) helper.next() } }
     val self = remember { FocusRequester() }
-    if (!Hand.touch) LaunchedEffect(s, held) { delay(60); if (!held) runCatching { self.requestFocus() } }
+    if (!Hand.touch) LaunchedEffect(s, held) { delay(60); if (!held) { runCatching { self.requestFocus() } } }
     val spot = helper.spot
     val ready = helper.ready
-    val lit by animateFloatAsState(if (ready) 1f else 0f, label = "lit")
+    val lit by animateFloatAsState(if (ready && !helper.done) 1f else 0f, label = "lit")
+    val free = Hand.touch && ready && helper.step?.act.let { it != null && it != Try.NONE }
     Box(
-        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.drawBehind {
+        Modifier.fillMaxSize().then(if (free) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { } }).drawBehind {
             val hole = spot?.inflate(4.dp.toPx())?.let { RoundRect(it, CornerRadius(minOf(16.dp.toPx(), it.height / 2))) }
             val all = Path().apply { fillType = PathFillType.EvenOdd; addRect(Rect(0f, 0f, size.width, size.height)); if (hole != null) addRoundRect(hole) }
-            drawPath(all, Color.Black.copy(alpha = (if (s == Shown.Bye) .35f else .72f) * lit))
+            drawPath(all, Color.Black.copy(alpha = (if (s == Shown.Bye || s is Shown.Tip || s is Shown.Walk && step?.key == null) .35f else .72f) * lit))
             if (hole != null) drawPath(Path().apply { addRoundRect(hole) }, Lens, alpha = lit, style = Stroke(2.dp.toPx()))
         },
     ) {
         if (!Hand.touch) Box(Modifier.focusRequester(self).focusable())
-        if (ready) Beside(spot, s) { Appear(s, dy = 8.dp, millis = 200) { Card(helper, s) } }
+        if (ready && !helper.done) Beside(spot, s) { Appear(s, dy = 8.dp, millis = 200) { Card(helper, s) } }
     }
 }
 
@@ -129,7 +145,7 @@ private fun Beside(spot: Rect?, s: Shown, content: @Composable () -> Unit) = Lay
         fun inX(x: Float) = x.toInt().coerceIn(edge, maxOf(edge, c.maxWidth - edge - card.width))
         fun inY(y: Float) = y.toInt().coerceIn(edge, maxOf(edge, c.maxHeight - edge - card.height))
         when {
-            r == null -> card.place((c.maxWidth - card.width) / 2, if (Hand.phone) c.maxHeight - card.height - 74.dp.roundToPx() else if (s is Shown.Walk) c.maxHeight - card.height - edge else (c.maxHeight - card.height) / 2)
+            r == null -> card.place((c.maxWidth - card.width) / 2, if (Hand.phone) c.maxHeight - card.height - 74.dp.roundToPx() else if (s is Shown.Walk || s is Shown.Tip) c.maxHeight - card.height - edge else (c.maxHeight - card.height) / 2)
             r.bottom + gap + card.height + edge <= c.maxHeight -> card.place(inX(r.center.x - card.width / 2), (r.bottom + gap).toInt())
             r.top - gap - card.height >= edge -> card.place(inX(r.center.x - card.width / 2), (r.top - gap - card.height).toInt())
             r.right + gap + card.width + edge <= c.maxWidth -> card.place((r.right + gap).toInt(), inY(r.center.y - card.height / 2))
@@ -145,7 +161,7 @@ private fun Card(helper: Helper, s: Shown) {
     val big = s == Shown.Greet
     Box(Modifier.padding(start = 20.dp, top = 18.dp)) {
         Column(
-            Modifier.then(if (Hand.phone) Modifier.fillMaxWidth() else Modifier.widthIn(min = 250.dp)).clip(corner(18.dp)).background(Lens)
+            Modifier.then(if (Hand.phone) Modifier.fillMaxWidth() else Modifier.widthIn(min = 250.dp)).clip(corner(18.dp)).background(Lens).pointerInput(Unit) { detectTapGestures { } }
                 .verticalScroll(rememberScrollState()).padding(start = if (big) 66.dp else 38.dp, end = 18.dp, top = 15.dp, bottom = 15.dp),
         ) {
             val (title, text) = when (s) {
@@ -153,11 +169,13 @@ private fun Card(helper: Helper, s: Shown) {
                 Shown.Bye -> stringResource(R.string.bye_title) to stringResource(R.string.bye_text)
                 Shown.Menu -> stringResource(R.string.ball_menu) to null
                 is Shown.Topic -> stringResource(topicName(s.id)) to null
-                is Shown.Walk -> stringResource(s.help.title) to step?.let { stringResource(it.text) }
+                is Shown.Walk -> stringResource(s.help.title) to helper.words?.let { stringResource(it) }
+                is Shown.Tip -> stringResource(s.help.title) to (if (Hand.touch) s.help.phone else s.help.tv)?.let { stringResource(it.text) }
             }
             if (s is Shown.Walk && s.list.size > 1) Text(stringResource(R.string.step_of, s.at + 1, s.list.size), style = Type.small, color = Dark)
             Text(title, style = Type.row, color = Dark)
             if (text != null) Text(text, Modifier.padding(top = 3.dp), style = Type.body, color = Dark)
+            if (helper.waiting) Text(stringResource(R.string.your_turn), Modifier.padding(top = 6.dp), style = Type.label, color = Dark)
             Spacer(Modifier.height(11.dp))
             when (s) {
                 Shown.Menu -> Rows(helper, helper.rows.map { stringResource(if (it == "tour") R.string.show_me else if (it == "news") R.string.whats_new else topicName(it)) })
@@ -166,6 +184,7 @@ private fun Card(helper: Helper, s: Shown) {
                     val names = when (s) {
                         Shown.Greet -> listOf(R.string.show_me, R.string.not_now)
                         is Shown.Walk -> listOf(if (s.last) R.string.step_done else R.string.step_next, R.string.step_close)
+                        is Shown.Tip -> listOf(R.string.show_this, R.string.got_it)
                         else -> listOf(R.string.got_it)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { names.forEachIndexed { n, t -> Button(helper, n, stringResource(t), Modifier) } }

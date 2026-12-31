@@ -227,4 +227,150 @@ class HelperTest {
         val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "cats" })
         assertTrue(h.wants("atMOVIE", false)); assertFalse(h.wants("refresh", false))
     }
+
+    // Your turn
+
+    private val up = android.view.KeyEvent.KEYCODE_DPAD_UP
+    private fun asked(id: String, touch: Boolean = false) = helper(touch = touch).apply { menu(everything); show(HELPS.first { it.id == id }); clock += 1000 }
+    private val Helper.at get() = (now as Shown.Walk).help.id
+
+    @Test fun theRightKeyEndsTheStep() {
+        val h = asked("zap"); assertTrue(h.waiting)
+        assertFalse("the player gets it", h.key(press(up), false)); assertFalse(h.done)
+        h.did(Try.UP_DOWN); assertTrue(h.done); assertFalse(h.waiting)
+        h.next(); assertFalse("the next one starts afresh", h.done)
+    }
+
+    @Test fun anotherKeyDoesNot() {
+        val h = asked("zap"); h.did(Try.LEFT); assertFalse(h.done)
+        assertTrue("not for the player", h.key(press(android.view.KeyEvent.KEYCODE_DPAD_LEFT), false)); assertEquals("zap", h.at)
+        val still = asked("sync"); still.did(Try.HOLD); assertFalse("nothing was asked", still.done)
+    }
+
+    @Test fun aShortOkIsNextWhereHoldingItIsAskedFor() {
+        val h = asked("station"); h.report("a", spot); val next = h.helps("live").let { l -> l[l.indexOfFirst { it.id == "station" } + 1].id }
+        assertFalse("it may become a long one", h.key(press(ok), false))
+        assertTrue(h.key(press(ok, android.view.KeyEvent.ACTION_UP), false)); assertEquals(next, h.at)
+    }
+
+    @Test fun aLongOkIsNotNextAsWell() {
+        val h = asked("station"); h.report("a", spot); h.key(press(ok), false); h.did(Try.HOLD)
+        assertFalse("the card below lets go", h.key(press(ok, android.view.KeyEvent.ACTION_UP), false)); assertEquals("station", h.at)
+        assertTrue("nothing is opened by accident meanwhile", h.key(press(ok), false))
+    }
+
+    @Test fun theCardStaysWhenItsButtonScrollsAway() {
+        val h = asked("station"); h.report("a", spot); h.gone("a")
+        assertNull(h.spot); assertTrue(h.ready)
+    }
+
+    @Test fun aPlayerMayTakeLongerToShowItsButtons() {
+        val h = asked("multi"); clock += 2000; h.lost(); assertFalse(h.ready)
+        clock += 6000; h.lost(); assertTrue(h.ready)
+    }
+
+    @Test fun whatCannotBeShownIsSkippedOnlyInTheTour() {
+        val t = helper(); t.tour(everything); val first = t.at; t.fail(); assertNotEquals(first, t.at)
+        val h = asked("multi"); h.fail(); assertEquals("multi", h.at); assertTrue(h.ready)
+    }
+
+    @Test fun theSamePlayerGoesOnForTheNextStep() {
+        val c = Route.Channel(item("c", Kind.LIVE), emptyList())
+        val h = asked("zap"); h.visit(c); val player = nav.top
+        h.next(); assertEquals("chlist", h.at); h.visit(c); assertSame(player, nav.top)
+        h.close(); assertEquals(listOf<Route>(Route.Main), nav.stack.map { it.route })
+    }
+
+    @Test fun aSectionOpensOnTopAndGoesAwayAgain() {
+        val h = asked("station"); h.visit(Route.Main, Tab.LIVE, Tab.HOME)
+        assertEquals(2, nav.stack.size); assertEquals(Tab.LIVE, nav.top.memory.values["tab"])
+        h.close(); assertEquals(1, nav.stack.size)
+        val m = helper(); m.tour(everything); m.visit(Route.Main, Tab.HOME, Tab.HOME); assertEquals("already there", 1, nav.stack.size)
+    }
+
+    // What it opens
+
+    private suspend fun fill() {
+        dao.insertCategories(listOf(Category(1, Kind.MOVIE, "1", "Action", 0), Category(1, Kind.LIVE, "1", "News", 0)))
+        dao.insertItems(listOf(item("a", Kind.MOVIE), item("b", Kind.MOVIE), item("c", Kind.LIVE), item("d", Kind.LIVE, archive = 3)))
+    }
+    private suspend fun place(at: Spot, id: String = "fav") = dao.routeTo(at, HELPS.first { it.id == id }, profile, 1000)
+
+    @Test fun routePrefersWhatWasSeenLast() = runBlocking {
+        fill(); assertEquals("a", (place(Spot.TITLE) as Route.Details).item.key)
+        dao.saveProgress(Progress(1, Kind.MOVIE, "b", "b", 5000, 90_000, false, 10))
+        assertEquals("b", (place(Spot.TITLE) as Route.Details).item.key)
+        val film = place(Spot.PLAY_FILM) as Route.Film; assertEquals("b", film.item.key); assertEquals(5000L, film.startMs)
+        dao.saveProgress(Progress(1, Kind.LIVE, "d", "d", 0, 0, false, 10))
+        assertEquals("d", (place(Spot.PLAY_LIVE) as Route.Channel).channel.key)
+    }
+
+    @Test fun routeNeverOpensWhatIsLocked() = runBlocking {
+        fill(); dao.saveProgress(Progress(1, Kind.MOVIE, "b", "b", 5000, 90_000, false, 10))
+        dao.saveGate(Gate(pin = "x", shut = true)); dao.lock(Lock(1, Kind.MOVIE, false, "b", true))
+        assertEquals("a", (place(Spot.TITLE) as Route.Details).item.key)
+        dao.lock(Lock(1, Kind.MOVIE, false, "a", true))
+        assertFalse(place(Spot.PLAY_FILM) is Route.Film)
+    }
+
+    @Test fun pastProgrammesOpenAChannelThatKeepsThem() = runBlocking { fill(); assertEquals("d", (place(Spot.STATION, "catchup") as Route.Station).channel.key) }
+
+    @Test fun withoutTitlesAChannelStandsIn() = runBlocking {
+        dao.insertCategories(listOf(Category(1, Kind.LIVE, "1", "News", 0))); dao.insertItems(listOf(item("c", Kind.LIVE)))
+        assertTrue(place(Spot.TITLE) is Route.Station); assertTrue(place(Spot.PLAY_FILM, "tracks") is Route.Channel)
+    }
+
+    @Test fun withNothingToOpenThereIsNoRoute() = runBlocking { assertNull(place(Spot.PLAY_LIVE)); assertNull(place(Spot.TITLE)) }
+
+    // Hints
+
+    private var day = 100L
+    private fun habits(p: Prefs = prefs()) = Habits(p) { day }
+
+    @Test fun theThirdLongWayBringsTheHint() {
+        val h = habits(); assertNull(h.long("last")); assertNull(h.long("last")); assertEquals("last", h.long("last")?.id)
+        assertNull(habits().long("zap")); assertNull(habits().long("zap")); day++
+        assertEquals("counted on, also after a restart", "zap", habits().long("zap")?.id)
+    }
+
+    @Test fun eachHintComesOnce() {
+        val h = habits(); repeat(3) { h.long("last") }
+        day++; repeat(6) { assertNull(h.long("last")) }
+    }
+
+    @Test fun oneHintADay() {
+        val h = habits(); repeat(3) { h.long("last") }
+        repeat(4) { assertNull(h.long("zap")) }
+        day++; assertEquals("it is not forgotten", "zap", h.long("zap")?.id)
+    }
+
+    @Test fun noHintsWhenTurnedOff() {
+        val h = habits(prefs().apply { hints = false }); repeat(6) { assertNull(h.long("last")) }
+        prefs().hints = true
+    }
+
+    @Test fun whoKnowsTheShortWayIsLeftAlone() {
+        val h = habits(); h.long("last"); h.short("last"); repeat(6) { assertNull(h.long("last")) }
+    }
+
+    @Test fun aHintLeadsToItsHelpOnlyIfTheProfileHasIt() {
+        val h = helper(); val last = HELPS.first { it.id == "last" }
+        h.tell(last, has(films = true)); assertNull(h.now)
+        h.tell(last, everything); assertEquals(Shown.Tip(last), h.now); assertTrue("it says nothing about the tour", h.inMenu)
+        h.press(0); assertEquals("last", h.at)
+        h.close(); h.tell(last, everything); h.press(1); assertNull(h.now); assertTrue(h.inMenu)
+    }
+
+    @Test fun theLongWayToAChannel() {
+        val l = listOf("a", "b", "c", "d").map { item(it, Kind.LIVE) }; fun r(n: Int) = Route.Channel(l[n], l)
+        assertNull(longWay(r(0), null, null)); assertEquals("zap", longWay(r(1), r(0), null))
+        assertEquals("last", longWay(r(0), r(3), r(0))); assertNull(longWay(r(3), r(0), r(1))); assertNull("the same again", longWay(r(0), r(0), r(1)))
+    }
+
+    @Test fun theTextNamesOnlyWhatIsThere() {
+        fun words(id: String, h: Has, synced: Boolean = false, touch: Boolean = false) = helper(touch = touch).apply { this.synced = { synced }; menu(h); show(HELPS.first { it.id == id }) }.words
+        assertEquals(R.string.h_pin_films, words("pin", has(films = true))); assertEquals(R.string.h_pin_tv, words("pin", everything))
+        assertEquals(R.string.h_remind_tv_alone, words("remind", everything)); assertEquals(R.string.h_remind_tv, words("remind", everything, synced = true))
+        assertEquals(R.string.h_remind_ph, words("remind", everything, touch = true))
+    }
 }

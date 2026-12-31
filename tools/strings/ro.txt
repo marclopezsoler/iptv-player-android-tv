@@ -219,31 +219,8 @@ add_to_list|Adaugă într-o listă
 new_list|Listă nouă
 delete_list|Ștergi lista „%s”?
 clear_also|Șterge și canalele cele mai urmărite, precum și sunetul și subtitrările reținute.
-good_to_know|Bine de știut
 new_in|Noutăți în %s
 got_it|Am înțeles
-learn_more|Află mai multe
-how_to_use|Cum folosești Stream
-tip_hold_ok|Ține apăsat OK pe un canal
-tip_hold|Ține apăsat un canal
-tip_hold_desc|Adaugă-l la favorite sau într-o listă, ori ascunde-l.
-tip_last|Ține apăsat OK în timp ce te uiți
-tip_last_desc|Revii la canalul anterior.
-tip_own|Fă-l al tău
-tip_own_desc|Stilul și dispunerea sunt în Setări.
-tip_slide|Glisează pe imagine
-tip_slide_desc|Partea stângă pentru luminozitate, dreapta pentru volum.
-tip_send_desc|Trimite ce urmărești către Stream pe televizor.
-help_multi_desc|Până la patru canale, filme sau episoade odată, dacă furnizorul tău și acest dispozitiv permit.
-help_hear_desc|Alege un canal ca să-l mărești, să-l vezi singur sau să-l auzi.
-help_guide_desc|Alege o emisiune și Stream te anunță cu 5 minute înainte, dacă este deschis.
-help_pause|Pune pauză la TV în direct
-help_pause_desc|Pune pauză sau dă înapoi câteva minute. Cât de mult depinde de spațiul liber.
-help_yours_desc|Canalele la care te uiți cel mai mult, pe un rând în Acasă.
-help_fav_desc|Apasă inima la un film sau serial. Apar primele în Acasă.
-help_cats_desc|Ascunde-le sau schimbă-le ordinea. Cele pentru adulți sunt ascunse la început.
-help_free|Fără reclame și fără urmărire
-help_free_desc|Stream nu are server propriu. Datele tale de conectare sunt păstrate criptat pe acest dispozitiv.
 only_player|Stream este doar un player. Adaugă numai ce ai dreptul să vizionezi.
 sync|Sincronizare între dispozitive
 sync_desc|Favorite, liste și unde ai rămas, prin propriul Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Încă nesincronizat
 sync_last|Ultima sincronizare: %s
 news_sync_desc|Începe pe un ecran și continuă pe altul, prin propriul Wi-Fi. Se activează din Setări.
 news_favourites_desc|Acum apar primele în Filme, Seriale și Live, fiecare secțiune cu ale ei.
-news_next_desc|Este oferit în ultima jumătate de minut.
 news_close_desc|Înapoi pe primul ecran permite ieșirea din Stream fără deconectare.
-news_lists_desc|Grupează filme, seriale și canale. Fiecare listă este un rând în Acasă.
-news_tracks_desc|Alege-le o dată pentru un film, serial sau canal, iar Stream le ține minte.
 pin_lock|Blocare cu PIN
 pin_lock_desc|Blochează categorii, filme, seriale și canale pe acest dispozitiv.
 pin_new|Alege un PIN
@@ -338,7 +312,6 @@ share_show|Arată din nou
 share_hidden|Ascuns
 place_away|Conectarea nu a reușit. Deschide Stream pe acel dispozitiv; ambele trebuie să fie în aceeași rețea Wi-Fi.
 reminder_told|Memento setat. Apare cu 5 minute înainte.
-help_guide_touch|Alege o emisiune și Stream te anunță cu 5 minute înainte.
 reminders|Mementouri
 starts_at|Începe la %s
 watch|Vizionează
@@ -353,7 +326,6 @@ calendar_title|Adaugă mementourile într-un calendar
 calendar_desc|Apar în calendarul ales pe acest telefon, cu o notificare cu 10 minute înainte. Le vede oricine poate vedea acel calendar.
 calendar_none|Pe acest dispozitiv nu există un calendar în care să fie adăugate.
 calendar_denied|Permite accesul la calendar în setările Android.
-calendar_tv|În Stream pe telefon, alege un calendar în setări. Cu sincronizarea activată, apar acolo și mementourile setate pe televizor.
 remind_where|Unde să te anunțe
 remind_phone|Notificare pe acest telefon
 remind_desc|Apasă pe clopoțel și alege o notificare, un calendar sau mai multe.

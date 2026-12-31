@@ -219,31 +219,8 @@ add_to_list|Lisää listaan
 new_list|Uusi lista
 delete_list|Poistetaanko lista ”%s”?
 clear_also|Tyhjentää myös katsotuimmat kanavasi sekä muistetut ääni- ja tekstitysvalinnat.
-good_to_know|Hyvä tietää
 new_in|Uutta versiossa %s
 got_it|Selvä
-learn_more|Lue lisää
-how_to_use|Näin käytät Streamia
-tip_hold_ok|Pidä OK painettuna kanavan kohdalla
-tip_hold|Paina kanavaa pitkään
-tip_hold_desc|Lisää se suosikkeihin tai listaan tai piilota se.
-tip_last|Pidä OK painettuna katsoessasi
-tip_last_desc|Palaa edelliselle kanavalle.
-tip_own|Tee siitä omasi
-tip_own_desc|Tyyli ja asettelu löytyvät Asetuksista.
-tip_slide|Pyyhkäise kuvaa
-tip_slide_desc|Vasen puoli säätää kirkkautta, oikea äänenvoimakkuutta.
-tip_send_desc|Lähetä katsomasi television Streamiin.
-help_multi_desc|Jopa neljä kanavaa, elokuvaa tai jaksoa yhtä aikaa, jos palveluntarjoajasi ja tämä laite pystyvät siihen.
-help_hear_desc|Valitse kanava, jonka haluat suurentaa, katsoa yksin tai kuulla.
-help_guide_desc|Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen, jos se on auki.
-help_pause|Pysäytä suora lähetys
-help_pause_desc|Pysäytä tai palaa muutama minuutti taaksepäin. Pituus riippuu vapaasta tilasta.
-help_yours_desc|Eniten katsomasi kanavat rivinä Etusivulla.
-help_fav_desc|Paina sydäntä elokuvan tai sarjan kohdalla. Ne näkyvät Etusivulla ensimmäisinä.
-help_cats_desc|Piilota niitä tai muuta järjestystä. Aikuisten kategoriat ovat aluksi piilossa.
-help_free|Ei mainoksia eikä seurantaa
-help_free_desc|Streamilla ei ole omaa palvelinta. Kirjautumistietosi tallennetaan salattuina tälle laitteelle.
 only_player|Stream on vain soitin. Lisää vain sellaista, mitä sinulla on oikeus katsoa.
 sync|Synkronoi laitteiden välillä
 sync_desc|Suosikit, listat ja katselukohta oman Wi-Fi-verkkosi kautta
@@ -253,10 +230,7 @@ sync_never|Ei vielä synkronoitu
 sync_last|Viimeksi synkronoitu: %s
 news_sync_desc|Aloita yhdellä näytöllä ja jatka toisella oman Wi-Fi-verkkosi kautta. Ota käyttöön asetuksissa.
 news_favourites_desc|Nyt ensimmäisinä Elokuvissa, Sarjoissa ja Livessä, kussakin omansa.
-news_next_desc|Tarjotaan viimeisen puolen minuutin aikana.
 news_close_desc|Takaisin-painike ensimmäisessä näkymässä voi sulkea Streamin kirjautumatta ulos.
-news_lists_desc|Ryhmittele elokuvia, sarjoja ja kanavia. Jokainen lista on rivi Etusivulla.
-news_tracks_desc|Valitse ne kerran elokuvalle, sarjalle tai kanavalle, niin Stream muistaa ne.
 pin_lock|PIN-lukitus
 pin_lock_desc|Lukitse luokkia, elokuvia, sarjoja ja kanavia tällä laitteella.
 pin_new|Valitse PIN-koodi
@@ -338,7 +312,6 @@ share_show|Näytä taas
 share_hidden|Piilotettu
 place_away|Ei yhteyttä. Avaa Stream siinä laitteessa; molempien on oltava samassa Wi-Fi-verkossa.
 reminder_told|Muistutus asetettu. Se näkyy 5 minuuttia ennen.
-help_guide_touch|Valitse ohjelma, niin Stream muistuttaa 5 minuuttia ennen.
 reminders|Muistutukset
 starts_at|Alkaa klo %s
 watch|Katso
@@ -353,7 +326,6 @@ calendar_title|Lisää muistutukset kalenteriin
 calendar_desc|Ne näkyvät tässä puhelimessa valitsemassasi kalenterissa, ja ilmoitus tulee 10 minuuttia ennen. Kaikki, jotka näkevät kalenterin, näkevät ne.
 calendar_none|Tässä laitteessa ei ole kalenteria, johon ne voisi lisätä.
 calendar_denied|Salli kalenterin käyttö Androidin asetuksissa.
-calendar_tv|Valitse kalenteri puhelimen Streamin asetuksissa. Kun synkronointi on päällä, myös televisiossa asetetut muistutukset näkyvät siellä.
 remind_where|Missä muistutetaan
 remind_phone|Ilmoitus tässä puhelimessa
 remind_desc|Paina kelloa ja valitse ilmoitus, kalenteri tai useita.

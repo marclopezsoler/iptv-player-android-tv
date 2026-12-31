@@ -219,31 +219,8 @@ add_to_list|Weka kwenye orodha
 new_list|Orodha mpya
 delete_list|Futa orodha “%s”?
 clear_also|Pia hufuta chaneli unazotazama zaidi pamoja na sauti na manukuu yaliyokumbukwa.
-good_to_know|Vizuri kujua
 new_in|Mapya katika %s
 got_it|Nimeelewa
-learn_more|Pata maelezo zaidi
-how_to_use|Jinsi ya kutumia Stream
-tip_hold_ok|Shikilia OK kwenye kituo
-tip_hold|Shikilia kituo
-tip_hold_desc|Kiongeze kwenye vipendwa au orodha, au kifiche.
-tip_last|Shikilia OK unapotazama
-tip_last_desc|Unarudi kwenye kituo kilichopita.
-tip_own|Ifanye iwe yako
-tip_own_desc|Mtindo na mpangilio viko kwenye Mipangilio.
-tip_slide|Telezesha kidole kwenye picha
-tip_slide_desc|Upande wa kushoto ni mwangaza, kulia ni sauti.
-tip_send_desc|Tuma unachotazama kwa Stream kwenye TV yako.
-help_multi_desc|Hadi vituo, filamu au vipindi vinne kwa wakati mmoja, ikiwa mtoa huduma wako na kifaa hiki vinaweza.
-help_hear_desc|Chagua kituo ili ukifanye kikubwa, ukitazame pekee au ukisikie.
-help_guide_desc|Chagua kipindi na Stream itakukumbusha dakika 5 kabla, ikiwa imefunguliwa.
-help_pause|Sitisha TV ya moja kwa moja
-help_pause_desc|Sitisha au rudi nyuma dakika chache. Kiasi gani hutegemea nafasi iliyopo.
-help_yours_desc|Vituo unavyotazama zaidi, katika safu kwenye Mwanzo.
-help_fav_desc|Bonyeza moyo kwenye filamu au mfululizo. Huonekana kwanza kwenye Mwanzo.
-help_cats_desc|Vifiche au ubadilishe mpangilio. Vya watu wazima hufichwa mwanzoni.
-help_free|Hakuna matangazo wala ufuatiliaji
-help_free_desc|Stream haina seva yake. Maelezo yako ya kuingia huhifadhiwa kwa usimbaji kwenye kifaa hiki.
 only_player|Stream ni kichezaji tu. Ongeza tu kile ulicho na haki ya kutazama.
 sync|Sawazisha kati ya vifaa
 sync_desc|Vipendwa, orodha na ulipoishia, kupitia Wi-Fi yako mwenyewe
@@ -253,10 +230,7 @@ sync_never|Bado haijasawazishwa
 sync_last|Ilisawazishwa mwisho: %s
 news_sync_desc|Anza kwenye skrini moja na uendelee kwenye nyingine, kupitia Wi-Fi yako mwenyewe. Washa katika Mipangilio.
 news_favourites_desc|Sasa ni vya kwanza katika Filamu, Mfululizo na Moja kwa moja, kila sehemu na vyake.
-news_next_desc|Hutolewa katika nusu dakika ya mwisho.
 news_close_desc|Kitufe cha Rudi kwenye skrini ya kwanza kinaweza kufunga Stream bila kutoka kwenye akaunti.
-news_lists_desc|Panga filamu, mfululizo na vituo pamoja. Kila orodha ni safu kwenye Mwanzo.
-news_tracks_desc|Chagua mara moja kwa filamu, mfululizo au kituo, na Stream itakumbuka.
 pin_lock|Kufuli ya PIN
 pin_lock_desc|Funga aina, filamu, mifululizo na vituo kwenye kifaa hiki.
 pin_new|Chagua PIN
@@ -338,7 +312,6 @@ share_show|Onyesha tena
 share_hidden|Imefichwa
 place_away|Imeshindwa kuunganisha. Fungua Stream kwenye kifaa hicho; vyote viwili lazima viwe kwenye Wi-Fi moja.
 reminder_told|Kikumbusho kimewekwa. Kitaonekana dakika 5 kabla.
-help_guide_touch|Chagua kipindi na Stream itakukumbusha dakika 5 kabla.
 reminders|Vikumbusho
 starts_at|Kinaanza saa %s
 watch|Tazama
@@ -353,7 +326,6 @@ calendar_title|Ongeza vikumbusho kwenye kalenda
 calendar_desc|Huonekana kwenye kalenda unayochagua katika simu hii, na taarifa dakika 10 kabla. Yeyote anayeweza kuona kalenda hiyo huviona.
 calendar_none|Hakuna kalenda kwenye kifaa hiki ya kuviongeza.
 calendar_denied|Ruhusu ufikiaji wa kalenda katika mipangilio ya Android.
-calendar_tv|Katika Stream kwenye simu, chagua kalenda katika Mipangilio. Usawazishaji ukiwashwa, vikumbusho vilivyowekwa kwenye TV pia huonekana hapo.
 remind_where|Ukumbushwe wapi
 remind_phone|Arifa kwenye simu hii
 remind_desc|Bonyeza kengele uchague arifa, kalenda moja au kadhaa.

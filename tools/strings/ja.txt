@@ -219,31 +219,8 @@ add_to_list|リストに追加
 new_list|新しいリスト
 delete_list|リスト「%s」を削除しますか？
 clear_also|よく見るチャンネルと、記憶した音声・字幕の設定も消去されます。
-good_to_know|知っておくと便利
 new_in|%s の新機能
 got_it|OK
-learn_more|詳しく見る
-how_to_use|Streamの使い方
-tip_hold_ok|チャンネルでOKを長押し
-tip_hold|チャンネルを長押し
-tip_hold_desc|お気に入りやリストに追加したり、非表示にしたりできます。
-tip_last|視聴中にOKを長押し
-tip_last_desc|前のチャンネルに戻ります。
-tip_own|自分好みに
-tip_own_desc|スタイルとレイアウトは「設定」で変えられます。
-tip_slide|映像の上をスライド
-tip_slide_desc|左側で明るさ、右側で音量を調整します。
-tip_send_desc|見ているものをテレビのStreamに送ります。
-help_multi_desc|プロバイダーとこの端末が対応していれば、チャンネル、映画、エピソードを最大4つ同時に表示できます。
-help_hear_desc|チャンネルを選ぶと、大きく表示、単独で視聴、音の切り替えができます。
-help_guide_desc|番組を選ぶと、Streamが開いていれば5分前にお知らせします。
-help_pause|ライブ放送を一時停止
-help_pause_desc|一時停止や数分の巻き戻しができます。長さは空き容量によります。
-help_yours_desc|よく見るチャンネルがホームに1列で並びます。
-help_fav_desc|映画やシリーズでハートを押すと、ホームの先頭に表示されます。
-help_cats_desc|非表示や並べ替えができます。成人向けは最初から非表示です。
-help_free|広告なし、追跡なし
-help_free_desc|Streamには独自のサーバーがありません。ログイン情報は暗号化してこの端末に保存されます。
 only_player|Streamは再生専用のアプリです。視聴する権利のあるものだけを追加してください。
 sync|デバイス間で同期
 sync_desc|お気に入り、リスト、続きの位置を自宅の Wi-Fi で同期
@@ -253,10 +230,7 @@ sync_never|まだ同期していません
 sync_last|前回の同期: %s
 news_sync_desc|ある画面で見始めて、別の画面で続きから。自宅の Wi-Fi を使います。設定でオンにできます。
 news_favourites_desc|映画、シリーズ、ライブの先頭に、それぞれのお気に入りが表示されます。
-news_next_desc|最後の 30 秒に表示されます。
 news_close_desc|最初の画面で「戻る」を押すと、ログアウトせずに Stream を終了できます。
-news_lists_desc|映画、シリーズ、チャンネルをまとめられます。リストはそれぞれホームの1列になります。
-news_tracks_desc|映画、シリーズ、チャンネルごとに一度選ぶと、Streamが覚えます。
 pin_lock|PINロック
 pin_lock_desc|このデバイスのカテゴリ、映画、シリーズ、チャンネルをロックします。
 pin_new|PINを決めてください
@@ -338,7 +312,6 @@ share_show|再び表示
 share_hidden|非表示
 place_away|接続できません。そのデバイスで Stream を開いてください。両方が同じ Wi-Fi につながっている必要があります。
 reminder_told|リマインダーを設定しました。5分前に表示されます。
-help_guide_touch|番組を選ぶと、5分前にお知らせします。
 reminders|リマインダー
 starts_at|%sに開始
 watch|視聴
@@ -353,7 +326,6 @@ calendar_title|リマインダーをカレンダーに追加
 calendar_desc|このスマートフォンで選んだカレンダーに表示され、10分前に通知されます。そのカレンダーを見られる人には表示されます。
 calendar_none|この端末には追加できるカレンダーがありません。
 calendar_denied|Androidの設定でカレンダーへのアクセスを許可してください。
-calendar_tv|スマートフォンのStreamの設定でカレンダーを選びます。同期をオンにすると、テレビで設定したリマインダーも表示されます。
 remind_where|どこで知らせるか
 remind_phone|このスマートフォンの通知
 remind_desc|ベルを押して、通知、カレンダー、または複数を選べます。

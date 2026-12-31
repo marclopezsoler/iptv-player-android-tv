@@ -219,31 +219,8 @@ add_to_list|Thêm vào danh sách
 new_list|Danh sách mới
 delete_list|Xóa danh sách “%s”?
 clear_also|Đồng thời xóa các kênh bạn xem nhiều nhất cùng âm thanh và phụ đề đã ghi nhớ.
-good_to_know|Nên biết
 new_in|Có gì mới trong %s
 got_it|Đã hiểu
-learn_more|Tìm hiểu thêm
-how_to_use|Cách dùng Stream
-tip_hold_ok|Nhấn giữ OK trên một kênh
-tip_hold|Nhấn giữ một kênh
-tip_hold_desc|Thêm vào mục yêu thích hoặc danh sách, hoặc ẩn kênh.
-tip_last|Nhấn giữ OK khi đang xem
-tip_last_desc|Quay lại kênh trước.
-tip_own|Theo ý bạn
-tip_own_desc|Phong cách và bố cục nằm trong Cài đặt.
-tip_slide|Vuốt trên hình
-tip_slide_desc|Bên trái chỉnh độ sáng, bên phải chỉnh âm lượng.
-tip_send_desc|Gửi nội dung đang xem đến Stream trên TV của bạn.
-help_multi_desc|Tối đa bốn kênh, phim hoặc tập cùng lúc, nếu nhà cung cấp và thiết bị này cho phép.
-help_hear_desc|Chọn một kênh để phóng to, xem riêng hoặc nghe tiếng.
-help_guide_desc|Chọn một chương trình, Stream sẽ nhắc trước 5 phút nếu đang mở.
-help_pause|Tạm dừng truyền hình trực tiếp
-help_pause_desc|Tạm dừng hoặc lùi lại vài phút. Được bao lâu tùy vào dung lượng trống.
-help_yours_desc|Các kênh bạn xem nhiều nhất, trên một hàng ở Trang chủ.
-help_fav_desc|Nhấn trái tim ở phim hoặc phim bộ. Chúng hiện đầu tiên ở Trang chủ.
-help_cats_desc|Ẩn hoặc đổi thứ tự. Danh mục người lớn được ẩn từ đầu.
-help_free|Không quảng cáo, không theo dõi
-help_free_desc|Stream không có máy chủ riêng. Thông tin đăng nhập được lưu dạng mã hóa trên thiết bị này.
 only_player|Stream chỉ là trình phát. Chỉ thêm những gì bạn có quyền xem.
 sync|Đồng bộ giữa các thiết bị
 sync_desc|Mục yêu thích, danh sách và chỗ bạn dừng lại, qua Wi-Fi của chính bạn
@@ -253,10 +230,7 @@ sync_never|Chưa đồng bộ
 sync_last|Đồng bộ lần cuối: %s
 news_sync_desc|Bắt đầu trên một màn hình và xem tiếp trên màn hình khác, qua Wi-Fi của chính bạn. Bật trong Cài đặt.
 news_favourites_desc|Nay đứng đầu trong Phim, Phim bộ và Trực tiếp, mỗi mục có danh sách riêng.
-news_next_desc|Được gợi ý trong nửa phút cuối.
 news_close_desc|Nút Quay lại ở màn hình đầu có thể thoát Stream mà không đăng xuất.
-news_lists_desc|Gom phim, phim bộ và kênh. Mỗi danh sách là một hàng ở Trang chủ.
-news_tracks_desc|Chọn một lần cho phim, phim bộ hoặc kênh, Stream sẽ ghi nhớ.
 pin_lock|Khóa bằng mã PIN
 pin_lock_desc|Khóa danh mục, phim, phim bộ và kênh trên thiết bị này.
 pin_new|Chọn mã PIN
@@ -338,7 +312,6 @@ share_show|Hiện lại
 share_hidden|Đã ẩn
 place_away|Không kết nối được. Hãy mở Stream trên thiết bị đó; cả hai phải cùng mạng Wi-Fi.
 reminder_told|Đã đặt lời nhắc. Lời nhắc hiện trước 5 phút.
-help_guide_touch|Chọn một chương trình, Stream sẽ nhắc trước 5 phút.
 reminders|Lời nhắc
 starts_at|Bắt đầu lúc %s
 watch|Xem
@@ -353,7 +326,6 @@ calendar_title|Thêm lời nhắc vào lịch
 calendar_desc|Lời nhắc xuất hiện trong lịch bạn chọn trên điện thoại này, kèm thông báo trước 10 phút. Ai xem được lịch đó đều thấy chúng.
 calendar_none|Thiết bị này không có lịch nào để thêm vào.
 calendar_denied|Hãy cho phép truy cập lịch trong phần cài đặt Android.
-calendar_tv|Trong Stream trên điện thoại, chọn một lịch ở phần Cài đặt. Khi bật đồng bộ, lời nhắc đặt trên TV cũng xuất hiện ở đó.
 remind_where|Nhắc bạn ở đâu
 remind_phone|Thông báo trên điện thoại này
 remind_desc|Nhấn chuông rồi chọn thông báo, một lịch hoặc nhiều lịch.

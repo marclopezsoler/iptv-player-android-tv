@@ -219,31 +219,8 @@ add_to_list|Listeye ekle
 new_list|Yeni liste
 delete_list|“%s” listesi silinsin mi?
 clear_also|En çok izlediğiniz kanalları ve hatırlanan ses ile altyazı seçimlerini de temizler.
-good_to_know|Bilmekte fayda var
 new_in|%s sürümündeki yenilikler
 got_it|Anladım
-learn_more|Daha fazla bilgi
-how_to_use|Stream nasıl kullanılır
-tip_hold_ok|Bir kanalda OK tuşunu basılı tutun
-tip_hold|Bir kanala basılı tutun
-tip_hold_desc|Favorilere veya bir listeye ekleyin ya da gizleyin.
-tip_last|İzlerken OK tuşunu basılı tutun
-tip_last_desc|Önceki kanala dönersiniz.
-tip_own|Kendinize göre ayarlayın
-tip_own_desc|Stil ve düzen Ayarlar'da.
-tip_slide|Görüntünün üzerinde kaydırın
-tip_slide_desc|Sol taraf parlaklık, sağ taraf ses için.
-tip_send_desc|İzlediğinizi televizyonunuzdaki Stream'e gönderin.
-help_multi_desc|Sağlayıcınız ve bu cihaz izin verirse aynı anda dört kanala, filme veya bölüme kadar.
-help_hear_desc|Büyütmek, tek başına izlemek veya sesini duymak için bir kanal seçin.
-help_guide_desc|Bir program seçin, Stream açıksa 5 dakika önce hatırlatır.
-help_pause|Canlı yayını duraklatın
-help_pause_desc|Duraklatın veya birkaç dakika geri gidin. Ne kadar olacağı boş alana bağlıdır.
-help_yours_desc|En çok izlediğiniz kanallar, Ana Sayfa'da bir sırada.
-help_fav_desc|Bir film veya dizide kalbe basın. Ana Sayfa'da ilk sırada görünürler.
-help_cats_desc|Gizleyin veya sırasını değiştirin. Yetişkinlere yönelik olanlar başta gizlidir.
-help_free|Reklam yok, takip yok
-help_free_desc|Stream'in kendi sunucusu yok. Giriş bilgileriniz bu cihazda şifreli saklanır.
 only_player|Stream yalnızca bir oynatıcıdır. Yalnızca izleme hakkınız olanları ekleyin.
 sync|Cihazlar arasında eşitle
 sync_desc|Favoriler, listeler ve kaldığın yer, kendi Wi-Fi ağın üzerinden
@@ -253,10 +230,7 @@ sync_never|Henüz eşitlenmedi
 sync_last|Son eşitleme: %s
 news_sync_desc|Bir ekranda başla, diğerinde devam et, kendi Wi-Fi ağın üzerinden. Ayarlar'dan açılır.
 news_favourites_desc|Artık Filmler, Diziler ve Canlı bölümlerinde en başta, her birinde kendi favorileri.
-news_next_desc|Son yarım dakikada önerilir.
 news_close_desc|İlk ekranda Geri tuşu, oturumu kapatmadan Stream'den çıkmanı sağlar.
-news_lists_desc|Filmleri, dizileri ve kanalları gruplayın. Her liste Ana Sayfa'da bir sıradır.
-news_tracks_desc|Bir film, dizi veya kanal için bir kez seçin, Stream hatırlar.
 pin_lock|PIN kilidi
 pin_lock_desc|Bu cihazda kategorileri, filmleri, dizileri ve kanalları kilitleyin.
 pin_new|Bir PIN seçin
@@ -338,7 +312,6 @@ share_show|Yeniden göster
 share_hidden|Gizli
 place_away|Ulaşılamıyor. O cihazda Stream’i aç; ikisi de aynı Wi-Fi ağında olmalı.
 reminder_told|Hatırlatıcı kuruldu. 5 dakika önce görünür.
-help_guide_touch|Bir program seçin, Stream 5 dakika önce hatırlatır.
 reminders|Hatırlatıcılar
 starts_at|Başlangıç: %s
 watch|İzle
@@ -353,7 +326,6 @@ calendar_title|Hatırlatıcıları bir takvime ekle
 calendar_desc|Bu telefonda seçtiğiniz takvimde görünürler ve 10 dakika önce bildirim gelir. O takvimi görebilen herkes onları görür.
 calendar_none|Bu cihazda eklenebilecekleri bir takvim yok.
 calendar_denied|Android ayarlarından takvime erişim izni verin.
-calendar_tv|Telefondaki Stream'de Ayarlar'dan bir takvim seçin. Eşitleme açıksa TV'de kurulan hatırlatıcılar da orada görünür.
 remind_where|Nerede hatırlatılsın
 remind_phone|Bu telefonda bildirim
 remind_desc|Zile basın ve bildirim, bir takvim ya da birkaçını seçin.

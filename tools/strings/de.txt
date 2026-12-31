@@ -219,31 +219,8 @@ add_to_list|Zu einer Liste hinzufügen
 new_list|Neue Liste
 delete_list|Liste „%s“ löschen?
 clear_also|Löscht auch deine meistgesehenen Sender und die gemerkten Ton- und Untertitelspuren.
-good_to_know|Gut zu wissen
 new_in|Neu in %s
 got_it|Alles klar
-learn_more|Mehr erfahren
-how_to_use|So funktioniert Stream
-tip_hold_ok|OK auf einem Sender gedrückt halten
-tip_hold|Einen Sender gedrückt halten
-tip_hold_desc|Zu Favoriten oder einer Liste hinzufügen oder ausblenden.
-tip_last|OK beim Ansehen gedrückt halten
-tip_last_desc|Zurück zum letzten Sender springen.
-tip_own|Ganz nach deinem Geschmack
-tip_own_desc|Stil und Ansicht findest du in den Einstellungen.
-tip_slide|Über das Bild wischen
-tip_slide_desc|Links für die Helligkeit, rechts für die Lautstärke.
-tip_send_desc|Schick, was du gerade ansiehst, an Stream auf deinem Fernseher.
-help_multi_desc|Bis zu vier Sender, Filme oder Folgen gleichzeitig, wenn dein Anbieter und dieses Gerät es können.
-help_hear_desc|Sender auswählen, um ihn groß zu zeigen, allein anzusehen oder zu hören.
-help_guide_desc|Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher, wenn es geöffnet ist.
-help_pause|Live-TV anhalten
-help_pause_desc|Anhalten oder ein paar Minuten zurückgehen. Wie weit, hängt vom freien Speicher ab.
-help_yours_desc|Die Sender, die du am meisten siehst, in einer Reihe auf der Startseite.
-help_fav_desc|Drück das Herz bei einem Film oder einer Serie. Sie stehen auf der Startseite ganz vorn.
-help_cats_desc|Ausblenden oder umsortieren. Inhalte für Erwachsene sind anfangs ausgeblendet.
-help_free|Keine Werbung, kein Tracking
-help_free_desc|Stream hat keinen eigenen Server. Dein Zugang wird verschlüsselt auf diesem Gerät gespeichert.
 only_player|Stream ist nur ein Player. Füge nur hinzu, was du auch ansehen darfst.
 sync|Zwischen Geräten abgleichen
 sync_desc|Favoriten, Listen und wo du aufgehört hast, über dein eigenes WLAN
@@ -253,10 +230,7 @@ sync_never|Noch nicht abgeglichen
 sync_last|Zuletzt abgeglichen: %s
 news_sync_desc|Auf einem Bildschirm anfangen, auf einem anderen weiterschauen, über dein eigenes WLAN. In den Einstellungen einschalten.
 news_favourites_desc|Jetzt ganz vorn bei Filmen, Serien und Live, jeweils mit den eigenen.
-news_next_desc|Wird in der letzten halben Minute angeboten.
 news_close_desc|Zurück auf der ersten Seite kann Stream verlassen, ohne dich abzumelden.
-news_lists_desc|Filme, Serien und Sender gruppieren. Jede Liste ist eine Reihe auf der Startseite.
-news_tracks_desc|Einmal für einen Film, eine Serie oder einen Sender wählen, Stream merkt es sich.
 pin_lock|PIN-Sperre
 pin_lock_desc|Kategorien, Filme, Serien und Sender auf diesem Gerät sperren.
 pin_new|PIN wählen
@@ -338,7 +312,6 @@ share_show|Wieder anzeigen
 share_hidden|Ausgeblendet
 place_away|Nicht erreichbar. Öffne Stream auf dem anderen Gerät; beide müssen im selben WLAN sein.
 reminder_told|Erinnerung gesetzt. Sie erscheint 5 Minuten vorher.
-help_guide_touch|Wähle eine Sendung, und Stream erinnert dich 5 Minuten vorher.
 reminders|Erinnerungen
 starts_at|Beginnt um %s
 watch|Ansehen
@@ -353,7 +326,6 @@ calendar_title|Erinnerungen in einen Kalender eintragen
 calendar_desc|Sie erscheinen in dem Kalender, den du auf diesem Handy wählst, mit einem Hinweis 10 Minuten vorher. Wer diesen Kalender sehen kann, sieht auch sie.
 calendar_none|Auf diesem Gerät gibt es keinen Kalender dafür.
 calendar_denied|Erlaube den Zugriff auf den Kalender in den Android-Einstellungen.
-calendar_tv|Wähle in Stream auf dem Handy in den Einstellungen einen Kalender. Mit eingeschalteter Synchronisierung erscheinen dort auch Erinnerungen vom Fernseher.
 remind_where|Wo erinnern
 remind_phone|Benachrichtigung auf diesem Handy
 remind_desc|Tippe auf die Glocke und wähle eine Benachrichtigung, einen oder mehrere Kalender.

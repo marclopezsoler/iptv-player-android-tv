@@ -309,7 +309,7 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
                         val on = x.start <= now
                         val bell = c.key to x.start in set
                         Column(
-                            Modifier.width(if (on) 214.dp else 176.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
+                            (if (on) Modifier else Modifier.pointedAt("${c.key}/${x.start}", true)).width(if (on) 214.dp else 176.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
                                 if (on) nav.push(Route.Channel(c, list))
                                 else ring(c, x)
                             }.padding(horizontal = 12.dp, vertical = 10.dp),

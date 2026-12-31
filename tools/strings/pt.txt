@@ -219,31 +219,8 @@ add_to_list|Adicionar a uma lista
 new_list|Nova lista
 delete_list|Eliminar a lista “%s”?
 clear_also|Também apaga os canais que mais vê e o áudio e as legendas memorizados.
-good_to_know|É bom saber
 new_in|Novidades da versão %s
 got_it|Percebi
-learn_more|Saber mais
-how_to_use|Como usar o Stream
-tip_hold_ok|Mantenha OK premido num canal
-tip_hold|Mantenha um canal premido
-tip_hold_desc|Adicione-o aos favoritos ou a uma lista, ou oculte-o.
-tip_last|Mantenha OK premido enquanto vê
-tip_last_desc|Volte ao último canal.
-tip_own|Ao seu gosto
-tip_own_desc|O estilo e a disposição estão nas Definições.
-tip_slide|Deslize sobre a imagem
-tip_slide_desc|Lado esquerdo para o brilho, direito para o volume.
-tip_send_desc|Envie o que está a ver para o Stream na sua TV.
-help_multi_desc|Até quatro canais, filmes ou episódios ao mesmo tempo, se o seu fornecedor e este dispositivo permitirem.
-help_hear_desc|Escolha um canal para o pôr em grande, ver sozinho ou ouvir.
-help_guide_desc|Escolha um programa e o Stream avisa-o 5 minutos antes, se estiver aberto.
-help_pause|Pause a TV em direto
-help_pause_desc|Pause ou recue alguns minutos. Quanto depende do espaço livre.
-help_yours_desc|Os canais que mais vê, numa linha no Início.
-help_fav_desc|Prima o coração num filme ou série. Aparecem primeiro no Início.
-help_cats_desc|Oculte-as ou mude a ordem. As de adultos começam ocultas.
-help_free|Sem anúncios nem rastreio
-help_free_desc|O Stream não tem servidor próprio. O seu acesso é guardado cifrado neste dispositivo.
 only_player|O Stream é apenas um leitor. Adicione só o que tem o direito de ver.
 sync|Sincronizar entre dispositivos
 sync_desc|Favoritos, listas e onde ficou, pelo seu próprio Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Ainda não sincronizado
 sync_last|Última sincronização: %s
 news_sync_desc|Comece num ecrã e continue noutro, pelo seu próprio Wi-Fi. Ative nas Definições.
 news_favourites_desc|Agora aparecem primeiro em Filmes, Séries e Em direto, cada secção com os seus.
-news_next_desc|Proposto durante o último meio minuto.
 news_close_desc|Voltar no primeiro ecrã permite sair do Stream sem terminar a sessão.
-news_lists_desc|Agrupe filmes, séries e canais. Cada lista é uma linha no Início.
-news_tracks_desc|Escolha uma vez para um filme, série ou canal e o Stream lembra-se.
 pin_lock|Bloqueio por PIN
 pin_lock_desc|Bloqueie categorias, filmes, séries e canais neste dispositivo.
 pin_new|Escolha um PIN
@@ -338,7 +312,6 @@ share_show|Mostrar novamente
 share_hidden|Oculta
 place_away|Não é possível ligar. Abra o Stream nesse dispositivo; ambos têm de estar na mesma rede Wi-Fi.
 reminder_told|Lembrete definido. Aparece 5 minutos antes.
-help_guide_touch|Escolha um programa e o Stream avisa-o 5 minutos antes.
 reminders|Lembretes
 starts_at|Começa às %s
 watch|Ver
@@ -353,7 +326,6 @@ calendar_title|Adicionar lembretes a um calendário
 calendar_desc|Aparecem no calendário que escolher neste telemóvel, com um aviso 10 minutos antes. Quem puder ver esse calendário também os vê.
 calendar_none|Neste dispositivo não há um calendário onde os adicionar.
 calendar_denied|Permita o acesso ao calendário nas definições do Android.
-calendar_tv|No Stream do telemóvel, escolha um calendário nas definições. Com a sincronização ligada, os lembretes criados na TV também aparecem lá.
 remind_where|Onde avisar
 remind_phone|Notificação neste telemóvel
 remind_desc|Prima o sino e escolha uma notificação, um calendário ou vários.

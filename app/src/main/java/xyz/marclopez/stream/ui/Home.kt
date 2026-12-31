@@ -186,8 +186,8 @@ fun CoroutineScope.start(d: DockItem, app: xyz.marclopez.stream.StreamApp, nav: 
 /** One card in a plain row: wide for what was being watched and for channels, tall for the rest. */
 @Composable
 fun HomeCard(m: ScreenMemory, k: String, d: DockItem, wide: Boolean, onClick: () -> Unit, onFocus: () -> Unit = {}, initial: Boolean = false) {
-    val nav = LocalNav.current
-    if (wide || d.item.kind == Kind.LIVE) WideCard(m, k, (d.wide ?: d.frame?.path ?: d.item.poster), d.item.title, null, d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, onClick, initial, onFocus, { nav.push(if (d.item.kind == Kind.LIVE) Route.Station(d.item) else Route.Details(d.item)) })
+    val nav = LocalNav.current; val app = LocalApp.current
+    if (wide || d.item.kind == Kind.LIVE) WideCard(m, k, (d.wide ?: d.frame?.path ?: d.item.poster), d.item.title, null, d.progress?.fraction.takeIf { d.item.kind != Kind.LIVE }, onClick, initial, onFocus, { app.habits.short("holdcard"); nav.push(if (d.item.kind == Kind.LIVE) Route.Station(d.item) else Route.Details(d.item)) })
     else PosterCard(m, k, d.item, onClick, initial = initial, onFocus = onFocus)
 }
 
@@ -250,7 +250,7 @@ private fun HomeTiles(m: ScreenMemory, resume: List<DockItem>, channels: List<It
         Stage(resume.firstOrNull()?.let { it.wide ?: it.frame }, resume.firstOrNull()?.item?.poster)
         Clock(Modifier.align(Alignment.TopEnd))
         Column(Modifier.fillMaxSize().padding(top = 66.dp)) {
-            Row(Modifier.padding(horizontal = Side), Arrangement.spacedBy(16.dp)) {
+            Row(Modifier.padding(horizontal = Side).pointedAt(MENU, false), Arrangement.spacedBy(16.dp)) {
                 for ((tab, name, icon, kind) in listOf(
                     Door(Tab.LIVE, R.string.live, Ph.Tv, Kind.LIVE), Door(Tab.FILMS, R.string.films, Ph.Film, Kind.MOVIE), Door(Tab.SERIES, R.string.series, Ph.Series, Kind.SERIES),
                 )) {

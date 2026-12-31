@@ -219,31 +219,8 @@ add_to_list|Tambahkan ke daftar
 new_list|Daftar baru
 delete_list|Hapus daftar “%s”?
 clear_also|Juga menghapus channel yang paling sering ditonton serta audio dan subtitle yang diingat.
-good_to_know|Perlu diketahui
 new_in|Yang baru di %s
 got_it|Mengerti
-learn_more|Pelajari lebih lanjut
-how_to_use|Cara memakai Stream
-tip_hold_ok|Tahan OK pada saluran
-tip_hold|Tekan lama sebuah saluran
-tip_hold_desc|Tambahkan ke favorit atau daftar, atau sembunyikan.
-tip_last|Tahan OK saat menonton
-tip_last_desc|Kembali ke saluran sebelumnya.
-tip_own|Sesuai selera Anda
-tip_own_desc|Gaya dan tata letak ada di Setelan.
-tip_slide|Geser jari di atas gambar
-tip_slide_desc|Sisi kiri untuk kecerahan, kanan untuk volume.
-tip_send_desc|Kirim yang sedang ditonton ke Stream di TV Anda.
-help_multi_desc|Hingga empat saluran, film, atau episode sekaligus, jika penyedia dan perangkat ini mampu.
-help_hear_desc|Pilih saluran untuk memperbesar, menonton itu saja, atau mendengarnya.
-help_guide_desc|Pilih acara dan Stream mengingatkan 5 menit sebelumnya, jika sedang terbuka.
-help_pause|Jeda TV langsung
-help_pause_desc|Jeda atau mundur beberapa menit. Seberapa jauh tergantung ruang kosong.
-help_yours_desc|Saluran yang paling sering Anda tonton, satu baris di Beranda.
-help_fav_desc|Tekan hati pada film atau serial. Semuanya tampil pertama di Beranda.
-help_cats_desc|Sembunyikan atau ubah urutannya. Kategori dewasa tersembunyi sejak awal.
-help_free|Tanpa iklan dan pelacakan
-help_free_desc|Stream tidak punya server sendiri. Data masuk Anda disimpan terenkripsi di perangkat ini.
 only_player|Stream hanyalah pemutar. Tambahkan hanya yang berhak Anda tonton.
 sync|Sinkronkan antarperangkat
 sync_desc|Favorit, daftar, dan posisi terakhir, lewat Wi-Fi Anda sendiri
@@ -253,10 +230,7 @@ sync_never|Belum disinkronkan
 sync_last|Terakhir disinkronkan: %s
 news_sync_desc|Mulai di satu layar dan lanjutkan di layar lain, lewat Wi-Fi Anda sendiri. Aktifkan di Pengaturan.
 news_favourites_desc|Kini tampil pertama di Film, Serial, dan Live, masing-masing dengan miliknya.
-news_next_desc|Ditawarkan pada setengah menit terakhir.
 news_close_desc|Tombol Kembali di layar pertama bisa menutup Stream tanpa keluar dari akun.
-news_lists_desc|Kelompokkan film, serial, dan saluran. Setiap daftar menjadi satu baris di Beranda.
-news_tracks_desc|Pilih sekali untuk film, serial, atau saluran, Stream akan mengingatnya.
 pin_lock|Kunci PIN
 pin_lock_desc|Kunci kategori, film, serial, dan saluran di perangkat ini.
 pin_new|Pilih PIN
@@ -338,7 +312,6 @@ share_show|Tampilkan lagi
 share_hidden|Tersembunyi
 place_away|Tidak dapat terhubung. Buka Stream di perangkat itu; keduanya harus di Wi-Fi yang sama.
 reminder_told|Pengingat dipasang. Muncul 5 menit sebelumnya.
-help_guide_touch|Pilih acara dan Stream mengingatkan 5 menit sebelumnya.
 reminders|Pengingat
 starts_at|Mulai pukul %s
 watch|Tonton
@@ -353,7 +326,6 @@ calendar_title|Tambahkan pengingat ke kalender
 calendar_desc|Pengingat muncul di kalender yang Anda pilih di ponsel ini, dengan pemberitahuan 10 menit sebelumnya. Siapa pun yang dapat melihat kalender itu akan melihatnya.
 calendar_none|Tidak ada kalender di perangkat ini untuk menambahkannya.
 calendar_denied|Izinkan akses ke kalender di setelan Android.
-calendar_tv|Di Stream pada ponsel, pilih kalender di Setelan. Jika sinkronisasi aktif, pengingat dari TV juga muncul di sana.
 remind_where|Di mana Anda diingatkan
 remind_phone|Notifikasi di ponsel ini
 remind_desc|Tekan lonceng, lalu pilih notifikasi, satu kalender, atau beberapa.

@@ -219,31 +219,8 @@ add_to_list|Pridať do zoznamu
 new_list|Nový zoznam
 delete_list|Vymazať zoznam „%s“?
 clear_also|Vymaže aj najsledovanejšie kanály a zapamätaný zvuk a titulky.
-good_to_know|Dobré vedieť
 new_in|Novinky v %s
 got_it|Rozumiem
-learn_more|Ďalšie informácie
-how_to_use|Ako používať Stream
-tip_hold_ok|Podržte OK na kanáli
-tip_hold|Podržte prst na kanáli
-tip_hold_desc|Pridajte ho k obľúbeným alebo do zoznamu, alebo ho skryte.
-tip_last|Podržte OK pri sledovaní
-tip_last_desc|Vrátite sa na predchádzajúci kanál.
-tip_own|Podľa vás
-tip_own_desc|Štýl a rozloženie nájdete v Nastaveniach.
-tip_slide|Potiahnite prstom po obraze
-tip_slide_desc|Ľavá strana mení jas, pravá hlasitosť.
-tip_send_desc|Pošlite to, čo sledujete, do aplikácie Stream v televízore.
-help_multi_desc|Až štyri kanály, filmy alebo epizódy naraz, ak to zvládne váš poskytovateľ a toto zariadenie.
-help_hear_desc|Vyberte kanál, ktorý chcete zväčšiť, sledovať samostatne alebo počuť.
-help_guide_desc|Vyberte reláciu a Stream vás upozorní 5 minút vopred, ak bude otvorený.
-help_pause|Pozastavte živé vysielanie
-help_pause_desc|Pozastavte ho alebo sa vráťte o niekoľko minút. Ako ďaleko, závisí od voľného miesta.
-help_yours_desc|Kanály, ktoré sledujete najviac, v rade na obrazovke Domov.
-help_fav_desc|Stlačte srdce pri filme alebo seriáli. Na obrazovke Domov budú prvé.
-help_cats_desc|Skryte ich alebo zmeňte poradie. Tie pre dospelých sú na začiatku skryté.
-help_free|Žiadne reklamy ani sledovanie
-help_free_desc|Stream nemá vlastný server. Vaše prihlásenie je uložené zašifrované v tomto zariadení.
 only_player|Stream je len prehrávač. Pridávajte len to, na čo máte právo sa pozerať.
 sync|Synchronizácia medzi zariadeniami
 sync_desc|Obľúbené, zoznamy a kde ste skončili, cez vašu Wi-Fi
@@ -253,10 +230,7 @@ sync_never|Zatiaľ nesynchronizované
 sync_last|Posledná synchronizácia: %s
 news_sync_desc|Začnite na jednej obrazovke a pokračujte na inej cez vlastnú Wi-Fi. Zapína sa v Nastaveniach.
 news_favourites_desc|Odteraz ako prvé vo Filmoch, Seriáloch a Naživo, v každej sekcii jej vlastné.
-news_next_desc|Ponúkne sa počas poslednej polminúty.
 news_close_desc|Späť na prvej obrazovke umožní opustiť Stream bez odhlásenia.
-news_lists_desc|Zoskupte filmy, seriály a kanály. Každý zoznam je rad na obrazovke Domov.
-news_tracks_desc|Vyberte ich raz pre film, seriál alebo kanál a Stream si ich zapamätá.
 pin_lock|Zámka PIN
 pin_lock_desc|Zamknite na tomto zariadení kategórie, filmy, seriály a kanály.
 pin_new|Zvoľte PIN
@@ -338,7 +312,6 @@ share_show|Znova zobraziť
 share_hidden|Skryté
 place_away|Nedá sa pripojiť. Otvorte Stream na danom zariadení; obe musia byť v rovnakej Wi-Fi.
 reminder_told|Pripomienka nastavená. Zobrazí sa 5 minút vopred.
-help_guide_touch|Vyberte reláciu a Stream vás upozorní 5 minút vopred.
 reminders|Pripomienky
 starts_at|Začiatok o %s
 watch|Sledovať
@@ -353,7 +326,6 @@ calendar_title|Pridávať pripomienky do kalendára
 calendar_desc|Zobrazia sa v kalendári, ktorý na tomto telefóne vyberiete, s upozornením 10 minút vopred. Uvidí ich každý, kto vidí tento kalendár.
 calendar_none|V tomto zariadení nie je kalendár, do ktorého by sa dali pridať.
 calendar_denied|Povoľte prístup ku kalendáru v nastaveniach Androidu.
-calendar_tv|V Streame v telefóne vyberte v Nastaveniach kalendár. So zapnutou synchronizáciou sa tam zobrazia aj pripomienky z televízora.
 remind_where|Kde pripomenúť
 remind_phone|Upozornenie v tomto telefóne
 remind_desc|Stlačte zvonček a vyberte upozornenie, kalendár alebo viacero.

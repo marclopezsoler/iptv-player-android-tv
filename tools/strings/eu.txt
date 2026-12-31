@@ -219,31 +219,8 @@ add_to_list|Gehitu zerrenda batera
 new_list|Zerrenda berria
 delete_list|«%s» zerrenda ezabatu?
 clear_also|Gehien ikusten dituzun kanalak eta gogoratutako audioa eta azpitituluak ere ezabatzen ditu.
-good_to_know|Jakitea komeni da
 new_in|%s bertsioko berrikuntzak
 got_it|Ulertuta
-learn_more|Informazio gehiago
-how_to_use|Nola erabili Stream
-tip_hold_ok|Eduki OK sakatuta kanal batean
-tip_hold|Eduki kanal bat sakatuta
-tip_hold_desc|Gehitu gogokoetara edo zerrenda batera, edo ezkutatu.
-tip_last|Eduki OK sakatuta ikusten ari zarela
-tip_last_desc|Itzuli azken kanalera.
-tip_own|Egin zurea
-tip_own_desc|Estiloa eta antolaera Ezarpenetan daude.
-tip_slide|Irristatu hatza irudian
-tip_slide_desc|Ezkerraldea distirarako, eskuinaldea bolumenerako.
-tip_send_desc|Bidali ikusten ari zarena zure telebistako Stream-era.
-help_multi_desc|Lau kanal, film edo atal gehienez aldi berean, zure hornitzaileak eta gailu honek ahal badute.
-help_hear_desc|Aukeratu kanal bat handian jartzeko, bakarrik ikusteko edo entzuteko.
-help_guide_desc|Aukeratu saio bat eta Stream-ek 5 minutu lehenago abisatuko dizu, irekita badago.
-help_pause|Pausatu zuzeneko telebista
-help_pause_desc|Pausatu edo egin atzera minutu batzuk. Zenbat, leku librearen araberakoa da.
-help_yours_desc|Gehien ikusten dituzun kanalak, Hasierako errenkada batean.
-help_fav_desc|Sakatu bihotza film edo serie batean. Hasieran lehenak agertzen dira.
-help_cats_desc|Ezkutatu edo aldatu ordena. Helduentzakoak ezkutatuta hasten dira.
-help_free|Iragarkirik eta jarraipenik gabe
-help_free_desc|Stream-ek ez du zerbitzari propiorik. Zure sarbidea zifratuta gordetzen da gailu honetan.
 only_player|Stream erreproduzigailu bat baino ez da. Gehitu ikusteko eskubidea duzuna bakarrik.
 sync|Sinkronizatu gailuen artean
 sync_desc|Gogokoak, zerrendak eta non utzi duzun, zure Wi-Fi sarearen bidez
@@ -253,10 +230,7 @@ sync_never|Oraindik sinkronizatu gabe
 sync_last|Azken sinkronizazioa: %s
 news_sync_desc|Hasi pantaila batean eta jarraitu beste batean, zure Wi-Fi sarearen bidez. Aktibatu Ezarpenetan.
 news_favourites_desc|Orain lehenak dira Filmak, Telesailak eta Zuzenean ataletan, bakoitzak bereak.
-news_next_desc|Azken minutu erdian eskaintzen da.
 news_close_desc|Lehen pantailan Atzera sakatuta, Stream utzi dezakezu saioa itxi gabe.
-news_lists_desc|Taldekatu filmak, serieak eta kanalak. Zerrenda bakoitza Hasierako errenkada bat da.
-news_tracks_desc|Aukeratu behin film, serie edo kanal baterako, eta Stream-ek gogoratuko du.
 pin_lock|PIN bidezko blokeoa
 pin_lock_desc|Blokeatu kategoriak, filmak, telesailak eta kanalak gailu honetan.
 pin_new|Aukeratu PIN bat
@@ -338,7 +312,6 @@ share_show|Erakutsi berriro
 share_hidden|Ezkutatuta
 place_away|Ezin da konektatu. Ireki Stream gailu horretan; biek Wi-Fi berean egon behar dute.
 reminder_told|Gogorarazpena jarrita. 5 minutu lehenago agertuko da.
-help_guide_touch|Aukeratu saio bat eta Stream-ek 5 minutu lehenago abisatuko dizu.
 reminders|Gogorarazpenak
 starts_at|Hasiera: %s
 watch|Ikusi
@@ -353,7 +326,6 @@ calendar_title|Gehitu gogorarazpenak egutegi batera
 calendar_desc|Mugikor honetan aukeratzen duzun egutegian agertzen dira, 10 minutu lehenagoko abisuarekin. Egutegi hori ikus dezakeen edonork ikusten ditu.
 calendar_none|Gailu honetan ez dago haiek gehitzeko egutegirik.
 calendar_denied|Baimendu egutegirako sarbidea Android-en ezarpenetan.
-calendar_tv|Mugikorreko Stream-en, aukeratu egutegi bat Ezarpenetan. Sinkronizazioa aktibatuta, telebistan jarritakoak ere hor agertzen dira.
 remind_where|Non abisatu
 remind_phone|Jakinarazpena mugikor honetan
 remind_desc|Sakatu kanpaia eta aukeratu jakinarazpena, egutegi bat edo batzuk.

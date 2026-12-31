@@ -219,31 +219,8 @@ add_to_list|Lisa loendisse
 new_list|Uus loend
 delete_list|Kas kustutada loend „%s“?
 clear_also|Kustutab ka enim vaadatud kanalid ning meeldejäetud heli ja subtiitrid.
-good_to_know|Hea teada
 new_in|Uut versioonis %s
 got_it|Selge
-learn_more|Loe lähemalt
-how_to_use|Kuidas Streami kasutada
-tip_hold_ok|Hoia kanalil OK-nuppu all
-tip_hold|Hoia kanalit all
-tip_hold_desc|Lisa see lemmikutesse või loendisse või peida.
-tip_last|Hoia vaatamise ajal OK-nuppu all
-tip_last_desc|Hüppa tagasi eelmisele kanalile.
-tip_own|Tee enda omaks
-tip_own_desc|Stiil ja paigutus on Seadetes.
-tip_slide|Libista sõrmega pildil
-tip_slide_desc|Vasak pool heleduse, parem helitugevuse jaoks.
-tip_send_desc|Saada vaadatav teleri Streami.
-help_multi_desc|Kuni neli kanalit, filmi või osa korraga, kui teenusepakkuja ja see seade võimaldavad.
-help_hear_desc|Vali kanal, et see suureks teha, seda eraldi vaadata või kuulata.
-help_guide_desc|Vali saade ja Stream tuletab seda 5 minutit varem meelde, kui see on avatud.
-help_pause|Peata otseülekanne
-help_pause_desc|Peata või mine mõni minut tagasi. Kui kaugele, sõltub vabast ruumist.
-help_yours_desc|Enim vaadatud kanalid reas Avalehel.
-help_fav_desc|Vajuta filmi või sarja juures südant. Avalehel on need esimesed.
-help_cats_desc|Peida või muuda järjekorda. Täiskasvanute omad on alguses peidus.
-help_free|Reklaami ja jälgimiseta
-help_free_desc|Streamil pole oma serverit. Sinu sisselogimisandmed on selles seadmes krüpteeritult.
 only_player|Stream on ainult pleier. Lisa ainult seda, mida sul on õigus vaadata.
 sync|Sünkrooni seadmete vahel
 sync_desc|Lemmikud, loendid ja pooleli jäänud koht sinu enda Wi-Fi kaudu
@@ -253,10 +230,7 @@ sync_never|Pole veel sünkroonitud
 sync_last|Viimati sünkroonitud: %s
 news_sync_desc|Alusta ühel ekraanil ja jätka teisel oma Wi-Fi kaudu. Lülita sisse Seadetes.
 news_favourites_desc|Nüüd esimesena Filmide, Sarjade ja Otse all, igaühes omad.
-news_next_desc|Pakutakse viimase poole minuti jooksul.
 news_close_desc|Tagasi esimesel kuval laseb Streamist lahkuda ilma välja logimata.
-news_lists_desc|Koonda filme, sarju ja kanaleid. Iga loend on rida Avalehel.
-news_tracks_desc|Vali filmi, sarja või kanali jaoks üks kord ja Stream jätab meelde.
 pin_lock|PIN-lukk
 pin_lock_desc|Lukusta selles seadmes kategooriaid, filme, sarju ja kanaleid.
 pin_new|Vali PIN
@@ -338,7 +312,6 @@ share_show|Näita jälle
 share_hidden|Peidetud
 place_away|Ühendust ei saa. Ava Stream selles seadmes; mõlemad peavad olema samas Wi-Fi-võrgus.
 reminder_told|Meeldetuletus seatud. See ilmub 5 minutit varem.
-help_guide_touch|Vali saade ja Stream tuletab seda 5 minutit varem meelde.
 reminders|Meeldetuletused
 starts_at|Algab kell %s
 watch|Vaata
@@ -353,7 +326,6 @@ calendar_title|Lisa meeldetuletused kalendrisse
 calendar_desc|Need ilmuvad selles telefonis valitud kalendrisse, teavitus tuleb 10 minutit varem. Neid näeb igaüks, kes seda kalendrit näeb.
 calendar_none|Selles seadmes pole kalendrit, kuhu neid lisada.
 calendar_denied|Luba juurdepääs kalendrile Androidi seadetes.
-calendar_tv|Vali telefonis Streami seadetes kalender. Kui sünkroonimine on sees, ilmuvad sinna ka teleris seatud meeldetuletused.
 remind_where|Kus meelde tuletada
 remind_phone|Teavitus selles telefonis
 remind_desc|Vajuta kella ja vali teavitus, kalender või mitu.
