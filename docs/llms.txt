@@ -30,7 +30,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Past programmes: Watch what has already been on, where your provider offers it.
 - Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
 - Smooth motion: Matches the TV's refresh rate to the video.
-- Several profiles: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.
+- Several sources: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.
 - Your categories: Hide or reorder them. Adult ones start hidden.
 - Updates by itself: Turn it on once, and new versions install while you are not watching. Off until you do. Some devices still ask before installing. By hand, a card shows you every step.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
@@ -62,11 +62,11 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.1.1, 2026-12-31, SHA-256 f197bda3d70af239465cd57099b3c383ab02fc4c6f2b12545fe247bb4212f772)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.1.2, 2026-12-31, SHA-256 b56d1ce04129191d5e59df747c971e88aa373f453412b16da9afd613b2820db5)
 
 ## How to connect
 
-Open Stream and choose one of five ways in. Add more later in Settings: each one is a separate profile.
+Open Stream and choose one of five ways in. Add more later in Settings: each one is a separate source.
 
 - Free channels: No account and no details. Choose a country and its TV and radio load.
 - Xtream Codes: For a paid service. Your provider gives you three things: server address, username and password. Type them as they are, for example tv.example.com:8080.
