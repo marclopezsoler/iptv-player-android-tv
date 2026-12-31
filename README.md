@@ -133,7 +133,8 @@ A new device greets you with a ball in 3D glasses beside the menu. Press it for 
 - **It takes you there.** The app opens the real screen, darkens the rest and rings the button it is talking about. For keys nobody finds alone, such as holding OK for the last channel, it waits until you try.
 - **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. The app looks at the catalogue on the device and asks nobody.
 - **Once per device.** After the tour, or if you say no, the ball leaves the menu for good. It stays in Settings > Help, with every topic, as often as you like.
-- **Close it any time** with Back or the cross. On a TV, press Up from the first line of a list to reach the cross.
+- **No step is left out.** If a step cannot be shown, because a channel does not play or the account allows no second picture, the ball tells it on a plain background. Each step has a button back to the one before.
+- **Close it any time** with the remote's Back or the cross. On a TV, press Up from the first line of a list to reach the cross.
 - **Hints.** If you go the long way round three times, the ball tells you the shorter one: each hint once, at most one a day, never over a video. Turn them off in Settings > Help.
 - Updating from an older version? The ball stands in the menu once for you too, without a greeting.
 - What you play during the tour does not appear in your history.

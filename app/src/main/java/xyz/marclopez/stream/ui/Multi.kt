@@ -117,7 +117,9 @@ fun MultiScreen(start: List<Pick>) {
 
     // Opened by the ball to show something: that is not watching.
     val helper = LocalHelper.current
-    val guided = remember { helper?.step?.at == Spot.MULTI && nav.stack.lastOrNull() === helper.place }
+    val here = remember { nav.stack.lastOrNull() }
+    val guided = remember { helper?.step?.at == Spot.MULTI && here === helper.place }
+    if (guided) LaunchedEffect(tiles.any { it.engine.problem != null }) { if (tiles.any { it.engine.problem != null }) helper?.failed(here) }
     // The others go silent first: whoever still holds the sound when another asks for it is paused by Android.
     fun listen(t: Tile?) { heard = t; tiles.forEach { if (it !== t) it.engine.loud(false) }; t?.engine?.loud(true) }
     fun save(t: Tile) {
@@ -186,7 +188,7 @@ fun MultiScreen(start: List<Pick>) {
             if (tiles.size == 1) over = Over.MENU else teach++
         } finally { gap = null; adding = false }
     }
-    LaunchedEffect(Unit) { start.forEach { add(it, null) }; if (tiles.isEmpty()) over = Over.PICK else if (start.size > 1 && over == Over.MENU) over = Over.NONE }
+    LaunchedEffect(Unit) { start.forEach { add(it, null) }; if (tiles.isEmpty() && guided) helper?.failed(here); if (tiles.isEmpty()) over = Over.PICK else if (start.size > 1 && over == Over.MENU) over = Over.NONE }
     DisposableEffect(Unit) {
         val s = Showing({ tiles.isNotEmpty() }, { tiles.map { Pick(it.item, it.episode, if (it.live) null else it.engine.player.currentPosition) } }) { scope.launch { if (over == Over.MENU) over = Over.NONE; add(it, null) } }
         app.showing = s

@@ -107,7 +107,7 @@ fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
     LaunchedEffect(s) {
         if (s !is Shown.Walk) return@LaunchedEffect
         val at = step?.at ?: return@LaunchedEffect
-        if (p == null) return@LaunchedEffect helper.fail()
+        if (p == null || helper.plain) return@LaunchedEffect helper.fail()
         val to = app.repo.dao.routeTo(at, s.help, p, System.currentTimeMillis()) { runCatching { withTimeoutOrNull(LOST_PLAYING) { app.repo.detail(p, it) } } } ?: return@LaunchedEffect helper.fail()
         // Something to jump back to, for whoever has not changed channel yet.
         if (to is Route.Channel && app.lastChannel(to.channel) == null) to.list.firstOrNull { it.key != to.channel.key }?.let { app.watched(Route.Channel(it, to.list)) }
@@ -124,9 +124,11 @@ fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
     val spot = helper.spot
     val ready = helper.ready
     val lit by animateFloatAsState(if (ready && !helper.done) 1f else 0f, label = "lit")
-    val free = Hand.touch && ready && helper.step?.act.let { it != null && it != Try.NONE }
+    val free = Hand.touch && ready && !helper.plain && helper.step?.act.let { it != null && it != Try.NONE }
     Box(
         Modifier.fillMaxSize().then(if (free) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { } }).drawBehind {
+            // Nothing to look at, so nothing is seen.
+            if (helper.plain) return@drawBehind drawRect(Ink.ground)
             val hole = spot?.inflate(4.dp.toPx())?.let { RoundRect(it, CornerRadius(minOf(16.dp.toPx(), it.height / 2))) }
             val all = Path().apply { fillType = PathFillType.EvenOdd; addRect(Rect(0f, 0f, size.width, size.height)); if (hole != null) addRoundRect(hole) }
             drawPath(all, Color.Black.copy(alpha = (if (s == Shown.Bye || s is Shown.Tip || s is Shown.Walk && step?.key == null) .35f else .72f) * lit))
@@ -134,13 +136,13 @@ fun HelperCard(helper: Helper, held: Boolean, p: Profile?) {
         },
     ) {
         if (!Hand.touch) Box(Modifier.focusRequester(self).focusable())
-        if (ready && !helper.done) Beside(spot, s) { Appear(s, dy = 8.dp, millis = 200) { Card(helper, s) } }
+        if (ready && !helper.done) Beside(spot, s, helper.plain) { Appear(s, dy = 8.dp, millis = 200) { Card(helper, s) } }
     }
 }
 
 /** Next to [spot], on the side with room for it; without one in the middle, or on a phone near the thumb. Held sideways, both its sides stay free: that is where to slide and tap. */
 @Composable
-private fun Beside(spot: Rect?, s: Shown, content: @Composable () -> Unit) = Layout(content, Modifier.fillMaxSize().then(if (Hand.touch) Modifier.safeDrawingPadding() else Modifier)) { all, c ->
+private fun Beside(spot: Rect?, s: Shown, plain: Boolean, content: @Composable () -> Unit) = Layout(content, Modifier.fillMaxSize().then(if (Hand.touch) Modifier.safeDrawingPadding() else Modifier)) { all, c ->
     val edge = (if (Hand.phone) 14.dp else 34.dp).roundToPx(); val gap = 26.dp.roundToPx()
     val card = all.first().measure(c.copy(minWidth = 0, minHeight = 0, maxWidth = if (Hand.phone) minOf(c.maxWidth - 2 * edge, 400.dp.roundToPx()) else 360.dp.roundToPx(), maxHeight = c.maxHeight - 2 * edge))
     layout(c.maxWidth, c.maxHeight) {
@@ -149,6 +151,7 @@ private fun Beside(spot: Rect?, s: Shown, content: @Composable () -> Unit) = Lay
         fun inX(x: Float) = x.toInt().coerceIn(edge, maxOf(edge, c.maxWidth - edge - card.width))
         fun inY(y: Float) = y.toInt().coerceIn(edge, maxOf(edge, c.maxHeight - edge - card.height))
         when {
+            r == null && plain -> card.place((c.maxWidth - card.width) / 2, (c.maxHeight - card.height) / 2)
             r == null -> card.place((c.maxWidth - card.width) / 2, if (Hand.phone) c.maxHeight - card.height - 74.dp.roundToPx() else if (s is Shown.Walk || s is Shown.Tip) c.maxHeight - card.height - edge else (c.maxHeight - card.height) / 2)
             r.bottom + gap + card.height + edge <= c.maxHeight -> card.place(inX(r.center.x - card.width / 2), (r.bottom + gap).toInt())
             r.top - gap - card.height >= edge -> card.place(inX(r.center.x - card.width / 2), (r.top - gap - card.height).toInt())
@@ -185,13 +188,13 @@ private fun Card(helper: Helper, s: Shown) {
                 Shown.Menu -> Rows(helper, helper.rows.map { stringResource(if (it == "tour") R.string.show_me else if (it == "news") R.string.whats_new else topicName(it)) })
                 is Shown.Topic -> Rows(helper, helper.helps(s.id).map { stringResource(it.title) })
                 else -> {
-                    val names = when (s) {
+                    val names: List<Int> = when (s) {
                         Shown.Greet -> listOf(R.string.show_me, R.string.not_now)
-                        is Shown.Walk -> listOf(if (s.last) R.string.step_done else R.string.step_next, R.string.step_close)
+                        is Shown.Walk -> helper.buttons.map { if (it == "prev") R.string.back else if (it == "close") R.string.step_close else if (s.last) R.string.step_done else R.string.step_next }
                         is Shown.Tip -> listOf(R.string.show_this, R.string.got_it)
                         else -> listOf(R.string.got_it)
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { names.forEachIndexed { n, t -> Button(helper, n, stringResource(t), Modifier) } }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { names.forEachIndexed { n, t -> Button(helper, n, stringResource(t), Modifier) } }
                 }
             }
         }

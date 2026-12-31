@@ -196,10 +196,10 @@ class HelperTest {
 
     private val spot = androidx.compose.ui.geometry.Rect(10f, 10f, 50f, 30f)
 
-    @Test fun aStepWithoutItsButtonIsSkipped() {
+    @Test fun aStepWithoutItsButtonIsToldOnItsOwn() {
         val h = helper(); h.tour(everything); val first = (h.now as Shown.Walk).help
         clock += LOST - 100; h.lost(); assertEquals("still looking", first, (h.now as Shown.Walk).help); assertFalse(h.ready)
-        clock += 200; h.lost(); assertEquals(1, (h.now as Shown.Walk).at)
+        clock += 200; h.lost(); assertEquals("nothing is left out", 0, (h.now as Shown.Walk).at); assertTrue(h.ready); assertTrue(h.plain)
     }
 
     @Test fun aButtonThatIsThereStays() {
@@ -269,8 +269,8 @@ class HelperTest {
         clock += 6000; h.lost(); assertTrue(h.ready)
     }
 
-    @Test fun whatCannotBeShownIsSkippedOnlyInTheTour() {
-        val t = helper(); t.tour(everything); val first = t.at; t.fail(); assertNotEquals(first, t.at)
+    @Test fun whatCannotBeShownIsStillTold() {
+        val t = helper(); t.tour(everything); val first = t.at; t.fail(); assertEquals("nothing is left out", first, t.at); assertTrue(t.plain)
         val h = asked("multi"); h.fail(); assertEquals("multi", h.at); assertTrue(h.ready)
     }
 
@@ -434,5 +434,53 @@ class HelperTest {
     @Test fun onAPhoneEveryCardHasOneExceptTheGoodbye() {
         nav.reset(Route.Main); val h = helper(touch = true); h.tour(everything); assertTrue(h.cross); h.press(CROSS); assertEquals(Shown.Bye, h.now); assertFalse(h.cross)
         val tv = helper(); tv.tour(everything); assertFalse("it has a button to close", tv.cross)
+    }
+
+    // What cannot be shown is told all the same
+
+    private fun Helper.goTo(id: String) { while ((now as Shown.Walk).help.id != id) next() }
+    private val live = Route.Channel(item("c", Kind.LIVE), emptyList())
+
+    @Test fun aPlayerThatFailsLeavesOutNoStep() {
+        nav.reset(Route.Main); val h = helper(); h.tour(everything); h.goTo("zap"); h.visit(live); h.moved(); assertTrue(h.waiting)
+        h.failed(h.place); h.moved()
+        assertEquals("zap", h.at); assertTrue(h.plain); assertTrue(h.ready); assertFalse("there is nothing to try it on", h.waiting)
+        assertEquals("the failed player is gone", Route.Main, nav.top.route)
+        h.next(); assertEquals("last", h.at); assertTrue("it is not tried again", h.plain)
+        h.goTo("station"); assertFalse("another screen may well work", h.plain)
+    }
+
+    @Test fun aPlayerOnItsWayOutFailsNothing() {
+        nav.reset(Route.Main); val h = helper(); h.tour(everything); h.goTo("zap"); h.visit(live); val old = h.place
+        h.goTo("look"); h.visit(Route.Settings); h.failed(old); assertFalse(h.plain); assertEquals(Route.Settings, nav.top.route)
+    }
+
+    @Test fun aScreenThatClosesItselfDoesNotEndTheHelp() {
+        nav.reset(Route.Main); val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "multi" }); h.visit(live); h.moved()
+        nav.pop(); h.moved(); assertEquals("multi", h.at); assertTrue(h.plain)
+        h.next(); assertEquals("multibig", h.at); assertFalse("closing is not failing", h.plain)
+    }
+
+    @Test fun aNewTourTriesEverythingAgain() {
+        nav.reset(Route.Main); val h = helper(); h.tour(everything); h.goTo("zap"); h.visit(live); h.failed(h.place); h.close(); h.close()
+        h.tour(everything); h.goTo("zap"); assertFalse(h.plain)
+    }
+
+    // Back to the step before
+
+    @Test fun eachStepLeadsBackToTheOneBefore() {
+        val h = helper(); h.tour(everything); assertEquals(listOf("next", "close"), h.buttons)
+        h.next(); assertEquals(listOf("next", "prev", "close"), h.buttons); assertEquals(0, h.chosen)
+        h.next(); h.press(1); assertEquals(1, (h.now as Shown.Walk).at); assertEquals("once more goes on back", 1, h.chosen)
+        h.press(1); assertEquals(0, (h.now as Shown.Walk).at); assertEquals(0, h.chosen)
+        h.next(); h.press(2); assertEquals(Shown.Bye, h.now)
+    }
+
+    @Test fun aRemoteReachesEveryButton() {
+        val h = helper(); h.menu(everything); h.show(HELPS.first { it.id == "sync" }); assertEquals(3, h.buttons.size)
+        fun go(k: Int) { h.key(press(k), false); h.key(press(k, android.view.KeyEvent.ACTION_UP), false) }
+        val right = android.view.KeyEvent.KEYCODE_DPAD_RIGHT; val left = android.view.KeyEvent.KEYCODE_DPAD_LEFT
+        go(right); assertEquals(1, h.chosen); go(right); assertEquals(2, h.chosen); go(right); assertEquals(2, h.chosen); go(left); assertEquals(1, h.chosen)
+        go(android.view.KeyEvent.KEYCODE_DPAD_UP); assertEquals(0, h.chosen); go(android.view.KeyEvent.KEYCODE_DPAD_DOWN); assertEquals(1, h.chosen)
     }
 }

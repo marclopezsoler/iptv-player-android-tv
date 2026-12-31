@@ -97,7 +97,8 @@ fun PlayerScreen(initial: Route) {
     val state = remember { booleanArrayOf(taken != null, false) }
     // Opened by the ball to show something: that is not watching, and leaves no trace.
     val helper = LocalHelper.current
-    val guided = remember { helper?.step?.at?.plays == true && nav.stack.lastOrNull() === helper.place }
+    val here = remember { nav.stack.lastOrNull() }
+    val guided = remember { helper?.step?.at?.plays == true && here === helper.place }
     val player = engine.player
     var route by remember { mutableStateOf(initial) }
     var playable by remember { mutableStateOf<Playable?>(null) }
@@ -235,7 +236,7 @@ fun PlayerScreen(initial: Route) {
     }
     val pointed = helper?.step?.takeIf { guided && it.at.plays }
     LaunchedEffect(pointed) { if (pointed != null) panel = if (pointed.key != null) Panel.CONTROLS else Panel.NONE }
-    LaunchedEffect(pointed, engine.problem) { if (pointed != null && engine.problem != null) helper.fail() }
+    LaunchedEffect(pointed, engine.problem) { if (pointed != null && engine.problem != null) helper.failed(here) }
     LaunchedEffect(panel, touched, engine.playing) {
         if (pointed?.key == null) if ((panel == Panel.CONTROLS && engine.playing) || panel == Panel.INFO || panel == Panel.SEEK) { delay(if (panel == Panel.SEEK) 2500 else 5000); panel = Panel.NONE }
     }

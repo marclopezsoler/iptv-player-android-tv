@@ -75,24 +75,30 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     val cross get() = now == Shown.Menu || now is Shown.Topic || touch && now != null && now != Shown.Bye
     fun helps(topic: String) = all.filter { it.topic == topic }
 
-    private fun open(s: Shown) { if (now == null) before = nav.stack.toList(); own = nav.stack.lastOrNull(); now = s; chosen = 0; shownAt = clock(); places.clear(); alone = false; found = false; done = false; pressing = false }
+    private fun open(s: Shown) {
+        if (now == null) { before = nav.stack.toList(); broken.clear() }
+        own = nav.stack.lastOrNull(); now = s; chosen = 0; shownAt = clock(); places.clear(); plain = step?.at in broken; found = false; done = false; pressing = false
+    }
 
     private val places = mutableStateMapOf<String, Rect>()
-    private var alone by mutableStateOf(false)
+    /** The step cannot be shown, so it is only told, with nothing behind its card. */
+    var plain by mutableStateOf(false); private set
+    /** Screens that failed. They are not tried again until the help is opened anew. */
+    private val broken = HashSet<Spot>()
     /** Where the thing to point at is on screen. Of several, the topmost. */
     val spot: Rect? get() = target?.let { places[it] }
     /** Which one that is. */
     val target: String? get() = places.entries.minWithOrNull(compareBy({ it.value.top }, { it.value.left }))?.key
     private var found by mutableStateOf(false)
     /** Whether the card can be shown: its place is known, or it has none. */
-    val ready get() = step?.key == null || found || alone
+    val ready get() = step?.key == null || found || plain
     val patience get() = if (step?.at?.plays == true) LOST_PLAYING else LOST
 
     /** The viewer did what the step asks for. What came of it stays in view for a moment. */
     var done by mutableStateOf(false); private set
     private var pressing = false
     /** Whether the viewer is to try it now. */
-    val waiting get() = now is Shown.Walk && !done && step?.act.let { it != null && it != Try.NONE }
+    val waiting get() = now is Shown.Walk && !done && !plain && step?.act.let { it != null && it != Try.NONE }
     fun did(act: Try) { if (waiting && step?.act == act) done = true }
     /** Whether the button called [key] is the one to point at. [held]: holding it does something. */
     fun wants(key: String, held: Boolean): Boolean {
@@ -101,10 +107,12 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     }
     fun report(key: String, at: Rect) { if (at.width > 0 && at.height > 0) { places[key] = at; found = true } else places.remove(key) }
     fun gone(key: String) { places.remove(key) }
-    /** Its button did not turn up in time. The tour goes on without it; what was asked for is told all the same. */
-    fun lost() { val s = now as? Shown.Walk ?: return; if (!ready && clock() - shownAt >= patience) fail() }
-    /** It cannot be shown here. */
-    fun fail() { val s = now as? Shown.Walk ?: return; if (s.tour) next() else alone = true }
+    /** Its button did not turn up in time. */
+    fun lost() { if (now !is Shown.Walk) return; if (!ready && clock() - shownAt >= patience) fail() }
+    /** It cannot be shown here. It is told all the same: no step is left out. What was opened for it goes. */
+    fun fail() { if (now !is Shown.Walk) return; plain = true; done = false; pressing = false; back(); place = null; kind = null; own = nav.stack.lastOrNull() }
+    /** The screen [from] cannot do what it was opened for. One that is only on its way out has no say. */
+    fun failed(from: Entry?) { val at = step?.at ?: return; if (from != null && from === place && at == kind) { broken += at; fail() } }
     /** The screen the step is on. */
     var place: Entry? = null; private set
     private var kind: Spot? = null
@@ -125,11 +133,13 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     private var own: Entry? = null
     /**
      * Another screen is on top now. If neither the ball nor what the viewer was asked to try has opened it, it is something else, such as
-     * a reminder's channel or a film from the phone: the ball steps aside and takes nothing back.
+     * a reminder's channel or a film from the phone: the ball steps aside and takes nothing back. If the screen it opened has only closed
+     * itself, the ball goes on without it.
      */
     fun moved() {
         val top = nav.stack.lastOrNull()
         if (now == null || top === own) return
+        if (now is Shown.Walk && own === place && before.orEmpty().any { it === top }) return fail()
         if (now is Shown.Walk && step?.act == Try.HOLD && top?.route.let { it is Route.Details || it is Route.Station }) return
         drop()
     }
@@ -144,6 +154,10 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
     fun show(h: Help) { val l = helps(h.topic).ifEmpty { listOf(h) }; open(Shown.Walk(l, l.indexOf(h).coerceAtLeast(0), false)) }
     fun tell(h: Help, has: Has) { this.has = has; if (h in helps(has, touch)) open(Shown.Tip(h)) }
     fun next() { val s = now as? Shown.Walk ?: return; if (!s.last) open(s.copy(at = s.at + 1)) else if (s.tour) leave() else end() }
+    /** The step before. Its button stays chosen, for whoever wants to go back further. */
+    fun prev() { val s = now as? Shown.Walk ?: return; if (s.at > 0) { open(s.copy(at = s.at - 1)); if (s.at > 1) chosen = 1 } }
+    /** The buttons of a step, in order. */
+    val buttons: List<String> get() = (now as? Shown.Walk)?.let { listOfNotNull("next", "prev".takeIf { _ -> it.at > 0 }, "close") }.orEmpty()
     fun no() = leave()
     /** One step back: from a topic to all of them, otherwise out. */
     fun out() = if (now is Shown.Topic) open(Shown.Menu) else close()
@@ -169,7 +183,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
             Shown.Greet -> if (n == 0) has?.let(::tour) ?: leave() else no()
             Shown.Menu -> when (val r = rows.getOrNull(n)) { null -> Unit; "tour" -> has?.let(::tour); "news" -> { end(); onNews() }; else -> topic(r) }
             is Shown.Topic -> helps(s.id).getOrNull(n)?.let(::show)
-            is Shown.Walk -> if (n == 0) next() else close()
+            is Shown.Walk -> when (buttons.getOrNull(n)) { "next" -> next(); "prev" -> prev(); "close" -> close() }
             is Shown.Tip -> if (n == 0) show(s.help) else close()
             Shown.Bye -> close()
             null -> Unit
@@ -188,7 +202,7 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
         }
         if (e.key == swallow) return true // still held
         val s = now ?: return false
-        if (ready && s is Shown.Walk) when (step?.act) {
+        if (ready && !plain && s is Shown.Walk) when (step?.act) {
             Try.HOLD -> if (center && (pressing || !done)) { if (e.nativeKeyEvent.repeatCount == 0) pressing = true; return !pressing }
             Try.UP_DOWN -> if (e.key == Key.DirectionUp || e.key == Key.DirectionDown) return false
             Try.LEFT -> if (e.key == Key.DirectionLeft) return false
@@ -201,9 +215,10 @@ class Helper(private val prefs: Prefs, private val nav: Navigator, private val t
             // It may have appeared in the very moment OK was pressed for something else.
             Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> if (clock() - shownAt > 600) press(chosen)
             Key.Back, Key.Escape -> out()
-            Key.DirectionUp -> if (list) chosen = (chosen - 1).coerceAtLeast(CROSS)
-            Key.DirectionDown -> if (list) chosen = (chosen + 1).coerceAtMost(rows.lastIndex)
-            Key.DirectionLeft, Key.DirectionRight -> if (!list && s != Shown.Bye) chosen = if ((e.key == Key.DirectionRight) != rtl) 1 else 0
+            // Up and down reach the buttons of a step too: left and right may be what it wants tried.
+            Key.DirectionUp -> if (list) chosen = (chosen - 1).coerceAtLeast(CROSS) else if (s is Shown.Walk) chosen = (chosen - 1).coerceAtLeast(0)
+            Key.DirectionDown -> if (list) chosen = (chosen + 1).coerceAtMost(rows.lastIndex) else if (s is Shown.Walk) chosen = (chosen + 1).coerceAtMost(buttons.lastIndex)
+            Key.DirectionLeft, Key.DirectionRight -> if (!list && s != Shown.Bye) chosen = (chosen + if ((e.key == Key.DirectionRight) != rtl) 1 else -1).coerceIn(0, if (s is Shown.Walk) buttons.lastIndex else 1)
             Key.Tab -> Unit
             else -> return false
         }
