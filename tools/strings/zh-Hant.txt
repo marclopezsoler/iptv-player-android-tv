@@ -610,3 +610,14 @@ h_save_ph|此按鈕可將影片或單集儲存到手機，沒有網路也能觀�
 h_backup_tv|如果頻道無法播放，Stream 會切換到同一頻道的其他畫質或其他來源，並告訴你。你可以在這裡選擇先試哪一種。
 h_radio|關閉螢幕聽廣播
 h_radio_ph|開啟一個電台，然後關閉螢幕，廣播會繼續播放。你可以在鎖定畫面或用耳機暫停。
+record_where|在哪裡錄製
+record_will|將會錄製
+record_cancel|取消錄製
+record_list|預定的錄製
+record_there|%s 會錄製。請讓它保持開機並連線。
+record_there_one|這個來源只允許一個連線：在那邊錄製時，這裡無法觀看它的任何內容。
+record_unknown|%s 上沒有這個頻道
+record_silent|%s 沒有回應。它必須開機，並裝有最新的 Stream。
+record_stopped|錄製已停止
+saved_list|已儲存
+h_recordrow|節目旁的圓形按鈕可以錄製它，在這裡或在與你同步的另一台裝置上。所有預定的錄製都在頻道旁的同一份清單裡。

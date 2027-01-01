@@ -48,7 +48,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val http: OkHttpClient by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
     /** Pictures have their own queue, or a slow server would show them five at a time. */
     private val pictures by lazy { http.newBuilder().dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = xyz.marclopez.stream.ui.PICTURES_AT_ONCE }).build() }
-    private val secrets by lazy { KeystoreSecrets(this) }
+    internal val secrets by lazy { KeystoreSecrets(this) }
     private val db by lazy { Db.open(this, secrets) }
     private val _opened = MutableStateFlow<Boolean?>(null)
     /** Whether the database is open. False when the device has no space even for that, null until it is known. */
@@ -72,6 +72,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     } }) }
     val prefs by lazy { Prefs(this) }
     val keeper by lazy { Keeper(this) }
+    val plans by lazy { Plans(this) }
     val moving by lazy { Moving(db, secrets, filesDir, prefs, { spoken().getString(R.string.my_files) }, { spoken().getString(R.string.viewer_main) }) }
     val mover by lazy { xyz.marclopez.stream.share.Mover(this, nearby) }
     /** When Android's own window for choosing a file was opened. Going there is not leaving, unless it takes long. */
@@ -123,7 +124,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         if (!item.adult) scope.launch { if (!repo.dao.isPrivate(item.profileId, item.kind, item.key)) prefs.searched(profile, text) }
     }
     val updates by lazy { Updates(this, http).also { it.tried = { v -> prefs.updating = v.orEmpty() } } }
-    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) { xyz.marclopez.stream.ui.Hand.fingers(this) }.also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.people = { repo.people.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
+    val nearby: xyz.marclopez.stream.share.Nearby by lazy { xyz.marclopez.stream.share.Nearby(this, secrets) { xyz.marclopez.stream.ui.Hand.fingers(this) }.also { n -> n.lender = { lending.takeIf { !prefs.closed } }; n.tapes = { plans.desk.takeIf { !prefs.closed } }; n.people = { repo.people.takeIf { !prefs.closed } }; n.left = { peer -> scope.launch { lending.left(peer) } } } }
     private val lending: xyz.marclopez.stream.share.Lending by lazy { xyz.marclopez.stream.share.Lending(repo, { spoken().getString(R.string.my_files) }, { !prefs.closed && (front || prefs.shareClosed) }) { p -> if (!prefs.closed) refresh(p, force = true) } }
     /** Stream is on the screen. */
     var front by mutableStateOf(false)
@@ -219,6 +220,9 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         begin { gate }
         // What was left unfinished goes on, and so does a recording that should have begun.
         begin { snapshotFlow { front to prefs.closed }.collect { (here, closed) -> if (here && !closed) keeper.settle() } }
+        // What the other devices will record shows in the guide here too.
+        begin { snapshotFlow { nearby.trusted.filter { it.sync }.map { it.id }.takeIf { front && !prefs.closed }.orEmpty() }.collectLatest { l -> if (l.isNotEmpty()) { delay(2500); while (true) { plans.look(true); delay(180_000) } } } }
+        begin { plans.tell() }
         begin { Upkeep.settle(this@StreamApp, prefs.autoUpdate); snapshotFlow { front to prefs.closed }.collect { (here, closed) ->
             if (!here && renewLater) { renewLater = false; Upkeep.soon(this@StreamApp, 60_000L) }
             // The daily look may always fall while the session is closed.

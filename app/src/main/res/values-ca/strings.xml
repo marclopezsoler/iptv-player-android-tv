@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Si un canal deixa de funcionar, Stream canvia al mateix en una altra qualitat o en una altra font, i t’avisa. Aquí tries què prova primer.</string>
     <string name="h_radio">Ràdio amb la pantalla apagada</string>
     <string name="h_radio_ph">Posa una emissora i apaga la pantalla: continua sonant. Posa-la en pausa des de la pantalla de bloqueig o els auriculars.</string>
+    <string name="record_where">On enregistrar</string>
+    <string name="record_will">S’enregistrarà</string>
+    <string name="record_cancel">Cancel·la l’enregistrament</string>
+    <string name="record_list">Enregistraments previstos</string>
+    <string name="record_there">%s ho enregistrarà. Deixa’l encès i connectat.</string>
+    <string name="record_there_one">Aquesta font permet una sola connexió: mentre s’enregistra allà, aquí no en pots veure res.</string>
+    <string name="record_unknown">%s no té aquest canal</string>
+    <string name="record_silent">%s no respon. Ha d’estar encès i amb l’última versió de Stream.</string>
+    <string name="record_stopped">Enregistrament aturat</string>
+    <string name="saved_list">Desat</string>
+    <string name="h_recordrow">El botó rodó al costat d’un programa l’enregistra, aquí o en un altre dispositiu amb què sincronitzes. Tot el que està previst és en una llista, a En directe.</string>
 </resources>

@@ -610,3 +610,14 @@ h_save_ph|Aquest botó desa una pel·lícula o episodis al mòbil, per mirar-los
 h_backup_tv|Si un canal deixa de funcionar, Stream canvia al mateix en una altra qualitat o en una altra font, i t’avisa. Aquí tries què prova primer.
 h_radio|Ràdio amb la pantalla apagada
 h_radio_ph|Posa una emissora i apaga la pantalla: continua sonant. Posa-la en pausa des de la pantalla de bloqueig o els auriculars.
+record_where|On enregistrar
+record_will|S’enregistrarà
+record_cancel|Cancel·la l’enregistrament
+record_list|Enregistraments previstos
+record_there|%s ho enregistrarà. Deixa’l encès i connectat.
+record_there_one|Aquesta font permet una sola connexió: mentre s’enregistra allà, aquí no en pots veure res.
+record_unknown|%s no té aquest canal
+record_silent|%s no respon. Ha d’estar encès i amb l’última versió de Stream.
+record_stopped|Enregistrament aturat
+saved_list|Desat
+h_recordrow|El botó rodó al costat d’un programa l’enregistra, aquí o en un altre dispositiu amb què sincronitzes. Tot el que està previst és en una llista, a En directe.

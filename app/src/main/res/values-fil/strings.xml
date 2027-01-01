@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Kung hindi na gumana ang isang channel, lilipat ang Stream sa parehong channel sa ibang quality o mula sa ibang source, at sasabihin ito sa iyo. Dito mo pipiliin kung ano ang una nitong susubukan.</string>
     <string name="h_radio">Radyo habang patay ang screen</string>
     <string name="h_radio_ph">Magpatugtog ng istasyon at patayin ang screen: tuloy pa rin ang tugtog. I-pause ito mula sa lock screen o sa headphones mo.</string>
+    <string name="record_where">Saan ire-record</string>
+    <string name="record_will">Ire-record</string>
+    <string name="record_cancel">Kanselahin ang recording</string>
+    <string name="record_list">Mga nakaplanong recording</string>
+    <string name="record_there">Ire-record ito ng %s. Iwanan itong bukas at nakakonekta.</string>
+    <string name="record_there_one">Isang koneksyon lang ang pinapayagan ng source na ito: habang nagre-record doon, wala kang mapapanood mula rito.</string>
+    <string name="record_unknown">Wala sa %s ang channel na ito</string>
+    <string name="record_silent">Hindi sumagot ang %s. Dapat bukas ito at may pinakabagong Stream.</string>
+    <string name="record_stopped">Itinigil ang recording</string>
+    <string name="saved_list">Naka-save</string>
+    <string name="h_recordrow">Ang bilog na button sa tabi ng programa ang nagre-record nito, dito o sa ibang device na naka-sync. Nasa isang listahan malapit sa mga channel ang lahat ng nakaplano.</string>
 </resources>

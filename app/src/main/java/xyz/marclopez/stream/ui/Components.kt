@@ -236,12 +236,13 @@ fun Bar(fraction: Float, modifier: Modifier = Modifier, height: Dp = 4.dp, color
 fun Modifier.tap(onLongClick: (() -> Unit)? = null, onClick: () -> Unit) = if (Hand.touch) combinedClickable(remember { MutableInteractionSource() }, null, onLongClick = onLongClick, onClick = onClick) else this
 
 @Composable
-fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Unit, modifier: Modifier = Modifier, initial: Boolean = false, onFocus: () -> Unit = {}) {
+fun PosterCard(memory: ScreenMemory, key: String, item: Item, onClick: () -> Unit, modifier: Modifier = Modifier, initial: Boolean = false, under: String? = null, onFocus: () -> Unit = {}) {
     var focused by remember { mutableStateOf(false) }
     Column(modifier.width(118.dp).tap(onClick = onClick).onFocusChanged { focused = it.hasFocus }) {
         Focusable(memory, key, onClick, initial = initial, onFocus = onFocus) { Picture(item.poster, item.title, Modifier.fillMaxWidth().aspectRatio(2f / 3)) }
         Spacer(Modifier.height(10.dp))
         Words(item.title, style = Type.small, color = if (focused) Ink.text else Ink.soft)
+        if (under != null) Text(under, Modifier.padding(top = 1.dp), style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

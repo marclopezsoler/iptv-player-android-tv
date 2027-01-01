@@ -52,6 +52,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.of
+import xyz.marclopez.stream.on
 import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.source.Kind
 import xyz.marclopez.stream.source.SourceException
@@ -281,12 +283,12 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
         if (at >= 0 && m.values.put("came", true) == null) m.list("guide").scrollToItem(at)
     }
     val set = remember(reminders) { reminders.filter { it.profile == p.own }.mapTo(HashSet()) { it.channel to it.start } }
-    val reminded = stringResource(R.string.reminder_told); val ring = rememberRemind()
+    val reminded = stringResource(R.string.reminder_told); val ring = rememberRemind(); val plans = rememberPlans(); val taping = rememberTaping()
     LazyColumn(Modifier.fillMaxSize(), m.list("guide"), contentPadding = PaddingValues(top = 14.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item(key = "title") { Text(meta(stringResource(R.string.guide), named?.name), Modifier.padding(horizontal = Side), style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         items(list, key = { it.key }) { c ->
             val guide by loaded(m, "guide/${c.key}", version, now / HOUR) { repo.guide(p, c, now, now + 24 * HOUR, whole = true) }
-            val ahead = guide.orEmpty().filter { it.stop > now }
+            val ahead = guide.orEmpty().filter { it.stop > now }; val may = mayRecord(c)
             if (c.key == r.channel && r.start > 0 && ahead.isNotEmpty()) LaunchedEffect(Unit) {
                 val past = if (c.archiveDays > 0 && p.login == Login.XTREAM) 1 else 0
                 val at = ahead.indexOfFirst { it.start == r.start }
@@ -310,8 +312,9 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
                     items(ahead, key = { it.start }) { x ->
                         val on = x.start <= now
                         val bell = c.key to x.start in set
-                        Column(
-                            (if (on) Modifier else Modifier.pointedAt("${c.key}/${x.start}", true)).width(if (on) 214.dp else 176.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
+                        val tape = plans.of(p.id, c.key, x) ?: plans.on(p.id, c.key)?.takeIf { on && it.running }
+                        Box { Column(
+                            (if (on) Modifier else Modifier.pointedAt("${c.key}/${x.start}", true)).width(if (on) 214.dp else 190.dp).fillMaxHeight().background(if (on) Ink.lit else Color(0xFF29292E)).clickable(remember { MutableInteractionSource() }, null) {
                                 if (on) nav.push(Route.Channel(c, list))
                                 else ring(c, x)
                             }.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -320,8 +323,10 @@ fun TouchGuide(m: ScreenMemory, r: Route.Guide) {
                                 Text(clock(x.start) + " – " + clock(x.stop), style = Type.small, color = Ink.soft)
                                 if (!on) Sign(if (bell) Ph.BellOn else Ph.Bell, reminded.takeIf { bell }, 16.dp, if (bell) Ink.text else Ink.soft)
                             }
-                            Text(x.title, Modifier.weight(1f).padding(top = 4.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(x.title, Modifier.weight(1f).padding(top = 4.dp, end = if (may) 30.dp else 0.dp), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             if (on) Bar((now - x.start).toFloat() / (x.stop - x.start), Modifier.fillMaxWidth(), 3.dp, Ink.live)
+                        }
+                            if (may) RecordButton(m, "r/${c.key}/${x.start}", tape != null, Modifier.align(Alignment.BottomEnd).padding(bottom = if (on) 8.dp else 0.dp)) { if (on) taping.press(c) else taping.press(c, x) }
                         }
                     }
                 }

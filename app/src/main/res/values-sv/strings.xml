@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Om en kanal slutar fungera byter Stream till samma kanal i en annan kvalitet eller från en annan källa, och säger till. Här väljer du vad som provas först.</string>
     <string name="h_radio">Radio med skärmen avstängd</string>
     <string name="h_radio_ph">Starta en station och stäng av skärmen: den fortsätter spela. Pausa från låsskärmen eller hörlurarna.</string>
+    <string name="record_where">Var det ska spelas in</string>
+    <string name="record_will">Spelas in</string>
+    <string name="record_cancel">Avbryt inspelningen</string>
+    <string name="record_list">Planerade inspelningar</string>
+    <string name="record_there">%s spelar in det. Låt den vara på och ansluten.</string>
+    <string name="record_there_one">Den här källan tillåter en anslutning: medan den spelar in där kan du inte titta på något från den här.</string>
+    <string name="record_unknown">%s har inte den här kanalen</string>
+    <string name="record_silent">%s svarade inte. Den måste vara på och ha senaste Stream.</string>
+    <string name="record_stopped">Inspelningen stoppad</string>
+    <string name="saved_list">Sparat</string>
+    <string name="h_recordrow">Den runda knappen bredvid ett program spelar in det, här eller på en annan enhet du synkar med. Allt som är planerat finns i en lista bland kanalerna.</string>
 </resources>

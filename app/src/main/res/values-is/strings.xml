@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Ef rás hættir að virka skiptir Stream yfir á sömu rás í öðrum gæðum eða frá annarri veitu og lætur þig vita. Hér velurðu hvað er prófað fyrst.</string>
     <string name="h_radio">Útvarp með slökkt á skjánum</string>
     <string name="h_radio_ph">Settu stöð í gang og slökktu á skjánum: hún spilar áfram. Gerðu hlé af lásskjánum eða með heyrnartólunum.</string>
+    <string name="record_where">Hvar á að taka upp</string>
+    <string name="record_will">Verður tekið upp</string>
+    <string name="record_cancel">Hætta við upptöku</string>
+    <string name="record_list">Áætlaðar upptökur</string>
+    <string name="record_there">%s tekur það upp. Hafðu kveikt á því og það tengt.</string>
+    <string name="record_there_one">Þessi veita leyfir eina tengingu: á meðan tekið er upp þar geturðu ekki horft á neitt frá henni hér.</string>
+    <string name="record_unknown">%s er ekki með þessa rás</string>
+    <string name="record_silent">%s svaraði ekki. Það þarf að vera kveikt á því og með nýjasta Stream.</string>
+    <string name="record_stopped">Upptöku hætt</string>
+    <string name="saved_list">Vistað</string>
+    <string name="h_recordrow">Hringlaga hnappurinn við hliðina á dagskrárlið tekur hann upp, hér eða á öðru tæki sem þú samstillir við. Allt sem er áætlað er á einum lista hjá rásunum.</string>
 </resources>

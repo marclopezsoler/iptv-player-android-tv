@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Se um canal deixar de funcionar, o Stream muda para o mesmo noutra qualidade ou noutra fonte, e avisa. Aqui escolhe o que tenta primeiro.</string>
     <string name="h_radio">Rádio com o ecrã desligado</string>
     <string name="h_radio_ph">Ponha uma estação a tocar e desligue o ecrã: ela continua. Coloque-a em pausa no ecrã de bloqueio ou nos auscultadores.</string>
+    <string name="record_where">Onde gravar</string>
+    <string name="record_will">Vai ser gravado</string>
+    <string name="record_cancel">Cancelar a gravação</string>
+    <string name="record_list">Gravações previstas</string>
+    <string name="record_there">%s vai gravar. Deixe-o ligado e com rede.</string>
+    <string name="record_there_one">Esta fonte permite uma só ligação: enquanto grava lá, aqui não pode ver nada dela.</string>
+    <string name="record_unknown">%s não tem este canal</string>
+    <string name="record_silent">%s não respondeu. Tem de estar ligado e com a versão mais recente do Stream.</string>
+    <string name="record_stopped">Gravação parada</string>
+    <string name="saved_list">Guardado</string>
+    <string name="h_recordrow">O botão redondo ao lado de um programa grava-o, aqui ou noutro dispositivo sincronizado. Tudo o que está previsto está numa lista, junto aos canais.</string>
 </resources>

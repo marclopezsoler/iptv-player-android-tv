@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Ako kanal prestane raditi, Stream prelazi na isti u drugoj kvaliteti ili iz drugog izvora i javlja vam. Ovdje birate što će prvo probati.</string>
     <string name="h_radio">Radio s isključenim zaslonom</string>
     <string name="h_radio_ph">Pustite postaju i isključite zaslon: ona svira i dalje. Pauzirajte je sa zaključanog zaslona ili slušalica.</string>
+    <string name="record_where">Gdje snimati</string>
+    <string name="record_will">Bit će snimljeno</string>
+    <string name="record_cancel">Otkaži snimanje</string>
+    <string name="record_list">Planirane snimke</string>
+    <string name="record_there">%s će to snimiti. Ostavite uređaj uključen i povezan.</string>
+    <string name="record_there_one">Ovaj izvor dopušta jednu vezu: dok se snima ondje, ovdje iz njega ne možete ništa gledati.</string>
+    <string name="record_unknown">%s nema ovaj kanal</string>
+    <string name="record_silent">%s ne odgovara. Uređaj mora biti uključen i imati najnoviji Stream.</string>
+    <string name="record_stopped">Snimanje zaustavljeno</string>
+    <string name="saved_list">Spremljeno</string>
+    <string name="h_recordrow">Okrugli gumb pokraj emisije snima je, ovdje ili na drugom sinkroniziranom uređaju. Sve planirano je na jednom popisu kod kanala.</string>
 </resources>

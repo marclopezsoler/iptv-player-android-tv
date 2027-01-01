@@ -610,3 +610,14 @@ h_save_ph|Tombol ini menyimpan film atau episode di ponsel Anda, untuk ditonton 
 h_backup_tv|Jika channel berhenti berfungsi, Stream beralih ke channel yang sama dalam kualitas lain atau dari sumber lain, dan memberi tahu Anda. Di sini Anda memilih apa yang dicoba lebih dulu.
 h_radio|Radio dengan layar mati
 h_radio_ph|Putar stasiun lalu matikan layar: radio tetap menyala. Jeda dari layar kunci atau headphone Anda.
+record_where|Rekam di mana
+record_will|Akan direkam
+record_cancel|Batalkan rekaman
+record_list|Rekaman terjadwal
+record_there|%s akan merekamnya. Biarkan menyala dan terhubung.
+record_there_one|Sumber ini mengizinkan satu koneksi: selama merekam di sana, kamu tidak bisa menonton apa pun darinya di sini.
+record_unknown|%s tidak punya saluran ini
+record_silent|%s tidak menjawab. Perangkat harus menyala, dengan Stream terbaru.
+record_stopped|Perekaman dihentikan
+saved_list|Tersimpan
+h_recordrow|Tombol bulat di samping acara merekamnya, di sini atau di perangkat lain yang kamu sinkronkan. Semua yang terjadwal ada dalam satu daftar di dekat saluran.

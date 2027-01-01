@@ -97,6 +97,33 @@ interface Desk {
     suspend fun decide(peer: String, all: List<Match>): Set<String>
 }
 
+/** A recording asked of another device. [source] goes by a name only the two can work out, see [Link.sourceName]; [channel] is what the provider calls it. */
+@Serializable
+data class Wish(val source: String, val key: String, val channel: String, val title: String, val start: Long, val stop: Long)
+/** A recording planned or running there. */
+@Serializable
+data class Plan(val id: Long, val source: String, val key: String, val channel: String, val title: String, val start: Long, val stop: Long, val running: Boolean = false)
+/** Asks for the recordings of [sources], after one to [add] or to [drop]. [mine] are those of the device that asks, or null if it does not say. */
+@Serializable
+class Booking(val sources: Set<String>, val add: Wish? = null, val drop: Long? = null, val mine: List<Plan>? = null)
+/** [how] is the name of an [Outcome]; [sources] are those of the ones asked about that it has too. */
+@Serializable
+class Booked(val how: String, val plans: List<Plan>, val sources: Set<String> = emptySet())
+/** [UNKNOWN]: it does not have that channel, or may not record it. [NOWHERE]: it has nowhere to put it. */
+enum class Outcome { DONE, UNKNOWN, NOWHERE }
+/** The same as [Plan], with the source as this device knows it. */
+data class Tape(val id: Long, val source: Long, val key: String, val channel: String, val title: String, val start: Long, val stop: Long, val running: Boolean)
+/** What a paired device may do with the recordings of this one. */
+interface Tapes {
+    /** What identifies each source that another device may have too. */
+    suspend fun sources(): Map<Long, String>
+    suspend fun plans(): List<Tape>
+    suspend fun add(source: Long, w: Wish): Outcome
+    suspend fun drop(id: Long)
+    /** What [peer] says it will record itself. */
+    fun told(peer: Paired, plans: List<Tape>)
+}
+
 @Serializable
 private class Page(val common: Int, val notes: Map<String, List<Note>>)
 
@@ -113,6 +140,7 @@ object Link {
     private const val READ = "stream read 1"
     private const val MOVE = "stream move 1"
     private const val WHO = "stream viewers 1"
+    private const val RECORD = "stream record 1"
     private const val LARGEST = 8192
     /** Packed, and unpacked: years of watching fit, and a broken or hostile device cannot fill the memory. */
     private const val PAGE = 4 shl 20
@@ -313,6 +341,21 @@ object Link {
         return Words.decodeFromString<Told>(i.page(k, "who 2")).let { t -> t.seats.take(MOST_VIEWERS).map { it.copy(name = clean(it.name)) } to t.done }
     }
 
+    /** What a source is called between two devices. It tells nobody else anything. */
+    fun sourceName(p: Paired, identity: String) = hex(mac(bytes(p.key), "record".toByteArray(), identity.toByteArray()))
+
+    /** Asks [other] about its recordings. Null when it does not sync. An older version hangs up. */
+    fun book(s: Socket, me: Me, other: Paired, what: Booking): Booked? {
+        val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
+        val part = nonce()
+        o.put(RECORD.toByteArray()); o.put(me.id.toByteArray()); o.put(part)
+        val theirs = i.take()
+        if (theirs.isEmpty()) return null
+        val k = session(other, part, theirs)
+        o.page(k, "record 1", Words.encodeToString(what))
+        return Words.decodeFromString<Booked>(i.page(k, "record 2"))
+    }
+
     /** To read files of [other]. Null when it does not share. */
     fun wire(s: Socket, me: Me, other: Paired): Lend.Wire? {
         val i = DataInputStream(s.getInputStream().buffered(1 shl 16)); val o = DataOutputStream(s.getOutputStream().buffered(1 shl 16))
@@ -326,7 +369,7 @@ object Link {
     class Sharing(val lender: Lender, val port: Int, val met: (Paired, Int) -> Unit = { _, _ -> }, val hold: () -> Unit = {})
 
     /** On the TV: one visitor. [pairing] is null unless the viewer opened the screen for it. */
-    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, desk: Desk? = null, play: suspend (Handed, Paired) -> Answer) {
+    suspend fun receive(s: Socket, me: Me, known: (String) -> Paired?, pairing: (suspend (String, String) -> Boolean)?, paired: (Paired) -> Unit, book: Book? = null, synced: (Paired) -> Unit = {}, sharing: Sharing? = null, desk: Desk? = null, tapes: Tapes? = null, play: suspend (Handed, Paired) -> Answer) {
         val i = DataInputStream(s.getInputStream()); val o = DataOutputStream(s.getOutputStream())
         when (String(i.take())) {
             PAIR -> if (pairing != null) pair(s, me, false, pairing)?.let(paired)
@@ -365,6 +408,21 @@ object Link {
                 val k = session(other, part, fresh)
                 val done = Words.decodeFromString<Decided>(i.page(k, "who 1")).all?.let { desk.decide(other.id, it.take(MOST_VIEWERS)) }.orEmpty()
                 o.page(k, "who 2", Words.encodeToString(Told(desk.seats(other.id), done)))
+            }
+            RECORD -> {
+                val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()
+                if (other == null || tapes == null) { o.put(ByteArray(0)); return }
+                val fresh = nonce(); o.put(fresh)
+                val k = session(other, part, fresh)
+                s.soTimeout = 25_000
+                val b = Words.decodeFromString<Booking>(i.page(k, "record 1"))
+                // Only sources both have are spoken of.
+                val both = tapes.sources().mapValues { sourceName(other, it.value) }.filterValues { it in b.sources }
+                val ours = both.entries.associate { it.value to it.key }
+                b.mine?.let { l -> tapes.told(other, l.take(200).mapNotNull { x -> ours[x.source]?.let { Tape(x.id, it, x.key, x.channel, x.title, x.start, x.stop, x.running) } }) }
+                val how = b.add?.let { w -> both.entries.find { it.value == w.source }?.let { tapes.add(it.key, w) } ?: Outcome.UNKNOWN } ?: Outcome.DONE
+                if (b.drop != null && tapes.plans().any { it.id == b.drop && it.source in both }) tapes.drop(b.drop)
+                o.page(k, "record 2", Words.encodeToString(Booked(how.name, tapes.plans().mapNotNull { x -> both[x.source]?.let { Plan(x.id, it, x.key, x.channel, x.title, x.start, x.stop, x.running) } }, both.values.toSet())))
             }
             READ -> {
                 val other = known(String(i.take()))?.takeIf { it.sync }; val part = i.take()

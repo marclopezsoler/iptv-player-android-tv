@@ -65,6 +65,7 @@ val HELPS: List<Help> = listOf(
     Help("chlist", "live", R.string.h_chlist, Pointer(R.string.h_chlist_tv, Spot.PLAY_LIVE, act = LEFT), null, CHANNELS),
     Help("numbers", "live", R.string.h_numbers, Pointer(R.string.h_numbers_tv, Spot.PLAY_LIVE), null, CHANNELS),
     Help("record", "live", R.string.record, Pointer(R.string.h_record_tv, Spot.PLAY_LIVE, "record"), Pointer(R.string.h_record_tv, Spot.PLAY_LIVE, "record"), CHANNELS, always),
+    Help("recordrow", "live", R.string.record_list, Pointer(R.string.h_recordrow, Spot.STATION, "r/*"), Pointer(R.string.h_recordrow, Spot.STATION, "r/*"), GUIDE, always),
     Help("last", "live", R.string.h_last, Pointer(R.string.h_last_tv, Spot.PLAY_LIVE, act = HOLD), Pointer(R.string.h_last_ph, Spot.PLAY_LIVE, "last"), CHANNELS, always),
     Help("station", "live", R.string.h_station, Pointer(R.string.h_station_tv, Spot.LIVE, FIRST, act = HOLD), Pointer(R.string.h_station_ph, Spot.LIVE, FIRST, act = HOLD), CHANNELS, always),
     Help("pauselive", "live", R.string.h_pauselive, Pointer(R.string.h_pauselive_tv, Spot.PLAY_LIVE, "toggle"), Pointer(R.string.h_pauselive_ph, Spot.PLAY_LIVE, "toggle"), CHANNELS),
@@ -161,6 +162,6 @@ suspend fun CatalogDao.routeTo(at: Spot, h: Help, p: Profile, now: Long, load: s
 
 fun helps(has: Has, touch: Boolean): List<Help> = HELPS.filter { h ->
     val at = (if (touch) h.phone else h.tv)?.at
-    h.need in has && at != null && !(has.kid && (at == Spot.SETTINGS || h.id in setOf("hide", "record", "save")))
+    h.need in has && at != null && !(has.kid && (at == Spot.SETTINGS || h.id in setOf("hide", "record", "recordrow", "save")))
 }
 fun tour(has: Has, touch: Boolean): List<Help> = helps(has, touch).filter { it.tour(has) }

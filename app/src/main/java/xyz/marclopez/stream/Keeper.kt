@@ -68,7 +68,7 @@ class Keeper(private val app: StreamApp) {
     /** Whether a recording of this source leaves no connection for [key]. */
     fun blocks(p: Profile, key: String?) = p.maxConnections == 1 && rows.value.any { it.recording && it.state == KeptState.RUNNING && it.source == p.id && it.key != key }
     /** Whether a picture beside the real one would take the only connection away from something being saved. */
-    fun busy(p: Profile) = p.maxConnections == 1 && rows.value.any { it.state == KeptState.RUNNING && it.source == p.id }
+    fun busy(p: Profile) = p.maxConnections == 1 && (rows.value.any { it.state == KeptState.RUNNING && it.source == p.id } || app.plans.all.value.any { it.running && it.source == p.id })
 
     /** The source that is being watched. A download that would need its only connection waits, and goes on afterwards from where it was. */
     @Volatile private var watched: Pair<Any, Long>? = null
@@ -206,7 +206,7 @@ class Keeper(private val app: StreamApp) {
     }
 
     /** Sets the alarm for the next recording, and begins at once with what is due. */
-    suspend fun settle() {
+    suspend fun settle(woken: Boolean = false) {
         wake.trySend(Unit)
         val alarms = app.getSystemService(AlarmManager::class.java)
         val alarm = PendingIntent.getBroadcast(app, 7, Intent(app, KeepAlarm::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -217,13 +217,16 @@ class Keeper(private val app: StreamApp) {
             if (Bell.exact(app)) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, alarm) else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, alarm)
         } catch (_: SecurityException) { alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, alarm) }
         // Android may not allow it from behind: then it goes on when Stream is opened.
-        if (dueKept(all, emptySet(), now).isNotEmpty()) try { ContextCompat.startForegroundService(app, Intent(app, KeepService::class.java)) } catch (_: IllegalStateException) { }
+        if (dueKept(all, emptySet(), now).isNotEmpty()) try { ContextCompat.startForegroundService(app, Intent(app, KeepService::class.java)) } catch (_: IllegalStateException) {
+            // Another device asked while Stream is closed here. An exact alarm may begin what Stream by itself may not.
+            if (!woken && Bell.exact(app)) try { alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, now + 300, alarm) } catch (_: SecurityException) { }
+        }
     }
 }
 
 /** A recording is about to begin. */
 class KeepAlarm : BroadcastReceiver() {
-    override fun onReceive(c: Context, i: Intent) { val app = c.applicationContext as StreamApp; val done = goAsync(); app.scope.launch { try { app.keeper.settle() } finally { done.finish() } } }
+    override fun onReceive(c: Context, i: Intent) { val app = c.applicationContext as StreamApp; val done = goAsync(); app.scope.launch { try { app.keeper.settle(woken = true) } finally { done.finish() } } }
 }
 
 /** Keeps Stream at work while it saves something, with a message that says so. */

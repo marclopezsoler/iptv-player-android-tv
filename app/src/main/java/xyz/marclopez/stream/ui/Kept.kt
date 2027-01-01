@@ -26,18 +26,34 @@ fun KeptScreen(m: ScreenMemory) {
     val mine by remember { app.repo.profiles() }.collectAsState(emptyList())
     // What is left of a source that was deleted can still be deleted here.
     val gone by produceState(emptySet<Long>(), all) { value = all.mapTo(HashSet()) { it.source }.filterTo(HashSet()) { app.repo.profile(it) == null } }
-    val rows = all.filter { x -> x.source in gone || mine.any { it.id == x.source } }
+    val (tapes, rows) = all.filter { x -> x.source in gone || mine.any { it.id == x.source } }.partition { it.recording && (it.state == KeptState.WAITING || it.state == KeptState.RUNNING) }
+    val plans = rememberPlans().filter { x -> x.source in gone || mine.any { it.id == x.source } }; val taping = rememberTaping()
+    LaunchedEffect(Unit) { app.plans.look() }
+    var chosen by remember { mutableStateOf(m.values["chosen"] as String?) }
+    LaunchedEffect(chosen) { m.values["chosen"] = chosen }
     var open by remember { mutableStateOf(m.values["open"] as Long?) }
     LaunchedEffect(open) { m.values["open"] = open }
     val now = minuteClock(); val no = stringResource(R.string.save_nowhere)
-    Page(stringResource(R.string.kept), stringResource(R.string.kept_none).takeIf { rows.isEmpty() }) {
+    Page(stringResource(R.string.kept), stringResource(R.string.kept_none).takeIf { rows.isEmpty() && plans.isEmpty() }) {
+        // Of this device and the others, in the order they begin.
+        if (plans.isNotEmpty()) Text(stringResource(R.string.record_list), Modifier.padding(top = 12.dp, bottom = 2.dp), style = Type.row)
+        for (x in plans) {
+            val id = "p${x.device.orEmpty()}/${x.id}"
+            val size = tapes.find { x.device == null && it.id == x.id && it.done > 0 }?.let { Formatter.formatShortFileSize(context, it.done) }
+            val at = if (x.running) meta(stringResource(R.string.kept_recording), size, stringResource(R.string.record_until, clock(x.stop))) else dayClock(x.start, now) + " – " + clock(x.stop)
+            Setting(m, id, x.title, meta(x.channel, at, x.where.ifEmpty { stringResource(R.string.place_this) }), "", icon = Ph.Record) { chosen = if (chosen == id) null else id }
+            if (chosen == id) Buttons(Modifier.fillMaxWidth().padding(start = 14.dp, top = 6.dp, bottom = 10.dp), gap = 12.dp) {
+                Pill(m, "c$id", stringResource(if (x.running) R.string.record_stop else R.string.record_cancel), { taping.cancel(x) }, icon = Ph.Stop, danger = !x.running)
+            }
+        }
+        if (plans.isNotEmpty() && rows.isNotEmpty()) Text(stringResource(R.string.saved_list), Modifier.padding(top = 14.dp, bottom = 2.dp), style = Type.row)
         for (x in rows) {
             val size = Formatter.formatShortFileSize(context, x.done)
             val state = when (x.state) {
                 KeptState.DONE -> size
                 KeptState.FAILED -> problemText(x.problem ?: Problem.UNAVAILABLE)
-                KeptState.WAITING -> if (x.recording) dayClock(x.start, now) + " – " + clock(x.stop) else stringResource(R.string.kept_waiting)
-                KeptState.RUNNING -> if (x.recording) meta(stringResource(R.string.kept_recording), size, stringResource(R.string.record_until, clock(x.stop))) else meta(stringResource(R.string.kept_saving), if (x.size > 0) "${x.done * 100 / x.size} %" else size)
+                KeptState.WAITING -> stringResource(R.string.kept_waiting)
+                KeptState.RUNNING -> meta(stringResource(R.string.kept_saving), if (x.size > 0) "${x.done * 100 / x.size} %" else size)
             }
             Setting(m, "k${x.id}", x.title, meta(x.detail.ifEmpty { null }, state), "", icon = if (x.recording) Ph.Record else Ph.Save) { open = if (open == x.id) null else x.id }
             if (open == x.id) Buttons(Modifier.fillMaxWidth().padding(start = 14.dp, top = 6.dp, bottom = 10.dp), gap = 12.dp) {
@@ -46,11 +62,10 @@ fun KeptScreen(m: ScreenMemory) {
                     val file = FileKey.make(at.id, x.path); val film = app.repo.dao.item(at.profileId, Kind.MOVIE, file)
                     withContext(Dispatchers.Main) { nav.push(Route.File(xyz.marclopez.stream.player.fileUri(file).toString(), film?.title ?: x.title)) }
                 } }, icon = Ph.Play)
-                if (x.state == KeptState.RUNNING && x.recording) Pill(m, "stop${x.id}", stringResource(R.string.record_stop), { app.scope.launch { app.keeper.end(x) } }, icon = Ph.Stop)
                 if (x.state == KeptState.FAILED && !x.recording) Pill(m, "again${x.id}", stringResource(R.string.retry), { app.scope.launch { app.keeper.again(x) } }, icon = Ph.Again)
                 val ask = stringResource(R.string.kept_gone, x.title); val yes = stringResource(R.string.delete); val cancel = stringResource(R.string.cancel)
                 if (x.state == KeptState.DONE) Pill(m, "del${x.id}", yes, { nav.push(Route.Ask(ask, yes, key = x.title, danger = true) { app.scope.launch { app.keeper.remove(x) } }) }, danger = true)
-                else if (x.state != KeptState.RUNNING || !x.recording) Pill(m, "del${x.id}", if (x.state == KeptState.FAILED) yes else cancel, { app.scope.launch { app.keeper.remove(x) } }, danger = true)
+                else Pill(m, "del${x.id}", if (x.state == KeptState.FAILED) yes else cancel, { app.scope.launch { app.keeper.remove(x) } }, danger = true)
             }
         }
         val roots = remember { keptRoots(context) }

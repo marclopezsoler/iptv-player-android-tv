@@ -611,4 +611,15 @@
     <string name="h_backup_tv">チャンネルが映らなくなると、Streamが同じチャンネルの別の画質や別の視聴元に切り替えてお知らせします。最初に何を試すかをここで選べます。</string>
     <string name="h_radio">画面を消してラジオを聴く</string>
     <string name="h_radio_ph">ラジオ局を再生して画面を消しても、そのまま聴けます。ロック画面やヘッドホンから一時停止できます。</string>
+    <string name="record_where">録画するデバイス</string>
+    <string name="record_will">録画予定</string>
+    <string name="record_cancel">録画を取り消す</string>
+    <string name="record_list">録画予約</string>
+    <string name="record_there">%s で録画します。電源を入れ、接続したままにしてください。</string>
+    <string name="record_there_one">このソースは同時に1接続までです。そちらで録画している間、ここではこのソースを視聴できません。</string>
+    <string name="record_unknown">%s にはこのチャンネルがありません</string>
+    <string name="record_silent">%s から応答がありません。電源が入っていて、最新の Stream が必要です。</string>
+    <string name="record_stopped">録画を停止しました</string>
+    <string name="saved_list">保存済み</string>
+    <string name="h_recordrow">番組の横の丸いボタンで録画できます。このデバイスでも、同期している別のデバイスでも録画できます。予約はすべてチャンネルのそばの一覧にあります。</string>
 </resources>

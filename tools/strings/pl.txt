@@ -610,3 +610,14 @@ h_save_ph|Ten przycisk zapisuje film lub odcinki na telefonie, do oglądania bez
 h_backup_tv|Gdy kanał przestanie działać, Stream przełączy na ten sam w innej jakości lub z innego źródła i powie Ci o tym. Tutaj wybierasz, czego spróbuje najpierw.
 h_radio|Radio przy wyłączonym ekranie
 h_radio_ph|Włącz stację i wyłącz ekran: będzie grać dalej. Zatrzymasz ją z ekranu blokady lub słuchawkami.
+record_where|Gdzie nagrać
+record_will|Zostanie nagrane
+record_cancel|Anuluj nagranie
+record_list|Zaplanowane nagrania
+record_there|%s to nagra. Zostaw urządzenie włączone i połączone.
+record_there_one|To źródło pozwala na jedno połączenie: gdy tam trwa nagrywanie, tutaj nie obejrzysz z niego niczego.
+record_unknown|%s nie ma tego kanału
+record_silent|%s nie odpowiada. Urządzenie musi być włączone i mieć najnowszą wersję Stream.
+record_stopped|Nagrywanie zatrzymane
+saved_list|Zapisane
+h_recordrow|Okrągły przycisk obok programu nagrywa go tutaj lub na innym synchronizowanym urządzeniu. Wszystko, co zaplanowane, jest na jednej liście przy kanałach.

@@ -184,6 +184,15 @@ fun AllScreen(m: ScreenMemory, kind: Kind, category: Category?, year: Int?) {
     }
 }
 
+/** What [i] was sorted by, to read under its name. The name itself needs no repeating. */
+fun sortedBy(i: Item, sort: Sort, added: Long): String? = when (sort) {
+    // Providers count in seconds, files in milliseconds.
+    Sort.ADDED -> added.takeIf { it > 0 }?.let { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(if (it < 100_000_000_000L) it * 1000 else it)) }
+    Sort.TITLE -> null
+    Sort.YEAR -> i.year?.toString()
+    Sort.RATING -> stars(i.rating?.takeIf { it > 0 })
+}
+
 /** All of it in a grid, read page by page. [id] keeps several apart in one memory. */
 @Composable
 fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: String, title: String = "") {
@@ -203,10 +212,13 @@ fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: St
     var fetched by remember(at) { mutableStateOf(items.isNotEmpty()) }
     // Favourites are few and already read, so they are sorted and searched here.
     val mine = category?.remoteId == FAVOURITES
+    /** When each favourite was added, which is what they are sorted by, and not when the provider added it. */
+    var since by remember { mutableStateOf(emptyMap<String, Long>()) }
     if (mine) {
         val liked by remember(p.own) { repo.dao.favourites(p.own, kind) }.kept(m, "${id}liked")
         LaunchedEffect(at, liked) {
             val all = liked ?: return@LaunchedEffect
+            since = repo.dao.favouriteRows(p.own).filter { it.kind == kind }.associate { it.key to it.addedAt }
             val found = all.filter { i -> asked.isBlank() || asked.trim().split(' ').all { i.title.contains(it, true) || i.searchText.contains(it, true) } }
             val sorted = when (sort) {
                 Sort.ADDED -> found
@@ -246,7 +258,7 @@ fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: St
         else if (items.isEmpty()) Message(stringResource(if (asked.isBlank()) R.string.empty_section else R.string.no_results))
         else Appear(sort, dy = 18.dp) { Pivoted(.25f) {
             LazyVerticalGrid(if (Hand.phone) GridCells.Adaptive(100.dp) else GridCells.Fixed(6), if (Hand.phone) Modifier.fillMaxSize().fadeTop(grid) else Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(start = Side, end = Side, top = 14.dp, bottom = if (Hand.phone) PhoneBar else 40.dp), horizontalArrangement = Arrangement.spacedBy(if (Hand.phone) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                itemsIndexed(items, key = { _, it -> it.id }) { n, i -> PosterCard(m, "item/${i.key}", i, { nav.push(Route.Details(i)) }, if (Hand.phone) Modifier.fillMaxWidth() else Modifier, initial = n == 0) }
+                itemsIndexed(items, key = { _, it -> it.id }) { n, i -> PosterCard(m, "item/${i.key}", i, { nav.push(Route.Details(i)) }, if (Hand.phone) Modifier.fillMaxWidth() else Modifier, initial = n == 0, under = sortedBy(i, sort, if (mine) since[i.key] ?: 0 else i.added)) }
             }
         } }
     }

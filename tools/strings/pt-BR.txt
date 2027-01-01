@@ -610,3 +610,14 @@ h_save_ph|Este botão salva um filme ou episódios no celular, para assistir sem
 h_backup_tv|Se um canal parar de funcionar, o Stream muda para o mesmo em outra qualidade ou em outra fonte, e avisa você. Aqui você escolhe o que ele tenta primeiro.
 h_radio|Rádio com a tela desligada
 h_radio_ph|Coloque uma estação e desligue a tela: ela continua tocando. Pause pela tela de bloqueio ou pelos fones de ouvido.
+record_where|Onde gravar
+record_will|Será gravado
+record_cancel|Cancelar gravação
+record_list|Gravações programadas
+record_there|%s vai gravar. Deixe-o ligado e conectado.
+record_there_one|Esta fonte permite uma só conexão: enquanto grava lá, você não pode ver nada dela aqui.
+record_unknown|%s não tem este canal
+record_silent|%s não respondeu. Precisa estar ligado e com a versão mais recente do Stream.
+record_stopped|Gravação parada
+saved_list|Salvo
+h_recordrow|O botão redondo ao lado de um programa grava, aqui ou em outro dispositivo sincronizado. Tudo o que está programado fica em uma lista, junto dos canais.

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Ja kanāls pārstāj darboties, Stream pārslēdzas uz to pašu citā kvalitātē vai no cita avota un jums to paziņo. Šeit izvēlaties, ko mēģināt vispirms.</string>
     <string name="h_radio">Radio ar izslēgtu ekrānu</string>
     <string name="h_radio_ph">Ieslēdziet staciju un izslēdziet ekrānu: tā turpina skanēt. Pauzējiet to bloķēšanas ekrānā vai ar austiņām.</string>
+    <string name="record_where">Kur ierakstīt</string>
+    <string name="record_will">Tiks ierakstīts</string>
+    <string name="record_cancel">Atcelt ierakstu</string>
+    <string name="record_list">Plānotie ieraksti</string>
+    <string name="record_there">%s to ierakstīs. Atstājiet ierīci ieslēgtu un savienotu.</string>
+    <string name="record_there_one">Šis avots atļauj vienu savienojumu: kamēr ieraksta tur, šeit no tā neko nevar skatīties.</string>
+    <string name="record_unknown">%s nav šī kanāla</string>
+    <string name="record_silent">%s neatbild. Ierīcei jābūt ieslēgtai ar jaunāko Stream.</string>
+    <string name="record_stopped">Ieraksts apturēts</string>
+    <string name="saved_list">Saglabāts</string>
+    <string name="h_recordrow">Apaļā poga blakus raidījumam to ieraksta šeit vai citā sinhronizētā ierīcē. Viss plānotais ir vienā sarakstā pie kanāliem.</string>
 </resources>

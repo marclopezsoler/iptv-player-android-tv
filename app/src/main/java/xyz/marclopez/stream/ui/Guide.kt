@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.of
 import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.delay
@@ -74,7 +75,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
         m.values["cursor"] = cursor; m.values["left"] = left
     }
     val selected = at(row, cursor)
-    val ring = rememberRemind()
+    val ring = rememberRemind(both = true); val plans = rememberPlans()
     val reminders by app.reminders.collectAsState()
     val set = remember(reminders) { reminders.filter { it.profile == p.own }.mapTo(HashSet()) { it.channel to it.start } }
     val channel = list[row]
@@ -114,7 +115,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
     ) {
         Column(Modifier.height(100.dp)) {
             Text(selected?.title ?: channel.title, style = Type.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(meta(channel.title, selected?.let { clock(it.start) + " – " + clock(it.stop) }, stringResource(R.string.remind_me).takeIf { selected != null && selected.start > now && channel.key to selected.start !in set }), style = Type.label, color = Ink.soft)
+            Text(meta(channel.title, selected?.let { clock(it.start) + " – " + clock(it.stop) }, stringResource(R.string.remind_me).takeIf { selected != null && selected.start > now && channel.key to selected.start !in set }, selected?.let { plans.of(p.id, channel.key, it) }?.let { planText(it) }), maxLines = 1, overflow = TextOverflow.Ellipsis, style = Type.label, color = Ink.soft)
             Spacer(Modifier.height(6.dp))
             Text(selected?.desc ?: "", style = Type.body, color = Ink.soft, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
@@ -133,7 +134,7 @@ fun GuideScreen(m: ScreenMemory, r: Route.Guide) {
                             else if (inView.isEmpty()) Cell(stringResource(R.string.no_guide), here, false, Modifier.fillMaxWidth())
                             for (x in inView) {
                                 val a = maxOf(x.start, left); val b = minOf(x.stop, left + SPAN)
-                                Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)).then(if (x.start > now) Modifier.pointedAt("${c.key}/${x.start}", true) else Modifier), c.key to x.start in set)
+                                Cell(x.title, here && x === selected, x.start <= now && x.stop > now, Modifier.offset(x = perHalf * ((a - left).toFloat() / HALF)).width(perHalf * ((b - a).toFloat() / HALF)).then(if (x.start > now) Modifier.pointedAt("${c.key}/${x.start}", true) else Modifier), c.key to x.start in set, plans.of(p.id, c.key, x))
                             }
                         }
                     }
@@ -153,10 +154,11 @@ private fun slip(on: Any, by: () -> Float): Animatable<Float, *> {
 }
 
 @Composable
-private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier, bell: Boolean = false) {
+private fun Cell(text: String, selected: Boolean, current: Boolean, modifier: Modifier, bell: Boolean = false, tape: xyz.marclopez.stream.Planned? = null) {
     val shape = corner(6.dp)
     Box(modifier.fillMaxHeight().padding(end = 3.dp).clip(shape).wash(if (selected) Ink.hi else if (current) Ink.lit else Ink.raised).border(1.dp, Ink.edge, shape).padding(horizontal = 9.dp), Alignment.CenterStart) {
-        Words(text, if (bell) Modifier.padding(start = 20.dp) else Modifier, style = Type.small, color = if (selected) Ink.onHi else if (current) Ink.text else Ink.soft)
+        Words(text, Modifier.padding(start = (if (bell) 20.dp else 0.dp) + if (tape != null) 20.dp else 0.dp), style = Type.small, color = if (selected) Ink.onHi else if (current) Ink.text else Ink.soft)
         if (bell) Sign(Ph.BellOn, null, 15.dp, if (selected) Ink.onHi else Ink.text)
+        if (tape != null) Box(Modifier.padding(start = if (bell) 20.dp else 0.dp)) { PlanSign(tape) }
     }
 }

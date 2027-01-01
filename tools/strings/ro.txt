@@ -610,3 +610,14 @@ h_save_ph|Acest buton salvează un film sau episoade pe telefon, ca să le vezi 
 h_backup_tv|Dacă un canal nu mai funcționează, Stream trece la același canal la altă calitate sau din altă sursă și te anunță. Aici alegi ce încearcă întâi.
 h_radio|Radio cu ecranul stins
 h_radio_ph|Pornește un post de radio și stinge ecranul: se aude în continuare. Pune pauză de pe ecranul de blocare sau din căști.
+record_where|Unde se înregistrează
+record_will|Va fi înregistrat
+record_cancel|Anulează înregistrarea
+record_list|Înregistrări programate
+record_there|%s îl va înregistra. Lasă-l pornit și conectat.
+record_there_one|Această sursă permite o singură conexiune: cât timp înregistrează acolo, aici nu poți vedea nimic din ea.
+record_unknown|%s nu are acest canal
+record_silent|%s nu a răspuns. Trebuie să fie pornit, cu cea mai nouă versiune Stream.
+record_stopped|Înregistrare oprită
+saved_list|Salvat
+h_recordrow|Butonul rotund de lângă un program îl înregistrează, aici sau pe alt dispozitiv sincronizat. Tot ce este programat se află într-o listă, lângă canale.

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Kui kanal lakkab töötamast, lülitub Stream samale kanalile teises kvaliteedis või teisest allikast ja annab sulle teada. Siin valid, mida see enne proovib.</string>
     <string name="h_radio">Raadio väljalülitatud ekraaniga</string>
     <string name="h_radio_ph">Pane jaam mängima ja lülita ekraan välja: see mängib edasi. Peata see lukustuskuvalt või kõrvaklappidest.</string>
+    <string name="record_where">Kus salvestada</string>
+    <string name="record_will">Salvestatakse</string>
+    <string name="record_cancel">Tühista salvestus</string>
+    <string name="record_list">Kavandatud salvestused</string>
+    <string name="record_there">%s salvestab selle. Jäta seade sisse ja ühendatuks.</string>
+    <string name="record_there_one">See allikas lubab ühte ühendust: kui seal salvestatakse, ei saa siin sellest midagi vaadata.</string>
+    <string name="record_unknown">Seadmes %s pole seda kanalit</string>
+    <string name="record_silent">%s ei vastanud. Seade peab olema sees ja uusima Streamiga.</string>
+    <string name="record_stopped">Salvestamine peatatud</string>
+    <string name="saved_list">Salvestatud</string>
+    <string name="h_recordrow">Ümmargune nupp saate kõrval salvestab selle siin või mõnes teises sünkroonitud seadmes. Kõik kavandatu on ühes loendis kanalite juures.</string>
 </resources>

@@ -41,6 +41,8 @@ data class Tv(val id: String, val name: String, val host: InetAddress, val port:
 class Nearby(private val context: Context, private val secrets: Secrets, /** This device is carried around. */ private val roams: () -> Boolean = { false }) {
     /** Shares places with the viewer's other devices. Null while the session is closed. */
     var lender: () -> Lender? = { null }
+    /** The recordings of this device, for the viewer's others. Null while the session is closed. */
+    var tapes: () -> Tapes? = { null }
     /** Nothing more is wanted from a device: what it shared goes. */
     var left: (String) -> Unit = {}
     /** Who watches here. Null while the session is closed. */
@@ -144,7 +146,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
                             val held = CompletableDeferred<Unit>()
                             var reads = false
                             val sharing = lender()?.let { l -> Link.Sharing(l, port, { p, at -> if (at in 1..65535) change(p.id) { it.copy(host = s.inetAddress.hostAddress.orEmpty(), port = at) } }) { if (!readers.enter()) throw IOException("busy"); reads = true; held.complete(Unit) } }
-                            try { Link.within(s, 90_000, held) { Link.receive(s, me, { id -> trusted.find { it.id == id } }, if (pairing && asking == null) ::ask else null, ::trust, book(), { p -> change(p.id) { it.copy(last = System.currentTimeMillis()) } }, sharing, desk, play) } } finally { if (reads) readers.leave() }
+                            try { Link.within(s, 90_000, held) { Link.receive(s, me, { id -> trusted.find { it.id == id } }, if (pairing && asking == null) ::ask else null, ::trust, book(), { p -> change(p.id) { it.copy(last = System.currentTimeMillis()) } }, sharing, desk, tapes(), play) } } finally { if (reads) readers.leave() }
                         } catch (e: Exception) { if (e is CancellationException) throw e } finally { s.close(); seats.release() }
                     }
                 }
@@ -200,6 +202,17 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
         // An older TV would not understand the question.
         val said = what.copy(how = if (!tv.asks) "" else what.how.ifEmpty { Handed.ASKS })
         return reach(tv, 80_000) { Link.send(it, me, p, said) } ?: Answer.SILENT
+    }
+
+    /** Asks [peer] about its recordings, where it was last or, with [search], wherever it is now. Null when it does not answer, or is too old to. */
+    suspend fun book(peer: String, what: Booking, search: Boolean): Booked? {
+        val p = trusted.find { it.id == peer && it.sync } ?: return null
+        if (!home()) return null
+        val known = p.host.takeIf { it.isNotEmpty() }?.let { h -> withContext(Dispatchers.IO) { runCatching { InetAddress.getByName(h) }.getOrNull() } }?.takeIf(Link::near)
+        known?.let { h -> reach(Tv(p.id, p.name, h, p.port), 20_000) { Link.book(it, me, p, what) } }?.let { return it }
+        if (!search) return null
+        val tv = withTimeoutOrNull(5000) { val c = CompletableDeferred<Tv>(); val search = launch { look { l -> l.find { it.id == peer }?.let(c::complete) } }; c.await().also { search.cancel() } } ?: return null
+        return reach(tv, 20_000) { Link.book(it, me, p, what) }?.also { change(peer) { it.copy(host = tv.host.hostAddress.orEmpty(), port = tv.port) } }
     }
 
     private val one = Mutex()

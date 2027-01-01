@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Ha egy csatorna nem működik, a Stream átvált ugyanarra más minőségben vagy másik forrásból, és szól neked. Itt választod ki, mit próbáljon először.</string>
     <string name="h_radio">Rádió kikapcsolt képernyővel</string>
     <string name="h_radio_ph">Indíts el egy adót, és kapcsold ki a képernyőt: tovább szól. A zárolási képernyőről vagy a fülhallgatóddal szüneteltetheted.</string>
+    <string name="record_where">Hol legyen a felvétel</string>
+    <string name="record_will">Felvétel lesz róla</string>
+    <string name="record_cancel">Felvétel törlése</string>
+    <string name="record_list">Tervezett felvételek</string>
+    <string name="record_there">%s felveszi. Hagyd bekapcsolva és csatlakoztatva.</string>
+    <string name="record_there_one">Ez a forrás egy kapcsolatot enged: amíg ott felvétel készül, itt semmit sem nézhetsz róla.</string>
+    <string name="record_unknown">%s: nincs rajta ez a csatorna</string>
+    <string name="record_silent">%s nem válaszolt. Bekapcsolva kell lennie, a legújabb Streammel.</string>
+    <string name="record_stopped">Felvétel leállítva</string>
+    <string name="saved_list">Mentve</string>
+    <string name="h_recordrow">A műsor melletti kerek gomb felveszi azt itt vagy egy másik szinkronizált eszközön. Minden tervezett felvétel egy listában van a csatornáknál.</string>
 </resources>

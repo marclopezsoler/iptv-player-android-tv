@@ -610,3 +610,14 @@ h_save_ph|Toto tlačidlo uloží film alebo epizódy do telefónu, na sledovanie
 h_backup_tv|Keď kanál prestane fungovať, Stream prepne na rovnaký v inej kvalite alebo z iného zdroja a povie vám to. Tu zvolíte, čo skúsi najprv.
 h_radio|Rádio s vypnutou obrazovkou
 h_radio_ph|Spustite stanicu a vypnite obrazovku: hrá ďalej. Pozastavíte ju z uzamknutej obrazovky alebo slúchadlami.
+record_where|Kde nahrávať
+record_will|Bude nahrané
+record_cancel|Zrušiť nahrávanie
+record_list|Plánované nahrávky
+record_there|%s to nahrá. Nechajte zariadenie zapnuté a pripojené.
+record_there_one|Tento zdroj povoľuje jedno pripojenie: kým sa nahráva tam, tu z neho nemôžete nič sledovať.
+record_unknown|%s tento kanál nemá
+record_silent|%s neodpovedá. Zariadenie musí byť zapnuté a mať najnovší Stream.
+record_stopped|Nahrávanie zastavené
+saved_list|Uložené
+h_recordrow|Okrúhle tlačidlo vedľa programu ho nahrá, tu alebo na inom synchronizovanom zariadení. Všetko naplánované je v jednom zozname pri kanáloch.

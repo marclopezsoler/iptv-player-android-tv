@@ -190,20 +190,22 @@ fun PlayerScreen(initial: Route) {
         openLive(s.channel)
     }
     LaunchedEffect(recording?.id) { if (live && streamed != null && recording?.id != tapped) openLive(streamed) }
-    val started = stringResource(R.string.record_started); val single = stringResource(R.string.record_one); val nowhere = stringResource(R.string.save_nowhere)
     val recordable by produceState(false, streamed) { value = !guided && streamed != null && repo.mayShow(streamed) }
     val kid = LocalKid.current
     suspend fun current(c: Item): xyz.marclopez.stream.catalog.Programme? { val now = System.currentTimeMillis(); return repo.profile(c.profileId)?.let { repo.guide(it, c, now, now + 1) }?.firstOrNull { it.start <= now && it.stop > now } }
     /** When the programme ends. Known before the choice opens, so that the remote starts on it. */
     var ends by remember { mutableStateOf<Long?>(null) }
-    fun record(until: Long) {
+    val taping = rememberTaping(); val elsewhere = rememberPlans().firstOrNull { it.device != null && it.running && it.source == streamed?.profileId && it.key == streamed.key }
+    /** Until when, once that is chosen and only the device is still open. */
+    var until by remember { mutableStateOf<Long?>(null) }
+    fun record(device: String?, until: Long) {
         val c = streamed ?: return
+        // It may take a while to answer, and goes on when this screen is left.
+        if (device != null) { app.scope.launch { taping.add(device, c, current(c)?.title ?: c.title, System.currentTimeMillis(), until) }; return }
         scope.launch {
-            val now = System.currentTimeMillis()
             val title = current(c)?.title ?: c.title
             engine.quiet() // the recorder needs the connection
-            val one = (repo.profile(c.profileId)?.maxConnections ?: 0) == 1
-            app.notice.value = if (!app.keeper.record(c, title, now, until)) { openLive(c); nowhere } else if (one) "$started $single" else started
+            if (!taping.add(null, c, title, System.currentTimeMillis(), until)) openLive(c)
         }
     }
     /** Not while a recording needs the only connection, unless the film is on this device. */
@@ -557,7 +559,8 @@ fun PlayerScreen(initial: Route) {
                             Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                         }
                         if (recording != null) Key(m, "record", stringResource(R.string.record_stop), { app.scope.launch { app.keeper.end(recording) }; touched++ }, icon = Ph.Stop)
-                        else if (recordable && !kid && !engine.soundOnly && !engine.opening) Key(m, "record", stringResource(R.string.record), { scope.launch { ends = streamed?.let { kotlinx.coroutines.withTimeoutOrNull(1500) { current(it) } }?.stop; panel = Panel.RECORD } }, icon = Ph.Record)
+                        else if (elsewhere != null) Key(m, "record", stringResource(R.string.record_stop), { taping.cancel(elsewhere); touched++ }, icon = Ph.Stop)
+                        else if (recordable && !kid && !engine.soundOnly && !engine.opening) Key(m, "record", stringResource(R.string.record), { scope.launch { ends = streamed?.let { kotlinx.coroutines.withTimeoutOrNull(1500) { current(it) } }?.stop; until = null; panel = Panel.RECORD } }, icon = Ph.Record)
                         ShapePill(m) { touched++ }
                         if (Hand.touch) Key(m, "share", stringResource(R.string.play_on_tv), { panel = Panel.SHARE }, icon = Ph.Cast)
                         SleepPill(m)
@@ -605,10 +608,18 @@ fun PlayerScreen(initial: Route) {
             Panel.RECORD -> streamed?.let {
                 val now = remember { System.currentTimeMillis() }
                 Column(Modifier.align(Alignment.CenterEnd).padding(26.dp).width(320.dp).glass(tone = .42f).verticalScroll(rememberScrollState()).padding(20.dp), Arrangement.spacedBy(5.dp)) {
-                    Text(stringResource(R.string.record), Modifier.padding(bottom = 6.dp), style = Type.row)
+                    val others by produceState(streamed?.let { app.plans.others(it.profileId) }.orEmpty()) { streamed?.let { value = app.plans.othersNow(it.profileId) } }
+                    fun pick(t: Long) { if (others.isEmpty()) { panel = Panel.NONE; record(null, t) } else until = t }
+                    val chosen = until
+                    Text(stringResource(if (chosen == null) R.string.record else R.string.record_where), Modifier.padding(bottom = 6.dp), style = Type.row)
+                    if (chosen != null) {
+                        TrackRow(m, "here", stringResource(R.string.place_this), false, true) { panel = Panel.NONE; record(null, chosen) }
+                        for (o in others) TrackRow(m, "on/${o.id}", o.name, false, false) { panel = Panel.NONE; record(o.id, chosen) }
+                        return@Column
+                    }
                     val end = ends
-                    if (end != null) TrackRow(m, "end", stringResource(R.string.record_until, clock(end)), false, true) { panel = Panel.NONE; record(end + LATER) }
-                    for (n in listOf(30, 60, 120, 180)) TrackRow(m, "r$n", minutes(n), false, end == null && n == 30) { panel = Panel.NONE; record(now + n * 60_000L) }
+                    if (end != null) TrackRow(m, "end", stringResource(R.string.record_until, clock(end)), false, true) { pick(end + LATER) }
+                    for (n in listOf(30, 60, 120, 180)) TrackRow(m, "r$n", minutes(n), false, end == null && n == 30) { pick(now + n * 60_000L) }
                 }
             }
             Panel.CHANNELS -> (route as? Route.Channel)?.let { r ->

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Dacă un canal nu mai funcționează, Stream trece la același canal la altă calitate sau din altă sursă și te anunță. Aici alegi ce încearcă întâi.</string>
     <string name="h_radio">Radio cu ecranul stins</string>
     <string name="h_radio_ph">Pornește un post de radio și stinge ecranul: se aude în continuare. Pune pauză de pe ecranul de blocare sau din căști.</string>
+    <string name="record_where">Unde se înregistrează</string>
+    <string name="record_will">Va fi înregistrat</string>
+    <string name="record_cancel">Anulează înregistrarea</string>
+    <string name="record_list">Înregistrări programate</string>
+    <string name="record_there">%s îl va înregistra. Lasă-l pornit și conectat.</string>
+    <string name="record_there_one">Această sursă permite o singură conexiune: cât timp înregistrează acolo, aici nu poți vedea nimic din ea.</string>
+    <string name="record_unknown">%s nu are acest canal</string>
+    <string name="record_silent">%s nu a răspuns. Trebuie să fie pornit, cu cea mai nouă versiune Stream.</string>
+    <string name="record_stopped">Înregistrare oprită</string>
+    <string name="saved_list">Salvat</string>
+    <string name="h_recordrow">Butonul rotund de lângă un program îl înregistrează, aici sau pe alt dispozitiv sincronizat. Tot ce este programat se află într-o listă, lângă canale.</string>
 </resources>

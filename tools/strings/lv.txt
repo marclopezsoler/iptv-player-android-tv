@@ -610,3 +610,14 @@ h_save_ph|Šī poga saglabā filmu vai sērijas tālrunī, lai skatītos bez int
 h_backup_tv|Ja kanāls pārstāj darboties, Stream pārslēdzas uz to pašu citā kvalitātē vai no cita avota un jums to paziņo. Šeit izvēlaties, ko mēģināt vispirms.
 h_radio|Radio ar izslēgtu ekrānu
 h_radio_ph|Ieslēdziet staciju un izslēdziet ekrānu: tā turpina skanēt. Pauzējiet to bloķēšanas ekrānā vai ar austiņām.
+record_where|Kur ierakstīt
+record_will|Tiks ierakstīts
+record_cancel|Atcelt ierakstu
+record_list|Plānotie ieraksti
+record_there|%s to ierakstīs. Atstājiet ierīci ieslēgtu un savienotu.
+record_there_one|Šis avots atļauj vienu savienojumu: kamēr ieraksta tur, šeit no tā neko nevar skatīties.
+record_unknown|%s nav šī kanāla
+record_silent|%s neatbild. Ierīcei jābūt ieslēgtai ar jaunāko Stream.
+record_stopped|Ieraksts apturēts
+saved_list|Saglabāts
+h_recordrow|Apaļā poga blakus raidījumam to ieraksta šeit vai citā sinhronizētā ierīcē. Viss plānotais ir vienā sarakstā pie kanāliem.

@@ -612,4 +612,15 @@
     <string name="h_backup_tv">If a channel stops working, Stream switches to the same one in another quality or from another source, and tells you. Here you choose what it tries first.</string>
     <string name="h_radio">Radio with the screen off</string>
     <string name="h_radio_ph">Start a station and turn the screen off: it keeps playing. Pause it from the lock screen or your headphones.</string>
+    <string name="record_where">Where to record</string>
+    <string name="record_will">Will be recorded</string>
+    <string name="record_cancel">Cancel recording</string>
+    <string name="record_list">Planned recordings</string>
+    <string name="record_there">%s will record it. Leave it on and connected.</string>
+    <string name="record_there_one">This source allows one connection: while it records there, you cannot watch anything from it here.</string>
+    <string name="record_unknown">%s does not have this channel</string>
+    <string name="record_silent">%s did not answer. It has to be on, with the newest Stream.</string>
+    <string name="record_stopped">Recording stopped</string>
+    <string name="saved_list">Saved</string>
+    <string name="h_recordrow">The round button beside a programme records it, here or on another device you sync with. Everything planned is in one list under Live.</string>
 </resources>

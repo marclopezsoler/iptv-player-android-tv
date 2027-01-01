@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Jei kanalas nustoja veikti, „Stream“ perjungia į tą patį kitos kokybės arba iš kito šaltinio ir jums praneša. Čia pasirenkate, ką bandyti pirmiausia.</string>
     <string name="h_radio">Radijas išjungus ekraną</string>
     <string name="h_radio_ph">Paleiskite stotį ir išjunkite ekraną: ji gros toliau. Pristabdykite užrakinimo ekrane arba ausinėmis.</string>
+    <string name="record_where">Kur įrašyti</string>
+    <string name="record_will">Bus įrašyta</string>
+    <string name="record_cancel">Atšaukti įrašymą</string>
+    <string name="record_list">Suplanuoti įrašai</string>
+    <string name="record_there">%s tai įrašys. Palikite įrenginį įjungtą ir prijungtą.</string>
+    <string name="record_there_one">Šis šaltinis leidžia vieną ryšį: kol įrašoma ten, čia nieko iš jo žiūrėti negalite.</string>
+    <string name="record_unknown">%s neturi šio kanalo</string>
+    <string name="record_silent">%s neatsako. Įrenginys turi būti įjungtas ir turėti naujausią „Stream“.</string>
+    <string name="record_stopped">Įrašymas sustabdytas</string>
+    <string name="saved_list">Išsaugota</string>
+    <string name="h_recordrow">Apvalus mygtukas šalia laidos ją įrašo čia arba kitame sinchronizuojamame įrenginyje. Viskas, kas suplanuota, yra viename sąraše prie kanalų.</string>
 </resources>

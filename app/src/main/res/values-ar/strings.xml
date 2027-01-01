@@ -611,4 +611,15 @@
     <string name="h_backup_tv">إذا توقفت قناة عن العمل، ينتقل Stream إلى القناة نفسها بجودة أخرى أو من مصدر آخر ويخبرك بذلك. من هنا تختار ما يجرّبه أولًا.</string>
     <string name="h_radio">الراديو والشاشة مطفأة</string>
     <string name="h_radio_ph">شغّل محطة وأطفئ الشاشة: يستمر البث. يمكنك إيقافه مؤقتًا من شاشة القفل أو من سماعاتك.</string>
+    <string name="record_where">مكان التسجيل</string>
+    <string name="record_will">سيتم تسجيله</string>
+    <string name="record_cancel">إلغاء التسجيل</string>
+    <string name="record_list">التسجيلات المخطط لها</string>
+    <string name="record_there">سيسجّله %s. اتركه قيد التشغيل ومتصلًا.</string>
+    <string name="record_there_one">يسمح هذا المصدر باتصال واحد: أثناء التسجيل هناك لا يمكنك مشاهدة أي شيء منه هنا.</string>
+    <string name="record_unknown">لا توجد هذه القناة على %s</string>
+    <string name="record_silent">لم يستجب %s. يجب أن يكون قيد التشغيل وعليه أحدث إصدار من Stream.</string>
+    <string name="record_stopped">توقف التسجيل</string>
+    <string name="saved_list">المحفوظات</string>
+    <string name="h_recordrow">الزر الدائري بجانب البرنامج يسجّله هنا أو على جهاز آخر تزامن معه. كل ما هو مخطط له موجود في قائمة واحدة عند القنوات.</string>
 </resources>

@@ -610,3 +610,14 @@ h_save_ph|This button saves a film or episodes on your phone, to watch without i
 h_backup_tv|If a channel stops working, Stream switches to the same one in another quality or from another source, and tells you. Here you choose what it tries first.
 h_radio|Radio with the screen off
 h_radio_ph|Start a station and turn the screen off: it keeps playing. Pause it from the lock screen or your headphones.
+record_where|Where to record
+record_will|Will be recorded
+record_cancel|Cancel recording
+record_list|Planned recordings
+record_there|%s will record it. Leave it on and connected.
+record_there_one|This source allows one connection: while it records there, you cannot watch anything from it here.
+record_unknown|%s does not have this channel
+record_silent|%s did not answer. It has to be on, with the newest Stream.
+record_stopped|Recording stopped
+saved_list|Saved
+h_recordrow|The round button beside a programme records it, here or on another device you sync with. Everything planned is in one list under Live.

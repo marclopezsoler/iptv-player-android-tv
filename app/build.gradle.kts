@@ -18,8 +18,8 @@ android {
         applicationId = "xyz.marclopez.stream"
         minSdk = 28
         targetSdk = 35
-        versionCode = 44
-        versionName = "3.3.0"
+        versionCode = 45
+        versionName = "3.3.1"
         // Many TV devices are 32-bit only, the Chromecast with Google TV among them.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Se un canale smette di funzionare, Stream passa allo stesso in un’altra qualità o in un’altra fonte, e ti avvisa. Qui scegli che cosa prova prima.</string>
     <string name="h_radio">Radio a schermo spento</string>
     <string name="h_radio_ph">Avvia una stazione e spegni lo schermo: continua a suonare. Mettila in pausa dalla schermata di blocco o dalle cuffie.</string>
+    <string name="record_where">Dove registrare</string>
+    <string name="record_will">Verrà registrato</string>
+    <string name="record_cancel">Annulla la registrazione</string>
+    <string name="record_list">Registrazioni previste</string>
+    <string name="record_there">%s lo registrerà. Lascialo acceso e connesso.</string>
+    <string name="record_there_one">Questa fonte permette una sola connessione: mentre registra lì, qui non puoi guardare nulla di essa.</string>
+    <string name="record_unknown">%s non ha questo canale</string>
+    <string name="record_silent">%s non risponde. Deve essere acceso, con l’ultima versione di Stream.</string>
+    <string name="record_stopped">Registrazione fermata</string>
+    <string name="saved_list">Salvato</string>
+    <string name="h_recordrow">Il pulsante rotondo accanto a un programma lo registra, qui o su un altro dispositivo sincronizzato. Tutto ciò che è previsto è in un elenco, nella sezione dei canali.</string>
 </resources>

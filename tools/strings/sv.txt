@@ -610,3 +610,14 @@ h_save_ph|Den här knappen sparar en film eller avsnitt på mobilen, så att du 
 h_backup_tv|Om en kanal slutar fungera byter Stream till samma kanal i en annan kvalitet eller från en annan källa, och säger till. Här väljer du vad som provas först.
 h_radio|Radio med skärmen avstängd
 h_radio_ph|Starta en station och stäng av skärmen: den fortsätter spela. Pausa från låsskärmen eller hörlurarna.
+record_where|Var det ska spelas in
+record_will|Spelas in
+record_cancel|Avbryt inspelningen
+record_list|Planerade inspelningar
+record_there|%s spelar in det. Låt den vara på och ansluten.
+record_there_one|Den här källan tillåter en anslutning: medan den spelar in där kan du inte titta på något från den här.
+record_unknown|%s har inte den här kanalen
+record_silent|%s svarade inte. Den måste vara på och ha senaste Stream.
+record_stopped|Inspelningen stoppad
+saved_list|Sparat
+h_recordrow|Den runda knappen bredvid ett program spelar in det, här eller på en annan enhet du synkar med. Allt som är planerat finns i en lista bland kanalerna.

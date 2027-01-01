@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.of
 import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.source.Kind
 
@@ -213,7 +214,11 @@ private fun LazyListScope.found(m: ScreenMemory, r: SearchResults, text: String,
     val best = if (only == ALL) r.best(text) else null
     if (best != null) item(key = "best") { Best(m, best, Modifier.padding(start = start, end = end, top = 12.dp, bottom = 6.dp), "${best.kind}/${best.key}" in liked, { like(best) }) { open(best) } }
     fun soon(list: List<OnAir>, modifier: Modifier) = items(list, key = { "soon/${it.channel.key}/${it.programme.start}" }) { x ->
-        Hit(m, "soon/${x.channel.key}/${x.programme.start}", x.channel, meta(dayClock(x.programme.start, System.currentTimeMillis()), x.programme.title), modifier, bell = x.channel.key to x.programme.start in set) { air(x) }
+        val plans = rememberPlans(); val taping = rememberTaping()
+        Row(modifier, Arrangement.spacedBy(if (Hand.touch) 2.dp else 8.dp), Alignment.CenterVertically) {
+            Hit(m, "soon/${x.channel.key}/${x.programme.start}", x.channel, meta(dayClock(x.programme.start, System.currentTimeMillis()), x.programme.title), Modifier.weight(1f), bell = x.channel.key to x.programme.start in set) { air(x) }
+            if (mayRecord(x.channel)) RecordButton(m, "tape/${x.channel.key}/${x.programme.start}", plans.of(x.channel.profileId, x.channel.key, x.programme) != null) { taping.press(x.channel, x.programme) }
+        }
     }
     if (Hand.phone) {
         val all = (if (has("films")) r.movies else emptyList()) + (if (has("series")) r.series else emptyList()) + (if (has("channels")) r.channels else emptyList())

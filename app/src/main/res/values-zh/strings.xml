@@ -611,4 +611,15 @@
     <string name="h_backup_tv">如果频道无法播放，Stream 会切换到同一频道的其他画质或其他来源，并告诉你。你可以在这里选择先试哪一种。</string>
     <string name="h_radio">熄屏听广播</string>
     <string name="h_radio_ph">打开一个电台，然后关闭屏幕，广播会继续播放。你可以在锁屏界面或用耳机暂停。</string>
+    <string name="record_where">在哪里录制</string>
+    <string name="record_will">将会录制</string>
+    <string name="record_cancel">取消录制</string>
+    <string name="record_list">计划的录制</string>
+    <string name="record_there">%s 会录制。请让它保持开机并联网。</string>
+    <string name="record_there_one">此来源只允许一个连接：在那边录制时，这里无法观看它的任何内容。</string>
+    <string name="record_unknown">%s 上没有这个频道</string>
+    <string name="record_silent">%s 没有回应。它必须开机，并装有最新的 Stream。</string>
+    <string name="record_stopped">录制已停止</string>
+    <string name="saved_list">已保存</string>
+    <string name="h_recordrow">节目旁边的圆形按钮可以录制它，在这里或在与你同步的另一台设备上。所有计划的录制都在频道旁的同一个列表里。</string>
 </resources>

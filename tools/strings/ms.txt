@@ -610,3 +610,14 @@ h_save_ph|Butang ini menyimpan filem atau episod pada telefon anda, untuk ditont
 h_backup_tv|Jika saluran berhenti berfungsi, Stream bertukar kepada saluran yang sama dalam kualiti lain atau daripada sumber lain, dan memberitahu anda. Di sini anda memilih apa yang dicuba dahulu.
 h_radio|Radio dengan skrin dimatikan
 h_radio_ph|Mainkan stesen dan matikan skrin: radio terus dimainkan. Jeda dari skrin kunci atau fon kepala anda.
+record_where|Rakam di mana
+record_will|Akan dirakam
+record_cancel|Batalkan rakaman
+record_list|Rakaman dirancang
+record_there|%s akan merakamnya. Biarkan ia hidup dan bersambung.
+record_there_one|Sumber ini membenarkan satu sambungan: semasa merakam di sana, anda tidak boleh menonton apa-apa daripadanya di sini.
+record_unknown|%s tiada saluran ini
+record_silent|%s tidak menjawab. Peranti mesti hidup, dengan Stream terbaharu.
+record_stopped|Rakaman dihentikan
+saved_list|Disimpan
+h_recordrow|Butang bulat di sebelah rancangan merakamnya, di sini atau pada peranti lain yang anda segerakkan. Semua yang dirancang ada dalam satu senarai berhampiran saluran.

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Bir kanal çalışmaz olursa Stream aynı kanalın başka bir kalitesine veya başka bir kaynağına geçer ve size haber verir. Önce neyi deneyeceğini buradan seçersiniz.</string>
     <string name="h_radio">Ekran kapalıyken radyo</string>
     <string name="h_radio_ph">Bir istasyon açın ve ekranı kapatın: çalmaya devam eder. Kilit ekranından veya kulaklığınızdan duraklatabilirsiniz.</string>
+    <string name="record_where">Nerede kaydedilsin</string>
+    <string name="record_will">Kaydedilecek</string>
+    <string name="record_cancel">Kaydı iptal et</string>
+    <string name="record_list">Planlanan kayıtlar</string>
+    <string name="record_there">%s kaydedecek. Açık ve bağlı bırak.</string>
+    <string name="record_there_one">Bu kaynak tek bağlantıya izin veriyor: orada kayıt yapılırken burada ondan hiçbir şey izleyemezsin.</string>
+    <string name="record_unknown">%s cihazında bu kanal yok</string>
+    <string name="record_silent">%s yanıt vermedi. Açık olmalı ve en yeni Stream yüklü olmalı.</string>
+    <string name="record_stopped">Kayıt durduruldu</string>
+    <string name="saved_list">Kaydedilenler</string>
+    <string name="h_recordrow">Bir programın yanındaki yuvarlak düğme onu burada ya da eşitlediğin başka bir cihazda kaydeder. Planlananların hepsi kanalların yanında tek bir listede.</string>
 </resources>

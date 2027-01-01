@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Если канал перестаёт работать, Stream включает его же в другом качестве или из другого источника и сообщает об этом. Здесь вы выбираете, что пробовать сначала.</string>
     <string name="h_radio">Радио с выключенным экраном</string>
     <string name="h_radio_ph">Включите станцию и погасите экран: она продолжит играть. Паузу можно поставить с экрана блокировки или наушников.</string>
+    <string name="record_where">Где записывать</string>
+    <string name="record_will">Будет записано</string>
+    <string name="record_cancel">Отменить запись</string>
+    <string name="record_list">Запланированные записи</string>
+    <string name="record_there">%s запишет это. Оставьте устройство включённым и подключённым.</string>
+    <string name="record_there_one">Этот источник допускает одно подключение: пока запись идёт там, здесь из него ничего нельзя смотреть.</string>
+    <string name="record_unknown">На %s нет этого канала</string>
+    <string name="record_silent">%s не отвечает. Устройство должно быть включено, с новейшей версией Stream.</string>
+    <string name="record_stopped">Запись остановлена</string>
+    <string name="saved_list">Сохранено</string>
+    <string name="h_recordrow">Круглая кнопка рядом с передачей записывает её здесь или на другом синхронизируемом устройстве. Всё запланированное — в одном списке у каналов.</string>
 </resources>

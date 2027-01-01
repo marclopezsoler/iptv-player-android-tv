@@ -610,3 +610,14 @@ h_save_ph|See nupp salvestab filmi või osad telefoni, et saaksid vaadata ilma i
 h_backup_tv|Kui kanal lakkab töötamast, lülitub Stream samale kanalile teises kvaliteedis või teisest allikast ja annab sulle teada. Siin valid, mida see enne proovib.
 h_radio|Raadio väljalülitatud ekraaniga
 h_radio_ph|Pane jaam mängima ja lülita ekraan välja: see mängib edasi. Peata see lukustuskuvalt või kõrvaklappidest.
+record_where|Kus salvestada
+record_will|Salvestatakse
+record_cancel|Tühista salvestus
+record_list|Kavandatud salvestused
+record_there|%s salvestab selle. Jäta seade sisse ja ühendatuks.
+record_there_one|See allikas lubab ühte ühendust: kui seal salvestatakse, ei saa siin sellest midagi vaadata.
+record_unknown|Seadmes %s pole seda kanalit
+record_silent|%s ei vastanud. Seade peab olema sees ja uusima Streamiga.
+record_stopped|Salvestamine peatatud
+saved_list|Salvestatud
+h_recordrow|Ümmargune nupp saate kõrval salvestab selle siin või mõnes teises sünkroonitud seadmes. Kõik kavandatu on ühes loendis kanalite juures.

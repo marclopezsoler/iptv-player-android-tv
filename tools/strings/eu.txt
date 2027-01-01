@@ -610,3 +610,14 @@ h_save_ph|Botoi honek film bat edo atalak mugikorrean gordetzen ditu, internetik
 h_backup_tv|Kanal batek funtzionatzeari uzten badio, Stream kanal berera aldatzen da beste kalitate batean edo beste iturri batean, eta jakinarazten dizu. Hemen aukeratzen duzu zer probatu lehenik.
 h_radio|Irratia pantaila itzalita
 h_radio_ph|Jarri irrati bat eta itzali pantaila: entzuten jarraituko duzu. Pausatu blokeo-pantailatik edo entzungailuetatik.
+record_where|Non grabatu
+record_will|Grabatuko da
+record_cancel|Utzi grabazioa bertan behera
+record_list|Aurreikusitako grabazioak
+record_there|%s gailuak grabatuko du. Utzi piztuta eta konektatuta.
+record_there_one|Iturri honek konexio bakarra onartzen du: han grabatzen duen bitartean, hemen ezin duzu bertako ezer ikusi.
+record_unknown|%s gailuak ez du kanal hau
+record_silent|%s gailuak ez du erantzun. Piztuta egon behar du, Stream-en azken bertsioarekin.
+record_stopped|Grabazioa geldituta
+saved_list|Gordeta
+h_recordrow|Programa baten ondoko botoi biribilak grabatu egiten du, hemen edo sinkronizatutako beste gailu batean. Aurreikusitako guztia zerrenda batean dago, kanalen ondoan.

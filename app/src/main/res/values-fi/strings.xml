@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Jos kanava lakkaa toimimasta, Stream vaihtaa samaan kanavaan eri laadulla tai toisesta lähteestä ja kertoo siitä. Täällä valitset, mitä se kokeilee ensin.</string>
     <string name="h_radio">Radio näyttö sammutettuna</string>
     <string name="h_radio_ph">Käynnistä asema ja sammuta näyttö: toisto jatkuu. Keskeytä se lukitusnäytöltä tai kuulokkeista.</string>
+    <string name="record_where">Missä tallennetaan</string>
+    <string name="record_will">Tallennetaan</string>
+    <string name="record_cancel">Peru tallennus</string>
+    <string name="record_list">Ajastetut tallennukset</string>
+    <string name="record_there">%s tallentaa sen. Jätä se päälle ja yhdistetyksi.</string>
+    <string name="record_there_one">Tämä lähde sallii yhden yhteyden: kun siellä tallennetaan, et voi katsoa siitä täällä mitään.</string>
+    <string name="record_unknown">Laitteessa %s ei ole tätä kanavaa</string>
+    <string name="record_silent">%s ei vastannut. Sen on oltava päällä ja siinä on oltava uusin Stream.</string>
+    <string name="record_stopped">Tallennus lopetettu</string>
+    <string name="saved_list">Tallennettu</string>
+    <string name="h_recordrow">Ohjelman vieressä oleva pyöreä painike tallentaa sen täällä tai toisella synkronoidulla laitteella. Kaikki ajastetut ovat yhdessä luettelossa kanavien luona.</string>
 </resources>

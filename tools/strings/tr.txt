@@ -610,3 +610,14 @@ h_save_ph|Bu düğme, internetsiz izlemeniz için bir filmi veya bölümleri tel
 h_backup_tv|Bir kanal çalışmaz olursa Stream aynı kanalın başka bir kalitesine veya başka bir kaynağına geçer ve size haber verir. Önce neyi deneyeceğini buradan seçersiniz.
 h_radio|Ekran kapalıyken radyo
 h_radio_ph|Bir istasyon açın ve ekranı kapatın: çalmaya devam eder. Kilit ekranından veya kulaklığınızdan duraklatabilirsiniz.
+record_where|Nerede kaydedilsin
+record_will|Kaydedilecek
+record_cancel|Kaydı iptal et
+record_list|Planlanan kayıtlar
+record_there|%s kaydedecek. Açık ve bağlı bırak.
+record_there_one|Bu kaynak tek bağlantıya izin veriyor: orada kayıt yapılırken burada ondan hiçbir şey izleyemezsin.
+record_unknown|%s cihazında bu kanal yok
+record_silent|%s yanıt vermedi. Açık olmalı ve en yeni Stream yüklü olmalı.
+record_stopped|Kayıt durduruldu
+saved_list|Kaydedilenler
+h_recordrow|Bir programın yanındaki yuvarlak düğme onu burada ya da eşitlediğin başka bir cihazda kaydeder. Planlananların hepsi kanalların yanında tek bir listede.

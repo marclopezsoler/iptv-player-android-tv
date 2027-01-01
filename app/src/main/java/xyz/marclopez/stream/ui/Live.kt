@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.on
 import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.delay
@@ -104,7 +105,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
     val now = channels.find { it.key == focusedKey } ?: channels.find { it.key == m.values["at/$chosen"] } ?: channels.firstOrNull()
     val categories = remember(list) { list.associateBy { it.remoteId } }
     val kid = LocalKid.current
-    val ids = remember(list, fav.isEmpty()) { listOfNotNull(EVERY.takeIf { Hand.phone }, NOW, GUIDE, MULTI, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + listOfNotNull(EDIT.takeIf { !kid }) }
+    val ids = remember(list, fav.isEmpty()) { listOfNotNull(EVERY.takeIf { Hand.phone }, NOW, GUIDE, MULTI, TAPES.takeIf { !kid }, FAVOURITES.takeIf { fav.isNotEmpty() }) + list.map { it.remoteId } + listOfNotNull(EDIT.takeIf { !kid }) }
 
     val names = remember { HashMap<String, FocusRequester>() }
     val enter = remember { FocusRequester() }
@@ -128,7 +129,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         val frame = remember(calm) { calm?.let { app.homeArt.frameOf(shelfId(p.id, Kind.LIVE, it.key)) } }
         val preview = rememberPreview(calm.takeIf { !Hand.phone })
         if (!Hand.phone) Stage(frame, calm?.poster, left = true, preview = preview)
-        val name: @Composable (String) -> String = { when (it) { EVERY -> stringResource(R.string.all_kinds); NOW -> stringResource(R.string.now_on_tv); MULTI -> stringResource(R.string.multiview); GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } }
+        val name: @Composable (String) -> String = { when (it) { EVERY -> stringResource(R.string.all_kinds); NOW -> stringResource(R.string.now_on_tv); MULTI -> stringResource(R.string.multiview); TAPES -> stringResource(R.string.record_list); GUIDE -> stringResource(R.string.guide); FAVOURITES -> stringResource(R.string.favourites); EDIT -> stringResource(R.string.edit_categories); else -> categories[it]?.label().orEmpty() } }
         fun look(it: String) { spot = it; m.values["spot"] = it; if (it !in ELSEWHERE) { chosen = it; m.values["chosen"] = it } }
         // The last favourite is gone, and its list with it.
         LaunchedEffect(fav.isEmpty()) { if (fav.isEmpty() && chosen == FAVOURITES) { look(if (Hand.phone) EVERY else list.first().remoteId); if (!Hand.touch) enter.eventually { true } } }
@@ -136,6 +137,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
             when (it) {
                 NOW -> nav.push(Route.Now)
                 MULTI -> nav.push(Route.Multi(emptyList()))
+                TAPES -> nav.push(Route.Kept)
                 GUIDE -> nav.push(Route.Guide(chosen.takeIf { c -> c != FAVOURITES && c != EVERY }))
                 EDIT -> nav.push(Route.Categories(Kind.LIVE))
                 else -> scope.launch { enter.eventually { spot == it } }
@@ -144,7 +146,7 @@ fun LiveScreen(m: ScreenMemory, toTabs: () -> Unit) {
         Column(Modifier.fillMaxSize()) {
         if (Hand.phone) {
             SectionHead(m, stringResource(R.string.live), ids.filter { it == EDIT || it !in ELSEWHERE }.map { Option(it, name(it)) }, chosen, { if (it == EDIT) nav.push(Route.Categories(Kind.LIVE)) else look(it) }) {
-                for ((id, icon) in listOf(GUIDE to Ph.Guide, NOW to Ph.Tv, MULTI to Ph.Grid)) RoundButton(m, id, icon, name(id)) { into(id) }
+                for ((id, icon) in listOfNotNull(GUIDE to Ph.Guide, NOW to Ph.Tv, MULTI to Ph.Grid, (TAPES to Ph.Record).takeIf { !kid })) RoundButton(m, id, icon, name(id)) { into(id) }
             }
         }
         Row(Modifier.fillMaxWidth().weight(1f).focusRestorer(names.getOrPut(here) { FocusRequester() }).focusGroup()) {
@@ -190,9 +192,14 @@ private fun BoxScope.About(m: ScreenMemory, c: Item) {
         Swap(if (on == null) stringResource(R.string.no_guide) else clock(on.start) + " – " + clock(on.stop)) { Text(it, style = Type.label) }
         Swap(on?.desc) { if (it != null) Text(it, Modifier.padding(top = 6.dp), style = Type.body, maxLines = 3, overflow = TextOverflow.Ellipsis) }
         Swap(next) { if (it != null) Text(clock(it.start) + "  " + it.title, Modifier.padding(top = 6.dp), style = Type.small, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        val tape = rememberPlans().on(c.profileId, c.key); val taping = rememberTaping(); val past = c.archiveDays > 0 && LocalProfile.current.login == Login.XTREAM
+        Swap(tape) { if (it != null) PlanLine(it, Modifier.padding(top = 9.dp)) }
         Spacer(Modifier.height(12.dp))
-        if (c.archiveDays > 0 && LocalProfile.current.login == Login.XTREAM) Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(c)) }, icon = Ph.History)
-        else if (!Hand.touch) Text(stringResource(R.string.channel_hint), style = Type.small, color = Ink.soft)
+        Buttons(gap = 9.dp) {
+            if (mayRecord(c)) (tape?.running == true).let { on -> Pill(m, "record", stringResource(if (on) R.string.record_stop else R.string.record), { taping.press(c) }, icon = if (on) Ph.Stop else Ph.Record) }
+            if (past) Pill(m, "past", stringResource(R.string.catch_up), { nav.push(Route.CatchUp(c)) }, icon = Ph.History)
+        }
+        if (!past && !Hand.touch) Text(stringResource(R.string.channel_hint), Modifier.padding(top = 9.dp), style = Type.small, color = Ink.soft)
     }
 }
 
@@ -200,7 +207,8 @@ private const val GUIDE = "\u0000guide"
 private const val EDIT = "\u0000edit"
 private const val NOW = "\u0000now"
 private const val MULTI = "\u0000multi"
-private val ELSEWHERE = setOf(NOW, GUIDE, MULTI, EDIT)
+private const val TAPES = "\u0000tapes"
+private val ELSEWHERE = setOf(NOW, GUIDE, MULTI, TAPES, EDIT)
 
 @Composable
 fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, modifier: Modifier = Modifier, number: Int? = null, onFocus: () -> Unit = {}) =
@@ -222,6 +230,10 @@ fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClic
                 }
             }
             if (favourite) Icon(Ph.HeartOn, null, Modifier.padding(start = 8.dp).size(15.dp), tint = Ink.soft)
+            val tape = rememberPlans().on(c.profileId, c.key)
+            // A finger has no way past the row to a button beside the picture, so it gets one here.
+            if (Hand.phone && onLong != null && mayRecord(c)) rememberTaping().let { t -> RecordButton(m, "r/$key", tape != null) { t.press(c) } }
+            else if (tape != null) Box(Modifier.padding(start = 8.dp)) { PlanSign(tape) }
         }
     }
 

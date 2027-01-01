@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Als een zender niet meer werkt, schakelt Stream over naar dezelfde zender in een andere kwaliteit of bij een andere bron, en laat het je weten. Hier kies je wat eerst wordt geprobeerd.</string>
     <string name="h_radio">Radio met het scherm uit</string>
     <string name="h_radio_ph">Start een radiozender en zet het scherm uit: hij speelt door. Pauzeer hem vanaf het vergrendelscherm of met je koptelefoon.</string>
+    <string name="record_where">Waar opnemen</string>
+    <string name="record_will">Wordt opgenomen</string>
+    <string name="record_cancel">Opname annuleren</string>
+    <string name="record_list">Geplande opnamen</string>
+    <string name="record_there">%s neemt het op. Laat het aan en verbonden.</string>
+    <string name="record_there_one">Deze bron staat één verbinding toe: terwijl daar wordt opgenomen, kun je hier niets ervan kijken.</string>
+    <string name="record_unknown">%s heeft deze zender niet</string>
+    <string name="record_silent">%s antwoordt niet. Het moet aanstaan, met de nieuwste Stream.</string>
+    <string name="record_stopped">Opname gestopt</string>
+    <string name="saved_list">Opgeslagen</string>
+    <string name="h_recordrow">De ronde knop naast een programma neemt het op, hier of op een ander apparaat waarmee je synchroniseert. Alles wat gepland is, staat in één lijst bij de zenders.</string>
 </resources>

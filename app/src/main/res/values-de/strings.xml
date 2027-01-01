@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Wenn ein Sender ausfällt, wechselt Stream zum selben Sender in anderer Qualität oder aus einer anderen Quelle und sagt dir Bescheid. Hier wählst du, was zuerst versucht wird.</string>
     <string name="h_radio">Radio bei ausgeschaltetem Bildschirm</string>
     <string name="h_radio_ph">Starte einen Radiosender und schalte den Bildschirm aus: Er läuft weiter. Pausieren kannst du über den Sperrbildschirm oder deine Kopfhörer.</string>
+    <string name="record_where">Wo aufnehmen</string>
+    <string name="record_will">Wird aufgenommen</string>
+    <string name="record_cancel">Aufnahme abbrechen</string>
+    <string name="record_list">Geplante Aufnahmen</string>
+    <string name="record_there">%s nimmt es auf. Lass das Gerät an und verbunden.</string>
+    <string name="record_there_one">Diese Quelle erlaubt eine Verbindung: Während dort aufgenommen wird, kannst du hier nichts davon sehen.</string>
+    <string name="record_unknown">%s hat diesen Sender nicht</string>
+    <string name="record_silent">%s antwortet nicht. Das Gerät muss an sein und das neueste Stream haben.</string>
+    <string name="record_stopped">Aufnahme beendet</string>
+    <string name="saved_list">Gespeichert</string>
+    <string name="h_recordrow">Der runde Knopf neben einer Sendung nimmt sie auf, hier oder auf einem anderen Gerät, mit dem du abgleichst. Alles Geplante steht in einer Liste unter Live.</string>
 </resources>

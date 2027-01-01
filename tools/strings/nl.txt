@@ -610,3 +610,14 @@ h_save_ph|Deze knop bewaart een film of afleveringen op je telefoon, om zonder i
 h_backup_tv|Als een zender niet meer werkt, schakelt Stream over naar dezelfde zender in een andere kwaliteit of bij een andere bron, en laat het je weten. Hier kies je wat eerst wordt geprobeerd.
 h_radio|Radio met het scherm uit
 h_radio_ph|Start een radiozender en zet het scherm uit: hij speelt door. Pauzeer hem vanaf het vergrendelscherm of met je koptelefoon.
+record_where|Waar opnemen
+record_will|Wordt opgenomen
+record_cancel|Opname annuleren
+record_list|Geplande opnamen
+record_there|%s neemt het op. Laat het aan en verbonden.
+record_there_one|Deze bron staat één verbinding toe: terwijl daar wordt opgenomen, kun je hier niets ervan kijken.
+record_unknown|%s heeft deze zender niet
+record_silent|%s antwoordt niet. Het moet aanstaan, met de nieuwste Stream.
+record_stopped|Opname gestopt
+saved_list|Opgeslagen
+h_recordrow|De ronde knop naast een programma neemt het op, hier of op een ander apparaat waarmee je synchroniseert. Alles wat gepland is, staat in één lijst bij de zenders.

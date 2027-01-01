@@ -610,3 +610,14 @@ h_save_ph|Este botón garda unha película ou episodios no móbil, para velos se
 h_backup_tv|Se unha canle deixa de funcionar, Stream cambia á mesma noutra calidade ou noutra fonte, e avísate. Aquí escolles que proba primeiro.
 h_radio|Radio coa pantalla apagada
 h_radio_ph|Pon unha emisora e apaga a pantalla: segue soando. Ponna en pausa desde a pantalla de bloqueo ou os auriculares.
+record_where|Onde gravar
+record_will|Gravarase
+record_cancel|Cancelar a gravación
+record_list|Gravacións previstas
+record_there|%s gravarao. Déixao aceso e conectado.
+record_there_one|Esta fonte permite unha soa conexión: mentres se grava alí, aquí non podes ver nada dela.
+record_unknown|%s non ten esta canle
+record_silent|%s non responde. Ten que estar aceso e coa última versión de Stream.
+record_stopped|Gravación detida
+saved_list|Gardado
+h_recordrow|O botón redondo a carón dun programa grávao, aquí ou noutro dispositivo co que sincronizas. Todo o previsto está nunha lista, xunto ás canles.

@@ -610,3 +610,14 @@ h_save_ph|Sine-save ng button na ito ang pelikula o mga episode sa telepono mo, 
 h_backup_tv|Kung hindi na gumana ang isang channel, lilipat ang Stream sa parehong channel sa ibang quality o mula sa ibang source, at sasabihin ito sa iyo. Dito mo pipiliin kung ano ang una nitong susubukan.
 h_radio|Radyo habang patay ang screen
 h_radio_ph|Magpatugtog ng istasyon at patayin ang screen: tuloy pa rin ang tugtog. I-pause ito mula sa lock screen o sa headphones mo.
+record_where|Saan ire-record
+record_will|Ire-record
+record_cancel|Kanselahin ang recording
+record_list|Mga nakaplanong recording
+record_there|Ire-record ito ng %s. Iwanan itong bukas at nakakonekta.
+record_there_one|Isang koneksyon lang ang pinapayagan ng source na ito: habang nagre-record doon, wala kang mapapanood mula rito.
+record_unknown|Wala sa %s ang channel na ito
+record_silent|Hindi sumagot ang %s. Dapat bukas ito at may pinakabagong Stream.
+record_stopped|Itinigil ang recording
+saved_list|Naka-save
+h_recordrow|Ang bilog na button sa tabi ng programa ang nagre-record nito, dito o sa ibang device na naka-sync. Nasa isang listahan malapit sa mga channel ang lahat ng nakaplano.

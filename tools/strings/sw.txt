@@ -610,3 +610,14 @@ h_save_ph|Kitufe hiki huhifadhi filamu au vipindi kwenye simu yako, utazame bila
 h_backup_tv|Chaneli ikiacha kufanya kazi, Stream huhamia ileile kwa ubora mwingine au kutoka chanzo kingine, na hukuarifu. Hapa unachagua ijaribu nini kwanza.
 h_radio|Redio skrini ikiwa imezimwa
 h_radio_ph|Washa stesheni kisha uzime skrini: itaendelea kucheza. Isitishe kutoka skrini iliyofungwa au vipokea sauti vyako.
+record_where|Rekodi wapi
+record_will|Itarekodiwa
+record_cancel|Ghairi kurekodi
+record_list|Rekodi zilizopangwa
+record_there|%s itairekodi. Iache ikiwa imewashwa na imeunganishwa.
+record_there_one|Chanzo hiki kinaruhusu muunganisho mmoja: kinaporekodi kule, huwezi kutazama chochote kutoka kwake hapa.
+record_unknown|%s haina kituo hiki
+record_silent|%s haikujibu. Lazima iwe imewashwa, ikiwa na Stream mpya zaidi.
+record_stopped|Kurekodi kumesimamishwa
+saved_list|Zilizohifadhiwa
+h_recordrow|Kitufe cha duara kando ya kipindi hukirekodi, hapa au kwenye kifaa kingine unachosawazisha. Vyote vilivyopangwa viko kwenye orodha moja karibu na vituo.

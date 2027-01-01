@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Jika saluran berhenti berfungsi, Stream bertukar kepada saluran yang sama dalam kualiti lain atau daripada sumber lain, dan memberitahu anda. Di sini anda memilih apa yang dicuba dahulu.</string>
     <string name="h_radio">Radio dengan skrin dimatikan</string>
     <string name="h_radio_ph">Mainkan stesen dan matikan skrin: radio terus dimainkan. Jeda dari skrin kunci atau fon kepala anda.</string>
+    <string name="record_where">Rakam di mana</string>
+    <string name="record_will">Akan dirakam</string>
+    <string name="record_cancel">Batalkan rakaman</string>
+    <string name="record_list">Rakaman dirancang</string>
+    <string name="record_there">%s akan merakamnya. Biarkan ia hidup dan bersambung.</string>
+    <string name="record_there_one">Sumber ini membenarkan satu sambungan: semasa merakam di sana, anda tidak boleh menonton apa-apa daripadanya di sini.</string>
+    <string name="record_unknown">%s tiada saluran ini</string>
+    <string name="record_silent">%s tidak menjawab. Peranti mesti hidup, dengan Stream terbaharu.</string>
+    <string name="record_stopped">Rakaman dihentikan</string>
+    <string name="saved_list">Disimpan</string>
+    <string name="h_recordrow">Butang bulat di sebelah rancangan merakamnya, di sini atau pada peranti lain yang anda segerakkan. Semua yang dirancang ada dalam satu senarai berhampiran saluran.</string>
 </resources>

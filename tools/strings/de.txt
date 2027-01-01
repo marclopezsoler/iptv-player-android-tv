@@ -610,3 +610,14 @@ h_save_ph|Diese Taste speichert einen Film oder Folgen auf deinem Handy, zum Ans
 h_backup_tv|Wenn ein Sender ausfällt, wechselt Stream zum selben Sender in anderer Qualität oder aus einer anderen Quelle und sagt dir Bescheid. Hier wählst du, was zuerst versucht wird.
 h_radio|Radio bei ausgeschaltetem Bildschirm
 h_radio_ph|Starte einen Radiosender und schalte den Bildschirm aus: Er läuft weiter. Pausieren kannst du über den Sperrbildschirm oder deine Kopfhörer.
+record_where|Wo aufnehmen
+record_will|Wird aufgenommen
+record_cancel|Aufnahme abbrechen
+record_list|Geplante Aufnahmen
+record_there|%s nimmt es auf. Lass das Gerät an und verbunden.
+record_there_one|Diese Quelle erlaubt eine Verbindung: Während dort aufgenommen wird, kannst du hier nichts davon sehen.
+record_unknown|%s hat diesen Sender nicht
+record_silent|%s antwortet nicht. Das Gerät muss an sein und das neueste Stream haben.
+record_stopped|Aufnahme beendet
+saved_list|Gespeichert
+h_recordrow|Der runde Knopf neben einer Sendung nimmt sie auf, hier oder auf einem anderen Gerät, mit dem du abgleichst. Alles Geplante steht in einer Liste unter Live.

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Kanal batek funtzionatzeari uzten badio, Stream kanal berera aldatzen da beste kalitate batean edo beste iturri batean, eta jakinarazten dizu. Hemen aukeratzen duzu zer probatu lehenik.</string>
     <string name="h_radio">Irratia pantaila itzalita</string>
     <string name="h_radio_ph">Jarri irrati bat eta itzali pantaila: entzuten jarraituko duzu. Pausatu blokeo-pantailatik edo entzungailuetatik.</string>
+    <string name="record_where">Non grabatu</string>
+    <string name="record_will">Grabatuko da</string>
+    <string name="record_cancel">Utzi grabazioa bertan behera</string>
+    <string name="record_list">Aurreikusitako grabazioak</string>
+    <string name="record_there">%s gailuak grabatuko du. Utzi piztuta eta konektatuta.</string>
+    <string name="record_there_one">Iturri honek konexio bakarra onartzen du: han grabatzen duen bitartean, hemen ezin duzu bertako ezer ikusi.</string>
+    <string name="record_unknown">%s gailuak ez du kanal hau</string>
+    <string name="record_silent">%s gailuak ez du erantzun. Piztuta egon behar du, Stream-en azken bertsioarekin.</string>
+    <string name="record_stopped">Grabazioa geldituta</string>
+    <string name="saved_list">Gordeta</string>
+    <string name="h_recordrow">Programa baten ondoko botoi biribilak grabatu egiten du, hemen edo sinkronizatutako beste gailu batean. Aurreikusitako guztia zerrenda batean dago, kanalen ondoan.</string>
 </resources>

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">اگر کوئی چینل چلنا بند ہو جائے تو Stream وہی چینل کسی اور کوالٹی میں یا کسی اور ذریعے سے چلاتا ہے اور آپ کو بتاتا ہے۔ یہاں آپ چنتے ہیں کہ پہلے کیا آزمایا جائے۔</string>
     <string name="h_radio">اسکرین بند، ریڈیو جاری</string>
     <string name="h_radio_ph">کوئی اسٹیشن چلائیں اور اسکرین بند کر دیں: وہ چلتا رہتا ہے۔ اسے لاک اسکرین یا اپنے ہیڈ فون سے روکیں۔</string>
+    <string name="record_where">کہاں ریکارڈ کریں</string>
+    <string name="record_will">ریکارڈ ہوگا</string>
+    <string name="record_cancel">ریکارڈنگ منسوخ کریں</string>
+    <string name="record_list">طے شدہ ریکارڈنگز</string>
+    <string name="record_there">%s اسے ریکارڈ کرے گا۔ اسے آن اور منسلک رہنے دیں۔</string>
+    <string name="record_there_one">یہ ذریعہ ایک ہی کنکشن کی اجازت دیتا ہے: جب تک وہاں ریکارڈنگ ہو، یہاں اس کا کچھ نہیں دیکھ سکتے۔</string>
+    <string name="record_unknown">%s پر یہ چینل نہیں ہے</string>
+    <string name="record_silent">%s نے جواب نہیں دیا۔ اس کا آن ہونا اور تازہ ترین Stream ہونا ضروری ہے۔</string>
+    <string name="record_stopped">ریکارڈنگ روک دی گئی</string>
+    <string name="saved_list">محفوظ شدہ</string>
+    <string name="h_recordrow">پروگرام کے ساتھ والا گول بٹن اسے یہاں یا کسی اور ہم آہنگ آلے پر ریکارڈ کرتا ہے۔ سب طے شدہ ریکارڈنگز چینلز کے پاس ایک فہرست میں ہیں۔</string>
 </resources>

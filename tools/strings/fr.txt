@@ -610,3 +610,14 @@ h_save_ph|Ce bouton enregistre un film ou des épisodes sur votre téléphone, p
 h_backup_tv|Si une chaîne ne marche plus, Stream passe à la même dans une autre qualité ou dans une autre source, et vous le dit. Choisissez ici ce qu’il essaie d’abord.
 h_radio|La radio, écran éteint
 h_radio_ph|Lancez une station et éteignez l’écran : elle continue. Mettez-la en pause depuis l’écran de verrouillage ou vos écouteurs.
+record_where|Où enregistrer
+record_will|Sera enregistré
+record_cancel|Annuler l’enregistrement
+record_list|Enregistrements prévus
+record_there|%s va l’enregistrer. Laissez-le allumé et connecté.
+record_there_one|Cette source permet une seule connexion : pendant l’enregistrement là-bas, vous ne pouvez rien en regarder ici.
+record_unknown|%s n’a pas cette chaîne
+record_silent|%s ne répond pas. Il doit être allumé, avec la dernière version de Stream.
+record_stopped|Enregistrement arrêté
+saved_list|Enregistré
+h_recordrow|Le bouton rond à côté d’une émission l’enregistre, ici ou sur un autre appareil synchronisé. Tout ce qui est prévu se trouve dans une liste, dans Direct.

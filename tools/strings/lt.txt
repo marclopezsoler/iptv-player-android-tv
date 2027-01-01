@@ -610,3 +610,14 @@ h_save_ph|Šis mygtukas išsaugo filmą ar serijas telefone, kad galėtumėte ž
 h_backup_tv|Jei kanalas nustoja veikti, „Stream“ perjungia į tą patį kitos kokybės arba iš kito šaltinio ir jums praneša. Čia pasirenkate, ką bandyti pirmiausia.
 h_radio|Radijas išjungus ekraną
 h_radio_ph|Paleiskite stotį ir išjunkite ekraną: ji gros toliau. Pristabdykite užrakinimo ekrane arba ausinėmis.
+record_where|Kur įrašyti
+record_will|Bus įrašyta
+record_cancel|Atšaukti įrašymą
+record_list|Suplanuoti įrašai
+record_there|%s tai įrašys. Palikite įrenginį įjungtą ir prijungtą.
+record_there_one|Šis šaltinis leidžia vieną ryšį: kol įrašoma ten, čia nieko iš jo žiūrėti negalite.
+record_unknown|%s neturi šio kanalo
+record_silent|%s neatsako. Įrenginys turi būti įjungtas ir turėti naujausią „Stream“.
+record_stopped|Įrašymas sustabdytas
+saved_list|Išsaugota
+h_recordrow|Apvalus mygtukas šalia laidos ją įrašo čia arba kitame sinchronizuojamame įrenginyje. Viskas, kas suplanuota, yra viename sąraše prie kanalų.

@@ -64,7 +64,7 @@ class HelperTest {
 
     @Test fun thereAre59AcrossBothDevices() {
         val l = listOf(everything, has(films = true, login = Login.FILES)).flatMap { ids(it, false) + ids(it, true) }.distinct()
-        assertEquals(59, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
+        assertEquals(60, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
     }
 
     @Test fun whatNeedsSeveralViewersWaitsForThem() {

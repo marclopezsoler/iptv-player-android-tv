@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Hvis en kanal holder op med at virke, skifter Stream til den samme i en anden kvalitet eller fra en anden kilde og siger det til dig. Her vælger du, hvad der prøves først.</string>
     <string name="h_radio">Radio med slukket skærm</string>
     <string name="h_radio_ph">Start en station, og sluk skærmen: Den spiller videre. Sæt den på pause fra låseskærmen eller hovedtelefonerne.</string>
+    <string name="record_where">Hvor der skal optages</string>
+    <string name="record_will">Bliver optaget</string>
+    <string name="record_cancel">Annuller optagelsen</string>
+    <string name="record_list">Planlagte optagelser</string>
+    <string name="record_there">%s optager det. Lad den være tændt og forbundet.</string>
+    <string name="record_there_one">Denne kilde tillader én forbindelse: mens den optager der, kan du ikke se noget fra den her.</string>
+    <string name="record_unknown">%s har ikke denne kanal</string>
+    <string name="record_silent">%s svarede ikke. Den skal være tændt og have den nyeste Stream.</string>
+    <string name="record_stopped">Optagelsen er stoppet</string>
+    <string name="saved_list">Gemt</string>
+    <string name="h_recordrow">Den runde knap ved siden af et program optager det, her eller på en anden enhed, du synkroniserer med. Alt planlagt står på én liste ved kanalerne.</string>
 </resources>

@@ -610,3 +610,14 @@ h_save_ph|Ez a gomb a telefonodra ment egy filmet vagy részeket, hogy internet 
 h_backup_tv|Ha egy csatorna nem működik, a Stream átvált ugyanarra más minőségben vagy másik forrásból, és szól neked. Itt választod ki, mit próbáljon először.
 h_radio|Rádió kikapcsolt képernyővel
 h_radio_ph|Indíts el egy adót, és kapcsold ki a képernyőt: tovább szól. A zárolási képernyőről vagy a fülhallgatóddal szüneteltetheted.
+record_where|Hol legyen a felvétel
+record_will|Felvétel lesz róla
+record_cancel|Felvétel törlése
+record_list|Tervezett felvételek
+record_there|%s felveszi. Hagyd bekapcsolva és csatlakoztatva.
+record_there_one|Ez a forrás egy kapcsolatot enged: amíg ott felvétel készül, itt semmit sem nézhetsz róla.
+record_unknown|%s: nincs rajta ez a csatorna
+record_silent|%s nem válaszolt. Bekapcsolva kell lennie, a legújabb Streammel.
+record_stopped|Felvétel leállítva
+saved_list|Mentve
+h_recordrow|A műsor melletti kerek gomb felveszi azt itt vagy egy másik szinkronizált eszközön. Minden tervezett felvétel egy listában van a csatornáknál.

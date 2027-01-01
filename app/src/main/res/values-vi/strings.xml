@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Nếu một kênh ngừng hoạt động, Stream chuyển sang chính kênh đó ở chất lượng khác hoặc từ nguồn khác và báo cho bạn. Tại đây, bạn chọn cách được thử trước.</string>
     <string name="h_radio">Nghe radio khi tắt màn hình</string>
     <string name="h_radio_ph">Mở một đài rồi tắt màn hình: đài vẫn phát tiếp. Tạm dừng từ màn hình khóa hoặc tai nghe.</string>
+    <string name="record_where">Ghi ở đâu</string>
+    <string name="record_will">Sẽ được ghi</string>
+    <string name="record_cancel">Hủy ghi</string>
+    <string name="record_list">Bản ghi đã lên lịch</string>
+    <string name="record_there">%s sẽ ghi. Hãy để thiết bị bật và có kết nối.</string>
+    <string name="record_there_one">Nguồn này chỉ cho một kết nối: trong lúc ghi ở đó, bạn không thể xem gì từ nguồn này ở đây.</string>
+    <string name="record_unknown">%s không có kênh này</string>
+    <string name="record_silent">%s không trả lời. Thiết bị phải đang bật và có Stream mới nhất.</string>
+    <string name="record_stopped">Đã dừng ghi</string>
+    <string name="saved_list">Đã lưu</string>
+    <string name="h_recordrow">Nút tròn bên cạnh chương trình sẽ ghi chương trình đó, ở đây hoặc trên thiết bị khác mà bạn đồng bộ. Mọi bản ghi đã lên lịch nằm trong một danh sách cạnh các kênh.</string>
 </resources>

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Když kanál přestane fungovat, Stream přepne na stejný v jiné kvalitě nebo z jiného zdroje a řekne vám to. Tady zvolíte, co zkusí nejdřív.</string>
     <string name="h_radio">Rádio s vypnutou obrazovkou</string>
     <string name="h_radio_ph">Spusťte stanici a vypněte obrazovku: hraje dál. Pozastavíte ji ze zamykací obrazovky nebo sluchátky.</string>
+    <string name="record_where">Kde nahrávat</string>
+    <string name="record_will">Bude nahráno</string>
+    <string name="record_cancel">Zrušit nahrávání</string>
+    <string name="record_list">Plánované nahrávky</string>
+    <string name="record_there">%s to nahraje. Nechte zařízení zapnuté a připojené.</string>
+    <string name="record_there_one">Tento zdroj povoluje jedno připojení: když se nahrává tam, tady z něj nemůžete nic sledovat.</string>
+    <string name="record_unknown">%s tento kanál nemá</string>
+    <string name="record_silent">%s neodpovídá. Zařízení musí být zapnuté a mít nejnovější Stream.</string>
+    <string name="record_stopped">Nahrávání zastaveno</string>
+    <string name="saved_list">Uloženo</string>
+    <string name="h_recordrow">Kulaté tlačítko vedle pořadu ho nahraje, tady nebo na jiném synchronizovaném zařízení. Vše naplánované je v jednom seznamu u kanálů.</string>
 </resources>

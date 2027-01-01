@@ -20,6 +20,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import xyz.marclopez.stream.R
+import xyz.marclopez.stream.of
+import xyz.marclopez.stream.on
 import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.source.Kind
 
@@ -47,6 +49,8 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
     val category by loaded(m, "category") { repo.dao.categoriesOnce(p.id, Kind.LIVE).find { it.remoteId == c.categoryId } }
     val reminders by app.reminders.collectAsState()
     val set = remember(reminders) { reminders.filter { it.profile == p.own && it.channel == c.key }.mapTo(HashSet()) { it.start } }
+    val plans = rememberPlans(); val taping = rememberTaping(); val may = mayRecord(c)
+    val tape = plans.on(p.id, c.key)
     val hiddenNow = stringResource(R.string.channel_hidden)
     val preview = rememberPreview(c.takeIf { !Hand.phone })
 
@@ -71,6 +75,7 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
             Bar((now - on.start).toFloat() / (on.stop - on.start), Modifier.widthIn(max = 420.dp).fillMaxWidth(), 3.dp, Ink.live)
             on.desc?.let { Text(it, Modifier.padding(top = 10.dp), style = Type.body, maxLines = if (Hand.phone) 6 else 4, overflow = TextOverflow.Ellipsis) }
         } else if (guide != null && ahead.isEmpty()) Text(stringResource(R.string.no_guide), Modifier.padding(top = 10.dp), style = Type.label, color = Ink.soft)
+        if (tape != null) PlanLine(tape, Modifier.padding(top = 10.dp))
     }
     /** A remote's cursor has no names under it: the button that has the focus says what it does. */
     var says by remember { mutableStateOf("") }
@@ -79,6 +84,8 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
         val like = stringResource(if (liked) R.string.remove_favourite else R.string.add_favourite); val collect = stringResource(R.string.add_to_list)
         val hide = stringResource(R.string.hide_channel); val lock = stringResource(if (rememberLock(c).first) R.string.unlock else R.string.pin_lock_it); val past = stringResource(R.string.catch_up)
         Pill(m, "watch", stringResource(R.string.watch), { watch() }, icon = Ph.Play, initial = true)
+        val tapes = stringResource(if (tape?.running == true) R.string.record_stop else R.string.record)
+        if (may) named(tapes) { RoundButton(m, "record", if (tape?.running == true) Ph.Stop else Ph.Record, tapes) { taping.press(c) } }
         named(like) { RoundButton(m, "fav", if (liked) Ph.HeartOn else Ph.Heart, like) { app.scope.launch { repo.toggleFavourite(p.own, Kind.LIVE, c.key) } } }
         named(collect) { RoundButton(m, "lists", Ph.List, collect) { nav.push(Route.Lists(c)) } }
         if (c.archiveDays > 0 && p.login == Login.XTREAM) named(past) { RoundButton(m, "past", Ph.History, past) { nav.push(Route.CatchUp(c)) } }
@@ -90,7 +97,7 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
     val next = remember { FocusRequester() }
     fun LazyListScope.programmes(modifier: Modifier) {
         if (coming.isNotEmpty()) item(key = "coming") { Text(stringResource(R.string.coming_up), modifier.padding(top = 6.dp, bottom = 8.dp), style = Type.row) }
-        items(coming, key = { it.start }) { x -> Coming(m, x, now, x.start in set, if (x === coming.first()) modifier.focusRequester(next) else modifier) { remind(x) } }
+        items(coming, key = { it.start }) { x -> Coming(m, x, now, x.start in set, plans.of(p.id, c.key, x), may, modifier, if (x === coming.first()) Modifier.focusRequester(next) else Modifier, { taping.press(c, x) }) { remind(x) } }
     }
 
     if (Hand.phone) return LazyColumn(Modifier.fillMaxSize(), m.list("phone"), contentPadding = PaddingValues(top = 12.dp, bottom = 30.dp)) {
@@ -121,10 +128,17 @@ fun StationScreen(m: ScreenMemory, r: Route.Station) {
     }
 }
 
-/** A programme still to come. A press sets a reminder or takes it back. */
+/** What will be recorded of a channel, and where. */
 @Composable
-private fun Coming(m: ScreenMemory, x: Programme, now: Long, bell: Boolean, modifier: Modifier, onClick: () -> Unit) =
-    Focusable(m, "x/${x.start}", onClick, modifier.padding(bottom = 5.dp), scale = 1.01f, shape = corner(12.dp), ring = false, lift = false) { f ->
+fun PlanLine(x: xyz.marclopez.stream.Planned, modifier: Modifier = Modifier) = Row(modifier, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+    PlanSign(x, 16.dp)
+    Text(planText(x), style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+/** A programme still to come. A press sets a reminder or takes it back; the button beside it does the same with a recording. */
+@Composable
+private fun Coming(m: ScreenMemory, x: Programme, now: Long, bell: Boolean, tape: xyz.marclopez.stream.Planned?, may: Boolean, modifier: Modifier, enter: Modifier, onTape: () -> Unit, onClick: () -> Unit) = Row(modifier.padding(bottom = 5.dp), Arrangement.spacedBy(if (Hand.touch) 2.dp else 8.dp), Alignment.CenterVertically) {
+    Focusable(m, "x/${x.start}", onClick, enter.weight(1f), scale = 1.01f, shape = corner(12.dp), ring = false, lift = false) { f ->
         Row(Modifier.fillMaxWidth().wash(if (f) Ink.hi else Color(0x14FFFFFF)).padding(horizontal = 13.dp, vertical = 9.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Words(x.title, style = Type.label, color = if (f) Ink.onHi else Ink.text)
@@ -133,3 +147,5 @@ private fun Coming(m: ScreenMemory, x: Programme, now: Long, bell: Boolean, modi
             Sign(if (bell) Ph.BellOn else Ph.Bell, null, 18.dp, if (f) Ink.onHi else if (bell) Ink.text else Ink.soft)
         }
     }
+    if (may) RecordButton(m, "r/${x.start}", tape != null, onClick = onTape)
+}

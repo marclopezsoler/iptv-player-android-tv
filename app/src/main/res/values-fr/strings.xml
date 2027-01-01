@@ -611,4 +611,15 @@
     <string name="h_backup_tv">Si une chaîne ne marche plus, Stream passe à la même dans une autre qualité ou dans une autre source, et vous le dit. Choisissez ici ce qu’il essaie d’abord.</string>
     <string name="h_radio">La radio, écran éteint</string>
     <string name="h_radio_ph">Lancez une station et éteignez l’écran : elle continue. Mettez-la en pause depuis l’écran de verrouillage ou vos écouteurs.</string>
+    <string name="record_where">Où enregistrer</string>
+    <string name="record_will">Sera enregistré</string>
+    <string name="record_cancel">Annuler l’enregistrement</string>
+    <string name="record_list">Enregistrements prévus</string>
+    <string name="record_there">%s va l’enregistrer. Laissez-le allumé et connecté.</string>
+    <string name="record_there_one">Cette source permet une seule connexion : pendant l’enregistrement là-bas, vous ne pouvez rien en regarder ici.</string>
+    <string name="record_unknown">%s n’a pas cette chaîne</string>
+    <string name="record_silent">%s ne répond pas. Il doit être allumé, avec la dernière version de Stream.</string>
+    <string name="record_stopped">Enregistrement arrêté</string>
+    <string name="saved_list">Enregistré</string>
+    <string name="h_recordrow">Le bouton rond à côté d’une émission l’enregistre, ici ou sur un autre appareil synchronisé. Tout ce qui est prévu se trouve dans une liste, dans Direct.</string>
 </resources>

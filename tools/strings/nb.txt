@@ -610,3 +610,14 @@ h_save_ph|Denne knappen lagrer en film eller episoder på telefonen, så du kan 
 h_backup_tv|Hvis en kanal slutter å virke, bytter Stream til den samme i en annen kvalitet eller fra en annen kilde, og sier fra til deg. Her velger du hva som prøves først.
 h_radio|Radio med skjermen av
 h_radio_ph|Start en stasjon og slå av skjermen: Den spiller videre. Sett den på pause fra låseskjermen eller hodetelefonene.
+record_where|Hvor det skal tas opp
+record_will|Blir tatt opp
+record_cancel|Avbryt opptaket
+record_list|Planlagte opptak
+record_there|%s tar det opp. La den stå på og tilkoblet.
+record_there_one|Denne kilden tillater én tilkobling: mens den tar opp der, kan du ikke se noe fra den her.
+record_unknown|%s har ikke denne kanalen
+record_silent|%s svarte ikke. Den må være på og ha nyeste Stream.
+record_stopped|Opptaket er stoppet
+saved_list|Lagret
+h_recordrow|Den runde knappen ved siden av et program tar det opp, her eller på en annen enhet du synkroniserer med. Alt som er planlagt, står i én liste ved kanalene.

@@ -611,4 +611,15 @@
     <string name="h_backup_tv">אם ערוץ מפסיק לעבוד, Stream עובר לאותו ערוץ באיכות אחרת או ממקור אחר, ומודיע לכם. כאן בוחרים מה הוא ינסה קודם.</string>
     <string name="h_radio">רדיו כשהמסך כבוי</string>
     <string name="h_radio_ph">הפעילו תחנה וכבו את המסך: היא ממשיכה לנגן. אפשר להשהות ממסך הנעילה או מהאוזניות.</string>
+    <string name="record_where">היכן להקליט</string>
+    <string name="record_will">יוקלט</string>
+    <string name="record_cancel">ביטול ההקלטה</string>
+    <string name="record_list">הקלטות מתוכננות</string>
+    <string name="record_there">ההקלטה תתבצע ב־%s. יש להשאיר אותו דולק ומחובר.</string>
+    <string name="record_there_one">המקור הזה מאפשר חיבור אחד: בזמן שמקליטים שם, אי אפשר לצפות כאן בשום דבר ממנו.</string>
+    <string name="record_unknown">הערוץ הזה לא נמצא ב־%s</string>
+    <string name="record_silent">אין תשובה מ־%s. הוא צריך להיות דולק, עם הגרסה החדשה ביותר של Stream.</string>
+    <string name="record_stopped">ההקלטה נעצרה</string>
+    <string name="saved_list">נשמרו</string>
+    <string name="h_recordrow">הכפתור העגול ליד תוכנית מקליט אותה, כאן או במכשיר אחר שמסונכרן איתך. כל מה שמתוכנן נמצא ברשימה אחת ליד הערוצים.</string>
 </resources>
