@@ -253,7 +253,7 @@ What you watch, like, add to a list or set a reminder for is then sent straight 
 - A phone syncs only on networks where it has synced before. On a new Wi-Fi, or after changing your router, open Settings > Sync between devices once on the phone while the other device is on.
 - TVs in different homes are kept alike by a phone that is paired with both.
 - Everybody who uses the same login shares one history, unless you add [viewers](#viewers): then each has their own. If two devices changed the same thing, the latest change wins.
-- Not synced: M3U playlists, your provider's login, settings and searches. Folders of [your own films](#my-files) are only shared if you say so. "Close session" pauses it on that device.
+- Not synced: M3U playlists, your provider's login, settings and searches. Folders of [your own films](#my-files), and [downloads and recordings](#downloads-and-recordings), are only shared if you say so. "Close session" pauses it on that device.
 - Guest and hotel networks often keep devices from seeing each other, and then it cannot work.
 
 ### Who is who
@@ -349,7 +349,8 @@ Settings > Downloads and recordings lists everything Stream has saved or is abou
 - **One connection?** If your account allows only one, you can watch the channel that is being recorded, and nothing else from that source until it ends. A download waits while you watch and then goes on.
 - **Space:** about 2 to 4 GB an hour in HD. Stream stops before the device is full.
 - **What can't be recorded:** copy-protected channels, and those that send picture and sound as separate streams, as some free ones do.
-- **The files belong to the app:** uninstalling Stream deletes them. They are not synced, exported or shared with your other devices, and nothing behind the PIN can be saved.
+- **The files belong to the app:** uninstalling Stream deletes them. They are not exported, and nothing behind the PIN can be saved.
+- **On your other devices:** once something is saved, turn on "Share with my devices" on the same screen. Every device you [sync](#sync-between-devices) with then finds it in My files and plays it from this one, over your own Wi-Fi. It is not copied, so this device has to be on; "Also while Stream is closed" lets the others play it when Stream is not open here. It is off until you turn it on, and covers everything saved here, whoever saved it. A phone can also download it, to keep a copy
 
 Save only what you have the right to copy. Some providers do not allow it.
 
@@ -392,7 +393,7 @@ The app has no server of its own and no advertising, analytics or crash-reportin
 | GitHub | When you press "Check for updates" and choose to update. If you turn on "Update by itself": once a day, for each new version, and when a card tells you about one | Your IP address and the version you download |
 | A computer or NAS at home | Only if you add one of its folders: on refresh, while you play from it, and for its pictures | The device's address inside your network, the login you typed for it, and the files it opens |
 | Stream on your own phone or TV | Only if you use "Play on TV", inside your own network | Which title to play. Never your provider's login or an address |
-| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, the names of your [viewers](#viewers), audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
+| Stream on your other devices | Only if you turn on syncing on both, inside your own network | Favourites, lists, reminders (with the names of the programme and channel), hidden channels, the names of your [viewers](#viewers), audio and subtitle choices and what you watched, by the provider's numbers. Never your provider's login or address. If you share a folder of your own films, or what Stream saved: its name and files, and for a folder on a computer its address, with that computer's login only if you say so |
 
 To list computers in your home, the "Folder on another computer" screen asks your network who shares folders, while it is open. Stream only connects to such a computer at an address inside a home network.
 

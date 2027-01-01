@@ -80,10 +80,10 @@ class KeeperTest {
             val item = Item(profileId = 1, kind = Kind.MOVIE, key = "7", title = "Film", rawTitle = "Film", searchText = "film", categoryId = "c", position = 0)
             val id = dao.keep(film(0).copy(key = "7", root = dir.path, path = "Downloads/Film.mp4"))
             assertTrue(repo.playMovie(p, item).urls.single().first.startsWith("http://t.example/movie/"))
-            repo.receivePlace(KEPT_PLACE, PlaceType.KEPT, Place("Here"), "My files"); dao.keptIs(id, KeptState.DONE)
+            val here = newPlaceId(); repo.receivePlace(here, PlaceType.KEPT, Place("Here"), "My files"); dao.keptIs(id, KeptState.DONE)
             assertTrue("the file has to be there", repo.playMovie(p, item).urls.single().first.startsWith("http"))
             File(dir, "Downloads").mkdirs(); File(dir, "Downloads/Film.mp4").writeText("x")
-            assertEquals(fileUri("$KEPT_PLACE/Downloads/Film.mp4").toString(), repo.playMovie(p, item).urls.single().first)
+            assertEquals(fileUri("$here/Downloads/Film.mp4").toString(), repo.playMovie(p, item).urls.single().first)
         } finally { db.close() }
     }
 }

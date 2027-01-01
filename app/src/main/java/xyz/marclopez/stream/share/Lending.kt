@@ -10,9 +10,15 @@ import xyz.marclopez.stream.files.*
 
 /** The places of this device, for the viewer's others. [ready] says whether its own files may be read now; [news] that something came or went. */
 class Lending(private val repo: Repository, private val profile: () -> String, private val ready: () -> Boolean, private val news: (Long) -> Unit) : Lender {
-    override suspend fun offer(): List<SharedPlace> = repo.dao.allPlaces().filter { it.shared }.mapNotNull { r ->
+    override suspend fun offer(): List<SharedPlace> = repo.dao.allPlaces().filter { it.shared }.let { l -> l.mapNotNull(::offered) + l.filter { it.type == PlaceType.KEPT }.map { SharedPlace(it.id + MARK + saved(), "") } }
+
+    /** Differs whenever something was saved or deleted. Goes along as a place no version takes for one, since older ones refuse a message with a new field. */
+    private suspend fun saved() = Link.hex(java.security.MessageDigest.getInstance("SHA-256").digest(repo.dao.kept().filter { it.state == KeptState.DONE }.joinToString { "${it.id}" }.toByteArray()).copyOf(8))
+    private val heard = HashMap<String, String>()
+
+    private fun offered(r: PlaceRow): SharedPlace? {
         val p = repo.place(r)
-        if (p.peer.isNotEmpty()) null // that is for its owner to share
+        return if (p.peer.isNotEmpty()) null // that is for its owner to share
         else SharedPlace(r.id, p.name, if (r.type != PlaceType.SMB) null else p.copy(loginToo = false).let { if (p.loginToo) it else it.copy(user = "", pass = "", domain = "") })
     }
 
@@ -36,6 +42,12 @@ class Lending(private val repo: Repository, private val profile: () -> String, p
             if (row == null) repo.receivePlace(s.id, type, new, profile()) else if (old != new || row.type != type) repo.dao.savePlace(row.copy(type = type, sealed = repo.seal(new))) else continue
             home = repo.dao.place(s.id)?.profileId
         }
+        // Something new in a place that is here already.
+        for (s in places.take(100)) if (MARK in s.id) {
+            val (id, mark) = s.id.split(MARK, limit = 2)
+            val row = repo.dao.place(id)?.takeIf { repo.place(it).peer == from.id && !it.hidden } ?: continue
+            if (heard.put(id, mark) != mark) home = row.profileId
+        }
         // What is no longer offered is no longer shared.
         for (r in rows.values) if (repo.place(r).peer == from.id && good.none { it.id == r.id }) repo.removePlace(r.id)
         home?.let(news); Unit
@@ -47,7 +59,7 @@ class Lending(private val repo: Repository, private val profile: () -> String, p
     private val known = HashMap<String, Known>()
     private val looking = Mutex()
 
-    private suspend fun row(place: String) = if (!ready()) null else repo.dao.place(place)?.takeIf { it.shared && (it.type == PlaceType.FOLDER || it.type == PlaceType.FILM) }
+    private suspend fun row(place: String) = if (!ready()) null else repo.dao.place(place)?.takeIf { it.shared && it.type in OWN }
 
     private suspend fun look(place: String, age: Long): Known? {
         val r = row(place) ?: return null
@@ -57,9 +69,15 @@ class Lending(private val repo: Repository, private val profile: () -> String, p
         }
     }
     override suspend fun shares(place: String) = row(place) != null
-    override suspend fun files(place: String) = look(place, 10_000)?.files
+    override suspend fun files(place: String) = look(place, if (repo.dao.place(place)?.type == PlaceType.KEPT) 0 else 10_000)?.files
     override suspend fun open(place: String, file: String): Reader? {
         val path = look(place, 3600_000)?.paths?.get(file) ?: return null
         return repo.store(row(place) ?: return null).open(path)
+    }
+
+    private companion object {
+        const val MARK = '#'
+        /** What lies on this device itself. */
+        val OWN = setOf(PlaceType.FOLDER, PlaceType.FILM, PlaceType.KEPT)
     }
 }

@@ -42,9 +42,9 @@ fun KeptScreen(m: ScreenMemory) {
             Setting(m, "k${x.id}", x.title, meta(x.detail.ifEmpty { null }, state), "", icon = if (x.recording) Ph.Record else Ph.Save) { open = if (open == x.id) null else x.id }
             if (open == x.id) Buttons(Modifier.fillMaxWidth().padding(start = 14.dp, top = 6.dp, bottom = 10.dp), gap = 12.dp) {
                 if (x.state == KeptState.DONE) Pill(m, "play${x.id}", stringResource(R.string.play), { app.scope.launch {
-                    val p = app.repo.dao.place(KEPT_PLACE)?.profileId ?: return@launch
-                    val film = app.repo.dao.item(p, Kind.MOVIE, FileKey.make(KEPT_PLACE, x.path))
-                    withContext(Dispatchers.Main) { nav.push(Route.File(xyz.marclopez.stream.player.fileUri(FileKey.make(KEPT_PLACE, x.path)).toString(), film?.title ?: x.title)) }
+                    val at = app.repo.dao.keptPlace() ?: return@launch
+                    val file = FileKey.make(at.id, x.path); val film = app.repo.dao.item(at.profileId, Kind.MOVIE, file)
+                    withContext(Dispatchers.Main) { nav.push(Route.File(xyz.marclopez.stream.player.fileUri(file).toString(), film?.title ?: x.title)) }
                 } }, icon = Ph.Play)
                 if (x.state == KeptState.RUNNING && x.recording) Pill(m, "stop${x.id}", stringResource(R.string.record_stop), { app.scope.launch { app.keeper.end(x) } }, icon = Ph.Stop)
                 if (x.state == KeptState.FAILED && !x.recording) Pill(m, "again${x.id}", stringResource(R.string.retry), { app.scope.launch { app.keeper.again(x) } }, icon = Ph.Again)
@@ -59,6 +59,8 @@ fun KeptScreen(m: ScreenMemory) {
         val options = roots.mapIndexed { n, r -> Option(r.path, (if (n == 0) here else drives.getStorageVolume(r.parentFile ?: r)?.getDescription(context) ?: r.path) + "  ·  " + stringResource(R.string.kept_free, Formatter.formatShortFileSize(context, (r.parentFile ?: r).usableSpace))) }
         val to = options.find { it.key == app.prefs.keepOn } ?: options.firstOrNull()
         Setting(m, "where", title, meta(note, to?.label ?: no), "", icon = Ph.Folder) { if (options.size > 1) nav.push(Route.Choose(title, options, to?.key.orEmpty(), note = note) { app.prefs.keepOn = it }) }
+        val place by remember { app.repo.dao.keptPlaceFlow() }.collectAsState(null)
+        place?.let { ShareSwitch(m, it.id, it.shared, false); if (it.shared) ShareClosed(m) }
     }
 }
 
@@ -77,14 +79,15 @@ fun SaveButton(m: ScreenMemory, item: Item, next: Episode? = null, episodes: Lis
     val x = rows.find { it.source == p.id && it.kind == Kind.MOVIE && item.kind == Kind.MOVIE && it.key == item.key && it.state != KeptState.FAILED }
     val begun = stringResource(R.string.save_started); val no = stringResource(R.string.save_nowhere)
     val notify = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+    // Only while this page is on the screen: once the choice of a season has taken its place, Android refuses to ask.
+    fun ask() { if (android.os.Build.VERSION.SDK_INT >= 33) notify.launch(android.Manifest.permission.POST_NOTIFICATIONS) }
     fun save(l: List<Episode?>) {
-        if (android.os.Build.VERSION.SDK_INT >= 33) notify.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         app.scope.launch { app.notice.value = if (l.all { app.keeper.download(p, item, it) }) begun else no }
     }
     val save = stringResource(R.string.keep)
-    if (item.kind == Kind.MOVIE) RoundButton(m, "save", if (x?.state == KeptState.DONE) Ph.Check else Ph.Save, stringResource(if (x == null) R.string.keep else if (x.state == KeptState.DONE) R.string.saved else R.string.kept_saving)) { if (x == null) save(listOf(null)) else nav.push(Route.Kept) }
+    if (item.kind == Kind.MOVIE) RoundButton(m, "save", if (x?.state == KeptState.DONE) Ph.Check else Ph.Save, stringResource(if (x == null) R.string.keep else if (x.state == KeptState.DONE) R.string.saved else R.string.kept_saving)) { if (x == null) { ask(); save(listOf(null)) } else nav.push(Route.Kept) }
     else {
         val options = listOf(Option("", save + "  " + stringResource(R.string.season_episode, next!!.season, next.number))) + episodes.map { it.season }.distinct().map { Option("$it", stringResource(R.string.save_season, it)) }
-        RoundButton(m, "save", Ph.Save, save) { nav.push(Route.Choose(item.title, options, "") { k -> save(if (k.isEmpty()) listOf(next) else episodes.filter { "${it.season}" == k }) }) }
+        RoundButton(m, "save", Ph.Save, save) { ask(); nav.push(Route.Choose(item.title, options, "") { k -> save(if (k.isEmpty()) listOf(next) else episodes.filter { "${it.season}" == k }) }) }
     }
 }

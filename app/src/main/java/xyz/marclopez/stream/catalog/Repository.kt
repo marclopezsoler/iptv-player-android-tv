@@ -80,7 +80,7 @@ fun movedTo(r: Reminder, fresh: List<Programme>, now: Long): Long? {
     return fresh.filter { it.title == r.title && it.start in r.start - 3 * HOUR..r.start + 3 * HOUR }.map { it.start }.distinct().singleOrNull()?.takeIf { it > now - LATE }
 }
 
-private fun newPlaceId() = ByteArray(16).also(java.security.SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
+internal fun newPlaceId() = ByteArray(16).also(java.security.SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
 
 class Repository(
     val dao: CatalogDao,
@@ -767,7 +767,7 @@ class Repository(
     }
 
     /** Its copy on this device, which needs no internet. */
-    private suspend fun saved(p: Profile, kind: Kind, key: String): String? = dao.keptCopy(p.id, kind, key)?.takeIf { it.file.isFile && dao.place(KEPT_PLACE) != null }?.let { FileKey.make(KEPT_PLACE, it.path) }
+    private suspend fun saved(p: Profile, kind: Kind, key: String): String? = dao.keptCopy(p.id, kind, key)?.takeIf { it.file.isFile }?.let { x -> dao.keptPlace()?.let { FileKey.make(it.id, x.path) } }
 
     private suspend fun own(key: String, title: String, subtitle: String?) = Playable(listOf(fileUri(key).toString() to null), title, subtitle, subtitles(key))
 

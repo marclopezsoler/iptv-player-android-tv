@@ -435,7 +435,10 @@ interface CatalogDao {
     @Query("SELECT * FROM Place") suspend fun allPlaces(): List<PlaceRow>
     @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1)") fun sharesAny(): Flow<Boolean>
     /** Files on this device itself are shared. */
-    @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1 AND type IN ('FOLDER', 'FILM'))") fun lendsAny(): Flow<Boolean>
+    @Query("SELECT EXISTS (SELECT 1 FROM Place WHERE shared = 1 AND type IN ('FOLDER', 'FILM', 'KEPT'))") fun lendsAny(): Flow<Boolean>
+    /** The place with what Stream itself saved on this device. There is one at most. */
+    @Query("SELECT * FROM Place WHERE type = 'KEPT' LIMIT 1") suspend fun keptPlace(): PlaceRow?
+    @Query("SELECT * FROM Place WHERE type = 'KEPT' LIMIT 1") fun keptPlaceFlow(): Flow<PlaceRow?>
     @Query("SELECT * FROM Place WHERE id = :id") suspend fun place(id: String): PlaceRow?
     /** Changed where it is: replacing it would move it to the end. */
     @Upsert suspend fun savePlace(x: PlaceRow)

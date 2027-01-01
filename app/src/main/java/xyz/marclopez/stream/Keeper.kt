@@ -21,6 +21,8 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import xyz.marclopez.stream.catalog.*
 import xyz.marclopez.stream.files.*
 import xyz.marclopez.stream.source.Kind
@@ -125,7 +127,9 @@ class Keeper(private val app: StreamApp) {
     suspend fun again(x: Kept) { dao.keptIs(x.id, KeptState.WAITING); settle() }
 
     private suspend fun row(id: Long) = withContext(NonCancellable) { dao.kept(id) }
-    private suspend fun reread() { dao.place(KEPT_PLACE)?.let { app.repo.refresh(it.profileId, force = true) } }
+    /** What is saved here has changed. Other devices it is shared with hear it too. */
+    private suspend fun reread() { dao.keptPlace()?.let { app.repo.refresh(it.profileId, force = true); if (it.shared) app.syncSoon() } }
+    private val placing = Mutex()
 
     private suspend fun finish(x: Kept) {
         val done = withContext(Dispatchers.IO) {
@@ -135,7 +139,7 @@ class Keeper(private val app: StreamApp) {
             path.takeIf { x.part.renameTo(File(x.root, it)) }
         } ?: throw SourceException(Problem.UNAVAILABLE)
         dao.keptAt(x.id, done); dao.keptIs(x.id, KeptState.DONE)
-        if (dao.place(KEPT_PLACE) == null) app.repo.receivePlace(KEPT_PLACE, PlaceType.KEPT, Place(app.spoken().getString(R.string.kept)), app.spoken().getString(R.string.my_files))
+        placing.withLock { if (dao.keptPlace() == null) app.repo.receivePlace(newPlaceId(), PlaceType.KEPT, Place(app.spoken().getString(R.string.kept)), app.spoken().getString(R.string.my_files)) }
         reread()
     }
 

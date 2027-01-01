@@ -12,8 +12,6 @@ import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 
-/** The place with what Stream itself saved on this device. As long as all others, and never given to another device. */
-const val KEPT_PLACE = "00000000000000000000000000000001"
 /** A file still being written. It is no film yet. */
 const val PART = ".part"
 

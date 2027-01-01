@@ -54,7 +54,8 @@ class LendTest {
         val db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), Db::class.java).allowMainThreadQueries().build().also { open += it }
         val dao = db.dao()
         val repo = Repository(dao, okhttp3.OkHttpClient(), PlainSecrets(), Files.createTempDirectory("l").toFile(), stores = { _, _, _ -> disk }) { now }
-        val lending = Lending(repo, { "My files" }, { ready }) {}
+        var news = 0
+        val lending = Lending(repo, { "My files" }, { ready }) { news++ }
         suspend fun folder(shared: Boolean = true) = repo.addPlace(PlaceType.FOLDER, Place("Holiday", uri = "content://secret/tree"), "My files").also { repo.sharePlace(it, shared, false) }
         suspend fun places() = dao.allPlaces().associate { it.id to repo.place(it) }
     }
@@ -92,6 +93,33 @@ class LendTest {
             val (_, b) = w.read(id, f, 1_234_567, 10); assertArrayEquals(film.copyOfRange(1_234_567, 1_234_577), ByteArray(b.remaining()).also(b::get))
             assertEquals(0, w.read(id, f, film.size + 5L, 10).second.remaining())
         }
+    }
+
+    @Test fun whatWasSavedOnOneDevicePlaysOnTheOther(): Unit = runBlocking {
+        suspend fun Device.saves() = newPlaceId().also { repo.receivePlace(it, PlaceType.KEPT, Place("Saved"), "My files") }
+        suspend fun Device.tape(path: String) = dao.keep(Kept(source = 1, kind = xyz.marclopez.stream.source.Kind.LIVE, key = path, title = path, root = "/x", path = path, state = KeptState.DONE))
+        val tv = Device("tv"); val phone = Device("phone")
+        tv.disk = Disk(mapOf("Recordings/News.ts" to bytes(1, 1000), "Recordings/Match.ts.part" to bytes(2, 10)))
+        val id = tv.saves(); val own = phone.saves(); tv.tape("Recordings/News.ts")
+        meet(phone, tv); assertEquals("not before the viewer says so", setOf(own), phone.places().keys)
+        wire(phone, tv) { w -> assertThrows(SourceException::class.java) { w!!.files(id) } }
+        tv.repo.sharePlace(id, true, false); assertTrue(tv.dao.lendsAny().first())
+        meet(phone, tv); assertEquals("tv", phone.places().getValue(id).peer); assertEquals("its own stays its own", PlaceType.KEPT, phone.dao.keptPlace()!!.type); assertEquals(own, phone.dao.keptPlace()!!.id)
+        wire(phone, tv) { w ->
+            assertEquals("not what is still being recorded", listOf("Recordings/News.ts"), w!!.files(id).map { it.path })
+            assertEquals(1000L, w.read(id, fileId(id, "Recordings/News.ts"), 0, 10).first)
+        }
+        val before = phone.news; meet(phone, tv); assertEquals("nothing new", before, phone.news)
+        tv.disk = Disk(tv.disk.files + ("Recordings/Match.ts" to bytes(3, 10))); tv.tape("Recordings/Match.ts")
+        meet(phone, tv); assertEquals("a new recording is told", before + 1, phone.news)
+        wire(phone, tv) { w -> assertEquals("and listed at once", 2, w!!.files(id).size) }
+        tv.repo.sharePlace(id, false, false); meet(phone, tv); assertEquals(setOf(own), phone.places().keys)
+    }
+
+    @Test fun nobodyMakesAnotherPlaceReadAgain(): Unit = runBlocking {
+        val tv = Device("tv"); val own = tv.repo.addPlace(PlaceType.FOLDER, Place("Mine"), "My files")
+        tv.lending.take(Paired("phone", KEY, "phone", sync = true), listOf(SharedPlace("$own#1", ""), SharedPlace("#", ""), SharedPlace("x#1#2", "")))
+        assertEquals(0, tv.news); assertEquals(setOf(own), tv.places().keys)
     }
 
     @Test fun nothingElseCanBeAskedFor(): Unit = runBlocking {

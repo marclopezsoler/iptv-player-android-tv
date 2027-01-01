@@ -257,11 +257,6 @@ fun PlacesScreen(m: ScreenMemory, profile: Long) {
     var open by remember { mutableStateOf(m.values["open"] as String?) }
     LaunchedEffect(open) { m.values["open"] = open }
     val moment = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
-    val friends = app.nearby.trusted.filter { it.sync }.joinToString(", ") { it.name }
-    val shareTitle = stringResource(R.string.share_ask); val warning = stringResource(R.string.share_warning, friends); val shareYes = stringResource(R.string.share_yes)
-    val loginTitle = stringResource(R.string.share_login); val loginNote = stringResource(R.string.share_login_note); val loginNo = stringResource(R.string.share_login_no); val loginYes = stringResource(R.string.share_login_yes)
-    // Without it Android hides the notification, but sharing works all the same.
-    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) xyz.marclopez.stream.share.Ears.settle(app) }
     Page(stringResource(R.string.places)) {
         for ((row, place) in places.orEmpty()) {
             val bad = trouble[row.id]
@@ -277,23 +272,42 @@ fun PlacesScreen(m: ScreenMemory, profile: Long) {
                 Pill(m, "del${row.id}", yes, { nav.push(Route.Ask(sure, yes, key = place.name, danger = true) { app.removePlace(row) }) }, if (row.type == PlaceType.SMB) Modifier else first, danger = true)
                 }
             }
-            if (open == row.id && place.peer.isEmpty()) Setting(m, "share${row.id}", stringResource(R.string.share_places), if (friends.isEmpty()) stringResource(R.string.share_nobody) else stringResource(R.string.share_with, friends), on = row.shared) {
-                fun share(on: Boolean, login: Boolean) = app.scope.launch { app.repo.sharePlace(row.id, on, login); app.syncSoon() }
-                if (row.shared) share(false, false)
-                else if (friends.isEmpty()) nav.push(Route.Sync)
-                else nav.push(Route.Ask(warning, shareYes, title = shareTitle) {
-                    if (row.type != PlaceType.SMB || place.guest) share(true, false)
-                    else nav.push(Route.Choose(loginTitle, listOf(Option("no", loginNo), Option("yes", loginYes)), "no", note = loginNote) { share(true, it == "yes") })
-                })
-            }
+            if (open == row.id && place.peer.isEmpty()) ShareSwitch(m, row.id, row.shared, row.type == PlaceType.SMB && !place.guest)
         }
-        if (rows.any { it.shared && it.type != PlaceType.SMB }) Setting(m, "closed", stringResource(R.string.share_closed), stringResource(R.string.share_closed_desc), on = app.prefs.shareClosed) {
-            app.prefs.shareClosed = !app.prefs.shareClosed
-            if (app.prefs.shareClosed && Hand.touch && Build.VERSION.SDK_INT >= 33) notify.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
+        if (rows.any { it.shared && it.type != PlaceType.SMB }) ShareClosed(m)
         Setting(m, "add", stringResource(R.string.add_place), null, icon = Ph.Add) { nav.push(Route.AddPlace()) }
         if (rows.isNotEmpty()) Setting(m, "again", stringResource(R.string.refresh_now), null, if (refresh.busy.isNotEmpty()) "…" else "", Ph.Again) { app.refresh(profile, force = true) }
         Setting(m, "help", stringResource(R.string.place_help), null, icon = Ph.Info, onClick = rememberServerHelp())
+    }
+}
+
+/** Lets the viewer's other devices use this place. With a [login] it asks whether that goes along. */
+@Composable
+fun ShareSwitch(m: ScreenMemory, id: String, shared: Boolean, login: Boolean) {
+    val app = LocalApp.current; val nav = LocalNav.current
+    val friends = app.nearby.trusted.filter { it.sync }.joinToString(", ") { it.name }
+    val shareTitle = stringResource(R.string.share_ask); val warning = stringResource(R.string.share_warning, friends); val shareYes = stringResource(R.string.share_yes)
+    val loginTitle = stringResource(R.string.share_login); val loginNote = stringResource(R.string.share_login_note); val loginNo = stringResource(R.string.share_login_no); val loginYes = stringResource(R.string.share_login_yes)
+    Setting(m, "share$id", stringResource(R.string.share_places), if (friends.isEmpty()) stringResource(R.string.share_nobody) else stringResource(R.string.share_with, friends), on = shared) {
+        fun share(on: Boolean, login: Boolean) = app.scope.launch { app.repo.sharePlace(id, on, login); app.syncSoon() }
+        if (shared) share(false, false)
+        else if (friends.isEmpty()) nav.push(Route.Sync)
+        else nav.push(Route.Ask(warning, shareYes, title = shareTitle) {
+            if (!login) share(true, false)
+            else nav.push(Route.Choose(loginTitle, listOf(Option("no", loginNo), Option("yes", loginYes)), "no", note = loginNote) { share(true, it == "yes") })
+        })
+    }
+}
+
+/** Whether they can also read files of this device when nobody has Stream open on it. */
+@Composable
+fun ShareClosed(m: ScreenMemory) {
+    val app = LocalApp.current
+    // Without it Android hides the notification, but sharing works all the same.
+    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) xyz.marclopez.stream.share.Ears.settle(app) }
+    Setting(m, "closed", stringResource(R.string.share_closed), stringResource(R.string.share_closed_desc), on = app.prefs.shareClosed) {
+        app.prefs.shareClosed = !app.prefs.shareClosed
+        if (app.prefs.shareClosed && Hand.touch && Build.VERSION.SDK_INT >= 33) notify.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 }
 
