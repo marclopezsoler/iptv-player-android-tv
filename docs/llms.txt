@@ -23,19 +23,19 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - Reminders on your phone: A notification 5 minutes before the match, even with Stream closed. Tap Watch and the channel opens. The phone's own alarm does it, with no push service, so your reminders pass through no server. Set it on the phone, or on the TV with syncing on.
 - Reminders in your calendar: Press the bell on your phone and choose: a notification, a calendar such as Google Calendar or a family one, or several at once. The match appears there with its start, end and channel and a notice 10 minutes before. Reminders set on the TV get there too, with syncing on. Remove the reminder before it starts and the event goes with it. No login in Stream. Off until you turn it on, and everyone who can see that calendar sees the events.
 - PIN lock: Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.
-- My files: Play your own films from a computer or NAS at home, from the phone or TV itself, or from a USB drive. They get artwork, search, subtitles and resume like everything else. Share them between your devices over your own Wi-Fi if you want. Stream only reads: it can't change or delete a file.
+- My files: Play your own films from a computer or NAS at home, from the phone or TV itself, or from a USB drive. They get artwork, search, subtitles and resume like everything else. Share them between your devices over your own Wi-Fi if you want. Stream only reads: it can't change or delete a file. On a phone, download films and episodes to watch without internet.
 - Favourites: All in one row on Home, and first in Films, Series and Live, each with its own.
 - Resume: Films and episodes start where you stopped, and the next episode is offered near the end, when you choose.
 - Audio and subtitles: Switch language while you watch, and choose the size and colour of the subtitles. If sound or subtitles are out of step, move them earlier or later.
-- Past programmes: Watch what has already been on, where your provider offers it.
+- Record, and past programmes: Record the channel you are watching, or choose a programme in the guide and it records by itself, even with Stream closed, as long as the device stays on and connected. You find it under My files. Copy-protected channels can't be recorded. Watch what has already been on, where your provider offers it.
 - Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
 - Smooth motion: Matches the TV's refresh rate to the video. Black bars or a squashed picture? Change between fit, zoom and stretch.
-- Several sources: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.
+- Several sources: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session. If a channel stops working, Stream switches to the same one in another quality or from another source, and tells you.
 - Your categories: Hide or reorder them. Adult ones start hidden.
 - Updates by itself: Turn it on once, and new versions install while you are not watching. Off until you do. Some devices still ask before installing. By hand, a card shows you every step.
 - Layouts: Dock, Rows, Tiles. 49 interface languages.
 - Style: The film fills the screen and everything else floats on liquid glass. Before Android 13 you get plain panels.
-- Phones: The same app for phones and tablets. Slide on the picture for brightness and volume, and lock the screen against stray taps.
+- Phones: The same app for phones and tablets. Slide on the picture for brightness and volume, and lock the screen against stray taps. Download films to watch without internet, and listen to the radio with the screen off.
 - Needs Android 9 or later. Tested on a Chromecast with Google TV.
 
 ## Privacy: what each party can see
@@ -62,7 +62,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.2.0, 2027-01-01, SHA-256 2155a6c2d9f2612e7039ecb9b35180d330aa18015d5c61df5576d742237efbb6)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.3.0, 2027-01-01, SHA-256 0125aa456445e24112b624fca8011a7fb40ccdf11b4c80bca8b3fd44128c558a)
 
 ## How to connect
 
