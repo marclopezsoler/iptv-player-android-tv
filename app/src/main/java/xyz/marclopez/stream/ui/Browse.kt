@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -34,6 +36,9 @@ import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.launch
 
 @Composable
@@ -69,6 +74,15 @@ fun BrowseScreen(m: ScreenMemory, kind: Kind, onTop: (Boolean) -> Unit, toTabs: 
             for (c in list.subList(maxOf(0, at - 2).coerceAtMost(list.size), minOf(list.size, at + 6)))
                 if (c.remoteId != FAVOURITES) m.values.getOrPut("row/${c.remoteId}") { repo.dao.row(p.id, kind, c.remoteId, 24) }
         }
+    }
+    // And so are their posters: first along the row being looked at, then the beginning of the rows below.
+    val context = LocalContext.current
+    val card = with(LocalDensity.current) { 118.dp.roundToPx() }
+    LaunchedEffect(list, refresh.version, shut, liked) {
+        suspend fun row(id: String) = when (id) { in shut -> emptyList(); FAVOURITES -> liked.take(24); else -> repo.dao.row(p.id, kind, id, 24) }
+        snapshotFlow { val id = looked.takeIf { l -> list.any { it.remoteId == l } } ?: list.first().remoteId; Triple(id, m.row(id, 7).layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1, state.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1) }
+            .mapLatest { (id, at, low) -> (row(id).after(at, 10) + list.after(low, 3).flatMap { row(it.remoteId).take(8) }).mapNotNull { it.poster } }
+            .ahead { context.fetchPoster(it, card, card * 3 / 2) }
     }
     val names = remember { HashMap<String, FocusRequester>() }
     val rows = remember { HashMap<String, FocusRequester>() }
@@ -212,6 +226,12 @@ fun AllGrid(m: ScreenMemory, kind: Kind, category: Category?, year: Int?, id: St
             fetched = true
             if (next.size < PAGE) break
         }
+    }
+    val context = LocalContext.current
+    LaunchedEffect(at) {
+        snapshotFlow { grid.layoutInfo.visibleItemsInfo.lastOrNull()?.let { l -> Triple(l.size.width, l.index, items.size) } }.filterNotNull()
+            .map { (w, last, _) -> items.toList().after(last, 24).mapNotNull { i -> i.poster?.let { it to w } } }
+            .ahead { (url, w) -> context.fetchPoster(url, w, w * 3 / 2) }
     }
     Column(Modifier.fillMaxSize()) {
         if (Hand.phone) SearchLine(m, text, { text = it }, Modifier.padding(start = Side, end = Side, bottom = 10.dp), hint = stringResource(R.string.search))

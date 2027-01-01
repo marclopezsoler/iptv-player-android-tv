@@ -25,7 +25,11 @@ import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.disk.directory
 import coil3.memory.MemoryCache
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.annotation.ExperimentalCoilApi
+import coil3.network.DeDupeConcurrentRequestStrategy
+import coil3.network.NetworkFetcher
+import coil3.network.okhttp.asNetworkClient
+import coil3.size.Dimension
 import coil3.request.allowRgb565
 import coil3.request.crossfade
 import kotlinx.coroutines.*
@@ -42,6 +46,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     })
     /** Sends no name of its own: servers only see the library's, which many apps share. No cookies are kept. */
     val http: OkHttpClient by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build() }
+    /** Pictures have their own queue, or a slow server would show them five at a time. */
+    private val pictures by lazy { http.newBuilder().dispatcher(okhttp3.Dispatcher().apply { maxRequestsPerHost = xyz.marclopez.stream.ui.PICTURES_AT_ONCE }).build() }
     private val secrets by lazy { KeystoreSecrets(this) }
     private val db by lazy { Db.open(this, secrets) }
     private val _opened = MutableStateFlow<Boolean?>(null)
@@ -199,7 +205,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         inside = emptySet()
         scans.stop()
         scope.launch { keeper.settle() }
-        scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
+        scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); pictures.dispatcher.cancelAll(); http.connectionPool.evictAll() }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
@@ -249,13 +255,20 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         if (data is String && !data.startsWith("${Still.SCHEME}://") && !mayLoad(data, elsewhere, if (elsewhere) emptySet() else ownHosts.filterNotNull().first())) {
             if (!elsewhere && mayLoad(data, true, emptySet())) artHeld = true
             ErrorResult(null, chain.request, IOException("not allowed"))
-        } else chain.proceed()
+        } else {
+            val w = (chain.size.width as? Dimension.Pixels)?.px ?: 0
+            val h = (chain.size.height as? Dimension.Pixels)?.px ?: 0
+            // Only upright cards: a wide picture comes in other sizes.
+            val smaller = if (data is String && w in 1 until h) posterFor(data, w) else data
+            if (smaller == data) chain.proceed() else chain.withRequest(chain.request.newBuilder().data(smaller).build()).proceed()
+        }
     }
 
+    @OptIn(ExperimentalCoilApi::class)
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
-        .components { add(artRule); add(stills); add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        .components { add(artRule); add(stills); add(NetworkFetcher.Factory(networkClient = { pictures.asNetworkClient() }, concurrentRequestStrategy = { DeDupeConcurrentRequestStrategy() })) }
         .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
-        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(100L * 1024 * 1024).build() }
+        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(pictureBudget(cacheDir.usableSpace)).build() }
         .allowRgb565(true)
         .crossfade(180)
         .build()
