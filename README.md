@@ -70,7 +70,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Favourites on every screen**: Films, Series and Live each start with their own
 - **Play on TV**: send what you are watching on the phone to Stream on the TV. If the TV is already playing something, the phone says so, and you choose to play yours instead or beside it in multiview; then the TV asks too. In the TV's Settings you can also let it do either without asking. Back leads to the page of what you sent
 - **Multiview**: up to four channels, films or episodes at once, from your provider, the free lists, your own files or all of them. One is big: a second lies over its corner, and from three on the small ones stand in a row below. OK opens what can be done with the selected one: make it big, watch it alone, listen to it, change it or remove it. Back returns. Before adding one, Stream asks your provider how many channels your account may play at the same time, and says so when the limit is reached. How many a TV can decode varies too
-- **Now on TV**: everything on right now, sorted into football, sport, films, news, kids and music. The sorting is a guess from the titles and channel names in the guide
+- **Now on TV**: everything on right now, sorted into films, news, sport and more. The sorting is a guess from the titles and channel names in the guide
 - **Pause and rewind live TV**: a few minutes, depending on the free space on the TV
 - **Reminders**: choose a future programme in the guide and Stream tells you 5 minutes before. On a phone or tablet it is a notification that opens the channel, even with Stream closed; on a TV it appears if Stream is open. With [sync](#sync-between-devices) on, a reminder set on the TV reaches your phone too. The device's own alarm does this, with no push service
 - **Calendar**: a phone or tablet can also add your reminders to its calendars, one or several, such as Google Calendar or a family one, with the start, the end, the channel and a notice 10 minutes before. The list says which service and account each calendar belongs to. Press a bell on the phone and choose where that reminder goes: a notification, any of those calendars, or both. Reminders set on the TV go to all of them, with sync on. Off by default; turn it on in Settings > Add reminders to a calendar, on one phone only if several share that calendar. Stream asks for no Google login
@@ -82,7 +82,7 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - Log in with Xtream Codes, an M3U link or an M3U file; keep several sources
 - Full-screen artwork, with your favourites, "Continue watching", recent additions and this year's films and series (or the closest year there is). Liquid glass is the default style and needs Android 13 or later; older devices get plain panels
 - Films and series with tidied titles, artwork and sorting
-- Search with the best match first, also among the programmes of every channel, on now or in the next three days: type a team and see which channel has the match. OK on one still to come sets a reminder. With letters for the remote beside the results, or by voice. Every list can be searched on its own too
+- Search with the best match first, also among the programmes of every channel, on now or in the next three days: type a programme and see which channel shows it. OK on one still to come sets a reminder. With letters for the remote beside the results, or by voice. Every list can be searched on its own too
 - Film pages suggest similar titles, films with the same people (from details your provider already sent) and more of the same category, and open the trailer if the provider lists one
 - On a phone: lock the screen while watching, and slide on the left for brightness or on the right for volume
 - Channels start playing behind the menu as you move over them, and carry on without a break when you open them (can be turned off)
@@ -459,6 +459,7 @@ For a signed release build, create `signing/stream.jks` with a key named `stream
 ## Legal
 
 - Stream is a player. It comes with no channels, films or series, hosts none, and sells or hands out no accounts.
+- **Stream is not made for piracy.** Please do not use it with services or lists that show channels, sport, films or series without permission from whoever holds the rights. We do not recommend providers, and we do not help with such services.
 - Only add services and lists you have the right to watch. That depends on the service and on the law where you live.
 - The [free channels](#free-channels) come from public lists kept by others. We do not control them and have not checked the rights of every channel.
 - If a channel of yours should not be there, ask the list it comes from, which removes it at the source. You can also [open an issue](https://github.com/marclopezsoler/iptv-player-android-tv/issues), and we will look into leaving it out of Stream. Issues are public.

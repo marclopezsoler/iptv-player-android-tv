@@ -6,22 +6,22 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 
 ## What it does
 
-- Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Already pay for a service? Log in with Xtream Codes, an M3U link or an M3U file.
+- Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Have a service you are entitled to watch? Log in with Xtream Codes, an M3U link or an M3U file.
 - Stay on a channel for a moment and it starts playing behind the menu. Type a channel's number on the TV remote, and Stream switches to it.
 - Every category in one side menu. It remembers where you stopped.
 - Multiview: Up to four channels, films or episodes at once, if your provider and your TV can. One big, the others small. Press OK on any of them to make it big, watch it alone or hear it.
-- Now on TV: Everything on right now, sorted into football, films, news and more. From the guide, where there is one.
+- Now on TV: Everything on right now, sorted into films, news, sport and more. From the guide, where there is one.
 - Pause live TV: Pause live TV or go back a few minutes. How far depends on the free space on your TV.
 - Reminders: Choose a programme in the guide, and Stream tells you 5 minutes before it starts. Your phone does so even with Stream closed, also for reminders set on the TV if you turn on syncing.
-- Search: The best match comes first, ready to play. Type a team and see which channel has the match, now or in the next three days, where there is a guide. One press sets a reminder.
+- Search: The best match comes first, ready to play. Type a programme and see which channel shows it, now or in the next three days, where there is a guide. One press sets a reminder.
 - Trailers and similar titles: Film pages suggest similar titles, and open the trailer in YouTube if your provider lists one.
-- Last channel: Hold OK and jump between two channels. Good for two matches.
+- Last channel: Hold OK and jump between two channels. Good for two programmes.
 - Sleep timer: Stops playing after the time you choose, and lets go of the connection.
 - A helper in the menu: A ball in 3D glasses beside the menu shows you around on the real screens: it rings the button it means, and waits while you try the hidden keys. Only what your source has, so nothing about live TV if you only have films. Then it leaves the menu and stays in Settings. It asks no server.
 - Sync between devices: Start a film on one screen and continue on another. Favourites, lists and where you stopped go straight between your devices over your own Wi-Fi, encrypted, with no server. Off until you turn it on. Not for M3U playlists.
 - Viewers: Add the people who use the TV, and each has their own favourites, lists, history and reminders. Stream asks who is watching when it opens, or always opens as the one you choose for that device. Lock any of them with the PIN. When you sync your phone, you choose who is who. Choose which sources and which categories each of them sees. In a viewer for kids, new categories stay off until you allow them.
-- Reminders on your phone: A notification 5 minutes before the match, even with Stream closed. Tap Watch and the channel opens. The phone's own alarm does it, with no push service, so your reminders pass through no server. Set it on the phone, or on the TV with syncing on.
-- Reminders in your calendar: Press the bell on your phone and choose: a notification, a calendar such as Google Calendar or a family one, or several at once. The match appears there with its start, end and channel and a notice 10 minutes before. Reminders set on the TV get there too, with syncing on. Remove the reminder before it starts and the event goes with it. No login in Stream. Off until you turn it on, and everyone who can see that calendar sees the events.
+- Reminders on your phone: A notification 5 minutes before the programme, even with Stream closed. Tap Watch and the channel opens. The phone's own alarm does it, with no push service, so your reminders pass through no server. Set it on the phone, or on the TV with syncing on.
+- Reminders in your calendar: Press the bell on your phone and choose: a notification, a calendar such as Google Calendar or a family one, or several at once. The programme appears there with its start, end and channel and a notice 10 minutes before. Reminders set on the TV get there too, with syncing on. Remove the reminder before it starts and the event goes with it. No login in Stream. Off until you turn it on, and everyone who can see that calendar sees the events.
 - PIN lock: Choose what needs a PIN: a whole category, or a single film, series or channel. Single titles disappear from every list and from search until you type it. One PIN opens everything, and leaving the app locks it again. Off until you turn it on. Keep your PIN safe: it can't be recovered.
 - My files: Play your own films from a computer or NAS at home, from the phone or TV itself, or from a USB drive. They get artwork, search, subtitles and resume like everything else. Share them between your devices over your own Wi-Fi if you want. Stream only reads: it can't change or delete a file. On a phone, download films and episodes to watch without internet.
 - Favourites: All in one row on Home, and first in Films, Series and Live, each with its own.
