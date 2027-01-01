@@ -62,7 +62,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.3.1, 2027-01-01, SHA-256 8aa6700e198cab734cda2776c32366a385252ab69e95f7a29f0b563b5210c51b)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.3.2, 2027-01-01, SHA-256 562a0a92a2a89d9289cc86c1c8ea37032b5d618c7972cbcf12ac0cdde0026e74)
 
 ## How to connect
 
