@@ -250,14 +250,14 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
   <section class="looks">
     <div class="top"><h2>Einschalten, Fernsehen läuft</h2><p>Wähle ein Land und Stream lädt dessen freie Sender und Radios, aus den Listen von TDTChannels, Free-TV und Radio Browser. Manche laufen nur in ihrem Land. Ohne Anmeldung. Du zahlst schon für einen Dienst? Melde dich mit Xtream Codes, einem M3U-Link oder einer M3U-Datei an.</p></div>
     <div class="names" role="tablist" aria-label="Einschalten, Fernsehen läuft">
-      <button role="tab" aria-selected="true" data-img="live" data-say="Bleib kurz auf einem Sender und er läuft hinter dem Menü an.">Live</button>
+      <button role="tab" aria-selected="true" data-img="live" data-say="Bleib kurz auf einem Sender und er läuft hinter dem Menü an. Tippe die Nummer eines Senders auf der Fernbedienung des Fernsehers, und Stream schaltet um.">Live</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="radio" data-say="Radio steht direkt neben den TV-Sendern.">Radio</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="guide" data-say="Was jetzt und danach läuft, wenn die Quelle es liefert.">Programm</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="Alle Kategorien in einem Seitenmenü. Merkt sich, wo du warst.">Filme</button>
     </div>
     <div>
-      <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="Bleib kurz auf einem Sender und er läuft hinter dem Menü an."></div>
-      <p class="cap" aria-live="polite">Bleib kurz auf einem Sender und er läuft hinter dem Menü an.</p>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="Bleib kurz auf einem Sender und er läuft hinter dem Menü an. Tippe die Nummer eines Senders auf der Fernbedienung des Fernsehers, und Stream schaltet um."></div>
+      <p class="cap" aria-live="polite">Bleib kurz auf einem Sender und er läuft hinter dem Menü an. Tippe die Nummer eines Senders auf der Fernbedienung des Fernsehers, und Stream schaltet um.</p>
     </div>
   </section>
 
@@ -291,10 +291,10 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="Stoppt zur gewählten Zeit und gibt die Verbindung frei.">Sleeptimer</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="Alle in einer Reihe auf der Startseite und ganz vorn bei Filmen, Serien und Live, jeweils mit den eigenen.">Favoriten</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="Filme und Folgen starten dort, wo du aufgehört hast. Die nächste Folge wird gegen Ende angeboten, wann du willst.">Fortsetzen</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="Wechsle beim Schauen die Sprache und wähle die Größe der Untertitel.">Ton und Untertitel</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="Wechsle beim Schauen die Sprache und wähle Größe und Farbe der Untertitel. Sind Ton oder Untertitel nicht im Takt, stell sie früher oder später.">Ton und Untertitel</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="Sieh, was schon lief, wenn dein Anbieter das anbietet.">Vergangene Sendungen</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="In der App dekodiert, auch wenn dein Fernseher es nicht kann.">Dolby- und DTS-Ton</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="rate" data-say="Passt die Bildfrequenz des Fernsehers an das Video an.">Flüssige Bewegung</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="rate" data-say="Passt die Bildfrequenz des Fernsehers an das Video an. Schwarze Balken oder gestauchtes Bild? Wechsle zwischen Anpassen, Zoomen und Strecken.">Flüssige Bewegung</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="profiles" data-say="Freie Sender und deine eigenen Dienste nebeneinander. Schließe die App und bleib angemeldet, oder beende die Sitzung.">Mehrere Quellen</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="cats" data-say="Ausblenden oder umsortieren. Die für Erwachsene sind anfangs ausgeblendet.">Deine Kategorien</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="update" data-say="Einmal einschalten, und neue Versionen werden installiert, wenn du gerade nichts schaust. Bis dahin ist es aus. Manche Geräte fragen vor dem Installieren trotzdem. Von Hand zeigt dir eine Karte jeden Schritt.">Aktualisiert sich selbst</button>
@@ -358,8 +358,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>Andere Wege</h3>
         <div><h4>Mit Updates</h4><p>Füge diese Adresse in <a href="https://obtainium.imranr.dev">Obtainium</a> hinzu, einer Open-Source-App, die direkt von der Quelle installiert und neue Versionen meldet:</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>Datei nutzen</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v3.1.3/stream.apk">stream.apk herunterladen</a>, per USB-Stick auf den Fernseher kopieren und mit einem Dateimanager öffnen. Oder vom Computer:</p><p class="type">adb install stream.apk</p>
-          <p class="sum">Version 3.1.3, <time datetime="2027-01-01">2027-01-01</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v3.1.3">Neuerungen</a>. SHA-256: <code>54bb35cb65d81c250d4c8b8a1b2e31115edc3d8591537427987d3295032396e8</code></p></div>
+        <div><h4>Datei nutzen</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v3.2.0/stream.apk">stream.apk herunterladen</a>, per USB-Stick auf den Fernseher kopieren und mit einem Dateimanager öffnen. Oder vom Computer:</p><p class="type">adb install stream.apk</p>
+          <p class="sum">Version 3.2.0, <time datetime="2027-01-01">2027-01-01</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v3.2.0">Neuerungen</a>. SHA-256: <code>2155a6c2d9f2612e7039ecb9b35180d330aa18015d5c61df5576d742237efbb6</code></p></div>
       </div>
     </div>
     <p class="note">Downloader und Obtainium stammen von anderen. Benötigt Android 9 oder neuer; getestet auf einem Chromecast mit Google TV. Die App spricht 49 Sprachen, übersetzt von einer KI.</p>

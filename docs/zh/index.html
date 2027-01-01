@@ -250,14 +250,14 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
   <section class="looks">
     <div class="top"><h2>打开就有电视看</h2><p>选择一个国家，Stream 就会载入当地的免费频道和广播，列表来自 TDTChannels、Free-TV 和 Radio Browser。部分频道只能在本国观看。无需注册。已有付费服务？可用 Xtream Codes、M3U 链接或 M3U 文件登录。</p></div>
     <div class="names" role="tablist" aria-label="打开就有电视看">
-      <button role="tab" aria-selected="true" data-img="live" data-say="在频道上稍作停留，画面就会在菜单后开始播放。">直播</button>
+      <button role="tab" aria-selected="true" data-img="live" data-say="在频道上稍作停留，画面就会在菜单后开始播放。用电视遥控器输入频道号，Stream 就会切换过去。">直播</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="radio" data-say="广播就在电视频道旁边。">广播</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="guide" data-say="正在播放和即将播放的节目（需片源提供）。">节目单</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="films" data-say="所有分类都在侧边菜单中。会记住你上次看到的位置。">电影</button>
     </div>
     <div>
-      <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="在频道上稍作停留，画面就会在菜单后开始播放。"></div>
-      <p class="cap" aria-live="polite">在频道上稍作停留，画面就会在菜单后开始播放。</p>
+      <div class="screen" role="tabpanel"><img class="on" src="/site/live.webp" width="1920" height="1080" loading="lazy" alt="在频道上稍作停留，画面就会在菜单后开始播放。用电视遥控器输入频道号，Stream 就会切换过去。"></div>
+      <p class="cap" aria-live="polite">在频道上稍作停留，画面就会在菜单后开始播放。用电视遥控器输入频道号，Stream 就会切换过去。</p>
     </div>
   </section>
 
@@ -291,10 +291,10 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <button role="tab" aria-selected="false" tabindex=-1 data-img="sleep" data-say="到时间自动停止播放，并释放连接。">睡眠定时器</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="fav" data-say="全部收藏在主页排成一行，并排在电影、剧集和直播的最前面，各有各的收藏。">收藏</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="resume" data-say="电影和剧集从上次停下的地方继续，下一集会在接近结尾时提示，时间由你选择。">续播</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="观看时切换语言，并可调整字幕大小。">音轨和字幕</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="audio" data-say="观看时切换语言，并可调整字幕的大小和颜色。声音或字幕不同步时，可将其提前或延后。">音轨和字幕</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="past" data-say="回看已播出的节目，需服务商支持。">往期节目</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="dolby" data-say="由应用解码，即使电视本身不支持。">杜比和 DTS 音效</button>
-      <button role="tab" aria-selected="false" tabindex=-1 data-img="rate" data-say="让电视刷新率与视频匹配。">流畅画面</button>
+      <button role="tab" aria-selected="false" tabindex=-1 data-img="rate" data-say="让电视刷新率与视频匹配。有黑边或画面被压扁？可在适应、放大和拉伸之间切换。">流畅画面</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="profiles" data-say="免费频道和你自己的服务可同时保留。可以关闭应用并保持登录，也可以关闭会话。">多个来源</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="cats" data-say="可隐藏或重新排序。成人分类默认隐藏。">你的分类</button>
       <button role="tab" aria-selected="false" tabindex=-1 data-img="update" data-say="开启一次，新版本就会在你不看的时候安装。开启之前一直是关闭的。有些设备安装前仍会询问。手动更新时，卡片会显示每一步。">自动更新</button>
@@ -358,8 +358,8 @@ section+section{margin-top:clamp(6rem,18vh,12rem)}
       <div class="other">
         <h3>其他方式</h3>
         <div><h4>同时获取更新</h4><p>在 <a href="https://obtainium.imranr.dev">Obtainium</a> 中添加此地址。这是一款开源应用，可直接从源头安装并提醒新版本：</p><p class="type">github.com/marclopezsoler/<wbr>iptv-player-android-tv</p></div>
-        <div><h4>使用文件</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v3.1.3/stream.apk">下载 stream.apk</a>，用 U 盘复制到电视，再用文件管理器打开。或在电脑上运行：</p><p class="type">adb install stream.apk</p>
-          <p class="sum">版本 3.1.3, <time datetime="2027-01-01">2027-01-01</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v3.1.3">更新说明</a>. SHA-256: <code>54bb35cb65d81c250d4c8b8a1b2e31115edc3d8591537427987d3295032396e8</code></p></div>
+        <div><h4>使用文件</h4><p><a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/download/v3.2.0/stream.apk">下载 stream.apk</a>，用 U 盘复制到电视，再用文件管理器打开。或在电脑上运行：</p><p class="type">adb install stream.apk</p>
+          <p class="sum">版本 3.2.0, <time datetime="2027-01-01">2027-01-01</time>. <a href="https://github.com/marclopezsoler/iptv-player-android-tv/releases/tag/v3.2.0">更新说明</a>. SHA-256: <code>2155a6c2d9f2612e7039ecb9b35180d330aa18015d5c61df5576d742237efbb6</code></p></div>
       </div>
     </div>
     <p class="note">Downloader 和 Obtainium 由第三方开发。需要 Android 9 或更高版本；已在带 Google TV 的 Chromecast 上测试。应用支持 49 种语言，由 AI 翻译。</p>

@@ -7,7 +7,7 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 ## What it does
 
 - Pick a country and Stream loads its free channels and radio, from lists kept by TDTChannels, Free-TV and Radio Browser. Some only play in their own country. No sign-up. Already pay for a service? Log in with Xtream Codes, an M3U link or an M3U file.
-- Stay on a channel for a moment and it starts playing behind the menu.
+- Stay on a channel for a moment and it starts playing behind the menu. Type a channel's number on the TV remote, and Stream switches to it.
 - Every category in one side menu. It remembers where you stopped.
 - Multiview: Up to four channels, films or episodes at once, if your provider and your TV can. One big, the others small. Press OK on any of them to make it big, watch it alone or hear it.
 - Now on TV: Everything on right now, sorted into football, films, news and more. From the guide, where there is one.
@@ -26,10 +26,10 @@ Stream is only a player. It hosts no channels, films or series. Use it with a se
 - My files: Play your own films from a computer or NAS at home, from the phone or TV itself, or from a USB drive. They get artwork, search, subtitles and resume like everything else. Share them between your devices over your own Wi-Fi if you want. Stream only reads: it can't change or delete a file.
 - Favourites: All in one row on Home, and first in Films, Series and Live, each with its own.
 - Resume: Films and episodes start where you stopped, and the next episode is offered near the end, when you choose.
-- Audio and subtitles: Switch language while you watch, and choose the size of the subtitles.
+- Audio and subtitles: Switch language while you watch, and choose the size and colour of the subtitles. If sound or subtitles are out of step, move them earlier or later.
 - Past programmes: Watch what has already been on, where your provider offers it.
 - Dolby and DTS sound: Decoded in the app, even if your TV can't do it.
-- Smooth motion: Matches the TV's refresh rate to the video.
+- Smooth motion: Matches the TV's refresh rate to the video. Black bars or a squashed picture? Change between fit, zoom and stretch.
 - Several sources: Keep free channels and your own services side by side. Close the app and stay logged in, or close the session.
 - Your categories: Hide or reorder them. Adult ones start hidden.
 - Updates by itself: Turn it on once, and new versions install while you are not watching. Off until you do. Some devices still ask before installing. By hand, a card shows you every step.
@@ -62,7 +62,7 @@ On your TV, your login is stored encrypted, with a key the TV makes and keeps. W
 - On the TV, with the Downloader app: stream.marclopez.xyz/tv
 - With Obtainium, for updates: https://github.com/marclopezsoler/iptv-player-android-tv
 - On an Android phone or tablet: open https://stream.marclopez.xyz there and press the download button. The same file works on both.
-- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.1.3, 2027-01-01, SHA-256 54bb35cb65d81c250d4c8b8a1b2e31115edc3d8591537427987d3295032396e8)
+- File: https://github.com/marclopezsoler/iptv-player-android-tv/releases/latest/download/stream.apk (version 3.2.0, 2027-01-01, SHA-256 2155a6c2d9f2612e7039ecb9b35180d330aa18015d5c61df5576d742237efbb6)
 
 ## How to connect
 
