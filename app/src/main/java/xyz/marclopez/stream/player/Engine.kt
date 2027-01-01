@@ -158,7 +158,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     private var urls: List<Pair<String, String?>> = emptyList()
     private var attempt = 0
     private var retries = 0
-    private var live = false
+    @Volatile private var live = false
     private var started = false
     private var startAt = 0L
     private var rateKnown = false
@@ -185,6 +185,8 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     }
     private val plain = source(calls)
 
+    private val steady = if (small) null else Steady(48 * 1024 * 1024) { live }
+
     val player: ExoPlayer = ExoPlayer.Builder(
         activity,
         (if (small) QuietRenderers(activity) else TvRenderers(activity, { soundLag }, { subsLag }) { decoding }).setEnableDecoderFallback(true).setExtensionRendererMode(
@@ -199,7 +201,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
                 ),
             ).setLoadErrorHandlingPolicy(Patience),
         )
-        .setLoadControl(DefaultLoadControl.Builder().apply { if (small) setBufferDurationsMs(8_000, 20_000, 1_500, 3_000) else setBufferDurationsMs(15_000, 50_000, 1_200, 3_000) }.setTargetBufferBytes((if (small) 14 else 48) * 1024 * 1024).setPrioritizeTimeOverSizeThresholds(false).build())
+        .setLoadControl(steady ?: DefaultLoadControl.Builder().setBufferDurationsMs(8_000, 20_000, 1_500, 3_000).setTargetBufferBytes(14 * 1024 * 1024).setPrioritizeTimeOverSizeThresholds(false).build())
         .setAudioAttributes(sound, !small)
         // Otherwise the library reports every playback to Android's own statistics service.
         .setUsePlatformDiagnostics(false)
@@ -222,7 +224,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     fun open(urls: List<Pair<String, String?>>, live: Boolean, startAt: Long, subs: List<xyz.marclopez.stream.catalog.Sub> = emptyList()) {
         main.removeCallbacksAndMessages(null)
         this.urls = urls; this.live = live; this.startAt = startAt; this.subs = subs
-        attempt = 0; retries = 0; started = false; generation++
+        attempt = 0; retries = 0; started = false; generation++; steady?.fresh()
         mine = if (live) urls.map { android.net.Uri.parse(it.first) }.filterTo(HashSet(), ::isTap) else (urls.map { it.first } + subs.map { it.uri }).map(android.net.Uri::parse).filterTo(HashSet()) { isFile(it) || it.scheme == "content" }
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems(); forget()
