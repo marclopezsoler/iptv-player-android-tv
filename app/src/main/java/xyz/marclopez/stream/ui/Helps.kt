@@ -98,7 +98,7 @@ val HELPS: List<Help> = listOf(
     set("openas", "viewers", R.string.open_as, R.string.h_openas_tv, R.string.h_openas_tv, "viewers", "openAs", SEVERAL),
     set("viewerlock", "viewers", R.string.pin_lock_it, R.string.viewer_lock_desc, R.string.viewer_lock_desc, "viewers", "v0"),
     set("kids", "viewers", R.string.kids, R.string.h_kids_tv, R.string.h_kids_tv, "viewers", "addViewer"),
-    set("whose", "viewers", R.string.h_whose, R.string.h_whose_tv, R.string.h_whose_tv, "profiles", "source*", SEVERAL),
+    set("whose", "viewers", R.string.kids_pick, R.string.h_see_tv, R.string.h_see_tv, "viewers", "v0", SEVERAL),
     set("who", "viewers", R.string.h_who, R.string.h_who_tv, R.string.h_who_tv, "playback", "sync", SEVERAL_SYNC),
 
     set("addfiles", "files", R.string.h_addfiles, R.string.h_addfiles_tv, R.string.h_addfiles_ph, "profiles", "add"),

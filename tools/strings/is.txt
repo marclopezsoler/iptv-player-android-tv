@@ -539,6 +539,7 @@ kids_on|Fyrir börn
 kids_off|Ekki fyrir börn
 kids_pick|Hvað má sjá
 kids_pick_desc|%s sér aðeins flokka sem kveikt er á hér. Slökkt er á nýjum þar til þú kveikir á þeim.
+see_desc|%s sér aðeins það sem kveikt er á hér. Nýir flokkar bætast við af sjálfu sér.
 kids_none|Ekkert hefur verið valið enn. Sá sem veit PIN-númerið getur valið í Stillingar > Áhorfendur.
 kids_lock_ask|Læsa hinum áhorfendunum líka? Án læsingar getur barn skipt yfir á þá og séð allt.
 for_who|Hver má nota hana
@@ -546,14 +547,13 @@ for_who_desc|„%s“ birtist aðeins áhorfendum sem kveikt er á hér. Eftirl�
 for_last|%s er ekki með aðra veitu, svo áfram er kveikt á þessari.
 only_for|Aðeins %s
 for_nobody|Að minnsta kosti einn áhorfandi þarf að hafa hana.
-kids_news|Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar > Áhorfendur.
+see_news|Hvaða veitur og hvaða flokka úr hverri. Í Stillingar > Áhorfendur.
 for_news|Hét áður „Prófílar“. Veldu hvaða áhorfendur hafa hverja veitu í Stillingar > Veitur.
 open_as|Opna Stream sem
 open_as_any|Spyrja í hvert sinn
 open_as_desc|Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.
 h_openas_tv|Veldu þig hér og Stream hættir að spyrja hver er að horfa. Aðeins í þessu tæki.
 h_kids_tv|Bættu barninu þínu við hér, veldu það og síðan „Fyrir börn“. Það sér aðeins flokkana sem þú velur.
-h_whose|Veita aðeins fyrir suma áhorfendur
-h_whose_tv|Veldu veitu hér og síðan „Hver má nota hana“. Sá sem slökkt er á sér hana ekki lengur.
+h_see_tv|Veldu áhorfanda hér og síðan „Hvað má sjá“: hvaða veitur og hvaða flokka úr hverri.
 h_who|Hver er hver
 h_who_tv|Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.

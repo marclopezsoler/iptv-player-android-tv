@@ -540,6 +540,7 @@
     <string name="kids_off">לא לילדים</string>
     <string name="kids_pick">מה אפשר לראות</string>
     <string name="kids_pick_desc">%s רואה רק את הקטגוריות שמופעלות כאן. חדשות נשארות כבויות עד שמפעילים אותן.</string>
+    <string name="see_desc">%s רואה רק את מה שמופעל כאן. קטגוריות חדשות מתווספות מעצמן.</string>
     <string name="kids_none">עדיין לא נבחר דבר. מי שיש לו את קוד ה־PIN יכול לבחור תחת הגדרות ‹ צופים.</string>
     <string name="kids_lock_ask">לנעול גם את הצופים האחרים? בלי נעילה, ילד יכול לעבור אליהם ולראות הכול.</string>
     <string name="for_who">מי יכול להשתמש</string>
@@ -547,15 +548,14 @@
     <string name="for_last">אין מקור אחר עבור %s, ולכן זה נשאר מופעל.</string>
     <string name="only_for">רק %s</string>
     <string name="for_nobody">הוא חייב להיות זמין לפחות לצופה אחד.</string>
-    <string name="kids_news">צופה לילדים רואה רק את הקטגוריות שבחרתם. תחת הגדרות ‹ צופים.</string>
+    <string name="see_news">אילו מקורות, ואילו קטגוריות מכל אחד. תחת הגדרות ‹ צופים.</string>
     <string name="for_news">עד עכשיו השם היה \"פרופילים\". בחרו לאילו צופים יש כל מקור תחת הגדרות ‹ מקורות.</string>
     <string name="open_as">פתיחת Stream בתור</string>
     <string name="open_as_any">לשאול בכל פעם</string>
     <string name="open_as_desc">רק במכשיר הזה. צופה נעול עדיין דורש קוד PIN.</string>
     <string name="h_openas_tv">בחרו את עצמכם כאן ו-Stream יפסיק לשאול מי צופה. רק במכשיר הזה.</string>
     <string name="h_kids_tv">הוסיפו כאן את הילד או הילדה, בחרו בהם ואז \"לילדים\". הם יראו רק את הקטגוריות שתבחרו.</string>
-    <string name="h_whose">מקור רק לחלק מהצופים</string>
-    <string name="h_whose_tv">בחרו כאן מקור ואז \"מי יכול להשתמש\". מי שכבוי כבר לא רואה אותו.</string>
+    <string name="h_see_tv">בחרו כאן צופה ואז \"מה אפשר לראות\": אילו מקורות, ואילו קטגוריות מכל אחד.</string>
     <string name="h_who">מי זה מי</string>
     <string name="h_who_tv">כמה צופים? פתחו את זה בשני המכשירים, בחרו את המכשיר השני, אז \"צופים\", והתאימו בין האנשים.</string>
 </resources>

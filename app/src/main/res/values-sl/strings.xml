@@ -540,6 +540,7 @@
     <string name="kids_off">Ni za otroke</string>
     <string name="kids_pick">Kaj je vidno</string>
     <string name="kids_pick_desc">%s vidi samo kategorije, vklopljene tukaj. Nove ostanejo izklopljene, dokler jih ne vklopite.</string>
+    <string name="see_desc">%s vidi samo to, kar je vklopljeno tukaj. Nove kategorije se dodajo same.</string>
     <string name="kids_none">Nič še ni izbrano. Kdor pozna PIN, lahko izbere v Nastavitve &gt; Gledalci.</string>
     <string name="kids_lock_ask">Zaklenem tudi druge gledalce? Brez zaklepa lahko otrok preklopi nanje in vidi vse.</string>
     <string name="for_who">Kdo ga lahko uporablja</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s nima drugega vira, zato ta ostane vklopljen.</string>
     <string name="only_for">Samo %s</string>
     <string name="for_nobody">Imeti ga mora vsaj en gledalec.</string>
-    <string name="kids_news">Gledalec za otroke vidi samo kategorije, ki jih izberete. V Nastavitve &gt; Gledalci.</string>
+    <string name="see_news">Katere vire in katere kategorije iz vsakega. V Nastavitve &gt; Gledalci.</string>
     <string name="for_news">Doslej so se imenovali »Profili«. Izberite, kateri gledalci imajo posamezen vir, v Nastavitve &gt; Viri.</string>
     <string name="open_as">Odpri Stream kot</string>
     <string name="open_as_any">Vprašaj vsakič</string>
     <string name="open_as_desc">Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.</string>
     <string name="h_openas_tv">Izberite tukaj sebe in Stream ne sprašuje več, kdo gleda. Samo v tej napravi.</string>
     <string name="h_kids_tv">Dodajte tukaj svojega otroka, izberite ga in nato »Za otroke«. Vidi samo kategorije, ki jih izberete.</string>
-    <string name="h_whose">Vir samo za nekatere gledalce</string>
-    <string name="h_whose_tv">Izberite tukaj vir in nato »Kdo ga lahko uporablja«. Kdor je izklopljen, ga ne vidi več.</string>
+    <string name="h_see_tv">Izberite tukaj gledalca in nato »Kaj je vidno«: katere vire in katere kategorije iz vsakega.</string>
     <string name="h_who">Kdo je kdo</string>
     <string name="h_who_tv">Več gledalcev? Odprite to v obeh napravah, izberite drugo, nato »Gledalci«, in povežite osebe.</string>
 </resources>

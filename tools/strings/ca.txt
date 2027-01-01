@@ -539,6 +539,7 @@ kids_on|Infantil
 kids_off|No infantil
 kids_pick|Què pot veure
 kids_pick_desc|%s només veu les categories activades aquí. Les noves queden desactivades fins que les activis.
+see_desc|%s només veu el que està activat aquí. Les categories noves s'hi afegeixen soles.
 kids_none|Encara no s'ha triat res. Qui tingui el PIN ho pot triar a Configuració > Espectadors.
 kids_lock_ask|Vols bloquejar també els altres espectadors? Sense bloqueig, una criatura hi pot canviar i veure-ho tot.
 for_who|Qui la pot fer servir
@@ -546,14 +547,13 @@ for_who_desc|«%s» només apareix als espectadors activats aquí. No se suprime
 for_last|%s no té cap altra font, així que aquesta queda activada.
 only_for|Només %s
 for_nobody|L'ha de tenir com a mínim un espectador.
-kids_news|Un espectador infantil només veu les categories que triïs. A Configuració > Espectadors.
+see_news|Quines fonts i quines categories de cadascuna. A Configuració > Espectadors.
 for_news|Fins ara es deien «Perfils». Tria quins espectadors tenen cada font a Configuració > Fonts.
 open_as|Obre Stream com a
 open_as_any|Pregunta-ho cada vegada
 open_as_desc|Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.
 h_openas_tv|Tria't aquí i Stream deixa de preguntar qui mira. Només en aquest dispositiu.
 h_kids_tv|Afegeix aquí el teu fill o filla, tria'l i després «Infantil». Només veurà les categories que triïs.
-h_whose|Una font només per a alguns espectadors
-h_whose_tv|Tria una font aquí i després «Qui la pot fer servir». Qui estigui desactivat ja no la veu.
+h_see_tv|Tria un espectador aquí i després «Què pot veure»: quines fonts i quines categories de cadascuna.
 h_who|Qui és qui
 h_who_tv|Diversos espectadors? Obre això als dos dispositius, tria l'altre, després «Espectadors», i relaciona les persones.

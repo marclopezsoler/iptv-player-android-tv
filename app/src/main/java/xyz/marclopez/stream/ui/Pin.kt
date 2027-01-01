@@ -59,7 +59,7 @@ fun Route.holds(profile: Long): List<Held> {
 }
 
 /** Screens that change what is locked, or name it. */
-val Route.keeper get() = this is Route.Categories || this is Route.ForKids || this is Route.ForWhom || this == Route.Locked || this is Route.Places
+val Route.keeper get() = this is Route.Categories || this is Route.See || this is Route.SeeKind || this is Route.ForWhom || this == Route.Locked || this is Route.Places
 
 /** Screens where another device can be let in on what somebody watches. */
 val Route.pairs get() = this == Route.Sync || this is Route.WhoIsWho
@@ -67,7 +67,7 @@ val Route.pairs get() = this == Route.Sync || this is Route.WhoIsWho
 suspend fun CatalogDao.asks(r: Route, profile: Long): Boolean =
     gate()?.shut == true && (r.keeper || r.pairs && viewers().any { it.locked || it.kids } || r.holds(profile).any { if (it.category) isCategoryShut(it.profile, it.kind, it.key) else isShut(it.profile, it.kind, it.key) })
 
-/** A child is watching, and this screen shows something that was not chosen for them. */
+/** This screen shows something that whoever is watching does not get to see. */
 suspend fun CatalogDao.away(r: Route, profile: Long) = r.holds(profile).any { if (it.category) isCategoryAway(it.profile, it.kind, it.key) else isAway(it.profile, it.kind, it.key) }
 
 /** Shows the screen, or the PIN pad in its place, however the screen was reached. */
@@ -77,7 +77,7 @@ fun Guarded(r: Route, content: @Composable () -> Unit) {
     val nav = LocalNav.current
     val p = LocalProfile.current
     if (remember(r) { !r.keeper && !r.pairs && r.holds(p.id).isEmpty() }) return content()
-    if (LocalKid.current) {
+    if (LocalKid.current || p.limited) {
         val away by produceState<Boolean?>(null, r) { value = app.repo.dao.away(r, p.id) }
         // No PIN opens it here. Nothing leads here either, except from outside, such as a reminder set before.
         if (away != false) { LaunchedEffect(away) { if (away == true) nav.pop() }; return }

@@ -51,6 +51,8 @@ data class MovedProfile(
     val allowed: List<MovedAllowed> = emptyList(),
     /** Who it is for, or nobody if it is for all. */
     val given: List<Long> = emptyList(),
+    /** What others than children do not see. */
+    val denied: List<MovedAllowed> = emptyList(),
 ) { override fun toString() = "MovedProfile" }
 
 @Serializable data class MovedLock(val kind: String, val category: Boolean, val key: String, val locked: Boolean, val name: String = "", val year: Int? = null)
@@ -67,7 +69,8 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
     // ---- Out
 
     suspend fun pack(to: OutputStream) = withContext(Dispatchers.IO) {
-        val rows = dao.profileRows().first().map { it.open(secrets) }
+        val order = dao.profilesByUse()
+        val rows = dao.profileRows().first().map { it.open(secrets) }.sortedBy { order.indexOf(it.id) }
         val zip = ZipOutputStream(to)
         val all = Moved(profiles = rows.mapIndexed { n, p -> describe(p, n) }, settings = settings(), pin = dao.gate()?.let { secrets.show(it.pin) }.orEmpty(), viewers = dao.viewers().map { MovedViewer(it.id, it.name, it.lastUsed, it.locked, it.kids) })
         zip.putNextEntry(ZipEntry(DATA)); zip.write(json.encodeToString(Moved.serializer(), all).toByteArray()); zip.closeEntry()
@@ -101,6 +104,7 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
             dao.viewers().filter { it.id != 0L }.map { own(p.id, it.id).let { o -> MovedShare(it.id, notes(o), watched(o)) } },
             dao.allowedRows(p.id).map { MovedAllowed(it.viewer, it.kind.name, it.category) },
             dao.given().filter { it.profileId == p.id }.map { it.viewer },
+            dao.deniedRows(p.id).map { MovedAllowed(it.viewer, it.kind.name, it.category) },
         )
     }
     private suspend fun size(p: Long) = Kind.entries.sumOf { dao.count(p, it) }
@@ -178,8 +182,8 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
             if (!sound(m, login) || (login == Login.FILE && lists[m.file] == null)) continue
             val name = m.name.map { if (it.isISOControl()) ' ' else it }.joinToString("").trim().take(60).ifEmpty { login.name }
             val twin = before.find { it.login == login && same(it, m) }
-            val id = twin?.id?.also { dao.touch(it, order++) } ?: dao.addProfile(
-                Profile(name = if (login == Login.FILES) filesName() else name, login = login, base = m.base, secret = secrets.seal(m.account), lastUsed = order++, expiresAt = m.expiresAt, maxConnections = m.maxConnections, timezone = m.timezone, liveFormat = m.liveFormat).row(secrets),
+            val id = twin?.id?.also { dao.touch(it, order++) } ?: dao.enter(
+                Profile(name = if (login == Login.FILES) filesName() else name, login = login, base = m.base, secret = secrets.seal(m.account), lastUsed = order++, expiresAt = m.expiresAt, maxConnections = m.maxConnections, timezone = m.timezone, liveFormat = m.liveFormat).row(secrets), order,
             )
             val own = login == Login.LINK || login == Login.FILE
             fun back(key: String): String? = if (!own) key else if (key.startsWith(MADE)) secrets.id(key.drop(1)) else if (key.startsWith(SAME)) key.drop(1) else null
@@ -206,6 +210,8 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
             // Whoever has something chosen here keeps to that.
             val chosen = dao.allowedRows(id).mapTo(HashSet()) { it.viewer }
             for (x in m.allowed) { val v = seats[x.viewer] ?: continue; if (v !in chosen) dao.allow(Allowed(v, id, kind(x.kind) ?: continue, x.id)) }
+            val kept = dao.deniedRows(id).mapTo(HashSet()) { it.viewer }
+            dao.denyAll(m.denied.mapNotNull { x -> Denied(seats[x.viewer]?.takeIf { it !in kept } ?: return@mapNotNull null, id, kind(x.kind) ?: return@mapNotNull null, x.id) })
             shown = id
         }
         dao.nobodyWithout()

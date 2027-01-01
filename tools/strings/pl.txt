@@ -539,6 +539,7 @@ kids_on|Dla dzieci
 kids_off|Nie dla dzieci
 kids_pick|Co można oglądać
 kids_pick_desc|%s widzi tylko kategorie włączone tutaj. Nowe pozostają wyłączone, dopóki ich nie włączysz.
+see_desc|%s widzi tylko to, co jest tu włączone. Nowe kategorie dochodzą same.
 kids_none|Nic jeszcze nie wybrano. Osoba znająca PIN może wybrać w Ustawienia > Widzowie.
 kids_lock_ask|Zablokować też pozostałych widzów? Bez blokady dziecko może się na nich przełączyć i zobaczyć wszystko.
 for_who|Kto może go używać
@@ -546,14 +547,13 @@ for_who_desc|„%s” widzą tylko widzowie włączeni tutaj. Niczyje ulubione a
 for_last|%s nie ma innego źródła, więc to pozostaje włączone.
 only_for|Tylko %s
 for_nobody|Musi je mieć co najmniej jeden widz.
-kids_news|Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia > Widzowie.
+see_news|Które źródła i które kategorie z każdego. W Ustawienia > Widzowie.
 for_news|Do tej pory nazywały się „Profile”. Wybierz, którzy widzowie mają dane źródło, w Ustawienia > Źródła.
 open_as|Otwieraj Stream jako
 open_as_any|Pytaj za każdym razem
 open_as_desc|Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.
 h_openas_tv|Wybierz tu siebie, a Stream przestanie pytać, kto ogląda. Tylko na tym urządzeniu.
 h_kids_tv|Dodaj tu swoje dziecko, wybierz je, a potem „Dla dzieci”. Zobaczy tylko wybrane przez ciebie kategorie.
-h_whose|Źródło tylko dla niektórych widzów
-h_whose_tv|Wybierz tu źródło, a potem „Kto może go używać”. Kto jest wyłączony, już go nie widzi.
+h_see_tv|Wybierz tu widza, a potem „Co można oglądać”: które źródła i które kategorie z każdego.
 h_who|Kto jest kim
 h_who_tv|Kilku widzów? Otwórz to na obu urządzeniach, wybierz drugie, potem „Widzowie”, i dopasuj osoby.

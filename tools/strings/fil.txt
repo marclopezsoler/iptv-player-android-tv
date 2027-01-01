@@ -539,6 +539,7 @@ kids_on|Pambata
 kids_off|Hindi pambata
 kids_pick|Ano ang makikita
 kids_pick_desc|Ang mga kategoryang naka-on lang dito ang makikita ni %s. Naka-off ang mga bago hanggang i-on mo.
+see_desc|Ang mga naka-on lang dito ang makikita ni %s. Kusang nadaragdag ang mga bagong kategorya.
 kids_none|Wala pang napili. Makakapili sa Mga Setting > Mga manonood ang may alam ng PIN.
 kids_lock_ask|I-lock din ang ibang manonood? Kung walang lock, puwedeng lumipat sa kanila ang bata at makita ang lahat.
 for_who|Sino ang puwedeng gumamit
@@ -546,14 +547,13 @@ for_who_desc|Lalabas lang ang “%s” sa mga manonood na naka-on dito. Walang m
 for_last|Walang ibang source si %s, kaya mananatiling naka-on ito.
 only_for|%s lang
 for_nobody|Dapat mayroon nito ang kahit isang manonood.
-kids_news|Mga kategoryang pinili mo lang ang makikita ng manonood na pambata. Nasa Mga Setting > Mga manonood.
+see_news|Aling mga source, at aling mga kategorya ng bawat isa. Nasa Mga Setting > Mga manonood.
 for_news|“Mga Profile” ang tawag dito hanggang ngayon. Piliin sa Mga Setting > Mga Source kung sinong mga manonood ang may bawat source.
 open_as|Buksan ang Stream bilang
 open_as_any|Magtanong palagi
 open_as_desc|Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.
 h_openas_tv|Piliin ang sarili mo rito at hindi na magtatanong ang Stream kung sino ang nanonood. Sa device na ito lang.
 h_kids_tv|Idagdag dito ang anak mo, piliin siya, saka ang “Pambata”. Mga kategoryang pinili mo lang ang makikita niya.
-h_whose|Source para sa ilang manonood lang
-h_whose_tv|Pumili ng source dito, saka ang “Sino ang puwedeng gumamit”. Hindi na ito makikita ng sinumang naka-off.
+h_see_tv|Pumili ng manonood dito, saka ang “Ano ang makikita”: aling mga source, at aling mga kategorya ng bawat isa.
 h_who|Sino ang sino
 h_who_tv|Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.

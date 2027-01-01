@@ -539,6 +539,7 @@ kids_on|Untuk anak
 kids_off|Bukan untuk anak
 kids_pick|Yang bisa dilihat
 kids_pick_desc|%s hanya melihat kategori yang diaktifkan di sini. Kategori baru tetap nonaktif sampai Anda mengaktifkannya.
+see_desc|%s hanya melihat yang diaktifkan di sini. Kategori baru ikut ditambahkan sendiri.
 kids_none|Belum ada yang dipilih. Orang yang tahu PIN bisa memilihnya di Setelan > Penonton.
 kids_lock_ask|Kunci penonton lain juga? Tanpa kunci, anak bisa beralih ke mereka dan melihat semuanya.
 for_who|Siapa yang bisa memakainya
@@ -546,14 +547,13 @@ for_who_desc|“%s” hanya muncul bagi penonton yang diaktifkan di sini. Favori
 for_last|%s tidak punya sumber lain, jadi yang ini tetap aktif.
 only_for|Hanya %s
 for_nobody|Setidaknya satu penonton harus memilikinya.
-kids_news|Penonton untuk anak hanya melihat kategori yang Anda pilih. Di Setelan > Penonton.
+see_news|Sumber mana, dan kategori mana dari masing-masing. Di Setelan > Penonton.
 for_news|Sebelumnya bernama “Profil”. Pilih penonton mana yang memiliki setiap sumber di Setelan > Sumber.
 open_as|Buka Stream sebagai
 open_as_any|Selalu tanyakan
 open_as_desc|Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.
 h_openas_tv|Pilih diri Anda di sini dan Stream tidak lagi bertanya siapa yang menonton. Hanya di perangkat ini.
 h_kids_tv|Tambahkan anak Anda di sini, pilih namanya, lalu “Untuk anak”. Ia hanya melihat kategori yang Anda pilih.
-h_whose|Sumber untuk sebagian penonton saja
-h_whose_tv|Pilih sumber di sini, lalu “Siapa yang bisa memakainya”. Yang dinonaktifkan tidak melihatnya lagi.
+h_see_tv|Pilih penonton di sini, lalu “Yang bisa dilihat”: sumber mana, dan kategori mana dari masing-masing.
 h_who|Siapa itu siapa
 h_who_tv|Ada beberapa penonton? Buka ini di kedua perangkat, pilih perangkat lainnya, lalu “Penonton”, dan cocokkan orangnya.

@@ -127,7 +127,15 @@ class Repository(
     /** Those of whoever is watching, the one in use first. */
     fun profiles(): Flow<List<Profile>> = combine(everyProfile(), dao.givenFlow().distinctUntilChanged()) { l, given -> l.filter { it.isFor(it.viewer, given) } }
     /** Opened off the main thread, and only when something about a profile changed. */
-    fun everyProfile(): Flow<List<Profile>> = combine(dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } }, watching) { l, v -> l.map { it.copy(viewer = v) } }.flowOn(Dispatchers.IO)
+    fun everyProfile(): Flow<List<Profile>> = combine(
+        dao.profileRows().distinctUntilChanged().map { l -> l.map { it.open(secrets).let { p -> p.copy(empty = lacking(p)) } } },
+        dao.usedFlow().distinctUntilChanged(), dao.deniedFlow().distinctUntilChanged(), watching, viewers,
+    ) { l, used, denied, v, all ->
+        val at = used.filter { it.viewer == v }.associate { it.profileId to it.at }
+        val off = if (all.any { it.id == v && it.kids }) emptySet() else denied.filter { it.viewer == v }.mapTo(HashSet()) { it.profileId to it.kind }
+        // Sorted again for whoever is watching; those they never chose keep their order.
+        l.sortedByDescending { at[it.id] ?: 0 }.map { p -> p.copy(viewer = v, limited = off.isNotEmpty(), empty = p.empty + off.filter { it.first == p.id && it.second !in p.empty && !dao.anyLeft(v, p.id, it.second) }.map { it.second }) }
+    }.distinctUntilChanged().flowOn(Dispatchers.IO)
     /** A section counts as empty only once it has been loaded: one that failed may well have something. */
     private suspend fun lacking(p: Profile): Set<Kind> =
         listOf(Kind.MOVIE to p.moviesAt, Kind.SERIES to p.seriesAt, Kind.LIVE to p.liveAt).filter { (k, at) -> at > 0 && !dao.holds(p.id, k) }.mapTo(HashSet()) { it.first }
@@ -222,8 +230,8 @@ class Repository(
 
     private suspend fun save(p: Profile): Profile {
         val now = clock()
-        return if (p.id == 0L) p.copy(id = dao.addProfile(p.copy(lastUsed = now).row(secrets)), lastUsed = now)
-        else p.copy(lastUsed = now, moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0).also { dao.updateProfile(it.row(secrets)) }
+        return if (p.id == 0L) p.copy(id = dao.enter(p.copy(lastUsed = now).row(secrets), now), lastUsed = now)
+        else p.copy(lastUsed = now, moviesAt = 0, seriesAt = 0, liveAt = 0, guideAt = 0).also { dao.updateProfile(it.row(secrets)); dao.touch(it.id, now) }
     }
 
     /** Who is left without a profile, and so keeps it from happening. */

@@ -540,6 +540,7 @@
     <string name="kids_off">ไม่ใช่สำหรับเด็ก</string>
     <string name="kids_pick">สิ่งที่ดูได้</string>
     <string name="kids_pick_desc">%s จะเห็นเฉพาะหมวดหมู่ที่เปิดไว้ที่นี่ หมวดหมู่ใหม่จะปิดอยู่จนกว่าคุณจะเปิด</string>
+    <string name="see_desc">%s จะเห็นเฉพาะสิ่งที่เปิดไว้ที่นี่ หมวดหมู่ใหม่จะเพิ่มเข้ามาเอง</string>
     <string name="kids_none">ยังไม่ได้เลือกอะไร ผู้ที่มี PIN เลือกได้ใน การตั้งค่า &gt; ผู้ชม</string>
     <string name="kids_lock_ask">ล็อกผู้ชมคนอื่นด้วยไหม หากไม่ล็อก เด็กจะสลับไปใช้และเห็นทุกอย่างได้</string>
     <string name="for_who">ใครใช้ได้บ้าง</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s ไม่มีแหล่งที่มาอื่น จึงเปิดแหล่งนี้ไว้ต่อไป</string>
     <string name="only_for">เฉพาะ %s</string>
     <string name="for_nobody">ต้องมีผู้ชมอย่างน้อยหนึ่งคนใช้ได้</string>
-    <string name="kids_news">ผู้ชมสำหรับเด็กจะเห็นเฉพาะหมวดหมู่ที่คุณเลือก ใน การตั้งค่า &gt; ผู้ชม</string>
+    <string name="see_news">กำหนดแหล่งที่มาและหมวดหมู่ของแต่ละแหล่งให้ผู้ชมแต่ละคน ใน การตั้งค่า &gt; ผู้ชม</string>
     <string name="for_news">เดิมชื่อ “โปรไฟล์” เลือกว่าผู้ชมคนใดใช้แต่ละแหล่งที่มาได้ใน การตั้งค่า &gt; แหล่งที่มา</string>
     <string name="open_as">เปิด Stream ในชื่อ</string>
     <string name="open_as_any">ถามทุกครั้ง</string>
     <string name="open_as_desc">เฉพาะอุปกรณ์นี้ ผู้ชมที่ล็อกไว้ยังต้องใช้ PIN</string>
     <string name="h_openas_tv">เลือกตัวคุณที่นี่ แล้ว Stream จะเลิกถามว่าใครกำลังดู เฉพาะอุปกรณ์นี้</string>
     <string name="h_kids_tv">เพิ่มลูกของคุณที่นี่ เลือกชื่อ แล้วเลือก “สำหรับเด็ก” ลูกจะเห็นเฉพาะหมวดหมู่ที่คุณเลือก</string>
-    <string name="h_whose">แหล่งที่มาสำหรับผู้ชมบางคนเท่านั้น</string>
-    <string name="h_whose_tv">เลือกแหล่งที่มาที่นี่ แล้วเลือก “ใครใช้ได้บ้าง” คนที่ปิดไว้จะไม่เห็นแหล่งนี้อีก</string>
+    <string name="h_see_tv">เลือกผู้ชมที่นี่ แล้วเลือก “สิ่งที่ดูได้” เพื่อกำหนดแหล่งที่มาและหมวดหมู่ของแต่ละแหล่ง</string>
     <string name="h_who">ใครเป็นใคร</string>
     <string name="h_who_tv">มีผู้ชมหลายคนใช่ไหม เปิดส่วนนี้บนทั้งสองอุปกรณ์ เลือกอีกเครื่อง แล้วเลือก “ผู้ชม” จากนั้นจับคู่แต่ละคน</string>
 </resources>

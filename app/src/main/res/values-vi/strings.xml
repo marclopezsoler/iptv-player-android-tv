@@ -540,6 +540,7 @@
     <string name="kids_off">Không dành cho trẻ em</string>
     <string name="kids_pick">Nội dung được xem</string>
     <string name="kids_pick_desc">%s chỉ thấy các danh mục được bật ở đây. Danh mục mới vẫn tắt cho đến khi bạn bật.</string>
+    <string name="see_desc">%s chỉ thấy những gì được bật ở đây. Danh mục mới sẽ tự được thêm vào.</string>
     <string name="kids_none">Chưa chọn gì. Người có mã PIN có thể chọn trong Cài đặt &gt; Người xem.</string>
     <string name="kids_lock_ask">Khóa cả những người xem khác? Nếu không khóa, trẻ có thể chuyển sang họ và xem mọi thứ.</string>
     <string name="for_who">Ai có thể dùng</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s không có nguồn nào khác nên nguồn này vẫn bật.</string>
     <string name="only_for">Chỉ %s</string>
     <string name="for_nobody">Phải có ít nhất một người xem dùng được nguồn này.</string>
-    <string name="kids_news">Người xem dành cho trẻ em chỉ thấy các danh mục bạn chọn. Trong Cài đặt &gt; Người xem.</string>
+    <string name="see_news">Những nguồn nào và những danh mục nào của từng nguồn. Trong Cài đặt &gt; Người xem.</string>
     <string name="for_news">Trước đây gọi là “Hồ sơ”. Chọn người xem nào có từng nguồn trong Cài đặt &gt; Nguồn.</string>
     <string name="open_as">Mở Stream với tư cách</string>
     <string name="open_as_any">Hỏi mỗi lần</string>
     <string name="open_as_desc">Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.</string>
     <string name="h_openas_tv">Chọn chính bạn ở đây và Stream sẽ không hỏi ai đang xem nữa. Chỉ trên thiết bị này.</string>
     <string name="h_kids_tv">Thêm con bạn ở đây, chọn tên của bé, rồi chọn “Cho trẻ em”. Bé chỉ thấy các danh mục bạn chọn.</string>
-    <string name="h_whose">Nguồn chỉ dành cho một số người xem</string>
-    <string name="h_whose_tv">Chọn một nguồn ở đây, rồi chọn “Ai có thể dùng”. Người bị tắt sẽ không còn thấy nguồn đó.</string>
+    <string name="h_see_tv">Chọn một người xem ở đây, rồi chọn “Nội dung được xem”: những nguồn nào và những danh mục nào của từng nguồn.</string>
     <string name="h_who">Ai là ai</string>
     <string name="h_who_tv">Có nhiều người xem? Mở mục này trên cả hai thiết bị, chọn thiết bị kia, rồi “Người xem”, và ghép từng người.</string>
 </resources>

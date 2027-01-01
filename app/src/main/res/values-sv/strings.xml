@@ -540,6 +540,7 @@
     <string name="kids_off">Inte för barn</string>
     <string name="kids_pick">Vad som kan ses</string>
     <string name="kids_pick_desc">%s ser bara kategorierna som är på här. Nya är av tills du slår på dem.</string>
+    <string name="see_desc">%s ser bara det som är på här. Nya kategorier kommer med av sig själva.</string>
     <string name="kids_none">Inget är valt ännu. Den som har PIN-koden kan välja i Inställningar &gt; Tittare.</string>
     <string name="kids_lock_ask">Vill du låsa de andra tittarna också? Utan lås kan ett barn byta till dem och se allt.</string>
     <string name="for_who">Vem som kan använda den</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s har ingen annan källa, så den här förblir på.</string>
     <string name="only_for">Bara %s</string>
     <string name="for_nobody">Minst en tittare måste ha den.</string>
-    <string name="kids_news">En tittare för barn ser bara kategorierna du väljer. I Inställningar &gt; Tittare.</string>
+    <string name="see_news">Vilka källor, och vilka kategorier från var och en. I Inställningar &gt; Tittare.</string>
     <string name="for_news">Hette tidigare ”Profiler”. Välj vilka tittare som har varje källa i Inställningar &gt; Källor.</string>
     <string name="open_as">Öppna Stream som</string>
     <string name="open_as_any">Fråga varje gång</string>
     <string name="open_as_desc">Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.</string>
     <string name="h_openas_tv">Välj dig själv här så slutar Stream fråga vem som tittar. Bara på den här enheten.</string>
     <string name="h_kids_tv">Lägg till ditt barn här, välj det och sedan ”För barn”. Det ser bara kategorierna du väljer.</string>
-    <string name="h_whose">En källa bara för vissa tittare</string>
-    <string name="h_whose_tv">Välj en källa här och sedan ”Vem som kan använda den”. Den som är avstängd ser den inte längre.</string>
+    <string name="h_see_tv">Välj en tittare här och sedan ”Vad som kan ses”: vilka källor, och vilka kategorier från var och en.</string>
     <string name="h_who">Vem är vem</string>
     <string name="h_who_tv">Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.</string>
 </resources>

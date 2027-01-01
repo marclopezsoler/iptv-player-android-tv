@@ -540,6 +540,7 @@
     <string name="kids_off">Ez haurrentzat</string>
     <string name="kids_pick">Zer ikus dezakeen</string>
     <string name="kids_pick_desc">%s ikusleak hemen aktibatutako kategoriak bakarrik ikusten ditu. Berriak desaktibatuta daude zuk aktibatu arte.</string>
+    <string name="see_desc">%s ikusleak hemen aktibatutakoa bakarrik ikusten du. Kategoria berriak berez gehitzen dira.</string>
     <string name="kids_none">Oraindik ez da ezer aukeratu. PINa duenak hemen aukera dezake: Ezarpenak &gt; Ikusleak.</string>
     <string name="kids_lock_ask">Beste ikusleak ere blokeatu? Blokeorik gabe, haur bat haiengana alda daiteke eta dena ikusi.</string>
     <string name="for_who">Nork erabil dezakeen</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s ikusleak ez du beste iturririk, eta hau aktibatuta geratzen da.</string>
     <string name="only_for">%s bakarrik</string>
     <string name="for_nobody">Gutxienez ikusle batek izan behar du.</string>
-    <string name="kids_news">Haurrentzako ikusle batek zuk aukeratutako kategoriak bakarrik ikusten ditu. Hemen: Ezarpenak &gt; Ikusleak.</string>
+    <string name="see_news">Zein iturri eta bakoitzeko zein kategoria. Hemen: Ezarpenak &gt; Ikusleak.</string>
     <string name="for_news">Orain arte «Profilak» zuten izena. Aukeratu zein ikuslek duten iturri bakoitza hemen: Ezarpenak &gt; Iturriak.</string>
     <string name="open_as">Ireki Stream honela</string>
     <string name="open_as_any">Galdetu beti</string>
     <string name="open_as_desc">Gailu honetan bakarrik. Blokeatutako ikusle batek PINa behar du oraindik.</string>
     <string name="h_openas_tv">Aukeratu zeure burua hemen, eta Stream-ek ez du gehiago galdetuko nor ari den ikusten. Gailu honetan bakarrik.</string>
     <string name="h_kids_tv">Gehitu hemen zure umea, aukeratu eta gero «Haurrentzat». Zuk aukeratutako kategoriak bakarrik ikusiko ditu.</string>
-    <string name="h_whose">Ikusle batzuentzako iturria bakarrik</string>
-    <string name="h_whose_tv">Aukeratu iturri bat hemen eta gero «Nork erabil dezakeen». Desaktibatuta dagoenak ez du gehiago ikusiko.</string>
+    <string name="h_see_tv">Aukeratu ikusle bat hemen eta gero «Zer ikus dezakeen»: zein iturri eta bakoitzeko zein kategoria.</string>
     <string name="h_who">Nor da nor</string>
     <string name="h_who_tv">Hainbat ikusle? Ireki hau bi gailuetan, aukeratu bestea, gero «Ikusleak», eta lotu pertsonak.</string>
 </resources>

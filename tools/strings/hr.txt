@@ -539,6 +539,7 @@ kids_on|Za djecu
 kids_off|Nije za djecu
 kids_pick|Što se može vidjeti
 kids_pick_desc|%s vidi samo kategorije uključene ovdje. Nove ostaju isključene dok ih ne uključite.
+see_desc|%s vidi samo ono što je uključeno ovdje. Nove kategorije dodaju se same.
 kids_none|Još ništa nije odabrano. Tko zna PIN, može odabrati u Postavke > Gledatelji.
 kids_lock_ask|Zaključati i ostale gledatelje? Bez zaključavanja dijete se može prebaciti na njih i vidjeti sve.
 for_who|Tko ga može koristiti
@@ -546,14 +547,13 @@ for_who_desc|„%s” se prikazuje samo gledateljima uključenima ovdje. Ničiji
 for_last|%s nema drugi izvor, pa ovaj ostaje uključen.
 only_for|Samo %s
 for_nobody|Mora ga imati barem jedan gledatelj.
-kids_news|Gledatelj za djecu vidi samo kategorije koje odaberete. U Postavke > Gledatelji.
+see_news|Koje izvore i koje kategorije iz svakog. U Postavke > Gledatelji.
 for_news|Dosad su se zvali „Profili”. Odaberite koji gledatelji imaju koji izvor u Postavke > Izvori.
 open_as|Otvori Stream kao
 open_as_any|Pitaj svaki put
 open_as_desc|Samo na ovom uređaju. Zaključani gledatelj i dalje traži PIN.
 h_openas_tv|Odaberite ovdje sebe i Stream više ne pita tko gleda. Samo na ovom uređaju.
 h_kids_tv|Dodajte ovdje svoje dijete, odaberite ga, a zatim „Za djecu”. Vidi samo kategorije koje odaberete.
-h_whose|Izvor samo za neke gledatelje
-h_whose_tv|Odaberite ovdje izvor, a zatim „Tko ga može koristiti”. Tko je isključen, više ga ne vidi.
+h_see_tv|Odaberite ovdje gledatelja, a zatim „Što se može vidjeti”: koje izvore i koje kategorije iz svakog.
 h_who|Tko je tko
 h_who_tv|Više gledatelja? Otvorite ovo na oba uređaja, odaberite drugi, zatim „Gledatelji”, i povežite osobe.

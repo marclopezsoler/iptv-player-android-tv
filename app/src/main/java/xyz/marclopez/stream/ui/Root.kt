@@ -116,7 +116,7 @@ fun Root(app: StreamApp, incoming: MutableState<Uri?>, chosen: MutableState<Shel
                 val stream = withContext(Dispatchers.IO) { app.contentResolver.openInputStream(uri) }
                 if (stream == null) { notice = badFile; return@launch }
                 val p = app.repo.addFile(editing?.name ?: name ?: filesName, stream, editing)
-                nav.reset(Route.Main)
+                nav.reset(Route.Main); if (editing == null) app.askWhose(nav, p)
                 app.refresh(p.id, force = true)
             } catch (_: SourceException) { notice = badFile } catch (_: java.io.IOException) { notice = badFile } catch (_: SecurityException) { notice = badFile } } })
         }
@@ -319,8 +319,9 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.CatchUp -> CatchUpScreen(m, r.channel)
         Route.Now -> NowScreen(m)
         is Route.Multi -> LeftToRight { MultiScreen(r.start) }
-        is Route.ForKids -> ForKidsScreen(m, r.viewer)
-        is Route.ForWhom -> ForWhomScreen(m, r.profile)
+        is Route.See -> SeeScreen(m, r.viewer, r.fresh)
+        is Route.SeeKind -> SeeKindScreen(m, r.viewer, r.profile, r.kind)
+        is Route.ForWhom -> ForWhomScreen(m, r.profile, r.fresh)
         Route.Settings -> SettingsScreen(m, profiles)
         Route.Locked -> LockedScreen(m)
         is Route.Pin -> PinScreen(r.make, { nav.pop() }) { nav.pop(); r.then() }

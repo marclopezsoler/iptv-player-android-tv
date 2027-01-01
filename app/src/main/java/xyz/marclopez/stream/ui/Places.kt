@@ -87,10 +87,12 @@ fun AddPlaceScreen(m: ScreenMemory, editing: PlaceRow?) {
     BackHandler(steps.size > 1) { problem = null; steps.removeAt(steps.lastIndex) }
 
     fun add(type: PlaceType, place: Place) = app.scope.launch(Dispatchers.Main) {
+        val before = app.repo.dao.profileIds()
         val id = app.repo.addPlace(type, place, mine)
         val p = app.repo.dao.place(id)?.profileId ?: return@launch
         app.repo.dao.touch(p, System.currentTimeMillis())
         nav.reset(Route.Main)
+        if (p !in before) app.repo.profile(p)?.let { app.askWhose(nav, it) }
         app.refresh(p, force = true)
     }
     /** Runs one question to the computer at a time, and says what went wrong. */

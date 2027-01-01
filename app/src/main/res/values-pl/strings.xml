@@ -540,6 +540,7 @@
     <string name="kids_off">Nie dla dzieci</string>
     <string name="kids_pick">Co można oglądać</string>
     <string name="kids_pick_desc">%s widzi tylko kategorie włączone tutaj. Nowe pozostają wyłączone, dopóki ich nie włączysz.</string>
+    <string name="see_desc">%s widzi tylko to, co jest tu włączone. Nowe kategorie dochodzą same.</string>
     <string name="kids_none">Nic jeszcze nie wybrano. Osoba znająca PIN może wybrać w Ustawienia &gt; Widzowie.</string>
     <string name="kids_lock_ask">Zablokować też pozostałych widzów? Bez blokady dziecko może się na nich przełączyć i zobaczyć wszystko.</string>
     <string name="for_who">Kto może go używać</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s nie ma innego źródła, więc to pozostaje włączone.</string>
     <string name="only_for">Tylko %s</string>
     <string name="for_nobody">Musi je mieć co najmniej jeden widz.</string>
-    <string name="kids_news">Widz dla dzieci widzi tylko wybrane przez ciebie kategorie. W Ustawienia &gt; Widzowie.</string>
+    <string name="see_news">Które źródła i które kategorie z każdego. W Ustawienia &gt; Widzowie.</string>
     <string name="for_news">Do tej pory nazywały się „Profile”. Wybierz, którzy widzowie mają dane źródło, w Ustawienia &gt; Źródła.</string>
     <string name="open_as">Otwieraj Stream jako</string>
     <string name="open_as_any">Pytaj za każdym razem</string>
     <string name="open_as_desc">Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.</string>
     <string name="h_openas_tv">Wybierz tu siebie, a Stream przestanie pytać, kto ogląda. Tylko na tym urządzeniu.</string>
     <string name="h_kids_tv">Dodaj tu swoje dziecko, wybierz je, a potem „Dla dzieci”. Zobaczy tylko wybrane przez ciebie kategorie.</string>
-    <string name="h_whose">Źródło tylko dla niektórych widzów</string>
-    <string name="h_whose_tv">Wybierz tu źródło, a potem „Kto może go używać”. Kto jest wyłączony, już go nie widzi.</string>
+    <string name="h_see_tv">Wybierz tu widza, a potem „Co można oglądać”: które źródła i które kategorie z każdego.</string>
     <string name="h_who">Kto jest kim</string>
     <string name="h_who_tv">Kilku widzów? Otwórz to na obu urządzeniach, wybierz drugie, potem „Widzowie”, i dopasuj osoby.</string>
 </resources>

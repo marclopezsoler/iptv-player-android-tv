@@ -540,6 +540,7 @@
     <string name="kids_off">Nicht für Kinder</string>
     <string name="kids_pick">Was zu sehen ist</string>
     <string name="kids_pick_desc">%s sieht nur die hier eingeschalteten Kategorien. Neue bleiben aus, bis du sie einschaltest.</string>
+    <string name="see_desc">%s sieht nur, was hier eingeschaltet ist. Neue Kategorien kommen von selbst dazu.</string>
     <string name="kids_none">Noch nichts ausgewählt. Wer die PIN kennt, kann unter Einstellungen &gt; Zuschauer auswählen.</string>
     <string name="kids_lock_ask">Auch die anderen Zuschauer sperren? Ohne Sperre kann ein Kind zu ihnen wechseln und alles sehen.</string>
     <string name="for_who">Wer sie nutzen kann</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s hat keine andere Quelle, daher bleibt diese eingeschaltet.</string>
     <string name="only_for">Nur %s</string>
     <string name="for_nobody">Mindestens ein Zuschauer muss sie haben.</string>
-    <string name="kids_news">Ein Zuschauer für Kinder sieht nur die Kategorien, die du auswählst. Unter Einstellungen &gt; Zuschauer.</string>
+    <string name="see_news">Welche Quellen und welche Kategorien daraus. Unter Einstellungen &gt; Zuschauer.</string>
     <string name="for_news">Hießen bisher „Profile“. Wähle unter Einstellungen &gt; Quellen, welche Zuschauer welche Quelle haben.</string>
     <string name="open_as">Stream öffnen als</string>
     <string name="open_as_any">Jedes Mal fragen</string>
     <string name="open_as_desc">Nur auf diesem Gerät. Ein gesperrter Zuschauer braucht weiterhin die PIN.</string>
     <string name="h_openas_tv">Wähle hier dich selbst, und Stream fragt nicht mehr, wer schaut. Nur auf diesem Gerät.</string>
     <string name="h_kids_tv">Füge hier dein Kind hinzu, wähle es aus und dann „Für Kinder“. Es sieht nur die Kategorien, die du aussuchst.</string>
-    <string name="h_whose">Eine Quelle nur für manche Zuschauer</string>
-    <string name="h_whose_tv">Wähle hier eine Quelle und dann „Wer sie nutzen kann“. Wer ausgeschaltet ist, sieht sie nicht mehr.</string>
+    <string name="h_see_tv">Wähle hier einen Zuschauer und dann „Was zu sehen ist“: welche Quellen und welche Kategorien daraus.</string>
     <string name="h_who">Wer ist wer</string>
     <string name="h_who_tv">Mehrere Zuschauer? Öffne das auf beiden Geräten, wähle das andere, dann „Zuschauer“, und ordne die Personen zu.</string>
 </resources>

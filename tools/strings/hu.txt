@@ -539,6 +539,7 @@ kids_on|Gyerekeknek
 kids_off|Nem gyerekeknek
 kids_pick|Mit láthat
 kids_pick_desc|%s csak az itt bekapcsolt kategóriákat látja. Az újak kikapcsolva maradnak, amíg be nem kapcsolod őket.
+see_desc|%s csak azt látja, ami itt be van kapcsolva. Az új kategóriák maguktól bekerülnek.
 kids_none|Még nincs semmi kiválasztva. Aki tudja a PIN-kódot, itt választhat: Beállítások > Nézők.
 kids_lock_ask|A többi nézőt is zárolod? Zárolás nélkül egy gyerek átválthat rájuk, és mindent láthat.
 for_who|Ki használhatja
@@ -546,14 +547,13 @@ for_who_desc|„%s” csak az itt bekapcsolt nézőknél jelenik meg. Senkinek a
 for_last|Nincs másik forrása: %s. Ezért ez bekapcsolva marad.
 only_for|Csak %s
 for_nobody|Legalább egy nézőnél meg kell maradnia.
-kids_news|A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások > Nézők.
+see_news|Mely források, és mindegyikből mely kategóriák. Itt: Beállítások > Nézők.
 for_news|Eddig „Profilok” volt a nevük. Válaszd ki, melyik forrás melyik nézőké, itt: Beállítások > Források.
 open_as|Stream megnyitása mint
 open_as_any|Kérdezze meg mindig
 open_as_desc|Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.
 h_openas_tv|Válaszd ki itt magadat, és a Stream nem kérdezi többé, ki nézi. Csak ezen az eszközön.
 h_kids_tv|Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csak az általad kiválasztott kategóriákat látja.
-h_whose|Forrás csak néhány nézőnek
-h_whose_tv|Válassz itt egy forrást, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.
+h_see_tv|Válassz itt egy nézőt, majd „Mit láthat”: mely források, és mindegyikből mely kategóriák.
 h_who|Ki kicsoda
 h_who_tv|Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.

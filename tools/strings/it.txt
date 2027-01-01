@@ -539,6 +539,7 @@ kids_on|Per bambini
 kids_off|Non per bambini
 kids_pick|Cosa può vedere
 kids_pick_desc|%s vede solo le categorie attivate qui. Le nuove restano disattivate finché non le attivi.
+see_desc|%s vede solo ciò che è attivato qui. Le nuove categorie si aggiungono da sole.
 kids_none|Non è ancora stato scelto nulla. Chi ha il PIN può scegliere in Impostazioni > Spettatori.
 kids_lock_ask|Bloccare anche gli altri spettatori? Senza blocco, un bambino può passare a loro e vedere tutto.
 for_who|Chi può usarla
@@ -546,14 +547,13 @@ for_who_desc|«%s» appare solo agli spettatori attivati qui. I preferiti e la c
 for_last|%s non ha un'altra fonte, quindi questa resta attiva.
 only_for|Solo %s
 for_nobody|Deve averla almeno uno spettatore.
-kids_news|Uno spettatore per bambini vede solo le categorie che scegli. In Impostazioni > Spettatori.
+see_news|Quali fonti e quali categorie di ciascuna. In Impostazioni > Spettatori.
 for_news|Finora si chiamavano «Profili». Scegli quali spettatori hanno ciascuna fonte in Impostazioni > Fonti.
 open_as|Apri Stream come
 open_as_any|Chiedi ogni volta
 open_as_desc|Solo su questo dispositivo. Uno spettatore bloccato richiede comunque il PIN.
 h_openas_tv|Scegli te stesso qui e Stream smette di chiedere chi sta guardando. Solo su questo dispositivo.
 h_kids_tv|Aggiungi qui tuo figlio o tua figlia, scegli il nome e poi «Per bambini». Vedrà solo le categorie che scegli.
-h_whose|Una fonte solo per alcuni spettatori
-h_whose_tv|Scegli una fonte qui e poi «Chi può usarla». Chi è disattivato non la vede più.
+h_see_tv|Scegli uno spettatore qui e poi «Cosa può vedere»: quali fonti e quali categorie di ciascuna.
 h_who|Chi è chi
 h_who_tv|Più spettatori? Apri questo su entrambi i dispositivi, scegli l'altro, poi «Spettatori», e abbina le persone.

@@ -540,6 +540,7 @@
     <string name="kids_off">Çocuklar için değil</string>
     <string name="kids_pick">Neler görülebilir</string>
     <string name="kids_pick_desc">%s yalnızca burada açık olan kategorileri görür. Yeniler, siz açana kadar kapalı kalır.</string>
+    <string name="see_desc">%s yalnızca burada açık olanları görür. Yeni kategoriler kendiliğinden eklenir.</string>
     <string name="kids_none">Henüz bir şey seçilmedi. PIN\'i bilen biri Ayarlar &gt; İzleyiciler bölümünden seçebilir.</string>
     <string name="kids_lock_ask">Diğer izleyiciler de kilitlensin mi? Kilit olmazsa bir çocuk onlara geçip her şeyi görebilir.</string>
     <string name="for_who">Kimler kullanabilir</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s için başka kaynak yok, bu yüzden bu açık kalıyor.</string>
     <string name="only_for">Yalnızca %s</string>
     <string name="for_nobody">En az bir izleyicide bulunmalı.</string>
-    <string name="kids_news">Çocuk izleyici yalnızca seçtiğiniz kategorileri görür. Yeri: Ayarlar &gt; İzleyiciler.</string>
+    <string name="see_news">Hangi kaynaklar ve her birinin hangi kategorileri. Yeri: Ayarlar &gt; İzleyiciler.</string>
     <string name="for_news">Şimdiye kadarki adı “Profiller” idi. Her kaynağın hangi izleyicilerde olacağını seçin: Ayarlar &gt; Kaynaklar.</string>
     <string name="open_as">Stream\'i şu izleyiciyle aç</string>
     <string name="open_as_any">Her seferinde sor</string>
     <string name="open_as_desc">Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.</string>
     <string name="h_openas_tv">Burada kendinizi seçin, Stream artık kimin izlediğini sormaz. Yalnızca bu cihazda.</string>
     <string name="h_kids_tv">Çocuğunuzu buraya ekleyin, onu ve ardından “Çocuklar için” seçeneğini seçin. Yalnızca seçtiğiniz kategorileri görür.</string>
-    <string name="h_whose">Yalnızca bazı izleyiciler için kaynak</string>
-    <string name="h_whose_tv">Burada bir kaynak, ardından “Kimler kullanabilir” seçeneğini seçin. Kapalı olan kişi artık onu görmez.</string>
+    <string name="h_see_tv">Burada bir izleyici, ardından “Neler görülebilir” seçeneğini seçin: hangi kaynaklar ve her birinin hangi kategorileri.</string>
     <string name="h_who">Kim kimdir</string>
     <string name="h_who_tv">Birden fazla izleyici mi var? Bunu iki cihazda da açın, diğerini, ardından “İzleyiciler” seçeneğini seçin ve kişileri eşleştirin.</string>
 </resources>

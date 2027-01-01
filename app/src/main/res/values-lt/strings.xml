@@ -540,6 +540,7 @@
     <string name="kids_off">Ne vaikams</string>
     <string name="kids_pick">Ką galima matyti</string>
     <string name="kids_pick_desc">%s mato tik čia įjungtas kategorijas. Naujos lieka išjungtos, kol jas įjungsite.</string>
+    <string name="see_desc">%s mato tik tai, kas čia įjungta. Naujos kategorijos prisideda pačios.</string>
     <string name="kids_none">Dar nieko nepasirinkta. Žinantis PIN kodą gali pasirinkti čia: Nustatymai &gt; Žiūrovai.</string>
     <string name="kids_lock_ask">Užrakinti ir kitus žiūrovus? Be užrakto vaikas gali į juos persijungti ir matyti viską.</string>
     <string name="for_who">Kas gali naudoti</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s neturi kito šaltinio, todėl šis lieka įjungtas.</string>
     <string name="only_for">Tik %s</string>
     <string name="for_nobody">Jį turi turėti bent vienas žiūrovas.</string>
-    <string name="kids_news">Vaikams skirtas žiūrovas mato tik jūsų pasirinktas kategorijas. Žr. Nustatymai &gt; Žiūrovai.</string>
+    <string name="see_news">Kurie šaltiniai ir kurios kiekvieno kategorijos. Žr. Nustatymai &gt; Žiūrovai.</string>
     <string name="for_news">Iki šiol vadinosi „Profiliai“. Pasirinkite, kurie žiūrovai turi kiekvieną šaltinį: Nustatymai &gt; Šaltiniai.</string>
     <string name="open_as">Atverti „Stream“ kaip</string>
     <string name="open_as_any">Klausti kaskart</string>
     <string name="open_as_desc">Tik šiame įrenginyje. Užrakintam žiūrovui vis tiek reikia PIN kodo.</string>
     <string name="h_openas_tv">Pasirinkite čia save ir „Stream“ nebeklaus, kas žiūri. Tik šiame įrenginyje.</string>
     <string name="h_kids_tv">Pridėkite čia savo vaiką, pasirinkite jį, tada „Vaikams“. Jis matys tik jūsų pasirinktas kategorijas.</string>
-    <string name="h_whose">Šaltinis tik kai kuriems žiūrovams</string>
-    <string name="h_whose_tv">Pasirinkite čia šaltinį, tada „Kas gali naudoti“. Kas išjungtas, jo nebemato.</string>
+    <string name="h_see_tv">Pasirinkite čia žiūrovą, tada „Ką galima matyti“: kurie šaltiniai ir kurios kiekvieno kategorijos.</string>
     <string name="h_who">Kas yra kas</string>
     <string name="h_who_tv">Keli žiūrovai? Atverkite tai abiejuose įrenginiuose, pasirinkite kitą, tada „Žiūrovai“, ir susiekite žmones.</string>
 </resources>

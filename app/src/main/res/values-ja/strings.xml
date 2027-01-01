@@ -540,6 +540,7 @@
     <string name="kids_off">キッズ用をやめる</string>
     <string name="kids_pick">見られるもの</string>
     <string name="kids_pick_desc">%sさんには、ここでオンにしたカテゴリだけが表示されます。新しいカテゴリは、オンにするまで表示されません。</string>
+    <string name="see_desc">%sさんには、ここでオンにしたものだけが表示されます。新しいカテゴリは自動で追加されます。</string>
     <string name="kids_none">まだ何も選ばれていません。PINを知っている人が「設定 &gt; 視聴者」で選べます。</string>
     <string name="kids_lock_ask">ほかの視聴者もロックしますか？ロックしないと、子どもが切り替えてすべてを見られます。</string>
     <string name="for_who">使える人</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%sさんにはほかの視聴元がないため、オンのままにします。</string>
     <string name="only_for">%sのみ</string>
     <string name="for_nobody">少なくとも1人の視聴者が使える必要があります。</string>
-    <string name="kids_news">キッズ用の視聴者には、選んだカテゴリだけが表示されます。「設定 &gt; 視聴者」で設定できます。</string>
+    <string name="see_news">視聴者ごとに、視聴元とそれぞれのカテゴリを決められます。「設定 &gt; 視聴者」で設定できます。</string>
     <string name="for_news">これまでの「プロフィール」です。各視聴元を使える視聴者は「設定 &gt; 視聴元」で選べます。</string>
     <string name="open_as">起動時の視聴者</string>
     <string name="open_as_any">毎回確認する</string>
     <string name="open_as_desc">この端末のみの設定です。ロックされた視聴者には引き続きPINが必要です。</string>
     <string name="h_openas_tv">ここで自分を選ぶと、Streamは誰が見ているか確認しなくなります。この端末だけの設定です。</string>
     <string name="h_kids_tv">ここでお子さんを追加して選び、「キッズ用にする」を選択します。選んだカテゴリだけが表示されます。</string>
-    <string name="h_whose">一部の視聴者だけの視聴元</string>
-    <string name="h_whose_tv">ここで視聴元を選び、「使える人」を選択します。オフにした人には表示されなくなります。</string>
+    <string name="h_see_tv">ここで視聴者を選び、「見られるもの」を選択します。視聴元と、それぞれのカテゴリを決められます。</string>
     <string name="h_who">誰が誰か</string>
     <string name="h_who_tv">視聴者が複数いますか？両方のデバイスでここを開き、相手のデバイス、「視聴者」の順に選んで、同じ人を結び付けます。</string>
 </resources>

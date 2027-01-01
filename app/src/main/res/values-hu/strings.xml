@@ -540,6 +540,7 @@
     <string name="kids_off">Nem gyerekeknek</string>
     <string name="kids_pick">Mit láthat</string>
     <string name="kids_pick_desc">%s csak az itt bekapcsolt kategóriákat látja. Az újak kikapcsolva maradnak, amíg be nem kapcsolod őket.</string>
+    <string name="see_desc">%s csak azt látja, ami itt be van kapcsolva. Az új kategóriák maguktól bekerülnek.</string>
     <string name="kids_none">Még nincs semmi kiválasztva. Aki tudja a PIN-kódot, itt választhat: Beállítások &gt; Nézők.</string>
     <string name="kids_lock_ask">A többi nézőt is zárolod? Zárolás nélkül egy gyerek átválthat rájuk, és mindent láthat.</string>
     <string name="for_who">Ki használhatja</string>
@@ -547,15 +548,14 @@
     <string name="for_last">Nincs másik forrása: %s. Ezért ez bekapcsolva marad.</string>
     <string name="only_for">Csak %s</string>
     <string name="for_nobody">Legalább egy nézőnél meg kell maradnia.</string>
-    <string name="kids_news">A gyerekeknek szánt néző csak az általad kiválasztott kategóriákat látja. Itt: Beállítások &gt; Nézők.</string>
+    <string name="see_news">Mely források, és mindegyikből mely kategóriák. Itt: Beállítások &gt; Nézők.</string>
     <string name="for_news">Eddig „Profilok” volt a nevük. Válaszd ki, melyik forrás melyik nézőké, itt: Beállítások &gt; Források.</string>
     <string name="open_as">Stream megnyitása mint</string>
     <string name="open_as_any">Kérdezze meg mindig</string>
     <string name="open_as_desc">Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.</string>
     <string name="h_openas_tv">Válaszd ki itt magadat, és a Stream nem kérdezi többé, ki nézi. Csak ezen az eszközön.</string>
     <string name="h_kids_tv">Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csak az általad kiválasztott kategóriákat látja.</string>
-    <string name="h_whose">Forrás csak néhány nézőnek</string>
-    <string name="h_whose_tv">Válassz itt egy forrást, majd „Ki használhatja”. Aki ki van kapcsolva, többé nem látja.</string>
+    <string name="h_see_tv">Válassz itt egy nézőt, majd „Mit láthat”: mely források, és mindegyikből mely kategóriák.</string>
     <string name="h_who">Ki kicsoda</string>
     <string name="h_who_tv">Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.</string>
 </resources>

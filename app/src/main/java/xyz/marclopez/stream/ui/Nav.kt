@@ -67,10 +67,12 @@ sealed interface Route {
     data class WhoIsWho(val tv: xyz.marclopez.stream.share.Tv, val there: List<xyz.marclopez.stream.share.Seat>) : Route
     /** Gives a new viewer a name, or [editing] another one. */
     data class ViewerName(val editing: Viewer? = null) : Route
-    /** What a [viewer] for kids can see. */
-    data class ForKids(val viewer: Viewer) : Route
-    /** Who has a profile. */
-    data class ForWhom(val profile: Profile) : Route
+    /** What a [viewer] can see: which profiles, and what of each. [fresh]: they were just added. */
+    data class See(val viewer: Viewer, val fresh: Boolean = false) : Route
+    /** Which categories of one kind. */
+    data class SeeKind(val viewer: Viewer, val profile: Profile, val kind: Kind) : Route
+    /** Who has a profile. [fresh]: it was just added. */
+    data class ForWhom(val profile: Profile, val fresh: Boolean = false) : Route
     data object How : Route
     /** The steps for sharing a folder at home. */
     data object ServerHelp : Route

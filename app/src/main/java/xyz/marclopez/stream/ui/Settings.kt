@@ -107,15 +107,15 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                         if (v.id != p.viewer) Pill(m, "watch${v.id}", stringResource(R.string.viewer_use), { val go = { app.watchAs(v.id); nav.reset(Route.Main) }; if (v.locked) app.ifOpen(nav, go) else go() }, Modifier.focusRequester(first))
                         Pill(m, "name${v.id}", stringResource(R.string.edit), { nav.push(Route.ViewerName(v)) }, if (v.id == p.viewer) Modifier.focusRequester(first) else Modifier)
                         val shut = pin != null && v.locked
-                        if (v.kids) Pill(m, "pick${v.id}", stringResource(R.string.kids_pick), { app.ifOpen(nav) { nav.push(Route.ForKids(v)) } })
-                        else Pill(m, "lock${v.id}", stringResource(if (shut) R.string.unlock else R.string.pin_lock_it), { app.withPin(nav) { app.setLock(v, !shut) } })
+                        if (viewers.size > 1) Pill(m, "pick${v.id}", stringResource(R.string.kids_pick), { app.ifOpen(nav) { nav.push(Route.See(v)) } })
+                        if (!v.kids) Pill(m, "lock${v.id}", stringResource(if (shut) R.string.unlock else R.string.pin_lock_it), { app.withPin(nav) { app.setLock(v, !shut) } })
                         val others = viewers.any { !it.locked && !it.kids && it.id != v.id }; val lockAsk = stringResource(R.string.kids_lock_ask); val lockYes = stringResource(R.string.pin_lock_it)
                         if (v != viewers.first()) Pill(m, "kids${v.id}", stringResource(if (v.kids) R.string.kids_off else R.string.kids_on), { app.withPin(nav) {
                             app.setKids(v, !v.kids)
                             // What was on the screens before is not for them.
                             if (v.id == p.viewer) nav.reset(Route.Main)
                             if (!v.kids) {
-                                nav.push(Route.ForKids(v))
+                                nav.push(Route.See(v.copy(kids = true)))
                                 if (others) nav.push(Route.Ask(lockAsk, lockYes, unlocking = true) { for (o in viewers) if (!o.kids && o.id != v.id) app.setLock(o, true) })
                             }
                         } })
@@ -131,7 +131,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 val now = opensAs(prefs.openAs, viewers)?.toString().orEmpty()
                 Setting(m, "openAs", title, note, options.first { it.key == now }.label) { nav.push(Route.Choose(title, options, now, note = note) { prefs.openAs = it.toLongOrNull() }) }
             }
-            if (viewers.size < MOST_VIEWERS) Setting(m, "addViewer", stringResource(R.string.add_viewer), stringResource(R.string.viewers_desc), "", icon = Ph.Add) { nav.push(Route.ViewerName()) }
+            if (viewers.size < MOST_VIEWERS) Setting(m, "addViewer", stringResource(R.string.add_viewer), stringResource(R.string.viewers_desc), "", icon = Ph.Add) { app.ifOpen(nav) { nav.push(Route.ViewerName()) } }
         },
         Section("profiles", R.string.profiles) {
             for (x in every.sortedBy { it.id }) {

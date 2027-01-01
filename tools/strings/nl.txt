@@ -539,6 +539,7 @@ kids_on|Voor kinderen
 kids_off|Niet voor kinderen
 kids_pick|Wat zichtbaar is
 kids_pick_desc|%s ziet alleen de categorieën die hier aanstaan. Nieuwe blijven uit tot je ze aanzet.
+see_desc|%s ziet alleen wat hier aanstaat. Nieuwe categorieën komen er vanzelf bij.
 kids_none|Er is nog niets gekozen. Wie de pincode heeft, kan kiezen in Instellingen > Kijkers.
 kids_lock_ask|Ook de andere kijkers vergrendelen? Zonder vergrendeling kan een kind naar hen overschakelen en alles zien.
 for_who|Wie hem kan gebruiken
@@ -546,14 +547,13 @@ for_who_desc|‘%s’ verschijnt alleen bij de kijkers die hier aanstaan. Nieman
 for_last|%s heeft geen andere bron, dus deze blijft aan.
 only_for|Alleen %s
 for_nobody|Minstens één kijker moet hem hebben.
-kids_news|Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen > Kijkers.
+see_news|Welke bronnen, en welke categorieën van elk. In Instellingen > Kijkers.
 for_news|Heetten tot nu toe ‘Profielen’. Kies in Instellingen > Bronnen welke kijkers elke bron hebben.
 open_as|Stream openen als
 open_as_any|Elke keer vragen
 open_as_desc|Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.
 h_openas_tv|Kies hier jezelf en Stream vraagt niet meer wie er kijkt. Alleen op dit apparaat.
 h_kids_tv|Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet alleen de categorieën die jij kiest.
-h_whose|Een bron voor maar een paar kijkers
-h_whose_tv|Kies hier een bron en dan ‘Wie hem kan gebruiken’. Wie uitgeschakeld is, ziet hem niet meer.
+h_see_tv|Kies hier een kijker en dan ‘Wat zichtbaar is’: welke bronnen, en welke categorieën van elk.
 h_who|Wie is wie
 h_who_tv|Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.

@@ -540,6 +540,7 @@
     <string name="kids_off">Ei lapsille</string>
     <string name="kids_pick">Mitä voi nähdä</string>
     <string name="kids_pick_desc">%s näkee vain tässä päälle kytketyt luokat. Uudet pysyvät poissa, kunnes kytket ne päälle.</string>
+    <string name="see_desc">%s näkee vain sen, mikä on tässä päällä. Uudet luokat tulevat mukaan itsestään.</string>
     <string name="kids_none">Mitään ei ole vielä valittu. PIN-koodin tietävä voi valita: Asetukset &gt; Katsojat.</string>
     <string name="kids_lock_ask">Lukitaanko muutkin katsojat? Ilman lukitusta lapsi voi vaihtaa heihin ja nähdä kaiken.</string>
     <string name="for_who">Kuka voi käyttää</string>
@@ -547,15 +548,14 @@
     <string name="for_last">Katsojalla %s ei ole muuta lähdettä, joten tämä pysyy päällä.</string>
     <string name="only_for">Vain %s</string>
     <string name="for_nobody">Se pitää olla vähintään yhdellä katsojalla.</string>
-    <string name="kids_news">Lapsille tarkoitettu katsoja näkee vain valitsemasi luokat. Katso Asetukset &gt; Katsojat.</string>
+    <string name="see_news">Mitkä lähteet ja mitkä luokat kustakin. Katso Asetukset &gt; Katsojat.</string>
     <string name="for_news">Nimi oli tähän asti ”Profiilit”. Valitse, millä katsojilla kukin lähde on: Asetukset &gt; Lähteet.</string>
     <string name="open_as">Avaa Stream katsojana</string>
     <string name="open_as_any">Kysy joka kerta</string>
     <string name="open_as_desc">Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.</string>
     <string name="h_openas_tv">Valitse tästä itsesi, niin Stream ei enää kysy, kuka katsoo. Vain tällä laitteella.</string>
     <string name="h_kids_tv">Lisää lapsesi tähän, valitse hänet ja sitten ”Lapsille”. Hän näkee vain valitsemasi luokat.</string>
-    <string name="h_whose">Lähde vain joillekin katsojille</string>
-    <string name="h_whose_tv">Valitse tästä lähde ja sitten ”Kuka voi käyttää”. Se, joka on pois päältä, ei enää näe sitä.</string>
+    <string name="h_see_tv">Valitse tästä katsoja ja sitten ”Mitä voi nähdä”: mitkä lähteet ja mitkä luokat kustakin.</string>
     <string name="h_who">Kuka on kuka</string>
     <string name="h_who_tv">Useita katsojia? Avaa tämä molemmilla laitteilla, valitse toinen laite, sitten ”Katsojat”, ja yhdistä henkilöt.</string>
 </resources>

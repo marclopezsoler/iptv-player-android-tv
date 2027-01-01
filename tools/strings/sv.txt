@@ -539,6 +539,7 @@ kids_on|För barn
 kids_off|Inte för barn
 kids_pick|Vad som kan ses
 kids_pick_desc|%s ser bara kategorierna som är på här. Nya är av tills du slår på dem.
+see_desc|%s ser bara det som är på här. Nya kategorier kommer med av sig själva.
 kids_none|Inget är valt ännu. Den som har PIN-koden kan välja i Inställningar > Tittare.
 kids_lock_ask|Vill du låsa de andra tittarna också? Utan lås kan ett barn byta till dem och se allt.
 for_who|Vem som kan använda den
@@ -546,14 +547,13 @@ for_who_desc|”%s” visas bara för tittarna som är på här. Ingens favorite
 for_last|%s har ingen annan källa, så den här förblir på.
 only_for|Bara %s
 for_nobody|Minst en tittare måste ha den.
-kids_news|En tittare för barn ser bara kategorierna du väljer. I Inställningar > Tittare.
+see_news|Vilka källor, och vilka kategorier från var och en. I Inställningar > Tittare.
 for_news|Hette tidigare ”Profiler”. Välj vilka tittare som har varje källa i Inställningar > Källor.
 open_as|Öppna Stream som
 open_as_any|Fråga varje gång
 open_as_desc|Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.
 h_openas_tv|Välj dig själv här så slutar Stream fråga vem som tittar. Bara på den här enheten.
 h_kids_tv|Lägg till ditt barn här, välj det och sedan ”För barn”. Det ser bara kategorierna du väljer.
-h_whose|En källa bara för vissa tittare
-h_whose_tv|Välj en källa här och sedan ”Vem som kan använda den”. Den som är avstängd ser den inte längre.
+h_see_tv|Välj en tittare här och sedan ”Vad som kan ses”: vilka källor, och vilka kategorier från var och en.
 h_who|Vem är vem
 h_who_tv|Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.

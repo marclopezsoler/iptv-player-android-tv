@@ -540,6 +540,7 @@
     <string name="kids_off">Није за децу</string>
     <string name="kids_pick">Шта може да се види</string>
     <string name="kids_pick_desc">%s види само категорије укључене овде. Нове остају искључене док их не укључите.</string>
+    <string name="see_desc">%s види само оно што је укључено овде. Нове категорије се додају саме.</string>
     <string name="kids_none">Још ништа није изабрано. Ко зна ПИН, може да изабере у Подешавања &gt; Гледаоци.</string>
     <string name="kids_lock_ask">Закључати и остале гледаоце? Без закључавања дете може да пређе на њих и види све.</string>
     <string name="for_who">Ко може да га користи</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s нема други извор, па овај остаје укључен.</string>
     <string name="only_for">Само %s</string>
     <string name="for_nobody">Мора да га има бар један гледалац.</string>
-    <string name="kids_news">Гледалац за децу види само категорије које изаберете. У Подешавања &gt; Гледаоци.</string>
+    <string name="see_news">Које изворе и које категорије из сваког. У Подешавања &gt; Гледаоци.</string>
     <string name="for_news">До сада су се звали „Профили“. Изаберите који гледаоци имају сваки извор у Подешавања &gt; Извори.</string>
     <string name="open_as">Отвори Stream као</string>
     <string name="open_as_any">Питај сваки пут</string>
     <string name="open_as_desc">Само на овом уређају. Закључани гледалац и даље тражи ПИН.</string>
     <string name="h_openas_tv">Изаберите овде себе и Stream више не пита ко гледа. Само на овом уређају.</string>
     <string name="h_kids_tv">Додајте овде своје дете, изаберите га, а затим „За децу“. Види само категорије које изаберете.</string>
-    <string name="h_whose">Извор само за неке гледаоце</string>
-    <string name="h_whose_tv">Изаберите овде извор, а затим „Ко може да га користи“. Ко је искључен, више га не види.</string>
+    <string name="h_see_tv">Изаберите овде гледаоца, а затим „Шта може да се види“: које изворе и које категорије из сваког.</string>
     <string name="h_who">Ко је ко</string>
     <string name="h_who_tv">Више гледалаца? Отворите ово на оба уређаја, изаберите други, затим „Гледаоци“, и повежите особе.</string>
 </resources>

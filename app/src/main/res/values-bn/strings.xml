@@ -540,6 +540,7 @@
     <string name="kids_off">ছোটদের জন্য নয়</string>
     <string name="kids_pick">যা দেখা যাবে</string>
     <string name="kids_pick_desc">%s শুধু এখানে চালু করা বিভাগগুলো দেখবে। নতুন বিভাগ আপনি চালু না করা পর্যন্ত বন্ধ থাকে।</string>
+    <string name="see_desc">%s শুধু এখানে চালু করা জিনিসগুলো দেখবে। নতুন বিভাগ নিজে থেকেই যোগ হয়।</string>
     <string name="kids_none">এখনও কিছু বাছা হয়নি। যাঁর কাছে PIN আছে তিনি সেটিংস &gt; দর্শক-এ গিয়ে বাছতে পারেন।</string>
     <string name="kids_lock_ask">অন্য দর্শকদেরও লক করবেন? লক না থাকলে শিশু তাঁদের হয়ে ঢুকে সবকিছু দেখতে পারে।</string>
     <string name="for_who">কে ব্যবহার করতে পারবেন</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s-এর আর কোনো উৎস নেই, তাই এটি চালু থাকছে।</string>
     <string name="only_for">শুধু %s</string>
     <string name="for_nobody">অন্তত একজন দর্শকের কাছে এটি থাকতে হবে।</string>
-    <string name="kids_news">ছোটদের জন্য রাখা দর্শক শুধু আপনার বাছা বিভাগগুলো দেখে। সেটিংস &gt; দর্শক-এ।</string>
+    <string name="see_news">কোন উৎস এবং প্রতিটির কোন বিভাগ। সেটিংস &gt; দর্শক-এ।</string>
     <string name="for_news">এতদিন নাম ছিল “প্রোফাইল”। কোন উৎস কোন দর্শক পাবেন তা সেটিংস &gt; উৎস-এ বেছে নিন।</string>
     <string name="open_as">Stream যাঁর হয়ে খুলবে</string>
     <string name="open_as_any">প্রতিবার জিজ্ঞাসা করুন</string>
     <string name="open_as_desc">শুধু এই ডিভাইসে। লক করা দর্শকের জন্য তবুও PIN লাগবে।</string>
     <string name="h_openas_tv">এখানে নিজেকে বেছে নিন, Stream আর জিজ্ঞাসা করবে না কে দেখছেন। শুধু এই ডিভাইসে।</string>
     <string name="h_kids_tv">এখানে আপনার সন্তানকে যোগ করুন, তাকে বেছে নিন, তারপর “ছোটদের জন্য”। সে শুধু আপনার বাছা বিভাগগুলো দেখবে।</string>
-    <string name="h_whose">শুধু কিছু দর্শকের জন্য উৎস</string>
-    <string name="h_whose_tv">এখানে একটি উৎস বেছে নিন, তারপর “কে ব্যবহার করতে পারবেন”। যাঁকে বন্ধ করবেন তিনি আর এটি দেখবেন না।</string>
+    <string name="h_see_tv">এখানে একজন দর্শক বেছে নিন, তারপর “যা দেখা যাবে”: কোন উৎস এবং প্রতিটির কোন বিভাগ।</string>
     <string name="h_who">কে কোন জন</string>
     <string name="h_who_tv">একাধিক দর্শক? দুটি ডিভাইসেই এটি খুলুন, অন্যটি বেছে নিন, তারপর “দর্শক”, এবং কে কোন জন মিলিয়ে দিন।</string>
 </resources>

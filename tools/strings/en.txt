@@ -539,6 +539,7 @@ kids_on|For kids
 kids_off|Not for kids
 kids_pick|What they can see
 kids_pick_desc|%s sees only the categories switched on here. New ones stay off until you switch them on.
+see_desc|%s sees only what is switched on here. New categories come along by themselves.
 kids_none|Nothing chosen yet. Somebody with the PIN can choose it in Settings > Viewers.
 kids_lock_ask|Lock the other viewers too? Without a lock, a child can switch to them and see everything.
 for_who|Who can use it
@@ -546,14 +547,13 @@ for_who_desc|“%s” shows up only for the viewers switched on here. Nobody’s
 for_last|%s has no other source, so this one stays on.
 only_for|Only %s
 for_nobody|At least one viewer has to have it.
-kids_news|A viewer for kids sees only the categories you choose. In Settings > Viewers.
+see_news|Which sources, and which categories of each. In Settings > Viewers.
 for_news|Called “Profiles” until now. Choose which viewers have each one in Settings > Sources.
 open_as|Open Stream as
 open_as_any|Ask every time
 open_as_desc|On this device only. A locked viewer still needs the PIN.
 h_openas_tv|Choose yourself here and Stream stops asking who is watching. Only on this device.
 h_kids_tv|Add your child here, choose them, then “For kids”. They see only the categories you pick.
-h_whose|A source for some viewers only
-h_whose_tv|Choose a source here, then “Who can use it”. Whoever is switched off no longer sees it.
+h_see_tv|Choose a viewer here, then “What they can see”: which sources, and which categories of each.
 h_who|Who is who
 h_who_tv|Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.

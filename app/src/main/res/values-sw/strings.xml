@@ -540,6 +540,7 @@
     <string name="kids_off">Si kwa watoto</string>
     <string name="kids_pick">Kinachoweza kuonekana</string>
     <string name="kids_pick_desc">%s huona tu kategoria zilizowashwa hapa. Mpya hubaki zimezimwa hadi uziwashe.</string>
+    <string name="see_desc">%s huona tu kilichowashwa hapa. Kategoria mpya huongezwa zenyewe.</string>
     <string name="kids_none">Hakuna kilichochaguliwa bado. Mwenye PIN anaweza kuchagua katika Mipangilio &gt; Watazamaji.</string>
     <string name="kids_lock_ask">Ufunge watazamaji wengine pia? Bila kufuli, mtoto anaweza kuhamia kwao na kuona kila kitu.</string>
     <string name="for_who">Nani anaweza kukitumia</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s hana chanzo kingine, kwa hiyo hiki kinabaki kimewashwa.</string>
     <string name="only_for">%s pekee</string>
     <string name="for_nobody">Angalau mtazamaji mmoja lazima awe nacho.</string>
-    <string name="kids_news">Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio &gt; Watazamaji.</string>
+    <string name="see_news">Vyanzo vipi, na kategoria zipi za kila kimoja. Katika Mipangilio &gt; Watazamaji.</string>
     <string name="for_news">Hadi sasa viliitwa “Wasifu”. Chagua watazamaji walio na kila chanzo katika Mipangilio &gt; Vyanzo.</string>
     <string name="open_as">Fungua Stream kama</string>
     <string name="open_as_any">Uliza kila mara</string>
     <string name="open_as_desc">Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.</string>
     <string name="h_openas_tv">Jichague hapa na Stream itaacha kuuliza nani anatazama. Kwenye kifaa hiki pekee.</string>
     <string name="h_kids_tv">Ongeza mtoto wako hapa, mchague, kisha “Kwa watoto”. Ataona tu kategoria unazochagua.</string>
-    <string name="h_whose">Chanzo kwa baadhi ya watazamaji tu</string>
-    <string name="h_whose_tv">Chagua chanzo hapa, kisha “Nani anaweza kukitumia”. Aliyezimwa hakioni tena.</string>
+    <string name="h_see_tv">Chagua mtazamaji hapa, kisha “Kinachoweza kuonekana”: vyanzo vipi, na kategoria zipi za kila kimoja.</string>
     <string name="h_who">Nani ni nani</string>
     <string name="h_who_tv">Watazamaji kadhaa? Fungua hii kwenye vifaa vyote viwili, chagua kile kingine, kisha “Watazamaji”, na ulinganishe watu.</string>
 </resources>

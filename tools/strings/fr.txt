@@ -539,6 +539,7 @@ kids_on|Pour enfants
 kids_off|Pas pour enfants
 kids_pick|Ce qui est visible
 kids_pick_desc|%s ne voit que les catégories activées ici. Les nouvelles restent désactivées tant que vous ne les activez pas.
+see_desc|%s ne voit que ce qui est activé ici. Les nouvelles catégories s'ajoutent d'elles-mêmes.
 kids_none|Rien n'est encore choisi. Toute personne ayant le code PIN peut choisir dans Réglages > Spectateurs.
 kids_lock_ask|Verrouiller aussi les autres spectateurs ? Sans verrou, un enfant peut passer sur l'un d'eux et tout voir.
 for_who|Qui peut l'utiliser
@@ -546,14 +547,13 @@ for_who_desc|« %s » n'apparaît que chez les spectateurs activés ici. Les fav
 for_last|%s n'a pas d'autre source, celle-ci reste donc activée.
 only_for|Seulement %s
 for_nobody|Au moins un spectateur doit l'avoir.
-kids_news|Un spectateur pour enfants ne voit que les catégories que vous choisissez. Dans Réglages > Spectateurs.
+see_news|Quelles sources, et quelles catégories de chacune. Dans Réglages > Spectateurs.
 for_news|S'appelaient « Profils » jusqu'ici. Choisissez quels spectateurs ont chaque source dans Réglages > Sources.
 open_as|Ouvrir Stream en tant que
 open_as_any|Demander à chaque fois
 open_as_desc|Sur cet appareil seulement. Un spectateur verrouillé demande toujours le code PIN.
 h_openas_tv|Choisissez-vous ici et Stream ne demande plus qui regarde. Sur cet appareil seulement.
 h_kids_tv|Ajoutez votre enfant ici, choisissez-le, puis « Pour enfants ». Il ne voit que les catégories que vous choisissez.
-h_whose|Une source pour certains spectateurs seulement
-h_whose_tv|Choisissez une source ici, puis « Qui peut l'utiliser ». Toute personne désactivée ne la voit plus.
+h_see_tv|Choisissez un spectateur ici, puis « Ce qui est visible » : quelles sources, et quelles catégories de chacune.
 h_who|Qui est qui
 h_who_tv|Plusieurs spectateurs ? Ouvrez ceci sur les deux appareils, choisissez l'autre, puis « Spectateurs », et associez les personnes.

@@ -540,6 +540,7 @@
     <string name="kids_off">Nie pre deti</string>
     <string name="kids_pick">Čo môže vidieť</string>
     <string name="kids_pick_desc">%s uvidí len kategórie zapnuté tu. Nové zostanú vypnuté, kým ich nezapnete.</string>
+    <string name="see_desc">%s uvidí len to, čo je zapnuté tu. Nové kategórie pribúdajú samy.</string>
     <string name="kids_none">Zatiaľ nie je nič vybrané. Kto pozná PIN, môže vybrať v Nastavenia &gt; Diváci.</string>
     <string name="kids_lock_ask">Zamknúť aj ostatných divákov? Bez zámku na nich dieťa môže prepnúť a vidieť všetko.</string>
     <string name="for_who">Kto ho môže používať</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s nemá iný zdroj, preto tento zostáva zapnutý.</string>
     <string name="only_for">Iba %s</string>
     <string name="for_nobody">Musí ho mať aspoň jeden divák.</string>
-    <string name="kids_news">Detský divák vidí len kategórie, ktoré vyberiete. V Nastavenia &gt; Diváci.</string>
+    <string name="see_news">Ktoré zdroje a ktoré kategórie z každého. V Nastavenia &gt; Diváci.</string>
     <string name="for_news">Doteraz sa volali „Profily“. Vyberte, ktorí diváci majú ktorý zdroj, v Nastavenia &gt; Zdroje.</string>
     <string name="open_as">Otvoriť Stream ako</string>
     <string name="open_as_any">Vždy sa opýtať</string>
     <string name="open_as_desc">Iba na tomto zariadení. Zamknutý divák stále vyžaduje PIN.</string>
     <string name="h_openas_tv">Vyberte tu seba a Stream sa prestane pýtať, kto pozerá. Iba na tomto zariadení.</string>
     <string name="h_kids_tv">Pridajte tu svoje dieťa, vyberte ho a potom „Pre deti“. Uvidí len kategórie, ktoré zvolíte.</string>
-    <string name="h_whose">Zdroj len pre niektorých divákov</string>
-    <string name="h_whose_tv">Vyberte tu zdroj a potom „Kto ho môže používať“. Kto je vypnutý, už ho neuvidí.</string>
+    <string name="h_see_tv">Vyberte tu diváka a potom „Čo môže vidieť“: ktoré zdroje a ktoré kategórie z každého.</string>
     <string name="h_who">Kto je kto</string>
     <string name="h_who_tv">Viac divákov? Otvorte toto na oboch zariadeniach, vyberte to druhé, potom „Diváci“ a spárujte osoby.</string>
 </resources>

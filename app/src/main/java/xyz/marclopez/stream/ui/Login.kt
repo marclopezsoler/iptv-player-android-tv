@@ -67,7 +67,7 @@ fun LoginScreen(m: ScreenMemory, editing: Profile?) {
             CountryScreen(m, stringResource(R.string.free_pick), stringResource(R.string.free_note, FreeSource.CREDIT), options, editing?.base) { code ->
                 scope.launch {
                     val p = app.repo.addFree(code, countryName(code), editing)
-                    nav.reset(Route.Main)
+                    nav.reset(Route.Main); if (editing == null) app.askWhose(nav, p)
                     app.refresh(p.id, force = true)
                 }
             }
@@ -239,7 +239,7 @@ private fun Form(m: ScreenMemory, way: Login, editing: Profile?, prefill: Server
         scope.launch {
             try {
                 val p = if (way == Login.XTREAM) app.repo.addXtream(name, server, user, pass, editing) else app.repo.addLink(name, link, guide, editing)
-                nav.reset(Route.Main)
+                nav.reset(Route.Main); if (editing == null) app.askWhose(nav, p)
                 app.refresh(p.id, force = true)
             } catch (e: SourceException) { problem = e.problem } finally { busy = false }
         }

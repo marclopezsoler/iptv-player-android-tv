@@ -540,6 +540,7 @@
     <string name="kids_off">Ikke for barn</string>
     <string name="kids_pick">Hva som kan ses</string>
     <string name="kids_pick_desc">%s ser bare kategoriene som er slått på her. Nye er slått av til du slår dem på.</string>
+    <string name="see_desc">%s ser bare det som er slått på her. Nye kategorier kommer med av seg selv.</string>
     <string name="kids_none">Ingenting er valgt ennå. En som kan PIN-koden, kan velge i Innstillinger &gt; Seere.</string>
     <string name="kids_lock_ask">Vil du låse de andre seerne også? Uten lås kan et barn bytte til dem og se alt.</string>
     <string name="for_who">Hvem kan bruke den</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s har ingen annen kilde, så denne forblir på.</string>
     <string name="only_for">Bare %s</string>
     <string name="for_nobody">Minst én seer må ha den.</string>
-    <string name="kids_news">En seer for barn ser bare kategoriene du velger. I Innstillinger &gt; Seere.</string>
+    <string name="see_news">Hvilke kilder, og hvilke kategorier fra hver. I Innstillinger &gt; Seere.</string>
     <string name="for_news">Het til nå «Profiler». Velg hvilke seere som har hver kilde i Innstillinger &gt; Kilder.</string>
     <string name="open_as">Åpne Stream som</string>
     <string name="open_as_any">Spør hver gang</string>
     <string name="open_as_desc">Bare på denne enheten. En låst seer krever fortsatt PIN-koden.</string>
     <string name="h_openas_tv">Velg deg selv her, så slutter Stream å spørre hvem som ser. Bare på denne enheten.</string>
     <string name="h_kids_tv">Legg til barnet ditt her, velg det og deretter «For barn». Det ser bare kategoriene du velger.</string>
-    <string name="h_whose">En kilde bare for noen seere</string>
-    <string name="h_whose_tv">Velg en kilde her og deretter «Hvem kan bruke den». Den som er slått av, ser den ikke lenger.</string>
+    <string name="h_see_tv">Velg en seer her og deretter «Hva som kan ses»: hvilke kilder, og hvilke kategorier fra hver.</string>
     <string name="h_who">Hvem er hvem</string>
     <string name="h_who_tv">Flere seere? Åpne dette på begge enhetene, velg den andre, deretter «Seere», og koble sammen personene.</string>
 </resources>

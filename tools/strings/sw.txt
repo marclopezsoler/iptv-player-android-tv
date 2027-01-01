@@ -539,6 +539,7 @@ kids_on|Kwa watoto
 kids_off|Si kwa watoto
 kids_pick|Kinachoweza kuonekana
 kids_pick_desc|%s huona tu kategoria zilizowashwa hapa. Mpya hubaki zimezimwa hadi uziwashe.
+see_desc|%s huona tu kilichowashwa hapa. Kategoria mpya huongezwa zenyewe.
 kids_none|Hakuna kilichochaguliwa bado. Mwenye PIN anaweza kuchagua katika Mipangilio > Watazamaji.
 kids_lock_ask|Ufunge watazamaji wengine pia? Bila kufuli, mtoto anaweza kuhamia kwao na kuona kila kitu.
 for_who|Nani anaweza kukitumia
@@ -546,14 +547,13 @@ for_who_desc|“%s” huonekana tu kwa watazamaji waliowashwa hapa. Vipendwa na 
 for_last|%s hana chanzo kingine, kwa hiyo hiki kinabaki kimewashwa.
 only_for|%s pekee
 for_nobody|Angalau mtazamaji mmoja lazima awe nacho.
-kids_news|Mtazamaji wa watoto huona tu kategoria unazochagua. Katika Mipangilio > Watazamaji.
+see_news|Vyanzo vipi, na kategoria zipi za kila kimoja. Katika Mipangilio > Watazamaji.
 for_news|Hadi sasa viliitwa “Wasifu”. Chagua watazamaji walio na kila chanzo katika Mipangilio > Vyanzo.
 open_as|Fungua Stream kama
 open_as_any|Uliza kila mara
 open_as_desc|Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.
 h_openas_tv|Jichague hapa na Stream itaacha kuuliza nani anatazama. Kwenye kifaa hiki pekee.
 h_kids_tv|Ongeza mtoto wako hapa, mchague, kisha “Kwa watoto”. Ataona tu kategoria unazochagua.
-h_whose|Chanzo kwa baadhi ya watazamaji tu
-h_whose_tv|Chagua chanzo hapa, kisha “Nani anaweza kukitumia”. Aliyezimwa hakioni tena.
+h_see_tv|Chagua mtazamaji hapa, kisha “Kinachoweza kuonekana”: vyanzo vipi, na kategoria zipi za kila kimoja.
 h_who|Nani ni nani
 h_who_tv|Watazamaji kadhaa? Fungua hii kwenye vifaa vyote viwili, chagua kile kingine, kisha “Watazamaji”, na ulinganishe watu.

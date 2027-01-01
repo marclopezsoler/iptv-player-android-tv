@@ -540,6 +540,7 @@
     <string name="kids_off">Pas pour enfants</string>
     <string name="kids_pick">Ce qui est visible</string>
     <string name="kids_pick_desc">%s ne voit que les catégories activées ici. Les nouvelles restent désactivées tant que vous ne les activez pas.</string>
+    <string name="see_desc">%s ne voit que ce qui est activé ici. Les nouvelles catégories s\'ajoutent d\'elles-mêmes.</string>
     <string name="kids_none">Rien n\'est encore choisi. Toute personne ayant le code PIN peut choisir dans Réglages &gt; Spectateurs.</string>
     <string name="kids_lock_ask">Verrouiller aussi les autres spectateurs ? Sans verrou, un enfant peut passer sur l\'un d\'eux et tout voir.</string>
     <string name="for_who">Qui peut l\'utiliser</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s n\'a pas d\'autre source, celle-ci reste donc activée.</string>
     <string name="only_for">Seulement %s</string>
     <string name="for_nobody">Au moins un spectateur doit l\'avoir.</string>
-    <string name="kids_news">Un spectateur pour enfants ne voit que les catégories que vous choisissez. Dans Réglages &gt; Spectateurs.</string>
+    <string name="see_news">Quelles sources, et quelles catégories de chacune. Dans Réglages &gt; Spectateurs.</string>
     <string name="for_news">S\'appelaient « Profils » jusqu\'ici. Choisissez quels spectateurs ont chaque source dans Réglages &gt; Sources.</string>
     <string name="open_as">Ouvrir Stream en tant que</string>
     <string name="open_as_any">Demander à chaque fois</string>
     <string name="open_as_desc">Sur cet appareil seulement. Un spectateur verrouillé demande toujours le code PIN.</string>
     <string name="h_openas_tv">Choisissez-vous ici et Stream ne demande plus qui regarde. Sur cet appareil seulement.</string>
     <string name="h_kids_tv">Ajoutez votre enfant ici, choisissez-le, puis « Pour enfants ». Il ne voit que les catégories que vous choisissez.</string>
-    <string name="h_whose">Une source pour certains spectateurs seulement</string>
-    <string name="h_whose_tv">Choisissez une source ici, puis « Qui peut l\'utiliser ». Toute personne désactivée ne la voit plus.</string>
+    <string name="h_see_tv">Choisissez un spectateur ici, puis « Ce qui est visible » : quelles sources, et quelles catégories de chacune.</string>
     <string name="h_who">Qui est qui</string>
     <string name="h_who_tv">Plusieurs spectateurs ? Ouvrez ceci sur les deux appareils, choisissez l\'autre, puis « Spectateurs », et associez les personnes.</string>
 </resources>

@@ -539,6 +539,7 @@ kids_on|Pentru copii
 kids_off|Nu pentru copii
 kids_pick|Ce poate vedea
 kids_pick_desc|%s vede doar categoriile activate aici. Cele noi rămân dezactivate până le activezi.
+see_desc|%s vede doar ce este activat aici. Categoriile noi se adaugă singure.
 kids_none|Nu s-a ales nimic încă. Cine are PIN-ul poate alege în Setări > Spectatori.
 kids_lock_ask|Blochezi și ceilalți spectatori? Fără blocare, un copil poate trece la ei și poate vedea totul.
 for_who|Cine o poate folosi
@@ -546,14 +547,13 @@ for_who_desc|„%s” apare doar spectatorilor activați aici. Favoritele și is
 for_last|%s nu are altă sursă, așa că aceasta rămâne activată.
 only_for|Doar %s
 for_nobody|Cel puțin un spectator trebuie să o aibă.
-kids_news|Un spectator pentru copii vede doar categoriile alese de tine. În Setări > Spectatori.
+see_news|Ce surse și ce categorii din fiecare. În Setări > Spectatori.
 for_news|Până acum se numeau „Profiluri”. Alege ce spectatori au fiecare sursă în Setări > Surse.
 open_as|Deschide Stream ca
 open_as_any|Întreabă de fiecare dată
 open_as_desc|Doar pe acest dispozitiv. Un spectator blocat cere în continuare PIN-ul.
 h_openas_tv|Alege-te aici și Stream nu mai întreabă cine se uită. Doar pe acest dispozitiv.
 h_kids_tv|Adaugă-ți copilul aici, alege-l, apoi „Pentru copii”. Vede doar categoriile alese de tine.
-h_whose|O sursă doar pentru unii spectatori
-h_whose_tv|Alege o sursă aici, apoi „Cine o poate folosi”. Cine este dezactivat nu o mai vede.
+h_see_tv|Alege un spectator aici, apoi „Ce poate vedea”: ce surse și ce categorii din fiecare.
 h_who|Cine este cine
 h_who_tv|Mai mulți spectatori? Deschide asta pe ambele dispozitive, alege-l pe celălalt, apoi „Spectatori”, și asociază persoanele.

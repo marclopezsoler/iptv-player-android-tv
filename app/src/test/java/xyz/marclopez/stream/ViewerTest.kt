@@ -471,7 +471,7 @@ class ViewerTest {
         assertEquals("not even with the PIN entered", setOf("21"), films()); locks.shut(); assertEquals(setOf("21"), films())
         d.dao.disallow(Allowed(sara, d.p, Kind.MOVIE, "k")); assertEquals(emptySet<String>(), films())
         // Choosing takes the PIN, and so does letting another device in.
-        assertTrue(d.dao.asks(xyz.marclopez.stream.ui.Route.ForKids(d.dao.viewers()[1]), d.p)); assertTrue(d.dao.asks(xyz.marclopez.stream.ui.Route.Sync, d.p))
+        assertTrue(d.dao.asks(xyz.marclopez.stream.ui.Route.See(d.dao.viewers()[1]), d.p)); assertTrue(d.dao.asks(xyz.marclopez.stream.ui.Route.Sync, d.p))
         d.dao.setKids(sara, false); assertEquals(setOf("1", "2", "21", "31"), films())
     }
 
@@ -548,6 +548,108 @@ class ViewerTest {
         b.repo.useViewer(0); assertEquals(1, b.has().size); b.repo.useViewer(b.viewer("Sara")); assertEquals(2, b.has().size)
         // What was decided there since then stays.
         val there = b.dao.given().single().profileId; b.repo.give(there, setOf(0, b.viewer("Sara"))); move(a, b); assertEquals(emptyList<Given>(), b.dao.given())
+    }
+
+    // ---- What anybody can see
+
+    private suspend fun Device.films() = dao.everything(p, Kind.MOVIE).map { it.key }.toSet()
+    private suspend fun Device.seen(name: String, kind: Kind, on: Boolean, vararg ids: String) = dao.show(dao.viewers().single { it.name == name }, p, kind, ids.toList(), on)
+
+    @Test fun anybodyCanSeeLess() = runBlocking {
+        val d = Device("a"); nursery(d); d.repo.addViewer("Pere"); val pere = d.viewer("Pere"); val o = own(d.p, pere)
+        d.like(o, "1", "21"); d.watch(o, "1", 40); d.watch(o, "21", 40); d.repo.sawChannel(o, "7"); d.repo.sawChannel(o, "27")
+        d.seen("Pere", Kind.MOVIE, false, "c"); d.seen("Pere", Kind.LIVE, false, "l")
+        d.repo.useViewer(0); assertEquals("only for Pere", setOf("1", "2", "21", "22"), d.films()); assertFalse(d.current().limited)
+        d.repo.useViewer(pere); assertEquals(setOf("21", "22"), d.films()); assertTrue(d.current().limited)
+        assertEquals(listOf("k"), d.dao.ownCategories(d.p, Kind.MOVIE).first().map { it.remoteId }); assertEquals(listOf("27"), d.dao.channels(d.p, "t").map { it.key }); assertEquals(emptyList<Item>(), d.dao.channels(d.p, "l"))
+        assertEquals(setOf("21", "22"), d.dao.search(d.p, Kind.MOVIE, "t*", "t", 9).map { it.key }.toSet())
+        assertEquals(listOf("21"), d.dao.favourites(o, Kind.MOVIE).first().map { it.key }); assertEquals(listOf("21"), d.dao.continuing(o).first().map { it.key }); assertEquals(listOf("27"), d.dao.recentChannels(o).first().map { it.key })
+        assertTrue(d.dao.isAway(d.p, Kind.MOVIE, "1")); assertFalse(d.dao.isAway(d.p, Kind.MOVIE, "21")); assertTrue(d.dao.isCategoryAway(d.p, Kind.MOVIE, "c")); assertFalse(d.dao.isCategoryAway(d.p, Kind.MOVIE, "k"))
+        assertFalse("what is gone is not kept from anybody", d.dao.isAway(d.p, Kind.MOVIE, "gone"))
+        // What is new comes along, and nothing was lost.
+        d.dao.insertCategories(listOf(Category(d.p, Kind.MOVIE, "n", "New", 2)))
+        d.dao.insertItems(listOf(Item(profileId = d.p, kind = Kind.MOVIE, key = "31", title = "N", rawTitle = "N", searchText = "n", categoryId = "n", position = 31)))
+        assertEquals(setOf("21", "22", "31"), d.films())
+        d.seen("Pere", Kind.MOVIE, true, "c"); assertEquals(setOf("1", "2", "21", "22", "31"), d.films()); assertEquals(setOf("1", "21"), d.likes(o))
+    }
+
+    @Test fun theMainViewerCanSeeLessAlsoWithoutAName() = runBlocking {
+        val d = Device("a"); catalogue(d)
+        d.dao.show(d.repo.viewers.first().single(), d.p, Kind.MOVIE, listOf("c"), false); d.repo.addViewer("Sara"); d.repo.useViewer(0)
+        assertEquals(emptySet<String>(), d.films()); d.repo.useViewer(d.viewer("Sara")); assertEquals(setOf("1", "2"), d.films())
+    }
+
+    @Test fun aSectionWithNothingLeftGoes() = runBlocking {
+        val d = Device("a"); nursery(d); d.repo.addViewer("Pere"); d.repo.useViewer(d.viewer("Pere"))
+        assertEquals(emptySet<Kind>(), d.current().empty)
+        d.seen("Pere", Kind.LIVE, false, "l"); assertEquals(emptySet<Kind>(), d.current().empty)
+        d.seen("Pere", Kind.LIVE, false, "t"); assertEquals(setOf(Kind.LIVE), d.current().empty)
+        d.repo.useViewer(0); assertEquals(emptySet<Kind>(), d.current().empty)
+    }
+
+    @Test fun becomingAChildAndBackForgetsNothing() = runBlocking {
+        val d = Device("a"); val sara = nursery(d); d.repo.useViewer(sara); assertEquals(setOf("21", "22"), d.films())
+        d.dao.setKids(sara, false); d.seen("Sara", Kind.MOVIE, false, "k"); assertEquals(setOf("1", "2"), d.films())
+        d.dao.setKids(sara, true); assertEquals("a child goes by what was chosen for them", setOf("21", "22"), d.films()); assertFalse(d.dao.isAway(d.p, Kind.MOVIE, "21")); assertFalse(d.dao.isCategoryAway(d.p, Kind.MOVIE, "k"))
+        d.dao.setKids(sara, false); assertEquals(setOf("1", "2"), d.films())
+    }
+
+    @Test fun everyoneKeepsTheProfileTheyWereIn() = runBlocking {
+        val d = Device("a"); d.people("Marc", "Sara"); val sara = d.viewer("Sara"); val q = d.another("q")
+        d.repo.useViewer(0); d.dao.touch(d.p, now); later(); d.repo.useViewer(sara); d.dao.touch(q, now); assertEquals(q, d.current().id); assertEquals(q, d.dao.profilesByUse().first())
+        d.repo.useViewer(0); assertEquals(d.p, d.current().id); assertEquals(d.p, d.dao.profilesByUse().first())
+        // The clock went back, and the press still counts.
+        now -= 3_600_000; d.dao.touch(q, now); assertEquals(q, d.current().id); d.dao.touch(d.p, now); assertEquals(d.p, d.current().id)
+        d.repo.useViewer(sara); assertEquals(q, d.current().id)
+        d.repo.addViewer("Pere"); d.repo.useViewer(d.viewer("Pere")); assertEquals("where whoever added them was", q, d.current().id)
+    }
+
+    @Test fun nothingSwitchedOffStaysBehind() = runBlocking {
+        val d = Device("a"); nursery(d); d.repo.addViewer("Pere"); val pere = d.viewer("Pere"); d.seen("Pere", Kind.MOVIE, false, "c")
+        d.repo.deleteViewer(pere); assertEquals(emptyList<Denied>(), d.dao.deniedRows(d.p)); assertTrue(d.dao.usedFlow().first().none { it.viewer == pere })
+        d.repo.addViewer("Anna"); assertEquals(pere, d.viewer("Anna")); d.repo.useViewer(pere); assertEquals(setOf("1", "2", "21", "22"), d.films())
+        d.seen("Anna", Kind.MOVIE, false, "c"); d.dao.deleteProfile(d.p); assertEquals(emptyList<Denied>(), d.dao.deniedRows(d.p)); assertEquals(emptyList<Used>(), d.dao.usedFlow().first())
+    }
+
+    @Test fun whatIsSwitchedOffMovesAlong() = runBlocking {
+        val a = Device("a"); nursery(a); a.repo.addViewer("Pere"); a.seen("Pere", Kind.MOVIE, false, "c")
+        val b = Device("b", withProfile = false); move(a, b); val p = b.dao.profileIds().single(); val pere = b.viewer("Pere")
+        assertEquals(listOf(Denied(pere, p, Kind.MOVIE, "c")), b.dao.deniedRows(p))
+        // What was decided there since then stays.
+        b.dao.show(b.dao.viewers().single { it.id == pere }, p, Kind.MOVIE, listOf("k"), false); a.seen("Pere", Kind.LIVE, false, "l"); move(a, b)
+        assertEquals(setOf("c", "k"), b.dao.deniedRows(p).map { it.category }.toSet())
+    }
+
+    @Test fun manyCategoriesAtOnce() = runBlocking {
+        val d = Device("a"); catalogue(d); d.people("Marc", "Sara"); val ids = (1..2500).map { "x$it" }.toTypedArray()
+        d.seen("Sara", Kind.MOVIE, false, *ids); assertEquals(2500, d.dao.deniedRows(d.p).size); d.seen("Sara", Kind.MOVIE, true, *ids); assertEquals(0, d.dao.deniedRows(d.p).size)
+        d.dao.setKids(d.viewer("Sara"), true); d.seen("Sara", Kind.MOVIE, true, *ids); assertEquals(2500, d.dao.allowedRows(d.p).size); d.seen("Sara", Kind.MOVIE, false, *ids); assertEquals(0, d.dao.allowedRows(d.p).size)
+    }
+
+    @Test fun updatingKeepsWhoSeesWhatAndWhereEveryoneWas() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>(); val name = "old15.db"
+        val schema = kotlinx.serialization.json.Json.parseToJsonElement(java.io.File("schemas/xyz.marclopez.stream.catalog.Db/15.json").readText()).jsonObject["database"]!!.jsonObject
+        val old = androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory().create(androidx.sqlite.db.SupportSQLiteOpenHelper.Configuration.builder(context).name(name).callback(object : androidx.sqlite.db.SupportSQLiteOpenHelper.Callback(15) {
+            override fun onCreate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                for (e in schema["entities"]!!.jsonArray.map { it.jsonObject }) {
+                    val table = e["tableName"]!!.jsonPrimitive.content
+                    db.execSQL(e["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table))
+                    e["indices"]?.jsonArray?.forEach { db.execSQL(it.jsonObject["createSql"]!!.jsonPrimitive.content.replace("\${TABLE_NAME}", table)) }
+                    e["contentSyncTriggers"]?.jsonArray?.forEach { db.execSQL(it.jsonPrimitive.content) }
+                }
+                schema["setupQueries"]!!.jsonArray.forEach { db.execSQL(it.jsonPrimitive.content) }
+            }
+            override fun onUpgrade(db: androidx.sqlite.db.SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+        }).build())
+        with(old.writableDatabase) {
+            for ((id, at) in listOf(1 to 5, 2 to 9)) execSQL("INSERT INTO Profile(id,login,sealed,lastUsed,moviesAt,seriesAt,liveAt,guideAt) VALUES ($id,'FREE','x',$at,0,0,0,0)")
+            execSQL("INSERT INTO Viewer(id,name,lastUsed,locked,kids) VALUES (0,'Marc',5,1,0), (1,'Sara',9,0,1)"); execSQL("INSERT INTO Allowed VALUES (1,2,'LIVE','t')"); execSQL("INSERT INTO Given VALUES (1,0)")
+        }
+        old.close()
+        val db = Db.open(context, PlainSecrets(), name); val dao = db.dao()
+        assertEquals(listOf(Viewer(0, "Marc", 5, locked = true), Viewer(1, "Sara", 9, kids = true)), dao.viewers()); assertEquals(listOf(Allowed(1, 2, Kind.LIVE, "t")), dao.allowedRows(2)); assertEquals(listOf(Given(1, 0)), dao.given())
+        assertEquals(emptyList<Denied>(), dao.deniedRows(2)); assertEquals(listOf(2L, 1L), dao.profilesByUse())
+        dao.touch(1, 1); assertEquals(listOf(1L, 2L), dao.profilesByUse()); dao.useViewer(0, 99); assertEquals(listOf(2L, 1L), dao.profilesByUse()); db.close()
     }
 
     @Test fun ownFilesAddedBySomebodyAreThere() = runBlocking {

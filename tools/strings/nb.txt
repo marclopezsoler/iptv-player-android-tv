@@ -539,6 +539,7 @@ kids_on|For barn
 kids_off|Ikke for barn
 kids_pick|Hva som kan ses
 kids_pick_desc|%s ser bare kategoriene som er slått på her. Nye er slått av til du slår dem på.
+see_desc|%s ser bare det som er slått på her. Nye kategorier kommer med av seg selv.
 kids_none|Ingenting er valgt ennå. En som kan PIN-koden, kan velge i Innstillinger > Seere.
 kids_lock_ask|Vil du låse de andre seerne også? Uten lås kan et barn bytte til dem og se alt.
 for_who|Hvem kan bruke den
@@ -546,14 +547,13 @@ for_who_desc|«%s» vises bare for seerne som er slått på her. Ingens favoritt
 for_last|%s har ingen annen kilde, så denne forblir på.
 only_for|Bare %s
 for_nobody|Minst én seer må ha den.
-kids_news|En seer for barn ser bare kategoriene du velger. I Innstillinger > Seere.
+see_news|Hvilke kilder, og hvilke kategorier fra hver. I Innstillinger > Seere.
 for_news|Het til nå «Profiler». Velg hvilke seere som har hver kilde i Innstillinger > Kilder.
 open_as|Åpne Stream som
 open_as_any|Spør hver gang
 open_as_desc|Bare på denne enheten. En låst seer krever fortsatt PIN-koden.
 h_openas_tv|Velg deg selv her, så slutter Stream å spørre hvem som ser. Bare på denne enheten.
 h_kids_tv|Legg til barnet ditt her, velg det og deretter «For barn». Det ser bare kategoriene du velger.
-h_whose|En kilde bare for noen seere
-h_whose_tv|Velg en kilde her og deretter «Hvem kan bruke den». Den som er slått av, ser den ikke lenger.
+h_see_tv|Velg en seer her og deretter «Hva som kan ses»: hvilke kilder, og hvilke kategorier fra hver.
 h_who|Hvem er hvem
 h_who_tv|Flere seere? Åpne dette på begge enhetene, velg den andre, deretter «Seere», og koble sammen personene.

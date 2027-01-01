@@ -225,7 +225,11 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         val item = MediaItem.Builder().setUri(url).setSubtitleConfigurations(subs.map { s ->
             MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(s.uri)).setMimeType(s.mime).setLanguage(s.language).setLabel(s.label).build()
         }).build()
-        player.setMediaItem(item, if (live) C.TIME_UNSET else startAt)
+        // Some kinds of address need a part of the player that is not in the app, and it throws instead of reporting that.
+        try { player.setMediaItem(item, if (live) C.TIME_UNSET else startAt) } catch (_: IllegalStateException) {
+            if (attempt < urls.lastIndex) { attempt++; load() } else { buffering = false; problem = Problem.UNSUPPORTED }
+            return
+        }
         player.prepare()
     }
 

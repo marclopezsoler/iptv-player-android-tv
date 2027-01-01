@@ -540,6 +540,7 @@
     <string name="kids_off">어린이용 아님</string>
     <string name="kids_pick">볼 수 있는 항목</string>
     <string name="kids_pick_desc">%s 님에게는 여기에서 켠 카테고리만 보입니다. 새 카테고리는 켤 때까지 꺼져 있습니다.</string>
+    <string name="see_desc">%s 님에게는 여기에서 켠 항목만 보입니다. 새 카테고리는 자동으로 추가됩니다.</string>
     <string name="kids_none">아직 선택한 항목이 없습니다. PIN을 아는 사람이 설정 &gt; 시청자에서 선택할 수 있습니다.</string>
     <string name="kids_lock_ask">다른 시청자도 잠글까요? 잠그지 않으면 어린이가 전환해서 모든 것을 볼 수 있습니다.</string>
     <string name="for_who">사용할 수 있는 사람</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s 님에게 다른 소스가 없어 켜진 상태로 유지됩니다.</string>
     <string name="only_for">%s만</string>
     <string name="for_nobody">한 명 이상의 시청자가 사용할 수 있어야 합니다.</string>
-    <string name="kids_news">어린이용 시청자에게는 선택한 카테고리만 보입니다. 설정 &gt; 시청자에서 설정하세요.</string>
+    <string name="see_news">시청자마다 소스와 각 소스의 카테고리를 정할 수 있습니다. 설정 &gt; 시청자에서 설정하세요.</string>
     <string name="for_news">지금까지의 이름은 ‘프로필’이었습니다. 설정 &gt; 소스에서 각 소스를 사용할 시청자를 선택하세요.</string>
     <string name="open_as">Stream을 열 때의 시청자</string>
     <string name="open_as_any">매번 묻기</string>
     <string name="open_as_desc">이 기기에만 적용됩니다. 잠긴 시청자는 여전히 PIN이 필요합니다.</string>
     <string name="h_openas_tv">여기서 자신을 선택하면 Stream이 누가 보는지 더 이상 묻지 않습니다. 이 기기에만 적용됩니다.</string>
     <string name="h_kids_tv">여기서 자녀를 추가하고 선택한 다음 ‘어린이용’를 누르세요. 선택한 카테고리만 보입니다.</string>
-    <string name="h_whose">일부 시청자만 쓰는 소스</string>
-    <string name="h_whose_tv">여기서 소스를 선택한 다음 ‘사용할 수 있는 사람’을 누르세요. 꺼진 사람에게는 더 이상 보이지 않습니다.</string>
+    <string name="h_see_tv">여기서 시청자를 선택한 다음 ‘볼 수 있는 항목’을 누르세요. 소스와 각 소스의 카테고리를 정할 수 있습니다.</string>
     <string name="h_who">누가 누구인지</string>
     <string name="h_who_tv">시청자가 여러 명인가요? 두 기기에서 이것을 열고 다른 기기를 선택한 다음 ‘시청자’에서 같은 사람끼리 연결하세요.</string>
 </resources>

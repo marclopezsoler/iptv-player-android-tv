@@ -539,6 +539,7 @@ kids_on|Infantil
 kids_off|Não infantil
 kids_pick|O que pode ver
 kids_pick_desc|%s só vê as categorias ativadas aqui. As novas ficam desativadas até as ativar.
+see_desc|%s só vê o que está ativado aqui. As categorias novas são adicionadas sozinhas.
 kids_none|Ainda não foi escolhido nada. Quem tem o PIN pode escolher em Definições > Espectadores.
 kids_lock_ask|Bloquear também os outros espectadores? Sem bloqueio, uma criança pode mudar para eles e ver tudo.
 for_who|Quem a pode usar
@@ -546,14 +547,13 @@ for_who_desc|«%s» só aparece aos espectadores ativados aqui. Os favoritos e o
 for_last|%s não tem outra fonte, por isso esta continua ativada.
 only_for|Só %s
 for_nobody|Pelo menos um espectador tem de a ter.
-kids_news|Um espectador infantil só vê as categorias que escolher. Em Definições > Espectadores.
+see_news|Que fontes e que categorias de cada uma. Em Definições > Espectadores.
 for_news|Até agora chamavam-se «Perfis». Escolha que espectadores têm cada fonte em Definições > Fontes.
 open_as|Abrir o Stream como
 open_as_any|Perguntar sempre
 open_as_desc|Só neste dispositivo. Um espectador bloqueado continua a pedir o PIN.
 h_openas_tv|Escolha-se aqui e o Stream deixa de perguntar quem está a ver. Só neste dispositivo.
 h_kids_tv|Adicione aqui o seu filho ou filha, escolha o nome e depois «Infantil». Só verá as categorias que escolher.
-h_whose|Uma fonte só para alguns espectadores
-h_whose_tv|Escolha uma fonte aqui e depois «Quem a pode usar». Quem estiver desativado deixa de a ver.
+h_see_tv|Escolha um espectador aqui e depois «O que pode ver»: que fontes e que categorias de cada uma.
 h_who|Quem é quem
 h_who_tv|Vários espectadores? Abra isto nos dois dispositivos, escolha o outro, depois «Espectadores», e associe as pessoas.

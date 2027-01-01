@@ -181,22 +181,39 @@ Or with a file: Settings > Export > With a file. Choose a password of at least 8
 
 ## Viewers
 
-From version 2.16; the lock and choosing who is who came with 3.0, viewers for kids and choosing who has which source with 3.1. For a TV that several people use, so that nobody loses their place in a series.
+From version 2.16; the lock and choosing who is who came with 3.0, viewers for kids and choosing who has which source with 3.1, and choosing everything from the person, down to the categories, with 3.1.3. For a TV that several people use, so that nobody loses their place in a series.
 
 1. Open Settings > Viewers. The main viewer is there from the start, with everything watched and saved so far. Give them a name with Edit, if you like.
-2. Choose "Add viewer" and type the other person's name. From then on Stream asks who is watching when it opens. You can also switch in Settings > Viewers.
+2. Choose "Add viewer", type the other person's name and choose [what they can see](#what-they-can-see). From then on Stream asks who is watching when it opens. You can also switch in Settings > Viewers.
 3. If this device is mostly yours, choose yourself in Settings > Viewers > "Open Stream as" (from 3.1.1), and Stream stops asking. "Ask every time" brings the question back. It applies to this device only, and a locked viewer still needs the PIN.
 
 - **Everyone has their own** favourites, lists, "Continue watching", watched marks, most watched channels, reminders, searches, and the audio and subtitles remembered for each title.
-- **All share** the sources, unless you [say otherwise](#who-has-which-source), and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.
+- **All share** the sources, unless you [say otherwise](#what-they-can-see), and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.
 - **Lock a viewer:** Settings > Viewers, choose one, "Lock with PIN". Only the PIN then leads to what is theirs: on opening Stream, on coming back to it and on switching to them. Nothing of theirs is shown on the TV's own home screen, except that a reminder they set still appears on a phone. It is the one PIN of the device, the same as for the [PIN lock](#pin-lock), so it does not keep apart two people who both know it.
 - Whoever has no lock can be chosen by anyone. Switching locks again what the PIN had opened.
 - Up to eight. Deleting one deletes what is theirs, on that device only. The main viewer cannot be deleted.
 - With [sync](#sync-between-devices), you choose [who is who](#who-is-who) on the two devices.
 
+<a name="who-has-which-source"></a>
+
+### What they can see
+
+Settings > Viewers, choose one, "What they can see". It works for everybody, the main viewer too, and opens by itself after adding somebody.
+
+- **Sources:** each one, such as a provider's login or a playlist, is on or off for this person.
+- **Categories:** below each source are its films, series and live channels. Open one to switch categories on or off, or all at once.
+- What is off is left out everywhere: lists, search, the guide, "Now on TV", multiview, favourites, and titles sent from a phone. Nothing is downloaded again, and favourites and history are kept for when it is back on.
+- New categories come along by themselves, except for a viewer [for kids](#for-kids).
+- Everybody keeps at least one source, and every source at least one viewer. With a single source, use its categories.
+- Somebody you add gets only the sources that are for all or, if there are none, one that you are using.
+- After adding a source, Stream asks who can use it. The same choice is in Settings > Sources, choose one, "Who can use it".
+- Everyone finds the source they used last, whatever the others opened since.
+- **Lock your own viewer with the PIN** if others should not see what is yours: whoever has no lock can be chosen by anyone. With a PIN, changing any of this asks for it, and so does adding a viewer.
+- It goes down to categories, not to single channels or films. It applies to this device only; export and import take it along.
+
 ### For kids
 
-A viewer for kids sees only the categories you choose. Everything else is left out everywhere: lists, search, the guide, "Now on TV", multiview, favourites, and titles sent from a phone.
+There is no viewer for kids from the start: add one and make it one. They see only the categories you choose.
 
 1. Settings > Viewers, choose one, "For kids". It asks for the PIN, or lets you make one.
 2. Stream offers to lock the other viewers too. Say yes: without a lock, a child can switch to them.
@@ -205,18 +222,8 @@ A viewer for kids sees only the categories you choose. Everything else is left o
 - New categories stay off until you switch them on. Adult and locked titles never show, not even after entering the PIN.
 - For a child, Settings only offers changing viewer and entering the PIN. Trailers, which open another app, are left out.
 - To change it later: "What they can see" or "Not for kids", both with the PIN.
-- What you choose stays on that device. If [who is who](#who-is-who) adds them on another one, they see nothing there until you choose. Export and import take it along.
+- What you choose stays on that device. If [who is who](#who-is-who) adds them on another one, they see nothing there until you choose.
 - The main viewer cannot be for kids. Stream does not check what is inside a category, and it cannot keep a child out of other apps.
-
-### Who has which source
-
-A source, such as a provider's login or a playlist, is for all viewers until you say otherwise: Settings > Sources, choose one, "Who can use it". Up to version 3.1.1, the app called them profiles.
-
-- Whoever is switched off no longer sees it. Nothing is downloaded again, and their favourites and history in it are kept for when they get it back.
-- Everybody keeps at least one source, and every source at least one viewer.
-- Somebody you add later gets only the sources that are for all or, if there are none, one that you are using.
-- With a PIN, changing it asks for it. The others still see the source's name in Settings.
-- It applies to this device only. Export and import take it along.
 
 ## Sync between devices
 

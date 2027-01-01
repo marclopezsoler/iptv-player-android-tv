@@ -540,6 +540,7 @@
     <string name="kids_off">بچوں کے لیے نہیں</string>
     <string name="kids_pick">کیا نظر آئے گا</string>
     <string name="kids_pick_desc">%s کو صرف یہاں آن کیے گئے زمرے نظر آتے ہیں۔ نئے زمرے آپ کے آن کرنے تک بند رہتے ہیں۔</string>
+    <string name="see_desc">%s کو صرف وہی نظر آتا ہے جو یہاں آن ہے۔ نئے زمرے خود بخود شامل ہو جاتے ہیں۔</string>
     <string name="kids_none">ابھی کچھ منتخب نہیں ہوا۔ جس کے پاس پن ہو وہ ترتیبات ‹ ناظرین میں منتخب کر سکتا ہے۔</string>
     <string name="kids_lock_ask">دوسرے ناظرین کو بھی لاک کریں؟ لاک کے بغیر بچہ ان پر جا کر سب کچھ دیکھ سکتا ہے۔</string>
     <string name="for_who">کون استعمال کر سکتا ہے</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s کے پاس کوئی اور ذریعہ نہیں، اس لیے یہ آن رہے گا۔</string>
     <string name="only_for">صرف %s</string>
     <string name="for_nobody">یہ کم از کم ایک ناظر کے پاس ہونا ضروری ہے۔</string>
-    <string name="kids_news">بچوں والے ناظر کو صرف آپ کے منتخب کردہ زمرے نظر آتے ہیں۔ ترتیبات ‹ ناظرین میں۔</string>
+    <string name="see_news">کون سے ذرائع، اور ہر ایک کے کون سے زمرے۔ ترتیبات ‹ ناظرین میں۔</string>
     <string name="for_news">اب تک نام “پروفائلز” تھا۔ ترتیبات ‹ ذرائع میں منتخب کریں کہ ہر ذریعہ کن ناظرین کے پاس ہو۔</string>
     <string name="open_as">Stream اس ناظر کے طور پر کھولیں</string>
     <string name="open_as_any">ہر بار پوچھیں</string>
     <string name="open_as_desc">صرف اس آلے پر۔ لاک شدہ ناظر کے لیے پن پھر بھی درکار ہے۔</string>
     <string name="h_openas_tv">یہاں خود کو منتخب کریں تو Stream یہ پوچھنا چھوڑ دے گا کہ کون دیکھ رہا ہے۔ صرف اس آلے پر۔</string>
     <string name="h_kids_tv">اپنے بچے کو یہاں شامل کریں، اسے منتخب کریں، پھر “بچوں کے لیے”۔ اسے صرف آپ کے منتخب کردہ زمرے نظر آئیں گے۔</string>
-    <string name="h_whose">صرف کچھ ناظرین کے لیے ذریعہ</string>
-    <string name="h_whose_tv">یہاں ایک ذریعہ منتخب کریں، پھر “کون استعمال کر سکتا ہے”۔ جو بند ہو اسے یہ مزید نظر نہیں آئے گا۔</string>
+    <string name="h_see_tv">یہاں ایک ناظر منتخب کریں، پھر “کیا نظر آئے گا”: کون سے ذرائع، اور ہر ایک کے کون سے زمرے۔</string>
     <string name="h_who">کون کون ہے</string>
     <string name="h_who_tv">کئی ناظرین ہیں؟ اسے دونوں آلات پر کھولیں، دوسرا آلہ منتخب کریں، پھر “ناظرین”، اور لوگوں کو ملائیں۔</string>
 </resources>

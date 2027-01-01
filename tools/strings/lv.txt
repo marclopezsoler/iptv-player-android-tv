@@ -539,6 +539,7 @@ kids_on|Bērniem
 kids_off|Nav bērniem
 kids_pick|Ko var redzēt
 kids_pick_desc|%s redz tikai šeit ieslēgtās kategorijas. Jaunās paliek izslēgtas, līdz tās ieslēdzat.
+see_desc|%s redz tikai to, kas šeit ir ieslēgts. Jaunās kategorijas pievienojas pašas.
 kids_none|Vēl nekas nav izvēlēts. Kas zina PIN, var izvēlēties šeit: Iestatījumi > Skatītāji.
 kids_lock_ask|Vai bloķēt arī pārējos skatītājus? Bez bloķēšanas bērns var pārslēgties uz tiem un redzēt visu.
 for_who|Kas to var lietot
@@ -546,14 +547,13 @@ for_who_desc|„%s” redz tikai šeit ieslēgtie skatītāji. Neviena izlase un
 for_last|Skatītājam %s nav cita avota, tāpēc šis paliek ieslēgts.
 only_for|Tikai %s
 for_nobody|Tam jābūt vismaz vienam skatītājam.
-kids_news|Bērniem paredzēts skatītājs redz tikai jūsu izvēlētās kategorijas. Skatiet Iestatījumi > Skatītāji.
+see_news|Kuri avoti un kuras kategorijas no katra. Skatiet Iestatījumi > Skatītāji.
 for_news|Līdz šim saucās “Profili”. Izvēlieties, kuriem skatītājiem ir katrs avots: Iestatījumi > Avoti.
 open_as|Atvērt Stream kā
 open_as_any|Jautāt katru reizi
 open_as_desc|Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.
 h_openas_tv|Izvēlieties šeit sevi, un Stream vairs nejautās, kas skatās. Tikai šajā ierīcē.
 h_kids_tv|Pievienojiet šeit savu bērnu, izvēlieties viņu un tad “Bērniem”. Viņš redzēs tikai jūsu izvēlētās kategorijas.
-h_whose|Avots tikai dažiem skatītājiem
-h_whose_tv|Izvēlieties šeit avotu un tad “Kas to var lietot”. Kas ir izslēgts, to vairs neredz.
+h_see_tv|Izvēlieties šeit skatītāju un tad “Ko var redzēt”: kuri avoti un kuras kategorijas no katra.
 h_who|Kurš ir kurš
 h_who_tv|Vairāki skatītāji? Atveriet šo abās ierīcēs, izvēlieties otru, tad “Skatītāji”, un savienojiet cilvēkus.

@@ -540,6 +540,7 @@
     <string name="kids_off">Ekki fyrir börn</string>
     <string name="kids_pick">Hvað má sjá</string>
     <string name="kids_pick_desc">%s sér aðeins flokka sem kveikt er á hér. Slökkt er á nýjum þar til þú kveikir á þeim.</string>
+    <string name="see_desc">%s sér aðeins það sem kveikt er á hér. Nýir flokkar bætast við af sjálfu sér.</string>
     <string name="kids_none">Ekkert hefur verið valið enn. Sá sem veit PIN-númerið getur valið í Stillingar &gt; Áhorfendur.</string>
     <string name="kids_lock_ask">Læsa hinum áhorfendunum líka? Án læsingar getur barn skipt yfir á þá og séð allt.</string>
     <string name="for_who">Hver má nota hana</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s er ekki með aðra veitu, svo áfram er kveikt á þessari.</string>
     <string name="only_for">Aðeins %s</string>
     <string name="for_nobody">Að minnsta kosti einn áhorfandi þarf að hafa hana.</string>
-    <string name="kids_news">Áhorfandi fyrir börn sér aðeins flokkana sem þú velur. Í Stillingar &gt; Áhorfendur.</string>
+    <string name="see_news">Hvaða veitur og hvaða flokka úr hverri. Í Stillingar &gt; Áhorfendur.</string>
     <string name="for_news">Hét áður „Prófílar“. Veldu hvaða áhorfendur hafa hverja veitu í Stillingar &gt; Veitur.</string>
     <string name="open_as">Opna Stream sem</string>
     <string name="open_as_any">Spyrja í hvert sinn</string>
     <string name="open_as_desc">Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.</string>
     <string name="h_openas_tv">Veldu þig hér og Stream hættir að spyrja hver er að horfa. Aðeins í þessu tæki.</string>
     <string name="h_kids_tv">Bættu barninu þínu við hér, veldu það og síðan „Fyrir börn“. Það sér aðeins flokkana sem þú velur.</string>
-    <string name="h_whose">Veita aðeins fyrir suma áhorfendur</string>
-    <string name="h_whose_tv">Veldu veitu hér og síðan „Hver má nota hana“. Sá sem slökkt er á sér hana ekki lengur.</string>
+    <string name="h_see_tv">Veldu áhorfanda hér og síðan „Hvað má sjá“: hvaða veitur og hvaða flokka úr hverri.</string>
     <string name="h_who">Hver er hver</string>
     <string name="h_who_tv">Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.</string>
 </resources>

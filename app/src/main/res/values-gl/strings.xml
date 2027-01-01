@@ -540,6 +540,7 @@
     <string name="kids_off">Non infantil</string>
     <string name="kids_pick">Que pode ver</string>
     <string name="kids_pick_desc">%s só ve as categorías activadas aquí. As novas quedan desactivadas ata que as actives.</string>
+    <string name="see_desc">%s só ve o que está activado aquí. As categorías novas engádense soas.</string>
     <string name="kids_none">Aínda non se escolleu nada. Quen teña o PIN pode escollelo en Axustes &gt; Espectadores.</string>
     <string name="kids_lock_ask">Bloquear tamén os demais espectadores? Sen bloqueo, un neno pode cambiar a eles e velo todo.</string>
     <string name="for_who">Quen pode usala</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s non ten outra fonte, así que esta segue activada.</string>
     <string name="only_for">Só %s</string>
     <string name="for_nobody">Debe tela polo menos un espectador.</string>
-    <string name="kids_news">Un espectador infantil só ve as categorías que elixas. En Axustes &gt; Espectadores.</string>
+    <string name="see_news">Que fontes e que categorías de cada unha. En Axustes &gt; Espectadores.</string>
     <string name="for_news">Ata agora chamábanse «Perfís». Elixe que espectadores teñen cada fonte en Axustes &gt; Fontes.</string>
     <string name="open_as">Abrir Stream como</string>
     <string name="open_as_any">Preguntar sempre</string>
     <string name="open_as_desc">Só neste dispositivo. Un espectador bloqueado segue pedindo o PIN.</string>
     <string name="h_openas_tv">Elíxete aquí e Stream deixa de preguntar quen está a ver. Só neste dispositivo.</string>
     <string name="h_kids_tv">Engade aquí o teu fillo ou filla, elixe o seu nome e despois «Infantil». Só verá as categorías que elixas.</string>
-    <string name="h_whose">Unha fonte só para algúns espectadores</string>
-    <string name="h_whose_tv">Elixe unha fonte aquí e despois «Quen pode usala». Quen estea desactivado deixa de vela.</string>
+    <string name="h_see_tv">Elixe un espectador aquí e despois «Que pode ver»: que fontes e que categorías de cada unha.</string>
     <string name="h_who">Quen é quen</string>
     <string name="h_who_tv">Varios espectadores? Abre isto nos dous dispositivos, elixe o outro, despois «Espectadores», e emparella as persoas.</string>
 </resources>

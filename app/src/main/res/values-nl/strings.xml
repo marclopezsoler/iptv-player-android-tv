@@ -540,6 +540,7 @@
     <string name="kids_off">Niet voor kinderen</string>
     <string name="kids_pick">Wat zichtbaar is</string>
     <string name="kids_pick_desc">%s ziet alleen de categorieën die hier aanstaan. Nieuwe blijven uit tot je ze aanzet.</string>
+    <string name="see_desc">%s ziet alleen wat hier aanstaat. Nieuwe categorieën komen er vanzelf bij.</string>
     <string name="kids_none">Er is nog niets gekozen. Wie de pincode heeft, kan kiezen in Instellingen &gt; Kijkers.</string>
     <string name="kids_lock_ask">Ook de andere kijkers vergrendelen? Zonder vergrendeling kan een kind naar hen overschakelen en alles zien.</string>
     <string name="for_who">Wie hem kan gebruiken</string>
@@ -547,15 +548,14 @@
     <string name="for_last">%s heeft geen andere bron, dus deze blijft aan.</string>
     <string name="only_for">Alleen %s</string>
     <string name="for_nobody">Minstens één kijker moet hem hebben.</string>
-    <string name="kids_news">Een kijker voor kinderen ziet alleen de categorieën die jij kiest. In Instellingen &gt; Kijkers.</string>
+    <string name="see_news">Welke bronnen, en welke categorieën van elk. In Instellingen &gt; Kijkers.</string>
     <string name="for_news">Heetten tot nu toe ‘Profielen’. Kies in Instellingen &gt; Bronnen welke kijkers elke bron hebben.</string>
     <string name="open_as">Stream openen als</string>
     <string name="open_as_any">Elke keer vragen</string>
     <string name="open_as_desc">Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.</string>
     <string name="h_openas_tv">Kies hier jezelf en Stream vraagt niet meer wie er kijkt. Alleen op dit apparaat.</string>
     <string name="h_kids_tv">Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet alleen de categorieën die jij kiest.</string>
-    <string name="h_whose">Een bron voor maar een paar kijkers</string>
-    <string name="h_whose_tv">Kies hier een bron en dan ‘Wie hem kan gebruiken’. Wie uitgeschakeld is, ziet hem niet meer.</string>
+    <string name="h_see_tv">Kies hier een kijker en dan ‘Wat zichtbaar is’: welke bronnen, en welke categorieën van elk.</string>
     <string name="h_who">Wie is wie</string>
     <string name="h_who_tv">Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.</string>
 </resources>

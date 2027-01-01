@@ -18,8 +18,8 @@ android {
         applicationId = "xyz.marclopez.stream"
         minSdk = 28
         targetSdk = 35
-        versionCode = 41
-        versionName = "3.1.2"
+        versionCode = 42
+        versionName = "3.1.3"
         // Many TV devices are 32-bit only, the Chromecast with Google TV among them.
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
@@ -68,6 +68,7 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.hls)
+    implementation(libs.media3.dash)
     implementation(libs.media3.okhttp)
     implementation(libs.media3.ui)
     implementation(libs.media3.ffmpeg)
