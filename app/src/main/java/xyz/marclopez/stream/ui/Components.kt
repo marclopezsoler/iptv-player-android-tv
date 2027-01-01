@@ -372,6 +372,7 @@ fun problemText(p: Problem) = stringResource(
         Problem.BAD_DATA -> R.string.err_bad_data
         Problem.EMPTY -> R.string.err_empty
         Problem.FULL -> R.string.err_full
+        Problem.RECORDING -> R.string.record_one
     },
 )
 

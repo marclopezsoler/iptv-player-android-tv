@@ -572,3 +572,41 @@ h_numbers_tv|Tapez le numéro d’une chaîne sur la télécommande et Stream y 
 h_shape_tv|Bandes noires ou image écrasée ? Choisissez entre ajuster, zoomer et étirer.
 h_lag|Son ou sous-titres décalés
 h_lag_tv|Dans « Audio et sous-titres », avancez ou retardez l’un ou l’autre.
+backup|Si une chaîne ne marche plus
+backup_desc|Stream cherche la même chaîne dans une autre qualité ou dans une autre source
+backup_lower|Essayer d’abord une qualité inférieure
+backup_higher|Essayer d’abord une qualité supérieure
+backup_off|Ne rien faire
+backup_now|%1$s ne marche pas. Vous regardez %2$s
+backup_return|Revenir à %s
+backup_offer|Regarder %s
+kept|Téléchargements et enregistrements
+kept_desc|Films enregistrés sur cet appareil et enregistrements de chaînes
+kept_films|Téléchargements
+kept_recordings|Enregistrements
+kept_saving|Téléchargement en cours
+kept_recording|Enregistrement en cours
+kept_none|Rien pour l’instant. Téléchargez un film ou un épisode depuis sa page sur un téléphone, ou enregistrez une chaîne pendant que vous la regardez ou depuis le guide.
+kept_waiting|En attente
+kept_where|Enregistrer sur
+kept_where_desc|Les enregistrements prennent environ 2 à 4 GB par heure. Un disque USB donne plus de place à la télé.
+kept_free|%s libres
+kept_gone|Supprimer %s de cet appareil ?
+keep|Télécharger
+saved|Téléchargé
+save_season|Télécharger la saison %d
+save_started|Téléchargement en cours. Vous le trouverez dans Mes fichiers une fois terminé.
+save_nowhere|Aucun espace de stockage disponible
+record|Enregistrer
+record_stop|Arrêter l’enregistrement
+record_until|Jusqu’à %s
+record_started|Enregistrement en cours. Vous le trouverez dans Mes fichiers une fois terminé.
+record_planned|L’enregistrement est prévu. Laissez l’appareil allumé et connecté.
+record_off|Ne sera pas enregistré
+record_one|Cette source n’autorise qu’une connexion : pendant l’enregistrement, vous ne pouvez regarder que la même chaîne.
+remind|Me le rappeler
+h_record_tv|Ce bouton enregistre ce que vous regardez. Pour une émission qui passe plus tard, choisissez-la dans le guide.
+h_save_ph|Ce bouton enregistre un film ou des épisodes sur votre téléphone, pour les regarder sans internet.
+h_backup_tv|Si une chaîne ne marche plus, Stream passe à la même dans une autre qualité ou dans une autre source, et vous le dit. Choisissez ici ce qu’il essaie d’abord.
+h_radio|La radio, écran éteint
+h_radio_ph|Lancez une station et éteignez l’écran : elle continue. Mettez-la en pause depuis l’écran de verrouillage ou vos écouteurs.

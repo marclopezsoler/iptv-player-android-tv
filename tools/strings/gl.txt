@@ -572,3 +572,41 @@ h_numbers_tv|Escribe o número dunha canle co mando e Stream cambia a ela. Con O
 h_shape_tv|Franxas negras ou imaxe esmagada? Cambia entre axustar, ampliar e estirar.
 h_lag|Son ou subtítulos descompasados
 h_lag_tv|En «Audio e subtítulos», adianta ou atrasa calquera dos dous.
+backup|Se unha canle deixa de funcionar
+backup_desc|Stream busca a mesma canle noutra calidade ou noutra fonte
+backup_lower|Probar primeiro unha calidade máis baixa
+backup_higher|Probar primeiro unha calidade máis alta
+backup_off|Non facer nada
+backup_now|%1$s non funciona. Estás vendo %2$s
+backup_return|Volver a %s
+backup_offer|Ver %s
+kept|Descargas e gravacións
+kept_desc|Películas gardadas neste dispositivo e gravacións de canles
+kept_films|Descargas
+kept_recordings|Gravacións
+kept_saving|Descargando
+kept_recording|Gravando
+kept_none|Aínda non hai nada. Descarga unha película ou un episodio desde a súa ficha nun móbil, ou grava unha canle mentres a ves ou desde a guía.
+kept_waiting|En espera
+kept_where|Gardar en
+kept_where_desc|As gravacións ocupan entre 2 e 4 GB por hora. Unha unidade USB dálle máis espazo á tele.
+kept_free|%s libres
+kept_gone|Eliminar %s deste dispositivo?
+keep|Descargar
+saved|Descargado
+save_season|Descargar a temporada %d
+save_started|Descargando. Cando remate, atoparalo en Os meus ficheiros.
+save_nowhere|Non hai ningún almacenamento onde gardar
+record|Gravar
+record_stop|Deter a gravación
+record_until|Ata as %s
+record_started|Gravando. Cando remate, atoparalo en Os meus ficheiros.
+record_planned|Gravarase. Deixa o dispositivo aceso e conectado.
+record_off|Non se gravará
+record_one|Esta fonte só permite unha conexión: mentres grava, só podes ver esa mesma canle.
+remind|Lembrarmo
+h_record_tv|Este botón grava o que estás vendo. Se o programa é máis tarde, escólleo na guía.
+h_save_ph|Este botón garda unha película ou episodios no móbil, para velos sen internet.
+h_backup_tv|Se unha canle deixa de funcionar, Stream cambia á mesma noutra calidade ou noutra fonte, e avísate. Aquí escolles que proba primeiro.
+h_radio|Radio coa pantalla apagada
+h_radio_ph|Pon unha emisora e apaga a pantalla: segue soando. Ponna en pausa desde a pantalla de bloqueo ou os auriculares.

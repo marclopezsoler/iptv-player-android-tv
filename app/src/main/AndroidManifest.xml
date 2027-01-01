@@ -8,6 +8,10 @@
     <!-- Only for syncing between your own devices: a TV keeps answering them while the app is closed. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- To go on saving a film or recording a channel while the app is closed, and playing a radio station with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- So that a phone syncs with your TVs only while it is on Wi-Fi. -->
@@ -24,6 +28,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- So that a reminder comes on time. Without it Android may be late. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- A planned recording has to start on time, also with Stream closed. Android lets only an exact alarm do that. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <!-- Only asked for on a phone, when you choose a calendar to add reminders to. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
@@ -87,6 +93,11 @@
             </intent-filter>
         </activity>
         <service android:name=".share.Ears" android:exported="false" android:foregroundServiceType="connectedDevice" />
+        <service android:name=".KeepService" android:exported="false" android:foregroundServiceType="dataSync|specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Records a TV channel for as long as the programme lasts, and saves films the viewer asked for." />
+        </service>
+        <receiver android:name=".KeepAlarm" android:exported="false" />
+        <service android:name=".RadioService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <service android:name=".share.Rounds" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".Upkeep" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <receiver android:name=".Bell" android:exported="false">

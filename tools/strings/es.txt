@@ -572,3 +572,41 @@ h_numbers_tv|Escribe el número de un canal con el mando y Stream cambia a él. 
 h_shape_tv|¿Franjas negras o imagen aplastada? Cambia entre ajustar, ampliar y estirar.
 h_lag|Sonido o subtítulos desacompasados
 h_lag_tv|En «Audio y subtítulos», adelanta o retrasa cualquiera de los dos.
+backup|Si un canal deja de funcionar
+backup_desc|Stream busca el mismo canal en otra calidad o en otra fuente
+backup_lower|Probar primero una calidad más baja
+backup_higher|Probar primero una calidad más alta
+backup_off|No hacer nada
+backup_now|%1$s no funciona. Estás viendo %2$s
+backup_return|Volver a %s
+backup_offer|Ver %s
+kept|Descargas y grabaciones
+kept_desc|Películas guardadas en este dispositivo y grabaciones de canales
+kept_films|Descargas
+kept_recordings|Grabaciones
+kept_saving|Descargando
+kept_recording|Grabando
+kept_none|Aún no hay nada. Descarga una película o un episodio desde su ficha en un móvil, o graba un canal mientras lo ves o desde la guía.
+kept_waiting|En espera
+kept_where|Guardar en
+kept_where_desc|Las grabaciones ocupan entre 2 y 4 GB por hora. Una unidad USB da más espacio a la tele.
+kept_free|%s libres
+kept_gone|¿Eliminar %s de este dispositivo?
+keep|Descargar
+saved|Descargado
+save_season|Descargar la temporada %d
+save_started|Descargando. Cuando termine, lo encontrarás en Mis archivos.
+save_nowhere|No hay ningún almacenamiento donde guardar
+record|Grabar
+record_stop|Detener la grabación
+record_until|Hasta las %s
+record_started|Grabando. Cuando termine, lo encontrarás en Mis archivos.
+record_planned|Se grabará. Deja el dispositivo encendido y conectado.
+record_off|No se grabará
+record_one|Esta fuente solo permite una conexión: mientras graba, solo puedes ver ese mismo canal.
+remind|Recordármelo
+h_record_tv|Este botón graba lo que estás viendo. Si el programa es más tarde, elígelo en la guía.
+h_save_ph|Este botón guarda una película o episodios en el móvil, para verlos sin internet.
+h_backup_tv|Si un canal deja de funcionar, Stream cambia al mismo en otra calidad o en otra fuente, y te avisa. Aquí eliges qué prueba primero.
+h_radio|Radio con la pantalla apagada
+h_radio_ph|Pon una emisora y apaga la pantalla: sigue sonando. Páusala desde la pantalla de bloqueo o los auriculares.

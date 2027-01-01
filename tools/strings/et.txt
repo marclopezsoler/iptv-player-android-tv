@@ -572,3 +572,41 @@ h_numbers_tv|Sisesta puldiga kanali number ja Stream lülitub sellele. OK-ga ei 
 h_shape_tv|Mustad ribad või lapik pilt? Vali mahutamise, suurendamise ja venitamise vahel.
 h_lag|Heli või subtiitrid on nihkes
 h_lag_tv|Jaotises „Heli ja subtiitrid“ saad kumbagi varasemaks või hilisemaks nihutada.
+backup|Kui kanal lakkab töötamast
+backup_desc|Stream otsib sama kanalit teises kvaliteedis või teisest allikast
+backup_lower|Proovi enne madalamat kvaliteeti
+backup_higher|Proovi enne kõrgemat kvaliteeti
+backup_off|Ära tee midagi
+backup_now|%1$s ei tööta. Vaatad nüüd kanalit %2$s
+backup_return|Tagasi kanalile %s
+backup_offer|Vaata kanalit %s
+kept|Allalaadimised ja salvestised
+kept_desc|Sellesse seadmesse salvestatud filmid ja kanalite salvestised
+kept_films|Allalaadimised
+kept_recordings|Salvestised
+kept_saving|Laadib alla
+kept_recording|Salvestab
+kept_none|Siin pole veel midagi. Laadi film või osa alla selle lehelt telefonis või salvesta kanalit vaatamise ajal või telekavast.
+kept_waiting|Ootel
+kept_where|Salvestuskoht
+kept_where_desc|Salvestised võtavad umbes 2–4 GB tunnis. USB-ketas annab telerile rohkem ruumi.
+kept_free|%s vaba
+kept_gone|Kas kustutada %s sellest seadmest?
+keep|Laadi alla
+saved|Alla laaditud
+save_season|Laadi alla %d. hooaeg
+save_started|Laadib alla. Kui see on valmis, leiad selle jaotisest Minu failid.
+save_nowhere|Pole salvestusruumi, kuhu salvestada
+record|Salvesta
+record_stop|Lõpeta salvestamine
+record_until|Kuni %s
+record_started|Salvestab. Kui see on valmis, leiad selle jaotisest Minu failid.
+record_planned|See salvestatakse. Jäta seade sisse ja võrku ühendatuks.
+record_off|Seda ei salvestata
+record_one|See allikas lubab ühte ühendust: salvestamise ajal saad vaadata ainult sama kanalit.
+remind|Tuleta meelde
+h_record_tv|See nupp salvestab seda, mida vaatad. Hilisema saate vali telekavast.
+h_save_ph|See nupp salvestab filmi või osad telefoni, et saaksid vaadata ilma internetita.
+h_backup_tv|Kui kanal lakkab töötamast, lülitub Stream samale kanalile teises kvaliteedis või teisest allikast ja annab sulle teada. Siin valid, mida see enne proovib.
+h_radio|Raadio väljalülitatud ekraaniga
+h_radio_ph|Pane jaam mängima ja lülita ekraan välja: see mängib edasi. Peata see lukustuskuvalt või kõrvaklappidest.

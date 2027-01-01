@@ -31,14 +31,14 @@ class HelperTest {
     @Test fun onlyFilmsMeansNothingAboutChannels() {
         for (touch in listOf(false, true)) {
             val l = ids(has(films = true), touch)
-            assertEquals(emptyList<String>(), l.filter { it in setOf("zap", "chlist", "last", "station", "pauselive", "now", "remind", "catchup", "match", "calendar", "hide", "startlast", "next") })
+            assertEquals(emptyList<String>(), l.filter { it in setOf("record", "radio", "backup", "zap", "chlist", "last", "station", "pauselive", "now", "remind", "catchup", "match", "calendar", "hide", "startlast", "next") })
             assertTrue("similar" in l); assertTrue("send" in l)
         }
     }
 
     @Test fun onlyFilmsStillHasATour() {
         assertEquals(listOf("menu", "holdcard", "look", "viewers", "send"), tour(has(films = true), false).map { it.id })
-        assertEquals(listOf("menu", "slide", "look", "viewers", "send"), tour(has(films = true), true).map { it.id })
+        assertEquals(listOf("menu", "slide", "save", "look", "viewers", "send"), tour(has(films = true), true).map { it.id })
     }
 
     @Test fun channelsWithoutAGuideHaveNoReminders() {
@@ -62,9 +62,9 @@ class HelperTest {
         assertTrue("sync" in ids(has(channels = true)))
     }
 
-    @Test fun thereAre55AcrossBothDevices() {
+    @Test fun thereAre59AcrossBothDevices() {
         val l = listOf(everything, has(films = true, login = Login.FILES)).flatMap { ids(it, false) + ids(it, true) }.distinct()
-        assertEquals(55, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
+        assertEquals(59, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
     }
 
     @Test fun whatNeedsSeveralViewersWaitsForThem() {
@@ -477,7 +477,7 @@ class HelperTest {
         h.failed(h.place); h.moved()
         assertEquals("zap", h.at); assertTrue(h.plain); assertTrue(h.ready); assertFalse("there is nothing to try it on", h.waiting)
         assertEquals("the failed player is gone", Route.Main, nav.top.route)
-        h.next(); assertEquals("last", h.at); assertTrue("it is not tried again", h.plain)
+        h.next(); assertEquals("record", h.at); assertTrue("it is not tried again", h.plain)
         h.goTo("station"); assertFalse("another screen may well work", h.plain)
     }
 

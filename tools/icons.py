@@ -16,7 +16,7 @@ ICONS = [
     ("File", "file-text", B), ("Folder", "folder-open", B), ("Info", "info", B), ("History", "clock-counter-clockwise", B), ("Grid", "squares-four", B), ("Guide", "calendar-dots", B),
     ("Heart", "heart", B), ("HeartOn", "heart", F), ("Moon", "moon", B), ("Sound", "speaker-high", F), ("Sun", "sun", B), ("Tune", "sliders-horizontal", B), ("Language", "translate", B),
     ("Qr", "qr-code", B), ("Bell", "bell", B), ("BellOn", "bell-ringing", F), ("Lock", "lock-simple", F), ("Unlock", "lock-simple-open", B), ("Trash", "trash", B), ("Leave", "sign-out", B),
-    ("List", "list-bullets", B), ("Erase", "backspace", B), ("Mic", "microphone", B), ("Speed", "gauge", B), ("Hidden", "eye-slash", B), ("Cast", "screencast", B), ("Mobile", "device-mobile", B), ("Check", "check", B), ("Timer", "timer", B), ("User", "user", B), ("Frame", "frame-corners", B),
+    ("List", "list-bullets", B), ("Erase", "backspace", B), ("Mic", "microphone", B), ("Speed", "gauge", B), ("Hidden", "eye-slash", B), ("Cast", "screencast", B), ("Mobile", "device-mobile", B), ("Check", "check", B), ("Timer", "timer", B), ("User", "user", B), ("Frame", "frame-corners", B), ("Save", "download-simple", B), ("Record", "record", F), ("Stop", "stop", F),
 ]
 FLIP = {"Forward", "Back", "Leave", "List", "Erase"}
 rows = []

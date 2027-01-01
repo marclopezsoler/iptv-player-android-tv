@@ -37,6 +37,10 @@ import xyz.marclopez.stream.catalog.Programme
 import xyz.marclopez.stream.catalog.Reminder
 import xyz.marclopez.stream.catalog.own
 import xyz.marclopez.stream.catalog.sourceOf
+import xyz.marclopez.stream.EARLY
+import xyz.marclopez.stream.LATER
+import xyz.marclopez.stream.files.Kept
+import xyz.marclopez.stream.files.KeptState
 import xyz.marclopez.stream.source.Kind
 import java.util.Locale
 
@@ -127,6 +131,7 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
         alerts.sleepy = true
         delay(maxOf(0, at - System.currentTimeMillis()))
         app.resting = true
+        xyz.marclopez.stream.RadioService.pause() // with the screen off nothing is taken down yet
         while (nav.stack.size > 1 && nav.top.route.video) nav.pop()
         app.sleepAt = null
     }
@@ -138,12 +143,26 @@ fun rememberAlerts(app: StreamApp, nav: Navigator, profile: Profile?): Alerts {
 fun rememberRemind(): (Item, Programme) -> Unit {
     val app = LocalApp.current; val nav = LocalNav.current
     val reminded = stringResource(if (Hand.touch) R.string.reminder_told else R.string.reminder_set); val forgotten = stringResource(R.string.reminder_off)
-    val viewer = LocalProfile.current.viewer
+    val viewer = LocalProfile.current.viewer; val kid = LocalKid.current
+    val remindMe = stringResource(R.string.remind); val recordIt = stringResource(R.string.record);
+    val planned = stringResource(R.string.record_planned); val off = stringResource(R.string.record_off); val single = stringResource(R.string.record_one); val nowhere = stringResource(R.string.save_nowhere)
     return { c, x ->
         val r = Reminder(own(c.profileId, viewer), c.key, c.title, x.title, x.start)
-        app.scope.launch {
+        fun remind() = app.scope.launch {
             if (Hand.touch && app.diary.on.isNotEmpty() && app.repo.mayShow(c)) withContext(Dispatchers.Main) { nav.push(Route.Remind(r)) }
             else app.notice.value = if (app.repo.remind(r)) reminded else forgotten
+        }
+        fun record(on: Kept?) = app.scope.launch {
+            app.notice.value = if (on != null) { app.keeper.remove(on); off } else if (!app.keeper.record(c, x.title, x.start - EARLY, x.stop + LATER)) nowhere
+                else if (app.repo.profile(c.profileId)?.maxConnections == 1) "$planned $single" else planned
+        }
+        app.scope.launch {
+            // What may not be shown to everybody is not kept in a file either.
+            if (kid || !app.repo.mayShow(c)) { remind(); return@launch }
+            val set = app.repo.dao.reminderRows(r.profile).any { it.key == r.key }
+            val on = app.keeper.rows.value.find { it.recording && it.source == c.profileId && it.key == c.key && it.start == x.start - EARLY && it.state == KeptState.WAITING }
+            val options = listOf(Option("bell", if (set) "$remindMe  ✓" else remindMe), Option("record", if (on != null) "$recordIt  ✓" else recordIt))
+            withContext(Dispatchers.Main) { nav.push(Route.Choose(x.title, options, "", note = meta(c.title, clock(x.start) + " – " + clock(x.stop))) { if (it == "bell") remind() else record(on) }) }
         }
     }
 }

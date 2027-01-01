@@ -760,10 +760,14 @@ class Repository(
 
     suspend fun playMovie(p: Profile, item: Item): Playable {
         if (p.login == Login.FILES) return own(item.key, item.title, item.year?.toString())
+        saved(p, Kind.MOVIE, item.key)?.let { return own(it, item.title, item.year?.toString()) }
         val c = credentials(p)
         val url = item.url?.let { UrlTemplate(c.username, c.password).fill(secrets.show(it)) } ?: client(p, c).movieUrl(item.key, item.ext)
         return Playable(listOf(url to null), item.title, item.year?.toString())
     }
+
+    /** Its copy on this device, which needs no internet. */
+    private suspend fun saved(p: Profile, kind: Kind, key: String): String? = dao.keptCopy(p.id, kind, key)?.takeIf { it.file.isFile && dao.place(KEPT_PLACE) != null }?.let { FileKey.make(KEPT_PLACE, it.path) }
 
     private suspend fun own(key: String, title: String, subtitle: String?) = Playable(listOf(fileUri(key).toString() to null), title, subtitle, subtitles(key))
 
@@ -777,6 +781,7 @@ class Repository(
 
     suspend fun playEpisode(p: Profile, series: Item, e: Episode): Playable {
         if (p.login == Login.FILES) return own(e.key, series.title, null)
+        saved(p, Kind.SERIES, e.key)?.let { return own(it, series.title, null) }
         val c = credentials(p)
         val url = e.url?.let { UrlTemplate(c.username, c.password).fill(secrets.show(it)) } ?: client(p, c).episodeUrl(e.key, e.ext)
         return Playable(listOf(url to null), series.title, null)
@@ -793,6 +798,18 @@ class Repository(
 
     fun playCatchUp(p: Profile, item: Item, x: Programme) =
         Playable(listOf(client(p).catchUpUrl(item.key, x.start, x.stop, p.timezone) to null), x.title, item.title)
+
+    /** Who can stand in for [channel], the best first, from any source the viewer has but those in [down]. */
+    suspend fun standIns(channel: Item, order: BackupOrder, height: Int = 0, most: Int = Int.MAX_VALUE, down: Set<Long> = emptySet()): List<StandIn> {
+        val sources = profiles().first().filter { it.login != Login.FILES && it.id !in down }.map { it.id }
+        // The index knows names without their signs, so "Canal+" is looked for as "canal".
+        val words = Backup.name(channel.title).loose.split(' ').filter { it.isNotEmpty() && it != "plus" }
+        if (order == BackupOrder.OFF || sources.isEmpty() || words.isEmpty()) return emptyList()
+        return Backup.rank(channel, dao.namesakes(sources, words.joinToString(" ") { "\"$it\"" }), order, height, most)
+    }
+
+    /** Whether nothing of this source would play now, as opposed to one channel being off. */
+    suspend fun isDown(p: Profile): Boolean = p.login == Login.XTREAM && whyRefused(p) != Problem.UNAVAILABLE
 
     /** A provider refuses a stream for several reasons; its account page says which. */
     suspend fun whyRefused(p: Profile): Problem {

@@ -572,3 +572,41 @@ h_numbers_tv|리모컨으로 채널 번호를 누르면 Stream이 그 채널로 
 h_shape_tv|검은 띠나 눌린 화면이 보이나요? 맞춤, 확대, 늘이기 중에서 바꿔 보세요.
 h_lag|소리나 자막이 맞지 않을 때
 h_lag_tv|‘오디오 및 자막’에서 어느 쪽이든 앞당기거나 늦출 수 있습니다.
+backup|채널이 나오지 않을 때
+backup_desc|Stream이 같은 채널을 다른 화질이나 다른 소스에서 찾습니다
+backup_lower|낮은 화질 먼저 시도
+backup_higher|높은 화질 먼저 시도
+backup_off|아무것도 하지 않음
+backup_now|%1$s 채널이 나오지 않습니다. 지금 %2$s 채널을 시청 중입니다
+backup_return|%s 채널로 돌아가기
+backup_offer|%s 보기
+kept|다운로드 및 녹화
+kept_desc|이 기기에 저장한 영화와 채널 녹화
+kept_films|다운로드
+kept_recordings|녹화
+kept_saving|다운로드 중
+kept_recording|녹화 중
+kept_none|아직 아무것도 없습니다. 휴대전화에서 영화나 에피소드 페이지를 열어 다운로드하거나, 채널을 보는 중에 또는 편성표에서 녹화하세요.
+kept_waiting|대기 중
+kept_where|저장 위치
+kept_where_desc|녹화에는 시간당 약 2~4 GB가 필요합니다. USB 드라이브를 쓰면 TV의 저장 공간이 늘어납니다.
+kept_free|%s 사용 가능
+kept_gone|이 기기에서 %s 항목을 삭제할까요?
+keep|다운로드
+saved|다운로드됨
+save_season|시즌 %d 다운로드
+save_started|다운로드 중입니다. 완료되면 내 파일에서 볼 수 있습니다.
+save_nowhere|저장할 수 있는 저장소가 없습니다
+record|녹화
+record_stop|녹화 중지
+record_until|%s까지
+record_started|녹화 중입니다. 완료되면 내 파일에서 볼 수 있습니다.
+record_planned|녹화될 예정입니다. 기기를 켜 두고 인터넷 연결을 유지하세요.
+record_off|녹화되지 않습니다
+record_one|이 소스는 연결을 하나만 허용합니다. 녹화 중에는 같은 채널만 볼 수 있습니다.
+remind|알림 받기
+h_record_tv|이 버튼은 지금 보고 있는 방송을 녹화합니다. 나중에 할 프로그램은 편성표에서 선택하세요.
+h_save_ph|이 버튼은 영화나 에피소드를 휴대전화에 저장해 인터넷 없이 볼 수 있게 합니다.
+h_backup_tv|채널이 나오지 않으면 Stream이 같은 채널의 다른 화질이나 다른 소스로 바꾸고 알려 줍니다. 무엇을 먼저 시도할지 여기에서 선택하세요.
+h_radio|화면을 끄고 라디오 듣기
+h_radio_ph|방송국을 틀고 화면을 꺼도 계속 재생됩니다. 잠금 화면이나 헤드폰에서 일시정지할 수 있습니다.

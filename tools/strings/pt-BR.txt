@@ -572,3 +572,41 @@ h_numbers_tv|Digite o número de um canal no controle e o Stream muda para ele. 
 h_shape_tv|Barras pretas ou imagem achatada? Alterne entre ajustar, ampliar e esticar.
 h_lag|Som ou legendas fora de sincronia
 h_lag_tv|Em “Áudio e legendas”, adiante ou atrase qualquer um deles.
+backup|Se um canal parar de funcionar
+backup_desc|O Stream procura o mesmo canal em outra qualidade ou em outra fonte
+backup_lower|Tentar primeiro uma qualidade mais baixa
+backup_higher|Tentar primeiro uma qualidade mais alta
+backup_off|Não fazer nada
+backup_now|%1$s não está funcionando. Você está assistindo a %2$s
+backup_return|Voltar para %s
+backup_offer|Assistir a %s
+kept|Downloads e gravações
+kept_desc|Filmes salvos neste dispositivo e gravações de canais
+kept_films|Downloads
+kept_recordings|Gravações
+kept_saving|Baixando
+kept_recording|Gravando
+kept_none|Ainda não há nada aqui. Baixe um filme ou um episódio na página dele em um celular, ou grave um canal enquanto assiste ou pelo guia.
+kept_waiting|Em espera
+kept_where|Salvar em
+kept_where_desc|As gravações ocupam cerca de 2 a 4 GB por hora. Uma unidade USB dá mais espaço à TV.
+kept_free|%s livres
+kept_gone|Excluir %s deste dispositivo?
+keep|Baixar
+saved|Baixado
+save_season|Baixar a temporada %d
+save_started|Baixando. Quando terminar, estará em Meus arquivos.
+save_nowhere|Não há armazenamento onde salvar
+record|Gravar
+record_stop|Parar gravação
+record_until|Até %s
+record_started|Gravando. Quando terminar, estará em Meus arquivos.
+record_planned|Será gravado. Deixe o dispositivo ligado e conectado.
+record_off|Não será gravado
+record_one|Esta fonte só permite uma conexão: enquanto grava, você só pode assistir ao mesmo canal.
+remind|Me lembrar
+h_record_tv|Este botão grava o que você está assistindo. Se o programa for mais tarde, escolha-o no guia.
+h_save_ph|Este botão salva um filme ou episódios no celular, para assistir sem internet.
+h_backup_tv|Se um canal parar de funcionar, o Stream muda para o mesmo em outra qualidade ou em outra fonte, e avisa você. Aqui você escolhe o que ele tenta primeiro.
+h_radio|Rádio com a tela desligada
+h_radio_ph|Coloque uma estação e desligue a tela: ela continua tocando. Pause pela tela de bloqueio ou pelos fones de ouvido.

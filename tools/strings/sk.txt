@@ -572,3 +572,41 @@ h_numbers_tv|Napíšte číslo kanála na ovládači a Stream naň prepne. S OK 
 h_shape_tv|Čierne pruhy alebo sploštený obraz? Prepínajte medzi prispôsobiť, priblížiť a roztiahnuť.
 h_lag|Zvuk alebo titulky mimo taktu
 h_lag_tv|V časti „Zvuk a titulky“ posuňte jedno či druhé skôr alebo neskôr.
+backup|Keď kanál prestane fungovať
+backup_desc|Stream hľadá rovnaký kanál v inej kvalite alebo z iného zdroja
+backup_lower|Najprv skúsiť nižšiu kvalitu
+backup_higher|Najprv skúsiť vyššiu kvalitu
+backup_off|Nerobiť nič
+backup_now|%1$s nefunguje. Sledujete %2$s
+backup_return|Späť na kanál %s
+backup_offer|Sledovať %s
+kept|Stiahnuté a nahrávky
+kept_desc|Filmy uložené v tomto zariadení a nahrávky kanálov
+kept_films|Stiahnuté
+kept_recordings|Nahrávky
+kept_saving|Sťahuje sa
+kept_recording|Nahráva sa
+kept_none|Zatiaľ tu nič nie je. Stiahnite si film alebo epizódu z ich stránky v telefóne, alebo nahrajte kanál pri sledovaní či z programu.
+kept_waiting|Čaká
+kept_where|Ukladať na
+kept_where_desc|Nahrávky zaberú asi 2 až 4 GB za hodinu. USB disk dá televízoru viac miesta.
+kept_free|Voľné: %s
+kept_gone|Odstrániť %s z tohto zariadenia?
+keep|Stiahnuť
+saved|Stiahnuté
+save_season|Stiahnuť %d. sériu
+save_started|Sťahuje sa. Po dokončení to nájdete v časti Moje súbory.
+save_nowhere|Nie je kam ukladať, chýba úložisko
+record|Nahrať
+record_stop|Zastaviť nahrávanie
+record_until|Do %s
+record_started|Nahráva sa. Po dokončení to nájdete v časti Moje súbory.
+record_planned|Nahrá sa. Nechajte zariadenie zapnuté a pripojené.
+record_off|Nenahrá sa
+record_one|Tento zdroj povoľuje jedno pripojenie: počas nahrávania môžete sledovať iba rovnaký kanál.
+remind|Pripomenúť
+h_record_tv|Toto tlačidlo nahráva to, čo sledujete. Neskoršiu reláciu vyberte v programe.
+h_save_ph|Toto tlačidlo uloží film alebo epizódy do telefónu, na sledovanie bez internetu.
+h_backup_tv|Keď kanál prestane fungovať, Stream prepne na rovnaký v inej kvalite alebo z iného zdroja a povie vám to. Tu zvolíte, čo skúsi najprv.
+h_radio|Rádio s vypnutou obrazovkou
+h_radio_ph|Spustite stanicu a vypnite obrazovku: hrá ďalej. Pozastavíte ju z uzamknutej obrazovky alebo slúchadlami.

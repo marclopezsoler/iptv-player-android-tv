@@ -136,6 +136,8 @@ fun MultiScreen(start: List<Pick>) {
     }
     suspend fun open(t: Tile, from: Long?) {
         val e = t.episode; val p = t.owner
+        if (app.keeper.blocks(p, null)) return t.engine.refuse(Problem.RECORDING)
+        app.keeper.watch(tiles, p)
         if (t.live) return repo.playChannel(p, t.item).let { t.engine.open(it.urls, true, 0) }
         t.engine.prefer(repo.dao.chosen(p.own, t.item.kind, t.item.key))
         val at = from ?: repo.dao.progress(p.own, t.item.kind, e?.key ?: t.item.key)?.positionMs ?: 0
@@ -174,7 +176,7 @@ fun MultiScreen(start: List<Pick>) {
             val no = repo.room(owner, tiles.count { it.item.profileId == owner.id })
             adding = false
             if (no != null) { says = if (no is Refusal.Limit) limit.format(no.most) else busy; return@withLock }
-            val e = Engine(activity, app.http, app.prefs, small = true, store = repo::store).also { it.preview = true }
+            val e = Engine(activity, app.http, app.prefs, small = true, tap = app.keeper::tap, store = repo::store).also { it.preview = true }
             e.onRefused = { app.scope.launch { val why = repo.whyRefused(owner); activity.runOnUiThread { if (e.problem != null) e.problem = why } } }
             val t = Tile(owner, item, pick.episode, e)
             open(t, pick.at)
@@ -196,7 +198,7 @@ fun MultiScreen(start: List<Pick>) {
     }
 
     val view = LocalView.current
-    DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false; tiles.forEach { save(it); it.engine.onRefused = {}; it.engine.release() }; app.syncSoon() } }
+    DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false; app.keeper.unwatch(tiles); tiles.forEach { save(it); it.engine.onRefused = {}; it.engine.release() }; app.syncSoon() } }
     LaunchedEffect(Unit) { while (true) { delay(10_000); tiles.forEach { if (it.engine.playing) save(it) } } }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {

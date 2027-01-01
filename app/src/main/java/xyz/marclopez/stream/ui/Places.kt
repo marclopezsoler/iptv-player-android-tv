@@ -267,7 +267,7 @@ fun PlacesScreen(m: ScreenMemory, profile: Long) {
             val bad = trouble[row.id]
             val note = if (bad != null) if (row.type == PlaceType.SMB && bad == Problem.UNSUPPORTED) stringResource(R.string.place_old) else if (row.type == PlaceType.PEER) stringResource(R.string.place_away) else problemText(bad, Login.FILES)
                 else meta(app.nearby.trusted.find { it.id == place.peer }?.let { stringResource(R.string.share_from, it.name) }, place.host.ifEmpty { null }, if (row.scannedAt > 0) stringResource(R.string.place_seen, moment.format(Date(row.scannedAt))) else null, if (row.type == PlaceType.SMB && !place.encrypted) stringResource(R.string.place_open) else null, if (row.hidden) stringResource(R.string.share_hidden) else if (row.shared) stringResource(R.string.share_on) else null)
-            Setting(m, row.id, place.name, note, icon = when (row.type) { PlaceType.SMB -> Ph.Server; PlaceType.FILM -> Ph.Film; PlaceType.PEER -> Ph.Mobile; PlaceType.FOLDER -> Ph.Folder }) { open = if (open == row.id) null else row.id }
+            Setting(m, row.id, place.name, note, icon = when (row.type) { PlaceType.SMB -> Ph.Server; PlaceType.FILM -> Ph.Film; PlaceType.PEER -> Ph.Mobile; PlaceType.FOLDER -> Ph.Folder; PlaceType.KEPT -> Ph.Save }) { if (row.type == PlaceType.KEPT) return@Setting nav.push(Route.Kept); open = if (open == row.id) null else row.id }
             if (open == row.id) Buttons(Modifier.padding(start = 14.dp, top = 6.dp, bottom = 10.dp)) { first ->
                 if (row.type == PlaceType.SMB) Pill(m, "login${row.id}", stringResource(R.string.place_login_change), { nav.push(Route.AddPlace(row)) }, first)
                 if (place.peer.isNotEmpty()) {

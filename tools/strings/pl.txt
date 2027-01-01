@@ -572,3 +572,41 @@ h_numbers_tv|Wpisz numer kanału na pilocie, a Stream na niego przełączy. OK p
 h_shape_tv|Czarne pasy albo spłaszczony obraz? Przełączaj między dopasuj, powiększ i rozciągnij.
 h_lag|Dźwięk lub napisy nie w porę
 h_lag_tv|W „Dźwięk i napisy” przesuń jedno lub drugie wcześniej albo później.
+backup|Gdy kanał przestanie działać
+backup_desc|Stream szuka tego samego kanału w innej jakości lub z innego źródła
+backup_lower|Najpierw próbuj niższej jakości
+backup_higher|Najpierw próbuj wyższej jakości
+backup_off|Nic nie rób
+backup_now|%1$s nie działa. Oglądasz teraz %2$s
+backup_return|Wróć na kanał %s
+backup_offer|Oglądaj %s
+kept|Pobrane i nagrania
+kept_desc|Filmy zapisane na tym urządzeniu i nagrania kanałów
+kept_films|Pobrane
+kept_recordings|Nagrania
+kept_saving|Pobieranie
+kept_recording|Nagrywanie
+kept_none|Jeszcze nic tu nie ma. Pobierz film lub odcinek z jego strony na telefonie albo nagraj kanał podczas oglądania lub z programu TV.
+kept_waiting|Oczekuje
+kept_where|Zapisuj na
+kept_where_desc|Nagrania zajmują około 2–4 GB na godzinę. Dysk USB daje telewizorowi więcej miejsca.
+kept_free|Wolne: %s
+kept_gone|Usunąć %s z tego urządzenia?
+keep|Pobierz
+saved|Pobrano
+save_season|Pobierz sezon %d
+save_started|Pobieranie. Po zakończeniu znajdziesz to w „Moje pliki”.
+save_nowhere|Nie ma pamięci, w której można to zapisać
+record|Nagraj
+record_stop|Zatrzymaj nagrywanie
+record_until|Do %s
+record_started|Nagrywanie. Po zakończeniu znajdziesz to w „Moje pliki”.
+record_planned|Zostanie nagrane. Zostaw urządzenie włączone i połączone z siecią.
+record_off|Nie zostanie nagrane
+record_one|To źródło pozwala na jedno połączenie: podczas nagrywania możesz oglądać tylko ten sam kanał.
+remind|Przypomnij mi
+h_record_tv|Ten przycisk nagrywa to, co oglądasz. Program, który będzie później, wybierz w programie TV.
+h_save_ph|Ten przycisk zapisuje film lub odcinki na telefonie, do oglądania bez internetu.
+h_backup_tv|Gdy kanał przestanie działać, Stream przełączy na ten sam w innej jakości lub z innego źródła i powie Ci o tym. Tutaj wybierasz, czego spróbuje najpierw.
+h_radio|Radio przy wyłączonym ekranie
+h_radio_ph|Włącz stację i wyłącz ekran: będzie grać dalej. Zatrzymasz ją z ekranu blokady lub słuchawkami.

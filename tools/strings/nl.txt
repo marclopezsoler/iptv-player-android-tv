@@ -572,3 +572,41 @@ h_numbers_tv|Typ het nummer van een zender op de afstandsbediening en Stream sch
 h_shape_tv|Zwarte balken of een platgedrukt beeld? Wissel tussen passend, zoomen en uitrekken.
 h_lag|Geluid of ondertitels lopen niet gelijk
 h_lag_tv|Zet bij ‘Audio en ondertiteling’ een van beide vroeger of later.
+backup|Als een zender niet meer werkt
+backup_desc|Stream zoekt dezelfde zender in een andere kwaliteit of bij een andere bron
+backup_lower|Eerst lagere kwaliteit proberen
+backup_higher|Eerst hogere kwaliteit proberen
+backup_off|Niets doen
+backup_now|%1$s werkt niet. Je kijkt nu naar %2$s
+backup_return|Terug naar %s
+backup_offer|%s kijken
+kept|Downloads en opnamen
+kept_desc|Films die op dit apparaat zijn opgeslagen en opnamen van zenders
+kept_films|Downloads
+kept_recordings|Opnamen
+kept_saving|Wordt gedownload
+kept_recording|Wordt opgenomen
+kept_none|Nog niets hier. Download een film of aflevering vanaf de pagina ervan op een telefoon, of neem een zender op terwijl je kijkt of vanuit de tv-gids.
+kept_waiting|Wacht
+kept_where|Opslaan op
+kept_where_desc|Opnamen nemen ongeveer 2 tot 4 GB per uur in. Een USB-schijf geeft een tv meer ruimte.
+kept_free|%s vrij
+kept_gone|%s van dit apparaat verwijderen?
+keep|Downloaden
+saved|Gedownload
+save_season|Seizoen %d downloaden
+save_started|Wordt gedownload. Als het klaar is, vind je het bij Mijn bestanden.
+save_nowhere|Er is geen opslag om op te bewaren
+record|Opnemen
+record_stop|Opname stoppen
+record_until|Tot %s
+record_started|Wordt opgenomen. Als het klaar is, vind je het bij Mijn bestanden.
+record_planned|Het wordt straks opgenomen. Laat het apparaat aan en verbonden.
+record_off|Het wordt niet opgenomen
+record_one|Deze bron staat één verbinding toe: tijdens het opnemen kun je alleen dezelfde zender kijken.
+remind|Herinner mij
+h_record_tv|Deze knop neemt op wat je kijkt. Komt een programma later, kies het dan in de tv-gids.
+h_save_ph|Deze knop bewaart een film of afleveringen op je telefoon, om zonder internet te kijken.
+h_backup_tv|Als een zender niet meer werkt, schakelt Stream over naar dezelfde zender in een andere kwaliteit of bij een andere bron, en laat het je weten. Hier kies je wat eerst wordt geprobeerd.
+h_radio|Radio met het scherm uit
+h_radio_ph|Start een radiozender en zet het scherm uit: hij speelt door. Pauzeer hem vanaf het vergrendelscherm of met je koptelefoon.

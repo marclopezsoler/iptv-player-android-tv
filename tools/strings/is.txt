@@ -572,3 +572,41 @@ h_numbers_tv|Sláðu inn númer rásar á fjarstýringunni og Stream skiptir yfi
 h_shape_tv|Svartar rendur eða klesst mynd? Skiptu á milli passa, stækka og teygja.
 h_lag|Hljóð eða texti ekki í takt
 h_lag_tv|Undir „Hljóð og skjátextar“ má færa hvort um sig framar eða aftar.
+backup|Ef rás hættir að virka
+backup_desc|Stream leitar að sömu rás í öðrum gæðum eða frá annarri veitu
+backup_lower|Prófa minni gæði fyrst
+backup_higher|Prófa meiri gæði fyrst
+backup_off|Gera ekkert
+backup_now|%1$s virkar ekki. Þú ert að horfa á %2$s
+backup_return|Aftur á %s
+backup_offer|Horfa á %s
+kept|Niðurhal og upptökur
+kept_desc|Kvikmyndir vistaðar í þessu tæki og upptökur af rásum
+kept_films|Niðurhal
+kept_recordings|Upptökur
+kept_saving|Sæki
+kept_recording|Tek upp
+kept_none|Ekkert hér enn. Sæktu kvikmynd eða þátt af síðu efnisins í síma, eða taktu upp rás á meðan þú horfir eða úr dagskránni.
+kept_waiting|Í bið
+kept_where|Vista á
+kept_where_desc|Upptökur taka um 2 til 4 GB á klukkustund. USB-drif gefur sjónvarpinu meira pláss.
+kept_free|%s laus
+kept_gone|Eyða %s úr þessu tæki?
+keep|Sækja
+saved|Sótt
+save_season|Sækja þáttaröð %d
+save_started|Sæki. Þú finnur þetta undir Mínar skrár þegar því er lokið.
+save_nowhere|Engin geymsla fannst til að vista á
+record|Taka upp
+record_stop|Stöðva upptöku
+record_until|Til %s
+record_started|Tek upp. Þú finnur þetta undir Mínar skrár þegar því er lokið.
+record_planned|Þetta verður tekið upp. Hafðu kveikt á tækinu og það nettengt.
+record_off|Þetta verður ekki tekið upp
+record_one|Þessi veita leyfir eina tengingu: á meðan hún tekur upp geturðu aðeins horft á sömu rás.
+remind|Minna mig á
+h_record_tv|Þessi hnappur tekur upp það sem þú ert að horfa á. Dagskrárlið sem kemur síðar velurðu í dagskránni.
+h_save_ph|Þessi hnappur vistar kvikmynd eða þætti í símanum, til að horfa án nettengingar.
+h_backup_tv|Ef rás hættir að virka skiptir Stream yfir á sömu rás í öðrum gæðum eða frá annarri veitu og lætur þig vita. Hér velurðu hvað er prófað fyrst.
+h_radio|Útvarp með slökkt á skjánum
+h_radio_ph|Settu stöð í gang og slökktu á skjánum: hún spilar áfram. Gerðu hlé af lásskjánum eða með heyrnartólunum.

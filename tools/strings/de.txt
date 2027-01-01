@@ -572,3 +572,41 @@ h_numbers_tv|Tippe die Nummer eines Senders auf der Fernbedienung und Stream sch
 h_shape_tv|Schwarze Balken oder gestauchtes Bild? Wechsle zwischen Anpassen, Zoomen und Strecken.
 h_lag|Ton oder Untertitel nicht im Takt
 h_lag_tv|Unter „Ton und Untertitel“ lässt sich beides früher oder später stellen.
+backup|Wenn ein Sender ausfällt
+backup_desc|Stream sucht denselben Sender in anderer Qualität oder in einer anderen Quelle
+backup_lower|Zuerst niedrigere Qualität versuchen
+backup_higher|Zuerst höhere Qualität versuchen
+backup_off|Nichts tun
+backup_now|%1$s funktioniert nicht. Du siehst jetzt %2$s
+backup_return|Zurück zu %s
+backup_offer|%s ansehen
+kept|Downloads und Aufnahmen
+kept_desc|Auf diesem Gerät gespeicherte Filme und Aufnahmen von Sendern
+kept_films|Downloads
+kept_recordings|Aufnahmen
+kept_saving|Wird heruntergeladen
+kept_recording|Wird aufgenommen
+kept_none|Noch nichts hier. Lade auf einem Handy einen Film oder eine Folge von der jeweiligen Seite herunter, oder nimm einen Sender beim Ansehen oder über das Programm auf.
+kept_waiting|Wartet
+kept_where|Speichern auf
+kept_where_desc|Aufnahmen brauchen etwa 2 bis 4 GB pro Stunde. Ein USB-Laufwerk gibt dem Fernseher mehr Platz.
+kept_free|%s frei
+kept_gone|%s von diesem Gerät löschen?
+keep|Herunterladen
+saved|Heruntergeladen
+save_season|Staffel %d herunterladen
+save_started|Wird heruntergeladen. Danach findest du es unter „Eigene Dateien“.
+save_nowhere|Kein Speicher zum Sichern vorhanden
+record|Aufnehmen
+record_stop|Aufnahme beenden
+record_until|Bis %s
+record_started|Wird aufgenommen. Danach findest du die Aufnahme unter „Eigene Dateien“.
+record_planned|Wird aufgenommen, wenn es so weit ist. Lass das Gerät eingeschaltet und verbunden.
+record_off|Wird nicht aufgenommen
+record_one|Diese Quelle erlaubt nur eine Verbindung: Während der Aufnahme kannst du nur denselben Sender ansehen.
+remind|Erinnere mich
+h_record_tv|Diese Taste nimmt auf, was du gerade siehst. Eine spätere Sendung wählst du im Programm aus.
+h_save_ph|Diese Taste speichert einen Film oder Folgen auf deinem Handy, zum Ansehen ohne Internet.
+h_backup_tv|Wenn ein Sender ausfällt, wechselt Stream zum selben Sender in anderer Qualität oder aus einer anderen Quelle und sagt dir Bescheid. Hier wählst du, was zuerst versucht wird.
+h_radio|Radio bei ausgeschaltetem Bildschirm
+h_radio_ph|Starte einen Radiosender und schalte den Bildschirm aus: Er läuft weiter. Pausieren kannst du über den Sperrbildschirm oder deine Kopfhörer.

@@ -572,3 +572,41 @@ h_numbers_tv|Taip nombor saluran pada alat kawalan dan Stream beralih ke situ. D
 h_shape_tv|Jalur hitam atau gambar penyek? Tukar antara muat, zum dan regang.
 h_lag|Bunyi atau sari kata tidak selari
 h_lag_tv|Di “Audio dan sari kata”, gerakkan mana-mana satu lebih awal atau lebih lewat.
+backup|Jika saluran berhenti berfungsi
+backup_desc|Stream mencari saluran yang sama dalam kualiti lain atau daripada sumber lain
+backup_lower|Cuba kualiti lebih rendah dahulu
+backup_higher|Cuba kualiti lebih tinggi dahulu
+backup_off|Jangan buat apa-apa
+backup_now|%1$s tidak berfungsi. Anda sedang menonton %2$s
+backup_return|Kembali ke %s
+backup_offer|Tonton %s
+kept|Muat turun dan rakaman
+kept_desc|Filem yang disimpan pada peranti ini dan rakaman saluran
+kept_films|Muat turun
+kept_recordings|Rakaman
+kept_saving|Memuat turun
+kept_recording|Merakam
+kept_none|Belum ada apa-apa di sini. Muat turun filem atau episod dari halamannya pada telefon, atau rakam saluran semasa menontonnya atau dari panduan.
+kept_waiting|Menunggu
+kept_where|Simpan ke
+kept_where_desc|Rakaman mengambil kira-kira 2 hingga 4 GB sejam. Pemacu USB memberi TV lebih banyak ruang.
+kept_free|%s kosong
+kept_gone|Padam %s daripada peranti ini?
+keep|Muat turun
+saved|Sudah dimuat turun
+save_season|Muat turun musim %d
+save_started|Memuat turun. Apabila selesai, anda boleh menemuinya dalam Fail saya.
+save_nowhere|Tiada storan untuk menyimpan
+record|Rakam
+record_stop|Berhenti merakam
+record_until|Hingga %s
+record_started|Merakam. Apabila selesai, anda boleh menemuinya dalam Fail saya.
+record_planned|Ini akan dirakam. Biarkan peranti hidup dan bersambung ke internet.
+record_off|Ini tidak akan dirakam
+record_one|Sumber ini membenarkan satu sambungan sahaja: semasa merakam, anda hanya boleh menonton saluran yang sama.
+remind|Ingatkan saya
+h_record_tv|Butang ini merakam apa yang sedang anda tonton. Untuk rancangan yang akan datang, pilih dalam panduan.
+h_save_ph|Butang ini menyimpan filem atau episod pada telefon anda, untuk ditonton tanpa internet.
+h_backup_tv|Jika saluran berhenti berfungsi, Stream bertukar kepada saluran yang sama dalam kualiti lain atau daripada sumber lain, dan memberitahu anda. Di sini anda memilih apa yang dicuba dahulu.
+h_radio|Radio dengan skrin dimatikan
+h_radio_ph|Mainkan stesen dan matikan skrin: radio terus dimainkan. Jeda dari skrin kunci atau fon kepala anda.

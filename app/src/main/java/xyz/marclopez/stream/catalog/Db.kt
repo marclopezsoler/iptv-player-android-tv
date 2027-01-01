@@ -1,5 +1,8 @@
 package xyz.marclopez.stream.catalog
 
+import xyz.marclopez.stream.files.Kept
+import xyz.marclopez.stream.files.KeptState
+import xyz.marclopez.stream.source.Problem
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.room.migration.Migration
 import android.content.Context
@@ -414,6 +417,18 @@ interface CatalogDao {
         saveGiven(theirs.map { Given(it, viewers().minOfOrNull { v -> v.id } ?: 0L) }); return true
     }
 
+    // Saved on this device
+    @Query("SELECT * FROM Kept ORDER BY addedAt DESC, id DESC") fun keptFlow(): Flow<List<Kept>>
+    @Query("SELECT * FROM Kept ORDER BY addedAt, id") suspend fun kept(): List<Kept>
+    @Query("SELECT * FROM Kept WHERE id = :id") suspend fun kept(id: Long): Kept?
+    @Query("SELECT * FROM Kept WHERE source = :p AND kind = :kind AND `key` = :key AND state = 'DONE' ORDER BY id DESC LIMIT 1") suspend fun keptCopy(p: Long, kind: Kind, key: String): Kept?
+    @Insert suspend fun keep(x: Kept): Long
+    @Query("UPDATE Kept SET state = :state, problem = :problem WHERE id = :id") suspend fun keptIs(id: Long, state: KeptState, problem: Problem? = null)
+    @Query("UPDATE Kept SET done = :done, size = :size WHERE id = :id") suspend fun keptHas(id: Long, done: Long, size: Long)
+    @Query("UPDATE Kept SET path = :path WHERE id = :id") suspend fun keptAt(id: Long, path: String)
+    @Query("UPDATE Kept SET stop = :stop WHERE id = :id") suspend fun keptUntil(id: Long, stop: Long)
+    @Query("DELETE FROM Kept WHERE id = :id") suspend fun dropKept(id: Long)
+
     // Places with the viewer's own files. The key of everything in a place starts with its id, and all ids are equally long.
     @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") fun placesFlow(p: Long): Flow<List<PlaceRow>>
     @Query("SELECT * FROM Place WHERE profileId = :p ORDER BY rowid") suspend fun places(p: Long): List<PlaceRow>
@@ -565,6 +580,12 @@ interface CatalogDao {
     @Query("SELECT EXISTS (SELECT 1 FROM Item WHERE profileId = :p AND kind = 'LIVE' AND number IS NOT NULL)") suspend fun numbered(p: Long): Boolean
     /** Playlists may give a number twice. */
     @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.number = :n $SHOWN ORDER BY i.position LIMIT 50") suspend fun channelsCalled(p: Long, n: Int): List<Item>
+    /** Channels of any of the sources [ps] with all the words of a name. */
+    @Query(
+        "SELECT i.* FROM ItemFts f CROSS JOIN Item i ON i.id = f.rowid CROSS JOIN Category c ON c.profileId = i.profileId AND c.kind = i.kind AND c.remoteId = i.categoryId " +
+            "WHERE ItemFts MATCH :match AND i.profileId IN (:ps) AND i.kind = 'LIVE' AND c.hidden = 0 AND (i.adult = 0 OR c.adult = 1) $SHOWN ORDER BY i.position LIMIT 200",
+    )
+    suspend fun namesakes(ps: List<Long>, match: String): List<Item>
     @RawQuery suspend fun page(q: SupportSQLiteQuery): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND key = :key") suspend fun item(p: Long, kind: Kind, key: String): Item?
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND rawTitle = :title ORDER BY position LIMIT 1") suspend fun titled(p: Long, kind: Kind, title: String): Item?
@@ -737,8 +758,8 @@ interface CatalogDao {
 fun noRoom(e: Throwable) = generateSequence(e) { it.cause }.any { it is SQLiteFullException || it is SQLiteDiskIOException || it is SQLiteCantOpenDatabaseException }
 
 @Database(
-    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class, Allowed::class, Given::class, Denied::class, Used::class],
-    version = 17,
+    entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class, Allowed::class, Given::class, Denied::class, Used::class, Kept::class],
+    version = 18,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -747,7 +768,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks, addKids, addSeeing, addNumbers).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks, addKids, addSeeing, addNumbers, addKept).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -800,6 +821,14 @@ val addSeeing = object : Migration(15, 16) {
 /** Channels get their numbers with the next refresh. */
 val addNumbers = object : Migration(16, 17) {
     override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Item ADD COLUMN number INTEGER")
+}
+
+/** Films saved on the device, and recordings. */
+val addKept = object : Migration(17, 18) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `Kept` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `source` INTEGER NOT NULL, `kind` TEXT NOT NULL, `key` TEXT NOT NULL, `series` TEXT NOT NULL, `title` TEXT NOT NULL, `detail` TEXT NOT NULL, `root` TEXT NOT NULL, `path` TEXT NOT NULL, `state` TEXT NOT NULL, `problem` TEXT, `done` INTEGER NOT NULL, `size` INTEGER NOT NULL, `start` INTEGER NOT NULL, `stop` INTEGER NOT NULL, `addedAt` INTEGER NOT NULL)")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_Kept_source_kind_key` ON `Kept` (`source`, `kind`, `key`)")
+    }
 }
 
 val addViewerLocks = object : Migration(13, 14) {

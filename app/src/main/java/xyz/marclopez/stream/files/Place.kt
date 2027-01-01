@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import xyz.marclopez.stream.catalog.Secrets
 
-enum class PlaceType { SMB, FOLDER, FILM, PEER }
+enum class PlaceType { SMB, FOLDER, FILM, PEER, /** What Stream saved here. */ KEPT }
 
 /** What is stored. Where it is, and the login, are in [sealed], which only this device can read. */
 @Entity(tableName = "Place", indices = [Index("profileId")])

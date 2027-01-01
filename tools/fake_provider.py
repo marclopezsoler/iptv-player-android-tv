@@ -2,8 +2,11 @@
 """Fake Xtream/M3U provider for testing. User "test", password "test".
 
 usage: fake_provider.py MEDIA_DIR [--port 8899] [--big] [--poster-only] [--demo]
+--show 300: how long each programme lasts, in seconds.
 --demo: English names and Blender Studio's open films, for screenshots (needs Pillow).
-GET /_fail?mode=off|drop|500|403 changes how streams and lists behave.
+GET /_fail?mode=off|drop|500|403 changes how streams and lists behave; with &id=3000,3001 only those channels answer 403.
+GET /_most?n=1&strict=1 refuses streams beyond the account's limit.
+Channels 3000 to 3004 are one and the same in several qualities, and 3010 is a radio station.
 """
 import argparse, base64, json, os, subprocess, sys, time, zlib, struct, random
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 A = argparse.ArgumentParser(); A.add_argument("media"); A.add_argument("--port", type=int, default=8899)
-A.add_argument("--big", action="store_true"); A.add_argument("--poster-only", action="store_true"); A.add_argument("--demo", action="store_true"); A = A.parse_args()
+A.add_argument("--big", action="store_true"); A.add_argument("--poster-only", action="store_true"); A.add_argument("--demo", action="store_true"); A.add_argument("--show", type=int, default=3600); A = A.parse_args()
 if A.demo: import demo_art
 CLIPS = {  # name: (fps, video, audio, seconds, extension)
     "aac24": ("24000/1001", "libx264", "aac", 300, "mkv"), "ac3": ("25", "libx264", "ac3", 60, "mkv"),
@@ -55,6 +58,11 @@ def series(h):
     for i in range(NS): yield {"series_id": i, "name": f"Sèrie {name(i+7)}", "cover": f"{host(h)}/img/s{i}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % (NC - 1)), "rating": "7", "plot": "Una sèrie de prova."}
 def live(h):
     for i in range(NL): yield {"num": i + 1, "name": f"Canal {i+1} {'50' if i % 2 == 0 else '25'}", "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % (NC - 1)), "tv_archive": int(i % 3 == 0), "tv_archive_duration": 3}
+TWINS = {3000: "Prova FHD", 3001: "Prova HD", 3002: "Prova SD", 3003: "ES| Prova HD", 3004: "Prova 4K", 3010: "Ràdio Prova"}
+_live = live
+def live(h):
+    yield from _live(h)
+    for i, n in TWINS.items(): yield {"num": i, "name": n, "stream_id": i, "stream_icon": "", "epg_channel_id": "Canal1.test", "added": "1", "category_id": "1", "tv_archive": 0}
 DEMO_LIVE = 4
 if A.demo:
     demo_art.fetch(A.media)
@@ -85,12 +93,17 @@ if A.demo:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "9", "-i", os.path.join(A.media, "demo2.ts"), "-f", "lavfi", "-t", "600", "-i", "anullsrc=r=48000:cl=5.1", "-i", srt, "-map", "0:v"] + ["-map", "1:a"] * 3 + ["-map", "2:s"] * 3 + ["-c:v", "copy", "-c:a:0", "eac3", "-c:a:1", "ac3", "-c:a:2", "dca", "-strict", "-2", "-c:s", "srt", "-t", "600"]
             + [x for i, l in enumerate(("eng", "spa", "fra")) for k in "as" for x in (f"-metadata:s:{k}:{i}", f"language={l}")] + [f], check=True)
 def shows(ch, a, b):
-    t = a - a % 3600
+    n = A.show; t = a - a % n
     while t < b:
-        yield t, t + 3600, SHOWS[ch % 12][(t // 3600 + ch // 12) % 4] if A.demo else f"Programa {(t // 3600 + ch) % 97}"
-        t += 3600
+        yield t, t + n, SHOWS[ch % 12][(t // n + ch // 12) % 4] if A.demo else f"Programa {(t // n + ch) % 97}"
+        t += n
 b64 = lambda s: base64.b64encode(s.encode()).decode()
-MODE = "off"; MOST = 1; OPEN = {"now": 0, "max": 0}
+MODE = "off"; BAD = set(); MOST = 1; STRICT = False; OPEN = {"now": 0, "max": 0}
+
+def radio():
+    f = os.path.join(A.media, "radio.ts")
+    if not os.path.exists(f): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=330:r=48000", "-t", "120", "-c:a", "mp2", "-b:a", "192k", f], check=True)
+    return f
 
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -101,12 +114,15 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body[: len(body) // 2] if MODE == "drop" and kind == "application/json" else body)
         if MODE == "drop": self.close_connection = True
     def do_GET(self):
-        global MODE, MOST
+        global MODE, MOST, STRICT
         u = urlparse(self.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}; seg = u.path.strip("/").split("/")
         print(time.strftime("%H:%M:%S"), self.client_address[0], u.path.replace("/test/test", ""), q.get("action", ""), self.headers.get("Range", ""), flush=True)
         try:
-            if seg[0] == "_fail": MODE = q["mode"]; return self.send(json.dumps({"mode": MODE, "connections": OPEN}))
-            if seg[0] == "_most": MOST = int(q["n"]); return self.send(json.dumps({"most": MOST, "connections": OPEN}))
+            if seg[0] == "_fail":
+                BAD.clear(); BAD.update(int(x) for x in q.get("id", "").split(",") if x)
+                MODE = "off" if BAD else q["mode"]
+                return self.send(json.dumps({"mode": MODE, "connections": OPEN}))
+            if seg[0] == "_most": MOST = int(q["n"]); STRICT = "strict" in q; return self.send(json.dumps({"most": MOST, "connections": OPEN}))
             if seg[0] == "img":
                 s = seg[1]
                 if A.demo:
@@ -154,7 +170,8 @@ class H(BaseHTTPRequestHandler):
     def stream(self, seg):
         n = int(seg[-1].split(".")[0]); is_live = seg[0] == "live"
         if is_live and not seg[-1].endswith(".ts"): return self.send("", code=404)
-        path = clip("live50" if n % 2 == 0 else "live25") if seg[0] in ("live", "timeshift") else clip("ac3" if seg[0] == "series" else KINDS[n % 6])
+        if n in BAD or STRICT and OPEN["now"] >= MOST: return self.send("", code=403)
+        path = radio() if n == 3010 else clip("live50" if n % 2 == 0 else "live25") if seg[0] in ("live", "timeshift") else clip("ac3" if seg[0] == "series" else KINDS[n % 6])
         if A.demo: path = os.path.join(A.media, "demofilm.mkv" if seg[0] == "movie" else f"demo{n % DEMO_LIVE}.ts")
         OPEN["now"] += 1; OPEN["max"] = max(OPEN["max"], OPEN["now"])
         try:
@@ -164,7 +181,7 @@ class H(BaseHTTPRequestHandler):
                 rate = size / (60 if A.demo else CLIPS["live50"][3]); t0 = time.time(); sent = 0
                 with open(path, "rb") as f:
                     while d := f.read(188 * 200):
-                        if MODE == "drop": return
+                        if MODE == "drop" or n in BAD: return
                         self.wfile.write(d); sent += len(d)
                         time.sleep(max(0, sent / rate - (time.time() - t0) - 4))
                 return

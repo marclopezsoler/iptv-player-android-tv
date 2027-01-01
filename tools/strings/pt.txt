@@ -572,3 +572,41 @@ h_numbers_tv|Escreva o número de um canal no comando e o Stream muda para ele. 
 h_shape_tv|Barras pretas ou imagem achatada? Alterne entre ajustar, ampliar e esticar.
 h_lag|Som ou legendas desfasados
 h_lag_tv|Em «Áudio e legendas», adiante ou atrase qualquer um deles.
+backup|Se um canal deixar de funcionar
+backup_desc|O Stream procura o mesmo canal noutra qualidade ou noutra fonte
+backup_lower|Tentar primeiro uma qualidade mais baixa
+backup_higher|Tentar primeiro uma qualidade mais alta
+backup_off|Não fazer nada
+backup_now|%1$s não está a funcionar. Está a ver %2$s
+backup_return|Voltar a %s
+backup_offer|Ver %s
+kept|Transferências e gravações
+kept_desc|Filmes guardados neste dispositivo e gravações de canais
+kept_films|Transferências
+kept_recordings|Gravações
+kept_saving|A transferir
+kept_recording|A gravar
+kept_none|Ainda não há nada aqui. Transfira um filme ou um episódio a partir da página dele num telemóvel, ou grave um canal enquanto o vê ou a partir do guia.
+kept_waiting|Em espera
+kept_where|Guardar em
+kept_where_desc|As gravações ocupam cerca de 2 a 4 GB por hora. Uma unidade USB dá mais espaço à TV.
+kept_free|%s livres
+kept_gone|Eliminar %s deste dispositivo?
+keep|Transferir
+saved|Transferido
+save_season|Transferir a temporada %d
+save_started|A transferir. Quando terminar, encontra-o em Os meus ficheiros.
+save_nowhere|Não há armazenamento onde guardar
+record|Gravar
+record_stop|Parar a gravação
+record_until|Até às %s
+record_started|A gravar. Quando terminar, encontra a gravação em Os meus ficheiros.
+record_planned|Vai ser gravado. Deixe o dispositivo ligado e com ligação à internet.
+record_off|Não vai ser gravado
+record_one|Esta fonte só permite uma ligação: enquanto grava, só pode ver o mesmo canal.
+remind|Lembrar-me
+h_record_tv|Este botão grava o que está a ver. Se o programa for mais tarde, escolha-o no guia.
+h_save_ph|Este botão guarda um filme ou episódios no telemóvel, para ver sem internet.
+h_backup_tv|Se um canal deixar de funcionar, o Stream muda para o mesmo noutra qualidade ou noutra fonte, e avisa. Aqui escolhe o que tenta primeiro.
+h_radio|Rádio com o ecrã desligado
+h_radio_ph|Ponha uma estação a tocar e desligue o ecrã: ela continua. Coloque-a em pausa no ecrã de bloqueio ou nos auscultadores.

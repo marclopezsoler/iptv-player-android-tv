@@ -34,6 +34,8 @@ sealed interface Route {
     data class Categories(val kind: Kind) : Route
     /** Channels hidden one by one, to show again. */
     data object Hidden : Route
+    /** Saved films and recordings. */
+    data object Kept : Route
     /** The viewer's own lists: to put [item] in, or to look after them. */
     data class Lists(val item: Item? = null) : Route
     /** Where this phone tells about [reminder]. */

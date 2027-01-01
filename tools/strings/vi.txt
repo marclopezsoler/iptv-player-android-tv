@@ -572,3 +572,41 @@ h_numbers_tv|Bấm số kênh trên điều khiển và Stream sẽ chuyển san
 h_shape_tv|Có viền đen hay hình bị bẹp? Đổi giữa vừa khung, phóng to và kéo giãn.
 h_lag|Âm thanh hoặc phụ đề bị lệch
 h_lag_tv|Trong “Âm thanh và phụ đề”, chỉnh từng phần sớm hơn hoặc muộn hơn.
+backup|Khi một kênh ngừng hoạt động
+backup_desc|Stream tìm chính kênh đó ở chất lượng khác hoặc từ nguồn khác
+backup_lower|Thử chất lượng thấp hơn trước
+backup_higher|Thử chất lượng cao hơn trước
+backup_off|Không làm gì
+backup_now|%1$s không hoạt động. Bạn đang xem %2$s
+backup_return|Quay lại %s
+backup_offer|Xem %s
+kept|Tải xuống và bản ghi
+kept_desc|Phim đã lưu trên thiết bị này và bản ghi các kênh
+kept_films|Tải xuống
+kept_recordings|Bản ghi
+kept_saving|Đang tải xuống
+kept_recording|Đang ghi
+kept_none|Chưa có gì ở đây. Hãy tải phim hoặc tập phim từ trang của nó trên điện thoại, hoặc ghi một kênh khi đang xem hay từ lịch phát sóng.
+kept_waiting|Đang chờ
+kept_where|Lưu vào
+kept_where_desc|Bản ghi chiếm khoảng 2 đến 4 GB mỗi giờ. Ổ USB giúp TV có thêm dung lượng.
+kept_free|Còn trống %s
+kept_gone|Xóa %s khỏi thiết bị này?
+keep|Tải xuống
+saved|Đã tải xuống
+save_season|Tải xuống mùa %d
+save_started|Đang tải xuống. Khi xong, bạn sẽ thấy trong Tệp của tôi.
+save_nowhere|Không có bộ nhớ nào để lưu
+record|Ghi lại
+record_stop|Dừng ghi
+record_until|Đến %s
+record_started|Đang ghi. Khi xong, bạn sẽ thấy trong Tệp của tôi.
+record_planned|Chương trình sẽ được ghi. Hãy để thiết bị bật và có kết nối mạng.
+record_off|Chương trình sẽ không được ghi
+record_one|Nguồn này chỉ cho phép một kết nối: trong khi ghi, bạn chỉ xem được chính kênh đó.
+remind|Nhắc tôi
+h_record_tv|Nút này ghi lại nội dung bạn đang xem. Với chương trình phát sau, hãy chọn trong lịch phát sóng.
+h_save_ph|Nút này lưu phim hoặc các tập phim vào điện thoại để xem khi không có mạng.
+h_backup_tv|Nếu một kênh ngừng hoạt động, Stream chuyển sang chính kênh đó ở chất lượng khác hoặc từ nguồn khác và báo cho bạn. Tại đây, bạn chọn cách được thử trước.
+h_radio|Nghe radio khi tắt màn hình
+h_radio_ph|Mở một đài rồi tắt màn hình: đài vẫn phát tiếp. Tạm dừng từ màn hình khóa hoặc tai nghe.

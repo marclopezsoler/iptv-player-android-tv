@@ -572,3 +572,41 @@ h_numbers_tv|Andika namba ya chaneli kwenye rimoti na Stream itahamia huko. Ukib
 h_shape_tv|Mistari myeusi au picha iliyobanwa? Badilisha kati ya tosheleza, kuza na nyoosha.
 h_lag|Sauti au manukuu hayalingani
 h_lag_tv|Kwenye “Sauti na manukuu”, sogeza chochote kati ya hivyo mapema au baadaye.
+backup|Chaneli ikiacha kufanya kazi
+backup_desc|Stream hutafuta chaneli ileile kwa ubora mwingine au kutoka chanzo kingine
+backup_lower|Jaribu ubora wa chini kwanza
+backup_higher|Jaribu ubora wa juu kwanza
+backup_off|Usifanye chochote
+backup_now|%1$s haifanyi kazi. Unatazama %2$s
+backup_return|Rudi kwenye %s
+backup_offer|Tazama %s
+kept|Vipakuliwa na rekodi
+kept_desc|Filamu zilizohifadhiwa kwenye kifaa hiki na rekodi za chaneli
+kept_films|Vipakuliwa
+kept_recordings|Rekodi
+kept_saving|Inapakuliwa
+kept_recording|Inarekodiwa
+kept_none|Bado hakuna kitu hapa. Pakua filamu au kipindi kutoka ukurasa wake kwenye simu, au rekodi chaneli unapoitazama au kutoka kwenye ratiba.
+kept_waiting|Inasubiri
+kept_where|Hifadhi kwenye
+kept_where_desc|Rekodi huchukua takriban GB 2 hadi 4 kwa saa. Hifadhi ya USB huipa TV nafasi zaidi.
+kept_free|Nafasi iliyobaki: %s
+kept_gone|Ungependa kufuta %s kwenye kifaa hiki?
+keep|Pakua
+saved|Imepakuliwa
+save_season|Pakua msimu wa %d
+save_started|Inapakuliwa. Ikikamilika, utaipata kwenye Faili zangu.
+save_nowhere|Hakuna hifadhi ya kuwekea
+record|Rekodi
+record_stop|Acha kurekodi
+record_until|Hadi %s
+record_started|Inarekodiwa. Ikikamilika, utaipata kwenye Faili zangu.
+record_planned|Kitarekodiwa. Acha kifaa kikiwa kimewashwa na kimeunganishwa.
+record_off|Hakitarekodiwa
+record_one|Chanzo hiki huruhusu muunganisho mmoja: kinaporekodi, unaweza kutazama chaneli ileile tu.
+remind|Nikumbushe
+h_record_tv|Kitufe hiki hurekodi unachotazama. Kwa kipindi cha baadaye, kichague kwenye ratiba.
+h_save_ph|Kitufe hiki huhifadhi filamu au vipindi kwenye simu yako, utazame bila intaneti.
+h_backup_tv|Chaneli ikiacha kufanya kazi, Stream huhamia ileile kwa ubora mwingine au kutoka chanzo kingine, na hukuarifu. Hapa unachagua ijaribu nini kwanza.
+h_radio|Redio skrini ikiwa imezimwa
+h_radio_ph|Washa stesheni kisha uzime skrini: itaendelea kucheza. Isitishe kutoka skrini iliyofungwa au vipokea sauti vyako.

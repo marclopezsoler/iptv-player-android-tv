@@ -61,9 +61,11 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     val repo: Repository by lazy { Repository(db.dao(), http, secrets, filesDir, stores = { id, type, place -> when (type) {
         PlaceType.SMB -> SmbStore(place)
         PlaceType.FOLDER, PlaceType.FILM -> deviceStore(this, type, place)
+        PlaceType.KEPT -> KeptStore(keptRoots(this))
         PlaceType.PEER -> xyz.marclopez.stream.share.PeerStore(id, place.peer, nearby)
     } }) }
     val prefs by lazy { Prefs(this) }
+    val keeper by lazy { Keeper(this) }
     val moving by lazy { Moving(db, secrets, filesDir, prefs, { spoken().getString(R.string.my_files) }, { spoken().getString(R.string.viewer_main) }) }
     val mover by lazy { xyz.marclopez.stream.share.Mover(this, nearby) }
     /** When Android's own window for choosing a file was opened. Going there is not leaving, unless it takes long. */
@@ -196,6 +198,7 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         entering = true
         inside = emptySet()
         scans.stop()
+        scope.launch { keeper.settle() }
         scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
     }
 
@@ -208,6 +211,8 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
         open()
         begin { repo.links = { peer -> nearby.trusted.find { it.id == peer }?.who }; repo.onChange = ::syncSoon; repo.onMove = { r, to -> prefs.chosen[r.told]?.let { prefs.choose(r.copy(start = to).told, it) } } }
         begin { gate }
+        // What was left unfinished goes on, and so does a recording that should have begun.
+        begin { snapshotFlow { front to prefs.closed }.collect { (here, closed) -> if (here && !closed) keeper.settle() } }
         begin { Upkeep.settle(this@StreamApp, prefs.autoUpdate); snapshotFlow { front to prefs.closed }.collect { (here, closed) ->
             if (!here && renewLater) { renewLater = false; Upkeep.soon(this@StreamApp, 60_000L) }
             // The daily look may always fall while the session is closed.
@@ -277,6 +282,12 @@ class Prefs(context: Context) {
     var subSize: Int get() = _subSize; set(v) { _subSize = v; store.edit().putInt("subSize", v).apply() }
     private var _subColour by mutableStateOf(store.getInt("subColour", 0))
     var subColour: Int get() = _subColour; set(v) { _subColour = v; store.edit().putInt("subColour", v).apply() }
+    /** The folder that new films and recordings are saved in, or empty for the device itself. */
+    private var _keepOn by mutableStateOf(store.getString("keepOn", "")!!)
+    var keepOn: String get() = _keepOn; set(v) { _keepOn = v; store.edit().putString("keepOn", v).apply() }
+    private var _backup by mutableStateOf(BackupOrder.entries.find { it.name == store.getString("backup", "") } ?: BackupOrder.LOWER)
+    /** Which quality is tried first when a channel stops working, or none. */
+    var backup: BackupOrder get() = _backup; set(v) { _backup = v; store.edit().putString("backup", v.name).apply() }
     private var _shape by mutableStateOf(store.getInt("shape", 0))
     /** How a picture that does not have the shape of the screen is shown: whole, cropped or stretched. */
     var shape: Int get() = _shape; set(v) { _shape = v; store.edit().putInt("shape", v).apply() }

@@ -572,3 +572,41 @@ h_numbers_tv|Ar pulti ievadiet kanāla numuru, un Stream uz to pārslēgsies. Ar
 h_shape_tv|Melnas joslas vai saspiests attēls? Pārslēdziet starp pielāgot, tuvināt un izstiept.
 h_lag|Skaņa vai subtitri nesakrīt
 h_lag_tv|Sadaļā “Audio un subtitri” pārbīdiet jebkuru agrāk vai vēlāk.
+backup|Ja kanāls pārstāj darboties
+backup_desc|Stream meklē to pašu kanālu citā kvalitātē vai no cita avota
+backup_lower|Vispirms mēģināt zemāku kvalitāti
+backup_higher|Vispirms mēģināt augstāku kvalitāti
+backup_off|Nedarīt neko
+backup_now|%1$s nedarbojas. Jūs skatāties %2$s
+backup_return|Atpakaļ uz %s
+backup_offer|Skatīties %s
+kept|Lejupielādes un ieraksti
+kept_desc|Šajā ierīcē saglabātās filmas un kanālu ieraksti
+kept_films|Lejupielādes
+kept_recordings|Ieraksti
+kept_saving|Lejupielādē
+kept_recording|Ieraksta
+kept_none|Šeit vēl nekā nav. Lejupielādējiet filmu vai sēriju no tās lapas tālrunī vai ierakstiet kanālu skatoties vai no TV programmas.
+kept_waiting|Gaida
+kept_where|Kur saglabāt
+kept_where_desc|Ieraksti aizņem aptuveni 2 līdz 4 GB stundā. USB disks dod televizoram vairāk vietas.
+kept_free|Brīvi: %s
+kept_gone|Vai dzēst %s no šīs ierīces?
+keep|Lejupielādēt
+saved|Lejupielādēts
+save_season|Lejupielādēt %d. sezonu
+save_started|Lejupielādē. Kad būs gatavs, atradīsiet to sadaļā “Mani faili”.
+save_nowhere|Nav krātuves, kurā saglabāt
+record|Ierakstīt
+record_stop|Apturēt ierakstīšanu
+record_until|Līdz %s
+record_started|Ieraksta. Kad būs gatavs, atradīsiet to sadaļā “Mani faili”.
+record_planned|Tiks ierakstīts. Atstājiet ierīci ieslēgtu un savienotu ar tīklu.
+record_off|Netiks ierakstīts
+record_one|Šis avots atļauj vienu savienojumu: kamēr notiek ierakstīšana, varat skatīties tikai to pašu kanālu.
+remind|Atgādināt man
+h_record_tv|Šī poga ieraksta to, ko skatāties. Vēlāku raidījumu izvēlieties TV programmā.
+h_save_ph|Šī poga saglabā filmu vai sērijas tālrunī, lai skatītos bez interneta.
+h_backup_tv|Ja kanāls pārstāj darboties, Stream pārslēdzas uz to pašu citā kvalitātē vai no cita avota un jums to paziņo. Šeit izvēlaties, ko mēģināt vispirms.
+h_radio|Radio ar izslēgtu ekrānu
+h_radio_ph|Ieslēdziet staciju un izslēdziet ekrānu: tā turpina skanēt. Pauzējiet to bloķēšanas ekrānā vai ar austiņām.

@@ -62,6 +62,11 @@ import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.PlayerView
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.*
+import xyz.marclopez.stream.LATER
+import xyz.marclopez.stream.RadioService
+import xyz.marclopez.stream.player.tapUri
+import androidx.compose.foundation.verticalScroll
+import xyz.marclopez.stream.source.Problem
 import xyz.marclopez.stream.player.Engine
 import xyz.marclopez.stream.player.Track
 import xyz.marclopez.stream.source.Kind
@@ -70,12 +75,21 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 
-private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT, SHARE }
+private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT, SHARE, RECORD }
 
 /** Seconds before the end at which the next episode is offered, unless something else was chosen for the series. */
 const val LEAD = 30
 /** What the remote's digits have typed so far; [now] once OK was pressed. */
 private data class Typed(val text: String = "", val now: Boolean = false)
+/** How many others are tried before giving up on a channel. */
+private const val MOST_STAND_INS = 5
+/** Lines of the largest picture this device can decode. */
+private val mostLines: Int by lazy {
+    val large = runCatching { android.media.MediaCodecList(android.media.MediaCodecList.REGULAR_CODECS).codecInfos.any { c ->
+        !c.isEncoder && c.supportedTypes.any { t -> (t.equals("video/hevc", true) || t.equals("video/avc", true)) && c.getCapabilitiesForType(t).videoCapabilities?.isSizeSupported(3840, 2160) == true }
+    } }.getOrDefault(true)
+    if (large) Int.MAX_VALUE else 1080
+}
 /** How long another digit is waited for. */
 private const val DIGIT_WAIT = 2_000
 /** The digit on a key, or null. */
@@ -110,7 +124,7 @@ fun PlayerScreen(initial: Route) {
     val activity = LocalActivity.current!!
     // A channel already running behind the menu carries on instead of starting again.
     val taken = remember { (initial as? Route.Channel)?.let { Handover.take(it.channel.key) } }
-    val engine = remember { taken ?: Engine(activity, app.http, app.prefs, store = app.repo::store) }
+    val engine = remember { taken ?: Engine(activity, app.http, app.prefs, tap = app.keeper::tap, store = app.repo::store) }
     val state = remember { booleanArrayOf(taken != null, false) }
     // Opened by the ball to show something: that is not watching, and leaves no trace.
     val helper = LocalHelper.current
@@ -142,6 +156,79 @@ fun PlayerScreen(initial: Route) {
     var lead by remember { mutableIntStateOf(LEAD) }
     val series = (route as? Route.Show)?.series?.key
     LaunchedEffect(series) { if (series != null) repo.dao.lead(p.own, series).collect { lead = it ?: LEAD } }
+
+    // When the channel stops working another one's stream takes its place. The channel chosen stays the same, and with it the guide and the history.
+    var stand by remember { mutableStateOf<StandIn?>(null) }
+    /** One that is probably the same. That is for the viewer to say. */
+    var offered by remember { mutableStateOf<StandIn?>(null) }
+    var looking by remember { mutableStateOf(false) }
+    /** Lines of the chosen channel's own picture, once seen. */
+    var tall by remember { mutableIntStateOf(0) }
+    val broken = remember { HashSet<Pair<Long, String>>() }
+    val down = remember { HashSet<Long>() }
+    val scope = rememberCoroutineScope()
+    val instead = stringResource(R.string.backup_now)
+    suspend fun streaming(): Profile = stand?.let { repo.profile(it.channel.profileId) } ?: p
+    // A channel that is being recorded is watched from its recording, as many accounts allow only one connection.
+    val saved by app.keeper.rows.collectAsState()
+    val streamed = stand?.channel ?: (route as? Route.Channel)?.channel
+    val recording = remember(saved, streamed) { streamed?.let { app.keeper.recording(it) } }
+    var tapped by remember { mutableStateOf<Long?>(null) }
+    suspend fun openLive(c: Item) {
+        val q = if (c.profileId == p.id) p else repo.profile(c.profileId) ?: return
+        val own = app.keeper.recording(c)
+        tapped = own?.id
+        if (own == null && app.keeper.blocks(q, c.key)) return engine.refuse(Problem.RECORDING)
+        val stream = repo.playChannel(q, c)
+        playable = playable?.takeIf { stand != null } ?: stream
+        if (own == null) app.keeper.watch(engine, q)
+        engine.open(if (own != null) listOf(tapUri(own.id) to null) else stream.urls, true, 0)
+    }
+    suspend fun use(s: StandIn) {
+        (route as? Route.Channel)?.let { app.notice.value = instead.format(it.channel.title, s.channel.title) }
+        stand = s; offered = null
+        openLive(s.channel)
+    }
+    LaunchedEffect(recording?.id) { if (live && streamed != null && recording?.id != tapped) openLive(streamed) }
+    val started = stringResource(R.string.record_started); val single = stringResource(R.string.record_one); val nowhere = stringResource(R.string.save_nowhere)
+    val recordable by produceState(false, streamed) { value = !guided && streamed != null && repo.mayShow(streamed) }
+    val kid = LocalKid.current
+    suspend fun current(c: Item): xyz.marclopez.stream.catalog.Programme? { val now = System.currentTimeMillis(); return repo.profile(c.profileId)?.let { repo.guide(it, c, now, now + 1) }?.firstOrNull { it.start <= now && it.stop > now } }
+    /** When the programme ends. Known before the choice opens, so that the remote starts on it. */
+    var ends by remember { mutableStateOf<Long?>(null) }
+    fun record(until: Long) {
+        val c = streamed ?: return
+        scope.launch {
+            val now = System.currentTimeMillis()
+            val title = current(c)?.title ?: c.title
+            engine.quiet() // the recorder needs the connection
+            val one = (repo.profile(c.profileId)?.maxConnections ?: 0) == 1
+            app.notice.value = if (!app.keeper.record(c, title, now, until)) { openLive(c); nowhere } else if (one) "$started $single" else started
+        }
+    }
+    /** Not while a recording needs the only connection, unless the film is on this device. */
+    suspend fun film(f: Playable, at: Long, words: List<Sub> = emptyList()) {
+        if (f.urls.any { it.first.startsWith("http") }) { if (app.keeper.blocks(p, null)) return engine.refuse(Problem.RECORDING); app.keeper.watch(engine, p) }
+        engine.open(f.urls, false, at, words)
+    }
+    DisposableEffect(Unit) { onDispose { app.keeper.unwatch(engine) } }
+    fun original() { val r = route as? Route.Channel ?: return; stand = null; offered = null; broken.clear(); down.clear(); scope.launch { openLive(r.channel) } }
+    LaunchedEffect(engine.size, engine.opening) { if (live && stand == null && !engine.opening) tall = engine.size.second }
+    LaunchedEffect(engine.problem) {
+        offered = null; looking = false
+        val r = route as? Route.Channel
+        val why = engine.problem
+        if (why == null || r == null || guided || tapped != null || app.prefs.backup == BackupOrder.OFF || broken.size > MOST_STAND_INS) return@LaunchedEffect
+        looking = true
+        val now = stand?.channel ?: r.channel
+        broken += now.profileId to now.key
+        val from = repo.profile(now.profileId)
+        // With the whole provider down, or the account full, its other channels would fail just the same.
+        if (from != null && (why == Problem.REJECTED || why == Problem.EXPIRED || why == Problem.TOO_MANY || why == Problem.RECORDING || repo.isDown(from))) down += from.id
+        val best = repo.standIns(r.channel, app.prefs.backup, tall, mostLines, down).firstOrNull { (it.channel.profileId to it.channel.key) !in broken }
+        if (best != null && best.sure) use(best) else offered = best
+        looking = false
+    }
 
     fun save() {
         if (guided) return
@@ -179,25 +266,25 @@ fun PlayerScreen(initial: Route) {
     }
     val about = remember { arrayOfNulls<Any>(1) }
     LaunchedEffect(route) {
+        stand = null; offered = null; tall = 0; broken.clear(); down.clear()
         // Subtitles that are late in one film are not in the next.
         if (about[0] != title()) { about[0] = title(); engine.delaySubs(0) }
         if (route is Route.Channel && playable != null) delay(350)
         engine.prefer(title()?.let { (kind, key) -> repo.dao.chosen(p.own, kind, key) })
         when (val r = route) {
-            is Route.Film -> repo.playMovie(p, r.item).let { playable = it; engine.open(it.urls, false, r.startMs, it.subtitles) }
+            is Route.Film -> repo.playMovie(p, r.item).let { playable = it; film(it, r.startMs, it.subtitles) }
             is Route.Show -> {
                 next = null
-                repo.playEpisode(p, r.series, r.episode).let { playable = it; engine.open(it.urls, false, r.startMs, it.subtitles) }
+                repo.playEpisode(p, r.series, r.episode).let { playable = it; film(it, r.startMs, it.subtitles) }
                 val all = repo.dao.episodes(p.id, r.series.key)
                 next = all.getOrNull(all.indexOfFirst { it.key == r.episode.key } + 1)?.takeIf { it.key != r.episode.key }
             }
             is Route.Channel -> {
-                val stream = repo.playChannel(p, r.channel)
-                playable = stream
-                if (state[0]) { state[0] = false; engine.preview = false } else engine.open(stream.urls, true, 0)
+                playable = null
+                if (state[0]) { state[0] = false; engine.preview = false; playable = repo.playChannel(p, r.channel) } else openLive(r.channel)
             }
-            is Route.File -> Playable(listOf(r.uri to null), r.title, null).let { playable = it; engine.open(it.urls, false, 0) }
-            is Route.Past -> repo.playCatchUp(p, r.channel, r.programme).let { playable = it; engine.open(it.urls, false, 0) }
+            is Route.File -> Playable(listOf(r.uri to null), r.title, null).let { playable = it; film(it, 0) }
+            is Route.Past -> repo.playCatchUp(p, r.channel, r.programme).let { playable = it; film(it, 0) }
             else -> Unit
         }
     }
@@ -222,18 +309,26 @@ fun PlayerScreen(initial: Route) {
     LaunchedEffect(route, engine.playing) { (route as? Route.Channel)?.let { if (engine.playing) { delay(3000); app.watched(it) } } }
     LaunchedEffect(engine.ended) { if (engine.ended) { saveNow(); if (next != null && !enough) { if (pip || panel == Panel.NEXT) next?.let { n -> (route as? Route.Show)?.let { route = Route.Show(it.series, n, 0); panel = Panel.NONE } } else panel = Panel.NEXT } else if (!live) { if (pip) activity.finish(); nav.pop() } } }
     DisposableEffect(Unit) {
-        engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(p.id, f) } }
-        engine.onRefused = { app.scope.launch { val why = repo.whyRefused(p); activity.runOnUiThread { if (engine.problem != null) engine.problem = why } } }
+        engine.onWorked = { f -> app.scope.launch { repo.dao.liveFormat(streaming().id, f) } }
+        engine.onRefused = { app.scope.launch { val why = repo.whyRefused(streaming()); activity.runOnUiThread { if (engine.problem != null) engine.problem = why } } }
         onDispose { engine.onRefused = {}; saveNow(); app.syncSoon(); if (!state[1]) engine.release() }
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
         val o = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) {
+            // A station plays on with the screen off, and is found again just like that.
+            if (Hand.touch && engine.soundOnly && engine.playing) return@LifecycleEventObserver
             // The small window was closed, or the phone locked: the stream ends, and the window must not stay with the menu in it.
             if (activity.isInPictureInPictureMode) activity.finish()
             nav.pop()
         } }
         owner.lifecycle.addObserver(o); onDispose { owner.lifecycle.removeObserver(o) }
+    }
+
+    val station = (route as? Route.Channel)?.channel?.takeIf { Hand.touch && engine.soundOnly && !engine.opening }
+    DisposableEffect(station?.key) {
+        if (station != null) RadioService.play(activity, player, station.title)
+        onDispose { if (station != null) RadioService.end(activity) }
     }
 
     // Position, polled only while something shows it.
@@ -317,7 +412,7 @@ fun PlayerScreen(initial: Route) {
 
     fun leave() {
         val channel = (route as? Route.Channel)?.channel
-        if (channel != null && app.prefs.livePreview && engine.problem == null && !engine.opening && nav.stack.getOrNull(nav.stack.size - 2)?.route == Route.Main) {
+        if (channel != null && stand == null && app.prefs.livePreview && engine.problem == null && !engine.opening && nav.stack.getOrNull(nav.stack.size - 2)?.route == Route.Main) {
             state[1] = true
             engine.preview = true
             Handover.give(engine, channel.key)
@@ -419,7 +514,8 @@ fun PlayerScreen(initial: Route) {
         if (engine.buffering && !engine.opening && engine.problem == null) Loader(wait = 450)
 
         val shown = playable
-        val problem = engine.problem
+        val problem = engine.problem.takeIf { !looking }
+        if (looking) Loader()
         if (problem != null) Appear(Unit, modifier = Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().background(Color(0xB3000000)), Arrangement.Center, Alignment.CenterHorizontally) {
                 shown?.let { Text(it.title, style = Type.title) }
@@ -428,7 +524,8 @@ fun PlayerScreen(initial: Route) {
                 Spacer(Modifier.height(22.dp))
                 val em = remember(problem) { ScreenMemory() }
                 Buttons(gap = 12.dp) {
-                    Pill(em, "retry", stringResource(R.string.retry), { engine.retry() }, initial = true)
+                    offered?.let { s -> Pill(em, "instead", stringResource(R.string.backup_offer, s.channel.title), { scope.launch { use(s) } }, icon = Ph.Swap) }
+                    Pill(em, "retry", stringResource(R.string.retry), { broken.clear(); down.clear(); engine.retry() }, initial = true)
                     if (live) Pill(em, "next", stringResource(R.string.next), { zap(1) }, icon = Ph.Next)
                     Pill(em, "back", stringResource(R.string.back), { nav.pop() })
                 }
@@ -452,12 +549,15 @@ fun PlayerScreen(initial: Route) {
                         Key(m, "back10", span(10), { engine.shift(-10_000) }, icon = Ph.Rewind)
                         Key(m, "on10", span(10), { engine.shift(10_000) }, icon = Ph.Skip)
                         if (!Hand.touch && gone) Key(m, "live", stringResource(R.string.back_to_live), { engine.toLive() }, icon = Ph.Next)
+                        if (stand != null) Pill(m, "original", stringResource(R.string.backup_return, c.title), { original(); touched++ }, icon = Ph.Again)
                         app.lastChannel(c)?.let { Key(m, "last", stringResource(R.string.last_channel), ::jumpBack, icon = Ph.Swap) }
                         Key(m, "multi", stringResource(R.string.multiview), { nav.replaceTop(Route.Multi(listOf(Pick(c)))) }, icon = Ph.Grid)
                         if (Hand.touch) {
                             if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Key(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Ph.List)
                             Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                         }
+                        if (recording != null) Key(m, "record", stringResource(R.string.record_stop), { app.scope.launch { app.keeper.end(recording) }; touched++ }, icon = Ph.Stop)
+                        else if (recordable && !kid && !engine.soundOnly && !engine.opening) Key(m, "record", stringResource(R.string.record), { scope.launch { ends = streamed?.let { kotlinx.coroutines.withTimeoutOrNull(1500) { current(it) } }?.stop; panel = Panel.RECORD } }, icon = Ph.Record)
                         ShapePill(m) { touched++ }
                         if (Hand.touch) Key(m, "share", stringResource(R.string.play_on_tv), { panel = Panel.SHARE }, icon = Ph.Cast)
                         SleepPill(m)
@@ -501,6 +601,15 @@ fun PlayerScreen(initial: Route) {
             Panel.SHARE -> {
                 val playing = stringResource(R.string.playing_on)
                 SharePanel(m, Modifier.align(Alignment.CenterEnd), { route.handed(player.currentPosition) }) { tv -> app.notice.value = playing.format(tv); nav.pop() }
+            }
+            Panel.RECORD -> streamed?.let {
+                val now = remember { System.currentTimeMillis() }
+                Column(Modifier.align(Alignment.CenterEnd).padding(26.dp).width(320.dp).glass(tone = .42f).verticalScroll(rememberScrollState()).padding(20.dp), Arrangement.spacedBy(5.dp)) {
+                    Text(stringResource(R.string.record), Modifier.padding(bottom = 6.dp), style = Type.row)
+                    val end = ends
+                    if (end != null) TrackRow(m, "end", stringResource(R.string.record_until, clock(end)), false, true) { panel = Panel.NONE; record(end + LATER) }
+                    for (n in listOf(30, 60, 120, 180)) TrackRow(m, "r$n", minutes(n), false, end == null && n == 30) { panel = Panel.NONE; record(now + n * 60_000L) }
+                }
             }
             Panel.CHANNELS -> (route as? Route.Channel)?.let { r ->
                 Box(Modifier.fillMaxHeight().padding(start = 26.dp, top = 26.dp, bottom = 26.dp).width(370.dp).glass(tone = .42f).padding(horizontal = 4.dp)) {
@@ -658,13 +767,13 @@ private data class Open(val panel: Panel, val number: Int)
 /** Panels come from the edge they sit on and leave the same way, a little faster. */
 private fun enterFor(p: Panel): EnterTransition = when (p) {
     Panel.CHANNELS -> slideInHorizontally(tween(260, easing = Settle)) { -it / 5 }
-    Panel.TRACKS, Panel.SHARE -> slideInHorizontally(tween(260, easing = Settle)) { it / 5 }
+    Panel.TRACKS, Panel.SHARE, Panel.RECORD -> slideInHorizontally(tween(260, easing = Settle)) { it / 5 }
     else -> slideInVertically(tween(260, easing = Settle)) { it / 12 }
 } + fadeIn(tween(180))
 
 private fun exitFor(p: Panel): ExitTransition = when (p) {
     Panel.CHANNELS -> slideOutHorizontally(tween(180)) { -it / 5 }
-    Panel.TRACKS, Panel.SHARE -> slideOutHorizontally(tween(180)) { it / 5 }
+    Panel.TRACKS, Panel.SHARE, Panel.RECORD -> slideOutHorizontally(tween(180)) { it / 5 }
     else -> slideOutVertically(tween(180)) { it / 12 }
 } + fadeOut(tween(160))
 

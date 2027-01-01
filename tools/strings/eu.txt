@@ -572,3 +572,41 @@ h_numbers_tv|Idatzi kanalaren zenbakia urrutiko agintean eta Stream hara aldatuk
 h_shape_tv|Marra beltzak edo irudi zapaldua? Aldatu doitu, handitu eta luzatu artean.
 h_lag|Soinua edo azpitituluak ez datoz bat
 h_lag_tv|«Audioa eta azpitituluak» atalean, aurreratu edo atzeratu bietako edozein.
+backup|Kanal batek funtzionatzeari uzten badio
+backup_desc|Stream-ek kanal bera bilatzen du beste kalitate batean edo beste iturri batean
+backup_lower|Probatu lehenik kalitate baxuagoa
+backup_higher|Probatu lehenik kalitate altuagoa
+backup_off|Ez egin ezer
+backup_now|%1$s ez dabil. %2$s ikusten ari zara
+backup_return|Itzuli hona: %s
+backup_offer|Ikusi %s
+kept|Deskargak eta grabazioak
+kept_desc|Gailu honetan gordetako filmak eta kanalen grabazioak
+kept_films|Deskargak
+kept_recordings|Grabazioak
+kept_saving|Deskargatzen
+kept_recording|Grabatzen
+kept_none|Oraindik ez dago ezer. Deskargatu film edo atal bat bere orritik mugikorrean, edo grabatu kanal bat ikusten ari zarela edo gidatik.
+kept_waiting|Zain
+kept_where|Gorde hemen
+kept_where_desc|Grabazioek 2 eta 4 GB artean hartzen dute orduko. USB unitate batek leku gehiago ematen dio telebistari.
+kept_free|%s libre
+kept_gone|%s gailu honetatik ezabatu?
+keep|Deskargatu
+saved|Deskargatuta
+save_season|Deskargatu %d. denboraldia
+save_started|Deskargatzen. Amaitzean, Nire fitxategiak atalean aurkituko duzu.
+save_nowhere|Ez dago gordetzeko biltegirik
+record|Grabatu
+record_stop|Gelditu grabazioa
+record_until|Amaiera: %s
+record_started|Grabatzen. Amaitzean, Nire fitxategiak atalean aurkituko duzu.
+record_planned|Grabatuko da. Utzi gailua piztuta eta konektatuta.
+record_off|Ez da grabatuko
+record_one|Iturri honek konexio bakarra onartzen du: grabatzen ari den bitartean, kanal bera baino ezin duzu ikusi.
+remind|Gogorarazi
+h_record_tv|Botoi honek ikusten ari zarena grabatzen du. Saioa geroago bada, aukeratu gidan.
+h_save_ph|Botoi honek film bat edo atalak mugikorrean gordetzen ditu, internetik gabe ikusteko.
+h_backup_tv|Kanal batek funtzionatzeari uzten badio, Stream kanal berera aldatzen da beste kalitate batean edo beste iturri batean, eta jakinarazten dizu. Hemen aukeratzen duzu zer probatu lehenik.
+h_radio|Irratia pantaila itzalita
+h_radio_ph|Jarri irrati bat eta itzali pantaila: entzuten jarraituko duzu. Pausatu blokeo-pantailatik edo entzungailuetatik.

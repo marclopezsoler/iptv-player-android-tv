@@ -37,6 +37,7 @@ import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.MOST_VIEWERS
 import xyz.marclopez.stream.catalog.Profile
+import xyz.marclopez.stream.catalog.BackupOrder
 import xyz.marclopez.stream.catalog.isFor
 import xyz.marclopez.stream.source.Kind
 import kotlinx.coroutines.launch
@@ -169,6 +170,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                 Setting(m, "at$k", stringResource(n), refresh.problems[k]?.let { problemText(it) + " " + age } ?: age, stringResource(R.string.edit_categories)) { nav.push(Route.Categories(k)) }
             }
             if (p.login == Login.FILES) Setting(m, "places", stringResource(R.string.places), null) { nav.push(Route.Places(p.id)) }
+            if (!LocalKid.current) Setting(m, "kept", stringResource(R.string.kept), stringResource(R.string.kept_desc), "", icon = Ph.Save) { nav.push(Route.Kept) }
             Setting(m, "lists", stringResource(R.string.my_lists), null, if (lists.isEmpty()) "" else "${lists.size}") { nav.push(Route.Lists()) }
             if (hidden.isNotEmpty()) Setting(m, "hidden", stringResource(R.string.hidden_channels), null, "${hidden.size}") { nav.push(Route.Hidden) }
         },
@@ -180,6 +182,9 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 }
             Setting(m, "colour", stringResource(R.string.subtitle_colour), null, stringResource(SUB_COLOURS[prefs.subColour].first)) { prefs.subColour = (prefs.subColour + 1) % SUB_COLOURS.size }
             Setting(m, "shape", stringResource(R.string.picture_shape), null, stringResource(SHAPES[prefs.shape].first)) { prefs.shape = (prefs.shape + 1) % SHAPES.size }
+            val backup = stringResource(R.string.backup); val backupNote = stringResource(R.string.backup_desc)
+            val orders = listOf(BackupOrder.LOWER to R.string.backup_lower, BackupOrder.HIGHER to R.string.backup_higher, BackupOrder.OFF to R.string.backup_off).map { (o, t) -> Option(o.name, stringResource(t)) }
+            if (Kind.LIVE in p.login.kinds) Setting(m, "backup", backup, backupNote, orders.first { it.key == prefs.backup.name }.label) { nav.push(Route.Choose(backup, orders, prefs.backup.name, note = backupNote) { prefs.backup = BackupOrder.valueOf(it) }) }
             if (!Hand.touch) Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), on = prefs.matchRate) { prefs.matchRate = !prefs.matchRate }
             if (!Hand.phone) Setting(m, "preview", stringResource(R.string.live_preview), null, on = prefs.livePreview) { prefs.livePreview = !prefs.livePreview }
             if (!Hand.touch) Setting(m, "phones", stringResource(R.string.play_from_phone), null, LocalApp.current.nearby.trusted.size.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Phones) }

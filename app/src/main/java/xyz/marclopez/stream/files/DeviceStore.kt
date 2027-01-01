@@ -144,3 +144,6 @@ fun isFilm(type: String?, name: String?): Boolean {
     val ext = name?.let(Shelver::extension)
     return ext !in setOf("m3u", "m3u8") && (ext in Shelver.video || (type != null && type.startsWith("video/") && "mpegurl" !in type))
 }
+
+/** Where Stream may save films without asking anybody: its own folder on the device, and on each drive in it. */
+fun keptRoots(context: Context): List<java.io.File> = context.getExternalFilesDirs(null).filterNotNull().filter { Environment.getExternalStorageState(it) == Environment.MEDIA_MOUNTED }.map { java.io.File(it, "Stream") }

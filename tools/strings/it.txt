@@ -572,3 +572,41 @@ h_numbers_tv|Scrivi il numero di un canale con il telecomando e Stream passa a q
 h_shape_tv|Bande nere o immagine schiacciata? Passa tra adatta, ingrandisci e allarga.
 h_lag|Audio o sottotitoli fuori tempo
 h_lag_tv|In «Audio e sottotitoli», anticipa o ritarda l’uno o gli altri.
+backup|Se un canale smette di funzionare
+backup_desc|Stream cerca lo stesso canale in un’altra qualità o in un’altra fonte
+backup_lower|Prova prima una qualità più bassa
+backup_higher|Prova prima una qualità più alta
+backup_off|Non fare nulla
+backup_now|%1$s non funziona. Stai guardando %2$s
+backup_return|Torna a %s
+backup_offer|Guarda %s
+kept|Download e registrazioni
+kept_desc|Film salvati su questo dispositivo e registrazioni di canali
+kept_films|Download
+kept_recordings|Registrazioni
+kept_saving|Download in corso
+kept_recording|Registrazione in corso
+kept_none|Ancora niente qui. Scarica un film o un episodio dalla sua pagina su un telefono, oppure registra un canale mentre lo guardi o dalla guida.
+kept_waiting|In attesa
+kept_where|Salva su
+kept_where_desc|Le registrazioni occupano circa 2-4 GB all’ora. Un’unità USB dà più spazio alla TV.
+kept_free|%s liberi
+kept_gone|Eliminare %s da questo dispositivo?
+keep|Scarica
+saved|Scaricato
+save_season|Scarica la stagione %d
+save_started|Download in corso. Al termine lo trovi in I miei file.
+save_nowhere|Non c’è nessuna memoria su cui salvare
+record|Registra
+record_stop|Interrompi registrazione
+record_until|Fino alle %s
+record_started|Registrazione in corso. Al termine la trovi in I miei file.
+record_planned|Verrà registrato. Lascia il dispositivo acceso e connesso.
+record_off|Non verrà registrato
+record_one|Questa fonte consente una sola connessione: mentre registra, puoi guardare solo lo stesso canale.
+remind|Ricordamelo
+h_record_tv|Questo pulsante registra quello che stai guardando. Se il programma è più tardi, sceglilo nella guida.
+h_save_ph|Questo pulsante salva un film o degli episodi sul telefono, per guardarli senza internet.
+h_backup_tv|Se un canale smette di funzionare, Stream passa allo stesso in un’altra qualità o in un’altra fonte, e ti avvisa. Qui scegli che cosa prova prima.
+h_radio|Radio a schermo spento
+h_radio_ph|Avvia una stazione e spegni lo schermo: continua a suonare. Mettila in pausa dalla schermata di blocco o dalle cuffie.

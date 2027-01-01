@@ -572,3 +572,41 @@ h_numbers_tv|Tast nummeret til en kanal på fjernkontrollen, så bytter Stream t
 h_shape_tv|Svarte striper eller flatt bilde? Bytt mellom tilpass, zoom og strekk.
 h_lag|Lyd eller undertekster i utakt
 h_lag_tv|Under «Lyd og undertekster» kan du flytte begge tidligere eller senere.
+backup|Hvis en kanal slutter å virke
+backup_desc|Stream ser etter den samme kanalen i en annen kvalitet eller fra en annen kilde
+backup_lower|Prøv lavere kvalitet først
+backup_higher|Prøv høyere kvalitet først
+backup_off|Ikke gjør noe
+backup_now|%1$s virker ikke. Du ser nå på %2$s
+backup_return|Tilbake til %s
+backup_offer|Se %s
+kept|Nedlastinger og opptak
+kept_desc|Filmer lagret på denne enheten og opptak av kanaler
+kept_films|Nedlastinger
+kept_recordings|Opptak
+kept_saving|Laster ned
+kept_recording|Tar opp
+kept_none|Ingenting her ennå. Last ned en film eller en episode fra siden dens på en telefon, eller ta opp en kanal mens du ser på den eller fra TV-guiden.
+kept_waiting|Venter
+kept_where|Lagre på
+kept_where_desc|Opptak tar omtrent 2 til 4 GB i timen. En USB-stasjon gir TV-en mer plass.
+kept_free|%s ledig
+kept_gone|Slette %s fra denne enheten?
+keep|Last ned
+saved|Lastet ned
+save_season|Last ned sesong %d
+save_started|Laster ned. Du finner det under Mine filer når det er ferdig.
+save_nowhere|Det finnes ingen lagringsplass å lagre på
+record|Ta opp
+record_stop|Stopp opptaket
+record_until|Til %s
+record_started|Tar opp. Du finner det under Mine filer når det er ferdig.
+record_planned|Det blir tatt opp. La enheten være på og tilkoblet.
+record_off|Det blir ikke tatt opp
+record_one|Denne kilden tillater én tilkobling: Mens den tar opp, kan du bare se på den samme kanalen.
+remind|Minn meg på det
+h_record_tv|Denne knappen tar opp det du ser på. Et program som kommer senere, velger du i TV-guiden.
+h_save_ph|Denne knappen lagrer en film eller episoder på telefonen, så du kan se uten internett.
+h_backup_tv|Hvis en kanal slutter å virke, bytter Stream til den samme i en annen kvalitet eller fra en annen kilde, og sier fra til deg. Her velger du hva som prøves først.
+h_radio|Radio med skjermen av
+h_radio_ph|Start en stasjon og slå av skjermen: Den spiller videre. Sett den på pause fra låseskjermen eller hodetelefonene.

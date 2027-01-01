@@ -572,3 +572,41 @@ h_numbers_tv|Na daljincu vtipkajte številko kanala in Stream preklopi nanj. Z O
 h_shape_tv|Črni pasovi ali sploščena slika? Preklapljajte med prilagodi, povečaj in raztegni.
 h_lag|Zvok ali podnapisi niso usklajeni
 h_lag_tv|Pod »Zvok in podnapisi« premaknite eno ali drugo prej ali pozneje.
+backup|Če kanal neha delovati
+backup_desc|Stream poišče isti kanal v drugi kakovosti ali iz drugega vira
+backup_lower|Najprej poskusi nižjo kakovost
+backup_higher|Najprej poskusi višjo kakovost
+backup_off|Ne naredi ničesar
+backup_now|%1$s ne deluje. Gledate %2$s
+backup_return|Nazaj na kanal %s
+backup_offer|Glej %s
+kept|Prenosi in posnetki
+kept_desc|Filmi, shranjeni v tej napravi, in posnetki kanalov
+kept_films|Prenosi
+kept_recordings|Posnetki
+kept_saving|Prenašanje
+kept_recording|Snemanje
+kept_none|Tukaj še ni ničesar. Prenesite film ali epizodo z njegove strani v telefonu ali posnemite kanal med gledanjem ali iz sporeda.
+kept_waiting|Čaka
+kept_where|Shrani na
+kept_where_desc|Posnetki zasedejo približno 2 do 4 GB na uro. Pogon USB da televizorju več prostora.
+kept_free|Prosto: %s
+kept_gone|Želite izbrisati %s iz te naprave?
+keep|Prenesi
+saved|Preneseno
+save_season|Prenesi sezono %d
+save_started|Prenašanje. Ko bo končano, ga najdete v razdelku Moje datoteke.
+save_nowhere|Ni shrambe, kamor bi lahko shranili
+record|Snemaj
+record_stop|Ustavi snemanje
+record_until|Do %s
+record_started|Snemanje. Ko bo končano, ga najdete v razdelku Moje datoteke.
+record_planned|Oddaja bo posneta. Napravo pustite vklopljeno in povezano.
+record_off|Oddaja ne bo posneta
+record_one|Ta vir dovoljuje eno povezavo: med snemanjem lahko gledate samo isti kanal.
+remind|Opomni me
+h_record_tv|Ta gumb snema to, kar gledate. Poznejšo oddajo izberite v sporedu.
+h_save_ph|Ta gumb shrani film ali epizode v telefon, za ogled brez interneta.
+h_backup_tv|Če kanal neha delovati, Stream preklopi na istega v drugi kakovosti ali iz drugega vira in vam to pove. Tukaj izberete, kaj poskusi najprej.
+h_radio|Radio z izklopljenim zaslonom
+h_radio_ph|Zaženite postajo in izklopite zaslon: igra naprej. Začasno jo ustavite na zaklenjenem zaslonu ali s slušalkami.

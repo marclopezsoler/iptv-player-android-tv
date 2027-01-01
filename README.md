@@ -62,6 +62,10 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - **Export and import**: take everything to a new device before you get rid of the old one: sources with their logins, favourites, lists, history and settings. Straight over your Wi-Fi, or as a file encrypted with your password; [how](#move-to-another-device)
 - **Viewers**: several people on one device, each with their own favourites, lists, history and reminders. Lock any of them with a PIN. Nothing changes until you add somebody; [how it works](#viewers)
 - **My files**: play your own films and series from a computer or NAS at home, from the phone or TV itself, or from a USB drive, and share them between your devices; [how to set it up](#my-files)
+- **Record live TV**: press Record while you watch, or choose a programme in the guide and it records by itself, even with Stream closed; [what to know](#downloads-and-recordings)
+- **Downloads**: on a phone or tablet, save films and episodes to watch without internet; [what to know](#downloads-and-recordings)
+- **Backup channel**: if a channel stops working, Stream switches to the same one in another quality or from another source, says so, and offers the way back. It tries lower quality first; change that or turn it off in Settings > Playback
+- **Radio with the screen off**: on a phone or tablet a station keeps playing, with pause and play on the lock screen and your headphones
 - **PIN lock**: choose what needs a PIN, from a whole category to a single film, series or channel. One PIN opens everything, and leaving the app locks it again. Off by default; [how it works](#pin-lock)
 - **Favourites on every screen**: Films, Series and Live each start with their own
 - **Play on TV**: send what you are watching on the phone to Stream on the TV. If the TV is already playing something, the phone says so, and you choose to play yours instead or beside it in multiview; then the TV asks too. In the TV's Settings you can also let it do either without asking. Back leads to the page of what you sent
@@ -156,6 +160,7 @@ A new device greets you with a ball in 3D glasses beside the menu. Press it for 
 
 - **It takes you there.** The app opens the real screen, darkens the rest and rings the button it is talking about. For keys nobody finds alone, such as holding OK for the last channel, it waits until you try.
 - **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. For a child, nothing that needs Settings. The app looks at the catalogue on the device and asks nobody.
+- **New in 3.3:** steps about recording, downloads and the radio with the screen off (on a phone), and what happens if a channel stops working.
 - **New in 3.2:** steps about channel numbers (on the TV), the picture shape, and sound or subtitles that are out of step.
 - **New in 3.1.1:** a topic about viewers, with the PIN, viewers for kids, sources for some viewers only, who is who and "Open Stream as", and a step about updating by itself. If the ball has already left your menu, find them in Settings > Help.
 - **Once per device.** After the tour, or if you say no, the ball leaves the menu for good. It stays in Settings > Help, with every topic, as often as you like.
@@ -334,6 +339,19 @@ Open a folder in Settings > Folders and drives and turn on "Share with my device
 - **A folder on a computer**: your devices get its address and connect to the computer themselves. Stream asks separately whether to send the login too. A login that was sent cannot be taken back, only changed on the computer.
 - The PIN lock of one device does not count on another.
 - Unpairing a device, or turning sharing off, ends its access to the files here at once. The folder leaves its list when the two next connect.
+
+## Downloads and recordings
+
+Settings > Downloads and recordings lists everything Stream has saved or is about to save. There you can play, stop or delete it, and choose where it goes: this device or a USB drive. What is ready also appears in My files.
+
+- **The device must stay on and connected** while something records. A phone with its screen off is fine. Many TVs cut everything when you switch them off, and then nothing is recorded.
+- **A planned recording** starts a minute before the programme and ends three minutes after it, since channels are rarely on time.
+- **One connection?** If your account allows only one, you can watch the channel that is being recorded, and nothing else from that source until it ends. A download waits while you watch and then goes on.
+- **Space:** about 2 to 4 GB an hour in HD. Stream stops before the device is full.
+- **What can't be recorded:** copy-protected channels, and those that send picture and sound as separate streams, as some free ones do.
+- **The files belong to the app:** uninstalling Stream deletes them. They are not synced, exported or shared with your other devices, and nothing behind the PIN can be saved.
+
+Save only what you have the right to copy. Some providers do not allow it.
 
 ## PIN lock
 

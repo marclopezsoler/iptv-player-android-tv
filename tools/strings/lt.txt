@@ -572,3 +572,41 @@ h_numbers_tv|Pulteliu surinkite kanalo numerį ir „Stream“ jį įjungs. Su O
 h_shape_tv|Juodos juostos ar suplotas vaizdas? Rinkitės pritaikyti, priartinti arba ištempti.
 h_lag|Garsas ar subtitrai nesutampa
 h_lag_tv|Skiltyje „Garsas ir subtitrai“ paankstinkite arba pavėlinkite bet kurį iš jų.
+backup|Jei kanalas nustoja veikti
+backup_desc|„Stream“ ieško to paties kanalo kitos kokybės arba iš kito šaltinio
+backup_lower|Pirma bandyti žemesnę kokybę
+backup_higher|Pirma bandyti aukštesnę kokybę
+backup_off|Nieko nedaryti
+backup_now|%1$s neveikia. Žiūrite %2$s
+backup_return|Grįžti į %s
+backup_offer|Žiūrėti %s
+kept|Atsisiuntimai ir įrašai
+kept_desc|Šiame įrenginyje išsaugoti filmai ir kanalų įrašai
+kept_films|Atsisiuntimai
+kept_recordings|Įrašai
+kept_saving|Atsisiunčiama
+kept_recording|Įrašoma
+kept_none|Čia dar nieko nėra. Atsisiųskite filmą ar seriją iš jų puslapio telefone arba įrašykite kanalą žiūrėdami ar iš TV programos.
+kept_waiting|Laukiama
+kept_where|Kur išsaugoti
+kept_where_desc|Įrašai užima apie 2–4 GB per valandą. USB diskas televizoriui suteikia daugiau vietos.
+kept_free|Laisva: %s
+kept_gone|Ištrinti %s iš šio įrenginio?
+keep|Atsisiųsti
+saved|Atsisiųsta
+save_season|Atsisiųsti %d sezoną
+save_started|Atsisiunčiama. Kai bus baigta, rasite skiltyje „Mano failai“.
+save_nowhere|Nėra saugyklos, kurioje būtų galima išsaugoti
+record|Įrašyti
+record_stop|Stabdyti įrašymą
+record_until|Iki %s
+record_started|Įrašoma. Kai bus baigta, rasite skiltyje „Mano failai“.
+record_planned|Bus įrašyta. Palikite įrenginį įjungtą ir prijungtą prie tinklo.
+record_off|Nebus įrašyta
+record_one|Šis šaltinis leidžia vieną ryšį: kol įrašoma, galite žiūrėti tik tą patį kanalą.
+remind|Priminti man
+h_record_tv|Šis mygtukas įrašo tai, ką žiūrite. Vėlesnę laidą pasirinkite TV programoje.
+h_save_ph|Šis mygtukas išsaugo filmą ar serijas telefone, kad galėtumėte žiūrėti be interneto.
+h_backup_tv|Jei kanalas nustoja veikti, „Stream“ perjungia į tą patį kitos kokybės arba iš kito šaltinio ir jums praneša. Čia pasirenkate, ką bandyti pirmiausia.
+h_radio|Radijas išjungus ekraną
+h_radio_ph|Paleiskite stotį ir išjunkite ekraną: ji gros toliau. Pristabdykite užrakinimo ekrane arba ausinėmis.

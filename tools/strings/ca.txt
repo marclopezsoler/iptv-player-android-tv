@@ -572,3 +572,41 @@ h_numbers_tv|Escriu el número d’un canal amb el comandament i Stream hi canvi
 h_shape_tv|Franges negres o imatge aixafada? Canvia entre ajustar, ampliar i estirar.
 h_lag|So o subtítols desacompassats
 h_lag_tv|A «Àudio i subtítols», avança o endarrereix qualsevol dels dos.
+backup|Si un canal deixa de funcionar
+backup_desc|Stream busca el mateix canal en una altra qualitat o en una altra font
+backup_lower|Prova primer una qualitat més baixa
+backup_higher|Prova primer una qualitat més alta
+backup_off|No facis res
+backup_now|%1$s no funciona. Estàs mirant %2$s
+backup_return|Torna a %s
+backup_offer|Mira %s
+kept|Baixades i enregistraments
+kept_desc|Pel·lícules desades en aquest dispositiu i enregistraments de canals
+kept_films|Baixades
+kept_recordings|Enregistraments
+kept_saving|S’està baixant
+kept_recording|S’està enregistrant
+kept_none|Encara no hi ha res. Baixa una pel·lícula o un episodi des de la seva fitxa en un mòbil, o enregistra un canal mentre el mires o des de la guia.
+kept_waiting|En espera
+kept_where|Desa a
+kept_where_desc|Els enregistraments ocupen entre 2 i 4 GB per hora. Una unitat USB dona més espai a la tele.
+kept_free|%s lliures
+kept_gone|Vols suprimir %s d’aquest dispositiu?
+keep|Baixa
+saved|Baixat
+save_season|Baixa la temporada %d
+save_started|S’està baixant. Quan acabi, ho trobaràs a Els meus fitxers.
+save_nowhere|No hi ha cap emmagatzematge on desar
+record|Enregistra
+record_stop|Atura l’enregistrament
+record_until|Fins a les %s
+record_started|S’està enregistrant. Quan acabi, ho trobaràs a Els meus fitxers.
+record_planned|S’enregistrarà. Deixa el dispositiu encès i connectat.
+record_off|No s’enregistrarà
+record_one|Aquesta font només permet una connexió: mentre enregistra, només pots mirar aquell mateix canal.
+remind|Recorda-m’ho
+h_record_tv|Aquest botó enregistra el que estàs mirant. Si el programa és més tard, tria’l a la guia.
+h_save_ph|Aquest botó desa una pel·lícula o episodis al mòbil, per mirar-los sense internet.
+h_backup_tv|Si un canal deixa de funcionar, Stream canvia al mateix en una altra qualitat o en una altra font, i t’avisa. Aquí tries què prova primer.
+h_radio|Ràdio amb la pantalla apagada
+h_radio_ph|Posa una emissora i apaga la pantalla: continua sonant. Posa-la en pausa des de la pantalla de bloqueig o els auriculars.

@@ -572,3 +572,41 @@ h_numbers_tv|Ketik nomor saluran di remote dan Stream pindah ke sana. Dengan OK 
 h_shape_tv|Ada bilah hitam atau gambar gepeng? Ganti antara paskan, perbesar, dan rentangkan.
 h_lag|Suara atau subtitel tidak pas
 h_lag_tv|Di “Audio dan subtitel”, geser salah satunya lebih awal atau lebih lambat.
+backup|Jika channel berhenti berfungsi
+backup_desc|Stream mencari channel yang sama dalam kualitas lain atau dari sumber lain
+backup_lower|Coba kualitas lebih rendah dulu
+backup_higher|Coba kualitas lebih tinggi dulu
+backup_off|Jangan lakukan apa pun
+backup_now|%1$s tidak berfungsi. Anda sedang menonton %2$s
+backup_return|Kembali ke %s
+backup_offer|Tonton %s
+kept|Unduhan dan rekaman
+kept_desc|Film yang disimpan di perangkat ini dan rekaman channel
+kept_films|Unduhan
+kept_recordings|Rekaman
+kept_saving|Mengunduh
+kept_recording|Merekam
+kept_none|Belum ada apa-apa di sini. Unduh film atau episode dari halamannya di ponsel, atau rekam channel saat menontonnya atau dari jadwal.
+kept_waiting|Menunggu
+kept_where|Simpan ke
+kept_where_desc|Rekaman memakai sekitar 2 sampai 4 GB per jam. Drive USB memberi TV lebih banyak ruang.
+kept_free|%s kosong
+kept_gone|Hapus %s dari perangkat ini?
+keep|Unduh
+saved|Sudah diunduh
+save_season|Unduh musim %d
+save_started|Mengunduh. Jika sudah selesai, Anda bisa menemukannya di File saya.
+save_nowhere|Tidak ada penyimpanan yang bisa dipakai
+record|Rekam
+record_stop|Berhenti merekam
+record_until|Sampai %s
+record_started|Merekam. Jika sudah selesai, Anda bisa menemukannya di File saya.
+record_planned|Ini akan direkam. Biarkan perangkat menyala dan terhubung ke internet.
+record_off|Ini tidak akan direkam
+record_one|Sumber ini hanya mengizinkan satu koneksi: selama merekam, Anda hanya bisa menonton channel yang sama.
+remind|Ingatkan saya
+h_record_tv|Tombol ini merekam yang sedang Anda tonton. Untuk acara yang tayang nanti, pilih di jadwal.
+h_save_ph|Tombol ini menyimpan film atau episode di ponsel Anda, untuk ditonton tanpa internet.
+h_backup_tv|Jika channel berhenti berfungsi, Stream beralih ke channel yang sama dalam kualitas lain atau dari sumber lain, dan memberi tahu Anda. Di sini Anda memilih apa yang dicoba lebih dulu.
+h_radio|Radio dengan layar mati
+h_radio_ph|Putar stasiun lalu matikan layar: radio tetap menyala. Jeda dari layar kunci atau headphone Anda.

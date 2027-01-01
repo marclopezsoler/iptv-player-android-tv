@@ -572,3 +572,41 @@ h_numbers_tv|Type a channel’s number on the remote and Stream switches to it. 
 h_shape_tv|Black bars or a squashed picture? Change between fit, zoom and stretch.
 h_lag|Sound or subtitles out of step
 h_lag_tv|Under “Audio and subtitles”, move either one earlier or later.
+backup|If a channel stops working
+backup_desc|Stream looks for the same channel in another quality or from another source
+backup_lower|Try lower quality first
+backup_higher|Try higher quality first
+backup_off|Do nothing
+backup_now|%1$s is not working. You are watching %2$s
+backup_return|Back to %s
+backup_offer|Watch %s
+kept|Downloads and recordings
+kept_desc|Films saved on this device and recordings of channels
+kept_films|Downloads
+kept_recordings|Recordings
+kept_saving|Downloading
+kept_recording|Recording
+kept_none|Nothing here yet. Download a film or an episode from its page on a phone, or record a channel while you watch it or from the guide.
+kept_waiting|Waiting
+kept_where|Save to
+kept_where_desc|Recordings take about 2 to 4 GB an hour. A USB drive gives a TV more room.
+kept_free|%s free
+kept_gone|Delete %s from this device?
+keep|Download
+saved|Downloaded
+save_season|Download season %d
+save_started|Downloading. You find it under My files when it is done.
+save_nowhere|There is no storage to save to
+record|Record
+record_stop|Stop recording
+record_until|Until %s
+record_started|Recording. You find it under My files when it is done.
+record_planned|It will be recorded. Leave the device on and connected.
+record_off|It will not be recorded
+record_one|This source allows one connection: while it records, you can only watch the same channel.
+remind|Remind me
+h_record_tv|This button records what you are watching. For a programme that comes later, choose it in the guide.
+h_save_ph|This button saves a film or episodes on your phone, to watch without internet.
+h_backup_tv|If a channel stops working, Stream switches to the same one in another quality or from another source, and tells you. Here you choose what it tries first.
+h_radio|Radio with the screen off
+h_radio_ph|Start a station and turn the screen off: it keeps playing. Pause it from the lock screen or your headphones.

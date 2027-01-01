@@ -572,3 +572,41 @@ h_numbers_tv|Scrie numărul unui canal de pe telecomandă și Stream trece pe el
 h_shape_tv|Benzi negre sau imagine turtită? Alege între potrivire, mărire și întindere.
 h_lag|Sunet sau subtitrări decalate
 h_lag_tv|La „Audio și subtitrări”, mută oricare dintre ele mai devreme sau mai târziu.
+backup|Dacă un canal nu mai funcționează
+backup_desc|Stream caută același canal la altă calitate sau în altă sursă
+backup_lower|Încearcă întâi o calitate mai mică
+backup_higher|Încearcă întâi o calitate mai mare
+backup_off|Nu face nimic
+backup_now|%1$s nu funcționează. Te uiți la %2$s
+backup_return|Înapoi la %s
+backup_offer|Vezi %s
+kept|Descărcări și înregistrări
+kept_desc|Filme salvate pe acest dispozitiv și înregistrări de pe canale
+kept_films|Descărcări
+kept_recordings|Înregistrări
+kept_saving|Se descarcă
+kept_recording|Se înregistrează
+kept_none|Încă nu e nimic aici. Descarcă un film sau un episod din pagina lui, pe un telefon, sau înregistrează un canal în timp ce te uiți ori din ghid.
+kept_waiting|În așteptare
+kept_where|Salvează pe
+kept_where_desc|Înregistrările ocupă cam 2-4 GB pe oră. O unitate USB îi dă televizorului mai mult spațiu.
+kept_free|%s liberi
+kept_gone|Ștergi %s de pe acest dispozitiv?
+keep|Descarcă
+saved|Descărcat
+save_season|Descarcă sezonul %d
+save_started|Se descarcă. Când e gata, găsești descărcarea în Fișierele mele.
+save_nowhere|Nu există niciun spațiu de stocare pentru salvare
+record|Înregistrează
+record_stop|Oprește înregistrarea
+record_until|Până la %s
+record_started|Se înregistrează. Când e gata, găsești înregistrarea în Fișierele mele.
+record_planned|Se va înregistra. Lasă dispozitivul pornit și conectat.
+record_off|Nu se va înregistra
+record_one|Această sursă permite o singură conexiune: cât timp înregistrează, poți urmări doar același canal.
+remind|Amintește-mi
+h_record_tv|Acest buton înregistrează ce urmărești. Dacă emisiunea e mai târziu, alege-o din ghid.
+h_save_ph|Acest buton salvează un film sau episoade pe telefon, ca să le vezi fără internet.
+h_backup_tv|Dacă un canal nu mai funcționează, Stream trece la același canal la altă calitate sau din altă sursă și te anunță. Aici alegi ce încearcă întâi.
+h_radio|Radio cu ecranul stins
+h_radio_ph|Pornește un post de radio și stinge ecranul: se aude în continuare. Pune pauză de pe ecranul de blocare sau din căști.

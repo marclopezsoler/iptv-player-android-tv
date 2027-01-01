@@ -572,3 +572,41 @@ h_numbers_tv|Skriv en kanals nummer på fjärrkontrollen så byter Stream till d
 h_shape_tv|Svarta kanter eller hoptryckt bild? Växla mellan anpassa, zooma och sträck ut.
 h_lag|Ljud eller undertexter i otakt
 h_lag_tv|Under ”Ljud och undertexter” kan du flytta båda tidigare eller senare.
+backup|Om en kanal slutar fungera
+backup_desc|Stream letar efter samma kanal i en annan kvalitet eller från en annan källa
+backup_lower|Prova lägre kvalitet först
+backup_higher|Prova högre kvalitet först
+backup_off|Gör ingenting
+backup_now|%1$s fungerar inte. Du tittar på %2$s
+backup_return|Tillbaka till %s
+backup_offer|Titta på %s
+kept|Hämtat och inspelningar
+kept_desc|Filmer som sparats på den här enheten och inspelningar av kanaler
+kept_films|Hämtat
+kept_recordings|Inspelningar
+kept_saving|Hämtas
+kept_recording|Spelas in
+kept_none|Inget här än. Hämta en film eller ett avsnitt från dess sida på en mobil, eller spela in en kanal medan du tittar eller från tablån.
+kept_waiting|Väntar
+kept_where|Spara på
+kept_where_desc|Inspelningar tar ungefär 2 till 4 GB i timmen. En USB-enhet ger tv:n mer plats.
+kept_free|%s ledigt
+kept_gone|Ta bort %s från den här enheten?
+keep|Hämta
+saved|Hämtad
+save_season|Hämta säsong %d
+save_started|Hämtas. När det är klart hittar du det under Mina filer.
+save_nowhere|Det finns inget lagringsutrymme att spara på
+record|Spela in
+record_stop|Stoppa inspelningen
+record_until|Till %s
+record_started|Spelas in. När det är klart hittar du det under Mina filer.
+record_planned|Det kommer att spelas in. Låt enheten vara på och ansluten.
+record_off|Det kommer inte att spelas in
+record_one|Den här källan tillåter en anslutning: under inspelningen kan du bara titta på samma kanal.
+remind|Påminn mig
+h_record_tv|Den här knappen spelar in det du tittar på. Om programmet kommer senare väljer du det i tablån.
+h_save_ph|Den här knappen sparar en film eller avsnitt på mobilen, så att du kan titta utan internet.
+h_backup_tv|Om en kanal slutar fungera byter Stream till samma kanal i en annan kvalitet eller från en annan källa, och säger till. Här väljer du vad som provas först.
+h_radio|Radio med skärmen avstängd
+h_radio_ph|Starta en station och stäng av skärmen: den fortsätter spela. Pausa från låsskärmen eller hörlurarna.

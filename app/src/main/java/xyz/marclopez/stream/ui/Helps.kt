@@ -64,11 +64,13 @@ val HELPS: List<Help> = listOf(
     Help("zap", "live", R.string.h_zap, Pointer(R.string.h_zap_tv, Spot.PLAY_LIVE, act = UP_DOWN), Pointer(R.string.h_zap_ph, Spot.PLAY_LIVE, "channels"), CHANNELS, always),
     Help("chlist", "live", R.string.h_chlist, Pointer(R.string.h_chlist_tv, Spot.PLAY_LIVE, act = LEFT), null, CHANNELS),
     Help("numbers", "live", R.string.h_numbers, Pointer(R.string.h_numbers_tv, Spot.PLAY_LIVE), null, CHANNELS),
+    Help("record", "live", R.string.record, Pointer(R.string.h_record_tv, Spot.PLAY_LIVE, "record"), Pointer(R.string.h_record_tv, Spot.PLAY_LIVE, "record"), CHANNELS, always),
     Help("last", "live", R.string.h_last, Pointer(R.string.h_last_tv, Spot.PLAY_LIVE, act = HOLD), Pointer(R.string.h_last_ph, Spot.PLAY_LIVE, "last"), CHANNELS, always),
     Help("station", "live", R.string.h_station, Pointer(R.string.h_station_tv, Spot.LIVE, FIRST, act = HOLD), Pointer(R.string.h_station_ph, Spot.LIVE, FIRST, act = HOLD), CHANNELS, always),
     Help("pauselive", "live", R.string.h_pauselive, Pointer(R.string.h_pauselive_tv, Spot.PLAY_LIVE, "toggle"), Pointer(R.string.h_pauselive_ph, Spot.PLAY_LIVE, "toggle"), CHANNELS),
     Help("now", "live", R.string.h_now, Pointer(R.string.h_now_tv, Spot.NOW, FIRST), Pointer(R.string.h_now_tv, Spot.NOW, FIRST), GUIDE),
     Help("remind", "live", R.string.h_remind, Pointer(R.string.h_remind_tv, Spot.GUIDE, FIRST), Pointer(R.string.h_remind_ph, Spot.GUIDE, FIRST), GUIDE, always),
+    Help("radio", "live", R.string.h_radio, null, Pointer(R.string.h_radio_ph, Spot.PLAY_LIVE), CHANNELS),
     Help("catchup", "live", R.string.h_catchup, Pointer(R.string.h_catchup_tv, Spot.STATION, "past"), Pointer(R.string.h_catchup_tv, Spot.STATION, "past"), PAST),
 
     Help("tracks", "player", R.string.h_tracks, Pointer(R.string.h_tracks_tv, Spot.PLAY_FILM, "tracks"), Pointer(R.string.h_tracks_ph, Spot.PLAY_FILM, "tracks")),
@@ -88,6 +90,7 @@ val HELPS: List<Help> = listOf(
     Help("voice", "find", R.string.h_voice, Pointer(R.string.h_voice_tv, Spot.SEARCH, "end"), Pointer(R.string.h_voice_ph, Spot.SEARCH, "end")),
     Help("similar", "find", R.string.h_similar, Pointer(R.string.h_similar_tv, Spot.TITLE), Pointer(R.string.h_similar_ph, Spot.TITLE), TITLES),
 
+    Help("save", "yours", R.string.keep, null, Pointer(R.string.h_save_ph, Spot.TITLE, "save"), TITLES, always),
     Help("fav", "yours", R.string.h_fav, Pointer(R.string.h_fav_tv, Spot.TITLE, "fav"), Pointer(R.string.h_fav_ph, Spot.TITLE, "fav")),
     Help("lists", "yours", R.string.h_lists, Pointer(R.string.h_lists_tv, Spot.TITLE, "lists"), Pointer(R.string.h_lists_tv, Spot.TITLE, "lists")),
     set("cats", "yours", R.string.h_cats, R.string.h_cats_tv, R.string.h_cats_tv, "catalogue", "at*"),
@@ -121,6 +124,7 @@ val HELPS: List<Help> = listOf(
 
     set("busy", "trouble", R.string.h_busy, R.string.h_busy_tv, R.string.h_busy_tv, "profiles", "close", XTREAM),
     set("sound", "trouble", R.string.h_sound, R.string.h_sound_tv, R.string.h_sound_tv, "playback", "decode"),
+    Help("backup", "trouble", R.string.backup, Pointer(R.string.h_backup_tv, Spot.SETTINGS, "backup", "playback"), Pointer(R.string.h_backup_tv, Spot.SETTINGS, "backup", "playback"), CHANNELS),
     Help("rate", "trouble", R.string.h_rate, Pointer(R.string.h_rate_tv, Spot.SETTINGS, "rate", "playback"), null),
     set("refresh", "trouble", R.string.h_refresh, R.string.h_refresh_tv, R.string.h_refresh_tv, "catalogue", "refresh", SOURCE),
 )
@@ -157,6 +161,6 @@ suspend fun CatalogDao.routeTo(at: Spot, h: Help, p: Profile, now: Long, load: s
 
 fun helps(has: Has, touch: Boolean): List<Help> = HELPS.filter { h ->
     val at = (if (touch) h.phone else h.tv)?.at
-    h.need in has && at != null && !(has.kid && (at == Spot.SETTINGS || h.id == "hide"))
+    h.need in has && at != null && !(has.kid && (at == Spot.SETTINGS || h.id in setOf("hide", "record", "save")))
 }
 fun tour(has: Has, touch: Boolean): List<Help> = helps(has, touch).filter { it.tour(has) }

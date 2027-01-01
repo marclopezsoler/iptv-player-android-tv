@@ -126,7 +126,7 @@ const val MOST_SUBS_DELAY = 30_000
 val SPEEDS = listOf(.75f, 1f, 1.25f, 1.5f, 2f)
 
 /** [small] is for one of several pictures at a time: less memory, and sound only when asked for. */
-class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs, private val small: Boolean = false, store: suspend (String) -> xyz.marclopez.stream.files.Store = { throw SourceException(Problem.UNAVAILABLE) }) : Player.Listener {
+class Engine(private val activity: Activity, http: OkHttpClient, private val prefs: Prefs, private val small: Boolean = false, /** Recordings that are running. Needed by every one of them, since a small picture can become the large one. */ private val tap: (Long) -> Tap?, store: suspend (String) -> xyz.marclopez.stream.files.Store = { throw SourceException(Problem.UNAVAILABLE) }) : Player.Listener {
     var playing by mutableStateOf(false); private set
     var buffering by mutableStateOf(true); private set
     var ended by mutableStateOf(false); private set
@@ -178,7 +178,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     private var subs: List<xyz.marclopez.stream.catalog.Sub> = emptyList()
     @Volatile private var mine: Set<android.net.Uri> = emptySet()
 
-    private fun source(factory: okhttp3.Call.Factory): DataSource.Factory = ResolvingDataSource.Factory({ Fork(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(factory)).createDataSource(), FileSource(files)) }) { spec ->
+    private fun source(factory: okhttp3.Call.Factory): DataSource.Factory = ResolvingDataSource.Factory({ Fork(DefaultDataSource.Factory(activity, OkHttpDataSource.Factory(factory)).createDataSource(), FileSource(files), TapSource(tap)) }) { spec ->
         // A stream may name further addresses; none of them may lead into this device.
         if (!playable(spec.uri.toString()) && spec.uri.scheme != "data" && spec.uri !in mine) throw java.io.IOException("address not allowed")
         spec
@@ -223,7 +223,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
         main.removeCallbacksAndMessages(null)
         this.urls = urls; this.live = live; this.startAt = startAt; this.subs = subs
         attempt = 0; retries = 0; started = false; generation++
-        mine = if (live) emptySet() else (urls.map { it.first } + subs.map { it.uri }).map(android.net.Uri::parse).filterTo(HashSet()) { isFile(it) || it.scheme == "content" }
+        mine = if (live) urls.map { android.net.Uri.parse(it.first) }.filterTo(HashSet(), ::isTap) else (urls.map { it.first } + subs.map { it.uri }).map(android.net.Uri::parse).filterTo(HashSet()) { isFile(it) || it.scheme == "content" }
         // Accounts often allow one connection, so the old one closes before the next opens.
         player.stop(); player.clearMediaItems(); forget()
         player.playWhenReady = true
@@ -372,6 +372,9 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
             Track(g, i, id = f.language?.takeIf { it != "und" }.orEmpty() + "|" + f.label.orEmpty(), selected = g.isTrackSelected(i), name = listOfNotNull(language, f.label?.takeIf { it != language }, codec, channels).joinToString(" · ").ifEmpty { null })
         }
     }.let { l -> if (l.count { it.id == "|" } > 1) l.mapIndexed { n, t -> if (t.id == "|") t.copy(id = "|#$n") else t } else l }
+
+    /** Shown instead of trying at all. */
+    fun refuse(why: Problem) { quiet(); opening = false; buffering = false; problem = why }
 
     private var wanted: Chosen? = null
 

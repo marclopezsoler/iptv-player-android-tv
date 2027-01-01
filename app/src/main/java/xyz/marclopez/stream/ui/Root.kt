@@ -306,6 +306,7 @@ private fun Screen(entry: Entry, profiles: List<xyz.marclopez.stream.catalog.Pro
         is Route.Some -> SomeScreen(m, r)
         is Route.Categories -> CategoriesScreen(m, r.kind)
         Route.Hidden -> HiddenScreen(m)
+        Route.Kept -> KeptScreen(m)
         Route.Phones -> PhonesScreen(m)
         Route.Sync -> SyncScreen(m)
         is Route.Lists -> ListsScreen(m, r.item)

@@ -572,3 +572,41 @@ h_numbers_tv|Kumandada bir kanalın numarasını yazın, Stream o kanala geçsin
 h_shape_tv|Siyah şeritler mi, basık görüntü mü? Sığdır, yakınlaştır ve uzat arasında geçiş yapın.
 h_lag|Ses veya altyazı uyumsuz
 h_lag_tv|“Ses ve altyazılar” altında ikisini de öne veya geriye alabilirsiniz.
+backup|Bir kanal çalışmaz olursa
+backup_desc|Stream aynı kanalı başka bir kalitede veya başka bir kaynakta arar
+backup_lower|Önce düşük kaliteyi dene
+backup_higher|Önce yüksek kaliteyi dene
+backup_off|Hiçbir şey yapma
+backup_now|%1$s çalışmıyor. Şu an izlediğiniz: %2$s
+backup_return|Geri dön: %s
+backup_offer|İzle: %s
+kept|İndirilenler ve kayıtlar
+kept_desc|Bu cihaza kaydedilen filmler ve kanal kayıtları
+kept_films|İndirilenler
+kept_recordings|Kayıtlar
+kept_saving|İndiriliyor
+kept_recording|Kaydediliyor
+kept_none|Burada henüz bir şey yok. Telefonda bir filmi veya bölümü kendi sayfasından indirin ya da bir kanalı izlerken veya yayın akışından kaydedin.
+kept_waiting|Bekliyor
+kept_where|Kayıt yeri
+kept_where_desc|Kayıtlar saatte yaklaşık 2-4 GB yer kaplar. USB sürücü, TV'ye daha fazla yer sağlar.
+kept_free|%s boş
+kept_gone|%s bu cihazdan silinsin mi?
+keep|İndir
+saved|İndirildi
+save_season|%d. sezonu indir
+save_started|İndiriliyor. Bitince Dosyalarım'da bulabilirsiniz.
+save_nowhere|Kaydedilecek bir depolama alanı yok
+record|Kaydet
+record_stop|Kaydı durdur
+record_until|Bitiş: %s
+record_started|Kaydediliyor. Bitince Dosyalarım'da bulabilirsiniz.
+record_planned|Kaydedilecek. Cihazı açık ve bağlı bırakın.
+record_off|Kaydedilmeyecek
+record_one|Bu kaynak tek bağlantıya izin veriyor: kayıt sürerken yalnızca aynı kanalı izleyebilirsiniz.
+remind|Bana hatırlat
+h_record_tv|Bu düğme izlediğiniz yayını kaydeder. Daha sonraki bir program için onu yayın akışından seçin.
+h_save_ph|Bu düğme, internetsiz izlemeniz için bir filmi veya bölümleri telefonunuza kaydeder.
+h_backup_tv|Bir kanal çalışmaz olursa Stream aynı kanalın başka bir kalitesine veya başka bir kaynağına geçer ve size haber verir. Önce neyi deneyeceğini buradan seçersiniz.
+h_radio|Ekran kapalıyken radyo
+h_radio_ph|Bir istasyon açın ve ekranı kapatın: çalmaya devam eder. Kilit ekranından veya kulaklığınızdan duraklatabilirsiniz.

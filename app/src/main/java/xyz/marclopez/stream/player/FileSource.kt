@@ -176,10 +176,10 @@ class FileSource(private val files: OpenFiles) : BaseDataSource(true) {
 }
 
 /** Own files from where they are, everything else from the network. */
-internal class Fork(private val network: DataSource, private val files: DataSource) : DataSource {
+internal class Fork(private val network: DataSource, private val files: DataSource, private val taps: DataSource) : DataSource {
     private var now: DataSource? = null
-    override fun addTransferListener(l: TransferListener) { network.addTransferListener(l); files.addTransferListener(l) }
-    override fun open(spec: DataSpec): Long = (if (isFile(spec.uri)) files else network).also { now = it }.open(spec)
+    override fun addTransferListener(l: TransferListener) { network.addTransferListener(l); files.addTransferListener(l); taps.addTransferListener(l) }
+    override fun open(spec: DataSpec): Long = (if (isFile(spec.uri)) files else if (isTap(spec.uri)) taps else network).also { now = it }.open(spec)
     override fun read(b: ByteArray, off: Int, len: Int) = now!!.read(b, off, len)
     override fun getUri() = now?.uri
     override fun getResponseHeaders() = now?.responseHeaders.orEmpty()
