@@ -548,8 +548,6 @@
     <string name="for_last">%s tiada sumber lain, jadi yang ini kekal dihidupkan.</string>
     <string name="only_for">Hanya %s</string>
     <string name="for_nobody">Sekurang-kurangnya seorang penonton mesti memilikinya.</string>
-    <string name="see_news">Sumber yang mana, dan kategori yang mana daripada setiap satu. Di Tetapan &gt; Penonton.</string>
-    <string name="for_news">Dahulu dipanggil “Profil”. Pilih penonton yang mempunyai setiap sumber di Tetapan &gt; Sumber.</string>
     <string name="open_as">Buka Stream sebagai</string>
     <string name="open_as_any">Tanya setiap kali</string>
     <string name="open_as_desc">Pada peranti ini sahaja. Penonton yang dikunci masih memerlukan PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Pilih penonton di sini, kemudian “Yang boleh dilihat”: sumber yang mana, dan kategori yang mana daripada setiap satu.</string>
     <string name="h_who">Siapa ialah siapa</string>
     <string name="h_who_tv">Beberapa penonton? Buka ini pada kedua-dua peranti, pilih yang satu lagi, kemudian “Penonton”, dan padankan orangnya.</string>
+    <string name="no_channel">Tiada saluran %d</string>
+    <string name="picture_shape">Bentuk gambar</string>
+    <string name="shape_fit">Muat</string>
+    <string name="shape_zoom">Zum</string>
+    <string name="shape_stretch">Regang</string>
+    <string name="subtitle_colour">Warna sari kata</string>
+    <string name="white">Putih</string>
+    <string name="yellow">Kuning</string>
+    <string name="green">Hijau</string>
+    <string name="cyan">Biru muda</string>
+    <string name="audio_delay">Lengah audio</string>
+    <string name="subtitle_delay">Lengah sari kata</string>
+    <string name="h_numbers">Nombor saluran</string>
+    <string name="h_numbers_tv">Taip nombor saluran pada alat kawalan dan Stream beralih ke situ. Dengan OK tidak perlu menunggu.</string>
+    <string name="h_shape_tv">Jalur hitam atau gambar penyek? Tukar antara muat, zum dan regang.</string>
+    <string name="h_lag">Bunyi atau sari kata tidak selari</string>
+    <string name="h_lag_tv">Di “Audio dan sari kata”, gerakkan mana-mana satu lebih awal atau lebih lewat.</string>
 </resources>

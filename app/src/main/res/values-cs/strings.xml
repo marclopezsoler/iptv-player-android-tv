@@ -548,8 +548,6 @@
     <string name="for_last">%s nemá jiný zdroj, proto tento zůstává zapnutý.</string>
     <string name="only_for">Jen %s</string>
     <string name="for_nobody">Musí ho mít aspoň jeden divák.</string>
-    <string name="see_news">Které zdroje a které kategorie z každého. V Nastavení &gt; Diváci.</string>
-    <string name="for_news">Dosud se jmenovaly „Profily“. Vyberte, kteří diváci mají který zdroj, v Nastavení &gt; Zdroje.</string>
     <string name="open_as">Otevřít Stream jako</string>
     <string name="open_as_any">Pokaždé se zeptat</string>
     <string name="open_as_desc">Jen na tomto zařízení. Zamčený divák stále vyžaduje PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Vyberte zde diváka a pak „Co může vidět“: které zdroje a které kategorie z každého.</string>
     <string name="h_who">Kdo je kdo</string>
     <string name="h_who_tv">Více diváků? Otevřete toto na obou zařízeních, vyberte to druhé, pak „Diváci“ a spárujte osoby.</string>
+    <string name="no_channel">Žádný kanál %d</string>
+    <string name="picture_shape">Tvar obrazu</string>
+    <string name="shape_fit">Přizpůsobit</string>
+    <string name="shape_zoom">Přiblížit</string>
+    <string name="shape_stretch">Roztáhnout</string>
+    <string name="subtitle_colour">Barva titulků</string>
+    <string name="white">Bílá</string>
+    <string name="yellow">Žlutá</string>
+    <string name="green">Zelená</string>
+    <string name="cyan">Světle modrá</string>
+    <string name="audio_delay">Zpoždění zvuku</string>
+    <string name="subtitle_delay">Zpoždění titulků</string>
+    <string name="h_numbers">Čísla kanálů</string>
+    <string name="h_numbers_tv">Napište číslo kanálu na ovladači a Stream na něj přepne. S OK nemusíte čekat.</string>
+    <string name="h_shape_tv">Černé pruhy nebo zploštělý obraz? Přepínejte mezi přizpůsobit, přiblížit a roztáhnout.</string>
+    <string name="h_lag">Zvuk nebo titulky mimo takt</string>
+    <string name="h_lag_tv">V části „Zvuk a titulky“ posuňte jedno či druhé dřív nebo později.</string>
 </resources>

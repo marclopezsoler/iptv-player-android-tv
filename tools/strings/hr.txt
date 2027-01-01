@@ -547,8 +547,6 @@ for_who_desc|„%s” se prikazuje samo gledateljima uključenima ovdje. Ničiji
 for_last|%s nema drugi izvor, pa ovaj ostaje uključen.
 only_for|Samo %s
 for_nobody|Mora ga imati barem jedan gledatelj.
-see_news|Koje izvore i koje kategorije iz svakog. U Postavke > Gledatelji.
-for_news|Dosad su se zvali „Profili”. Odaberite koji gledatelji imaju koji izvor u Postavke > Izvori.
 open_as|Otvori Stream kao
 open_as_any|Pitaj svaki put
 open_as_desc|Samo na ovom uređaju. Zaključani gledatelj i dalje traži PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Dodajte ovdje svoje dijete, odaberite ga, a zatim „Za djecu”. Vidi
 h_see_tv|Odaberite ovdje gledatelja, a zatim „Što se može vidjeti”: koje izvore i koje kategorije iz svakog.
 h_who|Tko je tko
 h_who_tv|Više gledatelja? Otvorite ovo na oba uređaja, odaberite drugi, zatim „Gledatelji”, i povežite osobe.
+no_channel|Nema kanala %d
+picture_shape|Oblik slike
+shape_fit|Prilagodi
+shape_zoom|Povećaj
+shape_stretch|Rastegni
+subtitle_colour|Boja titlova
+white|Bijela
+yellow|Žuta
+green|Zelena
+cyan|Svijetloplava
+audio_delay|Kašnjenje zvuka
+subtitle_delay|Kašnjenje titlova
+h_numbers|Brojevi kanala
+h_numbers_tv|Upišite broj kanala na daljinskom i Stream prelazi na njega. Uz OK nema čekanja.
+h_shape_tv|Crne trake ili spljoštena slika? Birajte između prilagodi, povećaj i rastegni.
+h_lag|Zvuk ili titlovi nisu usklađeni
+h_lag_tv|Pod „Zvuk i titlovi” pomaknite jedno ili drugo ranije ili kasnije.

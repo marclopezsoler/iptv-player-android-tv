@@ -548,8 +548,6 @@
     <string name="for_last">Skatītājam %s nav cita avota, tāpēc šis paliek ieslēgts.</string>
     <string name="only_for">Tikai %s</string>
     <string name="for_nobody">Tam jābūt vismaz vienam skatītājam.</string>
-    <string name="see_news">Kuri avoti un kuras kategorijas no katra. Skatiet Iestatījumi &gt; Skatītāji.</string>
-    <string name="for_news">Līdz šim saucās “Profili”. Izvēlieties, kuriem skatītājiem ir katrs avots: Iestatījumi &gt; Avoti.</string>
     <string name="open_as">Atvērt Stream kā</string>
     <string name="open_as_any">Jautāt katru reizi</string>
     <string name="open_as_desc">Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Izvēlieties šeit skatītāju un tad “Ko var redzēt”: kuri avoti un kuras kategorijas no katra.</string>
     <string name="h_who">Kurš ir kurš</string>
     <string name="h_who_tv">Vairāki skatītāji? Atveriet šo abās ierīcēs, izvēlieties otru, tad “Skatītāji”, un savienojiet cilvēkus.</string>
+    <string name="no_channel">Nav kanāla %d</string>
+    <string name="picture_shape">Attēla forma</string>
+    <string name="shape_fit">Pielāgot</string>
+    <string name="shape_zoom">Tuvināt</string>
+    <string name="shape_stretch">Izstiept</string>
+    <string name="subtitle_colour">Subtitru krāsa</string>
+    <string name="white">Balta</string>
+    <string name="yellow">Dzeltena</string>
+    <string name="green">Zaļa</string>
+    <string name="cyan">Gaiši zila</string>
+    <string name="audio_delay">Skaņas aizkave</string>
+    <string name="subtitle_delay">Subtitru aizkave</string>
+    <string name="h_numbers">Kanālu numuri</string>
+    <string name="h_numbers_tv">Ar pulti ievadiet kanāla numuru, un Stream uz to pārslēgsies. Ar OK nav jāgaida.</string>
+    <string name="h_shape_tv">Melnas joslas vai saspiests attēls? Pārslēdziet starp pielāgot, tuvināt un izstiept.</string>
+    <string name="h_lag">Skaņa vai subtitri nesakrīt</string>
+    <string name="h_lag_tv">Sadaļā “Audio un subtitri” pārbīdiet jebkuru agrāk vai vēlāk.</string>
 </resources>

@@ -548,8 +548,6 @@
     <string name="for_last">%s hat keine andere Quelle, daher bleibt diese eingeschaltet.</string>
     <string name="only_for">Nur %s</string>
     <string name="for_nobody">Mindestens ein Zuschauer muss sie haben.</string>
-    <string name="see_news">Welche Quellen und welche Kategorien daraus. Unter Einstellungen &gt; Zuschauer.</string>
-    <string name="for_news">Hießen bisher „Profile“. Wähle unter Einstellungen &gt; Quellen, welche Zuschauer welche Quelle haben.</string>
     <string name="open_as">Stream öffnen als</string>
     <string name="open_as_any">Jedes Mal fragen</string>
     <string name="open_as_desc">Nur auf diesem Gerät. Ein gesperrter Zuschauer braucht weiterhin die PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Wähle hier einen Zuschauer und dann „Was zu sehen ist“: welche Quellen und welche Kategorien daraus.</string>
     <string name="h_who">Wer ist wer</string>
     <string name="h_who_tv">Mehrere Zuschauer? Öffne das auf beiden Geräten, wähle das andere, dann „Zuschauer“, und ordne die Personen zu.</string>
+    <string name="no_channel">Kein Sender %d</string>
+    <string name="picture_shape">Bildformat</string>
+    <string name="shape_fit">Anpassen</string>
+    <string name="shape_zoom">Zoomen</string>
+    <string name="shape_stretch">Strecken</string>
+    <string name="subtitle_colour">Farbe der Untertitel</string>
+    <string name="white">Weiß</string>
+    <string name="yellow">Gelb</string>
+    <string name="green">Grün</string>
+    <string name="cyan">Hellblau</string>
+    <string name="audio_delay">Tonverzögerung</string>
+    <string name="subtitle_delay">Untertitelverzögerung</string>
+    <string name="h_numbers">Sendernummern</string>
+    <string name="h_numbers_tv">Tippe die Nummer eines Senders auf der Fernbedienung und Stream schaltet um. Mit OK ohne Warten.</string>
+    <string name="h_shape_tv">Schwarze Balken oder gestauchtes Bild? Wechsle zwischen Anpassen, Zoomen und Strecken.</string>
+    <string name="h_lag">Ton oder Untertitel nicht im Takt</string>
+    <string name="h_lag_tv">Unter „Ton und Untertitel“ lässt sich beides früher oder später stellen.</string>
 </resources>

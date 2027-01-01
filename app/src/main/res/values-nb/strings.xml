@@ -548,8 +548,6 @@
     <string name="for_last">%s har ingen annen kilde, så denne forblir på.</string>
     <string name="only_for">Bare %s</string>
     <string name="for_nobody">Minst én seer må ha den.</string>
-    <string name="see_news">Hvilke kilder, og hvilke kategorier fra hver. I Innstillinger &gt; Seere.</string>
-    <string name="for_news">Het til nå «Profiler». Velg hvilke seere som har hver kilde i Innstillinger &gt; Kilder.</string>
     <string name="open_as">Åpne Stream som</string>
     <string name="open_as_any">Spør hver gang</string>
     <string name="open_as_desc">Bare på denne enheten. En låst seer krever fortsatt PIN-koden.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Velg en seer her og deretter «Hva som kan ses»: hvilke kilder, og hvilke kategorier fra hver.</string>
     <string name="h_who">Hvem er hvem</string>
     <string name="h_who_tv">Flere seere? Åpne dette på begge enhetene, velg den andre, deretter «Seere», og koble sammen personene.</string>
+    <string name="no_channel">Ingen kanal %d</string>
+    <string name="picture_shape">Bildeformat</string>
+    <string name="shape_fit">Tilpass</string>
+    <string name="shape_zoom">Zoom</string>
+    <string name="shape_stretch">Strekk</string>
+    <string name="subtitle_colour">Farge på undertekster</string>
+    <string name="white">Hvit</string>
+    <string name="yellow">Gul</string>
+    <string name="green">Grønn</string>
+    <string name="cyan">Lyseblå</string>
+    <string name="audio_delay">Lydforsinkelse</string>
+    <string name="subtitle_delay">Undertekstforsinkelse</string>
+    <string name="h_numbers">Kanalnumre</string>
+    <string name="h_numbers_tv">Tast nummeret til en kanal på fjernkontrollen, så bytter Stream til den. Med OK slipper du å vente.</string>
+    <string name="h_shape_tv">Svarte striper eller flatt bilde? Bytt mellom tilpass, zoom og strekk.</string>
+    <string name="h_lag">Lyd eller undertekster i utakt</string>
+    <string name="h_lag_tv">Under «Lyd og undertekster» kan du flytte begge tidligere eller senere.</string>
 </resources>

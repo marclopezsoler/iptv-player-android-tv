@@ -548,8 +548,6 @@
     <string name="for_last">Другого источника нет: %s. Поэтому этот остаётся включённым.</string>
     <string name="only_for">Только %s</string>
     <string name="for_nobody">Он должен быть хотя бы у одного зрителя.</string>
-    <string name="see_news">Какие источники и какие категории из каждого. В разделе «Настройки &gt; Зрители».</string>
-    <string name="for_news">Раньше раздел назывался «Профили». Выберите, каким зрителям доступен каждый источник, в разделе «Настройки &gt; Источники».</string>
     <string name="open_as">Открывать Stream как</string>
     <string name="open_as_any">Спрашивать каждый раз</string>
     <string name="open_as_desc">Только на этом устройстве. Для заблокированного зрителя PIN-код всё равно нужен.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Выберите здесь зрителя, затем «Что можно смотреть»: какие источники и какие категории из каждого.</string>
     <string name="h_who">Кто есть кто</string>
     <string name="h_who_tv">Несколько зрителей? Откройте это на обоих устройствах, выберите другое, затем «Зрители» и сопоставьте людей.</string>
+    <string name="no_channel">Нет канала %d</string>
+    <string name="picture_shape">Формат изображения</string>
+    <string name="shape_fit">Вписать</string>
+    <string name="shape_zoom">Увеличить</string>
+    <string name="shape_stretch">Растянуть</string>
+    <string name="subtitle_colour">Цвет субтитров</string>
+    <string name="white">Белый</string>
+    <string name="yellow">Жёлтый</string>
+    <string name="green">Зелёный</string>
+    <string name="cyan">Голубой</string>
+    <string name="audio_delay">Задержка звука</string>
+    <string name="subtitle_delay">Задержка субтитров</string>
+    <string name="h_numbers">Номера каналов</string>
+    <string name="h_numbers_tv">Наберите номер канала на пульте, и Stream переключится на него. С OK ждать не нужно.</string>
+    <string name="h_shape_tv">Чёрные полосы или сплющенная картинка? Выберите: вписать, увеличить или растянуть.</string>
+    <string name="h_lag">Звук или субтитры не совпадают</string>
+    <string name="h_lag_tv">В разделе «Аудио и субтитры» сдвиньте то или другое раньше или позже.</string>
 </resources>

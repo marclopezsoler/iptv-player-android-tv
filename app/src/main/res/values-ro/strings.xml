@@ -548,8 +548,6 @@
     <string name="for_last">%s nu are altă sursă, așa că aceasta rămâne activată.</string>
     <string name="only_for">Doar %s</string>
     <string name="for_nobody">Cel puțin un spectator trebuie să o aibă.</string>
-    <string name="see_news">Ce surse și ce categorii din fiecare. În Setări &gt; Spectatori.</string>
-    <string name="for_news">Până acum se numeau „Profiluri”. Alege ce spectatori au fiecare sursă în Setări &gt; Surse.</string>
     <string name="open_as">Deschide Stream ca</string>
     <string name="open_as_any">Întreabă de fiecare dată</string>
     <string name="open_as_desc">Doar pe acest dispozitiv. Un spectator blocat cere în continuare PIN-ul.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Alege un spectator aici, apoi „Ce poate vedea”: ce surse și ce categorii din fiecare.</string>
     <string name="h_who">Cine este cine</string>
     <string name="h_who_tv">Mai mulți spectatori? Deschide asta pe ambele dispozitive, alege-l pe celălalt, apoi „Spectatori”, și asociază persoanele.</string>
+    <string name="no_channel">Nu există canalul %d</string>
+    <string name="picture_shape">Forma imaginii</string>
+    <string name="shape_fit">Potrivire</string>
+    <string name="shape_zoom">Mărire</string>
+    <string name="shape_stretch">Întindere</string>
+    <string name="subtitle_colour">Culoarea subtitrărilor</string>
+    <string name="white">Alb</string>
+    <string name="yellow">Galben</string>
+    <string name="green">Verde</string>
+    <string name="cyan">Albastru deschis</string>
+    <string name="audio_delay">Întârzierea sunetului</string>
+    <string name="subtitle_delay">Întârzierea subtitrărilor</string>
+    <string name="h_numbers">Numerele canalelor</string>
+    <string name="h_numbers_tv">Scrie numărul unui canal de pe telecomandă și Stream trece pe el. Cu OK nu mai aștepți.</string>
+    <string name="h_shape_tv">Benzi negre sau imagine turtită? Alege între potrivire, mărire și întindere.</string>
+    <string name="h_lag">Sunet sau subtitrări decalate</string>
+    <string name="h_lag_tv">La „Audio și subtitrări”, mută oricare dintre ele mai devreme sau mai târziu.</string>
 </resources>

@@ -548,8 +548,6 @@
     <string name="for_last">%s n\'a pas d\'autre source, celle-ci reste donc activée.</string>
     <string name="only_for">Seulement %s</string>
     <string name="for_nobody">Au moins un spectateur doit l\'avoir.</string>
-    <string name="see_news">Quelles sources, et quelles catégories de chacune. Dans Réglages &gt; Spectateurs.</string>
-    <string name="for_news">S\'appelaient « Profils » jusqu\'ici. Choisissez quels spectateurs ont chaque source dans Réglages &gt; Sources.</string>
     <string name="open_as">Ouvrir Stream en tant que</string>
     <string name="open_as_any">Demander à chaque fois</string>
     <string name="open_as_desc">Sur cet appareil seulement. Un spectateur verrouillé demande toujours le code PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Choisissez un spectateur ici, puis « Ce qui est visible » : quelles sources, et quelles catégories de chacune.</string>
     <string name="h_who">Qui est qui</string>
     <string name="h_who_tv">Plusieurs spectateurs ? Ouvrez ceci sur les deux appareils, choisissez l\'autre, puis « Spectateurs », et associez les personnes.</string>
+    <string name="no_channel">Aucune chaîne %d</string>
+    <string name="picture_shape">Format de l’image</string>
+    <string name="shape_fit">Ajuster</string>
+    <string name="shape_zoom">Zoomer</string>
+    <string name="shape_stretch">Étirer</string>
+    <string name="subtitle_colour">Couleur des sous-titres</string>
+    <string name="white">Blanc</string>
+    <string name="yellow">Jaune</string>
+    <string name="green">Vert</string>
+    <string name="cyan">Bleu clair</string>
+    <string name="audio_delay">Décalage du son</string>
+    <string name="subtitle_delay">Décalage des sous-titres</string>
+    <string name="h_numbers">Numéros de chaîne</string>
+    <string name="h_numbers_tv">Tapez le numéro d’une chaîne sur la télécommande et Stream y passe. OK évite l’attente.</string>
+    <string name="h_shape_tv">Bandes noires ou image écrasée ? Choisissez entre ajuster, zoomer et étirer.</string>
+    <string name="h_lag">Son ou sous-titres décalés</string>
+    <string name="h_lag_tv">Dans « Audio et sous-titres », avancez ou retardez l’un ou l’autre.</string>
 </resources>

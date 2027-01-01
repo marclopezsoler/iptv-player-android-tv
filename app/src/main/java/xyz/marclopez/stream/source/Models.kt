@@ -21,6 +21,8 @@ data class RemoteItem(
     val archiveDays: Int = 0,
     val adult: Boolean = false,
     val plot: String? = null,
+    /** What the provider calls a channel by, to be typed on the remote. */
+    val number: Int? = null,
 )
 
 data class RemoteEpisode(

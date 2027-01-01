@@ -548,8 +548,6 @@
     <string name="for_last">Δεν υπάρχει άλλη πηγή για: %s. Γι\' αυτό παραμένει ενεργή.</string>
     <string name="only_for">Μόνο %s</string>
     <string name="for_nobody">Πρέπει να την έχει τουλάχιστον ένας θεατής.</string>
-    <string name="see_news">Ποιες πηγές και ποιες κατηγορίες από την καθεμία. Στο Ρυθμίσεις &gt; Θεατές.</string>
-    <string name="for_news">Μέχρι τώρα λέγονταν «Προφίλ». Επιλέξτε ποιοι θεατές έχουν κάθε πηγή στο Ρυθμίσεις &gt; Πηγές.</string>
     <string name="open_as">Άνοιγμα του Stream ως</string>
     <string name="open_as_any">Ερώτηση κάθε φορά</string>
     <string name="open_as_desc">Μόνο σε αυτή τη συσκευή. Ένας κλειδωμένος θεατής χρειάζεται πάντα το PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Επιλέξτε εδώ έναν θεατή και μετά «Τι μπορεί να δει»: ποιες πηγές και ποιες κατηγορίες από την καθεμία.</string>
     <string name="h_who">Ποιος είναι ποιος</string>
     <string name="h_who_tv">Πολλοί θεατές; Ανοίξτε αυτό και στις δύο συσκευές, επιλέξτε την άλλη, μετά «Θεατές» και αντιστοιχίστε τα άτομα.</string>
+    <string name="no_channel">Δεν υπάρχει κανάλι %d</string>
+    <string name="picture_shape">Σχήμα εικόνας</string>
+    <string name="shape_fit">Προσαρμογή</string>
+    <string name="shape_zoom">Μεγέθυνση</string>
+    <string name="shape_stretch">Τέντωμα</string>
+    <string name="subtitle_colour">Χρώμα υποτίτλων</string>
+    <string name="white">Λευκό</string>
+    <string name="yellow">Κίτρινο</string>
+    <string name="green">Πράσινο</string>
+    <string name="cyan">Γαλάζιο</string>
+    <string name="audio_delay">Καθυστέρηση ήχου</string>
+    <string name="subtitle_delay">Καθυστέρηση υποτίτλων</string>
+    <string name="h_numbers">Αριθμοί καναλιών</string>
+    <string name="h_numbers_tv">Πληκτρολογήστε τον αριθμό ενός καναλιού στο τηλεχειριστήριο και το Stream αλλάζει σε αυτό. Με OK δεν περιμένετε.</string>
+    <string name="h_shape_tv">Μαύρες λωρίδες ή πατημένη εικόνα; Επιλέξτε προσαρμογή, μεγέθυνση ή τέντωμα.</string>
+    <string name="h_lag">Ήχος ή υπότιτλοι εκτός συγχρονισμού</string>
+    <string name="h_lag_tv">Στο «Ήχος και υπότιτλοι», μετακινήστε το ένα ή το άλλο νωρίτερα ή αργότερα.</string>
 </resources>

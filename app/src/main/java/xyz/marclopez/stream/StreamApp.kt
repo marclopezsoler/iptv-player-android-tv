@@ -275,6 +275,13 @@ class Prefs(context: Context) {
     var subs: String get() = _subs; set(v) { _subs = v; store.edit().putString("subs", v).apply() }
     private var _subSize by mutableStateOf(store.getInt("subSize", 1))
     var subSize: Int get() = _subSize; set(v) { _subSize = v; store.edit().putInt("subSize", v).apply() }
+    private var _subColour by mutableStateOf(store.getInt("subColour", 0))
+    var subColour: Int get() = _subColour; set(v) { _subColour = v; store.edit().putInt("subColour", v).apply() }
+    private var _shape by mutableStateOf(store.getInt("shape", 0))
+    /** How a picture that does not have the shape of the screen is shown: whole, cropped or stretched. */
+    var shape: Int get() = _shape; set(v) { _shape = v; store.edit().putInt("shape", v).apply() }
+    /** Milliseconds the sound comes later than the picture, or earlier below zero. It makes up for this TV or its speakers, so it stays here. */
+    var soundDelay: Int get() = store.getInt("soundDelay", 0); set(v) = store.edit().putInt("soundDelay", v).apply()
     private var _matchRate by mutableStateOf(store.getBoolean("matchRate", true))
     var matchRate: Boolean get() = _matchRate; set(v) { _matchRate = v; store.edit().putBoolean("matchRate", v).apply() }
     private var _shelf by mutableStateOf(store.getBoolean("homeShelf", false))

@@ -547,8 +547,6 @@ for_who_desc|„%s“ sa zobrazí len divákom zapnutým tu. Nikomu sa neodstrá
 for_last|%s nemá iný zdroj, preto tento zostáva zapnutý.
 only_for|Iba %s
 for_nobody|Musí ho mať aspoň jeden divák.
-see_news|Ktoré zdroje a ktoré kategórie z každého. V Nastavenia > Diváci.
-for_news|Doteraz sa volali „Profily“. Vyberte, ktorí diváci majú ktorý zdroj, v Nastavenia > Zdroje.
 open_as|Otvoriť Stream ako
 open_as_any|Vždy sa opýtať
 open_as_desc|Iba na tomto zariadení. Zamknutý divák stále vyžaduje PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Pridajte tu svoje dieťa, vyberte ho a potom „Pre deti“. Uvidí le
 h_see_tv|Vyberte tu diváka a potom „Čo môže vidieť“: ktoré zdroje a ktoré kategórie z každého.
 h_who|Kto je kto
 h_who_tv|Viac divákov? Otvorte toto na oboch zariadeniach, vyberte to druhé, potom „Diváci“ a spárujte osoby.
+no_channel|Žiadny kanál %d
+picture_shape|Tvar obrazu
+shape_fit|Prispôsobiť
+shape_zoom|Priblížiť
+shape_stretch|Roztiahnuť
+subtitle_colour|Farba titulkov
+white|Biela
+yellow|Žltá
+green|Zelená
+cyan|Svetlomodrá
+audio_delay|Oneskorenie zvuku
+subtitle_delay|Oneskorenie titulkov
+h_numbers|Čísla kanálov
+h_numbers_tv|Napíšte číslo kanála na ovládači a Stream naň prepne. S OK nemusíte čakať.
+h_shape_tv|Čierne pruhy alebo sploštený obraz? Prepínajte medzi prispôsobiť, priblížiť a roztiahnuť.
+h_lag|Zvuk alebo titulky mimo taktu
+h_lag_tv|V časti „Zvuk a titulky“ posuňte jedno či druhé skôr alebo neskôr.

@@ -547,8 +547,6 @@ for_who_desc|“%s” só aparece para os espectadores ativados aqui. Os favorit
 for_last|%s não tem outra fonte, então esta continua ativada.
 only_for|Só %s
 for_nobody|Pelo menos um espectador precisa tê-la.
-see_news|Quais fontes e quais categorias de cada uma. Em Configurações > Espectadores.
-for_news|Até agora se chamavam “Perfis”. Escolha quais espectadores têm cada fonte em Configurações > Fontes.
 open_as|Abrir o Stream como
 open_as_any|Perguntar sempre
 open_as_desc|Só neste aparelho. Um espectador bloqueado ainda pede o PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Adicione seu filho ou filha aqui, escolha o nome e depois “Infantil�
 h_see_tv|Escolha um espectador aqui e depois “O que pode ver”: quais fontes e quais categorias de cada uma.
 h_who|Quem é quem
 h_who_tv|Vários espectadores? Abra isto nos dois aparelhos, escolha o outro, depois “Espectadores”, e combine as pessoas.
+no_channel|Não há canal %d
+picture_shape|Formato da imagem
+shape_fit|Ajustar
+shape_zoom|Ampliar
+shape_stretch|Esticar
+subtitle_colour|Cor das legendas
+white|Branco
+yellow|Amarelo
+green|Verde
+cyan|Azul-claro
+audio_delay|Atraso do áudio
+subtitle_delay|Atraso das legendas
+h_numbers|Números dos canais
+h_numbers_tv|Digite o número de um canal no controle e o Stream muda para ele. Com OK não precisa esperar.
+h_shape_tv|Barras pretas ou imagem achatada? Alterne entre ajustar, ampliar e esticar.
+h_lag|Som ou legendas fora de sincronia
+h_lag_tv|Em “Áudio e legendas”, adiante ou atrase qualquer um deles.

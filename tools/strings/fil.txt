@@ -547,8 +547,6 @@ for_who_desc|Lalabas lang ang “%s” sa mga manonood na naka-on dito. Walang m
 for_last|Walang ibang source si %s, kaya mananatiling naka-on ito.
 only_for|%s lang
 for_nobody|Dapat mayroon nito ang kahit isang manonood.
-see_news|Aling mga source, at aling mga kategorya ng bawat isa. Nasa Mga Setting > Mga manonood.
-for_news|“Mga Profile” ang tawag dito hanggang ngayon. Piliin sa Mga Setting > Mga Source kung sinong mga manonood ang may bawat source.
 open_as|Buksan ang Stream bilang
 open_as_any|Magtanong palagi
 open_as_desc|Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.
@@ -557,3 +555,20 @@ h_kids_tv|Idagdag dito ang anak mo, piliin siya, saka ang “Pambata”. Mga kat
 h_see_tv|Pumili ng manonood dito, saka ang “Ano ang makikita”: aling mga source, at aling mga kategorya ng bawat isa.
 h_who|Sino ang sino
 h_who_tv|Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.
+no_channel|Walang channel %d
+picture_shape|Hugis ng larawan
+shape_fit|Isakto
+shape_zoom|I-zoom
+shape_stretch|Iunat
+subtitle_colour|Kulay ng subtitle
+white|Puti
+yellow|Dilaw
+green|Berde
+cyan|Mapusyaw na asul
+audio_delay|Antala ng audio
+subtitle_delay|Antala ng subtitle
+h_numbers|Mga numero ng channel
+h_numbers_tv|I-type ang numero ng channel sa remote at lilipat doon ang Stream. Sa OK, hindi na kailangang maghintay.
+h_shape_tv|May itim na gilid o piping larawan? Magpalit sa isakto, i-zoom at iunat.
+h_lag|Hindi sabay ang tunog o subtitle
+h_lag_tv|Sa “Audio at mga subtitle,” agahan o ihuli ang alinman sa dalawa.

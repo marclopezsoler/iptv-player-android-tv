@@ -548,8 +548,6 @@
     <string name="for_last">%s neturi kito šaltinio, todėl šis lieka įjungtas.</string>
     <string name="only_for">Tik %s</string>
     <string name="for_nobody">Jį turi turėti bent vienas žiūrovas.</string>
-    <string name="see_news">Kurie šaltiniai ir kurios kiekvieno kategorijos. Žr. Nustatymai &gt; Žiūrovai.</string>
-    <string name="for_news">Iki šiol vadinosi „Profiliai“. Pasirinkite, kurie žiūrovai turi kiekvieną šaltinį: Nustatymai &gt; Šaltiniai.</string>
     <string name="open_as">Atverti „Stream“ kaip</string>
     <string name="open_as_any">Klausti kaskart</string>
     <string name="open_as_desc">Tik šiame įrenginyje. Užrakintam žiūrovui vis tiek reikia PIN kodo.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Pasirinkite čia žiūrovą, tada „Ką galima matyti“: kurie šaltiniai ir kurios kiekvieno kategorijos.</string>
     <string name="h_who">Kas yra kas</string>
     <string name="h_who_tv">Keli žiūrovai? Atverkite tai abiejuose įrenginiuose, pasirinkite kitą, tada „Žiūrovai“, ir susiekite žmones.</string>
+    <string name="no_channel">Kanalo %d nėra</string>
+    <string name="picture_shape">Vaizdo forma</string>
+    <string name="shape_fit">Pritaikyti</string>
+    <string name="shape_zoom">Priartinti</string>
+    <string name="shape_stretch">Ištempti</string>
+    <string name="subtitle_colour">Subtitrų spalva</string>
+    <string name="white">Balta</string>
+    <string name="yellow">Geltona</string>
+    <string name="green">Žalia</string>
+    <string name="cyan">Šviesiai mėlyna</string>
+    <string name="audio_delay">Garso vėlinimas</string>
+    <string name="subtitle_delay">Subtitrų vėlinimas</string>
+    <string name="h_numbers">Kanalų numeriai</string>
+    <string name="h_numbers_tv">Pulteliu surinkite kanalo numerį ir „Stream“ jį įjungs. Su OK laukti nereikia.</string>
+    <string name="h_shape_tv">Juodos juostos ar suplotas vaizdas? Rinkitės pritaikyti, priartinti arba ištempti.</string>
+    <string name="h_lag">Garsas ar subtitrai nesutampa</string>
+    <string name="h_lag_tv">Skiltyje „Garsas ir subtitrai“ paankstinkite arba pavėlinkite bet kurį iš jų.</string>
 </resources>

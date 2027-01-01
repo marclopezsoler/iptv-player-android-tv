@@ -547,8 +547,6 @@ for_who_desc|«%s» hemen aktibatutako ikusleei bakarrik agertzen zaie. Ez da in
 for_last|%s ikusleak ez du beste iturririk, eta hau aktibatuta geratzen da.
 only_for|%s bakarrik
 for_nobody|Gutxienez ikusle batek izan behar du.
-see_news|Zein iturri eta bakoitzeko zein kategoria. Hemen: Ezarpenak > Ikusleak.
-for_news|Orain arte «Profilak» zuten izena. Aukeratu zein ikuslek duten iturri bakoitza hemen: Ezarpenak > Iturriak.
 open_as|Ireki Stream honela
 open_as_any|Galdetu beti
 open_as_desc|Gailu honetan bakarrik. Blokeatutako ikusle batek PINa behar du oraindik.
@@ -557,3 +555,20 @@ h_kids_tv|Gehitu hemen zure umea, aukeratu eta gero «Haurrentzat». Zuk aukerat
 h_see_tv|Aukeratu ikusle bat hemen eta gero «Zer ikus dezakeen»: zein iturri eta bakoitzeko zein kategoria.
 h_who|Nor da nor
 h_who_tv|Hainbat ikusle? Ireki hau bi gailuetan, aukeratu bestea, gero «Ikusleak», eta lotu pertsonak.
+no_channel|Ez dago %d kanalik
+picture_shape|Irudiaren forma
+shape_fit|Doitu
+shape_zoom|Handitu
+shape_stretch|Luzatu
+subtitle_colour|Azpitituluen kolorea
+white|Zuria
+yellow|Horia
+green|Berdea
+cyan|Urdin argia
+audio_delay|Audioaren atzerapena
+subtitle_delay|Azpitituluen atzerapena
+h_numbers|Kanal-zenbakiak
+h_numbers_tv|Idatzi kanalaren zenbakia urrutiko agintean eta Stream hara aldatuko da. OK sakatuta ez dago itxaron beharrik.
+h_shape_tv|Marra beltzak edo irudi zapaldua? Aldatu doitu, handitu eta luzatu artean.
+h_lag|Soinua edo azpitituluak ez datoz bat
+h_lag_tv|«Audioa eta azpitituluak» atalean, aurreratu edo atzeratu bietako edozein.

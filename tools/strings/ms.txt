@@ -547,8 +547,6 @@ for_who_desc|“%s” hanya muncul kepada penonton yang dihidupkan di sini. Kege
 for_last|%s tiada sumber lain, jadi yang ini kekal dihidupkan.
 only_for|Hanya %s
 for_nobody|Sekurang-kurangnya seorang penonton mesti memilikinya.
-see_news|Sumber yang mana, dan kategori yang mana daripada setiap satu. Di Tetapan > Penonton.
-for_news|Dahulu dipanggil “Profil”. Pilih penonton yang mempunyai setiap sumber di Tetapan > Sumber.
 open_as|Buka Stream sebagai
 open_as_any|Tanya setiap kali
 open_as_desc|Pada peranti ini sahaja. Penonton yang dikunci masih memerlukan PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Tambah anak anda di sini, pilih namanya, kemudian “Untuk kanak-kanak
 h_see_tv|Pilih penonton di sini, kemudian “Yang boleh dilihat”: sumber yang mana, dan kategori yang mana daripada setiap satu.
 h_who|Siapa ialah siapa
 h_who_tv|Beberapa penonton? Buka ini pada kedua-dua peranti, pilih yang satu lagi, kemudian “Penonton”, dan padankan orangnya.
+no_channel|Tiada saluran %d
+picture_shape|Bentuk gambar
+shape_fit|Muat
+shape_zoom|Zum
+shape_stretch|Regang
+subtitle_colour|Warna sari kata
+white|Putih
+yellow|Kuning
+green|Hijau
+cyan|Biru muda
+audio_delay|Lengah audio
+subtitle_delay|Lengah sari kata
+h_numbers|Nombor saluran
+h_numbers_tv|Taip nombor saluran pada alat kawalan dan Stream beralih ke situ. Dengan OK tidak perlu menunggu.
+h_shape_tv|Jalur hitam atau gambar penyek? Tukar antara muat, zum dan regang.
+h_lag|Bunyi atau sari kata tidak selari
+h_lag_tv|Di “Audio dan sari kata”, gerakkan mana-mana satu lebih awal atau lebih lewat.

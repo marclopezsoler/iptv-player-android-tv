@@ -86,7 +86,10 @@ The lists are fetched only if you choose this, straight from those sites, and no
 - The menu shows only the sections your provider has something for: with films alone, there is no Series and no Live
 - Three layouts (dock, rows, tiles) and three styles (Stream, liquid glass, minimal), under Settings > Appearance
 - Live TV with channel zapping, a programme guide and past programmes, where the provider offers them
+- Channel numbers: type one on the TV remote and Stream switches to it after two seconds, or at once with OK. They are the provider's own numbers; a source without any is counted along the list you are watching
 - Built-in player: resume, audio and subtitle choice, and the next episode offered near the end, with a countdown. Choose when the button appears, from 10 seconds to 5 minutes before the end, for each series with the timer button on its page; your synced devices follow
+- Picture shape: fit, zoom or stretch, with a button in the player or in Settings > Playback
+- Subtitles in three sizes and four colours. If sound or subtitles are out of step, move either one earlier or later under "Audio and subtitles". The sound keeps its setting on that device; the subtitles start afresh with each title
 - Dolby Digital, Dolby Digital Plus, DTS and MP2 sound decoded in the app
 - Matches the TV's refresh rate to the video for smooth motion
 - Can show what you were watching on the TV's home screen, ready to resume (off by default)
@@ -153,6 +156,7 @@ A new device greets you with a ball in 3D glasses beside the menu. Press it for 
 
 - **It takes you there.** The app opens the real screen, darkens the rest and rings the button it is talking about. For keys nobody finds alone, such as holding OK for the last channel, it waits until you try.
 - **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. For a child, nothing that needs Settings. The app looks at the catalogue on the device and asks nobody.
+- **New in 3.2:** steps about channel numbers (on the TV), the picture shape, and sound or subtitles that are out of step.
 - **New in 3.1.1:** a topic about viewers, with the PIN, viewers for kids, sources for some viewers only, who is who and "Open Stream as", and a step about updating by itself. If the ball has already left your menu, find them in Settings > Help.
 - **Once per device.** After the tour, or if you say no, the ball leaves the menu for good. It stays in Settings > Help, with every topic, as often as you like.
 - **No step is left out.** If a step cannot be shown, because a channel does not play or the account allows no second picture, the ball tells it on a plain background. Each step has a button back to the one before.

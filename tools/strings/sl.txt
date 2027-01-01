@@ -547,8 +547,6 @@ for_who_desc|»%s« se prikaže samo gledalcem, vklopljenim tukaj. Priljubljene 
 for_last|%s nima drugega vira, zato ta ostane vklopljen.
 only_for|Samo %s
 for_nobody|Imeti ga mora vsaj en gledalec.
-see_news|Katere vire in katere kategorije iz vsakega. V Nastavitve > Gledalci.
-for_news|Doslej so se imenovali »Profili«. Izberite, kateri gledalci imajo posamezen vir, v Nastavitve > Viri.
 open_as|Odpri Stream kot
 open_as_any|Vprašaj vsakič
 open_as_desc|Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Dodajte tukaj svojega otroka, izberite ga in nato »Za otroke«. Vidi 
 h_see_tv|Izberite tukaj gledalca in nato »Kaj je vidno«: katere vire in katere kategorije iz vsakega.
 h_who|Kdo je kdo
 h_who_tv|Več gledalcev? Odprite to v obeh napravah, izberite drugo, nato »Gledalci«, in povežite osebe.
+no_channel|Ni kanala %d
+picture_shape|Oblika slike
+shape_fit|Prilagodi
+shape_zoom|Povečaj
+shape_stretch|Raztegni
+subtitle_colour|Barva podnapisov
+white|Bela
+yellow|Rumena
+green|Zelena
+cyan|Svetlo modra
+audio_delay|Zamik zvoka
+subtitle_delay|Zamik podnapisov
+h_numbers|Številke kanalov
+h_numbers_tv|Na daljincu vtipkajte številko kanala in Stream preklopi nanj. Z OK ni treba čakati.
+h_shape_tv|Črni pasovi ali sploščena slika? Preklapljajte med prilagodi, povečaj in raztegni.
+h_lag|Zvok ali podnapisi niso usklajeni
+h_lag_tv|Pod »Zvok in podnapisi« premaknite eno ali drugo prej ali pozneje.

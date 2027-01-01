@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
@@ -177,6 +178,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
             val subs = stringResource(R.string.subtitle_language); val none = stringResource(R.string.off)
             Setting(m, "subs", subs, null, if (prefs.subs.isEmpty()) none else languageName(prefs.subs)) { nav.push(Route.Choose(subs, listOf(Option("", none)) + languages, prefs.subs) { prefs.subs = it }) }
             Setting(m, "size", stringResource(R.string.subtitle_size), null, stringResource(sizes[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 }
+            Setting(m, "colour", stringResource(R.string.subtitle_colour), null, stringResource(SUB_COLOURS[prefs.subColour].first)) { prefs.subColour = (prefs.subColour + 1) % SUB_COLOURS.size }
+            Setting(m, "shape", stringResource(R.string.picture_shape), null, stringResource(SHAPES[prefs.shape].first)) { prefs.shape = (prefs.shape + 1) % SHAPES.size }
             if (!Hand.touch) Setting(m, "rate", stringResource(R.string.match_rate), stringResource(R.string.match_rate_desc), on = prefs.matchRate) { prefs.matchRate = !prefs.matchRate }
             if (!Hand.phone) Setting(m, "preview", stringResource(R.string.live_preview), null, on = prefs.livePreview) { prefs.livePreview = !prefs.livePreview }
             if (!Hand.touch) Setting(m, "phones", stringResource(R.string.play_from_phone), null, LocalApp.current.nearby.trusted.size.takeIf { it > 0 }?.toString().orEmpty()) { nav.push(Route.Phones) }
@@ -298,7 +301,7 @@ internal fun Setting(m: ScreenMemory, key: String, title: String, note: String?,
                 if (!note.isNullOrEmpty()) Text(note, Modifier.padding(top = 2.dp), style = Type.small, color = soft)
             }
             if (on != null) Toggle(on, focused, stringResource(if (on) R.string.on else R.string.off))
-            else if (value.isNotEmpty()) Text(value, Modifier.padding(start = 14.dp).widthIn(max = if (Hand.phone) 150.dp else 300.dp), style = Type.label, color = soft)
+            else if (value.isNotEmpty()) Text(value, Modifier.padding(start = 14.dp).widthIn(max = if (Hand.phone) 150.dp else 300.dp), style = Type.label, color = soft, textAlign = TextAlign.End)
         }
     }
 

@@ -547,8 +547,6 @@ for_who_desc|„%s“ birtist aðeins áhorfendum sem kveikt er á hér. Eftirl�
 for_last|%s er ekki með aðra veitu, svo áfram er kveikt á þessari.
 only_for|Aðeins %s
 for_nobody|Að minnsta kosti einn áhorfandi þarf að hafa hana.
-see_news|Hvaða veitur og hvaða flokka úr hverri. Í Stillingar > Áhorfendur.
-for_news|Hét áður „Prófílar“. Veldu hvaða áhorfendur hafa hverja veitu í Stillingar > Veitur.
 open_as|Opna Stream sem
 open_as_any|Spyrja í hvert sinn
 open_as_desc|Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.
@@ -557,3 +555,20 @@ h_kids_tv|Bættu barninu þínu við hér, veldu það og síðan „Fyrir börn
 h_see_tv|Veldu áhorfanda hér og síðan „Hvað má sjá“: hvaða veitur og hvaða flokka úr hverri.
 h_who|Hver er hver
 h_who_tv|Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.
+no_channel|Engin rás %d
+picture_shape|Lögun myndar
+shape_fit|Passa
+shape_zoom|Stækka
+shape_stretch|Teygja
+subtitle_colour|Litur á texta
+white|Hvítur
+yellow|Gulur
+green|Grænn
+cyan|Ljósblár
+audio_delay|Seinkun hljóðs
+subtitle_delay|Seinkun texta
+h_numbers|Rásanúmer
+h_numbers_tv|Sláðu inn númer rásar á fjarstýringunni og Stream skiptir yfir. Með OK þarf ekki að bíða.
+h_shape_tv|Svartar rendur eða klesst mynd? Skiptu á milli passa, stækka og teygja.
+h_lag|Hljóð eða texti ekki í takt
+h_lag_tv|Undir „Hljóð og skjátextar“ má færa hvort um sig framar eða aftar.

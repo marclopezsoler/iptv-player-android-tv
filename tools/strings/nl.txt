@@ -547,8 +547,6 @@ for_who_desc|‘%s’ verschijnt alleen bij de kijkers die hier aanstaan. Nieman
 for_last|%s heeft geen andere bron, dus deze blijft aan.
 only_for|Alleen %s
 for_nobody|Minstens één kijker moet hem hebben.
-see_news|Welke bronnen, en welke categorieën van elk. In Instellingen > Kijkers.
-for_news|Heetten tot nu toe ‘Profielen’. Kies in Instellingen > Bronnen welke kijkers elke bron hebben.
 open_as|Stream openen als
 open_as_any|Elke keer vragen
 open_as_desc|Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.
@@ -557,3 +555,20 @@ h_kids_tv|Voeg hier je kind toe, kies het en dan ‘Voor kinderen’. Het ziet a
 h_see_tv|Kies hier een kijker en dan ‘Wat zichtbaar is’: welke bronnen, en welke categorieën van elk.
 h_who|Wie is wie
 h_who_tv|Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.
+no_channel|Geen zender %d
+picture_shape|Beeldvorm
+shape_fit|Passend
+shape_zoom|Zoomen
+shape_stretch|Uitrekken
+subtitle_colour|Kleur van ondertitels
+white|Wit
+yellow|Geel
+green|Groen
+cyan|Lichtblauw
+audio_delay|Vertraging geluid
+subtitle_delay|Vertraging ondertitels
+h_numbers|Zendernummers
+h_numbers_tv|Typ het nummer van een zender op de afstandsbediening en Stream schakelt over. Met OK hoef je niet te wachten.
+h_shape_tv|Zwarte balken of een platgedrukt beeld? Wissel tussen passend, zoomen en uitrekken.
+h_lag|Geluid of ondertitels lopen niet gelijk
+h_lag_tv|Zet bij ‘Audio en ondertiteling’ een van beide vroeger of later.

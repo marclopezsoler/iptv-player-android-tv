@@ -548,8 +548,6 @@
     <string name="for_last">%s nima drugega vira, zato ta ostane vklopljen.</string>
     <string name="only_for">Samo %s</string>
     <string name="for_nobody">Imeti ga mora vsaj en gledalec.</string>
-    <string name="see_news">Katere vire in katere kategorije iz vsakega. V Nastavitve &gt; Gledalci.</string>
-    <string name="for_news">Doslej so se imenovali »Profili«. Izberite, kateri gledalci imajo posamezen vir, v Nastavitve &gt; Viri.</string>
     <string name="open_as">Odpri Stream kot</string>
     <string name="open_as_any">Vprašaj vsakič</string>
     <string name="open_as_desc">Samo v tej napravi. Zaklenjen gledalec še vedno potrebuje PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Izberite tukaj gledalca in nato »Kaj je vidno«: katere vire in katere kategorije iz vsakega.</string>
     <string name="h_who">Kdo je kdo</string>
     <string name="h_who_tv">Več gledalcev? Odprite to v obeh napravah, izberite drugo, nato »Gledalci«, in povežite osebe.</string>
+    <string name="no_channel">Ni kanala %d</string>
+    <string name="picture_shape">Oblika slike</string>
+    <string name="shape_fit">Prilagodi</string>
+    <string name="shape_zoom">Povečaj</string>
+    <string name="shape_stretch">Raztegni</string>
+    <string name="subtitle_colour">Barva podnapisov</string>
+    <string name="white">Bela</string>
+    <string name="yellow">Rumena</string>
+    <string name="green">Zelena</string>
+    <string name="cyan">Svetlo modra</string>
+    <string name="audio_delay">Zamik zvoka</string>
+    <string name="subtitle_delay">Zamik podnapisov</string>
+    <string name="h_numbers">Številke kanalov</string>
+    <string name="h_numbers_tv">Na daljincu vtipkajte številko kanala in Stream preklopi nanj. Z OK ni treba čakati.</string>
+    <string name="h_shape_tv">Črni pasovi ali sploščena slika? Preklapljajte med prilagodi, povečaj in raztegni.</string>
+    <string name="h_lag">Zvok ali podnapisi niso usklajeni</string>
+    <string name="h_lag_tv">Pod »Zvok in podnapisi« premaknite eno ali drugo prej ali pozneje.</string>
 </resources>

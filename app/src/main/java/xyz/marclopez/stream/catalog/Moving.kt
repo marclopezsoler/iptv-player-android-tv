@@ -134,7 +134,7 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
     }
 
     private fun settings() = mapOf(
-        "audio" to prefs.audio, "subs" to prefs.subs, "subSize" to "${prefs.subSize}", "matchRate" to "${prefs.matchRate}", "livePreview" to "${prefs.livePreview}",
+        "audio" to prefs.audio, "subs" to prefs.subs, "subSize" to "${prefs.subSize}", "subColour" to "${prefs.subColour}", "shape" to "${prefs.shape}", "matchRate" to "${prefs.matchRate}", "livePreview" to "${prefs.livePreview}",
         "startLast" to "${prefs.startLast}", "alwaysDecode" to "${prefs.alwaysDecode}", "outsideArt" to "${prefs.outsideArt}", "askArt" to "${prefs.askArt}",
         "arrival" to prefs.arrival.name, "view" to prefs.view.name, "style" to prefs.style.name,
     )
@@ -265,6 +265,8 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
         fun on(k: String) = s[k]?.toBooleanStrictOrNull()
         s["audio"]?.take(20)?.let { prefs.audio = it }; s["subs"]?.take(20)?.let { prefs.subs = it }
         s["subSize"]?.toIntOrNull()?.takeIf { it in 0..2 }?.let { prefs.subSize = it }
+        s["subColour"]?.toIntOrNull()?.takeIf { it in xyz.marclopez.stream.ui.SUB_COLOURS.indices }?.let { prefs.subColour = it }
+        s["shape"]?.toIntOrNull()?.takeIf { it in xyz.marclopez.stream.ui.SHAPES.indices }?.let { prefs.shape = it }
         on("matchRate")?.let { prefs.matchRate = it }; on("livePreview")?.let { prefs.livePreview = it }; on("startLast")?.let { prefs.startLast = it }; on("alwaysDecode")?.let { prefs.alwaysDecode = it }
         // Somebody who was never asked there is asked here.
         if (on("askArt") != true) on("outsideArt")?.let { prefs.outsideArt = it }

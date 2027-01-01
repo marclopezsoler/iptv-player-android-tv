@@ -171,6 +171,7 @@ class XtreamClient(private val base: String, private val user: String, private v
                     archiveDays = if (o.int("tv_archive") == 1) (o.int("tv_archive_duration") ?: 1).coerceAtLeast(1) else 0,
                     adult = o.int("is_adult") == 1,
                     plot = o.text("plot"),
+                    number = if (kind == Kind.LIVE) o.int("num")?.takeIf { it > 0 } else null,
                 ),
             )
         }

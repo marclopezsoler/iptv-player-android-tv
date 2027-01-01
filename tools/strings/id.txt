@@ -547,8 +547,6 @@ for_who_desc|“%s” hanya muncul bagi penonton yang diaktifkan di sini. Favori
 for_last|%s tidak punya sumber lain, jadi yang ini tetap aktif.
 only_for|Hanya %s
 for_nobody|Setidaknya satu penonton harus memilikinya.
-see_news|Sumber mana, dan kategori mana dari masing-masing. Di Setelan > Penonton.
-for_news|Sebelumnya bernama “Profil”. Pilih penonton mana yang memiliki setiap sumber di Setelan > Sumber.
 open_as|Buka Stream sebagai
 open_as_any|Selalu tanyakan
 open_as_desc|Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Tambahkan anak Anda di sini, pilih namanya, lalu “Untuk anak”. Ia 
 h_see_tv|Pilih penonton di sini, lalu “Yang bisa dilihat”: sumber mana, dan kategori mana dari masing-masing.
 h_who|Siapa itu siapa
 h_who_tv|Ada beberapa penonton? Buka ini di kedua perangkat, pilih perangkat lainnya, lalu “Penonton”, dan cocokkan orangnya.
+no_channel|Tidak ada saluran %d
+picture_shape|Bentuk gambar
+shape_fit|Paskan
+shape_zoom|Perbesar
+shape_stretch|Rentangkan
+subtitle_colour|Warna subtitel
+white|Putih
+yellow|Kuning
+green|Hijau
+cyan|Biru muda
+audio_delay|Jeda audio
+subtitle_delay|Jeda subtitel
+h_numbers|Nomor saluran
+h_numbers_tv|Ketik nomor saluran di remote dan Stream pindah ke sana. Dengan OK tidak perlu menunggu.
+h_shape_tv|Ada bilah hitam atau gambar gepeng? Ganti antara paskan, perbesar, dan rentangkan.
+h_lag|Suara atau subtitel tidak pas
+h_lag_tv|Di “Audio dan subtitel”, geser salah satunya lebih awal atau lebih lambat.

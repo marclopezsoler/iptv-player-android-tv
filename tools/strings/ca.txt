@@ -547,8 +547,6 @@ for_who_desc|«%s» només apareix als espectadors activats aquí. No se suprime
 for_last|%s no té cap altra font, així que aquesta queda activada.
 only_for|Només %s
 for_nobody|L'ha de tenir com a mínim un espectador.
-see_news|Quines fonts i quines categories de cadascuna. A Configuració > Espectadors.
-for_news|Fins ara es deien «Perfils». Tria quins espectadors tenen cada font a Configuració > Fonts.
 open_as|Obre Stream com a
 open_as_any|Pregunta-ho cada vegada
 open_as_desc|Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Afegeix aquí el teu fill o filla, tria'l i després «Infantil». Nom
 h_see_tv|Tria un espectador aquí i després «Què pot veure»: quines fonts i quines categories de cadascuna.
 h_who|Qui és qui
 h_who_tv|Diversos espectadors? Obre això als dos dispositius, tria l'altre, després «Espectadors», i relaciona les persones.
+no_channel|No hi ha cap canal %d
+picture_shape|Forma de la imatge
+shape_fit|Ajusta
+shape_zoom|Amplia
+shape_stretch|Estira
+subtitle_colour|Color dels subtítols
+white|Blanc
+yellow|Groc
+green|Verd
+cyan|Blau clar
+audio_delay|Retard de l’àudio
+subtitle_delay|Retard dels subtítols
+h_numbers|Números de canal
+h_numbers_tv|Escriu el número d’un canal amb el comandament i Stream hi canvia. Amb OK no cal esperar.
+h_shape_tv|Franges negres o imatge aixafada? Canvia entre ajustar, ampliar i estirar.
+h_lag|So o subtítols desacompassats
+h_lag_tv|A «Àudio i subtítols», avança o endarrereix qualsevol dels dos.

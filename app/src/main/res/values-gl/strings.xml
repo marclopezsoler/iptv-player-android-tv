@@ -548,8 +548,6 @@
     <string name="for_last">%s non ten outra fonte, así que esta segue activada.</string>
     <string name="only_for">Só %s</string>
     <string name="for_nobody">Debe tela polo menos un espectador.</string>
-    <string name="see_news">Que fontes e que categorías de cada unha. En Axustes &gt; Espectadores.</string>
-    <string name="for_news">Ata agora chamábanse «Perfís». Elixe que espectadores teñen cada fonte en Axustes &gt; Fontes.</string>
     <string name="open_as">Abrir Stream como</string>
     <string name="open_as_any">Preguntar sempre</string>
     <string name="open_as_desc">Só neste dispositivo. Un espectador bloqueado segue pedindo o PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Elixe un espectador aquí e despois «Que pode ver»: que fontes e que categorías de cada unha.</string>
     <string name="h_who">Quen é quen</string>
     <string name="h_who_tv">Varios espectadores? Abre isto nos dous dispositivos, elixe o outro, despois «Espectadores», e emparella as persoas.</string>
+    <string name="no_channel">Non hai canle %d</string>
+    <string name="picture_shape">Forma da imaxe</string>
+    <string name="shape_fit">Axustar</string>
+    <string name="shape_zoom">Ampliar</string>
+    <string name="shape_stretch">Estirar</string>
+    <string name="subtitle_colour">Cor dos subtítulos</string>
+    <string name="white">Branco</string>
+    <string name="yellow">Amarelo</string>
+    <string name="green">Verde</string>
+    <string name="cyan">Azul claro</string>
+    <string name="audio_delay">Atraso do audio</string>
+    <string name="subtitle_delay">Atraso dos subtítulos</string>
+    <string name="h_numbers">Números de canle</string>
+    <string name="h_numbers_tv">Escribe o número dunha canle co mando e Stream cambia a ela. Con OK non hai que esperar.</string>
+    <string name="h_shape_tv">Franxas negras ou imaxe esmagada? Cambia entre axustar, ampliar e estirar.</string>
+    <string name="h_lag">Son ou subtítulos descompasados</string>
+    <string name="h_lag_tv">En «Audio e subtítulos», adianta ou atrasa calquera dos dous.</string>
 </resources>

@@ -156,6 +156,8 @@ data class Item(
     val archiveDays: Int = 0,
     val adult: Boolean = false,
     val plot: String? = null,
+    /** What a channel is called by on the remote, where the source gives one. */
+    val number: Int? = null,
 )
 
 @Fts4(contentEntity = Item::class)
@@ -560,6 +562,9 @@ interface CatalogDao {
     @Query("SELECT i.* $VISIBLE ORDER BY c.position, i.position") suspend fun everything(p: Long, kind: Kind): List<Item>
     @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = :kind AND i.categoryId = :c $FREE ORDER BY i.added DESC LIMIT :limit") suspend fun row(p: Long, kind: Kind, c: String, limit: Int): List<Item>
     @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.categoryId = :c $SHOWN ORDER BY i.position") suspend fun channels(p: Long, c: String): List<Item>
+    @Query("SELECT EXISTS (SELECT 1 FROM Item WHERE profileId = :p AND kind = 'LIVE' AND number IS NOT NULL)") suspend fun numbered(p: Long): Boolean
+    /** Playlists may give a number twice. */
+    @Query("SELECT i.* FROM Item i WHERE i.profileId = :p AND i.kind = 'LIVE' AND i.number = :n $SHOWN ORDER BY i.position LIMIT 50") suspend fun channelsCalled(p: Long, n: Int): List<Item>
     @RawQuery suspend fun page(q: SupportSQLiteQuery): List<Item>
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND key = :key") suspend fun item(p: Long, kind: Kind, key: String): Item?
     @Query("SELECT * FROM Item WHERE profileId = :p AND kind = :kind AND rawTitle = :title ORDER BY position LIMIT 1") suspend fun titled(p: Long, kind: Kind, title: String): Item?
@@ -733,7 +738,7 @@ fun noRoom(e: Throwable) = generateSequence(e) { it.cause }.any { it is SQLiteFu
 
 @Database(
     entities = [ProfileRow::class, Category::class, Item::class, ItemFts::class, Detail::class, Episode::class, Favourite::class, Progress::class, Programme::class, HiddenChannel::class, Watched::class, Chosen::class, MyList::class, Listed::class, Change::class, Gate::class, Lock::class, Lead::class, PlaceRow::class, Reminder::class, Viewer::class, Allowed::class, Given::class, Denied::class, Used::class],
-    version = 16,
+    version = 17,
 )
 abstract class Db : RoomDatabase() {
     abstract fun dao(): CatalogDao
@@ -742,7 +747,7 @@ abstract class Db : RoomDatabase() {
         fun open(context: Context, secrets: Secrets, name: String = "stream.db") = Room.databaseBuilder(context, Db::class.java, name)
             // Before anything is read: the app may have been closed while open to all.
             .addCallback(object : Callback() { override fun onOpen(db: SupportSQLiteDatabase) = db.execSQL("UPDATE Gate SET shut = 1") })
-            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks, addKids, addSeeing).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
+            .addMigrations(hideLinks(secrets), hideAccounts(secrets), addTrailers, addHidden, addLists, addChanges, addLocks, addLeads, addPlaces, addReminders, addWords, addViewers, addViewerLocks, addKids, addSeeing, addNumbers).setJournalMode(JournalMode.WRITE_AHEAD_LOGGING).build()
     }
 }
 
@@ -790,6 +795,11 @@ val addSeeing = object : Migration(15, 16) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `Used` (`viewer` INTEGER NOT NULL, `profileId` INTEGER NOT NULL, `at` INTEGER NOT NULL, PRIMARY KEY(`viewer`, `profileId`))")
         db.execSQL("INSERT INTO Used (viewer, profileId, at) SELECT v.id, p.id, p.lastUsed FROM Profile p, (SELECT id FROM Viewer UNION SELECT 0) v")
     }
+}
+
+/** Channels get their numbers with the next refresh. */
+val addNumbers = object : Migration(16, 17) {
+    override fun migrate(db: SupportSQLiteDatabase) = db.execSQL("ALTER TABLE Item ADD COLUMN number INTEGER")
 }
 
 val addViewerLocks = object : Migration(13, 14) {

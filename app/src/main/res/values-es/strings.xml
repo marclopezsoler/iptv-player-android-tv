@@ -548,8 +548,6 @@
     <string name="for_last">%s no tiene otra fuente, así que esta sigue activada.</string>
     <string name="only_for">Solo %s</string>
     <string name="for_nobody">Debe tenerla al menos un espectador.</string>
-    <string name="see_news">Qué fuentes y qué categorías de cada una. En Ajustes &gt; Espectadores.</string>
-    <string name="for_news">Hasta ahora se llamaban «Perfiles». Elige qué espectadores tienen cada fuente en Ajustes &gt; Fuentes.</string>
     <string name="open_as">Abrir Stream como</string>
     <string name="open_as_any">Preguntar siempre</string>
     <string name="open_as_desc">Solo en este dispositivo. Un espectador bloqueado sigue pidiendo el PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Elige un espectador aquí y después «Qué puede ver»: qué fuentes y qué categorías de cada una.</string>
     <string name="h_who">Quién es quién</string>
     <string name="h_who_tv">¿Varios espectadores? Abre esto en los dos dispositivos, elige el otro, después «Espectadores», y empareja a las personas.</string>
+    <string name="no_channel">No hay canal %d</string>
+    <string name="picture_shape">Forma de la imagen</string>
+    <string name="shape_fit">Ajustar</string>
+    <string name="shape_zoom">Ampliar</string>
+    <string name="shape_stretch">Estirar</string>
+    <string name="subtitle_colour">Color de los subtítulos</string>
+    <string name="white">Blanco</string>
+    <string name="yellow">Amarillo</string>
+    <string name="green">Verde</string>
+    <string name="cyan">Azul claro</string>
+    <string name="audio_delay">Retraso del audio</string>
+    <string name="subtitle_delay">Retraso de los subtítulos</string>
+    <string name="h_numbers">Números de canal</string>
+    <string name="h_numbers_tv">Escribe el número de un canal con el mando y Stream cambia a él. Con OK no hace falta esperar.</string>
+    <string name="h_shape_tv">¿Franjas negras o imagen aplastada? Cambia entre ajustar, ampliar y estirar.</string>
+    <string name="h_lag">Sonido o subtítulos desacompasados</string>
+    <string name="h_lag_tv">En «Audio y subtítulos», adelanta o retrasa cualquiera de los dos.</string>
 </resources>

@@ -548,8 +548,6 @@
     <string name="for_last">%s нема други извор, па овај остаје укључен.</string>
     <string name="only_for">Само %s</string>
     <string name="for_nobody">Мора да га има бар један гледалац.</string>
-    <string name="see_news">Које изворе и које категорије из сваког. У Подешавања &gt; Гледаоци.</string>
-    <string name="for_news">До сада су се звали „Профили“. Изаберите који гледаоци имају сваки извор у Подешавања &gt; Извори.</string>
     <string name="open_as">Отвори Stream као</string>
     <string name="open_as_any">Питај сваки пут</string>
     <string name="open_as_desc">Само на овом уређају. Закључани гледалац и даље тражи ПИН.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Изаберите овде гледаоца, а затим „Шта може да се види“: које изворе и које категорије из сваког.</string>
     <string name="h_who">Ко је ко</string>
     <string name="h_who_tv">Више гледалаца? Отворите ово на оба уређаја, изаберите други, затим „Гледаоци“, и повежите особе.</string>
+    <string name="no_channel">Нема канала %d</string>
+    <string name="picture_shape">Облик слике</string>
+    <string name="shape_fit">Уклопи</string>
+    <string name="shape_zoom">Увећај</string>
+    <string name="shape_stretch">Развуци</string>
+    <string name="subtitle_colour">Боја титлова</string>
+    <string name="white">Бела</string>
+    <string name="yellow">Жута</string>
+    <string name="green">Зелена</string>
+    <string name="cyan">Светлоплава</string>
+    <string name="audio_delay">Кашњење звука</string>
+    <string name="subtitle_delay">Кашњење титлова</string>
+    <string name="h_numbers">Бројеви канала</string>
+    <string name="h_numbers_tv">Укуцајте број канала на даљинском и Stream прелази на њега. Уз OK нема чекања.</string>
+    <string name="h_shape_tv">Црне траке или спљоштена слика? Бирајте између уклопи, увећај и развуци.</string>
+    <string name="h_lag">Звук или титлови нису усклађени</string>
+    <string name="h_lag_tv">Под „Звук и титлови“ померите једно или друго раније или касније.</string>
 </resources>

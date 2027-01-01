@@ -547,8 +547,6 @@ for_who_desc|「%s」只會顯示給在此開啟的觀眾。任何人的收藏�
 for_last|%s 沒有其他來源，因此這個保持開啟。
 only_for|僅限 %s
 for_nobody|至少要有一位觀眾可以使用。
-see_news|哪些來源，以及每個來源的哪些分類。請前往「設定 > 觀眾」。
-for_news|以前叫「個人檔案」。請在「設定 > 來源」選擇每個來源給哪些觀眾使用。
 open_as|開啟 Stream 時的觀眾
 open_as_any|每次詢問
 open_as_desc|僅限此裝置。已鎖定的觀眾仍需輸入 PIN 碼。
@@ -557,3 +555,20 @@ h_kids_tv|在這裡新增孩子，選擇孩子，再選「設為兒童觀眾」�
 h_see_tv|在這裡選擇觀眾，再選「可以看的內容」：哪些來源，以及每個來源的哪些分類。
 h_who|誰是誰
 h_who_tv|有多位觀眾？在兩部裝置上打開這裡，選擇另一部，再選「觀眾」，然後配對各人。
+no_channel|沒有頻道 %d
+picture_shape|畫面比例
+shape_fit|符合
+shape_zoom|放大
+shape_stretch|拉伸
+subtitle_colour|字幕顏色
+white|白色
+yellow|黃色
+green|綠色
+cyan|淺藍色
+audio_delay|音訊延遲
+subtitle_delay|字幕延遲
+h_numbers|頻道號碼
+h_numbers_tv|用遙控器輸入頻道號碼，Stream 就會切換過去。按 OK 不必等待。
+h_shape_tv|有黑邊或畫面被壓扁？可在符合、放大和拉伸之間切換。
+h_lag|聲音或字幕不同步
+h_lag_tv|在「音訊和字幕」中，可將任一項提前或延後。

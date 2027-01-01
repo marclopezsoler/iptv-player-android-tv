@@ -548,8 +548,6 @@
     <string name="for_last">%s har ingen annan källa, så den här förblir på.</string>
     <string name="only_for">Bara %s</string>
     <string name="for_nobody">Minst en tittare måste ha den.</string>
-    <string name="see_news">Vilka källor, och vilka kategorier från var och en. I Inställningar &gt; Tittare.</string>
-    <string name="for_news">Hette tidigare ”Profiler”. Välj vilka tittare som har varje källa i Inställningar &gt; Källor.</string>
     <string name="open_as">Öppna Stream som</string>
     <string name="open_as_any">Fråga varje gång</string>
     <string name="open_as_desc">Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Välj en tittare här och sedan ”Vad som kan ses”: vilka källor, och vilka kategorier från var och en.</string>
     <string name="h_who">Vem är vem</string>
     <string name="h_who_tv">Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.</string>
+    <string name="no_channel">Ingen kanal %d</string>
+    <string name="picture_shape">Bildformat</string>
+    <string name="shape_fit">Anpassa</string>
+    <string name="shape_zoom">Zooma</string>
+    <string name="shape_stretch">Sträck ut</string>
+    <string name="subtitle_colour">Undertexternas färg</string>
+    <string name="white">Vit</string>
+    <string name="yellow">Gul</string>
+    <string name="green">Grön</string>
+    <string name="cyan">Ljusblå</string>
+    <string name="audio_delay">Ljudfördröjning</string>
+    <string name="subtitle_delay">Undertextfördröjning</string>
+    <string name="h_numbers">Kanalnummer</string>
+    <string name="h_numbers_tv">Skriv en kanals nummer på fjärrkontrollen så byter Stream till den. Med OK slipper du vänta.</string>
+    <string name="h_shape_tv">Svarta kanter eller hoptryckt bild? Växla mellan anpassa, zooma och sträck ut.</string>
+    <string name="h_lag">Ljud eller undertexter i otakt</string>
+    <string name="h_lag_tv">Under ”Ljud och undertexter” kan du flytta båda tidigare eller senare.</string>
 </resources>

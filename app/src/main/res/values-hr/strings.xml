@@ -548,8 +548,6 @@
     <string name="for_last">%s nema drugi izvor, pa ovaj ostaje uključen.</string>
     <string name="only_for">Samo %s</string>
     <string name="for_nobody">Mora ga imati barem jedan gledatelj.</string>
-    <string name="see_news">Koje izvore i koje kategorije iz svakog. U Postavke &gt; Gledatelji.</string>
-    <string name="for_news">Dosad su se zvali „Profili”. Odaberite koji gledatelji imaju koji izvor u Postavke &gt; Izvori.</string>
     <string name="open_as">Otvori Stream kao</string>
     <string name="open_as_any">Pitaj svaki put</string>
     <string name="open_as_desc">Samo na ovom uređaju. Zaključani gledatelj i dalje traži PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Odaberite ovdje gledatelja, a zatim „Što se može vidjeti”: koje izvore i koje kategorije iz svakog.</string>
     <string name="h_who">Tko je tko</string>
     <string name="h_who_tv">Više gledatelja? Otvorite ovo na oba uređaja, odaberite drugi, zatim „Gledatelji”, i povežite osobe.</string>
+    <string name="no_channel">Nema kanala %d</string>
+    <string name="picture_shape">Oblik slike</string>
+    <string name="shape_fit">Prilagodi</string>
+    <string name="shape_zoom">Povećaj</string>
+    <string name="shape_stretch">Rastegni</string>
+    <string name="subtitle_colour">Boja titlova</string>
+    <string name="white">Bijela</string>
+    <string name="yellow">Žuta</string>
+    <string name="green">Zelena</string>
+    <string name="cyan">Svijetloplava</string>
+    <string name="audio_delay">Kašnjenje zvuka</string>
+    <string name="subtitle_delay">Kašnjenje titlova</string>
+    <string name="h_numbers">Brojevi kanala</string>
+    <string name="h_numbers_tv">Upišite broj kanala na daljinskom i Stream prelazi na njega. Uz OK nema čekanja.</string>
+    <string name="h_shape_tv">Crne trake ili spljoštena slika? Birajte između prilagodi, povećaj i rastegni.</string>
+    <string name="h_lag">Zvuk ili titlovi nisu usklađeni</string>
+    <string name="h_lag_tv">Pod „Zvuk i titlovi” pomaknite jedno ili drugo ranije ili kasnije.</string>
 </resources>

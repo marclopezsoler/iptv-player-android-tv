@@ -548,8 +548,6 @@
     <string name="for_last">%s har ingen anden kilde, så denne forbliver slået til.</string>
     <string name="only_for">Kun %s</string>
     <string name="for_nobody">Mindst én seer skal have den.</string>
-    <string name="see_news">Hvilke kilder, og hvilke kategorier fra hver. I Indstillinger &gt; Seere.</string>
-    <string name="for_news">Hed indtil nu “Profiler”. Vælg, hvilke seere der har hver kilde, i Indstillinger &gt; Kilder.</string>
     <string name="open_as">Åbn Stream som</string>
     <string name="open_as_any">Spørg hver gang</string>
     <string name="open_as_desc">Kun på denne enhed. En låst seer kræver stadig pinkoden.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Vælg en seer her og derefter “Hvad der kan ses”: hvilke kilder, og hvilke kategorier fra hver.</string>
     <string name="h_who">Hvem er hvem</string>
     <string name="h_who_tv">Flere seere? Åbn dette på begge enheder, vælg den anden, derefter “Seere”, og par personerne.</string>
+    <string name="no_channel">Ingen kanal %d</string>
+    <string name="picture_shape">Billedformat</string>
+    <string name="shape_fit">Tilpas</string>
+    <string name="shape_zoom">Zoom</string>
+    <string name="shape_stretch">Stræk</string>
+    <string name="subtitle_colour">Undertekstfarve</string>
+    <string name="white">Hvid</string>
+    <string name="yellow">Gul</string>
+    <string name="green">Grøn</string>
+    <string name="cyan">Lyseblå</string>
+    <string name="audio_delay">Lydforsinkelse</string>
+    <string name="subtitle_delay">Undertekstforsinkelse</string>
+    <string name="h_numbers">Kanalnumre</string>
+    <string name="h_numbers_tv">Tast en kanals nummer på fjernbetjeningen, så skifter Stream til den. Med OK slipper du for at vente.</string>
+    <string name="h_shape_tv">Sorte bjælker eller et fladt billede? Skift mellem tilpas, zoom og stræk.</string>
+    <string name="h_lag">Lyd eller undertekster ude af takt</string>
+    <string name="h_lag_tv">Under »Lyd og undertekster« kan du rykke begge dele frem eller tilbage.</string>
 </resources>

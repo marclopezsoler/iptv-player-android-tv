@@ -37,6 +37,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -68,6 +74,17 @@ private enum class Panel { NONE, SEEK, CONTROLS, TRACKS, CHANNELS, INFO, NEXT, S
 
 /** Seconds before the end at which the next episode is offered, unless something else was chosen for the series. */
 const val LEAD = 30
+/** What the remote's digits have typed so far; [now] once OK was pressed. */
+private data class Typed(val text: String = "", val now: Boolean = false)
+/** How long another digit is waited for. */
+private const val DIGIT_WAIT = 2_000
+/** The digit on a key, or null. */
+fun digit(code: Int): Int? = when (code) { in 7..16 -> code - 7; in 144..153 -> code - 144; else -> null }
+/** [typed] with one more digit. A sixth begins anew. */
+fun typing(typed: String, digit: Int): String = if (typed.length >= 5) "$digit" else "$typed$digit"
+
+val SUB_COLOURS = listOf(R.string.white to 0xFFFFFFFF.toInt(), R.string.yellow to 0xFFFFE34D.toInt(), R.string.green to 0xFF7CF28A.toInt(), R.string.cyan to 0xFF6FE8FF.toInt())
+val SHAPES = listOf(R.string.shape_fit to AspectRatioFrameLayout.RESIZE_MODE_FIT, R.string.shape_zoom to AspectRatioFrameLayout.RESIZE_MODE_ZOOM, R.string.shape_stretch to AspectRatioFrameLayout.RESIZE_MODE_FILL)
 val LEADS = listOf(10, 15, 20, LEAD, 45, 60, 90, 120, 180, 300)
 
 /**
@@ -160,7 +177,10 @@ fun PlayerScreen(initial: Route) {
         is Route.Past -> Kind.LIVE to r.channel.key
         else -> null
     }
+    val about = remember { arrayOfNulls<Any>(1) }
     LaunchedEffect(route) {
+        // Subtitles that are late in one film are not in the next.
+        if (about[0] != title()) { about[0] = title(); engine.delaySubs(0) }
         if (route is Route.Channel && playable != null) delay(350)
         engine.prefer(title()?.let { (kind, key) -> repo.dao.chosen(p.own, kind, key) })
         when (val r = route) {
@@ -263,6 +283,26 @@ fun PlayerScreen(initial: Route) {
         app.watched(here); app.watched(to)
         route = to; panel = Panel.INFO; touched++
     }
+    // A channel's number, typed on the remote. Without numbers of its own a source is counted along the list.
+    val numbered by produceState<Boolean?>(null, p.id, live) { if (live && !Hand.touch) value = repo.dao.numbered(p.id) }
+    fun numberOf(c: Item): Int? = c.number ?: if (numbered == false) (route as? Route.Channel)?.list?.indexOfFirst { it.key == c.key }?.takeIf { it >= 0 }?.plus(1) else null
+    var typed by remember { mutableStateOf(Typed()) }
+    var called by remember { mutableStateOf<Item?>(null) }
+    var nobody by remember { mutableStateOf(false) }
+    LaunchedEffect(typed) {
+        nobody = false
+        val n = typed.text.toIntOrNull() ?: return@LaunchedEffect
+        val r = route as? Route.Channel ?: return@LaunchedEffect
+        val found = if (repo.dao.numbered(p.id)) repo.dao.channelsCalled(p.id, n).let { all -> all.firstOrNull { c -> r.list.any { it.key == c.key } } ?: all.firstOrNull() } else r.list.getOrNull(n - 1)
+        called = found
+        if (!typed.now) delay(DIGIT_WAIT.toLong())
+        if (found == null) { nobody = true; delay(DIGIT_WAIT.toLong()) }
+        else {
+            if (found.key != r.channel.key) route = r.copy(channel = found, list = if (r.list.any { it.key == found.key }) r.list else repo.dao.channels(p.id, found.categoryId))
+            panel = Panel.INFO; touched++
+        }
+        typed = Typed()
+    }
     fun playNext() { val r = route as? Route.Show ?: return; next?.let { route = Route.Show(r.series, it, 0); panel = Panel.NONE } }
 
     // The next episode is offered over the end of this one, and goes away again after a jump back.
@@ -284,7 +324,7 @@ fun PlayerScreen(initial: Route) {
         }
         nav.pop()
     }
-    fun back() { if (locked) asked++ else if (panel == Panel.NEXT && !engine.ended) { enough = true; panel = Panel.NONE } else if (panel == Panel.NONE || panel == Panel.NEXT || engine.problem != null) leave() else panel = Panel.NONE }
+    fun back() { if (typed.text.isNotEmpty()) typed = Typed() else if (locked) asked++ else if (panel == Panel.NEXT && !engine.ended) { enough = true; panel = Panel.NONE } else if (panel == Panel.NONE || panel == Panel.NEXT || engine.problem != null) leave() else panel = Panel.NONE }
     BackHandler { back() }
 
     if (panel != Panel.NONE && !engine.soundOnly && android.os.Build.VERSION.SDK_INT >= 33) screen?.let { LaunchedEffect(it) { behind.follow(it) } }
@@ -298,6 +338,10 @@ fun PlayerScreen(initial: Route) {
             val down = e.type == KeyEventType.KeyDown
             // Left alone, Compose spends the first Back on moving focus out of the panel.
             if (e.key == Key.Back) { if (!down) back(); return@onPreviewKeyEvent true }
+            val center = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
+            val digit = if (live && !locked) digit(e.nativeKeyEvent.keyCode) else null
+            if (digit != null) { if (down && e.nativeKeyEvent.repeatCount == 0) { panel = Panel.NONE; if (typed.text.isEmpty()) called = null; typed = Typed(typing(if (nobody) "" else typed.text, digit)) }; return@onPreviewKeyEvent true }
+            if (typed.text.isNotEmpty() && down) { if (center) { if (!nobody) typed = typed.copy(now = true); return@onPreviewKeyEvent true } else typed = Typed() }
             val media = when (e.key) {
                 Key.MediaPlayPause, Key.Spacebar -> { if (down) { if (player.playWhenReady) player.pause() else player.play(); panel = Panel.CONTROLS }; true }
                 Key.MediaPlay -> { if (down) player.play(); true }
@@ -340,11 +384,25 @@ fun PlayerScreen(initial: Route) {
                     this.player = player
                     setKeepContentOnPlayerReset(true)
                     screen = videoSurfaceView as? SurfaceView
-                    subtitleView?.setStyle(CaptionStyleCompat(android.graphics.Color.WHITE, 0, 0, CaptionStyleCompat.EDGE_TYPE_OUTLINE, android.graphics.Color.BLACK, null))
+                    // A cropped picture reaches beyond the screen, and the subtitles in it must not.
+                    val words = subtitleView; val whole = this
+                    (words?.parent as? android.view.View)?.addOnLayoutChangeListener { f, _, _, _, _, _, _, _, _ ->
+                        val x = maxOf(0, (f.width - whole.width) / 2); val y = maxOf(0, (f.height - whole.height) / 2)
+                        if (words.paddingLeft != x || words.paddingTop != y) words.post { words.setPadding(x, y, x, y) }
+                    }
                 }
             },
             Modifier.fillMaxSize(),
-            update = { it.subtitleView?.setFractionalTextSize(size); it.keepScreenOn = engine.playing || engine.buffering },
+            update = {
+                it.subtitleView?.apply {
+                    setFractionalTextSize(size)
+                    setStyle(CaptionStyleCompat(SUB_COLOURS[app.prefs.subColour].second, 0, 0, CaptionStyleCompat.EDGE_TYPE_OUTLINE, android.graphics.Color.BLACK, null))
+                    // A colour that was chosen goes before the file's own.
+                    setApplyEmbeddedStyles(app.prefs.subColour == 0)
+                }
+                it.resizeMode = SHAPES[app.prefs.shape].second
+                it.keepScreenOn = engine.playing || engine.buffering
+            },
             onRelease = { it.player = null },
         )
         if (Hand.touch) Box(Modifier.fillMaxSize().zIndex(if (engine.problem == null) 0f else -1f).swipes(activity) { if (!locked) { level = it; helper?.did(Try.SLIDE) } }.taps({
@@ -385,7 +443,7 @@ fun PlayerScreen(initial: Route) {
             Panel.NONE -> Unit
             Panel.CONTROLS, Panel.SEEK -> if (live) (route as? Route.Channel)?.channel?.let { c ->
                 Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(if (Hand.phone) 12.dp else 20.dp)) {
-                    LiveInfo(m, c, late)
+                    LiveInfo(m, c, late, numberOf(c))
                     Row(Modifier.padding(top = if (Hand.phone) 6.dp else 14.dp).horizontalScroll(rememberScrollState()).padding(if (Hand.phone) 2.dp else 4.dp), Arrangement.spacedBy(if (Hand.phone) 8.dp else 10.dp)) {
                         val running = engine.generation >= 0 && (engine.playing || engine.buffering) && player.playWhenReady
                         Key(m, "toggle", "", { if (player.playWhenReady) player.pause() else player.play(); touched++ }, icon = if (running) Ph.Pause else Ph.Play, initial = true)
@@ -400,6 +458,7 @@ fun PlayerScreen(initial: Route) {
                             if (((route as? Route.Channel)?.list?.size ?: 0) > 1) Key(m, "channels", stringResource(R.string.channels), { panel = Panel.CHANNELS }, icon = Ph.List)
                             Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
                         }
+                        ShapePill(m) { touched++ }
                         if (Hand.touch) Key(m, "share", stringResource(R.string.play_on_tv), { panel = Panel.SHARE }, icon = Ph.Cast)
                         SleepPill(m)
                     }
@@ -421,6 +480,7 @@ fun PlayerScreen(initial: Route) {
                     Key(m, "on10", span(10), { nudge(1, 0) }, icon = Ph.Skip)
                     Key(m, "restart", stringResource(R.string.start_over), { player.seekTo(0); position = 0 }, icon = Ph.Again)
                     Key(m, "tracks", stringResource(R.string.audio_and_subtitles), { panel = Panel.TRACKS }, icon = Ph.Subtitles)
+                    ShapePill(m) { touched++ }
                     val speedName = stringResource(R.string.speed)
                     val pace = NumberFormat.getInstance().format(engine.speed) + "×"
                     Pill(m, "speed", pace, { engine.pace(SPEEDS[(SPEEDS.indexOf(engine.speed) + 1) % SPEEDS.size]); touched++ }, Modifier.semantics { contentDescription = "$speedName $pace" }, icon = Ph.Speed)
@@ -449,13 +509,13 @@ fun PlayerScreen(initial: Route) {
                     remember(m) { state.requestScrollToItem(maxOf(0, at - 3)) }
                     Pivoted(.35f) {
                         LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            itemsIndexed(r.list, key = { _, c -> c.key }) { n, c -> ChannelRow(m, c.key, c, false, { if (!guided) app.habits.short("zap"); route = r.copy(channel = c); panel = Panel.INFO }, null, initial = n == at) }
+                            itemsIndexed(r.list, key = { _, c -> c.key }) { n, c -> ChannelRow(m, c.key, c, false, { if (!guided) app.habits.short("zap"); route = r.copy(channel = c); panel = Panel.INFO }, null, initial = n == at, number = numberOf(c)) }
                         }
                     }
                 }
             }
             Panel.INFO -> (route as? Route.Channel)?.channel?.let { c ->
-                Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(if (Hand.phone) 12.dp else 20.dp)) { LiveInfo(m, c, late) }
+                Box(Modifier.align(Alignment.BottomCenter).padding(horizontal = Side, vertical = Low).fillMaxWidth().glass(if (Hand.phone) 20.dp else 26.dp, .42f).padding(if (Hand.phone) 12.dp else 20.dp)) { LiveInfo(m, c, late, numberOf(c)) }
             }
             Panel.NEXT -> next?.let { e ->
                 var left by remember { mutableIntStateOf(10) }
@@ -491,6 +551,10 @@ fun PlayerScreen(initial: Route) {
         AnimatedVisibility(line && panel == Panel.NONE && problem == null && !pip, Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp), enter = fadeIn(), exit = fadeOut()) {
             Text(stringResource(if (live) R.string.keys_live else R.string.keys_film), Modifier.clip(CircleShape).background(Color(0xB3000000)).padding(horizontal = 20.dp, vertical = 10.dp), style = Type.label)
         }
+        AnimatedVisibility(typed.text.isNotEmpty() && !pip, Modifier.align(Alignment.TopEnd).padding(26.dp), enter = fadeIn(tween(120)), exit = fadeOut(tween(160))) {
+            val last = remember { arrayOf("") }; if (typed.text.isNotEmpty()) last[0] = typed.text
+            NumberCard(last[0], if (nobody) stringResource(R.string.no_channel, last[0].toIntOrNull() ?: 0) else called?.title, !nobody && !typed.now)
+        }
         level?.let { LevelCard(it, Modifier.align(Alignment.TopCenter).displayCutoutPadding().padding(top = 18.dp)) }
         if (panel == Panel.CONTROLS || panel == Panel.INFO) Clock(Modifier.align(Alignment.TopEnd))
         if (engine.silent && problem == null) Toast(stringResource(R.string.audio_unsupported), Modifier.align(Alignment.TopCenter).padding(top = 40.dp))
@@ -522,7 +586,7 @@ private fun Radio(item: Item, playing: Boolean) = Box(Modifier.fillMaxSize().bac
 
 /** What is on, what follows, and how far behind the broadcast this is. */
 @Composable
-private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long) = Row(verticalAlignment = Alignment.CenterVertically) {
+private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long, number: Int?) = Row(verticalAlignment = Alignment.CenterVertically) {
     Logo(c, (if (Hand.phone) Modifier.size(60.dp, 42.dp) else Modifier.size(92.dp, 62.dp)).clip(corner(10.dp)))
     Spacer(Modifier.width(if (Hand.phone) 12.dp else 18.dp))
     key(c.key) {
@@ -530,6 +594,7 @@ private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long) = Row(verticalAlign
         val now = minuteClock()
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                if (number != null) Text("$number", Modifier.padding(end = 10.dp), style = Type.row, color = Ink.soft)
                 Text(c.title, Modifier.weight(1f), style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (behind > AT_LIVE) Text("−" + time(behind), style = Type.label)
                 else { Box(Modifier.size(7.dp).clip(CircleShape).background(Ink.live)); Text(stringResource(R.string.live), Modifier.padding(start = 7.dp), style = Type.small) }
@@ -545,12 +610,36 @@ private fun LiveInfo(m: ScreenMemory, c: Item, behind: Long) = Row(verticalAlign
     }
 }
 
+/** The number typed so far and whose it is. The line below runs out with the wait for another digit. */
+@Composable
+private fun NumberCard(text: String, name: String?, waiting: Boolean) {
+    val left = remember(text) { Animatable(1f) }
+    LaunchedEffect(text) { left.animateTo(0f, tween(DIGIT_WAIT, easing = LinearEasing)) }
+    val start = LocalLayoutDirection.current == LayoutDirection.Ltr
+    Column(
+        Modifier.glass(22.dp, .42f).clip(corner(22.dp))
+            .drawWithContent { drawContent(); if (waiting) { val w = size.width * left.value; drawRect(Color.White, Offset(if (start) 0f else size.width - w, size.height - 3.dp.toPx()), Size(w, 3.dp.toPx())) } }
+            .animateContentSize(spring(1f, 420f)).widthIn(min = 120.dp, max = 420.dp).padding(horizontal = 22.dp, vertical = 15.dp),
+    ) {
+        Text(text, style = Type.display(44), maxLines = 1)
+        if (name != null) Text(name, Modifier.padding(top = 3.dp), style = Type.row, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
 private val Low get() = if (Hand.phone) 12.dp else 26.dp
 
 /** A button of the player. A phone shows only its picture, to leave room for the video. */
 @Composable
 private fun Key(m: ScreenMemory, key: String, text: String, onClick: () -> Unit, icon: ImageVector, initial: Boolean = false) =
     if (Hand.phone) RoundButton(m, key, icon, text, onClick = onClick) else Pill(m, key, text, onClick, icon = icon, initial = initial)
+
+/** Goes round the ways to fill the screen. It says which one is on. */
+@Composable
+private fun ShapePill(m: ScreenMemory, onPress: () -> Unit) {
+    val prefs = LocalApp.current.prefs
+    val name = stringResource(R.string.picture_shape); val now = stringResource(SHAPES[prefs.shape].first)
+    Pill(m, "shape", now, { prefs.shape = (prefs.shape + 1) % SHAPES.size; onPress() }, Modifier.semantics { contentDescription = "$name $now" }, icon = Ph.Frame)
+}
 
 /** Each press asks for a longer time; after the longest it is off again. */
 @Composable
@@ -602,6 +691,7 @@ private fun Opening(route: Route, playable: Playable?, titled: Boolean) {
 
 @Composable
 private fun TracksPanel(m: ScreenMemory, engine: Engine, modifier: Modifier, onPick: (Int, Track?) -> Unit) {
+    val prefs = LocalApp.current.prefs
     var changes by remember { mutableIntStateOf(0) }
     val audio = remember(changes, engine.buffering) { engine.tracks(C.TRACK_TYPE_AUDIO) }
     val subs = remember(changes, engine.buffering) { engine.tracks(C.TRACK_TYPE_TEXT) }
@@ -609,12 +699,47 @@ private fun TracksPanel(m: ScreenMemory, engine: Engine, modifier: Modifier, onP
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             item { Text(stringResource(R.string.audio), Modifier.padding(bottom = 6.dp), style = Type.row) }
             itemsIndexed(audio) { n, t -> TrackRow(m, "a$n", t.name ?: stringResource(R.string.track, n + 1), t.selected, t.selected || (n == 0 && audio.none { it.selected })) { onPick(C.TRACK_TYPE_AUDIO, t) } }
+            if (audio.isNotEmpty()) item { DelayRow(m, "soundDelay", stringResource(R.string.audio_delay), 50, { engine.soundDelay }, engine::delaySound) }
             item { Text(stringResource(R.string.subtitles), Modifier.padding(top = 20.dp, bottom = 6.dp), style = Type.row) }
             item { TrackRow(m, "off", stringResource(R.string.off), subs.none(Track::selected), audio.isEmpty()) { onPick(C.TRACK_TYPE_TEXT, null) } }
             itemsIndexed(subs) { n, t -> TrackRow(m, "s$n", t.name ?: stringResource(R.string.track, n + 1), t.selected, false) { onPick(C.TRACK_TYPE_TEXT, t) } }
+            if (subs.isNotEmpty()) {
+                item { DelayRow(m, "subsDelay", stringResource(R.string.subtitle_delay), 100, { engine.subsDelay }, engine::delaySubs) }
+                item { ValueRow(m, "subsSize", stringResource(R.string.subtitle_size), stringResource(listOf(R.string.small, R.string.medium, R.string.large)[prefs.subSize])) { prefs.subSize = (prefs.subSize + 1) % 3 } }
+                item { ValueRow(m, "subsColour", stringResource(R.string.subtitle_colour), stringResource(SUB_COLOURS[prefs.subColour].first)) { prefs.subColour = (prefs.subColour + 1) % SUB_COLOURS.size } }
+            }
         }
     }
     LaunchedEffect(Unit) { delay(300); changes++ }
+}
+
+/** "+0.3 s", or "0 s". */
+fun delayText(ms: Int): String = (if (ms > 0) "+" else if (ms < 0) "−" else "") + NumberFormat.getInstance().format(Math.abs(ms) / 1000.0) + " s"
+
+@Composable
+private fun ValueRow(m: ScreenMemory, key: String, name: String, value: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    Focusable(m, key, onClick, modifier, scale = 1.03f, ring = false) { focused ->
+        Row(Modifier.fillMaxWidth().background(if (focused) Ink.hi else Color.Transparent).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp)) {
+            Text(name, Modifier.weight(1f), style = Type.label, color = if (focused) Ink.onHi else Ink.text)
+            Text(value, style = Type.label, color = if (focused) Ink.onHi else Ink.soft)
+        }
+    }
+
+/** Left and Right, or the two buttons on a phone, move it by [step] milliseconds from what it is at that moment, since presses may come faster than the screen is drawn. OK, or a tap, sets it back to nothing. */
+@Composable
+private fun DelayRow(m: ScreenMemory, key: String, name: String, step: Int, get: () -> Int, set: (Int) -> Unit) {
+    val ms = get()
+    if (Hand.touch) return Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        ValueRow(m, key, name, delayText(ms), Modifier.weight(1f)) { set(0) }
+        Pill(m, "$key-", "−", { set(get() - step) }, Modifier.semantics { contentDescription = "$name −" }, small = true)
+        Pill(m, "$key+", "+", { set(get() + step) }, Modifier.semantics { contentDescription = "$name +" }, small = true)
+    }
+    val more = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
+    ValueRow(m, key, name, "‹  ${delayText(ms)}  ›", Modifier.onPreviewKeyEvent { e ->
+        if (e.key != Key.DirectionLeft && e.key != Key.DirectionRight) return@onPreviewKeyEvent false
+        if (e.type == KeyEventType.KeyDown) set(get() + (if (e.key == more) step else -step) * (if (e.nativeKeyEvent.repeatCount > 12) 5 else 1))
+        true
+    }) { set(0) }
 }
 
 @Composable

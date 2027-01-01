@@ -548,8 +548,6 @@
     <string name="for_last">אין מקור אחר עבור %s, ולכן זה נשאר מופעל.</string>
     <string name="only_for">רק %s</string>
     <string name="for_nobody">הוא חייב להיות זמין לפחות לצופה אחד.</string>
-    <string name="see_news">אילו מקורות, ואילו קטגוריות מכל אחד. תחת הגדרות ‹ צופים.</string>
-    <string name="for_news">עד עכשיו השם היה \"פרופילים\". בחרו לאילו צופים יש כל מקור תחת הגדרות ‹ מקורות.</string>
     <string name="open_as">פתיחת Stream בתור</string>
     <string name="open_as_any">לשאול בכל פעם</string>
     <string name="open_as_desc">רק במכשיר הזה. צופה נעול עדיין דורש קוד PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">בחרו כאן צופה ואז \"מה אפשר לראות\": אילו מקורות, ואילו קטגוריות מכל אחד.</string>
     <string name="h_who">מי זה מי</string>
     <string name="h_who_tv">כמה צופים? פתחו את זה בשני המכשירים, בחרו את המכשיר השני, אז \"צופים\", והתאימו בין האנשים.</string>
+    <string name="no_channel">אין ערוץ %d</string>
+    <string name="picture_shape">צורת התמונה</string>
+    <string name="shape_fit">התאמה</string>
+    <string name="shape_zoom">הגדלה</string>
+    <string name="shape_stretch">מתיחה</string>
+    <string name="subtitle_colour">צבע הכתוביות</string>
+    <string name="white">לבן</string>
+    <string name="yellow">צהוב</string>
+    <string name="green">ירוק</string>
+    <string name="cyan">תכלת</string>
+    <string name="audio_delay">השהיית שמע</string>
+    <string name="subtitle_delay">השהיית כתוביות</string>
+    <string name="h_numbers">מספרי ערוצים</string>
+    <string name="h_numbers_tv">הקלידו מספר ערוץ בשלט ו-Stream יעבור אליו. עם OK אין צורך לחכות.</string>
+    <string name="h_shape_tv">פסים שחורים או תמונה מעוכה? החליפו בין התאמה, הגדלה ומתיחה.</string>
+    <string name="h_lag">השמע או הכתוביות לא מסונכרנים</string>
+    <string name="h_lag_tv">תחת ”אודיו וכתוביות” אפשר להקדים או לאחר כל אחד מהם.</string>
 </resources>

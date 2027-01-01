@@ -547,8 +547,6 @@ for_who_desc|”%s” näkyy vain tässä päälle kytketyille katsojille. Kenen
 for_last|Katsojalla %s ei ole muuta lähdettä, joten tämä pysyy päällä.
 only_for|Vain %s
 for_nobody|Se pitää olla vähintään yhdellä katsojalla.
-see_news|Mitkä lähteet ja mitkä luokat kustakin. Katso Asetukset > Katsojat.
-for_news|Nimi oli tähän asti ”Profiilit”. Valitse, millä katsojilla kukin lähde on: Asetukset > Lähteet.
 open_as|Avaa Stream katsojana
 open_as_any|Kysy joka kerta
 open_as_desc|Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.
@@ -557,3 +555,20 @@ h_kids_tv|Lisää lapsesi tähän, valitse hänet ja sitten ”Lapsille”. Hän
 h_see_tv|Valitse tästä katsoja ja sitten ”Mitä voi nähdä”: mitkä lähteet ja mitkä luokat kustakin.
 h_who|Kuka on kuka
 h_who_tv|Useita katsojia? Avaa tämä molemmilla laitteilla, valitse toinen laite, sitten ”Katsojat”, ja yhdistä henkilöt.
+no_channel|Ei kanavaa %d
+picture_shape|Kuvan muoto
+shape_fit|Sovita
+shape_zoom|Zoomaa
+shape_stretch|Venytä
+subtitle_colour|Tekstitysten väri
+white|Valkoinen
+yellow|Keltainen
+green|Vihreä
+cyan|Vaaleansininen
+audio_delay|Äänen viive
+subtitle_delay|Tekstitysten viive
+h_numbers|Kanavanumerot
+h_numbers_tv|Näppäile kanavan numero kaukosäätimellä, niin Stream vaihtaa sille. OK ohittaa odotuksen.
+h_shape_tv|Mustat palkit tai litistynyt kuva? Vaihda sovituksen, zoomauksen ja venytyksen välillä.
+h_lag|Ääni tai tekstitys eri tahdissa
+h_lag_tv|Kohdassa ”Ääni ja tekstitys” voit siirtää kumpaakin aiemmaksi tai myöhemmäksi.

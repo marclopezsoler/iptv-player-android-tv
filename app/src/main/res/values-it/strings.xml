@@ -548,8 +548,6 @@
     <string name="for_last">%s non ha un\'altra fonte, quindi questa resta attiva.</string>
     <string name="only_for">Solo %s</string>
     <string name="for_nobody">Deve averla almeno uno spettatore.</string>
-    <string name="see_news">Quali fonti e quali categorie di ciascuna. In Impostazioni &gt; Spettatori.</string>
-    <string name="for_news">Finora si chiamavano «Profili». Scegli quali spettatori hanno ciascuna fonte in Impostazioni &gt; Fonti.</string>
     <string name="open_as">Apri Stream come</string>
     <string name="open_as_any">Chiedi ogni volta</string>
     <string name="open_as_desc">Solo su questo dispositivo. Uno spettatore bloccato richiede comunque il PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Scegli uno spettatore qui e poi «Cosa può vedere»: quali fonti e quali categorie di ciascuna.</string>
     <string name="h_who">Chi è chi</string>
     <string name="h_who_tv">Più spettatori? Apri questo su entrambi i dispositivi, scegli l\'altro, poi «Spettatori», e abbina le persone.</string>
+    <string name="no_channel">Nessun canale %d</string>
+    <string name="picture_shape">Formato dell’immagine</string>
+    <string name="shape_fit">Adatta</string>
+    <string name="shape_zoom">Ingrandisci</string>
+    <string name="shape_stretch">Allarga</string>
+    <string name="subtitle_colour">Colore dei sottotitoli</string>
+    <string name="white">Bianco</string>
+    <string name="yellow">Giallo</string>
+    <string name="green">Verde</string>
+    <string name="cyan">Azzurro</string>
+    <string name="audio_delay">Ritardo dell’audio</string>
+    <string name="subtitle_delay">Ritardo dei sottotitoli</string>
+    <string name="h_numbers">Numeri dei canali</string>
+    <string name="h_numbers_tv">Scrivi il numero di un canale con il telecomando e Stream passa a quello. Con OK non serve aspettare.</string>
+    <string name="h_shape_tv">Bande nere o immagine schiacciata? Passa tra adatta, ingrandisci e allarga.</string>
+    <string name="h_lag">Audio o sottotitoli fuori tempo</string>
+    <string name="h_lag_tv">In «Audio e sottotitoli», anticipa o ritarda l’uno o gli altri.</string>
 </resources>

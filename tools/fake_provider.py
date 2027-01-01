@@ -54,7 +54,7 @@ def films(h):
 def series(h):
     for i in range(NS): yield {"series_id": i, "name": f"Sèrie {name(i+7)}", "cover": f"{host(h)}/img/s{i}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % (NC - 1)), "rating": "7", "plot": "Una sèrie de prova."}
 def live(h):
-    for i in range(NL): yield {"num": i, "name": f"Canal {i+1} {'50' if i % 2 == 0 else '25'}", "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % (NC - 1)), "tv_archive": int(i % 3 == 0), "tv_archive_duration": 3}
+    for i in range(NL): yield {"num": i + 1, "name": f"Canal {i+1} {'50' if i % 2 == 0 else '25'}", "stream_id": 1000 + i, "stream_icon": f"{host(h)}/img/c{i}.png?l", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + i % (NC - 1)), "tv_archive": int(i % 3 == 0), "tv_archive_duration": 3}
 DEMO_LIVE = 4
 if A.demo:
     demo_art.fetch(A.media)
@@ -73,7 +73,7 @@ if A.demo:
         for i in range(NS): yield {"series_id": i, "name": name(i + 100), "cover": f"{host(h)}/img/{i + 100}.png?p", "last_modified": str(now - i * 5000), "category_id": str(1 + i % len(CATS["Sèries"])), "rating": "", "plot": ""}
     def channel(i): return CHANNELS[i % 12] + ("" if i < 12 else f" {i // 12 + 1}")
     def live(h):
-        for i in range(NL): yield {"num": i, "name": channel(i), "stream_id": 1000 + i, "stream_icon": "", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + PLACE[i % 12]), "tv_archive": 1, "tv_archive_duration": 3}
+        for i in range(NL): yield {"num": i + 1, "name": channel(i), "stream_id": 1000 + i, "stream_icon": "", "epg_channel_id": f"Canal{i}.test", "added": "1", "category_id": str(1 + PLACE[i % 12]), "tv_archive": 1, "tv_archive_duration": 3}
     for i in range(DEMO_LIVE):  # a slow move across a still
         f = os.path.join(A.media, f"demo{i}")
         if not os.path.exists(f + ".ts"):

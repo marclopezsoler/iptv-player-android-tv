@@ -547,8 +547,6 @@ for_who_desc|« %s » n'apparaît que chez les spectateurs activés ici. Les fav
 for_last|%s n'a pas d'autre source, celle-ci reste donc activée.
 only_for|Seulement %s
 for_nobody|Au moins un spectateur doit l'avoir.
-see_news|Quelles sources, et quelles catégories de chacune. Dans Réglages > Spectateurs.
-for_news|S'appelaient « Profils » jusqu'ici. Choisissez quels spectateurs ont chaque source dans Réglages > Sources.
 open_as|Ouvrir Stream en tant que
 open_as_any|Demander à chaque fois
 open_as_desc|Sur cet appareil seulement. Un spectateur verrouillé demande toujours le code PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Ajoutez votre enfant ici, choisissez-le, puis « Pour enfants ». Il n
 h_see_tv|Choisissez un spectateur ici, puis « Ce qui est visible » : quelles sources, et quelles catégories de chacune.
 h_who|Qui est qui
 h_who_tv|Plusieurs spectateurs ? Ouvrez ceci sur les deux appareils, choisissez l'autre, puis « Spectateurs », et associez les personnes.
+no_channel|Aucune chaîne %d
+picture_shape|Format de l’image
+shape_fit|Ajuster
+shape_zoom|Zoomer
+shape_stretch|Étirer
+subtitle_colour|Couleur des sous-titres
+white|Blanc
+yellow|Jaune
+green|Vert
+cyan|Bleu clair
+audio_delay|Décalage du son
+subtitle_delay|Décalage des sous-titres
+h_numbers|Numéros de chaîne
+h_numbers_tv|Tapez le numéro d’une chaîne sur la télécommande et Stream y passe. OK évite l’attente.
+h_shape_tv|Bandes noires ou image écrasée ? Choisissez entre ajuster, zoomer et étirer.
+h_lag|Son ou sous-titres décalés
+h_lag_tv|Dans « Audio et sous-titres », avancez ou retardez l’un ou l’autre.

@@ -547,8 +547,6 @@ for_who_desc|„%s” redz tikai šeit ieslēgtie skatītāji. Neviena izlase un
 for_last|Skatītājam %s nav cita avota, tāpēc šis paliek ieslēgts.
 only_for|Tikai %s
 for_nobody|Tam jābūt vismaz vienam skatītājam.
-see_news|Kuri avoti un kuras kategorijas no katra. Skatiet Iestatījumi > Skatītāji.
-for_news|Līdz šim saucās “Profili”. Izvēlieties, kuriem skatītājiem ir katrs avots: Iestatījumi > Avoti.
 open_as|Atvērt Stream kā
 open_as_any|Jautāt katru reizi
 open_as_desc|Tikai šajā ierīcē. Bloķētam skatītājam joprojām vajag PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Pievienojiet šeit savu bērnu, izvēlieties viņu un tad “Bērniem�
 h_see_tv|Izvēlieties šeit skatītāju un tad “Ko var redzēt”: kuri avoti un kuras kategorijas no katra.
 h_who|Kurš ir kurš
 h_who_tv|Vairāki skatītāji? Atveriet šo abās ierīcēs, izvēlieties otru, tad “Skatītāji”, un savienojiet cilvēkus.
+no_channel|Nav kanāla %d
+picture_shape|Attēla forma
+shape_fit|Pielāgot
+shape_zoom|Tuvināt
+shape_stretch|Izstiept
+subtitle_colour|Subtitru krāsa
+white|Balta
+yellow|Dzeltena
+green|Zaļa
+cyan|Gaiši zila
+audio_delay|Skaņas aizkave
+subtitle_delay|Subtitru aizkave
+h_numbers|Kanālu numuri
+h_numbers_tv|Ar pulti ievadiet kanāla numuru, un Stream uz to pārslēgsies. Ar OK nav jāgaida.
+h_shape_tv|Melnas joslas vai saspiests attēls? Pārslēdziet starp pielāgot, tuvināt un izstiept.
+h_lag|Skaņa vai subtitri nesakrīt
+h_lag_tv|Sadaļā “Audio un subtitri” pārbīdiet jebkuru agrāk vai vēlāk.

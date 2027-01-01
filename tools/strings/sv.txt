@@ -547,8 +547,6 @@ for_who_desc|”%s” visas bara för tittarna som är på här. Ingens favorite
 for_last|%s har ingen annan källa, så den här förblir på.
 only_for|Bara %s
 for_nobody|Minst en tittare måste ha den.
-see_news|Vilka källor, och vilka kategorier från var och en. I Inställningar > Tittare.
-for_news|Hette tidigare ”Profiler”. Välj vilka tittare som har varje källa i Inställningar > Källor.
 open_as|Öppna Stream som
 open_as_any|Fråga varje gång
 open_as_desc|Bara på den här enheten. En låst tittare kräver fortfarande PIN-koden.
@@ -557,3 +555,20 @@ h_kids_tv|Lägg till ditt barn här, välj det och sedan ”För barn”. Det se
 h_see_tv|Välj en tittare här och sedan ”Vad som kan ses”: vilka källor, och vilka kategorier från var och en.
 h_who|Vem är vem
 h_who_tv|Flera tittare? Öppna detta på båda enheterna, välj den andra, sedan ”Tittare”, och para ihop personerna.
+no_channel|Ingen kanal %d
+picture_shape|Bildformat
+shape_fit|Anpassa
+shape_zoom|Zooma
+shape_stretch|Sträck ut
+subtitle_colour|Undertexternas färg
+white|Vit
+yellow|Gul
+green|Grön
+cyan|Ljusblå
+audio_delay|Ljudfördröjning
+subtitle_delay|Undertextfördröjning
+h_numbers|Kanalnummer
+h_numbers_tv|Skriv en kanals nummer på fjärrkontrollen så byter Stream till den. Med OK slipper du vänta.
+h_shape_tv|Svarta kanter eller hoptryckt bild? Växla mellan anpassa, zooma och sträck ut.
+h_lag|Ljud eller undertexter i otakt
+h_lag_tv|Under ”Ljud och undertexter” kan du flytta båda tidigare eller senare.

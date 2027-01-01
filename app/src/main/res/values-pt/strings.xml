@@ -548,8 +548,6 @@
     <string name="for_last">%s não tem outra fonte, por isso esta continua ativada.</string>
     <string name="only_for">Só %s</string>
     <string name="for_nobody">Pelo menos um espectador tem de a ter.</string>
-    <string name="see_news">Que fontes e que categorias de cada uma. Em Definições &gt; Espectadores.</string>
-    <string name="for_news">Até agora chamavam-se «Perfis». Escolha que espectadores têm cada fonte em Definições &gt; Fontes.</string>
     <string name="open_as">Abrir o Stream como</string>
     <string name="open_as_any">Perguntar sempre</string>
     <string name="open_as_desc">Só neste dispositivo. Um espectador bloqueado continua a pedir o PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Escolha um espectador aqui e depois «O que pode ver»: que fontes e que categorias de cada uma.</string>
     <string name="h_who">Quem é quem</string>
     <string name="h_who_tv">Vários espectadores? Abra isto nos dois dispositivos, escolha o outro, depois «Espectadores», e associe as pessoas.</string>
+    <string name="no_channel">Não há canal %d</string>
+    <string name="picture_shape">Formato da imagem</string>
+    <string name="shape_fit">Ajustar</string>
+    <string name="shape_zoom">Ampliar</string>
+    <string name="shape_stretch">Esticar</string>
+    <string name="subtitle_colour">Cor das legendas</string>
+    <string name="white">Branco</string>
+    <string name="yellow">Amarelo</string>
+    <string name="green">Verde</string>
+    <string name="cyan">Azul-claro</string>
+    <string name="audio_delay">Atraso do áudio</string>
+    <string name="subtitle_delay">Atraso das legendas</string>
+    <string name="h_numbers">Números dos canais</string>
+    <string name="h_numbers_tv">Escreva o número de um canal no comando e o Stream muda para ele. Com OK não é preciso esperar.</string>
+    <string name="h_shape_tv">Barras pretas ou imagem achatada? Alterne entre ajustar, ampliar e esticar.</string>
+    <string name="h_lag">Som ou legendas desfasados</string>
+    <string name="h_lag_tv">Em «Áudio e legendas», adiante ou atrase qualquer um deles.</string>
 </resources>

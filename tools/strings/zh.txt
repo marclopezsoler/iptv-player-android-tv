@@ -547,8 +547,6 @@ for_who_desc|“%s”只对在此处打开的观众显示。任何人的收藏�
 for_last|%s 没有其他来源，因此此项保持打开。
 only_for|仅限 %s
 for_nobody|至少要有一位观众可以使用。
-see_news|哪些来源，以及每个来源的哪些分类。请前往“设置 > 观众”。
-for_news|以前叫“配置文件”。请在“设置 > 来源”中选择每个来源给哪些观众使用。
 open_as|打开 Stream 时的观众
 open_as_any|每次询问
 open_as_desc|仅限此设备。已锁定的观众仍需输入 PIN 码。
@@ -557,3 +555,20 @@ h_kids_tv|在这里添加孩子，选择孩子，再选“设为儿童观众”�
 h_see_tv|在这里选择一位观众，再选“可以看的内容”：哪些来源，以及每个来源的哪些分类。
 h_who|谁是谁
 h_who_tv|有多位观众？在两台设备上打开这里，选择另一台，再选“观众”，然后把各人对应起来。
+no_channel|没有频道 %d
+picture_shape|画面比例
+shape_fit|适应
+shape_zoom|放大
+shape_stretch|拉伸
+subtitle_colour|字幕颜色
+white|白色
+yellow|黄色
+green|绿色
+cyan|浅蓝色
+audio_delay|音频延迟
+subtitle_delay|字幕延迟
+h_numbers|频道号
+h_numbers_tv|用遥控器输入频道号，Stream 就会切换过去。按 OK 无需等待。
+h_shape_tv|有黑边或画面被压扁？可在适应、放大和拉伸之间切换。
+h_lag|声音或字幕不同步
+h_lag_tv|在“音频和字幕”中，可将任一项提前或延后。

@@ -548,8 +548,6 @@
     <string name="for_last">%s heeft geen andere bron, dus deze blijft aan.</string>
     <string name="only_for">Alleen %s</string>
     <string name="for_nobody">Minstens één kijker moet hem hebben.</string>
-    <string name="see_news">Welke bronnen, en welke categorieën van elk. In Instellingen &gt; Kijkers.</string>
-    <string name="for_news">Heetten tot nu toe ‘Profielen’. Kies in Instellingen &gt; Bronnen welke kijkers elke bron hebben.</string>
     <string name="open_as">Stream openen als</string>
     <string name="open_as_any">Elke keer vragen</string>
     <string name="open_as_desc">Alleen op dit apparaat. Een vergrendelde kijker heeft nog steeds de pincode nodig.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Kies hier een kijker en dan ‘Wat zichtbaar is’: welke bronnen, en welke categorieën van elk.</string>
     <string name="h_who">Wie is wie</string>
     <string name="h_who_tv">Meerdere kijkers? Open dit op beide apparaten, kies het andere, dan ‘Kijkers’, en koppel de personen.</string>
+    <string name="no_channel">Geen zender %d</string>
+    <string name="picture_shape">Beeldvorm</string>
+    <string name="shape_fit">Passend</string>
+    <string name="shape_zoom">Zoomen</string>
+    <string name="shape_stretch">Uitrekken</string>
+    <string name="subtitle_colour">Kleur van ondertitels</string>
+    <string name="white">Wit</string>
+    <string name="yellow">Geel</string>
+    <string name="green">Groen</string>
+    <string name="cyan">Lichtblauw</string>
+    <string name="audio_delay">Vertraging geluid</string>
+    <string name="subtitle_delay">Vertraging ondertitels</string>
+    <string name="h_numbers">Zendernummers</string>
+    <string name="h_numbers_tv">Typ het nummer van een zender op de afstandsbediening en Stream schakelt over. Met OK hoef je niet te wachten.</string>
+    <string name="h_shape_tv">Zwarte balken of een platgedrukt beeld? Wissel tussen passend, zoomen en uitrekken.</string>
+    <string name="h_lag">Geluid of ondertitels lopen niet gelijk</string>
+    <string name="h_lag_tv">Zet bij ‘Audio en ondertiteling’ een van beide vroeger of later.</string>
 </resources>

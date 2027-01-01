@@ -548,8 +548,6 @@
     <string name="for_last">Walang ibang source si %s, kaya mananatiling naka-on ito.</string>
     <string name="only_for">%s lang</string>
     <string name="for_nobody">Dapat mayroon nito ang kahit isang manonood.</string>
-    <string name="see_news">Aling mga source, at aling mga kategorya ng bawat isa. Nasa Mga Setting &gt; Mga manonood.</string>
-    <string name="for_news">“Mga Profile” ang tawag dito hanggang ngayon. Piliin sa Mga Setting &gt; Mga Source kung sinong mga manonood ang may bawat source.</string>
     <string name="open_as">Buksan ang Stream bilang</string>
     <string name="open_as_any">Magtanong palagi</string>
     <string name="open_as_desc">Sa device na ito lang. Kailangan pa rin ng PIN ang naka-lock na manonood.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Pumili ng manonood dito, saka ang “Ano ang makikita”: aling mga source, at aling mga kategorya ng bawat isa.</string>
     <string name="h_who">Sino ang sino</string>
     <string name="h_who_tv">Marami bang manonood? Buksan ito sa dalawang device, piliin ang isa pa, saka ang “Mga manonood”, at itugma ang mga tao.</string>
+    <string name="no_channel">Walang channel %d</string>
+    <string name="picture_shape">Hugis ng larawan</string>
+    <string name="shape_fit">Isakto</string>
+    <string name="shape_zoom">I-zoom</string>
+    <string name="shape_stretch">Iunat</string>
+    <string name="subtitle_colour">Kulay ng subtitle</string>
+    <string name="white">Puti</string>
+    <string name="yellow">Dilaw</string>
+    <string name="green">Berde</string>
+    <string name="cyan">Mapusyaw na asul</string>
+    <string name="audio_delay">Antala ng audio</string>
+    <string name="subtitle_delay">Antala ng subtitle</string>
+    <string name="h_numbers">Mga numero ng channel</string>
+    <string name="h_numbers_tv">I-type ang numero ng channel sa remote at lilipat doon ang Stream. Sa OK, hindi na kailangang maghintay.</string>
+    <string name="h_shape_tv">May itim na gilid o piping larawan? Magpalit sa isakto, i-zoom at iunat.</string>
+    <string name="h_lag">Hindi sabay ang tunog o subtitle</string>
+    <string name="h_lag_tv">Sa “Audio at mga subtitle,” agahan o ihuli ang alinman sa dalawa.</string>
 </resources>

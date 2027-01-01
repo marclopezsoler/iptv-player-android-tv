@@ -547,8 +547,6 @@ for_who_desc|«%s» vises bare for seerne som er slått på her. Ingens favoritt
 for_last|%s har ingen annen kilde, så denne forblir på.
 only_for|Bare %s
 for_nobody|Minst én seer må ha den.
-see_news|Hvilke kilder, og hvilke kategorier fra hver. I Innstillinger > Seere.
-for_news|Het til nå «Profiler». Velg hvilke seere som har hver kilde i Innstillinger > Kilder.
 open_as|Åpne Stream som
 open_as_any|Spør hver gang
 open_as_desc|Bare på denne enheten. En låst seer krever fortsatt PIN-koden.
@@ -557,3 +555,20 @@ h_kids_tv|Legg til barnet ditt her, velg det og deretter «For barn». Det ser b
 h_see_tv|Velg en seer her og deretter «Hva som kan ses»: hvilke kilder, og hvilke kategorier fra hver.
 h_who|Hvem er hvem
 h_who_tv|Flere seere? Åpne dette på begge enhetene, velg den andre, deretter «Seere», og koble sammen personene.
+no_channel|Ingen kanal %d
+picture_shape|Bildeformat
+shape_fit|Tilpass
+shape_zoom|Zoom
+shape_stretch|Strekk
+subtitle_colour|Farge på undertekster
+white|Hvit
+yellow|Gul
+green|Grønn
+cyan|Lyseblå
+audio_delay|Lydforsinkelse
+subtitle_delay|Undertekstforsinkelse
+h_numbers|Kanalnumre
+h_numbers_tv|Tast nummeret til en kanal på fjernkontrollen, så bytter Stream til den. Med OK slipper du å vente.
+h_shape_tv|Svarte striper eller flatt bilde? Bytt mellom tilpass, zoom og strekk.
+h_lag|Lyd eller undertekster i utakt
+h_lag_tv|Under «Lyd og undertekster» kan du flytte begge tidligere eller senere.

@@ -547,8 +547,6 @@ for_who_desc|„%s” widzą tylko widzowie włączeni tutaj. Niczyje ulubione a
 for_last|%s nie ma innego źródła, więc to pozostaje włączone.
 only_for|Tylko %s
 for_nobody|Musi je mieć co najmniej jeden widz.
-see_news|Które źródła i które kategorie z każdego. W Ustawienia > Widzowie.
-for_news|Do tej pory nazywały się „Profile”. Wybierz, którzy widzowie mają dane źródło, w Ustawienia > Źródła.
 open_as|Otwieraj Stream jako
 open_as_any|Pytaj za każdym razem
 open_as_desc|Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Dodaj tu swoje dziecko, wybierz je, a potem „Dla dzieci”. Zobaczy 
 h_see_tv|Wybierz tu widza, a potem „Co można oglądać”: które źródła i które kategorie z każdego.
 h_who|Kto jest kim
 h_who_tv|Kilku widzów? Otwórz to na obu urządzeniach, wybierz drugie, potem „Widzowie”, i dopasuj osoby.
+no_channel|Brak kanału %d
+picture_shape|Format obrazu
+shape_fit|Dopasuj
+shape_zoom|Powiększ
+shape_stretch|Rozciągnij
+subtitle_colour|Kolor napisów
+white|Biały
+yellow|Żółty
+green|Zielony
+cyan|Jasnoniebieski
+audio_delay|Opóźnienie dźwięku
+subtitle_delay|Opóźnienie napisów
+h_numbers|Numery kanałów
+h_numbers_tv|Wpisz numer kanału na pilocie, a Stream na niego przełączy. OK pomija czekanie.
+h_shape_tv|Czarne pasy albo spłaszczony obraz? Przełączaj między dopasuj, powiększ i rozciągnij.
+h_lag|Dźwięk lub napisy nie w porę
+h_lag_tv|W „Dźwięk i napisy” przesuń jedno lub drugie wcześniej albo później.

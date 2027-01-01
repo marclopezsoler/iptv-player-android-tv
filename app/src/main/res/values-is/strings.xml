@@ -548,8 +548,6 @@
     <string name="for_last">%s er ekki með aðra veitu, svo áfram er kveikt á þessari.</string>
     <string name="only_for">Aðeins %s</string>
     <string name="for_nobody">Að minnsta kosti einn áhorfandi þarf að hafa hana.</string>
-    <string name="see_news">Hvaða veitur og hvaða flokka úr hverri. Í Stillingar &gt; Áhorfendur.</string>
-    <string name="for_news">Hét áður „Prófílar“. Veldu hvaða áhorfendur hafa hverja veitu í Stillingar &gt; Veitur.</string>
     <string name="open_as">Opna Stream sem</string>
     <string name="open_as_any">Spyrja í hvert sinn</string>
     <string name="open_as_desc">Aðeins í þessu tæki. Læstur áhorfandi þarf áfram PIN-númerið.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Veldu áhorfanda hér og síðan „Hvað má sjá“: hvaða veitur og hvaða flokka úr hverri.</string>
     <string name="h_who">Hver er hver</string>
     <string name="h_who_tv">Margir áhorfendur? Opnaðu þetta í báðum tækjum, veldu hitt tækið, síðan „Áhorfendur“, og paraðu fólkið saman.</string>
+    <string name="no_channel">Engin rás %d</string>
+    <string name="picture_shape">Lögun myndar</string>
+    <string name="shape_fit">Passa</string>
+    <string name="shape_zoom">Stækka</string>
+    <string name="shape_stretch">Teygja</string>
+    <string name="subtitle_colour">Litur á texta</string>
+    <string name="white">Hvítur</string>
+    <string name="yellow">Gulur</string>
+    <string name="green">Grænn</string>
+    <string name="cyan">Ljósblár</string>
+    <string name="audio_delay">Seinkun hljóðs</string>
+    <string name="subtitle_delay">Seinkun texta</string>
+    <string name="h_numbers">Rásanúmer</string>
+    <string name="h_numbers_tv">Sláðu inn númer rásar á fjarstýringunni og Stream skiptir yfir. Með OK þarf ekki að bíða.</string>
+    <string name="h_shape_tv">Svartar rendur eða klesst mynd? Skiptu á milli passa, stækka og teygja.</string>
+    <string name="h_lag">Hljóð eða texti ekki í takt</string>
+    <string name="h_lag_tv">Undir „Hljóð og skjátextar“ má færa hvort um sig framar eða aftar.</string>
 </resources>

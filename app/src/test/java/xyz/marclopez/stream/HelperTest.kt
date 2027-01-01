@@ -46,6 +46,15 @@ class HelperTest {
         assertTrue("zap" in l); assertEquals(emptyList<String>(), l.filter { it in setOf("now", "remind", "match", "calendar") })
     }
 
+    @Test fun aNumberLeadsToItsChannel() = runBlocking {
+        assertFalse(dao.numbered(1))
+        dao.insertItems(listOf(item("a", Kind.LIVE).copy(number = 42), item("b", Kind.LIVE).copy(number = 7, position = 2), item("c", Kind.LIVE).copy(number = 7, position = 1), item("d", Kind.LIVE)))
+        assertTrue(dao.numbered(1))
+        assertEquals(listOf("a"), dao.channelsCalled(1, 42).map { it.key }); assertEquals("given twice", listOf("c", "b"), dao.channelsCalled(1, 7).map { it.key })
+        assertEquals(emptyList<Item>(), dao.channelsCalled(1, 99)); assertEquals("another source", emptyList<Item>(), dao.channelsCalled(2, 42))
+        dao.hideChannel(HiddenChannel(1, "a")); assertEquals("hidden ones stay hidden", emptyList<Item>(), dao.channelsCalled(1, 42))
+    }
+
     @Test fun seriesBringTheNextEpisode() { assertTrue("next" in ids(has(series = true))); assertFalse("next" in ids(has(films = true))) }
 
     @Test fun aPlaylistCannotBeSynced() {
@@ -53,9 +62,9 @@ class HelperTest {
         assertTrue("sync" in ids(has(channels = true)))
     }
 
-    @Test fun thereAre52AcrossBothDevices() {
+    @Test fun thereAre55AcrossBothDevices() {
         val l = listOf(everything, has(films = true, login = Login.FILES)).flatMap { ids(it, false) + ids(it, true) }.distinct()
-        assertEquals(52, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
+        assertEquals(55, l.size); assertEquals(HELPS.map { it.id }.toSet(), l.toSet())
     }
 
     @Test fun whatNeedsSeveralViewersWaitsForThem() {

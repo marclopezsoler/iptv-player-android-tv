@@ -547,8 +547,6 @@ for_who_desc|“%s” huonekana tu kwa watazamaji waliowashwa hapa. Vipendwa na 
 for_last|%s hana chanzo kingine, kwa hiyo hiki kinabaki kimewashwa.
 only_for|%s pekee
 for_nobody|Angalau mtazamaji mmoja lazima awe nacho.
-see_news|Vyanzo vipi, na kategoria zipi za kila kimoja. Katika Mipangilio > Watazamaji.
-for_news|Hadi sasa viliitwa “Wasifu”. Chagua watazamaji walio na kila chanzo katika Mipangilio > Vyanzo.
 open_as|Fungua Stream kama
 open_as_any|Uliza kila mara
 open_as_desc|Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Ongeza mtoto wako hapa, mchague, kisha “Kwa watoto”. Ataona tu kat
 h_see_tv|Chagua mtazamaji hapa, kisha “Kinachoweza kuonekana”: vyanzo vipi, na kategoria zipi za kila kimoja.
 h_who|Nani ni nani
 h_who_tv|Watazamaji kadhaa? Fungua hii kwenye vifaa vyote viwili, chagua kile kingine, kisha “Watazamaji”, na ulinganishe watu.
+no_channel|Hakuna chaneli %d
+picture_shape|Umbo la picha
+shape_fit|Tosheleza
+shape_zoom|Kuza
+shape_stretch|Nyoosha
+subtitle_colour|Rangi ya manukuu
+white|Nyeupe
+yellow|Njano
+green|Kijani
+cyan|Samawati
+audio_delay|Ucheleweshaji wa sauti
+subtitle_delay|Ucheleweshaji wa manukuu
+h_numbers|Namba za chaneli
+h_numbers_tv|Andika namba ya chaneli kwenye rimoti na Stream itahamia huko. Ukibonyeza OK husubiri.
+h_shape_tv|Mistari myeusi au picha iliyobanwa? Badilisha kati ya tosheleza, kuza na nyoosha.
+h_lag|Sauti au manukuu hayalingani
+h_lag_tv|Kwenye “Sauti na manukuu”, sogeza chochote kati ya hivyo mapema au baadaye.

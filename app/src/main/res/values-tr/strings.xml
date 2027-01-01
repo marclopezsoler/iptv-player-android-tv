@@ -548,8 +548,6 @@
     <string name="for_last">%s için başka kaynak yok, bu yüzden bu açık kalıyor.</string>
     <string name="only_for">Yalnızca %s</string>
     <string name="for_nobody">En az bir izleyicide bulunmalı.</string>
-    <string name="see_news">Hangi kaynaklar ve her birinin hangi kategorileri. Yeri: Ayarlar &gt; İzleyiciler.</string>
-    <string name="for_news">Şimdiye kadarki adı “Profiller” idi. Her kaynağın hangi izleyicilerde olacağını seçin: Ayarlar &gt; Kaynaklar.</string>
     <string name="open_as">Stream\'i şu izleyiciyle aç</string>
     <string name="open_as_any">Her seferinde sor</string>
     <string name="open_as_desc">Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Burada bir izleyici, ardından “Neler görülebilir” seçeneğini seçin: hangi kaynaklar ve her birinin hangi kategorileri.</string>
     <string name="h_who">Kim kimdir</string>
     <string name="h_who_tv">Birden fazla izleyici mi var? Bunu iki cihazda da açın, diğerini, ardından “İzleyiciler” seçeneğini seçin ve kişileri eşleştirin.</string>
+    <string name="no_channel">%d numaralı kanal yok</string>
+    <string name="picture_shape">Görüntü biçimi</string>
+    <string name="shape_fit">Sığdır</string>
+    <string name="shape_zoom">Yakınlaştır</string>
+    <string name="shape_stretch">Uzat</string>
+    <string name="subtitle_colour">Altyazı rengi</string>
+    <string name="white">Beyaz</string>
+    <string name="yellow">Sarı</string>
+    <string name="green">Yeşil</string>
+    <string name="cyan">Açık mavi</string>
+    <string name="audio_delay">Ses gecikmesi</string>
+    <string name="subtitle_delay">Altyazı gecikmesi</string>
+    <string name="h_numbers">Kanal numaraları</string>
+    <string name="h_numbers_tv">Kumandada bir kanalın numarasını yazın, Stream o kanala geçsin. OK ile beklemezsiniz.</string>
+    <string name="h_shape_tv">Siyah şeritler mi, basık görüntü mü? Sığdır, yakınlaştır ve uzat arasında geçiş yapın.</string>
+    <string name="h_lag">Ses veya altyazı uyumsuz</string>
+    <string name="h_lag_tv">“Ses ve altyazılar” altında ikisini de öne veya geriye alabilirsiniz.</string>
 </resources>

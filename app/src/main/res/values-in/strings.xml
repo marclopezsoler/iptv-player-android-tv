@@ -548,8 +548,6 @@
     <string name="for_last">%s tidak punya sumber lain, jadi yang ini tetap aktif.</string>
     <string name="only_for">Hanya %s</string>
     <string name="for_nobody">Setidaknya satu penonton harus memilikinya.</string>
-    <string name="see_news">Sumber mana, dan kategori mana dari masing-masing. Di Setelan &gt; Penonton.</string>
-    <string name="for_news">Sebelumnya bernama “Profil”. Pilih penonton mana yang memiliki setiap sumber di Setelan &gt; Sumber.</string>
     <string name="open_as">Buka Stream sebagai</string>
     <string name="open_as_any">Selalu tanyakan</string>
     <string name="open_as_desc">Hanya di perangkat ini. Penonton yang terkunci tetap memerlukan PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Pilih penonton di sini, lalu “Yang bisa dilihat”: sumber mana, dan kategori mana dari masing-masing.</string>
     <string name="h_who">Siapa itu siapa</string>
     <string name="h_who_tv">Ada beberapa penonton? Buka ini di kedua perangkat, pilih perangkat lainnya, lalu “Penonton”, dan cocokkan orangnya.</string>
+    <string name="no_channel">Tidak ada saluran %d</string>
+    <string name="picture_shape">Bentuk gambar</string>
+    <string name="shape_fit">Paskan</string>
+    <string name="shape_zoom">Perbesar</string>
+    <string name="shape_stretch">Rentangkan</string>
+    <string name="subtitle_colour">Warna subtitel</string>
+    <string name="white">Putih</string>
+    <string name="yellow">Kuning</string>
+    <string name="green">Hijau</string>
+    <string name="cyan">Biru muda</string>
+    <string name="audio_delay">Jeda audio</string>
+    <string name="subtitle_delay">Jeda subtitel</string>
+    <string name="h_numbers">Nomor saluran</string>
+    <string name="h_numbers_tv">Ketik nomor saluran di remote dan Stream pindah ke sana. Dengan OK tidak perlu menunggu.</string>
+    <string name="h_shape_tv">Ada bilah hitam atau gambar gepeng? Ganti antara paskan, perbesar, dan rentangkan.</string>
+    <string name="h_lag">Suara atau subtitel tidak pas</string>
+    <string name="h_lag_tv">Di “Audio dan subtitel”, geser salah satunya lebih awal atau lebih lambat.</string>
 </resources>

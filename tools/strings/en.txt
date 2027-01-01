@@ -547,8 +547,6 @@ for_who_desc|“%s” shows up only for the viewers switched on here. Nobody’s
 for_last|%s has no other source, so this one stays on.
 only_for|Only %s
 for_nobody|At least one viewer has to have it.
-see_news|Which sources, and which categories of each. In Settings > Viewers.
-for_news|Called “Profiles” until now. Choose which viewers have each one in Settings > Sources.
 open_as|Open Stream as
 open_as_any|Ask every time
 open_as_desc|On this device only. A locked viewer still needs the PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Add your child here, choose them, then “For kids”. They see only t
 h_see_tv|Choose a viewer here, then “What they can see”: which sources, and which categories of each.
 h_who|Who is who
 h_who_tv|Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.
+no_channel|No channel %d
+picture_shape|Picture shape
+shape_fit|Fit
+shape_zoom|Zoom
+shape_stretch|Stretch
+subtitle_colour|Subtitle colour
+white|White
+yellow|Yellow
+green|Green
+cyan|Light blue
+audio_delay|Audio delay
+subtitle_delay|Subtitle delay
+h_numbers|Channel numbers
+h_numbers_tv|Type a channel’s number on the remote and Stream switches to it. OK skips the wait.
+h_shape_tv|Black bars or a squashed picture? Change between fit, zoom and stretch.
+h_lag|Sound or subtitles out of step
+h_lag_tv|Under “Audio and subtitles”, move either one earlier or later.

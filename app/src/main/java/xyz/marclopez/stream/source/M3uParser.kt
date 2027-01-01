@@ -1,6 +1,6 @@
 package xyz.marclopez.stream.source
 
-data class M3uEntry(val title: String, val url: String, val group: String, val logo: String?, val epgId: String?)
+data class M3uEntry(val title: String, val url: String, val group: String, val logo: String?, val epgId: String?, val number: Int? = null)
 
 object M3uParser {
     private val attribute = Regex("([A-Za-z0-9-]+)=\"([^\"]*)\"")
@@ -38,6 +38,7 @@ object M3uParser {
                                 (a["group-title"]?.takeIf { it.isNotBlank() } ?: group).orEmpty(),
                                 a["tvg-logo"]?.takeIf { it.startsWith("http") },
                                 a["tvg-id"]?.takeIf { it.isNotBlank() },
+                                (a["tvg-chno"] ?: a["channel-number"])?.trim()?.toIntOrNull()?.takeIf { it > 0 },
                             ),
                         )
                         count++

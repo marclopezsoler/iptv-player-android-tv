@@ -547,8 +547,6 @@ for_who_desc|«%s» solo aparece a los espectadores activados aquí. No se elimi
 for_last|%s no tiene otra fuente, así que esta sigue activada.
 only_for|Solo %s
 for_nobody|Debe tenerla al menos un espectador.
-see_news|Qué fuentes y qué categorías de cada una. En Ajustes > Espectadores.
-for_news|Hasta ahora se llamaban «Perfiles». Elige qué espectadores tienen cada fuente en Ajustes > Fuentes.
 open_as|Abrir Stream como
 open_as_any|Preguntar siempre
 open_as_desc|Solo en este dispositivo. Un espectador bloqueado sigue pidiendo el PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Añade aquí a tu hijo o hija, elige su nombre y después «Infantil»
 h_see_tv|Elige un espectador aquí y después «Qué puede ver»: qué fuentes y qué categorías de cada una.
 h_who|Quién es quién
 h_who_tv|¿Varios espectadores? Abre esto en los dos dispositivos, elige el otro, después «Espectadores», y empareja a las personas.
+no_channel|No hay canal %d
+picture_shape|Forma de la imagen
+shape_fit|Ajustar
+shape_zoom|Ampliar
+shape_stretch|Estirar
+subtitle_colour|Color de los subtítulos
+white|Blanco
+yellow|Amarillo
+green|Verde
+cyan|Azul claro
+audio_delay|Retraso del audio
+subtitle_delay|Retraso de los subtítulos
+h_numbers|Números de canal
+h_numbers_tv|Escribe el número de un canal con el mando y Stream cambia a él. Con OK no hace falta esperar.
+h_shape_tv|¿Franjas negras o imagen aplastada? Cambia entre ajustar, ampliar y estirar.
+h_lag|Sonido o subtítulos desacompasados
+h_lag_tv|En «Audio y subtítulos», adelanta o retrasa cualquiera de los dos.

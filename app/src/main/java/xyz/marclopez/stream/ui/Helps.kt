@@ -63,6 +63,7 @@ val HELPS: List<Help> = listOf(
 
     Help("zap", "live", R.string.h_zap, Pointer(R.string.h_zap_tv, Spot.PLAY_LIVE, act = UP_DOWN), Pointer(R.string.h_zap_ph, Spot.PLAY_LIVE, "channels"), CHANNELS, always),
     Help("chlist", "live", R.string.h_chlist, Pointer(R.string.h_chlist_tv, Spot.PLAY_LIVE, act = LEFT), null, CHANNELS),
+    Help("numbers", "live", R.string.h_numbers, Pointer(R.string.h_numbers_tv, Spot.PLAY_LIVE), null, CHANNELS),
     Help("last", "live", R.string.h_last, Pointer(R.string.h_last_tv, Spot.PLAY_LIVE, act = HOLD), Pointer(R.string.h_last_ph, Spot.PLAY_LIVE, "last"), CHANNELS, always),
     Help("station", "live", R.string.h_station, Pointer(R.string.h_station_tv, Spot.LIVE, FIRST, act = HOLD), Pointer(R.string.h_station_ph, Spot.LIVE, FIRST, act = HOLD), CHANNELS, always),
     Help("pauselive", "live", R.string.h_pauselive, Pointer(R.string.h_pauselive_tv, Spot.PLAY_LIVE, "toggle"), Pointer(R.string.h_pauselive_ph, Spot.PLAY_LIVE, "toggle"), CHANNELS),
@@ -71,6 +72,8 @@ val HELPS: List<Help> = listOf(
     Help("catchup", "live", R.string.h_catchup, Pointer(R.string.h_catchup_tv, Spot.STATION, "past"), Pointer(R.string.h_catchup_tv, Spot.STATION, "past"), PAST),
 
     Help("tracks", "player", R.string.h_tracks, Pointer(R.string.h_tracks_tv, Spot.PLAY_FILM, "tracks"), Pointer(R.string.h_tracks_ph, Spot.PLAY_FILM, "tracks")),
+    Help("lag", "player", R.string.h_lag, Pointer(R.string.h_lag_tv, Spot.PLAY_FILM, "tracks"), Pointer(R.string.h_lag_tv, Spot.PLAY_FILM, "tracks")),
+    Help("shape", "player", R.string.picture_shape, Pointer(R.string.h_shape_tv, Spot.PLAY_FILM, "shape"), Pointer(R.string.h_shape_tv, Spot.PLAY_FILM, "shape")),
     Help("seek", "player", R.string.h_seek, Pointer(R.string.h_seek_tv, Spot.PLAY_FILM, act = RIGHT), Pointer(R.string.h_seek_ph, Spot.PLAY_FILM, act = TWICE), TITLES),
     Help("slide", "player", R.string.h_slide, null, Pointer(R.string.h_slide_ph, Spot.PLAY_FILM, act = SLIDE), tour = always),
     Help("lock", "player", R.string.h_lock, null, Pointer(R.string.h_lock_ph, Spot.PLAY_FILM, "lock")),

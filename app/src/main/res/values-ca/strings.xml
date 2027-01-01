@@ -548,8 +548,6 @@
     <string name="for_last">%s no té cap altra font, així que aquesta queda activada.</string>
     <string name="only_for">Només %s</string>
     <string name="for_nobody">L\'ha de tenir com a mínim un espectador.</string>
-    <string name="see_news">Quines fonts i quines categories de cadascuna. A Configuració &gt; Espectadors.</string>
-    <string name="for_news">Fins ara es deien «Perfils». Tria quins espectadors tenen cada font a Configuració &gt; Fonts.</string>
     <string name="open_as">Obre Stream com a</string>
     <string name="open_as_any">Pregunta-ho cada vegada</string>
     <string name="open_as_desc">Només en aquest dispositiu. Un espectador bloquejat continua demanant el PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Tria un espectador aquí i després «Què pot veure»: quines fonts i quines categories de cadascuna.</string>
     <string name="h_who">Qui és qui</string>
     <string name="h_who_tv">Diversos espectadors? Obre això als dos dispositius, tria l\'altre, després «Espectadors», i relaciona les persones.</string>
+    <string name="no_channel">No hi ha cap canal %d</string>
+    <string name="picture_shape">Forma de la imatge</string>
+    <string name="shape_fit">Ajusta</string>
+    <string name="shape_zoom">Amplia</string>
+    <string name="shape_stretch">Estira</string>
+    <string name="subtitle_colour">Color dels subtítols</string>
+    <string name="white">Blanc</string>
+    <string name="yellow">Groc</string>
+    <string name="green">Verd</string>
+    <string name="cyan">Blau clar</string>
+    <string name="audio_delay">Retard de l’àudio</string>
+    <string name="subtitle_delay">Retard dels subtítols</string>
+    <string name="h_numbers">Números de canal</string>
+    <string name="h_numbers_tv">Escriu el número d’un canal amb el comandament i Stream hi canvia. Amb OK no cal esperar.</string>
+    <string name="h_shape_tv">Franges negres o imatge aixafada? Canvia entre ajustar, ampliar i estirar.</string>
+    <string name="h_lag">So o subtítols desacompassats</string>
+    <string name="h_lag_tv">A «Àudio i subtítols», avança o endarrereix qualsevol dels dos.</string>
 </resources>

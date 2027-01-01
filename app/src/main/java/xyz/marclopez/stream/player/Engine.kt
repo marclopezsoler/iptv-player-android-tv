@@ -28,6 +28,12 @@ import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.ForwardingRenderer
+import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.RendererConfiguration
+import androidx.media3.exoplayer.source.MediaSource
+import androidx.media3.exoplayer.source.SampleStream
+import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
@@ -82,13 +88,32 @@ private class QuietRenderers(context: android.content.Context) : DefaultRenderer
         DefaultAudioSink.Builder().setAudioCapabilities(AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES).build()
 }
 
-/** Hands Dolby and DTS to the TV as they are, unless [decode]: sound the TV decodes itself cannot be sped up. */
-private class TvRenderers(context: android.content.Context, private val decode: () -> Boolean) : DefaultRenderersFactory(context) {
+/** Shows subtitles [by] microseconds later than they say. */
+private class Later(subtitles: Renderer, private val by: () -> Long) : ForwardingRenderer(subtitles) {
+    override fun enable(configuration: RendererConfiguration, formats: Array<Format>, stream: SampleStream, positionUs: Long, joining: Boolean, mayRenderStartOfStream: Boolean, startPositionUs: Long, offsetUs: Long, mediaPeriodId: MediaSource.MediaPeriodId) =
+        super.enable(configuration, formats, stream, positionUs - by(), joining, mayRenderStartOfStream, startPositionUs, offsetUs, mediaPeriodId)
+    override fun resetPosition(positionUs: Long, sampleStreamIsResetToKeyFrame: Boolean) = super.resetPosition(positionUs - by(), sampleStreamIsResetToKeyFrame)
+    override fun render(positionUs: Long, elapsedRealtimeUs: Long) = super.render(positionUs - by(), elapsedRealtimeUs)
+    // Shown early they may not have arrived yet, which must not hold up the picture.
+    override fun isReady() = by() != 0L || super.isReady()
+}
+
+/**
+ * Hands Dolby and DTS to the TV as they are, unless [decode]: sound the TV decodes itself cannot be sped up.
+ * The picture follows the sound, so telling it that the sound is [lag] microseconds further makes the sound late, also where the TV decodes it.
+ */
+private class TvRenderers(context: android.content.Context, private val lag: () -> Long, private val subsLag: () -> Long, private val decode: () -> Boolean) : DefaultRenderersFactory(context) {
+    override fun buildTextRenderers(context: android.content.Context, output: TextOutput, outputLooper: Looper, extensionRendererMode: Int, out: ArrayList<Renderer>) {
+        val own = ArrayList<Renderer>()
+        super.buildTextRenderers(context, output, outputLooper, extensionRendererMode, own)
+        own.mapTo(out) { Later(it, subsLag) }
+    }
     @Suppress("DEPRECATION")
     override fun buildAudioSink(context: android.content.Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParams: Boolean): AudioSink? {
         val sink = super.buildAudioSink(context, enableFloatOutput, enableAudioOutputPlaybackParams) ?: return null
         return object : ForwardingAudioSink(sink) {
             private fun fits(f: Format) = f.sampleMimeType == MimeTypes.AUDIO_RAW || !decode()
+            override fun getCurrentPositionUs(sourceEnded: Boolean) = super.getCurrentPositionUs(sourceEnded).let { if (it == AudioSink.CURRENT_POSITION_NOT_SET) it else it + lag() }
             override fun supportsFormat(format: Format) = fits(format) && super.supportsFormat(format)
             override fun getFormatSupport(format: Format) = if (fits(format)) super.getFormatSupport(format) else AudioSink.SINK_FORMAT_UNSUPPORTED
         }
@@ -96,6 +121,8 @@ private class TvRenderers(context: android.content.Context, private val decode: 
 }
 
 private val CODED = setOf(MimeTypes.AUDIO_AC3, MimeTypes.AUDIO_E_AC3, MimeTypes.AUDIO_E_AC3_JOC, MimeTypes.AUDIO_DTS, MimeTypes.AUDIO_DTS_HD, MimeTypes.AUDIO_TRUEHD)
+const val MOST_SOUND_DELAY = 2_000
+const val MOST_SUBS_DELAY = 30_000
 val SPEEDS = listOf(.75f, 1f, 1.25f, 1.5f, 2f)
 
 /** [small] is for one of several pictures at a time: less memory, and sound only when asked for. */
@@ -114,6 +141,14 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
     /** Size of the picture, 0 until known. */
     var size by mutableStateOf(0 to 0); private set
     @Volatile private var decoding = false
+    /** How much later the sound comes, in milliseconds. */
+    var soundDelay by mutableIntStateOf(prefs.soundDelay); private set
+    /** The same for subtitles. It belongs to what is playing. */
+    var subsDelay by mutableIntStateOf(0); private set
+    @Volatile private var soundLag = prefs.soundDelay * 1000L
+    @Volatile private var subsLag = 0L
+    fun delaySound(ms: Int) { soundDelay = ms.coerceIn(-MOST_SOUND_DELAY, MOST_SOUND_DELAY); soundLag = soundDelay * 1000L; prefs.soundDelay = soundDelay }
+    fun delaySubs(ms: Int) { subsDelay = ms.coerceIn(-MOST_SUBS_DELAY, MOST_SUBS_DELAY); subsLag = subsDelay * 1000L }
 
     /** Called when the provider refused a stream; the caller finds out why. */
     var onRefused: () -> Unit = {}
@@ -152,7 +187,7 @@ class Engine(private val activity: Activity, http: OkHttpClient, private val pre
 
     val player: ExoPlayer = ExoPlayer.Builder(
         activity,
-        (if (small) QuietRenderers(activity) else TvRenderers(activity) { decoding }).setEnableDecoderFallback(true).setExtensionRendererMode(
+        (if (small) QuietRenderers(activity) else TvRenderers(activity, { soundLag }, { subsLag }) { decoding }).setEnableDecoderFallback(true).setExtensionRendererMode(
             if (prefs.alwaysDecode) DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER else DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON,
         ),
     )

@@ -547,8 +547,6 @@ for_who_desc|„%s” apare doar spectatorilor activați aici. Favoritele și is
 for_last|%s nu are altă sursă, așa că aceasta rămâne activată.
 only_for|Doar %s
 for_nobody|Cel puțin un spectator trebuie să o aibă.
-see_news|Ce surse și ce categorii din fiecare. În Setări > Spectatori.
-for_news|Până acum se numeau „Profiluri”. Alege ce spectatori au fiecare sursă în Setări > Surse.
 open_as|Deschide Stream ca
 open_as_any|Întreabă de fiecare dată
 open_as_desc|Doar pe acest dispozitiv. Un spectator blocat cere în continuare PIN-ul.
@@ -557,3 +555,20 @@ h_kids_tv|Adaugă-ți copilul aici, alege-l, apoi „Pentru copii”. Vede doar 
 h_see_tv|Alege un spectator aici, apoi „Ce poate vedea”: ce surse și ce categorii din fiecare.
 h_who|Cine este cine
 h_who_tv|Mai mulți spectatori? Deschide asta pe ambele dispozitive, alege-l pe celălalt, apoi „Spectatori”, și asociază persoanele.
+no_channel|Nu există canalul %d
+picture_shape|Forma imaginii
+shape_fit|Potrivire
+shape_zoom|Mărire
+shape_stretch|Întindere
+subtitle_colour|Culoarea subtitrărilor
+white|Alb
+yellow|Galben
+green|Verde
+cyan|Albastru deschis
+audio_delay|Întârzierea sunetului
+subtitle_delay|Întârzierea subtitrărilor
+h_numbers|Numerele canalelor
+h_numbers_tv|Scrie numărul unui canal de pe telecomandă și Stream trece pe el. Cu OK nu mai aștepți.
+h_shape_tv|Benzi negre sau imagine turtită? Alege între potrivire, mărire și întindere.
+h_lag|Sunet sau subtitrări decalate
+h_lag_tv|La „Audio și subtitrări”, mută oricare dintre ele mai devreme sau mai târziu.

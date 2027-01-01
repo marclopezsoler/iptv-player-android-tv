@@ -548,8 +548,6 @@
     <string name="for_last">%s منبع دیگری ندارد، پس این روشن می‌ماند.</string>
     <string name="only_for">فقط %s</string>
     <string name="for_nobody">دست‌کم یک بیننده باید آن را داشته باشد.</string>
-    <string name="see_news">کدام منبع‌ها و کدام دسته‌ها از هر کدام. در تنظیمات ‹ بیننده‌ها.</string>
-    <string name="for_news">تا امروز نامش «نمایه‌ها» بود. در تنظیمات ‹ منابع انتخاب کنید هر منبع برای کدام بیننده‌ها باشد.</string>
     <string name="open_as">باز کردن Stream به‌عنوان</string>
     <string name="open_as_any">هر بار پرسیده شود</string>
     <string name="open_as_desc">فقط در این دستگاه. بینندهٔ قفل‌شده همچنان به پین نیاز دارد.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">اینجا یک بیننده و سپس «آنچه می‌تواند ببیند» را انتخاب کنید: کدام منبع‌ها و کدام دسته‌ها از هر کدام.</string>
     <string name="h_who">چه کسی کیست</string>
     <string name="h_who_tv">چند بیننده دارید؟ این را در هر دو دستگاه باز کنید، دستگاه دیگر و سپس «بیننده‌ها» را انتخاب کنید و افراد را با هم تطبیق دهید.</string>
+    <string name="no_channel">کانال %d وجود ندارد</string>
+    <string name="picture_shape">شکل تصویر</string>
+    <string name="shape_fit">متناسب</string>
+    <string name="shape_zoom">بزرگ‌نمایی</string>
+    <string name="shape_stretch">کشیده</string>
+    <string name="subtitle_colour">رنگ زیرنویس</string>
+    <string name="white">سفید</string>
+    <string name="yellow">زرد</string>
+    <string name="green">سبز</string>
+    <string name="cyan">آبی روشن</string>
+    <string name="audio_delay">تأخیر صدا</string>
+    <string name="subtitle_delay">تأخیر زیرنویس</string>
+    <string name="h_numbers">شمارهٔ کانال‌ها</string>
+    <string name="h_numbers_tv">شمارهٔ کانال را با کنترل وارد کنید تا Stream به آن برود. با OK نیازی به صبر نیست.</string>
+    <string name="h_shape_tv">نوار سیاه یا تصویر فشرده؟ بین متناسب، بزرگ‌نمایی و کشیده جابه‌جا شوید.</string>
+    <string name="h_lag">صدا یا زیرنویس ناهماهنگ</string>
+    <string name="h_lag_tv">در «صدا و زیرنویس» هر کدام را جلوتر یا عقب‌تر ببرید.</string>
 </resources>

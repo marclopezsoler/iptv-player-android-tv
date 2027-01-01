@@ -124,14 +124,14 @@ https://r.example/stream?id=5
         a.repo.toggleFavourite(p, Kind.LIVE, "7"); a.repo.saveProgress(p, Kind.MOVIE, "10", "10", 40 * 60_000L, 100 * 60_000L); a.repo.choose(p, Kind.MOVIE, "10", audio = "es"); a.repo.hideChannel(p, "9", true)
         a.repo.toggleListed(a.repo.listNamed(p, "Kids")!!, Kind.MOVIE, "11")
         a.dao.lock(Lock(p, Kind.MOVIE, true, "2", true)); a.dao.saveWatched(Watched(p, "7", 5, now)); a.dao.insertCategories(listOf(Category(p, Kind.LIVE, "3", "Sport", -4, true, false), Category(p, Kind.LIVE, "4", "Rest", 1, false, false)))
-        a.prefs.audio = "ca"; a.prefs.subSize = 2; assertTrue(Locks(a.dao, a.secrets) { 0 }.set("1234"))
+        a.prefs.audio = "ca"; a.prefs.subSize = 2; a.prefs.subColour = 1; a.prefs.shape = 2; a.prefs.soundDelay = 150; assertTrue(Locks(a.dao, a.secrets) { 0 }.set("1234"))
         val q = b.into(a.out())!!
         val x = b.profiles().single()
         assertEquals("Casa", x.name); assertEquals("http://tv.example:8080", x.base); assertEquals(Credentials("ann", "secret"), b.secrets.open(x.secret))
         assertEquals(a.dao.notes(p).toSet(), b.dao.notes(q).toSet())
         assertEquals(listOf("2"), b.dao.lockRows(q).first().map { it.key }); assertEquals(5, b.dao.watchedRows(q).single().times)
         assertEquals(listOf("3" to -4), b.dao.categoriesOnce(q, Kind.LIVE).map { it.remoteId to it.position }); assertTrue(b.dao.categoriesOnce(q, Kind.LIVE).single().hidden)
-        assertEquals("ca", b.prefs.audio); assertEquals(2, b.prefs.subSize)
+        assertEquals("ca", b.prefs.audio); assertEquals(2, b.prefs.subSize); assertEquals(1, b.prefs.subColour); assertEquals(2, b.prefs.shape); assertEquals("that is about the speakers there", 0, b.prefs.soundDelay)
         assertTrue("locked there, locked here", b.dao.gate()!!.shut); assertEquals(Tried.Right, Locks(b.dao, b.secrets) { 0 }.open("1234"))
     }
 

@@ -548,8 +548,6 @@
     <string name="for_last">%s کے پاس کوئی اور ذریعہ نہیں، اس لیے یہ آن رہے گا۔</string>
     <string name="only_for">صرف %s</string>
     <string name="for_nobody">یہ کم از کم ایک ناظر کے پاس ہونا ضروری ہے۔</string>
-    <string name="see_news">کون سے ذرائع، اور ہر ایک کے کون سے زمرے۔ ترتیبات ‹ ناظرین میں۔</string>
-    <string name="for_news">اب تک نام “پروفائلز” تھا۔ ترتیبات ‹ ذرائع میں منتخب کریں کہ ہر ذریعہ کن ناظرین کے پاس ہو۔</string>
     <string name="open_as">Stream اس ناظر کے طور پر کھولیں</string>
     <string name="open_as_any">ہر بار پوچھیں</string>
     <string name="open_as_desc">صرف اس آلے پر۔ لاک شدہ ناظر کے لیے پن پھر بھی درکار ہے۔</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">یہاں ایک ناظر منتخب کریں، پھر “کیا نظر آئے گا”: کون سے ذرائع، اور ہر ایک کے کون سے زمرے۔</string>
     <string name="h_who">کون کون ہے</string>
     <string name="h_who_tv">کئی ناظرین ہیں؟ اسے دونوں آلات پر کھولیں، دوسرا آلہ منتخب کریں، پھر “ناظرین”، اور لوگوں کو ملائیں۔</string>
+    <string name="no_channel">چینل %d موجود نہیں</string>
+    <string name="picture_shape">تصویر کی شکل</string>
+    <string name="shape_fit">فٹ</string>
+    <string name="shape_zoom">زوم</string>
+    <string name="shape_stretch">پھیلائیں</string>
+    <string name="subtitle_colour">سب ٹائٹل کا رنگ</string>
+    <string name="white">سفید</string>
+    <string name="yellow">پیلا</string>
+    <string name="green">سبز</string>
+    <string name="cyan">ہلکا نیلا</string>
+    <string name="audio_delay">آواز کی تاخیر</string>
+    <string name="subtitle_delay">سب ٹائٹل کی تاخیر</string>
+    <string name="h_numbers">چینل نمبر</string>
+    <string name="h_numbers_tv">ریموٹ پر چینل کا نمبر لکھیں اور Stream اس پر چلا جائے گا۔ OK سے انتظار نہیں کرنا پڑتا۔</string>
+    <string name="h_shape_tv">کالی پٹیاں یا پچکی ہوئی تصویر؟ فٹ، زوم اور پھیلائیں میں سے چنیں۔</string>
+    <string name="h_lag">آواز یا سب ٹائٹل آگے پیچھے</string>
+    <string name="h_lag_tv">”آڈیو اور سب ٹائٹلز“ میں کسی کو بھی پہلے یا بعد میں کریں۔</string>
 </resources>

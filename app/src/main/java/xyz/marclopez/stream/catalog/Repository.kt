@@ -339,7 +339,7 @@ class Repository(
                 profileId = -p, kind = i.kind, key = i.key, title = t.title, rawTitle = i.rawTitle,
                 searchText = TitleCleaner.normalise(t.title), categoryId = i.categoryId, position = i.position,
                 year = t.year ?: i.year, quality = t.quality, poster = i.poster, rating = i.rating, added = i.added, ext = i.ext,
-                url = i.url, epgId = i.epgId?.lowercase(), archiveDays = i.archiveDays, adult = i.adult, plot = i.plot,
+                url = i.url, epgId = i.epgId?.lowercase(), archiveDays = i.archiveDays, adult = i.adult, plot = i.plot, number = i.number,
             )
             seen.merge(i.kind, 1, Int::plus)
             if (items.size >= BATCH) flushItems()
@@ -498,7 +498,7 @@ class Repository(
                     val seriesKey = TitleCleaner.normalise(e.group) + "|" + TitleCleaner.normalise(name)
                     if (series.add(seriesKey)) sink.item(RemoteItem(kind, seriesKey, name, e.group, n, e.logo))
                     sink.episode(RemoteEpisode(seriesKey, key, ref?.season ?: 1, ref?.number ?: n, ref?.rest.orEmpty(), ext = ext, url = sealed))
-                } else sink.item(RemoteItem(kind, key, e.title, e.group, n, e.logo, ext = ext, url = sealed, epgId = e.epgId))
+                } else sink.item(RemoteItem(kind, key, e.title, e.group, n, e.logo, ext = ext, url = sealed, epgId = e.epgId, number = e.number.takeIf { kind == Kind.LIVE }))
             }
         }
         val guide = try {

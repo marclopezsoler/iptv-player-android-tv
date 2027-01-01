@@ -549,8 +549,6 @@
     <string name="for_last">%s has no other source, so this one stays on.</string>
     <string name="only_for">Only %s</string>
     <string name="for_nobody">At least one viewer has to have it.</string>
-    <string name="see_news">Which sources, and which categories of each. In Settings &gt; Viewers.</string>
-    <string name="for_news">Called “Profiles” until now. Choose which viewers have each one in Settings &gt; Sources.</string>
     <string name="open_as">Open Stream as</string>
     <string name="open_as_any">Ask every time</string>
     <string name="open_as_desc">On this device only. A locked viewer still needs the PIN.</string>
@@ -559,4 +557,21 @@
     <string name="h_see_tv">Choose a viewer here, then “What they can see”: which sources, and which categories of each.</string>
     <string name="h_who">Who is who</string>
     <string name="h_who_tv">Several viewers? Open this on both devices, choose the other one, then “Viewers”, and match the people.</string>
+    <string name="no_channel">No channel %d</string>
+    <string name="picture_shape">Picture shape</string>
+    <string name="shape_fit">Fit</string>
+    <string name="shape_zoom">Zoom</string>
+    <string name="shape_stretch">Stretch</string>
+    <string name="subtitle_colour">Subtitle colour</string>
+    <string name="white">White</string>
+    <string name="yellow">Yellow</string>
+    <string name="green">Green</string>
+    <string name="cyan">Light blue</string>
+    <string name="audio_delay">Audio delay</string>
+    <string name="subtitle_delay">Subtitle delay</string>
+    <string name="h_numbers">Channel numbers</string>
+    <string name="h_numbers_tv">Type a channel’s number on the remote and Stream switches to it. OK skips the wait.</string>
+    <string name="h_shape_tv">Black bars or a squashed picture? Change between fit, zoom and stretch.</string>
+    <string name="h_lag">Sound or subtitles out of step</string>
+    <string name="h_lag_tv">Under “Audio and subtitles”, move either one earlier or later.</string>
 </resources>

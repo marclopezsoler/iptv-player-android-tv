@@ -547,8 +547,6 @@ for_who_desc|“%s” chỉ hiện với những người xem được bật ở
 for_last|%s không có nguồn nào khác nên nguồn này vẫn bật.
 only_for|Chỉ %s
 for_nobody|Phải có ít nhất một người xem dùng được nguồn này.
-see_news|Những nguồn nào và những danh mục nào của từng nguồn. Trong Cài đặt > Người xem.
-for_news|Trước đây gọi là “Hồ sơ”. Chọn người xem nào có từng nguồn trong Cài đặt > Nguồn.
 open_as|Mở Stream với tư cách
 open_as_any|Hỏi mỗi lần
 open_as_desc|Chỉ trên thiết bị này. Người xem bị khóa vẫn cần mã PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Thêm con bạn ở đây, chọn tên của bé, rồi chọn “Cho 
 h_see_tv|Chọn một người xem ở đây, rồi chọn “Nội dung được xem”: những nguồn nào và những danh mục nào của từng nguồn.
 h_who|Ai là ai
 h_who_tv|Có nhiều người xem? Mở mục này trên cả hai thiết bị, chọn thiết bị kia, rồi “Người xem”, và ghép từng người.
+no_channel|Không có kênh %d
+picture_shape|Khung hình
+shape_fit|Vừa khung
+shape_zoom|Phóng to
+shape_stretch|Kéo giãn
+subtitle_colour|Màu phụ đề
+white|Trắng
+yellow|Vàng
+green|Xanh lá
+cyan|Xanh nhạt
+audio_delay|Độ trễ âm thanh
+subtitle_delay|Độ trễ phụ đề
+h_numbers|Số kênh
+h_numbers_tv|Bấm số kênh trên điều khiển và Stream sẽ chuyển sang kênh đó. Bấm OK để khỏi chờ.
+h_shape_tv|Có viền đen hay hình bị bẹp? Đổi giữa vừa khung, phóng to và kéo giãn.
+h_lag|Âm thanh hoặc phụ đề bị lệch
+h_lag_tv|Trong “Âm thanh và phụ đề”, chỉnh từng phần sớm hơn hoặc muộn hơn.

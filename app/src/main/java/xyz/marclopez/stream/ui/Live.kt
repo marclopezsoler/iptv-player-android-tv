@@ -203,7 +203,7 @@ private const val MULTI = "\u0000multi"
 private val ELSEWHERE = setOf(NOW, GUIDE, MULTI, EDIT)
 
 @Composable
-fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, modifier: Modifier = Modifier, onFocus: () -> Unit = {}) =
+fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClick: () -> Unit, onLong: (() -> Unit)?, initial: Boolean = false, modifier: Modifier = Modifier, number: Int? = null, onFocus: () -> Unit = {}) =
     Focusable(m, key, onClick, modifier, onLongClick = onLong, scale = 1.02f, onFocus = onFocus, initial = initial, lift = false) { focused ->
         val now = minuteClock()
         val current = rememberGuide(m, c, 350).firstOrNull { it.start <= now }
@@ -211,7 +211,10 @@ fun ChannelRow(m: ScreenMemory, key: String, c: Item, favourite: Boolean, onClic
             Logo(c, Modifier.size(56.dp, 40.dp).clip(corner(7.dp)))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(c.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Row {
+                    if (number != null) Text("$number", Modifier.padding(end = 8.dp), style = Type.label, color = Ink.soft)
+                    Text(c.title, style = Type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
                 if (current != null) {
                     Text(current.title, style = Type.small, color = if (focused) Color(0xD9FFFFFF) else Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(4.dp))

@@ -547,8 +547,6 @@ for_who_desc|“%s” yalnızca burada açık olan izleyicilere görünür. Kims
 for_last|%s için başka kaynak yok, bu yüzden bu açık kalıyor.
 only_for|Yalnızca %s
 for_nobody|En az bir izleyicide bulunmalı.
-see_news|Hangi kaynaklar ve her birinin hangi kategorileri. Yeri: Ayarlar > İzleyiciler.
-for_news|Şimdiye kadarki adı “Profiller” idi. Her kaynağın hangi izleyicilerde olacağını seçin: Ayarlar > Kaynaklar.
 open_as|Stream'i şu izleyiciyle aç
 open_as_any|Her seferinde sor
 open_as_desc|Yalnızca bu cihazda. Kilitli bir izleyici için yine PIN gerekir.
@@ -557,3 +555,20 @@ h_kids_tv|Çocuğunuzu buraya ekleyin, onu ve ardından “Çocuklar için” se
 h_see_tv|Burada bir izleyici, ardından “Neler görülebilir” seçeneğini seçin: hangi kaynaklar ve her birinin hangi kategorileri.
 h_who|Kim kimdir
 h_who_tv|Birden fazla izleyici mi var? Bunu iki cihazda da açın, diğerini, ardından “İzleyiciler” seçeneğini seçin ve kişileri eşleştirin.
+no_channel|%d numaralı kanal yok
+picture_shape|Görüntü biçimi
+shape_fit|Sığdır
+shape_zoom|Yakınlaştır
+shape_stretch|Uzat
+subtitle_colour|Altyazı rengi
+white|Beyaz
+yellow|Sarı
+green|Yeşil
+cyan|Açık mavi
+audio_delay|Ses gecikmesi
+subtitle_delay|Altyazı gecikmesi
+h_numbers|Kanal numaraları
+h_numbers_tv|Kumandada bir kanalın numarasını yazın, Stream o kanala geçsin. OK ile beklemezsiniz.
+h_shape_tv|Siyah şeritler mi, basık görüntü mü? Sığdır, yakınlaştır ve uzat arasında geçiş yapın.
+h_lag|Ses veya altyazı uyumsuz
+h_lag_tv|“Ses ve altyazılar” altında ikisini de öne veya geriye alabilirsiniz.

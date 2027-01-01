@@ -548,8 +548,6 @@
     <string name="for_last">%s nemá iný zdroj, preto tento zostáva zapnutý.</string>
     <string name="only_for">Iba %s</string>
     <string name="for_nobody">Musí ho mať aspoň jeden divák.</string>
-    <string name="see_news">Ktoré zdroje a ktoré kategórie z každého. V Nastavenia &gt; Diváci.</string>
-    <string name="for_news">Doteraz sa volali „Profily“. Vyberte, ktorí diváci majú ktorý zdroj, v Nastavenia &gt; Zdroje.</string>
     <string name="open_as">Otvoriť Stream ako</string>
     <string name="open_as_any">Vždy sa opýtať</string>
     <string name="open_as_desc">Iba na tomto zariadení. Zamknutý divák stále vyžaduje PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Vyberte tu diváka a potom „Čo môže vidieť“: ktoré zdroje a ktoré kategórie z každého.</string>
     <string name="h_who">Kto je kto</string>
     <string name="h_who_tv">Viac divákov? Otvorte toto na oboch zariadeniach, vyberte to druhé, potom „Diváci“ a spárujte osoby.</string>
+    <string name="no_channel">Žiadny kanál %d</string>
+    <string name="picture_shape">Tvar obrazu</string>
+    <string name="shape_fit">Prispôsobiť</string>
+    <string name="shape_zoom">Priblížiť</string>
+    <string name="shape_stretch">Roztiahnuť</string>
+    <string name="subtitle_colour">Farba titulkov</string>
+    <string name="white">Biela</string>
+    <string name="yellow">Žltá</string>
+    <string name="green">Zelená</string>
+    <string name="cyan">Svetlomodrá</string>
+    <string name="audio_delay">Oneskorenie zvuku</string>
+    <string name="subtitle_delay">Oneskorenie titulkov</string>
+    <string name="h_numbers">Čísla kanálov</string>
+    <string name="h_numbers_tv">Napíšte číslo kanála na ovládači a Stream naň prepne. S OK nemusíte čakať.</string>
+    <string name="h_shape_tv">Čierne pruhy alebo sploštený obraz? Prepínajte medzi prispôsobiť, priblížiť a roztiahnuť.</string>
+    <string name="h_lag">Zvuk alebo titulky mimo taktu</string>
+    <string name="h_lag_tv">V časti „Zvuk a titulky“ posuňte jedno či druhé skôr alebo neskôr.</string>
 </resources>

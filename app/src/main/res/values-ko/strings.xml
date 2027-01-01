@@ -548,8 +548,6 @@
     <string name="for_last">%s 님에게 다른 소스가 없어 켜진 상태로 유지됩니다.</string>
     <string name="only_for">%s만</string>
     <string name="for_nobody">한 명 이상의 시청자가 사용할 수 있어야 합니다.</string>
-    <string name="see_news">시청자마다 소스와 각 소스의 카테고리를 정할 수 있습니다. 설정 &gt; 시청자에서 설정하세요.</string>
-    <string name="for_news">지금까지의 이름은 ‘프로필’이었습니다. 설정 &gt; 소스에서 각 소스를 사용할 시청자를 선택하세요.</string>
     <string name="open_as">Stream을 열 때의 시청자</string>
     <string name="open_as_any">매번 묻기</string>
     <string name="open_as_desc">이 기기에만 적용됩니다. 잠긴 시청자는 여전히 PIN이 필요합니다.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">여기서 시청자를 선택한 다음 ‘볼 수 있는 항목’을 누르세요. 소스와 각 소스의 카테고리를 정할 수 있습니다.</string>
     <string name="h_who">누가 누구인지</string>
     <string name="h_who_tv">시청자가 여러 명인가요? 두 기기에서 이것을 열고 다른 기기를 선택한 다음 ‘시청자’에서 같은 사람끼리 연결하세요.</string>
+    <string name="no_channel">%d번 채널이 없습니다</string>
+    <string name="picture_shape">화면 비율</string>
+    <string name="shape_fit">맞춤</string>
+    <string name="shape_zoom">확대</string>
+    <string name="shape_stretch">늘이기</string>
+    <string name="subtitle_colour">자막 색상</string>
+    <string name="white">흰색</string>
+    <string name="yellow">노란색</string>
+    <string name="green">초록색</string>
+    <string name="cyan">하늘색</string>
+    <string name="audio_delay">오디오 지연</string>
+    <string name="subtitle_delay">자막 지연</string>
+    <string name="h_numbers">채널 번호</string>
+    <string name="h_numbers_tv">리모컨으로 채널 번호를 누르면 Stream이 그 채널로 바꿉니다. OK를 누르면 기다리지 않습니다.</string>
+    <string name="h_shape_tv">검은 띠나 눌린 화면이 보이나요? 맞춤, 확대, 늘이기 중에서 바꿔 보세요.</string>
+    <string name="h_lag">소리나 자막이 맞지 않을 때</string>
+    <string name="h_lag_tv">‘오디오 및 자막’에서 어느 쪽이든 앞당기거나 늦출 수 있습니다.</string>
 </resources>

@@ -548,8 +548,6 @@
     <string name="for_last">Vaatajal %s pole teist allikat, seega jääb see sisse.</string>
     <string name="only_for">Ainult %s</string>
     <string name="for_nobody">See peab olema vähemalt ühel vaatajal.</string>
-    <string name="see_news">Millised allikad ja millised kategooriad igaühest. Vaata: Seaded &gt; Vaatajad.</string>
-    <string name="for_news">Seni oli nimi „Profiilid“. Vali, millistel vaatajatel iga allikas on: Seaded &gt; Allikad.</string>
     <string name="open_as">Ava Stream vaatajana</string>
     <string name="open_as_any">Küsi iga kord</string>
     <string name="open_as_desc">Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Vali siin vaataja ja seejärel „Mida näha saab“: millised allikad ja millised kategooriad igaühest.</string>
     <string name="h_who">Kes on kes</string>
     <string name="h_who_tv">Mitu vaatajat? Ava see mõlemas seadmes, vali teine seade, seejärel „Vaatajad“, ja vii inimesed kokku.</string>
+    <string name="no_channel">Kanalit %d pole</string>
+    <string name="picture_shape">Pildi kuju</string>
+    <string name="shape_fit">Mahuta</string>
+    <string name="shape_zoom">Suurenda</string>
+    <string name="shape_stretch">Venita</string>
+    <string name="subtitle_colour">Subtiitrite värv</string>
+    <string name="white">Valge</string>
+    <string name="yellow">Kollane</string>
+    <string name="green">Roheline</string>
+    <string name="cyan">Helesinine</string>
+    <string name="audio_delay">Heli viivitus</string>
+    <string name="subtitle_delay">Subtiitrite viivitus</string>
+    <string name="h_numbers">Kanalinumbrid</string>
+    <string name="h_numbers_tv">Sisesta puldiga kanali number ja Stream lülitub sellele. OK-ga ei pea ootama.</string>
+    <string name="h_shape_tv">Mustad ribad või lapik pilt? Vali mahutamise, suurendamise ja venitamise vahel.</string>
+    <string name="h_lag">Heli või subtiitrid on nihkes</string>
+    <string name="h_lag_tv">Jaotises „Heli ja subtiitrid“ saad kumbagi varasemaks või hilisemaks nihutada.</string>
 </resources>

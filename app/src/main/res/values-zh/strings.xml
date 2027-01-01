@@ -548,8 +548,6 @@
     <string name="for_last">%s 没有其他来源，因此此项保持打开。</string>
     <string name="only_for">仅限 %s</string>
     <string name="for_nobody">至少要有一位观众可以使用。</string>
-    <string name="see_news">哪些来源，以及每个来源的哪些分类。请前往“设置 &gt; 观众”。</string>
-    <string name="for_news">以前叫“配置文件”。请在“设置 &gt; 来源”中选择每个来源给哪些观众使用。</string>
     <string name="open_as">打开 Stream 时的观众</string>
     <string name="open_as_any">每次询问</string>
     <string name="open_as_desc">仅限此设备。已锁定的观众仍需输入 PIN 码。</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">在这里选择一位观众，再选“可以看的内容”：哪些来源，以及每个来源的哪些分类。</string>
     <string name="h_who">谁是谁</string>
     <string name="h_who_tv">有多位观众？在两台设备上打开这里，选择另一台，再选“观众”，然后把各人对应起来。</string>
+    <string name="no_channel">没有频道 %d</string>
+    <string name="picture_shape">画面比例</string>
+    <string name="shape_fit">适应</string>
+    <string name="shape_zoom">放大</string>
+    <string name="shape_stretch">拉伸</string>
+    <string name="subtitle_colour">字幕颜色</string>
+    <string name="white">白色</string>
+    <string name="yellow">黄色</string>
+    <string name="green">绿色</string>
+    <string name="cyan">浅蓝色</string>
+    <string name="audio_delay">音频延迟</string>
+    <string name="subtitle_delay">字幕延迟</string>
+    <string name="h_numbers">频道号</string>
+    <string name="h_numbers_tv">用遥控器输入频道号，Stream 就会切换过去。按 OK 无需等待。</string>
+    <string name="h_shape_tv">有黑边或画面被压扁？可在适应、放大和拉伸之间切换。</string>
+    <string name="h_lag">声音或字幕不同步</string>
+    <string name="h_lag_tv">在“音频和字幕”中，可将任一项提前或延后。</string>
 </resources>

@@ -548,8 +548,6 @@
     <string name="for_last">Nincs másik forrása: %s. Ezért ez bekapcsolva marad.</string>
     <string name="only_for">Csak %s</string>
     <string name="for_nobody">Legalább egy nézőnél meg kell maradnia.</string>
-    <string name="see_news">Mely források, és mindegyikből mely kategóriák. Itt: Beállítások &gt; Nézők.</string>
-    <string name="for_news">Eddig „Profilok” volt a nevük. Válaszd ki, melyik forrás melyik nézőké, itt: Beállítások &gt; Források.</string>
     <string name="open_as">Stream megnyitása mint</string>
     <string name="open_as_any">Kérdezze meg mindig</string>
     <string name="open_as_desc">Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Válassz itt egy nézőt, majd „Mit láthat”: mely források, és mindegyikből mely kategóriák.</string>
     <string name="h_who">Ki kicsoda</string>
     <string name="h_who_tv">Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.</string>
+    <string name="no_channel">Nincs %d. csatorna</string>
+    <string name="picture_shape">Képarány</string>
+    <string name="shape_fit">Igazítás</string>
+    <string name="shape_zoom">Nagyítás</string>
+    <string name="shape_stretch">Nyújtás</string>
+    <string name="subtitle_colour">Felirat színe</string>
+    <string name="white">Fehér</string>
+    <string name="yellow">Sárga</string>
+    <string name="green">Zöld</string>
+    <string name="cyan">Világoskék</string>
+    <string name="audio_delay">Hang késleltetése</string>
+    <string name="subtitle_delay">Felirat késleltetése</string>
+    <string name="h_numbers">Csatornaszámok</string>
+    <string name="h_numbers_tv">Írd be a csatorna számát a távirányítón, és a Stream odakapcsol. Az OK-val nem kell várni.</string>
+    <string name="h_shape_tv">Fekete sávok vagy összenyomott kép? Válts az igazítás, a nagyítás és a nyújtás között.</string>
+    <string name="h_lag">Elcsúszott hang vagy felirat</string>
+    <string name="h_lag_tv">A „Hang és feliratok” alatt bármelyiket előbbre vagy későbbre állíthatod.</string>
 </resources>

@@ -548,8 +548,6 @@
     <string name="for_last">%s hana chanzo kingine, kwa hiyo hiki kinabaki kimewashwa.</string>
     <string name="only_for">%s pekee</string>
     <string name="for_nobody">Angalau mtazamaji mmoja lazima awe nacho.</string>
-    <string name="see_news">Vyanzo vipi, na kategoria zipi za kila kimoja. Katika Mipangilio &gt; Watazamaji.</string>
-    <string name="for_news">Hadi sasa viliitwa “Wasifu”. Chagua watazamaji walio na kila chanzo katika Mipangilio &gt; Vyanzo.</string>
     <string name="open_as">Fungua Stream kama</string>
     <string name="open_as_any">Uliza kila mara</string>
     <string name="open_as_desc">Kwenye kifaa hiki pekee. Mtazamaji aliyefungwa bado anahitaji PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Chagua mtazamaji hapa, kisha “Kinachoweza kuonekana”: vyanzo vipi, na kategoria zipi za kila kimoja.</string>
     <string name="h_who">Nani ni nani</string>
     <string name="h_who_tv">Watazamaji kadhaa? Fungua hii kwenye vifaa vyote viwili, chagua kile kingine, kisha “Watazamaji”, na ulinganishe watu.</string>
+    <string name="no_channel">Hakuna chaneli %d</string>
+    <string name="picture_shape">Umbo la picha</string>
+    <string name="shape_fit">Tosheleza</string>
+    <string name="shape_zoom">Kuza</string>
+    <string name="shape_stretch">Nyoosha</string>
+    <string name="subtitle_colour">Rangi ya manukuu</string>
+    <string name="white">Nyeupe</string>
+    <string name="yellow">Njano</string>
+    <string name="green">Kijani</string>
+    <string name="cyan">Samawati</string>
+    <string name="audio_delay">Ucheleweshaji wa sauti</string>
+    <string name="subtitle_delay">Ucheleweshaji wa manukuu</string>
+    <string name="h_numbers">Namba za chaneli</string>
+    <string name="h_numbers_tv">Andika namba ya chaneli kwenye rimoti na Stream itahamia huko. Ukibonyeza OK husubiri.</string>
+    <string name="h_shape_tv">Mistari myeusi au picha iliyobanwa? Badilisha kati ya tosheleza, kuza na nyoosha.</string>
+    <string name="h_lag">Sauti au manukuu hayalingani</string>
+    <string name="h_lag_tv">Kwenye “Sauti na manukuu”, sogeza chochote kati ya hivyo mapema au baadaye.</string>
 </resources>

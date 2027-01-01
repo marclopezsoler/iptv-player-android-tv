@@ -548,8 +548,6 @@
     <string name="for_last">%s няма друг източник, затова този остава включен.</string>
     <string name="only_for">Само %s</string>
     <string name="for_nobody">Поне един зрител трябва да го има.</string>
-    <string name="see_news">Кои източници и кои категории от всеки. В Настройки &gt; Зрители.</string>
-    <string name="for_news">Досега се наричаха „Профили“. Изберете кои зрители имат всеки източник в Настройки &gt; Източници.</string>
     <string name="open_as">Отваряне на Stream като</string>
     <string name="open_as_any">Питай всеки път</string>
     <string name="open_as_desc">Само на това устройство. За заключен зрител пак е нужен ПИН код.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Изберете зрител тук, после „Какво може да вижда“: кои източници и кои категории от всеки.</string>
     <string name="h_who">Кой кой е</string>
     <string name="h_who_tv">Няколко зрители? Отворете това на двете устройства, изберете другото, после „Зрители“ и свържете хората.</string>
+    <string name="no_channel">Няма канал %d</string>
+    <string name="picture_shape">Формат на картината</string>
+    <string name="shape_fit">Побиране</string>
+    <string name="shape_zoom">Увеличаване</string>
+    <string name="shape_stretch">Разтягане</string>
+    <string name="subtitle_colour">Цвят на субтитрите</string>
+    <string name="white">Бял</string>
+    <string name="yellow">Жълт</string>
+    <string name="green">Зелен</string>
+    <string name="cyan">Светлосин</string>
+    <string name="audio_delay">Забавяне на звука</string>
+    <string name="subtitle_delay">Забавяне на субтитрите</string>
+    <string name="h_numbers">Номера на каналите</string>
+    <string name="h_numbers_tv">Въведете номера на канал от дистанционното и Stream превключва на него. С OK не се чака.</string>
+    <string name="h_shape_tv">Черни ленти или сплескана картина? Сменяйте между побиране, увеличаване и разтягане.</string>
+    <string name="h_lag">Звукът или субтитрите се разминават</string>
+    <string name="h_lag_tv">В „Аудио и субтитри“ преместете едното или другото по-рано или по-късно.</string>
 </resources>

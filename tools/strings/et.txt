@@ -547,8 +547,6 @@ for_who_desc|„%s“ on näha ainult siin sisse lülitatud vaatajatele. Kellegi
 for_last|Vaatajal %s pole teist allikat, seega jääb see sisse.
 only_for|Ainult %s
 for_nobody|See peab olema vähemalt ühel vaatajal.
-see_news|Millised allikad ja millised kategooriad igaühest. Vaata: Seaded > Vaatajad.
-for_news|Seni oli nimi „Profiilid“. Vali, millistel vaatajatel iga allikas on: Seaded > Allikad.
 open_as|Ava Stream vaatajana
 open_as_any|Küsi iga kord
 open_as_desc|Ainult selles seadmes. Lukustatud vaataja vajab ikka PIN-i.
@@ -557,3 +555,20 @@ h_kids_tv|Lisa siia oma laps, vali ta ja seejärel „Lastele“. Ta näeb ainul
 h_see_tv|Vali siin vaataja ja seejärel „Mida näha saab“: millised allikad ja millised kategooriad igaühest.
 h_who|Kes on kes
 h_who_tv|Mitu vaatajat? Ava see mõlemas seadmes, vali teine seade, seejärel „Vaatajad“, ja vii inimesed kokku.
+no_channel|Kanalit %d pole
+picture_shape|Pildi kuju
+shape_fit|Mahuta
+shape_zoom|Suurenda
+shape_stretch|Venita
+subtitle_colour|Subtiitrite värv
+white|Valge
+yellow|Kollane
+green|Roheline
+cyan|Helesinine
+audio_delay|Heli viivitus
+subtitle_delay|Subtiitrite viivitus
+h_numbers|Kanalinumbrid
+h_numbers_tv|Sisesta puldiga kanali number ja Stream lülitub sellele. OK-ga ei pea ootama.
+h_shape_tv|Mustad ribad või lapik pilt? Vali mahutamise, suurendamise ja venitamise vahel.
+h_lag|Heli või subtiitrid on nihkes
+h_lag_tv|Jaotises „Heli ja subtiitrid“ saad kumbagi varasemaks või hilisemaks nihutada.

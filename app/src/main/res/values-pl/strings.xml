@@ -548,8 +548,6 @@
     <string name="for_last">%s nie ma innego źródła, więc to pozostaje włączone.</string>
     <string name="only_for">Tylko %s</string>
     <string name="for_nobody">Musi je mieć co najmniej jeden widz.</string>
-    <string name="see_news">Które źródła i które kategorie z każdego. W Ustawienia &gt; Widzowie.</string>
-    <string name="for_news">Do tej pory nazywały się „Profile”. Wybierz, którzy widzowie mają dane źródło, w Ustawienia &gt; Źródła.</string>
     <string name="open_as">Otwieraj Stream jako</string>
     <string name="open_as_any">Pytaj za każdym razem</string>
     <string name="open_as_desc">Tylko na tym urządzeniu. Zablokowany widz nadal wymaga kodu PIN.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Wybierz tu widza, a potem „Co można oglądać”: które źródła i które kategorie z każdego.</string>
     <string name="h_who">Kto jest kim</string>
     <string name="h_who_tv">Kilku widzów? Otwórz to na obu urządzeniach, wybierz drugie, potem „Widzowie”, i dopasuj osoby.</string>
+    <string name="no_channel">Brak kanału %d</string>
+    <string name="picture_shape">Format obrazu</string>
+    <string name="shape_fit">Dopasuj</string>
+    <string name="shape_zoom">Powiększ</string>
+    <string name="shape_stretch">Rozciągnij</string>
+    <string name="subtitle_colour">Kolor napisów</string>
+    <string name="white">Biały</string>
+    <string name="yellow">Żółty</string>
+    <string name="green">Zielony</string>
+    <string name="cyan">Jasnoniebieski</string>
+    <string name="audio_delay">Opóźnienie dźwięku</string>
+    <string name="subtitle_delay">Opóźnienie napisów</string>
+    <string name="h_numbers">Numery kanałów</string>
+    <string name="h_numbers_tv">Wpisz numer kanału na pilocie, a Stream na niego przełączy. OK pomija czekanie.</string>
+    <string name="h_shape_tv">Czarne pasy albo spłaszczony obraz? Przełączaj między dopasuj, powiększ i rozciągnij.</string>
+    <string name="h_lag">Dźwięk lub napisy nie w porę</string>
+    <string name="h_lag_tv">W „Dźwięk i napisy” przesuń jedno lub drugie wcześniej albo później.</string>
 </resources>

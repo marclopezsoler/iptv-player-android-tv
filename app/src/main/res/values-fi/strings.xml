@@ -548,8 +548,6 @@
     <string name="for_last">Katsojalla %s ei ole muuta lähdettä, joten tämä pysyy päällä.</string>
     <string name="only_for">Vain %s</string>
     <string name="for_nobody">Se pitää olla vähintään yhdellä katsojalla.</string>
-    <string name="see_news">Mitkä lähteet ja mitkä luokat kustakin. Katso Asetukset &gt; Katsojat.</string>
-    <string name="for_news">Nimi oli tähän asti ”Profiilit”. Valitse, millä katsojilla kukin lähde on: Asetukset &gt; Lähteet.</string>
     <string name="open_as">Avaa Stream katsojana</string>
     <string name="open_as_any">Kysy joka kerta</string>
     <string name="open_as_desc">Vain tällä laitteella. Lukittu katsoja vaatii silti PIN-koodin.</string>
@@ -558,4 +556,21 @@
     <string name="h_see_tv">Valitse tästä katsoja ja sitten ”Mitä voi nähdä”: mitkä lähteet ja mitkä luokat kustakin.</string>
     <string name="h_who">Kuka on kuka</string>
     <string name="h_who_tv">Useita katsojia? Avaa tämä molemmilla laitteilla, valitse toinen laite, sitten ”Katsojat”, ja yhdistä henkilöt.</string>
+    <string name="no_channel">Ei kanavaa %d</string>
+    <string name="picture_shape">Kuvan muoto</string>
+    <string name="shape_fit">Sovita</string>
+    <string name="shape_zoom">Zoomaa</string>
+    <string name="shape_stretch">Venytä</string>
+    <string name="subtitle_colour">Tekstitysten väri</string>
+    <string name="white">Valkoinen</string>
+    <string name="yellow">Keltainen</string>
+    <string name="green">Vihreä</string>
+    <string name="cyan">Vaaleansininen</string>
+    <string name="audio_delay">Äänen viive</string>
+    <string name="subtitle_delay">Tekstitysten viive</string>
+    <string name="h_numbers">Kanavanumerot</string>
+    <string name="h_numbers_tv">Näppäile kanavan numero kaukosäätimellä, niin Stream vaihtaa sille. OK ohittaa odotuksen.</string>
+    <string name="h_shape_tv">Mustat palkit tai litistynyt kuva? Vaihda sovituksen, zoomauksen ja venytyksen välillä.</string>
+    <string name="h_lag">Ääni tai tekstitys eri tahdissa</string>
+    <string name="h_lag_tv">Kohdassa ”Ääni ja tekstitys” voit siirtää kumpaakin aiemmaksi tai myöhemmäksi.</string>
 </resources>

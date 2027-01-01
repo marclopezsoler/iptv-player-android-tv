@@ -547,8 +547,6 @@ for_who_desc|„%s“ rodomas tik čia įjungtiems žiūrovams. Niekieno mėgsta
 for_last|%s neturi kito šaltinio, todėl šis lieka įjungtas.
 only_for|Tik %s
 for_nobody|Jį turi turėti bent vienas žiūrovas.
-see_news|Kurie šaltiniai ir kurios kiekvieno kategorijos. Žr. Nustatymai > Žiūrovai.
-for_news|Iki šiol vadinosi „Profiliai“. Pasirinkite, kurie žiūrovai turi kiekvieną šaltinį: Nustatymai > Šaltiniai.
 open_as|Atverti „Stream“ kaip
 open_as_any|Klausti kaskart
 open_as_desc|Tik šiame įrenginyje. Užrakintam žiūrovui vis tiek reikia PIN kodo.
@@ -557,3 +555,20 @@ h_kids_tv|Pridėkite čia savo vaiką, pasirinkite jį, tada „Vaikams“. Jis 
 h_see_tv|Pasirinkite čia žiūrovą, tada „Ką galima matyti“: kurie šaltiniai ir kurios kiekvieno kategorijos.
 h_who|Kas yra kas
 h_who_tv|Keli žiūrovai? Atverkite tai abiejuose įrenginiuose, pasirinkite kitą, tada „Žiūrovai“, ir susiekite žmones.
+no_channel|Kanalo %d nėra
+picture_shape|Vaizdo forma
+shape_fit|Pritaikyti
+shape_zoom|Priartinti
+shape_stretch|Ištempti
+subtitle_colour|Subtitrų spalva
+white|Balta
+yellow|Geltona
+green|Žalia
+cyan|Šviesiai mėlyna
+audio_delay|Garso vėlinimas
+subtitle_delay|Subtitrų vėlinimas
+h_numbers|Kanalų numeriai
+h_numbers_tv|Pulteliu surinkite kanalo numerį ir „Stream“ jį įjungs. Su OK laukti nereikia.
+h_shape_tv|Juodos juostos ar suplotas vaizdas? Rinkitės pritaikyti, priartinti arba ištempti.
+h_lag|Garsas ar subtitrai nesutampa
+h_lag_tv|Skiltyje „Garsas ir subtitrai“ paankstinkite arba pavėlinkite bet kurį iš jų.

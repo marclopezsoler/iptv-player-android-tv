@@ -547,8 +547,6 @@ for_who_desc|„%s“ erscheint nur bei den hier eingeschalteten Zuschauern. Fav
 for_last|%s hat keine andere Quelle, daher bleibt diese eingeschaltet.
 only_for|Nur %s
 for_nobody|Mindestens ein Zuschauer muss sie haben.
-see_news|Welche Quellen und welche Kategorien daraus. Unter Einstellungen > Zuschauer.
-for_news|Hießen bisher „Profile“. Wähle unter Einstellungen > Quellen, welche Zuschauer welche Quelle haben.
 open_as|Stream öffnen als
 open_as_any|Jedes Mal fragen
 open_as_desc|Nur auf diesem Gerät. Ein gesperrter Zuschauer braucht weiterhin die PIN.
@@ -557,3 +555,20 @@ h_kids_tv|Füge hier dein Kind hinzu, wähle es aus und dann „Für Kinder“. 
 h_see_tv|Wähle hier einen Zuschauer und dann „Was zu sehen ist“: welche Quellen und welche Kategorien daraus.
 h_who|Wer ist wer
 h_who_tv|Mehrere Zuschauer? Öffne das auf beiden Geräten, wähle das andere, dann „Zuschauer“, und ordne die Personen zu.
+no_channel|Kein Sender %d
+picture_shape|Bildformat
+shape_fit|Anpassen
+shape_zoom|Zoomen
+shape_stretch|Strecken
+subtitle_colour|Farbe der Untertitel
+white|Weiß
+yellow|Gelb
+green|Grün
+cyan|Hellblau
+audio_delay|Tonverzögerung
+subtitle_delay|Untertitelverzögerung
+h_numbers|Sendernummern
+h_numbers_tv|Tippe die Nummer eines Senders auf der Fernbedienung und Stream schaltet um. Mit OK ohne Warten.
+h_shape_tv|Schwarze Balken oder gestauchtes Bild? Wechsle zwischen Anpassen, Zoomen und Strecken.
+h_lag|Ton oder Untertitel nicht im Takt
+h_lag_tv|Unter „Ton und Untertitel“ lässt sich beides früher oder später stellen.

@@ -1,5 +1,7 @@
 package xyz.marclopez.stream
 
+import xyz.marclopez.stream.ui.digit
+import xyz.marclopez.stream.ui.typing
 import xyz.marclopez.stream.catalog.CleanTitle
 import xyz.marclopez.stream.catalog.TitleCleaner
 import xyz.marclopez.stream.source.*
@@ -91,6 +93,17 @@ class ParsingTest {
         assertEquals(listOf(Kind.LIVE, Kind.SERIES, Kind.MOVIE), got.map { M3uParser.kindOf(it.url, it.title) })
         assertEquals(M3uParser.EpisodeRef("Plats Bruts", 2, 5, "El pis"), M3uParser.episodeOf(got[1].title))
         assertEquals(3, M3uParser.episodeOf("Lost 1x03")!!.number)
+    }
+
+    @Test fun playlistsNumberTheirChannels() = runBlocking {
+        val got = mutableListOf<M3uEntry>()
+        M3uParser.parse(listOf("#EXTM3U", "#EXTINF:-1 tvg-chno=\"42\",A", "http://h/1.ts", "#EXTINF:-1 channel-number=\"7\",B", "http://h/2.ts", "#EXTINF:-1 tvg-chno=\"5.1\",C", "http://h/3.ts", "#EXTINF:-1,D", "http://h/4.ts").iterator()) { got += it }
+        assertEquals(listOf(42, 7, null, null), got.map { it.number })
+    }
+
+    @Test fun digitsOfTheRemote() {
+        assertEquals(listOf(0, 9, 0, 9, null), listOf(7, 16, 144, 153, 23).map(::digit))
+        assertEquals("108", listOf(1, 0, 8).fold("", ::typing)); assertEquals("a sixth begins anew", "6", typing("12345", 6))
     }
 
     @Test fun htmlIsNotAPlaylist() {

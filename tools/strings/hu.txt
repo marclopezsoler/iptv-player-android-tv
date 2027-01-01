@@ -547,8 +547,6 @@ for_who_desc|„%s” csak az itt bekapcsolt nézőknél jelenik meg. Senkinek a
 for_last|Nincs másik forrása: %s. Ezért ez bekapcsolva marad.
 only_for|Csak %s
 for_nobody|Legalább egy nézőnél meg kell maradnia.
-see_news|Mely források, és mindegyikből mely kategóriák. Itt: Beállítások > Nézők.
-for_news|Eddig „Profilok” volt a nevük. Válaszd ki, melyik forrás melyik nézőké, itt: Beállítások > Források.
 open_as|Stream megnyitása mint
 open_as_any|Kérdezze meg mindig
 open_as_desc|Csak ezen az eszközön. A zárolt nézőhöz továbbra is kell a PIN-kód.
@@ -557,3 +555,20 @@ h_kids_tv|Add hozzá itt a gyermekedet, válaszd ki, majd „Gyerekeknek”. Csa
 h_see_tv|Válassz itt egy nézőt, majd „Mit láthat”: mely források, és mindegyikből mely kategóriák.
 h_who|Ki kicsoda
 h_who_tv|Több néző van? Nyisd meg ezt mindkét eszközön, válaszd a másikat, majd „Nézők”, és párosítsd a személyeket.
+no_channel|Nincs %d. csatorna
+picture_shape|Képarány
+shape_fit|Igazítás
+shape_zoom|Nagyítás
+shape_stretch|Nyújtás
+subtitle_colour|Felirat színe
+white|Fehér
+yellow|Sárga
+green|Zöld
+cyan|Világoskék
+audio_delay|Hang késleltetése
+subtitle_delay|Felirat késleltetése
+h_numbers|Csatornaszámok
+h_numbers_tv|Írd be a csatorna számát a távirányítón, és a Stream odakapcsol. Az OK-val nem kell várni.
+h_shape_tv|Fekete sávok vagy összenyomott kép? Válts az igazítás, a nagyítás és a nyújtás között.
+h_lag|Elcsúszott hang vagy felirat
+h_lag_tv|A „Hang és feliratok” alatt bármelyiket előbbre vagy későbbre állíthatod.
