@@ -622,4 +622,5 @@
     <string name="record_stopped">Nagrywanie zatrzymane</string>
     <string name="saved_list">Zapisane</string>
     <string name="h_recordrow">Okrągły przycisk obok programu nagrywa go tutaj lub na innym synchronizowanym urządzeniu. Wszystko, co zaplanowane, jest na jednej liście przy kanałach.</string>
+    <string name="sync_open">Otwórz „%2$s” także na %1$s, a potem wybierz to urządzenie tutaj ponownie.</string>
 </resources>

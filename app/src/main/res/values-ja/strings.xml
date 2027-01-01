@@ -622,4 +622,5 @@
     <string name="record_stopped">録画を停止しました</string>
     <string name="saved_list">保存済み</string>
     <string name="h_recordrow">番組の横の丸いボタンで録画できます。このデバイスでも、同期している別のデバイスでも録画できます。予約はすべてチャンネルのそばの一覧にあります。</string>
+    <string name="sync_open">%1$sでも「%2$s」を開いてから、ここでもう一度選んでください。</string>
 </resources>

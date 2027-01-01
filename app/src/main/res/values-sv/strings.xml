@@ -622,4 +622,5 @@
     <string name="record_stopped">Inspelningen stoppad</string>
     <string name="saved_list">Sparat</string>
     <string name="h_recordrow">Den runda knappen bredvid ett program spelar in det, här eller på en annan enhet du synkar med. Allt som är planerat finns i en lista bland kanalerna.</string>
+    <string name="sync_open">Öppna ”%2$s” på %1$s också och välj den sedan här igen.</string>
 </resources>

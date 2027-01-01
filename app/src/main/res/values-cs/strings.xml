@@ -622,4 +622,5 @@
     <string name="record_stopped">Nahrávání zastaveno</string>
     <string name="saved_list">Uloženo</string>
     <string name="h_recordrow">Kulaté tlačítko vedle pořadu ho nahraje, tady nebo na jiném synchronizovaném zařízení. Vše naplánované je v jednom seznamu u kanálů.</string>
+    <string name="sync_open">Otevřete „%2$s“ i na %1$s a pak ho tu vyberte znovu.</string>
 </resources>

@@ -621,3 +621,4 @@ record_silent|%s svarede ikke. Den skal være tændt og have den nyeste Stream.
 record_stopped|Optagelsen er stoppet
 saved_list|Gemt
 h_recordrow|Den runde knap ved siden af et program optager det, her eller på en anden enhed, du synkroniserer med. Alt planlagt står på én liste ved kanalerne.
+sync_open|Åbn “%2$s” på %1$s også, og vælg den så her igen.

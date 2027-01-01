@@ -113,6 +113,10 @@ fun SyncScreen(m: ScreenMemory) {
     var tvs by remember { mutableStateOf<List<Tv>>(emptyList()) }
     var chosen by remember { mutableStateOf<Tv?>(null) }
     DisposableEffect(Unit) { nearby.syncing = true; nearby.pairing = !Hand.touch; onDispose { nearby.syncing = false; nearby.pairing = false; nearby.asking?.answer?.complete(false) } }
+    /** The device that was chosen in vain, most likely because this screen is not open there. */
+    var silent by remember { mutableStateOf<String?>(null) }
+    var asked by remember { mutableStateOf(false) }
+    LaunchedEffect(nearby.asking) { if (nearby.asking != null) asked = true }
     val met = remember { HashSet<String>() }
     val nav = LocalNav.current
     val here = remember { app.repo.viewers }.collectAsState(null).value
@@ -123,7 +127,9 @@ fun SyncScreen(m: ScreenMemory) {
     // Opening this is how the viewer says that this network is one to sync on.
     LaunchedEffect(Unit) { nearby.look { l -> tvs = l; for (tv in l) if (nearby.trusted.any { it.id == tv.id && it.sync } && met.add(tv.id)) { app.scope.launch { nearby.sync(tv, app.repo.book) }; if (tv.tells) launch { nearby.seats(tv)?.let { there[tv.id] = it } } } } }
     LaunchedEffect(chosen) { chosen?.let { tv ->
-        if (nearby.pair(tv)) {
+        silent = null; asked = false
+        if (!nearby.pair(tv)) { if (!asked) silent = tv.name }
+        else {
             if (tv.tells) nearby.seats(tv)?.let { there[tv.id] = it }
             if (tv.tells && several(tv.id)) there[tv.id]?.let { nav.push(Route.WhoIsWho(tv, it)) }
             else if (!tv.tells || tv.id in there) { nearby.simple(tv); nearby.sync(tv, app.repo.book) }
@@ -153,6 +159,7 @@ fun SyncScreen(m: ScreenMemory) {
                 val known = nearby.trusted.map { it.id }
                 // A phone is never the one asked: adding it starts on the phone.
                 for (tv in tvs) if (tv.id !in known && !tv.phone) Setting(m, tv.id, tv.name, null, if (chosen == tv) "…" else "", Ph.Tv) { if (chosen == null) chosen = tv }
+                silent?.let { Text(stringResource(R.string.sync_open, it, stringResource(R.string.sync)), Modifier.padding(14.dp), style = Type.row) }
                 if (chosen == null) CircularProgressIndicator(Modifier.padding(14.dp).size(18.dp), Color.White, 2.dp)
             }
         }
@@ -169,14 +176,15 @@ fun WhoIsWhoScreen(m: ScreenMemory, r: Route.WhoIsWho) {
     val links = remember { app.nearby.trusted.find { it.id == r.tv.id }?.who.orEmpty() }
     /** For each one here the number there, [NEW], or nothing. */
     @Suppress("UNCHECKED_CAST")
-    val picks = remember { m.values.getOrPut("picks") { mutableStateMapOf<Long, String>().apply { putAll(guess(here, r.there, links)) } } as SnapshotStateMap<Long, String> }
+    val picks = remember { m.values.getOrPut("picks") { mutableStateMapOf<Long, String>().apply { putAll(everybody(here, r.there, links)) } } as SnapshotStateMap<Long, String> }
     @Suppress("UNCHECKED_CAST")
-    val bring = remember { m.values.getOrPut("bring") { mutableStateMapOf<Long, Boolean>() } as SnapshotStateMap<Long, Boolean> }
+    val bring = remember { m.values.getOrPut("bring") { mutableStateMapOf<Long, Boolean>().apply { if (links.isEmpty()) for (s in r.there) if (!s.locked) put(s.id, true) } } as SnapshotStateMap<Long, Boolean> }
     var busy by remember { mutableStateOf(false) }
     var silent by remember { mutableStateOf(false) }
     val none = stringResource(R.string.who_none); val add = stringResource(R.string.who_add, r.tv.name); val addHere = stringResource(R.string.who_add_here)
     val names = r.there.associate { it.id.toString() to called(it.name) }
-    val alone = r.there.filter { s -> picks.values.none { it == s.id.toString() } }
+    /** Those that only the other device has, and that can be added here. Somebody of the same name would be taken for them. */
+    val alone = r.there.filter { s -> here.size < MOST_VIEWERS && picks.values.none { it == s.id.toString() } && here.none { it.name.isNotEmpty() && nameKey(it.name) == nameKey(s.name) } }
     fun save() {
         if (busy) return
         busy = true; silent = false
@@ -199,7 +207,7 @@ fun WhoIsWhoScreen(m: ScreenMemory, r: Route.WhoIsWho) {
                     nav.push(Route.Choose(name, all, pick) { x -> if (x.toLongOrNull() != null) picks.filterValues { it == x }.keys.toList().forEach { picks[it] = "" }; picks[v.id] = x })
                 }
             }
-            for (s in alone) if (here.size < MOST_VIEWERS && here.none { it.name.isNotEmpty() && nameKey(it.name) == nameKey(s.name) }) {
+            for (s in alone) {
                 Setting(m, "there/${s.id}", called(s.name), stringResource(R.string.who_there, r.tv.name), if (bring[s.id] == true) addHere else none, Ph.User) { bring[s.id] = bring[s.id] != true }
             }
         }
@@ -207,7 +215,14 @@ fun WhoIsWhoScreen(m: ScreenMemory, r: Route.WhoIsWho) {
         Row(Modifier.padding(top = 22.dp)) { Pill(m, "save", if (busy) "…" else stringResource(R.string.save), ::save, initial = true) }
     }
 }
-private const val NEW = "new"
+internal const val NEW = "new"
+/** The first time everybody comes along: whoever [guess] finds nobody for is added there, as far as there is room. Only who is locked here stays, for there they would not be. */
+internal fun everybody(here: List<Viewer>, there: List<Seat>, links: Map<Long, String>): Map<Long, String> {
+    val known = guess(here, there, links)
+    if (links.isNotEmpty()) return known
+    val fresh = here.filter { v -> v.id !in known && !v.locked && there.none { it.name.isNotEmpty() && nameKey(it.name) == nameKey(v.name) } }
+    return known + fresh.take((MOST_VIEWERS - there.size).coerceAtLeast(0)).associate { it.id to NEW }
+}
 /** What is offered first: what was decided before, or else the same name, or the two main ones if a name does not tell them apart. */
 internal fun guess(here: List<Viewer>, there: List<Seat>, links: Map<Long, String>): Map<Long, String> {
     val before = here.mapNotNull { v -> links[v.id]?.let { l -> there.find { it.link == l } }?.let { v.id to it.id.toString() } }.toMap()

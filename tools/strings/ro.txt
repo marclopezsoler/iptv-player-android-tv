@@ -621,3 +621,4 @@ record_silent|%s nu a răspuns. Trebuie să fie pornit, cu cea mai nouă versiun
 record_stopped|Înregistrare oprită
 saved_list|Salvat
 h_recordrow|Butonul rotund de lângă un program îl înregistrează, aici sau pe alt dispozitiv sincronizat. Tot ce este programat se află într-o listă, lângă canale.
+sync_open|Deschide „%2$s” și pe %1$s, apoi alege-l din nou aici.

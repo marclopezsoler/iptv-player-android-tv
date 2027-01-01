@@ -622,4 +622,5 @@
     <string name="record_stopped">Снимање заустављено</string>
     <string name="saved_list">Сачувано</string>
     <string name="h_recordrow">Округло дугме поред емисије снима је, овде или на другом синхронизованом уређају. Све планирано је на једном списку код канала.</string>
+    <string name="sync_open">Отворите „%2$s“ и на %1$s, па га овде поново изаберите.</string>
 </resources>

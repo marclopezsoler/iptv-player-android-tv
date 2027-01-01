@@ -621,3 +621,4 @@ record_silent|%s ei vastanud. Seade peab olema sees ja uusima Streamiga.
 record_stopped|Salvestamine peatatud
 saved_list|Salvestatud
 h_recordrow|Ümmargune nupp saate kõrval salvestab selle siin või mõnes teises sünkroonitud seadmes. Kõik kavandatu on ühes loendis kanalite juures.
+sync_open|Ava „%2$s“ ka seadmes %1$s ja vali see siin uuesti.

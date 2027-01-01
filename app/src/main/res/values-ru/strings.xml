@@ -622,4 +622,5 @@
     <string name="record_stopped">Запись остановлена</string>
     <string name="saved_list">Сохранено</string>
     <string name="h_recordrow">Круглая кнопка рядом с передачей записывает её здесь или на другом синхронизируемом устройстве. Всё запланированное — в одном списке у каналов.</string>
+    <string name="sync_open">Откройте «%2$s» и на %1$s, затем снова выберите его здесь.</string>
 </resources>

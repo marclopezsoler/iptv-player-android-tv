@@ -621,3 +621,4 @@ record_silent|%s svarade inte. Den måste vara på och ha senaste Stream.
 record_stopped|Inspelningen stoppad
 saved_list|Sparat
 h_recordrow|Den runda knappen bredvid ett program spelar in det, här eller på en annan enhet du synkar med. Allt som är planerat finns i en lista bland kanalerna.
+sync_open|Öppna ”%2$s” på %1$s också och välj den sedan här igen.

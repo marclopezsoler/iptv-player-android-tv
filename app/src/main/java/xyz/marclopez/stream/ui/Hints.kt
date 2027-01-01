@@ -54,7 +54,7 @@ fun answers(s: Updates.State): List<StepAnswer> = when {
 fun renewed(wanted: String, installed: String) = wanted.isNotEmpty() && wanted == installed
 
 /** The version whose news the card tells. Change it only together with [news]. */
-const val NEWS = "3.3.1"
+const val NEWS = "3.3.2"
 
 /** What to show, if anything. [tips] is "due" for somebody new, "done" afterwards; [news] is the last version told about. */
 fun hintDue(tips: String, news: String): Hint? = when {
@@ -158,7 +158,7 @@ private class Tip(val icon: ImageVector?, val title: String, val text: String)
 
 @Composable private fun tip(icon: ImageVector, title: Int, text: Int) = Tip(icon, stringResource(title), stringResource(text))
 
-@Composable private fun news() = listOfNotNull(tip(Ph.Record, R.string.record_list, R.string.h_recordrow), if (Hand.touch) tip(Ph.Save, R.string.keep, R.string.h_save_ph) else null, tip(Ph.Again, R.string.backup, R.string.backup_desc), if (Hand.touch) tip(Ph.Sound, R.string.h_radio, R.string.h_radio_ph) else null)
+@Composable private fun news() = listOfNotNull(tip(Ph.User, R.string.h_who, R.string.h_who_tv), tip(Ph.Record, R.string.record_list, R.string.h_recordrow), if (Hand.touch) tip(Ph.Save, R.string.keep, R.string.h_save_ph) else null, if (!Hand.touch) tip(Ph.Again, R.string.backup, R.string.backup_desc) else null)
 
 @Composable
 private fun Tips(list: List<Tip>, small: Boolean = false) = Column(verticalArrangement = Arrangement.spacedBy(if (small) 11.dp else 16.dp)) {

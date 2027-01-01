@@ -621,3 +621,4 @@ record_silent|%s gailuak ez du erantzun. Piztuta egon behar du, Stream-en azken 
 record_stopped|Grabazioa geldituta
 saved_list|Gordeta
 h_recordrow|Programa baten ondoko botoi biribilak grabatu egiten du, hemen edo sinkronizatutako beste gailu batean. Aurreikusitako guztia zerrenda batean dago, kanalen ondoan.
+sync_open|Ireki «%2$s» %1$s gailuan ere, eta aukeratu berriro hemen.

@@ -622,4 +622,5 @@
     <string name="record_stopped">Rakaman dihentikan</string>
     <string name="saved_list">Disimpan</string>
     <string name="h_recordrow">Butang bulat di sebelah rancangan merakamnya, di sini atau pada peranti lain yang anda segerakkan. Semua yang dirancang ada dalam satu senarai berhampiran saluran.</string>
+    <string name="sync_open">Buka “%2$s” di %1$s juga, kemudian pilih sekali lagi di sini.</string>
 </resources>

@@ -622,4 +622,5 @@
     <string name="record_stopped">Registrazione fermata</string>
     <string name="saved_list">Salvato</string>
     <string name="h_recordrow">Il pulsante rotondo accanto a un programma lo registra, qui o su un altro dispositivo sincronizzato. Tutto ciò che è previsto è in un elenco, nella sezione dei canali.</string>
+    <string name="sync_open">Apri “%2$s” anche su %1$s, poi sceglilo di nuovo qui.</string>
 </resources>

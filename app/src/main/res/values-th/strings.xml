@@ -622,4 +622,5 @@
     <string name="record_stopped">หยุดบันทึกแล้ว</string>
     <string name="saved_list">บันทึกแล้ว</string>
     <string name="h_recordrow">ปุ่มกลมข้างรายการใช้บันทึกรายการนั้น ที่นี่หรือบนอุปกรณ์อื่นที่ซิงค์ไว้ ทุกรายการที่ตั้งไว้อยู่ในรายการเดียวกันใกล้ช่องต่าง ๆ</string>
+    <string name="sync_open">เปิด “%2$s” บน %1$s ด้วย แล้วเลือกอีกครั้งที่นี่</string>
 </resources>

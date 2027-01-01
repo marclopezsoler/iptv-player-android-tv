@@ -621,3 +621,4 @@ record_silent|%s haikujibu. Lazima iwe imewashwa, ikiwa na Stream mpya zaidi.
 record_stopped|Kurekodi kumesimamishwa
 saved_list|Zilizohifadhiwa
 h_recordrow|Kitufe cha duara kando ya kipindi hukirekodi, hapa au kwenye kifaa kingine unachosawazisha. Vyote vilivyopangwa viko kwenye orodha moja karibu na vituo.
+sync_open|Fungua “%2$s” kwenye %1$s pia, kisha ukichague tena hapa.

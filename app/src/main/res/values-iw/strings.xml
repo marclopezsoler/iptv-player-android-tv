@@ -622,4 +622,5 @@
     <string name="record_stopped">ההקלטה נעצרה</string>
     <string name="saved_list">נשמרו</string>
     <string name="h_recordrow">הכפתור העגול ליד תוכנית מקליט אותה, כאן או במכשיר אחר שמסונכרן איתך. כל מה שמתוכנן נמצא ברשימה אחת ליד הערוצים.</string>
+    <string name="sync_open">פתחו את ״%2$s״ גם ב־%1$s, ואז בחרו בו כאן שוב.</string>
 </resources>

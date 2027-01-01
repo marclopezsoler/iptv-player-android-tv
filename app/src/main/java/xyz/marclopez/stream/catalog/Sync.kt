@@ -57,11 +57,12 @@ private const val NAMED = "viewers|"
  * Under which names the viewers of the profile called [id] are compared with those of another device, and whose number each stands for.
  * Between two devices with viewers the same name means the same person. A device without any, or an older version, knows only [id]
  * itself and goes with number 0. The one in [NAMED] says that there are viewers here; see [settled].
+ * Whoever is the only one left goes with number 0 too, whatever their own number.
  * Only until somebody decides who is who on the two, see [linkedNames].
  */
 fun viewerNames(id: String, viewers: List<Viewer>): List<Pair<String, Long?>> =
     if (viewers.all { it.name.isEmpty() }) listOf(id to 0L)
-    else viewers.map { "viewer|${nameKey(it.name).replace('|', ' ')}|$id" to it.id } + viewers.filter { it.id == 0L }.map { id to 0L } + (NAMED + id to null)
+    else viewers.map { "viewer|${nameKey(it.name).replace('|', ' ')}|$id" to it.id } + listOfNotNull(viewers.singleOrNull() ?: viewers.find { it.id == 0L }).map { id to it.id } + (NAMED + id to null)
 
 /** The same once it was decided: [links] are what the two devices call each viewer between them. Nobody else is compared. */
 fun linkedNames(id: String, viewers: List<Viewer>, links: Map<Long, String>): List<Pair<String, Long?>> =

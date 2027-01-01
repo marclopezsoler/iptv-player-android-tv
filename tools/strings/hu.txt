@@ -621,3 +621,4 @@ record_silent|%s nem válaszolt. Bekapcsolva kell lennie, a legújabb Streammel.
 record_stopped|Felvétel leállítva
 saved_list|Mentve
 h_recordrow|A műsor melletti kerek gomb felveszi azt itt vagy egy másik szinkronizált eszközön. Minden tervezett felvétel egy listában van a csatornáknál.
+sync_open|Nyisd meg ezt itt is: %1$s – „%2$s”, majd válaszd ki itt újra.

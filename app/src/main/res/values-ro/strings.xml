@@ -622,4 +622,5 @@
     <string name="record_stopped">Înregistrare oprită</string>
     <string name="saved_list">Salvat</string>
     <string name="h_recordrow">Butonul rotund de lângă un program îl înregistrează, aici sau pe alt dispozitiv sincronizat. Tot ce este programat se află într-o listă, lângă canale.</string>
+    <string name="sync_open">Deschide „%2$s” și pe %1$s, apoi alege-l din nou aici.</string>
 </resources>

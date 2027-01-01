@@ -73,7 +73,7 @@ interface Book {
 
 /** Somebody who watches on the other device. [name] is empty for a main one without any. [link]: see [Paired.who]. */
 @Serializable
-data class Seat(val id: Long, val name: String, val link: String = "", /** Sees only what was chosen for them. What that is stays on each device. */ val kids: Boolean = false)
+data class Seat(val id: Long, val name: String, val link: String = "", /** Sees only what was chosen for them. What that is stays on each device. */ val kids: Boolean = false, /** Only the PIN leads to what is theirs there. */ val locked: Boolean = false)
 
 /** What was decided about one viewer there: [id], or a new one called [name], goes by [link] from now on. */
 @Serializable

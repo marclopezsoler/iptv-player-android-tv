@@ -621,3 +621,4 @@ record_silent|%s non risponde. Deve essere acceso, con l’ultima versione di St
 record_stopped|Registrazione fermata
 saved_list|Salvato
 h_recordrow|Il pulsante rotondo accanto a un programma lo registra, qui o su un altro dispositivo sincronizzato. Tutto ciò che è previsto è in un elenco, nella sezione dei canali.
+sync_open|Apri “%2$s” anche su %1$s, poi sceglilo di nuovo qui.

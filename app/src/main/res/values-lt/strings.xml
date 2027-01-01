@@ -622,4 +622,5 @@
     <string name="record_stopped">Įrašymas sustabdytas</string>
     <string name="saved_list">Išsaugota</string>
     <string name="h_recordrow">Apvalus mygtukas šalia laidos ją įrašo čia arba kitame sinchronizuojamame įrenginyje. Viskas, kas suplanuota, yra viename sąraše prie kanalų.</string>
+    <string name="sync_open">Atidarykite „%2$s“ ir įrenginyje %1$s, tada vėl pasirinkite jį čia.</string>
 </resources>

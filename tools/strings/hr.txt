@@ -621,3 +621,4 @@ record_silent|%s ne odgovara. Uređaj mora biti uključen i imati najnoviji Stre
 record_stopped|Snimanje zaustavljeno
 saved_list|Spremljeno
 h_recordrow|Okrugli gumb pokraj emisije snima je, ovdje ili na drugom sinkroniziranom uređaju. Sve planirano je na jednom popisu kod kanala.
+sync_open|Otvorite „%2$s” i na %1$s, a zatim ga ovdje ponovno odaberite.

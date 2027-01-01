@@ -111,8 +111,10 @@ class StreamApp : Application(), SingletonImageLoader.Factory {
     }
     /** Deletes a viewer with everything that is theirs. */
     fun removeViewer(viewer: Long) { scope.launch {
+        val all = repo.dao.viewers()
+        if (!mayGo(viewer, all, repo.dao.viewer())) return@launch
         if (repo.dao.viewer() == viewer) withContext(Dispatchers.Main) { current = null; before = null }
-        nearby.unlink(viewer)
+        nearby.unlink(viewer, main = viewer == all.minOf { it.id })
         // The next one added may get the same number.
         if (prefs.openAs == viewer) prefs.openAs = null
         if (repo.deleteViewer(viewer)) for (p in repo.dao.profileIds()) prefs.forgetSearches(own(p, viewer))

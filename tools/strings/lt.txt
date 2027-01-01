@@ -621,3 +621,4 @@ record_silent|%s neatsako. Įrenginys turi būti įjungtas ir turėti naujausią
 record_stopped|Įrašymas sustabdytas
 saved_list|Išsaugota
 h_recordrow|Apvalus mygtukas šalia laidos ją įrašo čia arba kitame sinchronizuojamame įrenginyje. Viskas, kas suplanuota, yra viename sąraše prie kanalų.
+sync_open|Atidarykite „%2$s“ ir įrenginyje %1$s, tada vėl pasirinkite jį čia.

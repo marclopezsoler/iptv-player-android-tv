@@ -621,3 +621,4 @@ record_silent|%s ne répond pas. Il doit être allumé, avec la dernière versio
 record_stopped|Enregistrement arrêté
 saved_list|Enregistré
 h_recordrow|Le bouton rond à côté d’une émission l’enregistre, ici ou sur un autre appareil synchronisé. Tout ce qui est prévu se trouve dans une liste, dans Direct.
+sync_open|Ouvrez aussi « %2$s » sur %1$s, puis choisissez-le à nouveau ici.

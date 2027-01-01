@@ -622,4 +622,5 @@
     <string name="record_stopped">Nahrávanie zastavené</string>
     <string name="saved_list">Uložené</string>
     <string name="h_recordrow">Okrúhle tlačidlo vedľa programu ho nahrá, tu alebo na inom synchronizovanom zariadení. Všetko naplánované je v jednom zozname pri kanáloch.</string>
+    <string name="sync_open">Otvorte „%2$s“ aj na %1$s a potom ho tu vyberte znova.</string>
 </resources>

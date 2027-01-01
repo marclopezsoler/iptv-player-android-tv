@@ -622,4 +622,5 @@
     <string name="record_stopped">Kurekodi kumesimamishwa</string>
     <string name="saved_list">Zilizohifadhiwa</string>
     <string name="h_recordrow">Kitufe cha duara kando ya kipindi hukirekodi, hapa au kwenye kifaa kingine unachosawazisha. Vyote vilivyopangwa viko kwenye orodha moja karibu na vituo.</string>
+    <string name="sync_open">Fungua “%2$s” kwenye %1$s pia, kisha ukichague tena hapa.</string>
 </resources>

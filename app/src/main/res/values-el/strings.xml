@@ -622,4 +622,5 @@
     <string name="record_stopped">Η εγγραφή σταμάτησε</string>
     <string name="saved_list">Αποθηκευμένα</string>
     <string name="h_recordrow">Το στρογγυλό κουμπί δίπλα σε ένα πρόγραμμα το εγγράφει, εδώ ή σε άλλη συγχρονισμένη συσκευή. Όλα τα προγραμματισμένα είναι σε μία λίστα, στα κανάλια.</string>
+    <string name="sync_open">Άνοιξε το «%2$s» και στο %1$s και μετά επίλεξέ το ξανά εδώ.</string>
 </resources>

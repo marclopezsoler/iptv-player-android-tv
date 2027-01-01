@@ -622,4 +622,5 @@
     <string name="record_stopped">Kayıt durduruldu</string>
     <string name="saved_list">Kaydedilenler</string>
     <string name="h_recordrow">Bir programın yanındaki yuvarlak düğme onu burada ya da eşitlediğin başka bir cihazda kaydeder. Planlananların hepsi kanalların yanında tek bir listede.</string>
+    <string name="sync_open">%1$s cihazında da “%2$s” ekranını açın, sonra burada yeniden seçin.</string>
 </resources>

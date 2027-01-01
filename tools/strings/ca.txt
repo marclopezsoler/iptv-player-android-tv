@@ -621,3 +621,4 @@ record_silent|%s no respon. Ha d’estar encès i amb l’última versió de Str
 record_stopped|Enregistrament aturat
 saved_list|Desat
 h_recordrow|El botó rodó al costat d’un programa l’enregistra, aquí o en un altre dispositiu amb què sincronitzes. Tot el que està previst és en una llista, a En directe.
+sync_open|Obre «%2$s» també a %1$s i torna a triar-lo aquí.

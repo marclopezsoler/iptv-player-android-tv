@@ -622,4 +622,5 @@
     <string name="record_stopped">Perekaman dihentikan</string>
     <string name="saved_list">Tersimpan</string>
     <string name="h_recordrow">Tombol bulat di samping acara merekamnya, di sini atau di perangkat lain yang kamu sinkronkan. Semua yang terjadwal ada dalam satu daftar di dekat saluran.</string>
+    <string name="sync_open">Buka “%2$s” di %1$s juga, lalu pilih lagi di sini.</string>
 </resources>

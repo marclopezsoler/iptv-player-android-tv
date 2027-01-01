@@ -622,4 +622,5 @@
     <string name="record_stopped">Snemanje ustavljeno</string>
     <string name="saved_list">Shranjeno</string>
     <string name="h_recordrow">Okrogel gumb ob oddaji jo posname, tukaj ali na drugi sinhronizirani napravi. Vse načrtovano je na enem seznamu pri kanalih.</string>
+    <string name="sync_open">Odprite »%2$s« tudi v %1$s, nato ga tukaj znova izberite.</string>
 </resources>

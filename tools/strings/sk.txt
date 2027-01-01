@@ -621,3 +621,4 @@ record_silent|%s neodpovedá. Zariadenie musí byť zapnuté a mať najnovší S
 record_stopped|Nahrávanie zastavené
 saved_list|Uložené
 h_recordrow|Okrúhle tlačidlo vedľa programu ho nahrá, tu alebo na inom synchronizovanom zariadení. Všetko naplánované je v jednom zozname pri kanáloch.
+sync_open|Otvorte „%2$s“ aj na %1$s a potom ho tu vyberte znova.

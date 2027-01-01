@@ -621,3 +621,4 @@ record_silent|%s no responde. Tiene que estar encendido y con la última versió
 record_stopped|Grabación detenida
 saved_list|Guardado
 h_recordrow|El botón redondo junto a un programa lo graba, aquí o en otro dispositivo con el que sincronizas. Todo lo previsto está en una lista, en Directo.
+sync_open|Abre «%2$s» también en %1$s y vuelve a elegirlo aquí.

@@ -621,3 +621,4 @@ record_silent|Hindi sumagot ang %s. Dapat bukas ito at may pinakabagong Stream.
 record_stopped|Itinigil ang recording
 saved_list|Naka-save
 h_recordrow|Ang bilog na button sa tabi ng programa ang nagre-record nito, dito o sa ibang device na naka-sync. Nasa isang listahan malapit sa mga channel ang lahat ng nakaplano.
+sync_open|Buksan din ang “%2$s” sa %1$s, saka piliin ulit ito rito.

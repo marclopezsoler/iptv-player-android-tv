@@ -622,4 +622,5 @@
     <string name="record_stopped">Ieraksts apturēts</string>
     <string name="saved_list">Saglabāts</string>
     <string name="h_recordrow">Apaļā poga blakus raidījumam to ieraksta šeit vai citā sinhronizētā ierīcē. Viss plānotais ir vienā sarakstā pie kanāliem.</string>
+    <string name="sync_open">Atveriet “%2$s” arī ierīcē %1$s un tad izvēlieties to šeit vēlreiz.</string>
 </resources>

@@ -622,4 +622,5 @@
     <string name="record_stopped">Opptaket er stoppet</string>
     <string name="saved_list">Lagret</string>
     <string name="h_recordrow">Den runde knappen ved siden av et program tar det opp, her eller på en annen enhet du synkroniserer med. Alt som er planlagt, står i én liste ved kanalene.</string>
+    <string name="sync_open">Åpne «%2$s» på %1$s også, og velg den her igjen.</string>
 </resources>

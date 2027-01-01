@@ -621,3 +621,4 @@ record_silent|%s neatbild. Ierīcei jābūt ieslēgtai ar jaunāko Stream.
 record_stopped|Ieraksts apturēts
 saved_list|Saglabāts
 h_recordrow|Apaļā poga blakus raidījumam to ieraksta šeit vai citā sinhronizētā ierīcē. Viss plānotais ir vienā sarakstā pie kanāliem.
+sync_open|Atveriet “%2$s” arī ierīcē %1$s un tad izvēlieties to šeit vēlreiz.

@@ -78,6 +78,10 @@ data class Denied(val viewer: Long, val profileId: Long, val kind: Kind, val cat
 @Entity(primaryKeys = ["viewer", "profileId"])
 data class Used(val viewer: Long, val profileId: Long, val at: Long)
 
+/** Whether viewer [id] can be deleted: somebody who is not a child has to be left, and the main one goes only while somebody else is [watching]. */
+fun mayGo(id: Long, all: List<Viewer>, watching: Long): Boolean =
+    all.any { it.id == id } && all.any { it.id != id && !it.kids } && (id != all.minOf { it.id } || id != watching)
+
 /** The most viewers a device can have. */
 const val MOST_VIEWERS = 8
 private const val SHIFT = 32
@@ -407,14 +411,15 @@ interface CatalogDao {
         if (id == 0L && viewers().isEmpty()) saveViewer(Viewer(0, name)) else nameViewer(id, name)
         return true
     }
-    /** The main one, who was there first, stays. */
+    /** Not the last one, see [mayGo]. */
     @Transaction suspend fun deleteViewer(id: Long): Boolean {
-        if (id == (viewers().minOfOrNull { it.id } ?: 0L)) return false
+        if (!mayGo(id, viewers(), viewer())) return false
         for (p in profileIds()) dropOwn(own(p, id))
-        // What was for them alone goes to the main one: without anybody it would be for all.
+        // What was for them alone goes to the first one left who is not a child: without anybody it would be for all.
         val theirs = given().groupBy { it.profileId }.filterValues { l -> l.all { it.viewer == id } }.keys
         dropAllowed(id); dropDenied(id); dropUsed(id); dropGivenTo(id); dropViewer(id)
-        saveGiven(theirs.map { Given(it, viewers().minOfOrNull { v -> v.id } ?: 0L) }); return true
+        val heir = viewers().first { !it.kids }.id
+        saveGiven(theirs.map { Given(it, heir) }); return true
     }
 
     // Saved on this device

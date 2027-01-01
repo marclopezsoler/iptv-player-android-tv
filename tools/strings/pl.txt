@@ -621,3 +621,4 @@ record_silent|%s nie odpowiada. Urządzenie musi być włączone i mieć najnows
 record_stopped|Nagrywanie zatrzymane
 saved_list|Zapisane
 h_recordrow|Okrągły przycisk obok programu nagrywa go tutaj lub na innym synchronizowanym urządzeniu. Wszystko, co zaplanowane, jest na jednej liście przy kanałach.
+sync_open|Otwórz „%2$s” także na %1$s, a potem wybierz to urządzenie tutaj ponownie.

@@ -621,3 +621,4 @@ record_silent|%s não respondeu. Tem de estar ligado e com a versão mais recent
 record_stopped|Gravação parada
 saved_list|Guardado
 h_recordrow|O botão redondo ao lado de um programa grava-o, aqui ou noutro dispositivo sincronizado. Tudo o que está previsto está numa lista, junto aos canais.
+sync_open|Abra “%2$s” também em %1$s e volte a escolhê-lo aqui.

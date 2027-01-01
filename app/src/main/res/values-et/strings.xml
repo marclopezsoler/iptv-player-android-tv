@@ -622,4 +622,5 @@
     <string name="record_stopped">Salvestamine peatatud</string>
     <string name="saved_list">Salvestatud</string>
     <string name="h_recordrow">Ümmargune nupp saate kõrval salvestab selle siin või mõnes teises sünkroonitud seadmes. Kõik kavandatu on ühes loendis kanalite juures.</string>
+    <string name="sync_open">Ava „%2$s“ ka seadmes %1$s ja vali see siin uuesti.</string>
 </resources>

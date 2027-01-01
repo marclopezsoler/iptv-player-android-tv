@@ -621,3 +621,4 @@ record_silent|%s tidak menjawab. Perangkat harus menyala, dengan Stream terbaru.
 record_stopped|Perekaman dihentikan
 saved_list|Tersimpan
 h_recordrow|Tombol bulat di samping acara merekamnya, di sini atau di perangkat lain yang kamu sinkronkan. Semua yang terjadwal ada dalam satu daftar di dekat saluran.
+sync_open|Buka “%2$s” di %1$s juga, lalu pilih lagi di sini.

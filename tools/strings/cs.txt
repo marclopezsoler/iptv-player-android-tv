@@ -621,3 +621,4 @@ record_silent|%s neodpovídá. Zařízení musí být zapnuté a mít nejnověj�
 record_stopped|Nahrávání zastaveno
 saved_list|Uloženo
 h_recordrow|Kulaté tlačítko vedle pořadu ho nahraje, tady nebo na jiném synchronizovaném zařízení. Vše naplánované je v jednom seznamu u kanálů.
+sync_open|Otevřete „%2$s“ i na %1$s a pak ho tu vyberte znovu.

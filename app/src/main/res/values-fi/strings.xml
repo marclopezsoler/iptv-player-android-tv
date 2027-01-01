@@ -622,4 +622,5 @@
     <string name="record_stopped">Tallennus lopetettu</string>
     <string name="saved_list">Tallennettu</string>
     <string name="h_recordrow">Ohjelman vieressä oleva pyöreä painike tallentaa sen täällä tai toisella synkronoidulla laitteella. Kaikki ajastetut ovat yhdessä luettelossa kanavien luona.</string>
+    <string name="sync_open">Avaa ”%2$s” myös laitteella %1$s ja valitse se sitten täällä uudelleen.</string>
 </resources>

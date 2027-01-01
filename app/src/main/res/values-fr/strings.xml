@@ -622,4 +622,5 @@
     <string name="record_stopped">Enregistrement arrêté</string>
     <string name="saved_list">Enregistré</string>
     <string name="h_recordrow">Le bouton rond à côté d’une émission l’enregistre, ici ou sur un autre appareil synchronisé. Tout ce qui est prévu se trouve dans une liste, dans Direct.</string>
+    <string name="sync_open">Ouvrez aussi « %2$s » sur %1$s, puis choisissez-le à nouveau ici.</string>
 </resources>

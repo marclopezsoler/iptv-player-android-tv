@@ -622,4 +622,5 @@
     <string name="record_stopped">Snimanje zaustavljeno</string>
     <string name="saved_list">Spremljeno</string>
     <string name="h_recordrow">Okrugli gumb pokraj emisije snima je, ovdje ili na drugom sinkroniziranom uređaju. Sve planirano je na jednom popisu kod kanala.</string>
+    <string name="sync_open">Otvorite „%2$s” i na %1$s, a zatim ga ovdje ponovno odaberite.</string>
 </resources>

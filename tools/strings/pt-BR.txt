@@ -621,3 +621,4 @@ record_silent|%s não respondeu. Precisa estar ligado e com a versão mais recen
 record_stopped|Gravação parada
 saved_list|Salvo
 h_recordrow|O botão redondo ao lado de um programa grava, aqui ou em outro dispositivo sincronizado. Tudo o que está programado fica em uma lista, junto dos canais.
+sync_open|Abra “%2$s” também em %1$s e escolha-o aqui de novo.

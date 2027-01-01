@@ -622,4 +622,5 @@
     <string name="record_stopped">Đã dừng ghi</string>
     <string name="saved_list">Đã lưu</string>
     <string name="h_recordrow">Nút tròn bên cạnh chương trình sẽ ghi chương trình đó, ở đây hoặc trên thiết bị khác mà bạn đồng bộ. Mọi bản ghi đã lên lịch nằm trong một danh sách cạnh các kênh.</string>
+    <string name="sync_open">Mở cả “%2$s” trên %1$s, rồi chọn lại thiết bị đó ở đây.</string>
 </resources>

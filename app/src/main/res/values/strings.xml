@@ -623,4 +623,5 @@
     <string name="record_stopped">Recording stopped</string>
     <string name="saved_list">Saved</string>
     <string name="h_recordrow">The round button beside a programme records it, here or on another device you sync with. Everything planned is in one list under Live.</string>
+    <string name="sync_open">Open “%2$s” on %1$s too, then choose it here again.</string>
 </resources>

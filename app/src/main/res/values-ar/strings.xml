@@ -622,4 +622,5 @@
     <string name="record_stopped">توقف التسجيل</string>
     <string name="saved_list">المحفوظات</string>
     <string name="h_recordrow">الزر الدائري بجانب البرنامج يسجّله هنا أو على جهاز آخر تزامن معه. كل ما هو مخطط له موجود في قائمة واحدة عند القنوات.</string>
+    <string name="sync_open">افتح «%2$s» على %1$s أيضًا، ثم اختره هنا مرة أخرى.</string>
 </resources>

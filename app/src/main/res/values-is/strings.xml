@@ -622,4 +622,5 @@
     <string name="record_stopped">Upptöku hætt</string>
     <string name="saved_list">Vistað</string>
     <string name="h_recordrow">Hringlaga hnappurinn við hliðina á dagskrárlið tekur hann upp, hér eða á öðru tæki sem þú samstillir við. Allt sem er áætlað er á einum lista hjá rásunum.</string>
+    <string name="sync_open">Opnaðu „%2$s“ líka á %1$s og veldu það svo aftur hér.</string>
 </resources>

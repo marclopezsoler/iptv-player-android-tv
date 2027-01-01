@@ -622,4 +622,5 @@
     <string name="record_stopped">Opname gestopt</string>
     <string name="saved_list">Opgeslagen</string>
     <string name="h_recordrow">De ronde knop naast een programma neemt het op, hier of op een ander apparaat waarmee je synchroniseert. Alles wat gepland is, staat in één lijst bij de zenders.</string>
+    <string name="sync_open">Open “%2$s” ook op %1$s en kies het hier dan opnieuw.</string>
 </resources>

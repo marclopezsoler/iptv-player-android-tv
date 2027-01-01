@@ -621,3 +621,4 @@ record_silent|%s non responde. Ten que estar aceso e coa última versión de Str
 record_stopped|Gravación detida
 saved_list|Gardado
 h_recordrow|O botón redondo a carón dun programa grávao, aquí ou noutro dispositivo co que sincronizas. Todo o previsto está nunha lista, xunto ás canles.
+sync_open|Abre «%2$s» tamén en %1$s e volve elixilo aquí.

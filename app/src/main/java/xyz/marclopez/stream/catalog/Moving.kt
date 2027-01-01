@@ -225,7 +225,8 @@ class Moving(private val db: Db, private val secrets: Secrets, private val files
         if (theirs.all { it.name.isBlank() }) return mapOf(0L to dao.viewer().also { if (fresh && theirs.any { v -> v.locked }) dao.lockViewer(it, true) })
         val seats = HashMap<Long, Long>()
         val now = clock(); val nobody = dao.viewers().all { it.name.isEmpty() }
-        for ((n, v) in theirs.sortedBy { it.id }.withIndex()) {
+        // Never a child first: the main one cannot be one.
+        for ((n, v) in theirs.sortedWith(compareBy({ it.kids }, { it.id })).withIndex()) {
             val name = listName(v.name.map { if (it.isISOControl()) ' ' else it }.joinToString(""))
             val id = when {
                 // The main one here has no name yet, and is alone: the main one there.

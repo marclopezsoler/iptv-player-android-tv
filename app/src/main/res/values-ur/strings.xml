@@ -622,4 +622,5 @@
     <string name="record_stopped">ریکارڈنگ روک دی گئی</string>
     <string name="saved_list">محفوظ شدہ</string>
     <string name="h_recordrow">پروگرام کے ساتھ والا گول بٹن اسے یہاں یا کسی اور ہم آہنگ آلے پر ریکارڈ کرتا ہے۔ سب طے شدہ ریکارڈنگز چینلز کے پاس ایک فہرست میں ہیں۔</string>
+    <string name="sync_open">%1$s پر بھی ”%2$s“ کھولیں، پھر اسے یہاں دوبارہ منتخب کریں۔</string>
 </resources>

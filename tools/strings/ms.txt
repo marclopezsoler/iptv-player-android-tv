@@ -621,3 +621,4 @@ record_silent|%s tidak menjawab. Peranti mesti hidup, dengan Stream terbaharu.
 record_stopped|Rakaman dihentikan
 saved_list|Disimpan
 h_recordrow|Butang bulat di sebelah rancangan merakamnya, di sini atau pada peranti lain yang anda segerakkan. Semua yang dirancang ada dalam satu senarai berhampiran saluran.
+sync_open|Buka “%2$s” di %1$s juga, kemudian pilih sekali lagi di sini.

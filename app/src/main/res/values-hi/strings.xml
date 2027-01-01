@@ -622,4 +622,5 @@
     <string name="record_stopped">रिकॉर्डिंग रोकी गई</string>
     <string name="saved_list">सहेजे गए</string>
     <string name="h_recordrow">कार्यक्रम के पास का गोल बटन उसे यहाँ या सिंक किए गए किसी दूसरे डिवाइस पर रिकॉर्ड करता है। सभी तय रिकॉर्डिंग चैनलों के पास एक ही सूची में हैं।</string>
+    <string name="sync_open">%1$s पर भी “%2$s” खोलें, फिर उसे यहाँ दोबारा चुनें।</string>
 </resources>

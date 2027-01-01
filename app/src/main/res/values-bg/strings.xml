@@ -622,4 +622,5 @@
     <string name="record_stopped">Записът е спрян</string>
     <string name="saved_list">Запазено</string>
     <string name="h_recordrow">Кръглият бутон до предаване го записва тук или на друго синхронизирано устройство. Всичко планирано е в един списък при каналите.</string>
+    <string name="sync_open">Отворете „%2$s“ и на %1$s, после го изберете отново тук.</string>
 </resources>

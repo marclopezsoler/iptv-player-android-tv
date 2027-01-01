@@ -621,3 +621,4 @@ record_silent|%s ei vastannut. Sen on oltava päällä ja siinä on oltava uusin
 record_stopped|Tallennus lopetettu
 saved_list|Tallennettu
 h_recordrow|Ohjelman vieressä oleva pyöreä painike tallentaa sen täällä tai toisella synkronoidulla laitteella. Kaikki ajastetut ovat yhdessä luettelossa kanavien luona.
+sync_open|Avaa ”%2$s” myös laitteella %1$s ja valitse se sitten täällä uudelleen.

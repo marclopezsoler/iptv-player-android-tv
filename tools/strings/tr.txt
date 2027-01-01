@@ -621,3 +621,4 @@ record_silent|%s yanıt vermedi. Açık olmalı ve en yeni Stream yüklü olmal�
 record_stopped|Kayıt durduruldu
 saved_list|Kaydedilenler
 h_recordrow|Bir programın yanındaki yuvarlak düğme onu burada ya da eşitlediğin başka bir cihazda kaydeder. Planlananların hepsi kanalların yanında tek bir listede.
+sync_open|%1$s cihazında da “%2$s” ekranını açın, sonra burada yeniden seçin.

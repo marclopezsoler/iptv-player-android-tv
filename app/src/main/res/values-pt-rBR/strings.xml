@@ -622,4 +622,5 @@
     <string name="record_stopped">Gravação parada</string>
     <string name="saved_list">Salvo</string>
     <string name="h_recordrow">O botão redondo ao lado de um programa grava, aqui ou em outro dispositivo sincronizado. Tudo o que está programado fica em uma lista, junto dos canais.</string>
+    <string name="sync_open">Abra “%2$s” também em %1$s e escolha-o aqui de novo.</string>
 </resources>

@@ -622,4 +622,5 @@
     <string name="record_stopped">Grabazioa geldituta</string>
     <string name="saved_list">Gordeta</string>
     <string name="h_recordrow">Programa baten ondoko botoi biribilak grabatu egiten du, hemen edo sinkronizatutako beste gailu batean. Aurreikusitako guztia zerrenda batean dago, kanalen ondoan.</string>
+    <string name="sync_open">Ireki «%2$s» %1$s gailuan ere, eta aukeratu berriro hemen.</string>
 </resources>

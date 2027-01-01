@@ -622,4 +622,5 @@
     <string name="record_stopped">Enregistrament aturat</string>
     <string name="saved_list">Desat</string>
     <string name="h_recordrow">El botó rodó al costat d’un programa l’enregistra, aquí o en un altre dispositiu amb què sincronitzes. Tot el que està previst és en una llista, a En directe.</string>
+    <string name="sync_open">Obre «%2$s» també a %1$s i torna a triar-lo aquí.</string>
 </resources>

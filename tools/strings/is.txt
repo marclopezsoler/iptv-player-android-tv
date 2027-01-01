@@ -621,3 +621,4 @@ record_silent|%s svaraði ekki. Það þarf að vera kveikt á því og með ný
 record_stopped|Upptöku hætt
 saved_list|Vistað
 h_recordrow|Hringlaga hnappurinn við hliðina á dagskrárlið tekur hann upp, hér eða á öðru tæki sem þú samstillir við. Allt sem er áætlað er á einum lista hjá rásunum.
+sync_open|Opnaðu „%2$s“ líka á %1$s og veldu það svo aftur hér.

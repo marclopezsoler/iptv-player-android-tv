@@ -622,4 +622,5 @@
     <string name="record_stopped">ضبط متوقف شد</string>
     <string name="saved_list">ذخیره‌شده</string>
     <string name="h_recordrow">دکمهٔ گرد کنار هر برنامه آن را ضبط می‌کند، اینجا یا روی دستگاه دیگری که با آن همگام می‌کنید. همهٔ ضبط‌های برنامه‌ریزی‌شده در یک فهرست کنار کانال‌هاست.</string>
+    <string name="sync_open">«%2$s» را در %1$s هم باز کنید و بعد دوباره اینجا انتخابش کنید.</string>
 </resources>

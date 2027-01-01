@@ -71,7 +71,7 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
     private val desk = object : Desk {
         override suspend fun seats(peer: String): List<Seat> {
             val who = trusted.find { it.id == peer }?.who.orEmpty()
-            return people()?.all().orEmpty().map { Seat(it.id, it.name, who[it.id].orEmpty(), it.kids) }
+            return people()?.all().orEmpty().map { Seat(it.id, it.name, who[it.id].orEmpty(), it.kids, it.locked) }
         }
         override suspend fun decide(peer: String, all: List<Match>): Set<String> {
             val here = people() ?: return emptySet()
@@ -106,7 +106,8 @@ class Nearby(private val context: Context, private val secrets: Secrets, /** Thi
         true
     }
     /** A viewer is deleted here. Whoever gets the number next is somebody else. */
-    @Synchronized fun unlink(viewer: Long) { if (trusted.any { it.who?.containsKey(viewer) == true }) keep(trusted.map { p -> p.copy(who = p.who?.minus(viewer)) }) }
+    /** [viewer] is deleted here. Where it was never said who is who, the [main] one stood for the other device: nobody takes their place unasked. */
+    @Synchronized fun unlink(viewer: Long, main: Boolean = false) { if (trusted.any { it.who?.containsKey(viewer) ?: main }) keep(trusted.map { p -> p.copy(who = p.who?.minus(viewer) ?: if (main) emptyMap() else null) }) }
 
     /** The screen for adding a phone is open. */
     var pairing by mutableStateOf(false)

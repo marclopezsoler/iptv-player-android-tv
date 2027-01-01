@@ -104,6 +104,33 @@ class ViewerTest {
         assertFalse(e.repo.deleteViewer(e.viewer("Sara"))); assertTrue(e.repo.deleteViewer(e.viewer("Pere")))
     }
 
+    @Test fun theMainViewerCanGoOnceSomebodyElseIsWatching() = runBlocking {
+        val d = Device("a"); d.people("Marc", "Sara", "Leo"); d.dao.setKids(d.viewer("Leo"), true); d.like(d.p, "1"); d.like(d.of("Sara"), "2"); d.dao.saveGiven(listOf(Given(d.p, 0)))
+        assertFalse("still watching", d.repo.deleteViewer(0)); d.repo.useViewer(d.viewer("Sara"))
+        assertTrue(d.repo.deleteViewer(0)); assertEquals(listOf("Sara", "Leo"), d.repo.viewers.first().map { it.name })
+        assertEquals(emptySet<String>(), d.likes(d.p)); assertEquals(setOf("2"), d.likes(d.of("Sara")))
+        assertEquals("the source is not lost", d.of("Sara"), d.current().own)
+        assertFalse("a child is never left alone", d.repo.deleteViewer(d.viewer("Sara")))
+        // On a new device a child does not become the main one.
+        val b = Device("b", withProfile = false); d.repo.renameViewer(d.viewer("Sara"), "Sara"); assertNotNull(move(d, b))
+        assertEquals(listOf("Sara" to false, "Leo" to true), b.dao.viewers().map { it.name to it.kids })
+    }
+
+    @Test fun whoeverIsLeftAloneStillSyncs() = runBlocking {
+        val tv = Device("tv7"); val phone = Device("ph7"); phone.repo.addViewer("Sara"); phone.repo.useViewer(1); assertTrue(phone.repo.deleteViewer(0))
+        tv.like(tv.p, "1"); phone.like(phone.of("Sara"), "3")
+        paired(tv, phone) { _, b, at -> b.simple(at); b.sync(at, phone.repo.book); assertEquals(setOf("1", "3"), tv.likes(tv.p)); assertEquals(setOf("1", "3"), phone.likes(phone.of("Sara"))) }
+    }
+
+    @Test fun nobodyTakesThePlaceOfADeletedMainViewerUnasked() = runBlocking {
+        val tv = Device("tv8"); val phone = Device("ph8"); tv.like(tv.p, "1")
+        paired(tv, phone) { _, b, at ->
+            b.simple(at); b.sync(at, phone.repo.book); phone.repo.addViewer("Sara"); phone.repo.useViewer(1)
+            b.unlink(0, main = true); assertTrue(phone.repo.deleteViewer(0)); phone.like(phone.of("Sara"), "3"); b.sync(at, phone.repo.book)
+            assertEquals(setOf("3"), phone.likes(phone.of("Sara"))); assertEquals(setOf("1"), tv.likes(tv.p))
+        }
+    }
+
     @Test fun switchingWorksWithAClockThatWentBack() = runBlocking {
         val d = Device("a"); d.people("Marc", "Sara")
         now -= 86_400_000L * 365
@@ -307,6 +334,14 @@ class ViewerTest {
         assertEquals(mapOf(1L to "4", 0L to "0"), guess(here, there, emptyMap()))
         assertEquals("two names are two people", emptyMap<Long, String>(), guess(listOf(Viewer(0, "Pere")), there, emptyMap()))
         assertEquals("what was decided stays", mapOf(0L to "4"), guess(here, listOf(Seat(0, "Marc"), Seat(4, "Sara", "ab")), mapOf(0L to "ab")))
+    }
+
+    @Test fun everybodyComesAlongTheFirstTime() {
+        val all = { h: List<Viewer>, t: List<Seat>, l: Map<Long, String> -> xyz.marclopez.stream.ui.everybody(h, t, l) }; val new = xyz.marclopez.stream.ui.NEW
+        assertEquals("the two main ones are one", mapOf(0L to "0", 1L to new), all(listOf(Viewer(0, ""), Viewer(1, "Sara")), listOf(Seat(0, "")), emptyMap()))
+        assertEquals("but nobody locked", mapOf(0L to "0"), all(listOf(Viewer(0, ""), Viewer(1, "Sara", locked = true)), listOf(Seat(0, "")), emptyMap()))
+        assertEquals("nor after it was decided", mapOf(0L to "0"), all(listOf(Viewer(0, ""), Viewer(1, "Sara")), listOf(Seat(0, "", "ab")), mapOf(0L to "ab")))
+        assertEquals("nor where there is no room", emptyMap<Long, String>(), all(listOf(Viewer(0, "Sara")), List(8) { Seat(it.toLong(), "v$it") }, emptyMap()))
     }
 
     // ---- To another device

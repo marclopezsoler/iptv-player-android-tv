@@ -621,3 +621,4 @@ record_silent|%s 沒有回應。它必須開機，並裝有最新的 Stream。
 record_stopped|錄製已停止
 saved_list|已儲存
 h_recordrow|節目旁的圓形按鈕可以錄製它，在這裡或在與你同步的另一台裝置上。所有預定的錄製都在頻道旁的同一份清單裡。
+sync_open|請在 %1$s 上也開啟「%2$s」，然後在這裡再選一次。

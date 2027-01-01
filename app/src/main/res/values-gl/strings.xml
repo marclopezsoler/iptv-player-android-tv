@@ -622,4 +622,5 @@
     <string name="record_stopped">Gravación detida</string>
     <string name="saved_list">Gardado</string>
     <string name="h_recordrow">O botón redondo a carón dun programa grávao, aquí ou noutro dispositivo co que sincronizas. Todo o previsto está nunha lista, xunto ás canles.</string>
+    <string name="sync_open">Abre «%2$s» tamén en %1$s e volve elixilo aquí.</string>
 </resources>

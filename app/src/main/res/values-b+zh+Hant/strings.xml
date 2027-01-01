@@ -622,4 +622,5 @@
     <string name="record_stopped">錄製已停止</string>
     <string name="saved_list">已儲存</string>
     <string name="h_recordrow">節目旁的圓形按鈕可以錄製它，在這裡或在與你同步的另一台裝置上。所有預定的錄製都在頻道旁的同一份清單裡。</string>
+    <string name="sync_open">請在 %1$s 上也開啟「%2$s」，然後在這裡再選一次。</string>
 </resources>

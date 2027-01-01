@@ -160,6 +160,7 @@ A new device greets you with a ball in 3D glasses beside the menu. Press it for 
 
 - **It takes you there.** The app opens the real screen, darkens the rest and rings the button it is talking about. For keys nobody finds alone, such as holding OK for the last channel, it waits until you try.
 - **Only what you have.** With a provider that only has films, there is nothing about live TV. Without a TV guide, nothing about reminders. For a child, nothing that needs Settings. The app looks at the catalogue on the device and asks nobody.
+- **New in 3.3.2:** the card about what is new tells about who is who.
 - **New in 3.3.1:** a step about the record button beside each programme and the list of planned recordings.
 - **New in 3.3:** steps about recording, downloads and the radio with the screen off (on a phone), and what happens if a channel stops working.
 - **New in 3.2:** steps about channel numbers (on the TV), the picture shape, and sound or subtitles that are out of step.
@@ -201,7 +202,7 @@ From version 2.16; the lock and choosing who is who came with 3.0, viewers for k
 - **All share** the sources, unless you [say otherwise](#what-they-can-see), and their catalogue, hidden channels, the order of the categories, the PIN with everything it locks, and the settings.
 - **Lock a viewer:** Settings > Viewers, choose one, "Lock with PIN". Only the PIN then leads to what is theirs: on opening Stream, on coming back to it and on switching to them. Nothing of theirs is shown on the TV's own home screen, except that a reminder they set still appears on a phone. It is the one PIN of the device, the same as for the [PIN lock](#pin-lock), so it does not keep apart two people who both know it.
 - Whoever has no lock can be chosen by anyone. Switching locks again what the PIN had opened.
-- Up to eight. Deleting one deletes what is theirs, on that device only. The main viewer cannot be deleted.
+- Up to eight. Deleting one deletes what is theirs, on that device only. The main viewer can be deleted too (from 3.3.2): switch to somebody else first. Somebody who is not a child always stays.
 - With [sync](#sync-between-devices), you choose [who is who](#who-is-who) on the two devices.
 
 <a name="who-has-which-source"></a>
@@ -240,7 +241,9 @@ There is no viewer for kids from the start: add one and make it one. They see on
 1. Log in with the same provider account on each device.
 2. On two of them, on the same Wi-Fi, open Settings > Sync between devices. Choose the other device on one, compare the six digits and confirm on both. Do this once for each pair of devices.
 
-3. If either of them has several [viewers](#viewers), choose [who is who](#who-is-who). Nothing is synced before that.
+3. If either of them has several [viewers](#viewers), check [who is who](#who-is-who) and press Save. Nothing is synced before that.
+
+If the other device does not have that screen open, Stream says so (from 3.3.2).
 
 What you watch, like, add to a list or set a reminder for is then sent straight to the other device:
 
@@ -259,13 +262,13 @@ What you watch, like, add to a list or set a reminder for is then sent straight 
 
 ### Who is who
 
-From version 3.0. After pairing, the device where you started lists its viewers. For each one, choose:
+From version 3.0. After pairing, the device where you started lists its viewers. From 3.3.2 everybody is already included: the same names are matched, and whoever is missing on one device is added there. If it looks right, press Save. To change somebody, choose:
 
 - **somebody on the other device**: the two become one person. What each has is joined on both, and that cannot be undone.
 - **Add on the other device**: they get a viewer there too.
 - **Not synced**: they stay on this device alone.
 
-Viewers that only the other device has are listed below, to add here if you want. The same names are suggested, but nothing happens until you press Save. Names may differ, and renaming somebody later changes nothing.
+Viewers that only the other device has are listed below, and are added here unless you switch them off. Nothing happens until you press Save. Whoever is locked starts as "Not synced", because the lock does not go along: on the other device anybody could choose them. A device with an older version does not say who is locked on it. Names may differ, and renaming somebody later changes nothing.
 
 - To change it, open Settings > Sync between devices on both and choose "Viewers" under the other device. What was joined before stays joined.
 - With one viewer on each device there is nothing to choose.

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import xyz.marclopez.stream.R
 import xyz.marclopez.stream.catalog.Login
 import xyz.marclopez.stream.catalog.MOST_VIEWERS
+import xyz.marclopez.stream.catalog.mayGo
 import xyz.marclopez.stream.catalog.Profile
 import xyz.marclopez.stream.catalog.BackupOrder
 import xyz.marclopez.stream.catalog.isFor
@@ -102,7 +103,8 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
         },
         Section("viewers", R.string.viewers) {
             for (v in viewers) {
-                Setting(m, "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.kids).takeIf { v.kids }, stringResource(R.string.locked).takeIf { pin != null && v.locked }), icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
+                // The help points at the first one, whoever that is.
+                Setting(m, if (v == viewers.first()) "v0" else "v${v.id}", called(v.name), null, meta(stringResource(R.string.viewer_now).takeIf { v.id == p.viewer }, stringResource(R.string.kids).takeIf { v.kids }, stringResource(R.string.locked).takeIf { pin != null && v.locked }), icon = Ph.User) { seat = if (seat == v.id) null else v.id; m.values["seat"] = seat }
                 if (seat == v.id) {
                     val first = remember { FocusRequester() }
                     Buttons(Modifier.fillMaxWidth().focusRestorer(first).focusGroup().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 12.dp)) {
@@ -112,7 +114,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                         if (viewers.size > 1) Pill(m, "pick${v.id}", stringResource(R.string.kids_pick), { app.ifOpen(nav) { nav.push(Route.See(v)) } })
                         if (!v.kids) Pill(m, "lock${v.id}", stringResource(if (shut) R.string.unlock else R.string.pin_lock_it), { app.withPin(nav) { app.setLock(v, !shut) } })
                         val others = viewers.any { !it.locked && !it.kids && it.id != v.id }; val lockAsk = stringResource(R.string.kids_lock_ask); val lockYes = stringResource(R.string.pin_lock_it)
-                        if (v != viewers.first()) Pill(m, "kids${v.id}", stringResource(if (v.kids) R.string.kids_off else R.string.kids_on), { app.withPin(nav) {
+                        if (v.kids || v != viewers.first()) Pill(m, "kids${v.id}", stringResource(if (v.kids) R.string.kids_off else R.string.kids_on), { app.withPin(nav) {
                             app.setKids(v, !v.kids)
                             // What was on the screens before is not for them.
                             if (v.id == p.viewer) nav.reset(Route.Main)
@@ -122,8 +124,7 @@ fun SettingsScreen(m: ScreenMemory, profiles: List<Profile>, toTabs: (() -> Unit
                             }
                         } })
                         val ask = stringResource(R.string.delete_viewer, called(v.name)); val yes = stringResource(R.string.delete)
-                        // The main one, who was there first, cannot be deleted.
-                        if (v != viewers.first()) Pill(m, "drop${v.id}", yes, { val go = { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }; if (v.locked || v.kids) app.ifOpen(nav, go) else go() }, danger = true)
+                        if (mayGo(v.id, viewers, p.viewer)) Pill(m, "drop${v.id}", yes, { val go = { nav.push(Route.Ask(ask, yes, key = v.name, danger = true) { app.removeViewer(v.id) }) }; if (v.locked || v.kids) app.ifOpen(nav, go) else go() }, danger = true)
                     }
                 }
             }

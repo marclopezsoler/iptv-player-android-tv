@@ -622,4 +622,5 @@
     <string name="record_stopped">Aufnahme beendet</string>
     <string name="saved_list">Gespeichert</string>
     <string name="h_recordrow">Der runde Knopf neben einer Sendung nimmt sie auf, hier oder auf einem anderen Gerät, mit dem du abgleichst. Alles Geplante steht in einer Liste unter Live.</string>
+    <string name="sync_open">Öffne „%2$s“ auch auf %1$s und wähle es hier dann noch einmal.</string>
 </resources>

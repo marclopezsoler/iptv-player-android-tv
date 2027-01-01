@@ -621,3 +621,4 @@ record_silent|%s antwortet nicht. Das Gerät muss an sein und das neueste Stream
 record_stopped|Aufnahme beendet
 saved_list|Gespeichert
 h_recordrow|Der runde Knopf neben einer Sendung nimmt sie auf, hier oder auf einem anderen Gerät, mit dem du abgleichst. Alles Geplante steht in einer Liste unter Live.
+sync_open|Öffne „%2$s“ auch auf %1$s und wähle es hier dann noch einmal.

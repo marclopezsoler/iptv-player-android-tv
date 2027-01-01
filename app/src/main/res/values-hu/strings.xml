@@ -622,4 +622,5 @@
     <string name="record_stopped">Felvétel leállítva</string>
     <string name="saved_list">Mentve</string>
     <string name="h_recordrow">A műsor melletti kerek gomb felveszi azt itt vagy egy másik szinkronizált eszközön. Minden tervezett felvétel egy listában van a csatornáknál.</string>
+    <string name="sync_open">Nyisd meg ezt itt is: %1$s – „%2$s”, majd válaszd ki itt újra.</string>
 </resources>
